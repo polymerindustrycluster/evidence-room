@@ -235,8 +235,10 @@ function drawOpen() {
      painting 10.0px labels between 761px and 899px, where the rail is only 502 to 602px
      wide and nothing was measuring. Sizing the box to the rail in real pixels makes the
      scale exactly 1, so a 14-unit label is 14px at EVERY width by construction. */
+  /* The chart's own box, not its parent's: the panel around it is padded, and a parent's
+     outer width drew the chart 36px too wide, scaling 13px labels to 11.8 on a phone. */
   const rail = Math.round(
-    document.getElementById("open").parentElement.getBoundingClientRect().width) || 678;
+    document.getElementById("open").getBoundingClientRect().width) || 678;
   /* Below 560px of rail the wide form cannot hold its own second line, let alone a
      142px name gutter, so the strip re-lays out: names stacked over their bars, its own
      tick set, its own reading. That is a re-layout, not the wide one shrunk. */
