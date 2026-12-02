@@ -16,11 +16,6 @@
       ]
     }
   ],
-  "glossary": {
-    "terms": [
-      "cell"
-    ]
-  },
   "claims": [
     {
       "id": "freight-value",
@@ -47,7 +42,7 @@
         "source": "Commodity Flow Survey",
         "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
       },
-      "text": "Census uses 1.833 standard errors for the 90% ranges.",
+      "text": "Each 90% range is the estimate plus and minus 1.833 standard errors, Census’s multiplier for this survey.",
       "falsified_if": "Either range fails to reproduce from its published error.",
       "assert": "all([round(r['value_millions']*(1+k*1.833*r['value_cv_pct']/100)) for k in [-1,1]] == r['value_range_90_millions'] for r in [D['survey']['to_zone'],D['survey']['from_zone']])"
     },
@@ -89,9 +84,9 @@
         "source": "Freight Analysis Framework",
         "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
       },
-      "text": "By true end the gap is about $4.2 billion.",
+      "text": "Among shipments with one end in the zone, the model has about $14.2 billion starting here and $10.0 billion ending here, a gap of about $4.2 billion.",
       "falsified_if": "A model revision changes the rounded true-end gap or reverses the US-leg gap.",
-      "assert": "tofixed((D['framework']['by_true_end']['starts_value_millions']-D['framework']['by_true_end']['ends_value_millions'])/1000,1)=='4.2' and D['framework']['difference']['value_millions']>0"
+      "assert": "tofixed((D['framework']['by_true_end']['starts_value_millions']-D['framework']['by_true_end']['ends_value_millions'])/1000,1)=='4.2' and D['framework']['difference']['value_millions']>0 and [tofixed(D['framework']['by_true_end'][k]/1000,1) for k in ['starts_value_millions','ends_value_millions']]==['14.2','10.0']"
     },
     {
       "id": "freight-place",
@@ -117,9 +112,9 @@
         "source": "Freight Analysis Framework",
         "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
       },
-      "text": "Among the partners shown, Houston ships the most weight, at lower value per ton than each destination.",
+      "text": "Among the partners shown, Houston ships the most weight, at lower value per ton than each destination. On US legs crossing the boundary, imports account for about $715 million leaving and $1,490 million arriving, and exports for about $1,492 million and $15 million.",
       "falsified_if": "A domestic partner shown exceeds Houston’s weight or a destination has a lower average value per ton.",
-      "assert": "(lambda a,b: len(a)==len(b)==6 and a[0]['name'].startswith('Houston') and all(a[0]['weight_thousand_short_tons']>r['weight_thousand_short_tons'] for r in a[1:]+b) and all(a[0]['value_millions']/a[0]['weight_thousand_short_tons'] < r['value_millions']/r['weight_thousand_short_tons'] for r in b))(D['framework']['top_domestic_partners']['arrives'], D['framework']['top_domestic_partners']['leaves'])"
+      "assert": "((lambda a,b: len(a)==len(b)==6 and a[0]['name'].startswith('Houston') and all(a[0]['weight_thousand_short_tons']>r['weight_thousand_short_tons'] for r in a[1:]+b) and all(a[0]['value_millions']/a[0]['weight_thousand_short_tons'] < r['value_millions']/r['weight_thousand_short_tons'] for r in b))(D['framework']['top_domestic_partners']['arrives'], D['framework']['top_domestic_partners']['leaves'])) and [round(D['framework']['by_trade_type'][t][d]['value_millions']) for t in ['imports','exports'] for d in ['leaves','arrives']]==[715,1490,1492,15]"
     }
   ]
 }

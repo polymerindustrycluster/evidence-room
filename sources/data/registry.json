@@ -855,7 +855,7 @@
    "filters": [
     [
      "industry",
-     "North American Industry Classification System (NAICS) 326, county employment in March 2022"
+     "North American Industry Classification System (NAICS) 326, county employment in March 2022. Carroll County has no published 326 row, so its all-manufacturing row (31----) is the ceiling for the lower bound"
     ],
     [
      "geography",

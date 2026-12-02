@@ -51,7 +51,7 @@
    "agency": "US Census Bureau",
    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip",
    "filters": {
-    "industry": "North American Industry Classification System (NAICS) 326, county employment in March 2022",
+    "industry": "North American Industry Classification System (NAICS) 326, county employment in March 2022. Carroll County has no published 326 row, so its all-manufacturing row (31----) is the ceiling for the lower bound",
     "geography": "Cluster counties in the Cleveland–Akron–Canton freight zone and Carroll"
    },
    "script": "_data/build/fetch_freight.py",
