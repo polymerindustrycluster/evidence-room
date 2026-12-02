@@ -504,10 +504,10 @@ function renderAll() {
   if (state.county) bits.push(state.county + " County");
   document.getElementById("ressub").innerHTML = bits.length || state.q
     ? `${N(hits.length)} of ${N(meta.neo_total)} records${
-        bits.length ? " &middot; " + bits.join(" &middot; ") : ""}. Showing the first
+        bits.length ? " &middot; " + bits.join(" &middot; ") : ""}. Company records: first
         ${Math.min(48, hits.length)}.`
     : `All ${N(meta.neo_total)} records with a qualifying address in the fourteen counties,
-       ${N(meta.unclassified)} of them not yet classified. Showing the first 48.`;
+       ${N(meta.unclassified)} of them not yet classified. Company records: first 48.`;
   document.getElementById("ressrc").innerHTML =
     `Source: GAC-PIC vault company notes, extracted ${meta.as_of}. Capability is inferred from those
      notes. PIC does not certify these firms and this page is not a supplier qualification.`;
