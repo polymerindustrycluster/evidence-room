@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-02 — Documented events after 2016, *timeline*
+
+The chart said nothing followed the last documented event. It excludes a claimed 2020 row.
+
 ## 2026-12-02 — City patent counts, *patents*
 
 The heading called the four cities metros. Suburban filings fall outside the counts.
