@@ -110,8 +110,8 @@
     }
   },
   "chain": {
-    "inputs": "3110d4f4492693f6a81d36c7a25700063748a5cc0392eb2f6e74c367f66f0182",
-    "image": "08f33216545bdd28ee0d22289263f10cec9a1d08fc852681a4bf9af6f3ee04f3",
+    "inputs": "26fedcadce3f6167df97570ea6fa0430ba4d3ae3b5c41c868b56ed720f47396c",
+    "image": "a73c889072b1314ba2443873729f210f8adfdddc52a2698a6abaa6258d9a86e8",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",

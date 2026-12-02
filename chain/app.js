@@ -128,7 +128,7 @@ function drawChain(hits) {
 
   const defs = el("defs");
   const grad = el("linearGradient", {id:"ribbon", x1:"0", y1:"0", x2:"1", y2:"0"});
-  [["0%","#2E93A6"],["42%","#1A8A9E"],["100%","#3FA7B6"]].forEach(([o,c]) =>
+  [["0%","#2E93A6"],["42%","var(--t4)"],["100%","#3FA7B6"]].forEach(([o,c]) =>
     grad.appendChild(el("stop", {offset:o, "stop-color":c})));
   defs.appendChild(grad);
   const hatch = el("pattern", {id:"hatch", width:"7", height:"7",
