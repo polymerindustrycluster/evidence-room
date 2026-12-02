@@ -22,7 +22,6 @@
    `auto` side margins are load-bearing for the same reason they are on the byline one
    rule up: a `margin:24px 0 4px` shorthand silently zeroes them and left-rails the whole
    block against the wrap. */
-.hero .wrap > .hero-viz{max-width:var(--measure);margin:24px auto 4px}
 .hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
 
 /* A NARROW CHART STILL CLEARS THE TEXT COLUMN. The shared token is 640px against a 678px

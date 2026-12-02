@@ -12,7 +12,6 @@
 
 /* The cold-open strip. Sits on the text rail, not the figure rail: it is the first thing
    a reader meets and its left edge has to be the headline's left edge. */
-.hero .wrap > .hero-viz{max-width:var(--measure);margin:24px auto 4px}
 .hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
 
 /* Figure chrome: every chart carries its own claim-title and how-to-read line, so the H2

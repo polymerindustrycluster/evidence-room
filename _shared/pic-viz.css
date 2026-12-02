@@ -538,8 +538,11 @@ th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var
    only the page it was invented on gets right (same lesson as .fig-title). The realwage
    values are canonical; scorecard's 24px top margin was the only divergence and it loses. */
 /* THE ONE FILLED BOX (DESIGN.md): its marks are drawn for a dark ground. */
-.hero .wrap > .hero-viz{max-width:var(--measure);margin:24px auto 0;background:var(--panel);
-  color:#fff;padding:18px 18px 10px}
+/* The panel is the measure plus its 18px padding on each side, set 18px outboard, so the
+   chart and any caption inside it start and stop on the page's text rail. One expression
+   serves centred pages and left-rail (story.css) pages: there the measure fills the wrap. */
+.hero .wrap > .hero-viz{width:calc(var(--measure) + 36px);max-width:none;background:var(--panel);
+  margin:24px 0 0 calc((100% - var(--measure)) / 2 - 18px);color:#fff;padding:18px 18px 10px}
 /* text a page writes on the panel is white, the panel's one text colour; an opened table
    view keeps its own light ground */
 .hero .wrap > .hero-viz :is(p,span,b,a,summary):not(.pv-tablewrap *){color:#fff}
@@ -655,12 +658,4 @@ details.pv-more > summary::-webkit-details-marker{display:none}
 details.pv-more > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 details.pv-more > *{--measure:100%;margin-left:0;margin-right:0}
 
-/* DESKTOP OPENING (1000px and wider): text left, the chart panel right. Only where the hero
-   has a panel; a hero without one keeps its single column. */
-@media (min-width:1000px){
-  .hero .wrap:has(> .hero-viz){display:grid;grid-template-columns:5fr 6fr;column-gap:48px;align-content:start}
-  .hero .wrap:has(> .hero-viz) > *{grid-column:1;max-width:none;margin-left:0;margin-right:0}
-  .hero .wrap:has(> .hero-viz) > .hero-viz{grid-column:2;grid-row:1 / span 4;align-self:center;margin:0}
-  .hero .wrap:has(> .hero-viz) > :is(.pv-breaks,.hero-row){grid-column:1 / -1}
-}
 @media (max-width:640px){ .hero-row{grid-template-columns:1fr;gap:16px 0} }

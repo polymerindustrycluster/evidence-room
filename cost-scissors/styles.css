@@ -18,7 +18,6 @@
    `margin:26px 0 4px` shorthand would beat the core's centring rule and drop the block
    off the rail. `overflow:visible` because the strip's leftmost mark is a price that has
    fallen below its own 2019 base and must not be clipped for it. */
-.hero .wrap > .hero-viz{max-width:var(--measure);margin:26px auto 4px}
 .hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
 
 /* THE NOMINAL DISCLOSURE. Not footer material: the page's moral sentence ("somebody
