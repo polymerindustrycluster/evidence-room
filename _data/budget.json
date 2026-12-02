@@ -74,9 +74,9 @@
    "method_closed": true
   },
   "cluster-health": {
-   "screens": 27.8,
-   "words_shown": 5826,
-   "words_total": 10069,
+   "screens": 9.5,
+   "words_shown": 900,
+   "words_total": 9074,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -105,10 +105,10 @@
    "method_closed": true
   },
   "federal-money": {
-   "screens": 17.6,
-   "words_shown": 3000,
-   "words_total": 9341,
-   "standfirst_words": 70,
+   "screens": 10.5,
+   "words_shown": 900,
+   "words_total": 8176,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -125,25 +125,25 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 479,
+   "words_total": 478,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
   },
   "laborshed": {
-   "screens": 17.1,
-   "words_shown": 2890,
-   "words_total": 5039,
+   "screens": 10.9,
+   "words_shown": 900,
+   "words_total": 3652,
    "standfirst_words": 42,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "location-quotient": {
-   "screens": 14.5,
-   "words_shown": 2467,
-   "words_total": 4973,
-   "standfirst_words": 183,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 3716,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -229,9 +229,9 @@
    "method_closed": true
   },
   "wages": {
-   "screens": 15.1,
-   "words_shown": 2384,
-   "words_total": 5706,
+   "screens": 11.5,
+   "words_shown": 1225,
+   "words_total": 4975,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,

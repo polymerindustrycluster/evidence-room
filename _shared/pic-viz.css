@@ -599,6 +599,7 @@ th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var
 .figv .pv-scope,[data-hero-figure] .pv-scope{margin:3px 0 0;font-size:var(--fs-4);line-height:16px;
   color:var(--muted)}
 .pv-differs{margin:3px 0 0;font-size:var(--fs-4);line-height:16px}
+:not(.figv) > .pv-differs{margin-left:auto;margin-right:auto;max-width:var(--measure)}  /* on the text column; inside a tile it stays put */
 .pv-differs a{color:var(--teal);text-underline-offset:2px}
 .pv-differs a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .pv-quote-text{font-style:normal}
