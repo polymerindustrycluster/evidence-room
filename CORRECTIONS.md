@@ -11,6 +11,14 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-02 — Four labels on the value chain, *chain*
+
+The page said a stage filter rescales the ribbon; it does not. It called 710 records classified companies; 566 are classified. An empty search printed a widest stage of 1. It said 144 companies carry no capability tags; they carry no value-chain role, and 67 of them carry another tag.
+
+## 2026-12-02 — The largest revision, *revisions*
+
+A table row called 1.415% the largest single change. It is the largest total revision: the latest value against the first.
+
 ## 2026-12-02 — Documented events after 2016, *timeline*
 
 The chart said nothing followed the last documented event. It excludes a claimed 2020 row.
@@ -21,7 +29,7 @@ The heading called the four cities metros. Suburban filings fall outside the cou
 
 ## 2026-12-02 — Both reported concentrations are floors, *location-quotient*
 
-The headline treated paint’s floor as its full share. Withheld jobs make both the paint and rubber readings floors.
+The headline treated paint’s floor as its full share. Withheld jobs make both the paint and rubber readings floors. The basis line gave the place as the 7 disclosed PIC-12 counties; the reading divides paint jobs in those seven by all twelve counties’ jobs.
 
 ## 2026-12-02 — Quarterly turnover and its yearly average, *churn*
 
@@ -41,7 +49,7 @@ The phone chart described a matrix instead of stacked bars. The outside-resident
 
 ## 2026-12-02 — Coverage of the production share, *occupations*
 
-The 58.7% counts production occupations BLS lists by name. The page called it the share for every production occupation.
+The 58.7% sums the production occupations BLS itemizes, so it is a floor. The page called it the share for every production occupation.
 
 ## 2026-12-02 — Distinct works in 2025, *collaboration*
 

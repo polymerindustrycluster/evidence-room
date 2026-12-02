@@ -6,6 +6,18 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-02 — A false statement gets a dated note, with or without a number (John Swanson)
+
+Rule 6 of `CONTRIBUTING.md` and the head of `CORRECTIONS.md` speak of a published number that
+changes. The December copy edit found labels and sentences on the live site that were false
+while every number stood. John ruled on 2 December 2026: each statement that was false as
+published gets a dated note on its page and an entry in `CORRECTIONS.md`, whether or not a number
+changes. A statement wrong only on an unmerged branch is fixed with no note.
+
+A dated note keeps its dated first sentence in view; the rest may fold. A note is text the page
+owes, so it may lift that page's words-total ceiling by its own length (recorded under `raises`
+in `_data/budget.json`). The 900 words shown and ten screens stay as they are.
+
 ## 2026-12-02 — A story's target is ten phone screens (John Swanson)
 
 The first seven-screen target came from a four-minute read and was marked provisional. Fourteen

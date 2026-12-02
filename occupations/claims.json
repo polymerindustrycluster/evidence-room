@@ -40,7 +40,7 @@
       "actual": "(D['mix_totals']['production_share_pct'], {a: v['degree_median_ratio'] for a, v in D['pay_totals']['ratio_by_metro'].items()})",
       "falsified_if": "Production occupations fall to half or less of the industry ('runs mostly on floor work' fails), any of the four metros' degree-group median wage ratio reaches 1.0 ('under the national rate' fails), or the wage file stops publishing one of the four metros, at which point 'all four' is a claim about a set the page no longer shows.",
       "breaks_if": "A new national staffing release puts production work at half or less of the industry’s jobs.",
-      "guards": "BLS-listed production jobs dominate polymer manufacturing.",
+      "guards": "Production jobs dominate polymer manufacturing.",
       "counts": [
         {"figure": "four Northeast Ohio metros", "noun": "degree occupations"}
       ]
@@ -56,9 +56,9 @@
     },
     {
       "id": "occ-fourteen-share",
-      "scope": {"industry": "named jobs, NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix"},
-      "text": "The fourteen LARGEST occupations are 60% of the industry, and most of them are on the floor (staffing h2). The fourteen shown hold 432,200 of the industry's 725,100 jobs, which is 59.6%; the shares printed on the bars sum to 59.4% because each is rounded to a tenth of a point, and the table note prints both with the reason they differ. Named production occupations account for 58.7%.",
-      "source": "BLS National Employment Matrix, industry 326000, 2024 base; named jobs, NAICS 326; BLS Employment Matrix",
+      "scope": {"industry": "itemized jobs, NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix"},
+      "text": "The fourteen LARGEST occupations are 60% of the industry, and most of them are on the floor (staffing h2). The fourteen shown hold 432,200 of the industry's 725,100 jobs, which is 59.6%; the shares printed on the bars sum to 59.4% because each is rounded to a tenth of a point, and the table note prints both with the reason they differ. Itemized production occupations account for 58.7%.",
+      "source": "BLS National Employment Matrix, industry 326000, 2024 base; itemized jobs, NAICS 326; BLS Employment Matrix",
       "assert": "len(D['mix']) == 14 and abs(pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']) - 59.6) < 0.05 and tofixed(pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']), 0) == '60' and abs(sum(m['pct_of_industry'] for m in D['mix']) - 59.4) < 0.005 and abs(pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']) - sum(m['pct_of_industry'] for m in D['mix'])) > 0.1 and D['mix_totals']['production_share_pct'] == 58.7 and sum(1 for m in D['mix'] if m['soc'].startswith('51-')) >= 8 and len([m for m in D['mix'] if m['soc'] not in D['education_totals']['hs_majority']]) == 4",
       "actual": "(len(D['mix']), pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']), sum(m['pct_of_industry'] for m in D['mix']), D['mix_totals']['production_share_pct'])",
       "falsified_if": "The top-fourteen share stops computing to 59.6% from the job counts, stops rounding to the 60% the h2 prints, or the bar shares stop summing to the 59.4% the note prints beside it. A reader added the fourteen job counts, divided by 725,100 and got 59.6% against a printed 59.4%, and was right: the old figure was the sum of fourteen shares each rounded down to a tenth of a point. Both numbers are now printed with the reason they differ, so this assert holds the PAIR rather than either half, and the third clause fails if they ever stop differing, at which point the note explaining the gap would be describing a gap that is not there. Also fails if fewer than eight of the fourteen are production occupations, or the two fourteen-member sets on this page stop differing by four members.",

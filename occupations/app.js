@@ -170,7 +170,7 @@ const setters = MIX.find(m => m.soc === "51-4072");
    number cut from the country. The distinction claim belongs where the regional numbers
    are, and this card now says what 4.2% is a share OF. */
 figures([
-  ["key", pct(D.mix_totals.production_share_pct), "jobs in named production occupations", `Of ${N(D.mix_totals.industry_emp_2024_k * 1000)} US plastics and rubber manufacturing jobs`, {scope: "occ-fourteen-share"}],
+  ["key", pct(D.mix_totals.production_share_pct), "jobs in itemized production occupations", `Of ${N(D.mix_totals.industry_emp_2024_k * 1000)} US plastics and rubber manufacturing jobs`, {scope: "occ-fourteen-share"}],
   ["", pct(setters.pct_of_industry), "of the industry’s jobs", `Molding-machine setters, one job in ${WORDS[Math.round(100 / setters.pct_of_industry)]}`, {scope: "occ-hero-figures"}],
   ["", pct(setters.pct_of_occupation, 0), "of US molding-machine setters", "Work in plastics and rubber manufacturing"],
 ]);
@@ -374,7 +374,7 @@ function drawMixMobile() {
     `One row is one detailed occupation employed in the industry, from the Employment
      Projections matrix for industry 326000 on a 2024 base. The ${rows.length} shown hold
      ${N(MIX_EMP_K * 1000)} of the industry’s
-     ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. The job counts give ${pct(topShare)}. Production occupations BLS lists by name account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
+     ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. The job counts give ${pct(topShare)}. Production occupations BLS itemizes account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
      together are ${pct(D.mix_totals.eng_sci_share_pct)}. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
   document.getElementById("mixsrc").innerHTML =
     `<p class="src">National Employment Matrix, 2024 base.</p><details class="pv-more"><summary>More</summary><p>Bureau of Labor Statistics Employment Projections. The staffing shares are national, not regional: this is the shape of the
