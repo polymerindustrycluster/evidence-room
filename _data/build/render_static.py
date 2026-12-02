@@ -255,7 +255,8 @@ def story_html(slug: str, geo: str, capture: dict) -> tuple[str, str, str]:
     scope = (claim or {}).get("scope")
     if not scope or not all(scope.get(field) for field in SCOPE_FIELDS):
         raise ValueError(f"{slug}: the key figure's claim {claim_id!r} has no complete scope")
-    alt = html.escape(capture["alt"])
+    # A description written for the story can point at its table or benchmark "below"; the hub has neither.
+    alt = html.escape(re.sub(r"\s*[^.]*\b(?:table|benchmark) below\b[^.]*\.", "", capture["alt"]).strip())
     if not alt:
         raise ValueError(f"{slug}: the first chart has no description")
     status = status_of(slug)

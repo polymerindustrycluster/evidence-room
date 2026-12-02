@@ -25,7 +25,14 @@ for (const county of COUNTIES) sel.add(new Option(`${county} County`, county));
 function paint() {
   const county = sel.value;
   const hits = CARDS.filter(card => county && covers(card.dataset.geo, county));
-  CARDS.forEach(card => card.classList.toggle("hit", hits.includes(card)));
+  CARDS.forEach(card => {
+    const hit = hits.includes(card);
+    card.classList.toggle("hit", hit);
+    // Colour and underline mark a match for the eye; this says it to a screen reader.
+    let said = card.querySelector(".covers");
+    if (!said) { said = document.createElement("span"); said.className = "pv-sr covers"; card.append(said); }
+    said.textContent = hit ? ` Covers ${county} County.` : "";
+  });
   document.body.classList.toggle("picked", Boolean(county));
   const prototypes = hits.filter(card => card.querySelector(".prototype")).length;
   const drafts = prototypes === 1 ? ", one of them a prototype" : prototypes ? `, ${prototypes} of them prototypes` : "";
