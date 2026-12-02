@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-02 — The phone chart and the outside-resident total, *laborshed*
+
+The phone chart described a matrix instead of stacked bars. The outside-resident subtotal was called the region total.
+
 ## 2026-12-02 — Coverage of the production share, *occupations*
 
 The 58.7% counts production occupations BLS lists by name. The page called it the share for every production occupation.

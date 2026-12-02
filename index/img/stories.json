@@ -10,7 +10,7 @@
     }
   },
   "laborshed": {
-    "inputs": "e16e3681ea7a69e578e0db2ee038778c1a167b478373fadb2a9d9f16ad09e777",
+    "inputs": "5a98869d3289990259b5f1e1f28ae8ae53c99cd4ac75fd4cc761348ac9d2beeb",
     "image": "0377fbbbe39d13ab00ac5d0d5a9174d9937f0a9ca175b54b13edbac92892f65c",
     "alt": "Twelve by twelve matrix of jobs by work county and home county. No county fills 70 percent of the work inside it from its own residents, and four fill under half. Whether that is low is what the benchmark below settles.",
     "figure": {

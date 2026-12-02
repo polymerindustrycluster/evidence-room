@@ -313,7 +313,12 @@ const HIDDEN_HI = Math.ceil(Math.max(...M.map(hiddenShare)) * 100);
    applies to nothing a desktop reader can see. Each rendering now states its own measure
    and its own single limitation, which is also how both stay inside the 45-word caveat
    budget: the caveat that does not apply is not spent. */
+const matrixTitle = document.getElementById("matrix-t");
+const wideMatrixTitle = matrixTitle.textContent;
 function matrixChrome(mobile) {
+  matrixTitle.textContent = mobile
+    ? "Stacked bars show each work county’s jobs by where workers live: the same county, elsewhere in PIC-12 or outside PIC-12."
+    : wideMatrixTitle;
   /* THE SECTION LEDE SWAPS TOO, BECAUSE THE PHONE DRAWS A DIFFERENT CHART.
      The lede was static HTML about rows, columns, a diagonal and an empty grid, and the
      phone renders none of those: it renders twelve three-way splits. A reader on a
@@ -1153,10 +1158,7 @@ document.getElementById("matrixtable").innerHTML = withNote(tableView("mx",
      shed" is the page's subject and arrived undefined here and defined four sections
      later. The strings stay unedited in the data files; only the rendered copy is
      glossed, the same treatment the methods box already gives them. */
-  `${D.meta.source}. LEHD is the Census Bureau’s Longitudinal Employer-Household
-   Dynamics program and LODES is the part of it that pairs the county a job sits in with
-   the county its worker lives in, which is what makes a labor shed, the area a workplace
-   draws its workers from, something you can count. ${D.meta.row} JT00 is the file’s
+  `${D.meta.source}. Census LODES pairs work and home counties to measure where employers draw workers from. ${D.meta.row} JT00 is the file’s
    all-jobs segment; “main” and “aux” are its in-state and cross-state halves.
    ${D.meta.no_industry.replace("the WAC workplace files",
      "the separate workplace-area files, which record only where a job is done")}
@@ -1205,8 +1207,7 @@ document.getElementById("exttable").innerHTML = withNote(tableView("ex",
    way keeps this figure honest under a screenshot without spending the caveat budget
    twice on one explanation. */
 document.getElementById("extsrc").innerHTML =
-  `<p class="src">${CITE} The same file for 2019 supplies the baseline. The three bars come to ${N(ext22Total)}, ${N(TAIL)} short of
-   the region total.</p>
+  `<p class="src">${CITE} The same file for 2019 supplies the baseline. The bars total ${N(ext22Total)}, ${N(TAIL)} short of jobs held by outside residents.</p>
    <details class="pv-more"><summary>More</summary><p>${D.meta.split_is_judgment}
    The two are never summed. Adjacent means a county close enough that a daily drive is plausible, distant an Ohio metro roughly two hours away.</p></details>`;
 /* "KILL CONDITION" IS AN ENGINEER'S WORD. The test is described instead of named, and
