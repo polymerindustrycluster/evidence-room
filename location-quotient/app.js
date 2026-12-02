@@ -179,10 +179,9 @@ PV.figures([
   /* "strongest of the six" was the same defect as the cold open's ranking: three of the
      six are a slice of a fourth or sit outside the cluster. The card ranks the three that
      can be ranked, and the count is counted. */
-  ["key", fx(paint.lq), "paint & coatings",
-   `strongest of the ${word(CORE.length)} industries counted here, ${LATEST}. More
-    coatings work per job here than the country has.`, {scope: "lq-paint-latest"}],
-  ["", fx(rubber.lq), "rubber products", "the industry Akron is named for", {scope: "lq-rubber-latest"}],
+  ["key", "at least " + fx(paint.lq), "paint & coatings",
+   `share of local jobs against the national share, ${LATEST}`, {scope: "lq-paint-latest"}],
+  ["", "at least " + fx(rubber.lq), "rubber products", "the industry Akron is named for", {scope: "lq-rubber-latest"}],
   ["", N(clusterJobs), "polymer cluster jobs",
    `of ${regionM} million in the region, about one job in ${oneIn(clusterJobs)}`, {scope: "lq-cluster-size", differs: true}],
   ["", Math.round(cuyShare * 100) + "%", "paint jobs in Cuyahoga",
@@ -295,7 +294,7 @@ function drawOpen() {
      wide rail holds about 78 characters at 14px and the narrow one about 40 at 13px,
      which is why the second sentence breaks in two on the phone rather than being set
      smaller. */
-  txt(svg, `Paint leads the cluster at ${fx(paint.lq)}, ${LATEST}`,
+  txt(svg, `Paint: at least ${fx(paint.lq)}, ${LATEST}`,
     {x: M ? m.l : 8, y: M ? 20 : 22, "font-size": M ? 15 : 16, "font-weight": 900,
      fill: "#fff"});
   txt(svg, M ? "Each bar is one industry: its share of" :
@@ -603,7 +602,7 @@ function trendCopy() {
      rubber products" without saying that rubber products is a slice of a line drawn on the
      same chart. */
   document.getElementById("trendtitle").textContent =
-    `Paint leads at ${fx(paint.lq)}, followed by ${PROSE[runnerUp.naics]} at ${fx(runnerUp.lq)}`;
+    `Paint reaches at least ${fx(paint.lq)}, followed by ${PROSE[runnerUp.naics]} at ${fx(runnerUp.lq)}`;
 
   /* CAVEAT BUDGET: one source line plus one limitation sentence, ~30 words in the default
      state. What used to sit here — how a row is defined, what employment covers, that the

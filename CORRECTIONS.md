@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-02 — Both reported concentrations are floors, *location-quotient*
+
+The headline treated paint’s floor as its full share. Withheld jobs make both the paint and rubber readings floors.
+
 ## 2026-12-02 — Quarterly turnover and its yearly average, *churn*
 
 The yearly average fell every quarter after its 2022 peak. Quarterly turnover did not.
