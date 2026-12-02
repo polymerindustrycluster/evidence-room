@@ -133,11 +133,7 @@ function verdict() {
   const v = document.getElementById("verdict");
   const r = selRow();
   if (!r) {
-    v.innerHTML = `<b>Across all ${B.length} metros:</b> Akron’s polymer average is
-      ${usd(AK.nominal)} a week, which buys like ${usd(AK.real)} at national prices.
-      ${flips.length} of them, Seattle and Phoenix among them, pay more than Akron
-      on paper and buy less than Akron once local prices are counted. Pick the metro you
-      are recruiting against to price the difference.`;
+    v.innerHTML = `Among the ${B.length} metros, ${flips.length} pay more than Akron before adjustment and less afterward, including Seattle and Phoenix.`;
     return;
   }
   const s1 = `<b>${full(r.name)}:</b> matching Akron’s ${usd(AK.nominal)} average
@@ -423,9 +419,9 @@ document.getElementById("slopetable").innerHTML = withNotes(tableView("sl",
    matched set but falls below the displayed job threshold. Wayne County belongs to
    the Wooster micropolitan area, outside this metropolitan price comparison.`);
 document.getElementById("slopesrc").innerHTML =
-  `Source: BLS QCEW and BEA Regional Price Parities, ${D.meta.year}; matched OMB 23-01
-   boundaries. Shown: ${B.length} disclosed metros with ${N(D.meta.big_floor)}+ jobs.
-   Ties share rank. Changes from the withdrawn 2023 edition are not trends.`;
+  `<p class="src">Source: BLS QCEW and BEA Regional Price Parities, ${D.meta.year}; matched OMB 23-01
+   boundaries.</p><details class="pv-more"><summary>More</summary><p>Shown: ${B.length} disclosed metros with ${N(D.meta.big_floor)}+ jobs.
+   Ties share rank. Changes from the withdrawn 2023 edition are not trends.</p></details>`;
 
 /* -------------------------------------------------------- 2. price strip */
 function drawStrip() { drawStripVariant(MOBILE.matches); }
@@ -704,19 +700,13 @@ document.getElementById("scattertable").innerHTML = withNotes(tableView("sc",
 /* This figure carries its own attribution: screenshotted alone it must still name where
    the two axes come from, which the subtitle above it does not do. */
 document.getElementById("scattersrc").innerHTML =
-  `Source: BLS QCEW and BEA Regional Price Parities, ${D.meta.year}. ${D.meta.not}`;
+  `<p class="src">Source: BLS QCEW and BEA Regional Price Parities, ${D.meta.year}.</p><details class="pv-more"><summary>More</summary><p>${D.meta.not}</p></details>`;
 
 /* Closer ≤90 words: one display statement of ≤2 lines, then one qualifying paragraph.
    The New York / Los Angeles / Seattle clause moved down here out of the display line,
    which was running four rendered lines at 30px. */
 document.getElementById("closersub").innerHTML =
-  `<b>Akron’s polymer wage is ${usd(AK.nominal)} a week,
-   ${AK.nominal < med(B.map(r => r.nominal)) ? "below" : "above"} the median polymer
-   metro; adjusted for local prices it is ${usd(AK.real)},
-   ${AK.real > med(B.map(r => r.real)) ? "above" : "below"} it.</b> Prices move its
-   position by ${AK.big_climb} places among ${B.length} matched metros with 2,000+
-   jobs. Both positions are above the middle in this sample. Withheld metros remain
-   unranked, and industry averages are not evidence about the same occupation.`;
+  `Akron is above the middle on both pay and purchasing power among the ${B.length} matched metros with 2,000+ jobs. Withheld metros remain unranked.`;
 
 /* --------------------------------------------------------- 0. the cold open */
 /* The hero strip: the same 56 metros ticked twice, once by the wage on the paycheck and

@@ -50,6 +50,10 @@
    "manual": 3,
    "status": "PUBLISHED"
   },
+  "key-figures": {
+   "claims": 0,
+   "manual": 0
+  },
   "laborshed": {
    "claims": 31,
    "manual": 1,

@@ -498,13 +498,9 @@ function verdict() {
     /* Says what the ratio MEANS, in the same shape as the looked-up verdict below, so a
        reader who types a metro gets the sentence they have already learnt to read.
        "4.69× the national share" alone told them nothing about which way was up. */
-    v.innerHTML = `<b>Akron</b>: ${N(akron.emp)} jobs, ${ord(M.rank_emp)} of the
-      ${M.of_disclosed} metros that disclose, and plastics fills
-      ${akron.lq.toFixed(2)}× as much of its job base as of the country&rsquo;s,
-      ${ord(M.rank_lq)} on that measure. Cleveland is
-      ${ord(cleRank)} on ${N(cle.emp)} jobs at ${cle.lq.toFixed(2)}×: more jobs, a thinner
-      slice of a bigger economy, which keeps it below the 2.0× line. Type a metro to
-      find it on the chart.`;
+    v.innerHTML = `<b>Akron</b>: ${N(akron.emp)} jobs, ${ord(M.rank_emp)} of the ${M.of_disclosed} disclosed metros;
+      ${akron.lq.toFixed(2)}× the national share, ${ord(M.rank_lq)} on concentration.
+      Cleveland: ${N(cle.emp)} jobs at ${cle.lq.toFixed(2)}× the national share.`;
     return;
   }
   const p = FOUND;
@@ -808,16 +804,12 @@ document.getElementById("statefig").textContent =
    how-to-read line spends its ink on what the number means rather than on how it is
    computed. The arithmetic is in the methodology. */
 document.getElementById("statefigsub").textContent =
-  `The 20 largest of the ${S.of_disclosed} disclosed state geographies, plastics and rubber ` +
-  `products, ${D.cross_year}. Bar length is jobs, and only jobs. The grey figure beside ` +
-  `each count is concentration, which nothing on the chart draws: it says how much of that state’s job base the ` +
-  `industry fills next to the country’s, so Ohio’s ${S.subject_lq.toFixed(2)}× is more than ` +
-  `double the national slice, and only ${S.rank_lq - 1} states fill more of their job base ` +
-  `with it than Ohio does, every one of them with fewer of these jobs.`;
+  `Bar length shows jobs. The grey figure compares the industry’s share of jobs with its national share. Only ${S.rank_lq - 1} states exceed Ohio’s ${S.subject_lq.toFixed(2)}×, all with fewer jobs.`;
 document.getElementById("statesrc").innerHTML =
-  `${D.meta.source}, ${D.cross_year}, private ownership. All ${S.of_disclosed} state
+  `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>
+   <details class="pv-more"><summary>More</summary><p class="src">All ${S.of_disclosed} state
    geographies are disclosed and none are suppressed, so this is the only complete ranking
-   on the page. The chart draws the top 20; the table below lists the top ${S.top.length}.`;
+   on the page. The chart draws the top 20; the table below lists the top ${S.top.length}.</p></details>`;
 document.getElementById("statestable").innerHTML = withNote(tableView("s",
   `Plastics and rubber products employment, top ${S.top.length} of ${S.of_disclosed} disclosed states, ${D.cross_year}`,
   /* The column head carries the anchor, so a reader scanning the table alone still knows
@@ -837,13 +829,7 @@ document.getElementById("metrofig").textContent =
   `${quad.length} of ${M.of_disclosed} disclosed metros are both large and concentrated, ` +
   `and Akron is one`;
 document.getElementById("metrofigsub").textContent =
-  `Each dot is one metro area, ${D.cross_year}. The further RIGHT, the more plastics and ` +
-  `rubber jobs it has. The further UP, the bigger a slice of its job base those jobs are ` +
-  `next to the country’s. The two dashed lines at ${N(JOBCUT)} jobs and 2.0× are round ` +
-  `numbers, picked to name a corner rather than produced by a test: ${bigN} of the ` +
-  `${M.of_disclosed} disclosed metros are past the first, ${conN} past the second, and ` +
-  `${quad.length} past both. Move either line and the count changes, which is why the ` +
-  `table below carries both columns.`;
+  `Each dot is a metro: right means more jobs (square-root scale), up means greater concentration. The dashed cutoffs are ${N(JOBCUT)} jobs and 2.0× the national share.`;
 /* EVERY PLOTTED METRO, NOT THE TOP 25. The table under the scatter held M.top, the 25
    largest, while the chart plots all 155 and the footer promises every
    number a chart is drawn from; Youngstown, 52nd, was findable by search and nowhere in
@@ -872,40 +858,23 @@ document.getElementById("metrofigsub").textContent =
   PV.tableTools("#scattertable", {placeholder: "a metro name, such as Youngstown"});
 }
 document.getElementById("scatsrc").innerHTML =
-  `${D.meta.source}, ${D.cross_year}, private ownership. ${M.of_disclosed} of
+  `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>
+   <details class="pv-more"><summary>More</summary><p class="src">${M.of_disclosed} of
    ${M.of_disclosed + M.suppressed} metro areas are disclosed; the other ${M.suppressed}
-   are withheld and appear nowhere on this chart, which is what the hatching says.`;
+   are withheld and appear nowhere on this chart, which is what the hatching says.</p></details>`;
 document.getElementById("bound").innerHTML =
-  `<b>Why this page says &ldquo;${ord(M.rank_emp)} of ${M.of_disclosed} disclosed&rdquo; and not
-   &ldquo;${ord(M.rank_emp)} nationally&rdquo;.</b>
-   ${M.suppressed} metros withhold their employment, including
-   ${M.could_displace.slice(0, 4).map(x => shortName(x.name)).join(", ")}; BLS will not
-   say how many jobs any of them has. Establishment counts cannot stand in: a withheld metro
-   with forty large plants beats Akron on jobs while running fewer sites. So the claim stays
-   narrow: ${ord(M.rank_emp)} among the ${M.of_disclosed} that disclose.`;
+  `${M.suppressed} metros withhold their employment, including ${M.could_displace.slice(0, 4).map(x => shortName(x.name)).join(", ")}. Establishment counts cannot stand in: a withheld metro with forty large plants beats Akron on jobs while running fewer sites.`;
 
 document.getElementById("vislede").innerHTML =
-  `The bureau withholds any figure that could identify an employer. For plastics and rubber
-   that removes ${M.suppressed} of ${M.of_disclosed + M.suppressed} metro areas and
-   ${N(V.county.suppressed)} of ${N(V.county.disclosed + V.county.suppressed)} county areas,
-   including some of the largest. The ${V.metro.disclosed} metros still visible hold
-   ${N(V.metro.disclosed_emp)} jobs, <b>${pctf(metroShare, 1)} of the
-   ${N(V.state.disclosed_emp)}</b> the states add up to. The rest sits in withheld cells and
-   outside metro areas altogether. Northeast Ohio is on the visible side of that line: all
-   ${FP.words} ${FP.label} counties publish a ${D.cross_year} figure, and together they hold
-   ${N(picEmp)} plastics and rubber jobs, ${pctf(picShare, 1)} of Ohio&rsquo;s
-   ${N(S.subject_emp)}. That is a county total. Counties and metro areas are separate BLS
-   geographies whose figures do not sum into one another, so it is not the Cleveland and
-   Akron numbers added together.`;
+  `The ${V.metro.disclosed} disclosed metros hold ${N(V.metro.disclosed_emp)} jobs, ${pctf(metroShare, 1)} of the ${N(V.state.disclosed_emp)} the states add up to. The rest sits in withheld cells and outside metro areas altogether.`;
 document.getElementById("visfigsub").textContent =
-  `Areas disclosed and areas withheld, by geography level, NAICS 326, ${D.cross_year}. ` +
-  `Solid is disclosed; hatching is withheld. Each bar is the share of areas at that ` +
-  `level, not a share of jobs.`;
+  `Each bar counts areas. Solid is disclosed; hatching is withheld.`;
 document.getElementById("vissrc").innerHTML =
-  `${D.meta.source}, ${D.cross_year}. The withheld areas are not empty:
+  `<p class="src">${D.meta.source}, ${D.cross_year}.</p>
+   <details class="pv-more"><summary>More</summary><p class="src">The withheld areas are not empty:
    ${N(V.metro.suppressed_estabs)} establishments sit in withheld metro cells and
    ${N(V.county.suppressed_estabs)} in withheld county cells, so a withheld cell is never
-   a zero. Every ${FP.label} county is on the disclosed side of this chart.`;
+   a zero. Every ${FP.label} county is on the disclosed side of this chart.</p></details>`;
 document.getElementById("vistable").innerHTML = tableView("v",
   `Disclosure by geography level, NAICS 326, ${D.cross_year}`,
   ["Level", "Disclosed", "Withheld", "Share visible", "Establishments withheld"],
@@ -916,32 +885,18 @@ document.getElementById("vistable").innerHTML = tableView("v",
 document.getElementById("trendtitle").textContent =
   `Akron against the biggest disclosed metros, ${YRS[0]}–${YRS.at(-1)}`;
 document.getElementById("trendlede").innerHTML =
-  `Los Angeles is the largest metro the bureau discloses, and it has shed
-   <b>${N(laDrop)} plastics and rubber jobs since ${YRS[0]}</b>, a ${laPct.toFixed(1)}%
-   fall. Akron&rsquo;s line barely moves: every year of the decade sits within
-   <b>${N(akSwing)} jobs</b> of where it started, and ${YRS.at(-1)} is the lowest of them at
-   ${N(last(tAkron))}. Over the same years ${grew} of the ${TR.length} metros that qualified
-   for this comparison gained jobs, so the slide belongs to Los Angeles rather than to the
-   industry. The chart draws ${1 + peers.length} of those ${TR.length}: Akron and the eight
-   largest of the rest. All ${TR.length} are listed in the second table under it.`;
+  `Los Angeles, the largest disclosed metro, shed <b>${N(laDrop)} plastics and rubber jobs</b> since ${YRS[0]}, a ${laPct.toFixed(1)}% fall. Akron stayed within ${N(akSwing)} jobs of its starting point, reaching its low of ${N(last(tAkron))} in ${YRS.at(-1)}. Of the ${TR.length} qualifying metros, ${grew} gained jobs.`;
 document.getElementById("trendfig").textContent =
-  `Los Angeles gave up ${N(laDrop)} jobs. Akron stayed within ${N(akSwing)} of where it started.`;
+  `Los Angeles lost jobs while Akron stayed close to flat`;
 document.getElementById("trendfigsub").textContent =
-  `Plastics and rubber jobs by year. Nine lines: Akron in orange, the metro you pick in ` +
-  `dark teal, and the seven other metros you can pick left in grey. Cleveland has no line, ` +
-  `for the reason marked beside its ${D.cross_year} point.`;
+  `Akron is orange, your comparison metro dark teal. Lines bridge withheld years.`;
 document.getElementById("trendsrc").innerHTML =
-  `BLS QCEW, NAICS 326, ${YRS[0]}&ndash;${YRS.at(-1)}. These ${TR.length} metros finished
-   in the ${D.cross_year} top 30 and disclose at least eight years. Cleveland&rsquo;s
-   ${D.cross_year} point uses an expanded boundary; its disclosed 2015&ndash;2023 history
-   is separate. Unchanged metro codes do not prove unchanged boundaries.`;
+  `<p class="src">BLS QCEW, NAICS 326, ${YRS[0]}&ndash;${YRS.at(-1)}. Cleveland&rsquo;s ${D.cross_year} point uses an expanded boundary; its disclosed 2015&ndash;2023 history is separate.</p>
+   <details class="pv-more"><summary>More</summary><p class="src">These ${TR.length} metros finished
+   in the ${D.cross_year} top 30 and disclose at least eight years.  Unchanged metro codes do not prove unchanged boundaries.</p></details>`;
 
 document.getElementById("closersub").innerHTML =
-  `Ohio&rsquo;s first place is complete and quotable in <b>NAICS 326, private ownership,
-   ${D.cross_year}</b>, and that clause travels with it. The metro sentence is smaller and
-   still worth saying: <b>Cleveland ${ord(cleRank)} and Akron ${ord(M.rank_emp)} among the
-   ${M.of_disclosed} metros that disclose</b>, with ${M.suppressed} withheld and unranked.
-   Said that way, it holds.`;
+  `Cleveland ranks ${ord(cleRank)} and Akron ${ord(M.rank_emp)} among the ${M.of_disclosed} metros that disclose.`;
 
 /* --------------------------------------------------------------------- assemble */
 function drawAll() { drawStates(); drawScatter(); drawVis(); drawTrend(); }
@@ -1003,8 +958,7 @@ await PV.methodology({
      metros that run more establishments than Akron&rsquo;s ${N(M.subject_estabs)}. That bound
      was wrong: establishment counts do not bound employment, so the page states the rank
      among the ${M.of_disclosed} metros that disclose and nothing wider.
-     <br><b>Correction, October 4, 2026:</b> this note defined concentration as a share of
-     private jobs over a share of private jobs nationwide. The published figures divide
+     <br>The published figures divide
      private industry jobs by all jobs, public and private, as the definition above now
      says; no figure changed. It also said the wider fourteen-county definition adds
      Crawford, Huron, Richland and Tuscarawas and stopped there; that definition also leaves

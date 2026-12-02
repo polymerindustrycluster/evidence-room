@@ -94,24 +94,20 @@ const standLine = t => `${t.dimension === "Job quality" ? "the median county-ind
   : t.dimension === "Capital" ? "federal contracting" : t.dimension.toLowerCase()}
   at the ${t.standing.rank_words}`;
 document.getElementById("stand").innerHTML =
-  `Private plastics and rubber products manufacturing lost ${N(E.groups[0].series.find(r => r.year === 2022).jobs - E.groups[0].series.at(-1).jobs)} jobs
-   across the Polymer Industry Cluster&rsquo;s (PIC) twelve counties between 2022 and 2025.
-   Its annual-average workplace count barely changed. Plastics and rubber lost jobs nationally too.`;
+  `Private plastics and rubber manufacturers lost ${N(E.groups[0].series.find(r => r.year === 2022).jobs - E.groups[0].series.at(-1).jobs)} jobs across twelve Northeast Ohio counties from 2022 to 2025. Workplace counts barely changed.`;
 
 /* Each hero figure carries its industry, time window and annual-average unit. */
 const withheld = D.register.possible_cells - D.register.disclosed.at(-1).cells;
 const employment = E.groups[0], endpoint = employment.series.at(-1);
 const signedPct = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%";
 PV.figures([
-  ["key", N(endpoint.jobs), "plastics-and-rubber jobs", "Private ownership, PIC-12; annual average, 2025."],
-  ["", N(endpoint.establishments), "establishments", "Annual average, 2025; roughly as many as in 2022."],
-  ["", signedPct(employment.windows[0].jobs_pct), "jobs since 2022", "Establishments: " + signedPct(employment.windows[0].establishments_pct) + " over the same period."],
+  ["", N(endpoint.jobs), "plastics-and-rubber jobs", "2025 annual average."],
+  ["", N(endpoint.establishments), "establishments", "2025 annual average."],
+  ["key", `−${Math.abs(employment.windows[0].jobs_pct).toFixed(1)}%`, "private plastics and rubber jobs", "", {scope: "workplaces-recent-contrast"}],
 ]);
 
 document.getElementById("workplaceslede").textContent =
-  `The twelve counties counted ${N(employment.series.find(r => r.year === 2022).jobs)} jobs and ${N(employment.series.find(r => r.year === 2022).establishments)} establishments in 2022.
-   By 2025, the counts were ${N(endpoint.jobs)} and ${N(endpoint.establishments)}.
-   All twelve county employment figures are disclosed in every year shown.`;
+  `From 2022 to 2025, jobs fell ${Math.abs(employment.windows[0].jobs_pct).toFixed(1)} percent and establishments rose ${employment.windows[0].establishments_pct.toFixed(1)} percent.`;
 const decade = employment.windows.find(r => r.start === 2015);
 const prePandemic = employment.windows.find(r => r.start === 2019);
 const latestWindow = employment.windows.find(r => r.start === 2024);
@@ -127,13 +123,15 @@ document.getElementById("workplaceswindows").textContent =
    In the final year alone, jobs fell ${Math.abs(latestWindow.jobs_pct).toFixed(1)}% and establishments fell ${Math.abs(latestWindow.establishments_pct).toFixed(1)}%.
    Roughly stable workplaces describes 2022–2025, not a continuous rise or the full decade.`;
 document.getElementById("workplacescompare").textContent =
-  `From 2022 to 2025, plastics-and-rubber jobs fell ${Math.abs(E.groups[1].windows[0].jobs_pct).toFixed(1)}% across Ohio and ${Math.abs(E.groups[2].windows[0].jobs_pct).toFixed(1)}% nationally.
-   PIC-12 establishment growth of ${employment.windows[0].establishments_pct.toFixed(1)}% trailed Ohio’s ${E.groups[1].windows[0].establishments_pct.toFixed(1)}% and the national industry’s ${E.groups[2].windows[0].establishments_pct.toFixed(1)}%.
+  `From 2022 to 2025, plastics-and-rubber jobs fell ${Math.abs(E.groups[1].windows[0].jobs_pct).toFixed(1)}% across Ohio and ${Math.abs(E.groups[2].windows[0].jobs_pct).toFixed(1)}% nationally.`;
+document.getElementById("workplacescomparemore").textContent =
+  `PIC-12 establishment growth of ${employment.windows[0].establishments_pct.toFixed(1)}% trailed Ohio’s ${E.groups[1].windows[0].establishments_pct.toFixed(1)}% and the national industry’s ${E.groups[2].windows[0].establishments_pct.toFixed(1)}%.
    PIC-12’s decline was also steeper than the declines in Indiana, Kentucky, Michigan and Pennsylvania; West Virginia added jobs. Across all PIC-12 manufacturing, jobs fell ${Math.abs(E.groups.at(-1).windows[0].jobs_pct).toFixed(1)}%.`;
 const summit = E.counties.find(r => r.name === "Summit");
 document.getElementById("workplacescounty").textContent =
-  `Summit County went from ${N(summit.jobs_2022)} to ${N(summit.jobs_2025)} jobs, a decline of ${N(-summit.jobs_change)}, while establishments rose from ${N(summit.establishments_2022)} to ${N(summit.establishments_2025)}.
-   ${cap1(WORDS[E.counties.filter(r => r.jobs_change < 0).length])} of the twelve counties lost jobs; four gained.
+  `Summit lost ${N(-summit.jobs_change)} plastics-and-rubber jobs while establishments rose from ${N(summit.establishments_2022)} to ${N(summit.establishments_2025)}.`;
+document.getElementById("workplacescountymore").textContent =
+  `${cap1(WORDS[E.counties.filter(r => r.jobs_change < 0).length])} of the twelve counties lost jobs; four gained.
    Counties with growing establishment counts added ${N(E.counties.reduce((s, r) => s + Math.max(0, r.establishments_change), 0))} in total; counties with shrinking counts lost ${N(-E.counties.reduce((s, r) => s + Math.min(0, r.establishments_change), 0))}, leaving a net increase of ${N(E.counties.reduce((s, r) => s + r.establishments_change, 0))}.
    These sum changes in county totals, not firm openings and closures; offsetting changes within a county remain invisible.`;
 document.getElementById("workplacestable").innerHTML = tableView(
@@ -302,8 +300,7 @@ function drawStandMobile() {
 
 const SS = D.standing_summary;
 document.getElementById("standlede").innerHTML =
-  `The axis is a position, not a value: each measure&rsquo;s own published years, its
-   lowest year at the left and its highest at the right.`;
+  `On county-industry figures published every year, three-industry jobs hit an eleven-year low. The median county-industry wage ratio peaked below national parity.`;
 
 document.getElementById("standtable").innerHTML = tableView("stand",
   "Each measure in its latest year, against the lowest and highest years of its own published run",
@@ -314,18 +311,14 @@ document.getElementById("standtable").innerHTML = tableView("stand",
     sPoint(t.standing, "high"), cap1(t.standing.rank_words), t.standing.merit_short]));
 
 document.getElementById("standsrc").innerHTML =
-  `For ${WORDS[SS.with_merit.length]} of the five the right-hand end is the better one for
+  `<p class="src">For ${WORDS[SS.with_merit.length]} of the five the right-hand end is the better one for
    the region; the fifth, ${SS.without_merit.join(" and ").toLowerCase()}, has no better
-   end and is drawn grey. Each rail is one measure on one basis, recomputed from the shipped data of the page it
+   end and is drawn grey.</p><details class="pv-more"><summary>More</summary><p class="src">Each rail is one measure on one basis, recomputed from the shipped data of the page it
    links to: ${STAND.map(t => `${t.dimension.toLowerCase()}, ${t.standing.basis.replace(/\.\s*$/, "")}`)
      .join("; ")}. The dot is placed by VALUE and the rank counts YEARS, so a measure can
    sit near the middle of its rail and still be fourth from the bottom when the years
-   above it are bunched together.`;
+   above it are bunched together.</p></details>`;
 
-document.getElementById("standnote").innerHTML =
-  `<b>A range is not a grade.</b> ${SS.not_a_grade} ${SS.not_a_score} Nobody had to choose
-   this reference, which is the whole reason it is the one used: a peer region would need
-   a peer set somebody picked, and a goal line would need a goal nobody has set.`;
 
 /* ------------------------------------------------------------------- the movement chart
 
@@ -489,12 +482,12 @@ document.getElementById("movetable").innerHTML = tableView("move",
     `${t.band.typicals.toFixed(2)} times its usual move`]));
 
 document.getElementById("movesrc").innerHTML =
-  `Recomputed from the published data of six pages in the Evidence Room, PIC&rsquo;s public
-   data archive; employment, wage and contracting figures cover the ${FP.words} Northeast
+  `<p class="src">Recomputed from the published data of six pages in the Evidence Room, PIC&rsquo;s public
+   data archive.</p><details class="pv-more"><summary>More</summary><p>Employment, wage and contracting figures cover the ${FP.words} Northeast
    Ohio counties. What a measure usually moves is the middle of all its year-to-year
    changes, direction ignored, over every earlier pair of years in its own series. That
    describes movement between published years, not the size of a future revision, which
-   nobody has measured for any of these five.`;
+   nobody has measured for any of these five.</p></details>`;
 
 /* ---------------------------------------------------------------------------- tiles */
 const drivers = t => t.drivers.map(d => `<li><span class="d-lab">${d.label}</span>
@@ -513,7 +506,7 @@ document.getElementById("tiles").innerHTML = T.map(t => `
       <p class="t-dim">${t.dimension}</p>
       <p class="t-q">${t.question}</p>
       ${valueBlock(t)}
-      <p class="t-move" style="color:${dirColor(t)}">${t.direction.short_move}
+      <p class="t-move">${t.direction.short_move}
         <span>${t.direction.of}</span></p>
       <span class="t-pill ${t.band.verdict}">${verdictShort(t)}</span>
     </div>
@@ -546,16 +539,10 @@ const R = D.measured_revisions;
 document.getElementById("statgrid").innerHTML = `
   <div class="statv"><div class="n">${R.median_pct.toFixed(2)}%</div>
     <div class="k">middle revision, price indexes</div>
-    <div class="d">Across ${R.n_periods} reference months of archived earlier releases for
-      ${WORDS[R.series.length]} producer-price series, which track the prices factories
-      charge, the middle revision moved the published level by
-      ${R.median_pct.toFixed(2)} percent of it and the largest by
-      ${R.max_pct.toFixed(2)} percent.</div></div>
+    </div>
   <div class="statv flag"><div class="n">0</div>
     <div class="k">series here with a measured revision</div>
-    <div class="d">Nobody has collected the earlier releases of the employment, degree or
-      contracting series on this page, so how far a fresh figure will move once it is
-      restated is not known. Treat a one-year move in any tile as provisional.</div></div>`;
+    </div>`;
 
 /* -------------------------------------------------------------- what would change these */
 document.getElementById("changes").innerHTML = T.map(t =>
@@ -563,8 +550,7 @@ document.getElementById("changes").innerHTML = T.map(t =>
 
 const HS = D.human_scale;
 document.getElementById("scalesub").innerHTML =
-  `Two of these are easier to picture than to read. The ${N(HS.jobs_lost)} jobs lost
-   between the two years are close to the whole disclosed plastics-and-rubber payroll of
+  `The ${N(HS.jobs_lost)} jobs lost across the three industries on the fixed county-industry set from 2024 to 2025 are close to the whole disclosed plastics-and-rubber payroll of
    ${HS.nearest_county} County, ${N(HS.nearest_county_emp)} jobs. The
    $${(HS.largest_award / 1e6).toFixed(1)} million award to ${HS.largest_award_name} is the
    largest of the ${WORDS[D.federal_awards.leads.length]}, which average
@@ -584,14 +570,7 @@ document.getElementById("closerline").textContent =
   `${cap.value.replace("M", " million")} in signed awards this page does not follow ` +
   `to the ground.`;
 document.getElementById("closersub").innerHTML =
-  `That is the reading on ${WORDS[T.length]} measures, none of which has a target set for
-   it. Against their own published years, ${[scale, talent, pay, cap].map(standLine)
-     .join(", ")}, and paint concentration has no better end to be read against at all. The five
-   are not added into a score, because that needs weights nobody has set. ${withheld} of
-   the ${D.register.possible_cells} county employment figures behind the first one are
-   withheld rather than small, and the degree figure is the one to watch and the one to
-   trust least: it is ${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years behind
-   everything else here.`;
+  `The measures have no combined score.`;
 
 document.getElementById("lagsub").textContent =
   `${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years`;
@@ -633,8 +612,7 @@ const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
       `completions are three named universities, and the openings ` +
       `estimate printed beside them is a state projection for an eighteen-county region; ` +
       `they are shown side by side and never divided into one another. ` +
-      `Corrected 4 October 2026: this note said the wider definition adds those four ` +
-      `counties and stopped there. It now names the two it leaves out.`;
+      `It now names the two counties the wider definition leaves out.`;
     h.parentNode.appendChild(p);
   }
 }

@@ -55,22 +55,23 @@ const budgetCase = (defect, expect, change, {exempt, args = []} = {}) => ({
   inject: s => JSON.stringify(change(JSON.parse(s))),
 });
 const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
-/* The fixture page is one screen long, so the gate compares a ceiling with the 7-screen target;
+/* The fixture page is one screen long, so the gate compares a ceiling with the 10-screen target;
    the recorded raise keeps the case about the allowance, not about an unrecorded raise. */
 const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
-  raises: [{page: "budget-story", measure: "screens", from: 7, to, decision: "2026-12-01"}]});
+  raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
 const CASES = [
   budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
     budgetInsert("<p>" + "word ".repeat(300) + "</p>")),
+  /* Two of each: a page one under its target may add one size or colour and still pass. */
   budgetPage("new type size", /FAIL  type_sizes .* exceeds ceiling/,
-    budgetInsert('<p style="font-size:31.37px">More</p>')),
+    budgetInsert('<p style="font-size:31.37px">More</p><p style="font-size:33.41px">More</p>')),
   budgetPage("new text colour", /FAIL  text_colours .* exceeds ceiling/,
-    budgetInsert('<p style="color:rgb(1,2,3)">More</p>')),
+    budgetInsert('<p style="color:rgb(1,2,3)">More</p><p style="color:rgb(3,2,1)">More</p>')),
   budgetPage("a longer standfirst", /FAIL  standfirst_words .* exceeds ceiling/,
     budgetInsert('<div class="hero"><p class="stand">' + "word ".repeat(100) + "</p></div>")),
   budgetPage("extra scroll height", /FAIL  screens .* exceeds ceiling/,
-    budgetInsert('<div style="height:1500px"></div>')),
+    budgetInsert('<div style="height:5000px"></div>')),  // six screens: past the target from any page under it
   budgetPage("300 more words in a closed fold", /FAIL  words_total .* exceeds ceiling/,
     budgetInsert("<details><summary></summary><p>" + "word ".repeat(300) + "</p></details>")),
   budgetPage("a bundle with no main", /FAIL  no <main>/, () => "<!doctype html><p>Evidence</p>"),
@@ -88,11 +89,11 @@ const CASES = [
   budgetCase("a ceiling raised with a dated decision", /Measured 1\/1 page folders; page budgets pass/,
     d => ({...d, ceilings: {words_total: 5}, html: d.html.replace("Folded text", "More folded text"),
       raises: [{page: "budget-story", measure: "words_total", from: 4, to: 5, decision: "2026-12-01"}]}), {exempt: true}),
-  budgetCase("a page three tenths of a screen under its ceiling", /screens can tighten from 7\.3 to 7;/,
-    d => ({...d, ...screensCeiling(7.3)})),
+  budgetCase("a page three tenths of a screen under its ceiling", /screens can tighten from 10\.3 to 10;/,
+    d => ({...d, ...screensCeiling(10.3)})),
   budgetCase("a page a tenth of a screen under its ceiling, as the CI image lays one out",
     /Measured 1\/1 page folders; page budgets pass/,
-    d => ({...d, ...screensCeiling(7.1)}), {exempt: true}),
+    d => ({...d, ...screensCeiling(10.1)}), {exempt: true}),
   budgetCase("a page folder with no bundle", /FAIL  no bundle/, d => ({...d, html: ""})),
   budgetCase("Git cannot resolve origin/main", /NOT_INSPECTED origin\/main:_data\/budget.json/,
     d => ({...d, ref: "refs/remotes/origin/other"})),
@@ -170,8 +171,7 @@ const CASES = [
    expect: /hub card says PUBLISHED, the page declares PROTOTYPE/,
    defect: "a prototype's hub card shown without its status, beside the published articles " +
            "(the gallery before 2026-09-29)",
-   inject: s => s.replace('<span class="pill geo">PIC-12+2</span><span class="pill proto">Prototype</span>',
-                          '<span class="pill geo">PIC-12+2</span>')},
+   inject: s => s.replace(/(data-slug="chain"[^>]*>[\s\S]*?) · <span class="prototype">Prototype<\/span>/, "$1")},
 
   {gate: "breaksif", page: "peers", file: "peers/claims.json", args: ["peers"],
    expect: /hero claim oh-rank-1 has no breaks_if/,
@@ -227,13 +227,11 @@ const CASES = [
            "same file carries a USAspending check read on 1 September 2026 (PR #46 review)",
    inject: s => s.replace('  "as_of": "2026-09-01",\n', "")},
 
-  {gate: "consistency", page: "index", file: "index/app.js",
+  {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[neo14-name\] index/,
-   defect: "NEO-14 naming the chain register's PIC-12+2 counties, the vault's set's name on " +
-           "a different set (the hub's definitions before 2026-10-04)",
-   inject: s => s.replace("<b>PIC-12+2</b> is the\n      fourteen-county CODEBOOK area",
-                          "<b>NEO-14</b> is the\n      fourteen-county CODEBOOK area")},
+   defect: "NEO-14 naming the chain register's PIC-12+2 counties",
+   inject: s => s.replace("PIC-12+2 · Aug 2026", "NEO-14 includes Columbiana and Tuscarawas · Aug 2026")},
 
   {gate: "style", page: "peers", args: ["peers"],
    defect: "a bare acronym on first reference: AP's define-on-first-reference law, the " +
@@ -452,8 +450,8 @@ const CASES = [
 
   {gate: "style", page: "index", args: ["index"], expect: /href-raw-markdown: \.\.\/CORRECTIONS\.md/,
    defect: "the front page's correction-log link opening raw Markdown source (until 2026-10-04)",
-   inject: s => s.replace('href="../corrections/">correction log',
-                          'href="../CORRECTIONS.md">correction log')},
+   inject: s => s.replace('href="../corrections/">Corrections log',
+                          'href="../CORRECTIONS.md">Corrections log')},
 
   {gate: "style", page: "wages", args: ["wages"], expect: /correction-above-headline/,
    defect: "a dated correction note between the byline and the headline figure, so a reader " +
@@ -496,8 +494,7 @@ const CASES = [
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /withdrawn:still running/,
    defect: "a fiscal year called \"still running\" on a snapshot taken before it ended, false " +
            "from 30 September 2026 with every number on the page unchanged",
-   inject: s => s.replace(/Fiscal 2026 had not closed when the data were retrieved, so its total is\s+partial\./,
-                          "Fiscal 2026 is still running.")},
+   inject: s => s.replace(/Including partial FY2026 gives/, "Fiscal 2026 is still running. Including it gives")},
 
   {gate: "provenance", page: "cost-scissors", args: ["cost-scissors"],
    defect: "a page crediting a federal source it has never read",
@@ -566,8 +563,8 @@ const CASES = [
            "(41 institutions printed as '41 recorded polymer awards', 2026-09-28)",
    /* Dropping "headcount" from beside churn's 17,725 reproduces the atlas shape: a true
       number, now missing the word it counts. */
-   inject: s => s.replace("the headcount fell by 719, to 17,725.",
-                          "the total fell by 719, to 17,725.")},
+   inject: s => s.replace("The headcount fell by 719, to 17,725.",
+                          "The total fell by 719, to 17,725.")},
 
   {gate: "nouns", page: "atlas", prepare: ["tools/pagetext.mjs", "atlas"],
    command: "python3", args: ["_data/build/verify_nouns.py", "atlas"],
@@ -661,10 +658,11 @@ const CASES = [
    defect: "a 404 page whose story-list link points at nothing",
    inject: s => s.replace("/evidence-room/index/#alltitle", "/evidence-room/index/#stories")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /contrast 5 under AA/,  /* byline, its name, the made-and-checked toggle row (3) */
-   defect: "the hero byline at #9CC4CA, 3.62:1 on the teal hero (ER-11)",
-   inject: s => s.replace("line-height:1.5;color:#C0DBE1;letter-spacing:.02em}",
-                          "line-height:1.5;color:#9CC4CA;letter-spacing:.02em}")},
+  /* Re-anchored December 2026: the hero went white, so the defect is a pale byline on white,
+     on a story page (the hub's restyle is separate). Six elements of the byline row fail. */
+  {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast 6 under AA: p\.byline/,
+   defect: "the hero byline at #9CC4CA, 3.62:1 on the teal hero (ER-11); 1.88:1 on today's white one",
+   inject: s => s.replace("line-height:1.5;color:var(--muted)}", "line-height:1.5;color:#9CC4CA}")},
 
   /* From the Codex review of PR #44 (4 October 2026). */
   {gate: "access", page: "funding-map", args: ["funding-map"], expect: /390: chart #viz takes \d+ Tab stops/,
@@ -706,9 +704,11 @@ const CASES = [
    inject: s => s.replace('if (t.classList.contains("pv-tick") || saidAlready(t.textContent, said)) t.setAttribute',
                           'if (true) t.setAttribute')},
 
-  {gate: "access", page: "atlas", args: ["atlas"],
+  /* Re-anchored December 2026: a fold now follows atlas's map, so the old code lands on its
+     summary there. Chain's map is still followed by another chart's bypass. */
+  {gate: "access", page: "chain", args: ["chain"],
    expect: /"Skip the chart" before #map lands on another chart's "Skip the chart"/,
-   defect: "atlas's map bypass landing on the next chart's bypass rather than the map's directory",
+   defect: "a map's bypass landing on the next chart's bypass rather than the map's directory (atlas, until 1 November 2026)",
    inject: s => s.replace("if (own) { own.focus(); return; }", "")
                  .replace('!n.classList.contains("pv-skipchart") &&', "")},
 
@@ -746,18 +746,24 @@ const CASES = [
 
   {gate: "style", page: "churn", args: ["churn"], expect: /withdrawn:today:.*28 today/,
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
-   inject: s => s.replace("about 28 in the year to the third quarter of 2025.", "about 28 today.")},
+   inject: s => s.replace("about 28 in the year to 2025Q3.", "about 28 today.")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /eyebrow[^,]* 4\.12:1/,
-   defect: "the brand lime eyebrow on the teal hero at 4.12:1, exempt from the check until 5 October 2026",
-   inject: s => s.replace(".hero .eyebrow{color:#C6DE5D}", ".hero .eyebrow{color:#B8D637}")},
+  /* Re-anchored December 2026 (white hero, sentence-case question line in --muted). */
+  {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /eyebrow[^,]* 3\.06:1/,
+   defect: "the question line under AA (the brand lime on the teal hero at 4.12:1, exempt until 5 October 2026; here a pale grey on white)",
+   inject: s => s.replace(".eyebrow{margin:0 0 8px;font-size:var(--fs-4);font-weight:700;color:var(--muted)}",
+                          ".eyebrow{margin:0 0 8px;font-size:var(--fs-4);font-weight:700;color:#8E9591}")},
 
   /* Moved from funding-map to cluster-health in the W4 content PR: funding-map's eyebrow became
      a short kicker that ends before the glow, so the injection no longer reached it there. */
   {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast-rendered[^:]*: p\.eyebrow/,
    defect: "the hero's radial glow under the eyebrow, 4.35:1 at 1440 (funding-map's, then cluster-health's), " +
            "which the ancestor-colour walk passed because a pseudo-element is not an ancestor (PR #48)",
-   inject: s => s.replace(".hero::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 84px,#000 150px);\n  mask-image:linear-gradient(to bottom,transparent 0,transparent 84px,#000 150px)}", "")},
+   /* The glow left with the teal hero in December 2026; the injection puts one back under the
+      question line, which only the rendered-pixel check can see. */
+   inject: s => s.replace(".hero{color:var(--text);padding:44px 0 0;position:relative}",
+     '.hero{color:var(--text);padding:44px 0 0;position:relative}\n.hero::before{content:"";position:absolute;inset:0;' +
+     'pointer-events:none;background:radial-gradient(900px 450px at 16% -12%,rgba(26,138,158,.5),transparent 64%)}')},
 
   {gate: "provenance", page: "accountability", args: ["accountability"], expect: /UNCREDITED/,
    defect: "a page printing signed-award figures while crediting only the USAspending contract " +
@@ -870,28 +876,54 @@ const CASES = [
            "while the closed-disclosure pass stayed clean (394px at 360 and 390, PR #54)",
    inject: s => s.replace(".pv-jobcounts-scroll{overflow-x:auto;max-width:100%}", "")},
 
-  /* W4 content (7 October 2026): the short card kicker as the one source, and the
-     "If you run a plant here" box bound to the claims it names. */
-  {gate: "consistency", page: "index", file: "index/index.html",
+  {gate: "consistency", page: "key-figures", file: "key-figures/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[kicker\] index:peers\s+card kicker .* is 45 characters, over 40/,
-   defect: "a hub card kicker grown past the 40 characters a short question gets",
-   inject: s => s.replace('<p class="kick"><span aria-hidden="true">Where does Ohio rank?</span></p>',
-                          '<p class="kick"><span aria-hidden="true">Where does Ohio rank among states and metros?</span></p>')},
+   expect: /\[kicker\] key-figures:peers\s+Question .* is 45 characters, over 40/,
+   defect: "a numbers Question grown past the 40 characters a short question gets",
+   inject: s => s.replace("Where does Ohio rank?", "Where does Ohio rank among states and metros?")},
 
-  /* 1 November 2026: the kicker repeats the card's <h4>, so it is hidden from screen readers. */
   {gate: "disclosure", page: "index", args: ["index"],
-   expect: /card peers: its kicker "Where does Ohio rank\?" is read aloud/,
-   defect: "a hub card whose short question a screen reader hears before the same question in its heading",
-   inject: s => s.replace('<p class="kick"><span aria-hidden="true">Where does Ohio rank?</span></p>',
-                          '<p class="kick">Where does Ohio rank?</p>')},
+   expect: /card laborshed: its heading .* is read aloud twice/,
+   defect: "a hub card whose heading is repeated aloud in the same link",
+   inject: s => s.replace(/(data-slug="laborshed"[^>]*>[\s\S]*?)(<h3>(.*?)<\/h3>)/,
+                          '$1<p class="hub-scope">$3</p>$2')},
+
+  {gate: "consistency", page: "key-figures", file: "key-figures/index.html",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[kicker\] federal-money\s+kicker reads .* the Key figures page asks 'Where does federal money go\?'/,
+   defect: "a numbers Question drifting from the story's eyebrow",
+   inject: s => s.replace("How big is the Tech Hub award?", "Where does federal money go?")},
+
+  {gate: "verify", page: "index", args: ["index"], expect: /nojs:19 of 20 expected hub entries render/,
+   defect: "a hub card that exists only when JavaScript writes it",
+   inject: s => s.replace(/<a class="card"[^>]*data-slug="laborshed"[\s\S]*?<\/a>/, card =>
+     `<script>document.currentScript.insertAdjacentHTML("beforebegin", ${JSON.stringify(card)});</script>`)},
+
+  {gate: "coldopen", page: "index", args: ["index"], expect: /FAIL  lead picture @\d+px on phone/,
+   defect: "the hub lead picture starts below the first phone screen",
+   inject: s => s.replace("</head>", "<style>@media (max-width: 390px){.hub-lead{margin-top:900px}}</style></head>")},
+
+  {gate: "coldopen", page: "key-figures", args: ["key-figures"], expect: /FAIL  first data row @\d+px on desktop/,
+   defect: "the Key figures page starts its evidence below the first screen",
+   inject: s => s.replace("</head>", "<style>.numbers-table{margin-top:1000px}</style></head>")},
 
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[kicker\] index:federal-money\s+Start with a question link reads 'Where does federal money go\?'/,
-   defect: "a Start with a question link drifting from its story's card kicker (federal money's link before W4)",
-   inject: s => s.replace('<a href="../federal-money/">How big is the Tech Hub award?</a>',
-                          '<a href="../federal-money/">Where does federal money go?</a>')},
+   expect: /\[static\] index\s+the static cards region is stale/,
+   defect: "a hand-edited card headline differs from the story",
+   inject: s => s.replace("<h3>No county holds this labor market alone.", "<h3>One county holds this labor market alone.")},
+
+  {gate: "consistency", page: "chain", file: "chain/app.js",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[static\] chain\s+no marked key figure in the story/,
+   defect: "a story's key figure lost its key marker",
+   inject: s => s.replace('["key", feedstock,', '["", feedstock,')},
+
+  {gate: "consistency", page: "peers", file: "peers/data/peers.json",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[static\] peers\s+chart or key figure inputs changed/,
+   defect: "a chart data input changed without a new picture",
+   inject: s => s.replace(/("subject_emp"\s*:\s*)54846/, (_, prefix) => prefix + "50000")},
 
   {gate: "consistency", page: "peers", file: "peers/claims.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -911,8 +943,9 @@ const CASES = [
    defect: "a scope chip dating its figure to a year its claim never states",
    inject: s => s.replace('"period": "2024 annual avg"', '"period": "2023 annual avg"')},
 
-  {gate: "disclosure", page: "cluster-health", file: "cluster-health/claims.json", args: ["cluster-health"],
-   expect: /claim workplaces-recent-contrast carries a scope and no scope chip renders it/,
+  /* Re-anchored December 2026: cluster-health's claim became the key figure and has a chip. */
+  {gate: "disclosure", page: "federal-money", file: "federal-money/claims.json", args: ["federal-money"],
+   expect: /claim fed-closed-average carries a scope and no scope chip renders it/,
    defect: "a scope with no chip and no stated reason, the unchipped waiver dropped",
    inject: s => s.replace(/, "unchipped": "[^"]*"/, "")},
 

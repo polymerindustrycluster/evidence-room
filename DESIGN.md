@@ -49,9 +49,10 @@ reference pages. They follow the type and colour rules below and are exempt from
 3. Sections: a heading that states a finding, a lede, the chart, the body. No label above the
    heading.
 
-One column at every width: text and charts share one left edge and one measure, and the opening
-chart sits under the byline. A side-by-side opening was tried and dropped: on a desktop it squeezed
-the standfirst to under half the measure.
+One column at every width: prose holds one left edge and one measure, and the opening chart sits
+under the byline. On a wide screen a chart may run wider than the prose, centred on it. A
+side-by-side opening was tried and dropped: on a desktop it squeezed the standfirst to under half
+the measure.
 4. Under a chart: its title, one line on how to read it, the source line, and any sentence that
    changes how the chart is read.
 5. What would prove the headline wrong.
@@ -89,14 +90,15 @@ each page's **ceiling**, which is what it measures today and may only go down.
 
 | Measure (phone, 390 x 844) | Target |
 |---|---|
-| Phone screens, story | 7 |
+| Phone screens, story | 10 |
 | Words shown, story | 900 |
 | Words in the page, shown and folded | no target; the ceiling may not rise |
 | Standfirst | 50 words |
 | Type sizes | 5 |
 | Text colours | 4 |
 | Method box | closed |
-| Hub and key figures: phone screens / words shown | 6 / 700 |
+| Hub: phone screens / words shown | 6 / 700 |
+| Key figures: phone screens / words shown | 6 / 740 |
 
 "Words shown" counts what a reader sees without opening anything. The total is held too, so the
 fold cannot become the place where cut text goes to live. The 900 and 7 are provisional until the

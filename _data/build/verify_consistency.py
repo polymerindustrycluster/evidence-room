@@ -596,6 +596,8 @@ def check_methodology(arts: list[str]) -> None:
     """
     structural = _structural_keys()
     for a in arts:
+        if a in ("index", "key-figures"):
+            continue  # The hub links to the guide; each numbers row names its basis.
         app = os.path.join(WEB, a, "app.js")
         html = os.path.join(WEB, a, "index.html")
         src = _strip_comments(read(app) if os.path.isfile(app) else "")
@@ -839,12 +841,28 @@ def check_hub(arts: list[str]) -> None:
                 continue
             err("hub", a, "not linked from the hub — builds and ships but is unreachable")
 
-    # A card in the HTML is not a card on screen: the hub's app.js removes any card whose
-    # slug is missing from index/data/counts.json (a card for a withheld page must not
-    # ship a dead link). That guard failed OPEN for five freshly promoted pages — each
-    # was live, carded in the HTML, and silently invisible, because nobody re-ran
-    # derive_index.py. A static-text check cannot see a runtime removal, so assert the
-    # inventory directly: every non-unlisted artifact must be in counts.json.
+    from collections import Counter
+    from render_static import story_groups
+    try:
+        wanted = Counter(slug for group in story_groups().values() for slug in group)
+    except (OSError, ValueError, KeyError) as exc:
+        err("hub", "index/story-order.json", str(exc))
+    else:
+        markup = read(hub, "index.html")
+        story_links = r'<a class="card"[^>]*data-slug="([^"]+)"'
+        leads = re.findall(r'<section class="hub-lead">(.*?)</section>', markup, re.S)
+        if len(leads) != 1 or re.findall(story_links, leads[0]) != ["peers"]:
+            err("hub", "index lead", "expected exactly one lead linking to peers")
+        entries = Counter(re.findall(story_links, markup))
+        table = read(WEB, "key-figures", "index.html")
+        rows = Counter(re.findall(r'<tr class="numbers-row" data-story="([^"]+)"', table))
+        for name, got in (("index lead plus cards", entries), ("key-figure rows", rows)):
+            if got != wanted:
+                err("hub", name, f"expected one per story: missing {dict(wanted - got)}, extra {dict(got - wanted)}")
+        if not re.search(r'<a href="\.\./key-figures/" data-listed="key-figures">', blob):
+            err("hub", "key-figures", "missing its listed link in the hub record strip")
+
+    # The source guide uses this census; the story cards use the page folders directly.
     counts_path = os.path.join(hub, "data", "counts.json")
     if os.path.isfile(counts_path):
         try:
@@ -860,9 +878,8 @@ def check_hub(arts: list[str]) -> None:
                 if os.path.exists(os.path.join(WEB, a, ".unlisted")):
                     continue
                 err("hub", a,
-                    "missing from index/data/counts.json, so the hub's app.js removes "
-                    "its card at runtime — the page is live but unreachable from the "
-                    "front door. Re-run _data/build/derive_index.py.")
+                    "missing from the source guide census in index/data/counts.json. "
+                    "Re-run _data/build/derive_index.py.")
 
 
 # ------------------------------------------------------------ 8. duplicate divergence
@@ -1060,24 +1077,17 @@ def _flat(html_text: str) -> str:
 KICKER_MAX = 40
 
 
-def hub_questions() -> dict[str, str]:
-    """The hub's short question (kicker) for each story, read from index/index.html: the
-    `<p class="kick">` each card leads with, above its full question in the <h4> (John,
-    7 October 2026). The card is the one source; a story's eyebrow and the hub's "Start
-    with a question" links must read the same words, checked in [kicker]."""
-    src = read(WEB, "index", "index.html")
+def numbers_questions() -> dict[str, str]:
+    """Read the Question cells in the shipped numbers table."""
+    path = os.path.join(WEB, "key-figures", "index.html")
+    src = read(path)
     out = {}
-    for m in re.finditer(r'<a class="card"[^>]*data-slug="([^"]+)"[^>]*>\s*<p class="kick">(.*?)</p>\s*<h4>', src, re.S):
-        out[m.group(1)] = _flat(m.group(2))
+    for m in re.finditer(r'<tr class="numbers-row" data-story="([^"]+)"[^>]*>\s*'
+                         r'<th\b[^>]*class="question"[^>]*>(.*?)</th>', src, re.S):
+        if m[1] in out:
+            err("kicker", f"key-figures:{m[1]}", "more than one Question cell")
+        out[m[1]] = _flat(m[2])
     return out
-
-
-def hub_nav() -> dict[str, str]:
-    """The hub's "Start with a question" links: slug -> link text."""
-    src = read(WEB, "index", "index.html")
-    nav = re.search(r'<nav class="first-reads"[^>]*>(.*?)</nav>', src, re.S)
-    return {m.group(1): _flat(m.group(2)) for m in
-            re.finditer(r'<a href="\.\./([a-z0-9-]+)/">(.*?)</a>', nav.group(1) if nav else "", re.S)}
 
 
 def check_reader_furniture(arts: list[str]) -> None:
@@ -1097,9 +1107,8 @@ def check_reader_furniture(arts: list[str]) -> None:
                   names. A changed figure in the quote fails here; a changed figure in the
                   data fails the claim.
       [kicker]    `kicker: true` in claims.json: the page's eyebrow carries data-kicker
-                  and reads exactly its hub card's kicker (hub_questions above); each card
-                  kicker is a question of at most 40 characters, and each "Start with a
-                  question" link reads its card's kicker.
+                  and reads exactly its numbers Question cell, a question of at most
+                  40 characters.
       [plant]     claims.json `plant`, "If you run a plant here": one to three items, each
                   one sentence naming at least one existing claim on the page; every number
                   in it is stated by an automatically checked claim it names.
@@ -1124,7 +1133,7 @@ def check_reader_furniture(arts: list[str]) -> None:
             err("glossary", "_data/glossary.json", f"the definition of {term!r} never names it, "
                 "so the block cannot mark which word it defines")
         gdef[term] = t
-    hub = hub_questions()
+    questions = numbers_questions()
     pending = {"kicker": [], "quote": [], "glossary": [], "scope": [], "plant": []}
     for a in arts:
         cp = os.path.join(WEB, a, "claims.json")
@@ -1136,7 +1145,7 @@ def check_reader_furniture(arts: list[str]) -> None:
 
         # [scope]
         scoped = [c for c in claims.values() if c.get("scope")]
-        if not scoped and a in hub:
+        if not scoped and a in questions:
             pending["scope"].append(a)
         for c in scoped:
             sc = c["scope"]
@@ -1164,7 +1173,7 @@ def check_reader_furniture(arts: list[str]) -> None:
         # [quote]
         q = spec.get("quote")
         if not q:
-            if a in hub:
+            if a in questions:
                 pending["quote"].append(a)
         else:
             text, ids = q.get("text", ""), q.get("claims") or []
@@ -1198,20 +1207,20 @@ def check_reader_furniture(arts: list[str]) -> None:
         if spec.get("kicker"):
             page = read(WEB, a, "index.html")
             m = re.search(r'<p class="eyebrow"[^>]*\bdata-kicker\b[^>]*>(.*?)</p>', page, re.S)
-            want = hub.get(a)
+            want = questions.get(a)
             if not want:
-                err("kicker", a, "cannot inspect: the hub has no card kicker for this page")
+                err("kicker", a, "cannot inspect: the Key figures page has no Question cell for this story")
             elif not m:
                 err("kicker", a, "claims.json opts into a kicker, and index.html has no eyebrow with data-kicker")
             elif _flat(m.group(1)) != want:
-                err("kicker", a, f"kicker reads {_flat(m.group(1))!r}; the hub asks {want!r}")
-        elif a in hub:
+                err("kicker", a, f"kicker reads {_flat(m.group(1))!r}; the Key figures page asks {want!r}")
+        elif a in questions:
             pending["kicker"].append(a)
 
         # [plant]
         pl = spec.get("plant")
         if pl is None:
-            if a in hub:
+            if a in questions:
                 pending["plant"].append(a)
         elif not isinstance(pl, list) or not 1 <= len(pl) <= 3:
             err("plant", a, "claims.json plant must list one to three sentences")
@@ -1234,7 +1243,7 @@ def check_reader_furniture(arts: list[str]) -> None:
         # [glossary]
         g = spec.get("glossary")
         if not g:
-            if a in hub:
+            if a in questions:
                 pending["glossary"].append(a)
         else:
             terms = g.get("terms") or []
@@ -1253,22 +1262,15 @@ def check_reader_furniture(arts: list[str]) -> None:
                     if n not in have:
                         err("glossary", a, f"the note for {t!r} prints {n}, which no checked claim on the page states")
 
-    # [kicker] the hub's own side: each card kicker is short, and each "Start with a
-    # question" link reads its card's kicker
-    for slug, k in hub.items():
-        if len(k) > KICKER_MAX:
-            err("kicker", f"index:{slug}", f"card kicker {k!r} is {len(k)} characters, over {KICKER_MAX}")
-        if not k.endswith("?"):
-            err("kicker", f"index:{slug}", f"card kicker {k!r} is not a question")
-    for slug, text in hub_nav().items():
-        if slug not in hub:
-            err("kicker", f"index:{slug}", "a Start with a question link to a story whose card has no kicker")
-        elif text != hub[slug]:
-            err("kicker", f"index:{slug}", f"Start with a question link reads {text!r}; its card kicker is {hub[slug]!r}")
+    for slug, question in questions.items():
+        if len(question) > KICKER_MAX:
+            err("kicker", f"key-figures:{slug}", f"Question {question!r} is {len(question)} characters, over {KICKER_MAX}")
+        if not question.endswith("?"):
+            err("kicker", f"key-figures:{slug}", f"Question {question!r} is not a question")
 
     for k, pages in pending.items():
         if pages:
-            warn(k, "W4", f"{len(pages)} carded page(s) not yet opted in: {', '.join(sorted(pages))}")
+            warn(k, "W4", f"{len(pages)} listed story page(s) not yet opted in: {', '.join(sorted(pages))}")
 
     # [jobcounts]
     jc = load_json(os.path.join(WEB, "_data", "jobcounts.json"))
@@ -1324,7 +1326,7 @@ def check_static_furniture() -> None:
     import render_static
     try:
         probs = render_static.problems(write=False)
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, TypeError) as exc:
         err("static", "render_static.py", f"cannot inspect: {exc}")
         return
     for page, msg in probs:

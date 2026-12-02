@@ -1,0 +1,34 @@
+{
+  "Start here": {
+    "peers": "pic12",
+    "laborshed": "pic12",
+    "wages": "pic12",
+    "federal-money": "pic12"
+  },
+  "National position": {
+    "cluster-health": "pic12",
+    "location-quotient": "pic12",
+    "patents": "ohio"
+  },
+  "Workforce": {
+    "churn": "pic12",
+    "occupations": "metros4"
+  },
+  "Money": {
+    "funding-map": "register"
+  },
+  "Operating conditions": {
+    "realwage": "price-metros3",
+    "chain": "pic12plus2",
+    "programs": "national",
+    "reach": "national",
+    "collaboration": "Akron metro",
+    "atlas": "national",
+    "cost-scissors": "national"
+  },
+  "Method and governance": {
+    "revisions": "national",
+    "sources": "method",
+    "timeline": "register"
+  }
+}
