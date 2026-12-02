@@ -18,8 +18,8 @@
     {
       "id": "rev-share",
       "text": "About 95 percent of published months were revised at least once (hero card).",
-      "source": "ALFRED archival vintages for three PPI series; reference months January 2019 to June 2026",
-      "scope": {"industry": "three PPI series", "place": "US", "period": "Jan 2019–Jun 2026", "source": "ALFRED", "unchipped": "The revision tiles share the scope printed under the direction tile."},
+      "source": "ALFRED archival vintages for three PPI series; reference months January 2019 to July 2026",
+      "scope": {"industry": "three PPI series", "place": "US", "period": "Jan 2019–Jul 2026", "source": "ALFRED", "unchipped": "The revision tiles share the scope printed under the direction tile."},
       "assert": "0.92 <= len(D['periods']) / len(set((r['series'], r['date']) for r in D['all'])) <= 0.98",
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])))",
       "falsified_if": "A refetch adds recent months not yet revised, pulling the share down over time."

@@ -184,7 +184,7 @@
 .foot-licence .attr{margin:0 0 7px}
 .foot-licence .attr:last-child{margin-bottom:0}
 .foot-licence a{color:var(--teal);text-decoration:underline}
-.foot-licence a:hover{color:#fff}
+.foot-licence a:hover{color:var(--text)}
 
 @media (max-width:760px){
   .tax{grid-template-columns:1fr;gap:20px}
