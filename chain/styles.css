@@ -50,47 +50,44 @@ a{color:var(--teal)}
 #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;
   appearance:none;display:none}
 .qbox{flex:1 1 460px;display:flex;align-items:center;gap:12px;
-  border:1px solid rgba(255,255,255,.26);border-radius:2px;padding:0 16px;
+  border:1px solid var(--muted);border-radius:2px;padding:0 16px;
   transition:border-color .14s,background .14s}
-.qbox:focus-within{border-color:var(--lime);background:rgba(255,255,255,.14)}
-.qbox svg{flex:none;opacity:.75}
+.qbox:focus-within{outline:2px solid var(--teal);border-color:var(--teal)}
+.qbox svg{flex:none;stroke:var(--muted)}
 #q{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:var(--fs-3);
   padding:13px 0;font-weight:600;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:var(--muted);font-weight:400}
 .qclear{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:6px;
   font-size:var(--fs-3);line-height:1}
-.qclear:hover{color:#fff}
+.qclear:hover{color:var(--hover)}
+:is(.qclear,.chip,.copybtn):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-.chip{border:1px solid rgba(255,255,255,.22);color:var(--muted);
+.chip{background:var(--bg);border:1px solid var(--muted);color:var(--muted);
   font:inherit;font-size:var(--fs-4);padding:7px 13px;border-radius:100px;cursor:pointer;
   transition:all .14s;white-space:nowrap}
 .chip:hover{background:var(--hover);border-color:var(--hover);color:#fff}
-.chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--lime);border-color:var(--text);color:var(--text)}
 
 /* ------------------------------------------------------------------- chain */
-.chainwrap{margin:18px 0 0;position:relative}
+.hero .wrap > .chainwrap{max-width:none;margin:18px -18px 0;padding:18px;
+  background:var(--panel);color:#fff}
 #chain{display:block;width:100%;height:auto}
 
 /* Small screens get a stacked bar reading of the same numbers. Scaling the wide
    ribbon down makes its labels illegible, so the phone gets a different form. */
-#chainbars{display:none;margin:14px 0 0}
+#chainbars{display:none}
 .cbar{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;
   border-bottom:1px solid rgba(255,255,255,.13);cursor:pointer}
 .cbar:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .cbar .cb-lab{font-size:var(--fs-4);font-weight:700;
-  color:var(--muted);align-self:center}
-.cbar .cb-num{font-size:var(--fs-2);font-weight:900;color:var(--text);line-height:1}
-.cbar.thin .cb-num{color:var(--teal)}
-.cbar .cb-track{grid-column:1/-1;height:11px;background:rgba(255,255,255,.12);position:relative;
+  align-self:center}
+.cbar .cb-num{font-size:var(--fs-2);font-weight:900;line-height:1}
+.cbar .cb-track{grid-column:1/-1;height:11px;outline:1px solid var(--t4);position:relative;
   margin:5px 0 0}
-.cbar .cb-fill{position:absolute;inset:0 auto 0 0;background:var(--t5)}
-.cbar .cb-exp{position:absolute;top:-3px;bottom:-3px;width:2px;background:#EAF4F5;opacity:.8}
-.cbar .cb-sub{grid-column:1/-1;font-size:var(--fs-4);color:var(--muted);margin:5px 0 0}
-/* 12px text on the hero needs 4.5:1: #9FCBD2 and #7FB3BC measured 3.87 and 2.94 on --ink
-   (tools/verify.mjs, rendered pass at 390, 5 October 2026). #C0DBE1 is the hero legend's
-   colour, 4.69:1; a pressed bar darkens rather than lightens so it keeps that margin. */
-.cbar[aria-pressed=true]{background:rgba(0,0,0,.14)}
-.cbar[aria-pressed=true] .cb-num{color:var(--teal)}
+.cbar .cb-fill{position:absolute;inset:0 auto 0 0;background:var(--t4)}
+.cbar .cb-exp{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+.cbar .cb-sub{grid-column:1/-1;font-size:var(--fs-4);margin:5px 0 0}
+.cbar[aria-pressed=true] .cb-lab{text-decoration:underline var(--lime) 2px;text-underline-offset:3px}
 .tierlab{font-size:15.7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   fill:#9FCBD2}
 .tiernum{font-size:44px;font-weight:900;fill:#fff;letter-spacing:-.03em}
@@ -103,17 +100,18 @@ a{color:var(--teal)}
 .tierhit:hover .tiernum{fill:var(--lime)}
 .tierhit:focus{outline:none}
 .tierhit:focus-visible rect.hit{stroke:var(--lime);stroke-width:2}
-.tier-on .tiernum{fill:var(--lime)}
+.tier-on .tiernum{fill:var(--lime);text-decoration:underline}
 .expected{fill:none;stroke:#EAF4F5;stroke-width:1.5;stroke-dasharray:5 4;opacity:.62}
-.breakmark{font-size:15.7px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+.breakmark{font-size:15.7px;font-weight:800;text-transform:uppercase;
   fill:var(--lime)}
 /* On the ink ground: #7FB3BC reads 2.94:1 there. Same fix as .tiersub. */
 .axisnote{font-size:15.7px;fill:#C6E2E6}
 .legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:6px 0 0;
   padding:14px 0 34px;border-top:1px solid rgba(255,255,255,.14);font-size:var(--fs-4);color:var(--muted)}
-/* On the ink ground #A8CDD4 measured 4.00:1 at 13px; #C0DBE1 is 4.69:1 (4 October 2026). */
-.hero .legend{color:var(--muted)}
+.hero .legend,.hero .legend b{color:inherit}
+.hero .legend{padding-bottom:0}
 .legend b{color:var(--text);font-weight:700}
+.hero .key svg{flex:none}
 .key{display:inline-flex;align-items:center;gap:8px}
 .key i{width:26px;height:11px;display:block;border-radius:1px}
 
@@ -168,9 +166,9 @@ table.cov tbody tr:hover{background:#F0EDE8}
 .reshead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
   flex-wrap:wrap;margin:0 0 22px}
 .reshead .lede{margin-left:0;margin-right:auto}
-.copybtn{background:none;border:1px solid rgba(255,255,255,.4);color:var(--text);font:inherit;
+.copybtn{background:none;border:1px solid var(--muted);color:var(--text);font:inherit;
   font-size:var(--fs-4);padding:9px 16px;cursor:pointer;transition:all .14s;}
-.copybtn:hover{background:var(--hover);border-color:var(--hover)}
+.copybtn:hover{color:#fff;background:var(--hover);border-color:var(--hover)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .card{background:var(--bg);padding:20px;transition:background .14s}
 .card:hover{background:rgba(12,100,115,.05)}
