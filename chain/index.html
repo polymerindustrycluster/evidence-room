@@ -32,17 +32,14 @@
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
 <p>Revised <time datetime="2026-12-02">2 December 2026</time>. 11 corrections since publication. Headline wording last changed 11 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</p>
-<p>What the headline figures cover:</p><ul><li>register records · PIC-12+2 · Aug 2026 · GAC-PIC vault</li><li>value_chain · PIC-12+2 · Aug 2026 · GAC-PIC vault</li></ul>
+<p>What the headline figures cover:</p><ul><li>register records · PIC-12+2 · Aug 2026 · GAC-PIC vault</li><li>value-chain stage · PIC-12+2 · Aug 2026 · GAC-PIC vault</li></ul>
 <p><b>This finding breaks if:</b> A fresh extract finds many more raw-material firms, or far fewer converters.</p>
 <p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>What the Chain Register Holds</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-02">2 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
     <p class="stand" id="standfirst">
-      The Polymer Industry Cluster&rsquo;s register carries <b>710</b> company records
-      with qualifying addresses in fourteen Northeast Ohio counties. It is a record
-      inventory, not a census of regional companies or plants. Seventy-five previously
-      included records are held out and named below. The molecule end means raw
-      materials and feedstock. Type what you need to make into the box below.
+      Of the register’s <b>710 company records</b> with qualifying addresses in fourteen Northeast Ohio
+      counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators. Another 144 records carry no value-chain role.
     </p>
     <div data-hero-figure id="chainfig"></div>
 
@@ -83,9 +80,7 @@
 <section class="band paper">
   <div class="wrap">
     <h2 id="maptitle">Where the register has classified companies</h2>
-    <p class="lede">Darker counties contain more classified company records in this register.
-      Census establishment counts appear alongside them as separate industry context.
-      The table cannot tell us what share of local businesses the register has reached.</p>
+    <p class="lede">Darker counties contain more classified company records in this register.</p>
     <div class="legend" aria-label="Company records per county">
       <span><i style="background:#F2EFEA"></i> 0</span>
       <span><i style="background:#E4EFF0"></i> 1–24</span>
@@ -119,14 +114,8 @@
     <p class="lede">The register includes <b>235 converters and fabricators</b>, compared with
       <b>12 raw-material and feedstock companies</b>. PIC’s 2026 funding round received
       <b>20 applications naming conversion</b> and <b>26 naming raw materials and feedstock</b>.
-      Both sources use the same stage taxonomy, but they cover different populations:
-      company records with qualifying addresses in fourteen Northeast Ohio counties, and all
-      59 applications wherever the applicant sits; 38 are in Ohio. Of the 710 regional
-      records, 566 carry a classified role and 490 carry one of the stage roles drawn here;
-      the other 76 carry only distribution, logistics, construction, engineering or energy
-      roles, which no stage on this chart covers.
-      These counts do not measure capacity, competition or market demand. Applications reflect
-      one funding round, including its eligibility rules and applicants’ awareness of it.</p>
+      The round counted all 59 applications wherever the applicant sits; 38 are in Ohio.
+      These counts do not measure capacity, competition or market demand.</p>
     <div class="legend">
       <span><i style="background:#1A8A9E"></i> Register records carrying a value-chain role, fourteen Northeast Ohio counties</span>
       <span><i style="background:#C85F0C"></i> 2026 applications naming that stage, all 59, unfiltered by geography</span>
@@ -144,14 +133,22 @@
       carry one of the stage roles drawn here. Applications:
       PIC’s 2026 intake export (pic-innovation-intake-export-2026-07-07.csv), all 59 rows. Six
       named a position outside the taxonomy and one named none.</p>
-    <p class="src">Correction, 4 October 2026. Was: this section counted only the records its
+    <details class="pv-more"><summary>More</summary>
+      <p>Of the 710 regional
+      records, 566 carry a classified role and 490 carry one of the stage roles drawn here;
+      the other 76 carry only distribution, logistics, construction, engineering or energy
+      roles, which no stage on this chart covers.</p>
+      <p>Applications reflect one funding round, including its eligibility rules and applicants’ awareness of it.</p></details>
+    <p class="src">Correction, 4 October 2026.</p>
+    <details class="pv-more"><summary>What changed</summary><p>Was: this section counted only the records its
       chart draws, so the front page&rsquo;s count of records with a classified role appeared
       nowhere on this page. Is: the section gives both counts and names the roles that separate
-      them. No number changed.</p>
-    <p class="src">Correction, 1 November 2026. Was: this page&rsquo;s title, which the
+      them. No number changed.</p></details>
+    <p class="src">Correction, 1 November 2026.</p>
+    <details class="pv-more"><summary>What changed</summary><p>Was: this page&rsquo;s title, which the
       browser tab and the Cite as line carry, asked &ldquo;Can Northeast Ohio Make
       This?&rdquo;, a question about capacity that a record inventory cannot answer. Is:
-      &ldquo;What the Chain Register Holds&rdquo;. No number changed.</p>
+      &ldquo;What the Chain Register Holds&rdquo;. No number changed.</p></details>
   </div>
 </section>
 
@@ -164,7 +161,9 @@
       </div>
       <button class="copybtn" id="copycsv" type="button">Copy these rows as CSV</button>
     </div>
-    <div class="cards" id="cards"></div>
+    <details><summary>Company records</summary>
+      <div class="cards" id="cards"></div>
+    </details>
     <p class="src" id="ressrc"></p>
   </div>
 </section>
@@ -175,37 +174,28 @@
 <section class="band paper" id="register">
   <div class="wrap">
     <h2>How the register is built</h2>
-    <p class="lede">The company records stay private. The rules that admit them are
-      published here, so a reader can check what the register can and cannot contain.</p>
-    <h3>Sources</h3>
-    <p>Company notes in the GAC-PIC vault, PIC&rsquo;s internal company register, extracted
-      on 14 August 2026. Each company&rsquo;s description is reproduced as the company wrote
-      it. Census County Business Patterns 2023 supplies separate establishment context, and
-      PIC&rsquo;s 2026 intake export supplies the application counts.</p>
+    <p class="lede">The company records stay private. PIC publishes the address rule and the names of held-out records.</p>
+    <details class="pv-more"><summary>Register rules and dates</summary>
     <h3>Which records count</h3>
     <p>A record counts when its county is one of the fourteen PIC-12+2 counties, the twelve
-      PIC-12 counties plus Columbiana and Tuscarawas, and its state is Ohio, OH or blank. A
-      county name alone is not enough: records that matched a county name in another state,
-      sat outside the region or had no address are held out and named in the data. A
+      PIC-12 counties plus Columbiana and Tuscarawas, and its state is Ohio, OH or blank. Seventy-five previously included records are held out. A
       record&rsquo;s stage comes from the role tags in its note, mapped to six chain stages
       and four supporting services. A record with no role tag stays in the count and out
       of the chain.</p>
     <h3>How often it changes</h3>
     <p>There is no fixed schedule. The register changes when PIC re-extracts the vault. The
       14 August 2026 extract was re-checked against the county rule on 11 September 2026
-      without being re-extracted. Each change to a published figure is dated in the
-      <a href="../corrections/">corrections log</a>.</p>
-    <h3>What stays private</h3>
-    <p>The vault notes are not published. This page shows each company&rsquo;s name,
-      website where one is recorded, roles and own description; the held-out names are
-      disclosed so the exclusions can be checked.</p>
+      without being re-extracted.</p>
+    </details>
   </div>
 </section>
 
 <section class="band methods">
   <div class="wrap">
     <h2>What a row is, and what this cannot tell you</h2>
-    <div class="mgrid" id="methods"></div>
+    <details class="pv-more"><summary>Records, exclusions and definitions</summary>
+      <div class="mgrid" id="methods"></div>
+    </details>
   </div>
 </section>
 
