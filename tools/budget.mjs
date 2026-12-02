@@ -23,7 +23,7 @@ const pages = names.length ? [...new Set(names)] : folders;
 
 const reference = new Set(["sources", "corrections", "scorecard", "accountability"]);
 const kind = page => reference.has(page) ? "reference" : page === "index" ? "hub"
-  : page === "numbers" ? "numbers" : "story";
+  : page === "key-figures" ? "key-figures" : "story";
 
 function measure() {
   const main = document.querySelector("main");
