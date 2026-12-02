@@ -10,7 +10,7 @@ export function geometry() {
   const mast = document.querySelector(".mast .wrap");
   if (!mast) throw new Error("Missing masthead wrap");
   const edge = mast.getBoundingClientRect().left + parseFloat(getComputedStyle(mast).paddingLeft);
-  const selectors = [".mast .wrap > :first-child", ".mast .pv-status", "main .wrap > *",
+  const selectors = [".mast .wrap > :first-child", ".mast .pv-status", "main .wrap > *", "main.wrap > *",
     ".hero .wrap > *", "footer .wrap > *", ".closer .wrap", ".chainwrap > svg", ".mapgrid svg[role=img]", ".chart svg[role=img]", ".pv-plant > *", ".pv-table > summary", ".hero-viz > *",
     ".wrap .fig-title", ".wrap .fig-sub", ".wrap .legend", ".wrap .chart", ".wrap .src"];
   const rows = [];

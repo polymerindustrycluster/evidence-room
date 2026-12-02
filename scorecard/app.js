@@ -518,7 +518,7 @@ document.getElementById("deliverytable").innerHTML = tableView("del",
   + "balance with no recipient named yet.",
   ["Award", "Awarded", "Named recipient", "Not yet named", "Share named"],
   DEL.sources.map(s => [s.name, usd(s.award), usd(s.assigned),
-    s.unassigned ? usd(s.unassigned) : "none", s.pct.toFixed(1) + "%"]));
+    s.unassigned ? usd(s.unassigned) : "none", s.pct.toFixed(1) + "%"]), {label: "Every public award"});
 
 document.getElementById("deliverysrc").innerHTML =
   `PIC award register as of ${D.meta.register_as_of}, ${DEL.source_note} Match and cost share are `
@@ -612,7 +612,7 @@ document.getElementById("talenttable").innerHTML = tableView("tal",
     + "2022, which the mirror never served, comes from the NCES completions files.",
   ["Year", "Polymer credentials"],
   tal.map(p => [String(p.year) + (EXCLUDED.includes(p.year) ? " (repeated)" : ""),
-    String(p.n)]));
+    String(p.n)]), {label: "Credentials awarded by the two regional universities that confer them"});
 
 document.getElementById("talentsrc").innerHTML =
   `IPEDS completions through ${TAL.year}, ${TAL.institutions} regional institutions, `

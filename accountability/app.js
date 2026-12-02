@@ -318,7 +318,7 @@ document.getElementById("attribtable").innerHTML = tableView("attrib",
   ["Stage", "Amount", "Falls away before the next stage"],
   STG.map((s, i) => [s.label, usd(s.amount),
     i + 1 < STG.length ? usd(s.amount - STG[i + 1].amount) : "nothing below this stage"])
-    .concat([[A.match.label, usd(A.match.amount), "counted in reported secured, in no stage after it"]]));
+    .concat([[A.match.label, usd(A.match.amount), "counted in reported secured, in no stage after it"]]), {label: "Each stage of the award total"});
 
 /* Source line, held to the caveat-ink budget: one source clause and one limitation
    sentence. The mechanism sentence used to live here and now rides on the chart, where
@@ -483,7 +483,7 @@ document.getElementById("stagetable").innerHTML = tableView("stage",
   S.sources.map(s => [s.name, usd(s.award), usd(s.assigned),
     s.unassigned ? usd(s.unassigned) : "none", pct1(s.pct)])
     .concat([["Paid out (federal lines)", usd(S.outlays.base), usd(S.outlays.paid),
-              "not published", pct1(S.outlays.share)]]));
+              "not published", pct1(S.outlays.share)]]), {label: "Each public award"});
 
 document.getElementById("stagesrc").innerHTML =
   `PIC award register and scorecard delivery rows as of ${D.as_of}. `

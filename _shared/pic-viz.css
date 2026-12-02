@@ -458,9 +458,11 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
     --figure-narrow:var(--measure);
   }
   body:has(footer.foot) .wrap{
-    width:var(--measure);max-width:calc(100% - 64px);padding-inline:0;
-    margin-inline:max(32px, calc((100% - 980px) / 2)) 0;
+    /* The wrap contains chart ink. Its end padding leaves one text column for normal flow. */
+    width:calc(var(--figure) + 64px);max-width:100%;margin-inline:auto;
+    padding-inline:32px calc(var(--figure) - var(--measure) + 32px);
   }
+  body:has(footer.foot) .closer .wrap{width:var(--measure);padding-inline:0;margin-inline:max(32px, calc((100% - 980px) / 2)) 0}
   body:has(footer.foot) :is(main,footer,.hero) .wrap > *{margin-inline:0}
   body:has(footer.foot) .wrap > .chart:not(.narrow){width:var(--figure)}
   body:has(footer.foot) .hero .hero-viz{width:100%;margin-inline:0;padding-inline:0}
