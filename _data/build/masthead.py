@@ -24,6 +24,7 @@ MASTHEAD_FILE = {
     "collaboration": "collaboration.json", "cost-scissors": "scissors.json",
     "federal-money": "federal.json", "funding-map": "funding.json",
     "laborshed": "laborshed.json", "location-quotient": "lq.json",
+    "freight": "edition.json",
     "key-figures": "edition.json",
     "occupations": "viz-data.json", "patents": "patents.json", "peers": "peers.json",
     "programs": "viz-data.json", "reach": "reach.json", "realwage": "realwage.json",

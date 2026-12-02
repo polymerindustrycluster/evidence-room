@@ -140,6 +140,9 @@ def licence_of(src):
 # Harvested from the glosses the pages already carry, so the site says one thing.
 # Every source needs all three; the build fails below if one is missing.
 PLAIN = {
+    'freight_cbp': {'is': 'A county employment count.', 'good': 'Bounding the share of zone jobs in cluster counties.', 'cannot': 'Employment cannot allocate freight to counties.'},
+    'freight_faf': {'is': 'A national freight model built on the survey.', 'good': 'Comparing boundary crossings with true shipment ends.', 'cannot': 'No published local sampling errors.'},
+    'freight_cfs': {'is': 'A survey of US shippers.', 'good': 'Values, weights and published sampling errors.', 'cannot': 'Misses direct deliveries from abroad.'},
  "programs_eda_announcement": {
   "is": "The July 2024 announcement of planned EDA Tech Hubs implementation funding.",
   "good": "Dating the federal funding announcement against the education series.",
@@ -417,6 +420,9 @@ PLAIN = {
 # Occupation Data, Job Zones, Job Zone Refe...". Every registry key needs one; the build
 # fails below if a source is added without it.
 SHORT = {
+    'freight_cbp': 'County Business Patterns, 2022 county file',
+    'freight_faf': 'Freight Analysis Framework',
+    'freight_cfs': 'Commodity Flow Survey',
     "bls_cpi": "BLS consumer prices",
     "programs_eda_announcement": "EDA funding announcement",
     "programs_ohio_announcement": "Ohio funding announcement",

@@ -109,6 +109,16 @@
       "claim": "rw-flip"
     }
   },
+  "freight": {
+    "inputs": "8e4ef2eb43ffa97e184274b71c0d7ce0cbc1627bf6601e2925aa89fcf8de00a0",
+    "image": "aaf28f07336b7ef5edf1935cdb73396edf47fd75f611520c3364d6ad61fef01d",
+    "alt": "The entire range for plastics and rubber shipped from the zone lies above the range for shipments to it.",
+    "figure": {
+      "value": "$16.4 billion",
+      "label": "in plastics and rubber shipments that start in the zone",
+      "claim": "freight-value"
+    }
+  },
   "chain": {
     "inputs": "a87357a0e87a04894fe646efb6cd45c3de0d4dd2e120cffa80507646e289fed3",
     "image": "e17c6801bcc4d18b1b3d2628206d3438235cbcd0df2a8350c1530560fe8eefff",
@@ -180,13 +190,13 @@
     }
   },
   "sources": {
-    "inputs": "a81a85990fa6eea00e065700882bf9b5f8a0328f7fb5f3b7617b014f03cd1c5b",
+    "inputs": "ad1cc54bde472875c3138194cb65945f90088e3e098c9160cf9772c44dd85823",
     "image": "ffc4faf30d1c05974cf549cc5fbab7ef70015f98685343ce178696803e5f5b99",
     "alt": "Every concentration reading this site publishes for 2025, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
-      "value": "31",
+      "value": "34",
       "label": "sources behind every page here",
-      "claim": null
+      "claim": "src-register-size"
     }
   },
   "timeline": {

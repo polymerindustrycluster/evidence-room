@@ -1,0 +1,125 @@
+{
+  "hero": "freight-value",
+  "data": "freight.json",
+  "kicker": true,
+  "quote": {
+    "text": "The 2022 Commodity Flow Survey (CFS) puts plastics and rubber (Group 24) shipped from the Cleveland–Akron–Canton freight zone at about $16.4 billion and shipments to it at about $10.6 billion.",
+    "claims": [
+      "freight-value"
+    ]
+  },
+  "plant": [
+    {
+      "text": "If you run a plant here, use the domestic partner tables to compare shipment values and weights across markets for the whole commodity group.",
+      "claims": [
+        "freight-partners"
+      ]
+    }
+  ],
+  "glossary": {
+    "terms": [
+      "cell"
+    ]
+  },
+  "claims": [
+    {
+      "id": "freight-value",
+      "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Commodity Flow Survey (CFS), Group 24",
+      "scope": {
+        "industry": "Group 24",
+        "place": "Cleveland–Akron–Canton freight zone",
+        "period": "2022",
+        "source": "CFS"
+      },
+      "text": "The zone ships $16.4 billion of plastics and rubber and receives $10.6 billion. The survey counts commodity Group 24.",
+      "falsified_if": "A revision changes either rounded total or the ranges overlap.",
+      "assert": "D['meta']['year']==2022 and D['meta']['commodity']['sctg']=='24' and D['meta']['zone']['faf']=='392' and [tofixed(D['survey'][side]['value_millions']/1000,1) for side in ['from_zone','to_zone']]==['16.4','10.6'] and D['survey']['from_zone']['value_range_90_millions'][0]>D['survey']['to_zone']['value_range_90_millions'][1] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions']",
+      "guards": "The zone ships $16.4 billion of plastics and rubber and receives $10.6 billion.",
+      "breaks_if": "Revised survey ranges overlap, the gap falls within its largest possible margin, or either model count reverses the dollar gap. Too few random groups could make a survey range too narrow. Different shipper coverage at each end could also erase the gap."
+    },
+    {
+      "id": "freight-ranges",
+      "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Commodity Flow Survey",
+      "scope": {
+        "industry": "plastics and rubber",
+        "place": "Cleveland–Akron–Canton freight zone",
+        "period": "2022",
+        "source": "Commodity Flow Survey",
+        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+      },
+      "text": "Census uses 1.833 standard errors for the 90% ranges.",
+      "falsified_if": "Either range fails to reproduce from its published error.",
+      "assert": "all([round(r['value_millions']*(1+k*1.833*r['value_cv_pct']/100)) for k in [-1,1]] == r['value_range_90_millions'] for r in [D['survey']['to_zone'],D['survey']['from_zone']])"
+    },
+    {
+      "id": "freight-weight",
+      "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Commodity Flow Survey and Freight Analysis Framework",
+      "scope": {
+        "industry": "plastics and rubber",
+        "place": "Cleveland–Akron–Canton freight zone",
+        "period": "2022",
+        "source": "Commodity Flow Survey and Freight Analysis Framework",
+        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+      },
+      "text": "Both measures put weight at about 3 million short tons each way.",
+      "falsified_if": "A weight rounds differently, the survey resolves the direction, or the signs agree.",
+      "assert": "all(round(x['weight_thousand_short_tons']/1000)==3 for x in [D['survey']['from_zone'],D['survey']['to_zone'],D['framework']['leaves'],D['framework']['arrives']]) and abs(D['survey']['difference']['weight_thousand_short_tons'])<D['survey']['difference']['weight_margin_90_lower_bound_thousand_short_tons'] and D['survey']['difference']['weight_thousand_short_tons']*D['framework']['difference']['weight_thousand_short_tons']<0"
+    },
+    {
+      "id": "freight-ratio",
+      "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Commodity Flow Survey and Freight Analysis Framework",
+      "scope": {
+        "industry": "plastics and rubber",
+        "place": "Cleveland–Akron–Canton freight zone",
+        "period": "2022",
+        "source": "Commodity Flow Survey and Freight Analysis Framework",
+        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+      },
+      "text": "A ton is worth about half as much again, about 49% more on survey totals and 63% on US legs.",
+      "falsified_if": "A revised ratio changes the rounded premium.",
+      "assert": "[D[k]['difference']['dollars_per_short_ton_premium_pct'] for k in ['survey','framework']]==[49,63]"
+    },
+    {
+      "id": "freight-ends",
+      "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Freight Analysis Framework",
+      "scope": {
+        "industry": "plastics and rubber",
+        "place": "Cleveland–Akron–Canton freight zone",
+        "period": "2022",
+        "source": "Freight Analysis Framework",
+        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+      },
+      "text": "By true end the gap is about $4.2 billion.",
+      "falsified_if": "A model revision changes the rounded true-end gap or reverses the US-leg gap.",
+      "assert": "tofixed((D['framework']['by_true_end']['starts_value_millions']-D['framework']['by_true_end']['ends_value_millions'])/1000,1)=='4.2' and D['framework']['difference']['value_millions']>0"
+    },
+    {
+      "id": "freight-place",
+      "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Census zone correspondence and County Business Patterns",
+      "scope": {
+        "industry": "plastics and rubber",
+        "place": "Cleveland–Akron–Canton freight zone",
+        "period": "2022",
+        "source": "Census zone correspondence and County Business Patterns",
+        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+      },
+      "text": "The zone includes 13 of the cluster’s 18 counties.",
+      "falsified_if": "A county changes zone or the employment bounds change.",
+      "assert": "D['footprint']['county_count']==18 and D['footprint']['county_count_in_zone']==13 and D['footprint']['zone_jobs_share_bounds_pct']==[96.2,100]"
+    },
+    {
+      "id": "freight-partners",
+      "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Freight Analysis Framework",
+      "scope": {
+        "industry": "plastics and rubber",
+        "place": "Cleveland–Akron–Canton freight zone",
+        "period": "2022",
+        "source": "Freight Analysis Framework",
+        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+      },
+      "text": "Among the partners shown, Houston ships the most weight, at lower value per ton than each destination.",
+      "falsified_if": "A domestic partner shown exceeds Houston’s weight or a destination has a lower average value per ton.",
+      "assert": "(lambda a,b: len(a)==len(b)==6 and a[0]['name'].startswith('Houston') and all(a[0]['weight_thousand_short_tons']>r['weight_thousand_short_tons'] for r in a[1:]+b) and all(a[0]['value_millions']/a[0]['weight_thousand_short_tons'] < r['value_millions']/r['weight_thousand_short_tons'] for r in b))(D['framework']['top_domestic_partners']['arrives'], D['framework']['top_domestic_partners']['leaves'])"
+    }
+  ]
+}

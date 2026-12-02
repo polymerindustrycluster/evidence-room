@@ -7,9 +7,9 @@
   "as_of": "2026-09-11",
   "definition": "How you get it is DERIVED from the endpoint\u2019s shape, not declared in the registry, and the four tests run IN THIS ORDER: no endpoint at all is an internal record; then a URL ending in a file extension is a bulk download; then a URL with an api path segment is an API request; then a URL ending in a directory is a bulk download; and anything left is a portal query. The order is printed because it decides the answer rather than describing it: two of these endpoints end in a directory AND carry an api segment, and reading the tests in a different order relabels them. The rule is on the page so a reader can disagree with a label rather than inherit it.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
-  "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these key-figures: it will give you the same numbers for your own region, which is the point.",
+  "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "A licence and a set of terms are different things and the register keeps them apart. Two sources state a LICENCE that conditions use: O*NET is CC BY 4.0 and IPEDS reaches this site through the Urban Institute\u2019s portal under ODC-By 1.0. Both require attribution, and both credits are printed in this page\u2019s footer with a link to the licence, because describing a licence is not complying with one. The federal statistical series state TERMS instead, which is public domain with a citation request, and those are quoted on each entry with the agency page they come from, rather than left as an implication that no term exists.",
-  "caution": "Six of the 31 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "caution": "Six of the 34 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
   {
@@ -835,6 +835,109 @@
    "n_pages": 1
   },
   {
+   "key": "freight_cbp",
+   "name": "County Business Patterns, 2022 county file",
+   "short": "County Business Patterns, 2022 county file",
+   "agency": "US Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip",
+   "docs": null,
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html",
+   "is": "A county employment count.",
+   "good": "Bounding the share of zone jobs in cluster counties.",
+   "cannot": "Employment cannot allocate freight to counties.",
+   "filters": [
+    [
+     "industry",
+     "North American Industry Classification System (NAICS) 326, county employment in March 2022"
+    ],
+    [
+     "geography",
+     "Cluster counties in the Cleveland\u2013Akron\u2013Canton freight zone and Carroll"
+    ]
+   ],
+   "pages": [
+    "freight"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "freight_cfs",
+   "name": "Commodity Flow Survey",
+   "short": "Commodity Flow Survey",
+   "agency": "US Census Bureau and Bureau of Transportation Statistics",
+   "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
+   "docs": null,
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html",
+   "is": "A survey of US shippers.",
+   "good": "Values, weights and published sampling errors.",
+   "cannot": "Misses direct deliveries from abroad.",
+   "filters": [
+    [
+     "table",
+     "CF2200A17, 2022, commodity 24, mode 00, E330000US3918400000"
+    ],
+    [
+     "geography",
+     "https://www2.census.gov/programs-surveys/cfs/technical-documentation/geographies/list2022.xlsx"
+    ]
+   ],
+   "pages": [
+    "freight"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "freight_faf",
+   "name": "Freight Analysis Framework",
+   "short": "Freight Analysis Framework",
+   "agency": "Bureau of Transportation Statistics and Federal Highway Administration",
+   "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
+   "docs": null,
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "The federal dataset catalog lists US government works terms: https://catalog.data.gov/dataset/freight-analysis-framework",
+   "is": "A national freight model built on the survey.",
+   "good": "Comparing boundary crossings with true shipment ends.",
+   "cannot": "No published local sampling errors.",
+   "filters": [
+    [
+     "release",
+     "6.0, 2022, commodity group 24, zone 392, all modes"
+    ],
+    [
+     "partners",
+     "Domestic only, ranked by value"
+    ],
+    [
+     "geography",
+     "https://faf.ornl.gov/faf6/data/FAF6%20Zone%20ID%20with%202022%20CFS%20Area%20Code.xlsx"
+    ]
+   ],
+   "pages": [
+    "freight"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "heritage_register",
    "name": "NEO Polymer Wins register, heritage and discoveries collections",
    "short": "NEO Polymer Wins register",
@@ -1598,6 +1701,15 @@
    "n_sources": 4
   },
   {
+   "slug": "freight",
+   "sources": [
+    "freight_cbp",
+    "freight_cfs",
+    "freight_faf"
+   ],
+   "n_sources": 3
+  },
+  {
    "slug": "atlas",
    "sources": [
     "ipeds_directory",
@@ -1713,8 +1825,8 @@
   }
  ],
  "totals": {
-  "n_sources": 31,
-  "n_pages": 23,
+  "n_sources": 34,
+  "n_pages": 24,
   "n_key_required": 5,
   "key_sources": [
    "cbp",
@@ -1732,9 +1844,9 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 172,
+  "n_filter_lines": 179,
   "routes": {
-   "bulk": 7,
+   "bulk": 10,
    "internal": 6,
    "api": 15,
    "portal": 3
@@ -1744,8 +1856,8 @@
    "ipeds",
    "onet_education"
   ],
-  "n_terms": 14,
-  "n_public": 25,
+  "n_terms": 17,
+  "n_public": 28,
   "most_used": "qcew",
   "most_used_pages": 8,
   "n_single_source_pages": 8,
@@ -1759,7 +1871,7 @@
    "revisions",
    "wages"
   ],
-  "n_build_scripts": 59,
+  "n_build_scripts": 61,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -1772,6 +1884,7 @@
   "corrections": "PUBLISHED",
   "cost-scissors": "PUBLISHED",
   "federal-money": "PUBLISHED",
+  "freight": "PUBLISHED",
   "funding-map": "PUBLISHED",
   "key-figures": "PUBLISHED",
   "laborshed": "PUBLISHED",
@@ -2622,6 +2735,7 @@
    "n_register": 3,
    "sources": [
     "cbp",
+    "freight_cbp",
     "nem",
     "qcew",
     "qwi",
@@ -3172,14 +3286,14 @@
   }
  ],
  "checks": {
-  "n_pages": 23,
-  "n_claims": 555,
+  "n_pages": 24,
+  "n_claims": 562,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 533,
+  "n_auto": 540,
   "n_hub_claims": 7,
-  "n_site_claims": 562,
-  "n_site_pages": 25
+  "n_site_claims": 569,
+  "n_site_pages": 26
  },
  "vintage": {
   "n_revised": 259,
