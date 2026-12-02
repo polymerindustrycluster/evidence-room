@@ -48,7 +48,6 @@
         "funding-map",
         "accountability",
         "scorecard",
-        "index",
         "cluster-health"
       ],
       "history": [
@@ -231,9 +230,9 @@
       "unit": "USD/year",
       "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-12, closed FY2019-FY2025, in 2025 dollars.",
       "status": "agreed",
-      "action": "Current federal-money, cluster-health and index use $41.4M and 1.2 years.",
+      "action": "Federal money and cluster health compare the award with the annual mean. Key figures repeats the mean.",
       "pages": [
-        "index",
+        "key-figures",
         "cluster-health",
         "federal-money"
       ],
@@ -369,7 +368,6 @@
       "status": "agreed",
       "conflict": "2.32x on cluster-health, 2.44x on index, same subject.",
       "pages": [
-        "index",
         "cluster-health"
       ],
       "observability": "public",
