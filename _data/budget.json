@@ -1,0 +1,292 @@
+{
+ "_readme": [
+  "Phone page budgets at 390x844, measured in the built pages. See DESIGN.md.",
+  "",
+  "Ceilings hold each page at its recorded size. A measure without a ceiling",
+  "must meet its target where one is set. Reference pages have type and colour",
+  "limits. Words total counts shown and folded copy and has no fixed target.",
+  "",
+  "Run node tools/budget.mjs --tighten when a page shrinks. The gate lowers",
+  "ceilings as far as their targets, and lowers words total to the new count.",
+  "To raise a ceiling, record page, measure, from, to and the date of its",
+  "DECISIONS.md heading in raises."
+ ],
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "targets": {
+  "story": {
+   "screens": 10,
+   "words_shown": 900,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "hub": {
+   "screens": 6,
+   "words_shown": 700,
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "key-figures": {
+   "screens": 6,
+   "words_shown": 740,
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "reference": {
+   "type_sizes": 5,
+   "text_colours": 4
+  }
+ },
+ "ceilings": {
+  "accountability": {
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "atlas": {
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 6452,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "chain": {
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 4117,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "churn": {
+   "screens": 10.5,
+   "words_shown": 976,
+   "words_total": 5578,
+   "standfirst_words": 23,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "cluster-health": {
+   "screens": 9.5,
+   "words_shown": 900,
+   "words_total": 9090,
+   "standfirst_words": 34,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "collaboration": {
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 2439,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "corrections": {
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "cost-scissors": {
+   "screens": 10,
+   "words_shown": 1233,
+   "words_total": 3730,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "federal-money": {
+   "screens": 10.5,
+   "words_shown": 900,
+   "words_total": 8176,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "funding-map": {
+   "screens": 14.1,
+   "words_shown": 1240,
+   "words_total": 3635,
+   "standfirst_words": 0,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "index": {
+   "screens": 6,
+   "words_shown": 700,
+   "words_total": 469,
+   "standfirst_words": 0,
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "laborshed": {
+   "screens": 10.9,
+   "words_shown": 900,
+   "words_total": 3636,
+   "standfirst_words": 42,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "location-quotient": {
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 3721,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "occupations": {
+   "screens": 12.2,
+   "words_shown": 900,
+   "words_total": 5965,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "patents": {
+   "screens": 9,
+   "words_shown": 900,
+   "words_total": 2365,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "peers": {
+   "screens": 9,
+   "words_shown": 988,
+   "words_total": 5141,
+   "standfirst_words": 40,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "programs": {
+   "screens": 12.7,
+   "words_shown": 1381,
+   "words_total": 5551,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "reach": {
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 2633,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "realwage": {
+   "screens": 8.8,
+   "words_shown": 900,
+   "words_total": 4214,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "revisions": {
+   "screens": 9.1,
+   "words_shown": 900,
+   "words_total": 4830,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "scorecard": {
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "sources": {
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "timeline": {
+   "screens": 11.8,
+   "words_shown": 1275,
+   "words_total": 5677,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "wages": {
+   "screens": 11.5,
+   "words_shown": 1212,
+   "words_total": 4970,
+   "standfirst_words": 31,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  }
+ },
+ "raises": [
+  {
+   "page": "chain",
+   "measure": "words_total",
+   "from": 4259,
+   "to": 4266,
+   "decision": "2026-12-01"
+  },
+  {
+   "page": "peers",
+   "measure": "words_total",
+   "from": 5630,
+   "to": 5650,
+   "decision": "2026-12-01"
+  },
+  {
+   "page": "chain",
+   "measure": "words_total",
+   "from": 4074,
+   "to": 4117,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "revisions",
+   "measure": "words_total",
+   "from": 4807,
+   "to": 4830,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "location-quotient",
+   "measure": "words_total",
+   "from": 3707,
+   "to": 3721,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "words_total",
+   "from": 9071,
+   "to": 9090,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "peers",
+   "measure": "words_total",
+   "from": 5124,
+   "to": 5141,
+   "decision": "2026-12-02"
+  }
+ ]
+}

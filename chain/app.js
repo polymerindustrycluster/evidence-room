@@ -128,7 +128,7 @@ function drawChain(hits) {
 
   const defs = el("defs");
   const grad = el("linearGradient", {id:"ribbon", x1:"0", y1:"0", x2:"1", y2:"0"});
-  [["0%","#2E93A6"],["42%","#1A8A9E"],["100%","#3FA7B6"]].forEach(([o,c]) =>
+  [["0%","#2E93A6"],["42%","var(--t4)"],["100%","#3FA7B6"]].forEach(([o,c]) =>
     grad.appendChild(el("stop", {offset:o, "stop-color":c})));
   defs.appendChild(grad);
   const hatch = el("pattern", {id:"hatch", width:"7", height:"7",
@@ -210,7 +210,8 @@ function drawChain(hits) {
   chainSvg.setAttribute("viewBox", `0 0 ${CH.w} ${CH.h + CH.foot}`);
 
   document.getElementById("scalenote").innerHTML = filtered
-    ? `<b>Scale re-fits to this query</b>: widest stage is ${N(scaleMax)}`
+    ? (Math.max(...counts) ? `<b>Scale re-fits to this query</b>: widest stage is ${N(scaleMax)}`
+                           : `<b>No stage has a match</b>`)
     : `<b>Scale</b>: widest stage is ${N(scaleMax)} companies`;
   drawChainBars(vals, base, expected, filtered);
   PV.rove(chainSvg, ".tierhit");    // one Tab stop for the six stages, arrows between them
@@ -451,12 +452,8 @@ function headline(hits) {
        the static one was not, so a reader without JavaScript met the old universal
        ("Every company ... classified in the fourteen counties") while a reader with it met
        a bug report. Two deks, two findings, one page. */
-    sf.innerHTML = `The Polymer Industry Cluster&rsquo;s register carries <b>${N(meta.neo_total)}</b>
-      company records with qualifying addresses in fourteen Northeast Ohio counties.
-      It is a record inventory, not a census of regional companies or plants.
-      ${N(meta.holdout_total)} previously included records are held out and named below.
-      The molecule end means raw materials and feedstock. Type what you need to make
-      into the box below.`;
+    sf.innerHTML = `Of the register’s <b>${N(meta.neo_total)} company records</b> with qualifying addresses in fourteen Northeast Ohio
+      counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators. Another ${N(meta.unclassified)} records carry no value-chain role.`;
     return;
   }
   const cties = new Set(hits.map(h => h.c).filter(Boolean));
@@ -467,11 +464,12 @@ function headline(hits) {
   sf.innerHTML = hits.length
     ? `Across ${cties.size} ${cties.size === 1 ? "county" : "counties"}${members ?
         `, ${members} of them ${members === 1 ? "a PIC member" : "PIC members"}` : ""}.
-       The ribbon shows where on the chain they sit, rescaled to this query; under each stage is
-       how many of everything classified there this reaches.${state.loose ? ` <b>No company matched
+       ${state.q.trim() || state.county   // the same test drawChain uses: a stage alone does not rescale
+          ? "The ribbon shows where on the chain they sit, rescaled to this query; under each stage is how many of everything classified there this reaches."
+          : "The ribbon still shows the whole register, with this stage marked."}${state.loose ? ` <b>No company matched
        every word</b>, so this is a broadened match on any of them.` : ""}`
     : `PIC’s notes hold no classified match. That is a gap in the notes as often as a gap in the
-       region: ${N(meta.unclassified)} companies here still carry no capability tags at all.`;
+       region: ${N(meta.unclassified)} records here still carry no value-chain role.`;
 }
 
 /* A CONTROL THAT REDRAWS ITSELF KEEPS THE READER'S FOCUS. Pressing a stage or a county
@@ -505,12 +503,11 @@ function renderAll() {
   if (state.tier) bits.push(tiers.find(x => x.key === state.tier).label);
   if (state.county) bits.push(state.county + " County");
   document.getElementById("ressub").innerHTML = bits.length || state.q
-    ? `${N(hits.length)} of ${N(meta.neo_total)} classified companies${
-        bits.length ? " &middot; " + bits.join(" &middot; ") : ""}. Showing the first
+    ? `${N(hits.length)} of ${N(meta.neo_total)} records${
+        bits.length ? " &middot; " + bits.join(" &middot; ") : ""}. Company records: first
         ${Math.min(48, hits.length)}.`
     : `All ${N(meta.neo_total)} records with a qualifying address in the fourteen counties,
-       ${N(meta.unclassified)} of them not yet classified. Showing the first 48. Every card links to
-       the company’s own site, never to a PIC judgment.`;
+       ${N(meta.unclassified)} of them not yet classified. Company records: first 48.`;
   document.getElementById("ressrc").innerHTML =
     `Source: GAC-PIC vault company notes, extracted ${meta.as_of}. Capability is inferred from those
      notes. PIC does not certify these firms and this page is not a supplier qualification.`;
@@ -600,6 +597,12 @@ addEventListener("resize", () => { drawChain(search()); }, {passive:true});
 /* W4 scope chip for the register count, in its own host so the query-driven standfirst
    rewrite never removes it. */
 PV.scopeChip(document.getElementById("chainfig"), "chain-neo-total");
+const feedstock = companies.filter(c => c.t.includes("monomer")).length;
+const converters = companies.filter(c => c.t.includes("fabricate")).length;
+PV.figures([
+  ["key", feedstock, `feedstock companies against ${converters} converters and fabricators`,
+   "", {scope: "chain-supply-demand"}],
+]);
 
 /* The page's own dated correction, in the house block (2026-10-04, DECISIONS.md D1). */
 PV.whatWeGotWrong([{

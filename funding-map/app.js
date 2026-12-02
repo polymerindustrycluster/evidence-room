@@ -1213,13 +1213,10 @@ function loadData(file) {
       const big = ex.awards.slice().sort((a, b) => b.amount - a.amount)[0];
       const rest = ex.awards.filter((w) => w !== big);
       unit.textContent =
-        ` One row is one award line, not one organization. ${numword(multi.length, true)} ` +
-        `organizations hold more than one award and appear on more than one row, so the ` +
+        ` ${numword(multi.length, true)} organizations hold multiple awards. ` +
         /* Curly, not straight: tools/style.mjs asserts the house apostrophe against the
            rendered page, and a template literal is the easiest place to lose it. */
-        `finder above the map, which adds an organization’s awards together, can read ` +
-        `higher than any row here: ${ex.name} is ${fmt(ex.total)} in the finder and ` +
-        `${fmtFull(big.amount)} in its largest row, the difference being a ` +
+        `${ex.name}’s ${fmt(ex.total)} in the finder includes its ${fmtFull(big.amount)} table row and a ` +
         `${fmtFull(rest[0].amount)} ${rest[0].funds}.`;
     }
     const recon = document.getElementById('recon-more');
@@ -1603,7 +1600,7 @@ function loadData(file) {
       ? 'Left to right: each award, the machine it runs through, then who receives the money. ' +
         'Taller means more dollars. The Ohio hub’s five bands sit on a larger scale of their ' +
         'own so the smallest can carry a label, and the threads into single recipients are not ' +
-        'to scale.'
+        'to scale. Hatching marks match money.'
       : '';
 
     const root = mode === 'diagram' ? (renderDiagram(W), viz) : renderCards();

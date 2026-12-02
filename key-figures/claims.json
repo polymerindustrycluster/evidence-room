@@ -1,0 +1,4 @@
+{
+  "_note": "Each row repeats a figure checked on its story. render_static.py checks the row against that story's key figure, claim scope, headline and eyebrow.",
+  "claims": []
+}

@@ -149,45 +149,28 @@ const pts = years.map(y => {
 });
 const dip = pts.reduce((a, b) => b.med < a.med ? b : a);
 
-/* The job-count link (W4) at the foot of the standfirst, whose last sentence prints the
-   33,529 total. */
 document.getElementById("cover-count").insertAdjacentHTML("afterend", PV.differsLink());
 
-/* ------------------------------------------------------------------- hero stats */
-/* Exactly one accented card, and it is the headline's number: the H1 says "1.2 times", so
-   the median-premium card carries the lime rule and the row has one focal point. */
-/* Card 3 used to be the employment-weighted 78%. It came out: it was the one hero number
-   with no denominator on it and no job count anywhere on the page to check it against, and
-   it landed a rounding apart from 40/51 = 78.4% two cards away, so it read as the headline
-   said twice. Its replacement is the page's own counterweight, which is checkable from the
-   scatter (7 beat both + 33 beat the town only = 40; 33 + 11 = 44; 40 + 44 − 33 = 51) and
-   which puts the bad half of the finding in the hero row instead of only in act three.
-   Card 1 now carries the de-duplicated tally beside the headline it corrects. */
 PV.figures([
-  ["", `${above} of ${rows.length}`, "published pairings out-pay their county",
-   `one polymer industry in one county, ${D.meta.latest}. Counting only the finest
-    industry detail in each county instead: ${dAbove} of ${dedup.length}.`, {scope: "wage-premium-count"}],
-  ["key", medPrem.toFixed(2) + "×", "median premium, over pairings",
-   `the middle of the ${rows.length} pairings pays a fifth more than its county’s average
-    job. The employment-weighted median of group-average ratios is
-    ${jobMed.toFixed(2)}× for broad 325+326 (${N(jobsOnce)} jobs), versus
-    ${narrowMed.toFixed(2)}× for narrow 3252+3255+326 (${N(jobsNarrow)} jobs).
-    Both weight group means; neither is median worker pay.`, {scope: "headline-median-premium"}],
-  ["", `${usBelow} of ${rows.length}`, "pay under their own industry nationally",
-   `the typical one about 12 percent less (${usMed.toFixed(2)}×). ${qBeatTrail} pairings
-    are in both counts, which is how ${above} and ${usBelow} fit inside ${rows.length}.`, {scope: "vs-us-counterweight"}],
+  ["key", "10 of 11", "counties: chemicals outpaid other factories",
+   "", {scope: "wage-other-factories"}],
+  ["", medPrem.toFixed(2) + "×", "median premium, over pairings",
+   "against the county’s average job", {scope: "headline-median-premium"}],
+  ["", `${above} of ${rows.length}`, "pairings out-pay their county",
+   `At the finest industry detail, ${dAbove} of ${dedup.length}.
+    <details class="pv-more"><summary>More</summary><span>${usBelow} of ${rows.length} pairings pay under their own industry nationally.
+    ${qBeatTrail} pairings are in both counts.</span><p class="pv-scope" data-claim="vs-us-counterweight"></p></details>`,
+   {scope: "wage-premium-count"}],
   ["", money(medWage), "the middle pairing’s weekly wage",
-   `about $${Math.round(medWage * 52 / 1000)},000 a year, averaged over that whole pairing
-    rather than any one person’s pay`, {scope: "median-weekly-wage"}]
+   `about $${Math.round(medWage * 52 / 1000)},000 a year`, {scope: "median-weekly-wage"}]
 ]);
 
 document.getElementById("sv1").textContent = chemMed.toFixed(2) + "×";
 document.getElementById("sv1d").textContent =
-  `about a third above the county’s average job; all ${chem.length} pairings clear it`;
+  `all ${chem.length} above the county average`;
 document.getElementById("sv2").textContent = prodMed.toFixed(2) + "×";
 document.getElementById("sv2d").textContent =
-  `level with the county’s average job; ${prodAbove} of ${prod.length} above it, and every one ` +
-  `of the page’s ${belowN} below-average pairings`;
+  `${prodAbove} of ${prod.length} above the county average; all ${belowN} below-average pairings make plastics or rubber`;
 
 /* ------------------------------------------------------- county selector + verdict */
 let SEL = null;
@@ -195,9 +178,7 @@ const dim = r => SEL && r.name !== SEL;
 function verdict() {
   const v = document.getElementById("verdict");
   if (!SEL) {
-    v.innerHTML = `<b>All twelve counties:</b> ${above} of ${rows.length} pairings pay
-      above their county&rsquo;s average job, and every county keeps at least one
-      above-average pairing. Tap a county to re-read the chart from its seat.`;
+    v.innerHTML = `<b>Every county</b> has an above-average pairing.`;
     return;
   }
   const rs = Object.values(byC[SEL]);
@@ -641,18 +622,18 @@ document.getElementById("premtable").innerHTML = tableView("p",
    work out that two of the six contain the other four. It is stated first now, so the
    72 arrives already explained. */
 document.getElementById("premsrc").innerHTML =
-  `${D.meta.source}, ${D.meta.latest}; ${FP.words} Northeast Ohio counties. Ratio =
+  `<p class="src">${D.meta.source}, ${D.meta.latest}; ${FP.words} Northeast Ohio counties. Pairings too small to publish are absent, not zero.</p>
+   <details class="pv-more"><summary>More</summary><p>Ratio =
    average weekly wage &divide; the county&rsquo;s all-industry average. Two of the six
    industries, 325 chemical manufacturing and 326 plastics and rubber products, are
    groups holding the other four, so a county can appear twice: once for a group and
    once for a part of it. Counting each family once per county, these
    ${rows.length} rows cover ${N(jobsOnce)} jobs; the Jobs column itself sums to
    ${N(jobsCol)}, because ${N(jobsTwice)} jobs sit in both a group row and a part row.
-   Pairings too small to publish are absent, not zero: the
-   ${[...new Set(D.latest_rows.map(r => r.naics))].length} tracked industries across
+   The ${[...new Set(D.latest_rows.map(r => r.naics))].length} tracked industries across
    ${counties.length} counties make
    ${[...new Set(D.latest_rows.map(r => r.naics))].length * counties.length} possible
-   pairings, and ${rows.length} of them are published.`;
+   pairings, and ${rows.length} of them are published.</p></details>`;
 document.getElementById("scattable").innerHTML = tableView("s",
   `Pay against the county and against the same industry nationally, ${D.meta.latest}. ` +
   `Above 1.00 means the work out-pays that comparison. Same ${rows.length} rows as the ` +
@@ -664,8 +645,10 @@ document.getElementById("scattable").innerHTML = tableView("s",
   [...rows].sort((a, b) => a.vs_us - b.vs_us).map(r => [r.name, tlab(r),
     r.vs_local_all.toFixed(2), r.vs_us.toFixed(2), N(r.emp)]));
 document.getElementById("scatsrc").innerHTML =
-  `${D.meta.source}, ${D.meta.latest}; ${FP.words} Northeast Ohio counties. National
-   comparison: county weekly wage ÷ the same industry&rsquo;s U.S. average weekly wage.`;
+  `<p class="src">${D.meta.source}, ${D.meta.latest}; ${FP.words} Northeast Ohio counties.</p>
+   <details class="pv-more"><summary>More</summary><p>National
+   comparison: county weekly wage ÷ the same industry&rsquo;s U.S. average weekly wage. Lake County
+   chemicals is the far-right dot, 2.09&times; its county and 1.04&times; its industry.</p></details>`;
 document.getElementById("trendtable").innerHTML = tableView("t",
   "The middle pairing each year, and the middle half of pairings around it",
   ["Year", "Middle pairing", "Middle half, low", "Middle half, high", "Pairings measured"],
@@ -676,12 +659,7 @@ document.getElementById("trendsrc").innerHTML =
    are big enough to publish in a given year, so the set behind each year shifts slightly.`;
 
 document.getElementById("closersub").innerHTML =
-  `${above} of ${rows.length} pairings beat their county&rsquo;s average job, a
-   <b>${medPrem.toFixed(2)}×</b> median across pairings that has held for a decade
-   (<b>${jobMed.toFixed(2)}×</b> as an employment-weighted median of group-average ratios),
-   and <b>${usBelow} of ${rows.length}</b> still pay under their own
-   industry&rsquo;s national average. Both halves are checkable from the same public
-   file, and the honest recruiting pitch carries both.`;
+  `${qBeatTrail} pairings beat their county’s average job while trailing their industry nationally.`;
 
 /* --------------------------------------------------------------------- assemble */
 const manufacturing = await PV.data("mfg.json");

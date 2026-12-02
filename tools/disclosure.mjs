@@ -76,11 +76,13 @@ const CARDS = (() => {
   if (!existsSync("dist/index.html")) return null;
   const html = readFileSync("dist/index.html", "utf8"), out = {};
   for (const m of html.matchAll(/<a class="card"[^>]*data-slug="([^"]+)"[\s\S]*?<\/a>/g)) {
-    const pill = m[0].match(/<span class="pill proto">([^<]*)<\/span>/);
-    out[m[1]] = pill ? pill[1].trim().toUpperCase() : "PUBLISHED";
+    const label = m[0].match(/<span class="prototype">([^<]*)<\/span>/);
+    out[m[1]] = label ? label[1].trim().toUpperCase() : "PUBLISHED";
   }
   return out;
 })();
+
+const CAPTURES = JSON.parse(readFileSync("index/img/stories.json", "utf8"));
 
 /* HOW THIS WAS MADE AND CHECKED, AND CITE AS (DECISIONS.md, 5 October 2026). Every page
  * carries, under its byline, a toggle that opens a short box ending in a "Cite as" line,
@@ -209,11 +211,27 @@ return {async check(n, p) {
                 differs: [...document.querySelectorAll(".pv-differs a")].map(a => [a.getAttribute("href"),
                   t(a), a.closest(".figv") ? t(a.closest(".figv").querySelector(".n"))
                     : t(a.closest(".pv-differs").previousElementSibling)]),
-                /* a hub card's short question, and whether a screen reader hears it (fresh-eyes
-                   access read, 1 November 2026: each card's name read its question twice) */
-                kicks: [...document.querySelectorAll(".card[data-slug] .kick")].map(k => [k.closest(".card").dataset.slug,
-                  t(k), !!k.closest("[aria-hidden=true]") || [...k.childNodes].every(c =>
-                    c.nodeType === 1 ? c.getAttribute("aria-hidden") === "true" : !c.textContent.trim())]),
+                repeated: [...document.querySelectorAll(".card[data-slug]")].flatMap(card => {
+                  const heading = card.querySelector("h3");
+                  const text = t(heading);
+                  const duplicate = [...card.children].find(el => el !== heading && !el.closest("[aria-hidden=true]")
+                    && text && t(el) === text);
+                  return duplicate ? [[card.dataset.slug, text]] : [];
+                }),
+                firstChart: (() => {
+                  const svg = [...document.querySelectorAll("svg")].find(svg => {
+                    const box = svg.getBoundingClientRect();
+                    return box.width > 200 && box.height > 80 && !svg.closest(".mast");
+                  });
+                  return [t(svg?.querySelector(":scope > title")) || svg?.getAttribute("aria-label"),
+                    t(svg?.querySelector(":scope > desc"))].filter(Boolean).join(" ");
+                })(),
+                figures: [...document.querySelectorAll(".figv.key")].map(tile => {
+                  const label = tile.querySelector(".k")?.cloneNode(true);
+                  label?.querySelectorAll(".pv-sr").forEach(el => el.remove());
+                  return {value: t(tile.querySelector(".n")), label: t(label),
+                    claim: tile.querySelector(".pv-scope")?.dataset.claim || null};
+                }),
                 jobs: (() => { const m = document.querySelector("table.pv-jobcounts")?.closest(".pv-jobcounts-mount");
                   return m ? {id: m.id, rows: [...m.querySelectorAll("tbody tr")].map(tr =>
                     [...tr.cells].map(c => t(c)).concat(tr.querySelector("a")?.getAttribute("href") || ""))} : null; })(),
@@ -230,7 +248,7 @@ return {async check(n, p) {
      _data/corrections_by_page.json and linking to its view of the log. A page with none
      prints none. */
   if (r.made) {
-    const want = (CORR.pages?.[n] || []).filter(e => !e.before_publication).length;
+    const want = (n === "index" ? [] : CORR.pages?.[n] || []).filter(e => !e.before_publication).length;
     if (r.made.corrInByline) probs.push("the corrections count sits in the byline row, not the how-we-checked box");
     if (want && !r.made.corr) probs.push(`no corrections line in the how-we-checked box; the log has ${want}`);
     else if (want) {
@@ -371,11 +389,15 @@ return {async check(n, p) {
         if (got.join("\n") !== want.join("\n"))
           probs.push(`job-count table differs from _data/jobcounts.json: ${got.find((g, i) => g !== want[i]) || "row count " + got.length}`);
       }
-      if (!w.kicks.length) probs.push("cannot inspect: no hub card carries a .kick");
-      for (const [slug, text, hidden] of w.kicks)
-        if (!hidden) probs.push(`card ${slug}: its kicker "${text}" is read aloud before the same question in its heading`);
+      for (const [slug, text] of w.repeated)
+        probs.push(`card ${slug}: its heading "${text}" is read aloud twice`);
     }
   }
+  const capture = CAPTURES[n];
+  if (capture && JSON.stringify(r.w4.figures) !== JSON.stringify([capture.figure]))
+    probs.push(`key figure differs from the captured figure: ${JSON.stringify(r.w4.figures)}`);
+  if (capture && r.w4.firstChart !== capture.alt)
+    probs.push("first chart description differs from the hub picture's alt text");
   /* status: see the note above BANNER */
   const want = DECLARED[n];
   if (!want) probs.push("cannot inspect status: no single meta.status declared in its masthead data");
