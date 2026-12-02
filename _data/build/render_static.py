@@ -266,24 +266,24 @@ def story_html(slug: str, geo: str, capture: dict) -> tuple[str, str, str]:
     pic = (f'<img class="hub-picture" src="img/{slug}.jpg" width="600" height="400" '
            f'alt="{alt}"')
     href = f"../{slug}/"
-    card = (f'<a class="card" href="{href}" data-slug="{slug}" data-geo="{html.escape(geo)}">\n'
-            f'  {pic} loading="lazy">\n  <h3>{title}</h3>\n'
-            f'  <p class="hub-scope">{where_when}{prototype}</p>\n</a>')
+    link = f'<a class="card" href="{href}" data-slug="{slug}" data-geo="{html.escape(geo)}">'
+    location = f'<p class="hub-scope">{where_when}{prototype}</p>'
     basis = html.escape(", ".join(scope[field] for field in SCOPE_FIELDS))
     draft = '; <span class="prototype">Prototype</span>' if prototype else ""
     row = (f'<tr class="numbers-row" data-story="{slug}" role="row">\n'
            f'  <th scope="row" role="rowheader" class="question"><a href="{href}">{question}</a></th>\n'
            f'  <td role="cell"><b class="value">{html.escape(number)}</b> <span>{html.escape(label)}</span></td>\n'
            f'  <td role="cell">{title}</td><td class="basis" role="cell">{basis}{draft}</td>\n</tr>')
-    lead = ""
     if slug == "peers":
         quote = html.escape(spec["quote"]["text"])
-        lead = (f'<section class="hub-lead">\n  <div>\n'
-                f'    <h1><a href="{href}">{title}</a></h1>\n'
+        lead = (f'<section class="hub-lead">\n{link}\n  <div>\n'
+                f'    <h1>{title}</h1>\n'
                 f'    <p class="hub-quote">{quote}</p>\n'
-                f'    <p class="hub-scope">{where_when}</p>\n  </div>\n'
-                f'  {pic} fetchpriority="high">\n</section>')
-    return card, row, lead
+                f'    {location}\n  </div>\n'
+                f'  {pic} fetchpriority="high">\n</a>\n</section>')
+        return "", row, lead
+    card = f'{link}\n  {pic} loading="lazy">\n  <h3>{title}</h3>\n  {location}\n</a>'
+    return card, row, ""
 
 
 def story_regions(groups: dict, captures: dict) -> tuple[str, str, str]:
@@ -297,11 +297,15 @@ def story_regions(groups: dict, captures: dict) -> tuple[str, str, str]:
                     f'<td colspan="4" role="rowheader"><h2>{name}</h2></td></tr>')
         for slug, geo in stories.items():
             card, row, opening = story_html(slug, geo, captures[slug])
-            lead = opening or lead
-            cards.append(card)
+            if opening:
+                lead = opening
+            else:
+                cards.append(card)
             rows.append(row)
         cards.append("</div></section>")
         rows.append("</tbody>")
+    if not lead:
+        raise ValueError("peers: missing the hub lead")
     headings = "".join(f'<th scope="col" role="columnheader">{name}</th>'
                        for name in ("Question", "Figure", "Finding", "Basis"))
     table = ['<table class="numbers-table" role="table" aria-label="Key figures by story">',
@@ -408,5 +412,5 @@ if __name__ == "__main__":
         print(f"{page}: {msg}")
     if not probs:
         n = sum(len(stories) for stories in story_groups().values())
-        print(f"{n} listed stories, {n} hub cards, {n} key-figure rows and {n} current chart pictures")
+        print(f"{n} listed stories, 1 lead + {n - 1} hub cards, {n} key-figure rows and {n} current chart pictures")
     sys.exit(1 if probs else 0)

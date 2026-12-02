@@ -848,10 +848,15 @@ def check_hub(arts: list[str]) -> None:
     except (OSError, ValueError, KeyError) as exc:
         err("hub", "index/story-order.json", str(exc))
     else:
-        cards = Counter(re.findall(r'<a class="card"[^>]*data-slug="([^"]+)"', blob))
+        markup = read(hub, "index.html")
+        story_links = r'<a class="card"[^>]*data-slug="([^"]+)"'
+        leads = re.findall(r'<section class="hub-lead">(.*?)</section>', markup, re.S)
+        if len(leads) != 1 or re.findall(story_links, leads[0]) != ["peers"]:
+            err("hub", "index lead", "expected exactly one lead linking to peers")
+        entries = Counter(re.findall(story_links, markup))
         table = read(WEB, "key-figures", "index.html")
         rows = Counter(re.findall(r'<tr class="numbers-row" data-story="([^"]+)"', table))
-        for name, got in (("index cards", cards), ("numbers rows", rows)):
+        for name, got in (("index lead plus cards", entries), ("key-figure rows", rows)):
             if got != wanted:
                 err("hub", name, f"expected one per story: missing {dict(wanted - got)}, extra {dict(got - wanted)}")
         if not re.search(r'<a href="\.\./key-figures/" data-listed="key-figures">', blob):

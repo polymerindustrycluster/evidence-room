@@ -864,9 +864,9 @@ const CASES = [
    inject: s => s.replace("Where does Ohio rank?", "Where does Ohio rank among states and metros?")},
 
   {gate: "disclosure", page: "index", args: ["index"],
-   expect: /card peers: its heading .* is read aloud twice/,
+   expect: /card laborshed: its heading .* is read aloud twice/,
    defect: "a hub card whose heading is repeated aloud in the same link",
-   inject: s => s.replace(/(data-slug="peers"[^>]*>[\s\S]*?)(<h3>(.*?)<\/h3>)/,
+   inject: s => s.replace(/(data-slug="laborshed"[^>]*>[\s\S]*?)(<h3>(.*?)<\/h3>)/,
                           '$1<p class="hub-scope">$3</p>$2')},
 
   {gate: "consistency", page: "key-figures", file: "key-figures/index.html",
@@ -875,9 +875,9 @@ const CASES = [
    defect: "a numbers Question drifting from the story's eyebrow",
    inject: s => s.replace("How big is the Tech Hub award?", "Where does federal money go?")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /nojs:19 of 20 expected cards render/,
+  {gate: "verify", page: "index", args: ["index"], expect: /nojs:19 of 20 expected hub entries render/,
    defect: "a hub card that exists only when JavaScript writes it",
-   inject: s => s.replace(/<a class="card"[^>]*data-slug="peers"[\s\S]*?<\/a>/, card =>
+   inject: s => s.replace(/<a class="card"[^>]*data-slug="laborshed"[\s\S]*?<\/a>/, card =>
      `<script>document.currentScript.insertAdjacentHTML("beforebegin", ${JSON.stringify(card)});</script>`)},
 
   {gate: "coldopen", page: "index", args: ["index"], expect: /FAIL  lead picture @\d+px on phone/,
@@ -892,7 +892,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static cards region is stale/,
    defect: "a hand-edited card headline differs from the story",
-   inject: s => s.replace(/(<h3>)Ohio led the country/, "$1Ohio trailed the country")},
+   inject: s => s.replace("<h3>No county holds this labor market alone.", "<h3>One county holds this labor market alone.")},
 
   {gate: "consistency", page: "chain", file: "chain/app.js",
    command: "python3", args: ["_data/build/verify_consistency.py"],

@@ -1,16 +1,17 @@
 :root { --action: var(--teal); }
 body { background: var(--bg); color: var(--text); }
 main a, .hub-foot a { color: var(--teal); }
-.hub-lead {
+.hub-lead .card {
   display: grid;
+  color: var(--text);
+  text-decoration: none;
   grid-template-columns: 5fr 7fr;
   align-items: center;
   gap: 40px;
   padding: 36px 0;
 }
 .hub-lead h1 { margin: 0; font-size: var(--fs-1); line-height: 1.1; }
-.hub-lead h1 a { color: inherit; text-decoration: none; }
-.hub-lead h1 a:hover { text-decoration: underline; }
+.hub-lead .card:hover h1, .picked .hub-lead .card.hit h1 { color: var(--teal); text-decoration: underline; }
 .hub-quote { margin: 12px 0; font-size: var(--fs-3); line-height: 1.45; }
 .hub-scope { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-4); line-height: 1.4; }
 .hub-scope .prototype { font-weight: 700; }
@@ -64,11 +65,8 @@ main a, .hub-foot a { color: var(--teal); }
 .hub-foot .pv-jobcounts th { color: var(--text); }
 .hub-foot .pv-jobcounts thead th { text-transform: none; letter-spacing: 0; }
 .hub-foot .pv-jobcounts-scroll:focus-visible { outline: 2px solid var(--teal); }
-@media (min-width: 1000px) {
-  .hub-group:first-child .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 @media (max-width: 760px) {
-  .hub-lead { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
+  .hub-lead .card { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
   .hub-lead .hub-picture { max-width: 420px; margin-inline: auto; }
   .hub-group { grid-template-columns: 1fr; padding: 14px 0; gap: 8px; }
   .hub-group h2 { font-size: var(--fs-2); }
@@ -79,6 +77,6 @@ main a, .hub-foot a { color: var(--teal); }
     grid-template-rows: auto 1fr;
     column-gap: 14px;
   }
-  .card .hub-picture { grid-row: 1 / span 2; align-self: start; }
+  .cards .card .hub-picture { grid-row: 1 / span 2; align-self: start; }
   .card h3 { margin: 0; }
 }

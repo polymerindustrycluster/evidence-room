@@ -328,7 +328,7 @@ for (const name of names) {
         const shown = el => el && el.getClientRects().length && getComputedStyle(el).visibility === "visible";
         const items = name === "index"
           ? [...document.querySelectorAll(".card[data-slug]")].filter(el =>
-              shown(el) && el.querySelector("h3")?.textContent.trim() &&
+              shown(el) && el.querySelector("h1, h3")?.textContent.trim() &&
               el.querySelector("img")?.complete && el.querySelector("img")?.naturalWidth)
             .map(el => el.dataset.slug)
           : [...document.querySelectorAll("tr[data-story]")].filter(el => shown(el) && el.cells.length === 4 &&
@@ -338,11 +338,11 @@ for (const name of names) {
           ai: [...document.querySelectorAll(".byline")].some(el => shown(el) && el.textContent.includes("Claude (Anthropic)"))};
       }, name);
       if (!stories.length || content.items.join() !== stories.join())
-        out.push(`nojs:${content.items.length} of ${stories.length} expected ${name === "index" ? "cards" : "rows"} render`);
+        out.push(`nojs:${content.items.length} of ${stories.length} expected ${name === "index" ? "hub entries" : "rows"} render`);
       if (jobs && content.jobs !== jobs.rows.length) out.push(`nojs:job-count table has ${content.jobs} rows`);
       if (!content.ai || !["Revised ", "Cite as:"].every(t => r.has.includes(t)) || r.shown !== 1)
         out.push("nojs:missing visible byline, revision date or cite disclosure");
-      out.push(`nojs=${content.items.length} ${name === "index" ? "cards" : "rows"}, AI disclosure and cite`);
+      out.push(`nojs=${content.items.length} ${name === "index" ? "hub entries" : "rows"}, AI disclosure and cite`);
     } else {
       if (owed && (r.n !== 2 || r.shown !== 2)) out.push(`nojs:${r.shown} of ${r.n} text-version block(s) shown with scripting off, not 2 of 2`);
       else if (owed && !want.every(t => r.has.some(h => h.startsWith(t))))
