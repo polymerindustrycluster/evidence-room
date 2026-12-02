@@ -704,9 +704,11 @@ const CASES = [
    inject: s => s.replace('if (t.classList.contains("pv-tick") || saidAlready(t.textContent, said)) t.setAttribute',
                           'if (true) t.setAttribute')},
 
-  {gate: "access", page: "atlas", args: ["atlas"],
+  /* Re-anchored December 2026: a fold now follows atlas's map, so the old code lands on its
+     summary there. Chain's map is still followed by another chart's bypass. */
+  {gate: "access", page: "chain", args: ["chain"],
    expect: /"Skip the chart" before #map lands on another chart's "Skip the chart"/,
-   defect: "atlas's map bypass landing on the next chart's bypass rather than the map's directory",
+   defect: "a map's bypass landing on the next chart's bypass rather than the map's directory (atlas, until 1 November 2026)",
    inject: s => s.replace("if (own) { own.focus(); return; }", "")
                  .replace('!n.classList.contains("pv-skipchart") &&', "")},
 
