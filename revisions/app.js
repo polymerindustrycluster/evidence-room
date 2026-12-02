@@ -609,8 +609,7 @@ function distNote() {
      year-over-year arithmetic that fed only this line went with it rather than staying as
      four unused bindings. */
   document.getElementById("vgnote").innerHTML =
-    `${nice(d)} is the largest mover, not a lone one: of ${MATERIAL.length} months that
-     moved at least 0.1% from the month before, <b>${FLIPS.length} later reversed
+    `Of ${MATERIAL.length} months that moved at least 0.1% from the month before both as first published and as latest published, <b>${FLIPS.length} later reversed
      direction</b>, and ${FLIPBIG} of them are ${SHORT[s].toLowerCase()}.
      ${D.meta.source}.`;
 }
