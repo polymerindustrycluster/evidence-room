@@ -6,6 +6,80 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-01 — One design: a picture-led hub, a numbers page, and reference matter folded (John Swanson decided the direction; mechanism by Claude, for John's review)
+
+John reviewed four hub mockups and a restyled patents story on 1 December 2026. His standing
+complaint was that the room read as cluttered and long, most of all on a phone. Measured that day
+at 390px: the nineteen stories had a median of 3,070 words on screen over 19.9 phone screens, at
+most 38 percent of it narrative, and every page sampled had grown at almost every round of
+commits. Adding was gated and cutting was not.
+
+**What the room is for** (John, 1 December 2026): a public scorecard for the polymer industry
+told from public data; a public experiment in data journalism from free sources; and proof of how
+PIC works, with every source and figure published so that others can check it.
+
+John's decisions:
+
+1. **The hub is picture-led** (mockup A): one lead finding with its chart, then each story as a
+   card of chart picture, published headline, and one line of where and when.
+2. **The numbers get their own page**, `numbers/`: one row per story with its question, key
+   figure, finding and basis. It is the public scorecard for the industry. PIC's own performance
+   scorecard (`scorecard/`) stays unlisted; publishing it is a separate decision.
+3. **Story pages take the restyle**: white ground, at most five type sizes and four text colours,
+   no capital-letter labels, and one filled box (the panel behind the opening chart).
+4. **Reference matter is folded.** The methodology box is closed until opened, and a chart's notes
+   show only what changes how the chart is read.
+5. **The highlighted numbers are audited**, and so is the copy on every story, which reads too
+   long on a phone.
+
+Mechanism (Claude, for John's review):
+
+- **`DESIGN.md` is the one design page**, and `_data/budget.json` holds its numbers: a target for
+  each measure and a ceiling for each page. The ceiling is what the page measures today and may
+  only go down. `tools/budget.mjs` fails a page over its ceiling.
+- **Words are counted twice**: what a reader sees without opening anything, and everything in the
+  page. Both are held, so text cut from view cannot pile up in a fold.
+- **To add an element, remove one or record a decision here** and raise the number in the same
+  change. This is the rule that was missing.
+- **The targets of 900 words shown and 7 phone screens are provisional** until the patents worked
+  example is reviewed. They come from a four-minute read.
+- **The numbers page reads each story's own key figure** and fails on a story that marks none, so
+  it cannot print a number its story does not.
+
+Earlier decisions this reverses or moves, and where each job went:
+
+- **"The index says who PIC is and who the room is for"** (2026-10-04). The hub's headline ("The
+  polymer economy, with the working shown.") and standfirst are cut. The who-line moves, word for
+  word, to the hub's foot.
+- **"Three statuses, everywhere"** (2026-10-04). The three-word legend on the hub is cut. Status
+  still shows on every page that is not Published, and a prototype's card says "Prototype".
+- **"Corrections move below the headline finding, with a generated one-line summary"**
+  (2026-10-04; placement 2026-10-05 and 2026-10-06). Unchanged on stories. On the hub the summary
+  in the byline is cut; the record strip links the log.
+- **"The hub card is the one source of each kicker"** and **"the kicker must equal the hub's
+  question"** (both 2026-10-07). A card now shows the story's published headline, so the numbers
+  page's Question column becomes the one source of each kicker, and `[kicker]` reads it there. A
+  story's eyebrow keeps its question.
+- **The hub's "Start with a question" links** (the kicker's other source, 2026-10-07) are cut.
+  The lead finding and the first group of cards do that job.
+- **Hub cards lose their question, answer line, paragraph and pills** (the geography labels of
+  2026-10-04 and 2026-10-07). The hub writes no findings of its own; the claims that guarded card
+  sentences retire with them, and each figure stays guarded on its story.
+- **Scope chips, "Quote this", the glossary, the job-count table and "If you run a plant here"**
+  (2026-10-07) are unchanged. The job-count table stays on the hub, at its foot.
+- **On stories**: the label above each section heading is cut; the masthead's section label is
+  cut and its data date moves to the byline, still labelled (2026-10-05); the methodology box is
+  closed by default, with one line above it saying what is inside and how to report an error.
+  "How this was made and checked" and what would prove the headline wrong (2026-10-04) are
+  unchanged.
+
+Held until PIC Marcom answers, with today's treatment kept meanwhile: a serif display face for
+headlines; body text in brand charcoal (#585955) rather than #141A1C; and the colour mark on a
+light masthead.
+
+Fitness (proposed, for John to confirm): John is the first user, taking a row of the numbers page
+into a board, funder or Marcom piece; non-use by 28 February 2027 is a finding.
+
 ## 2026-11-03 — PIC-18 replaces PIC-12 for federal-data pages (John Swanson)
 
 - **The footprint is now PIC-18.** It is the NEO-SMART eighteen-county region: JobsOhio's Team NEO (14)
