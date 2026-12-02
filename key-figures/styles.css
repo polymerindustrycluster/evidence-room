@@ -19,7 +19,7 @@ body { background: var(--bg); color: var(--text); }
 .numbers-row .basis { color: var(--muted); }
 .numbers-row .question, .numbers-row .prototype { font-weight: 700; }
 .numbers-foot { margin-top: 20px; border-top: 1px solid var(--line); padding: 10px 0 16px; }
-.numbers-foot p { color: var(--muted); font-size: var(--fs-4); }
+.numbers-foot p { max-width: var(--measure); color: var(--muted); font-size: var(--fs-4); }
 .numbers-foot a { color: var(--teal); }
 @media (max-width: 760px) {
   .numbers-table, .numbers-table tbody, .numbers-group { display: block; }
