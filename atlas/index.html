@@ -30,18 +30,14 @@
     <p class="stand">Three of the 147 account for more than a third of all the degrees
         and certificates in that record:
         the University of Massachusetts Lowell, Ferris State University in Big Rapids,
-        Michigan, and the University of Akron. Each record follows a federal institution
-        identifier; one school can have more than one. Teaching reported outside polymer
-        codes is missing. The 41 institutions are one year of filings, not a roll-call of open schools: an
-        institution absent from it may still be teaching the subject, under another code
-        or none.</p>
+        Michigan, and the University of Akron.</p>
     <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI) &middot; Data IPEDS completions by 6-digit CIP, IPEDS institutional directory</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-01">1 December 2026</time>. 9 corrections since publication. Headline wording last changed 28 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/atlas/index.html">repository history</a>). See them in the <a href="../corrections/?page=atlas">corrections log</a>.</p>
+<p>Revised <time datetime="2026-12-02">2 December 2026</time>. 9 corrections since publication. Headline wording last changed 28 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/atlas/index.html">repository history</a>). See them in the <a href="../corrections/?page=atlas">corrections log</a>.</p>
 <p>What the headline figures cover:</p><ul><li>polymer CIP codes · US · 1991–2023 · IPEDS</li></ul>
 <p><b>This finding breaks if:</b> A federal revision changes the 147 records, or the 41 institutions still conferring in 2023.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The Polymer Programs Atlas</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-01">1 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/atlas/">https://polymerindustrycluster.github.io/evidence-room/atlas/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The Polymer Programs Atlas</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-02">2 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/atlas/">https://polymerindustrycluster.github.io/evidence-room/atlas/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
     <div class="hero-viz"><svg id="open" role="img" aria-labelledby="open-t"><title
@@ -56,11 +52,7 @@
 <section class="band">
   <div class="wrap">
     <h2>The record is thick around the Great Lakes and thin nearly everywhere else</h2>
-    <p class="lede">One dot is one federal institution record, sized by the degrees and certificates
-      reported under one of the three polymer codes in the federal catalogue of
-      fields of study. Hover or focus a mark, or choose an institution below, for its record. The hollow
-      diamonds mark four documented examples of polymer or materials teaching absent
-      from this selected census. They do not identify one shared filing code.</p>
+    <p class="lede" id="maplede"></p>
     <div class="legend" id="maplegend"></div>
     <p class="map-orientation">Full US extent, with north toward the top of the mainland.
       Alaska and Hawaii are inset at the lower left. Puerto Rico is outside this projection;
@@ -74,26 +66,25 @@
       by lifetime completions, colored by whether any program still conferred in
       2023.</title></svg></div>
     <p class="src" id="mapsrc"></p>
-    <p class="src"><b>A dated snapshot.</b> The data file behind this page was built on
+    <details class="pv-more"><summary>More</summary>
+      <p><b>Leaving the federal directory is not closing</b>, and which of the early leavers actually closed is set out with the register below.</p>
+      <p class="src"><b>A dated snapshot.</b> The data file behind this page was built on
       21 August 2026 and corrected once, on 1 September 2026, by a committed patch. The
       script that built it is not in this repository, so the page cannot be rebuilt from
       its sources here and is not refreshed: read every figure as of those two dates.
       Stamped 4 October 2026.</p>
-    <div class="note" id="mapnote"></div>
+    </details>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <h2>Three institutions hold more than a third of the whole record</h2>
-    <p class="lede">The twelve largest institution records. Each bar sums
-      degrees and certificates filed under one institution identifier and a polymer code between
-      1991 and 2023. This chart groups by institution identifier; the programs page counts the separate
-      programs inside them, so the two rankings differ and neither replaces the other.</p>
+    <p class="lede" id="toplede"></p>
     <div class="chart"><svg id="top" role="img" aria-labelledby="top-t"><title id="top-t">The
       twelve institution records with the most lifetime polymer completions.</title></svg></div>
     <div id="toptable"></div>
-    <p class="src" id="topsrc"></p>
+    <div id="topsrc"></div>
   </div>
 </section>
 
@@ -112,9 +103,10 @@
   <div class="wrap">
     <p>The record is a floor, not a census, and the map says so on its own face.</p>
     <p class="sub" id="closersub"></p>
-    <p class="corr-note">Correction, 1 November 2026. Was: the line saying what would prove
+    <p class="corr-note">Correction, 1 November 2026.</p>
+    <details class="pv-more"><summary>What changed</summary><p>Was: the line saying what would prove
       this page wrong counted institutions &ldquo;with a 2023 award&rdquo;, which reads as a
-      count of awards. Is: it names them as institutions still conferring in 2023.</p>
+      count of awards. Is: it names them as institutions still conferring in 2023.</p></details>
   </div>
 </section>
 
@@ -132,7 +124,17 @@
     <h2>Every institution record, in one table</h2>
     <p class="lede" id="dirlede"></p>
     <div id="maptable"></div>
-    <p class="src" id="dirsrc"></p>
+    <p class="src">Levels are the award levels the institution filed under the polymer headings
+      across the whole span, not what it offers today.</p>
+    <details class="pv-more"><summary>More</summary>
+      <p class="src" id="dirsrc"></p>
+      <p>Seven records left the federal directory before it carried coordinates in 2009 and sit at
+        their city&rsquo;s centroid, each saying so in its hover. Three of those seven rows are
+        confirmed closures, Akron Machining Institute in 2007 and Acme Institute of Technology&rsquo;s
+        two Wisconsin campuses in 1995, which is two institutions across three rows; Westlawn Institute
+        of Marine Technology and the Red Wing campus of Minnesota State College Southeast are both
+        still operating; the remaining two are unestablished.</p>
+    </details>
   </div>
 </section>
 

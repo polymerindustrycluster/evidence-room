@@ -575,20 +575,6 @@ function distNote() {
      axis is clipped at ±1.5%, which holds every observed value.`;
 }
 
-/* THE ONE CALLOUT BOX ON THE PAGE, capped at ~80 words. It ran 120, and half of those
-   were spent restating the QWI sentence that the hero and the closer also carried, so by
-   the third reading it landed as boilerplate rather than escalation. The QWI point is now
-   made once, in the closer, where it is the forward move. The "least time to be revised"
-   caveat moved into meta.caution, which the methodology box publishes. */
-document.getElementById("caveat").innerHTML =
-  `<b>What a small revision licenses.</b> A typical move of ${MEDABS.toFixed(2)}% and a
-   largest move of ${MAXPC.toFixed(2)}% support one narrow claim: the <em>level</em> of a
-   producer-price series, how high it reads, does not move much once published. An earlier
-   version of this page went further and called a fresh figure safe to act on, which the
-   next sentence disproves. Of ${MATERIAL.length} months whose price clearly moved from the
-   month before, meaning at least 0.1% both as first published and as latest published,
-   ${FLIPS.length} later turned out to have moved the other way.`;
-
 /* ------------------------------------------------------- 3. one month, up close */
 {
   const s = BIGS, d = BIG.date, p = prevM(d);
@@ -633,16 +619,8 @@ document.getElementById("caveat").innerHTML =
    bolded the whole QWI sentence, which at that length stops reading as emphasis and
    starts reading as a second closer. */
 document.getElementById("closersub").innerHTML =
-  `${N(P.length)} of ${N(totalPeriods)} published months changed after the fact, by a
-   typical ${MEDABS.toFixed(2)}% against the ${STEPMED.toFixed(2)}% these prices move in
-   an ordinary month, and of ${MATERIAL.length} months that clearly moved from the month
-   before, ${FLIPS.length} later turned out to have moved the other way. ${N(LAGSET)} of
-   the ${N(P.length)} had stopped moving within four months of the first print, and the
-   longest any month kept moving was ${LAGMAX} months. The Quarterly Workforce
-   Indicators, the federal count of hires and
-   separations behind the churn page, can revise their full time series when the underlying state data are revised,
-   and how far they move has not been measured: <b>that is the series this method should
-   be pointed at next.</b>`;
+  `In this archive, ${N(LAGSET)} of ${N(P.length)} revised months stopped moving within four months
+   of the first print. The longest any month kept moving was ${LAGMAX} months.`;
 
 /* ------------------------------------------------------------------------ assemble */
 function drawAll() { drawSmall(); drawDist(); distNote(); }

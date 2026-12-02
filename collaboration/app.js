@@ -85,11 +85,11 @@ const SUBJ_YEARS = S.filter(r => r.polymer + r.bio).map(r => r.year);
 const SUBJ_GAP = SUBJ_YEARS.length > 1 ? SUBJ_YEARS.at(-1) - SUBJ_YEARS.at(-2) - 1 : 0;
 
 PV.figures([
-  ["key", N(T.coauthored), "papers naming both", `since ${S[0].year}; one author may hold both`, {scope: "col-standfirst-awards"}],
+  ["", N(T.coauthored), "papers naming both", `since ${S[0].year}; one author may hold both`, {scope: "col-standfirst-awards"}],
   /* The bound here is OpenAlex subfield 2507, a classification — see meta.polymer_bound. An
      earlier version of this card said "a keyword in the text, not a subject code", which was
      the exact inverse of the method, and sat directly under a standfirst saying so. */
-  ["", N(T.coauthored_polymer), "classified in polymers", "subfield 2507, not a keyword match", {scope: "col-rarely-about-polymers"}],
+  ["key", `${N(T.coauthored_polymer)} of ${N(T.coauthored)}`, "papers classified in polymers", "among papers naming both universities", {scope: "col-rarely-about-polymers"}],
   ["", String(T.joint_awards), "joint NSF projects", usd(T.joint_award_dollars) + " combined", {scope: "col-they-do-collaborate"}],
   /* Bounded to the window on purpose: the award data ends with the window and cannot speak
      to what started after it. CWRU leads the NEO-SMART NSF Engine, awarded 2026-07-13, and Akron
@@ -146,17 +146,13 @@ PV.figures([
      "Case Western total"],
     S.map(r => [r.year, r.joint, r.polymer, r.bio, N(r.akron), N(r.cwru)]));
   document.getElementById("jointsrc").innerHTML =
-    `${D.meta.sources} ${D.meta.row} <b>${D.meta.polymer_bound}</b>
-     <b>This is the number that changed most when the bound did.</b> Matching the word
-     “polymer” in the text returned 24 of these papers; the subject classification returns
-     <b>${T.polymer_total}</b>, and ${T.bio_total} in biomaterials, at most
-     ${T.subject_total} between them. <b>The ${word(SUBJ_GAP)} years
-     from ${SUBJ_YEARS.at(-2) + 1} to ${T.last_subject_year - 1} carry no paper naming both in
-     either subject, and ${T.last_subject_year} carries one.</b> A paper naming both universities proves neither a two-person
-     collaboration nor an institutional relationship;
-     ${T.coauthored} works over ${S.length} years is roughly
-     ${(T.coauthored / S.length).toFixed(0)} a year between universities that publish
-     ${N(S.at(-1).akron + S.at(-1).cwru)} a year between them.`;
+    `<p class="src">${D.meta.sources}</p>
+     <p class="body">The ${word(SUBJ_GAP)} years from ${SUBJ_YEARS.at(-2) + 1} to ${T.last_subject_year - 1} carry no paper naming both in either subject, and ${T.last_subject_year} carries one.
+     Across the series, ${T.coauthored} works over ${S.length} years is roughly ${(T.coauthored / S.length).toFixed(0)} a year between universities that published ${N(last.akron + last.cwru)} works between them in ${last.year}.</p>
+     <details class="pv-more"><summary>More</summary><p>${D.meta.row} ${D.meta.polymer_bound}
+     Matching the word “polymer” in the text returned 24 of these papers; the subject classification returns
+     ${T.polymer_total}, and ${T.bio_total} in biomaterials, at most ${T.subject_total} between them.
+     A paper naming both universities proves neither a two-person collaboration nor an institutional relationship.</p></details>`;
 }
 
 /* ------------------------------------------------------------ 2. the control */
@@ -217,18 +213,19 @@ PV.figures([
     "Own output and the controlled rate",
     ["Year", "Akron works", "Case Western works", "Naming both", "Naming both per 1,000 of Akron"],
     S.map(r => [r.year, N(r.akron), N(r.cwru), r.joint, r.per_1k_akron]));
+  document.getElementById("controllede").textContent =
+    `In ${T.peak_year}, ${pk.per_1k_akron} papers per thousand of Akron’s output named both universities. By ${last.year} that share had fallen to ${last.per_1k_akron}, about ${Math.round((1 - last.per_1k_akron / pk.per_1k_akron) * 100)} percent below the peak.`;
   document.getElementById("controlsrc").innerHTML =
-    `${D.meta.control} Case Western’s indexed output is
+    `<p class="src">OpenAlex. The final year is the least certain point on either panel.</p>
+     <p class="body">From ${T.peak_year} to ${last.year}, Akron’s indexed output fell from ${N(pk.akron)} to ${N(last.akron)}, about
+     ${Math.round((1 - last.akron / pk.akron) * 100)} percent. Case Western’s indexed output is
      ${N(pk.cwru)} in ${T.peak_year} and ${N(last.cwru)} in ${last.year}.
-     That comparison cannot exclude different indexing delays for papers naming both.
-     <b>The decline also appears as a share of Akron’s output:</b>
-     Akron’s own output fell from ${N(pk.akron)} to ${N(last.akron)}, about
-     ${Math.round((1 - last.akron / pk.akron) * 100)} percent, while papers naming both per thousand
-     of that output fell from ${pk.per_1k_akron} to ${last.per_1k_akron}, about
-     ${Math.round((1 - last.per_1k_akron / pk.per_1k_akron) * 100)} percent. The two
-     quantities are drawn in separate panels rather than on two y-scales, because where
-     lines on different scales cross means nothing. <b>The final year is the least certain
-     point on any of these series</b> and should not be read on its own.`;
+     That comparison cannot exclude different indexing delays for papers naming both.</p>
+     <details class="pv-more"><summary>More</summary><p>${D.meta.control}
+     The controlled rate fell in ${word(FALLS)} straight years, from
+     ${S[FALL_FROM].per_1k_akron} works naming both per thousand of Akron’s output in
+     ${S[FALL_FROM].year} to ${TROUGH.per_1k_akron} in ${TROUGH.year}, and came back to
+     ${last.per_1k_akron} in ${last.year} on ${last.joint} papers.</p></details>`;
 }
 
 /* ------------------------------------------------------------- 3. the awards */
@@ -264,44 +261,20 @@ PV.figures([
     ["Start", "Award ID", "Title", "Amount", "How it was found"],
     A.map(r => [r.start, r.id, r.title, usd(r.amount), r.via]));
   document.getElementById("awardssrc").innerHTML =
-    `National Science Foundation awards API, every award to either university since
-     ${S[0].year}: ${N(T.nsf_akron)} to Akron and ${N(T.nsf_cwru)} to Case Western.
-     <b>A shared title is not a shared project</b>: both universities hold awards
+    `<p class="src">National Science Foundation awards API, every award to either university since
+     ${S[0].year}: ${N(T.nsf_akron)} to Akron and ${N(T.nsf_cwru)} to Case Western.</p>
+     <details class="pv-more"><summary>More</summary><p>NSF records co-investigators at different universities or separate awards for one “Collaborative Research” project. One of the three projects is Northern Ohio AGEP-T, an alliance for graduate education in biology, chemistry and engineering.</p><p><b>A shared title is not a shared project</b>: both universities hold awards
      literally titled “Graduate Research Fellowship Program”, an institutional block grant
      every university receives separately, and matching on title alone booked it as a
      $1.1 million joint project across five award IDs. Only awards NSF itself labels
      “Collaborative Research” are counted, and not a pair whose two awards name the same
      principal investigator: that is one researcher moving between the universities. <b>This measure queries the NSF Awards API and
      nothing else:</b> no other federal agency, no industry contract, no state award, no
-     subaward, and no unfunded collaboration.`;
+     subaward, and no unfunded collaboration.</p></details>`;
 }
 
 document.getElementById("closersub").innerHTML =
-  `<b>The claim this page replaces was that nothing suggested the two had ever been in a
-   room together.</b> That was false, and it was checkable in an afternoon: ${T.joint_awards} joint NSF
-   projects, ${usd(T.joint_award_dollars)}.
-   Publishing it would have told two anchor institutions that PIC had not looked.
-   <b>What the measurement found instead is harder to dismiss and more useful.</b> The
-   joint NSF projects are collaboration by NSF&rsquo;s own label, and the papers naming both
-   are almost never classified in polymers.
-   <b>Of ${T.coauthored} papers naming both, ${T.polymer_total} are classified in polymers and
-   plastics and ${T.bio_total} in biomaterials, and
-   ${word(SUBJ_GAP)} of the last ${word(SUBJ_GAP + 1)} years carry neither.</b> Two
-   universities anchoring a polymer cluster have both been
-   named on ${T.coauthored} papers in ${word(S.length)} years and at least ${Math.floor((1 - T.subject_total / T.coauthored) * 100)}
-   percent of them are classified in neither subject. <b>Those papers thinned too, and they
-   thinned recently.</b> The controlled rate fell in ${word(FALLS)} straight years, from
-   ${S[FALL_FROM].per_1k_akron} works naming both per thousand of Akron’s output in
-   ${S[FALL_FROM].year} to ${TROUGH.per_1k_akron} in ${TROUGH.year}, and came back to
-   ${last.per_1k_akron} in ${last.year} on ${last.joint} papers. One year up from a floor of
-   ${TROUGH.joint} is the shape a run of counts this small makes on its own, so the rise is
-   recorded here and is not read as a recovery: the rate is still
-   ${Math.round((1 - last.per_1k_akron / pk.per_1k_akron) * 100)} percent below the
-   ${T.peak_year} peak. Within the years counted here, ${D.meta.years[0]} to
-   ${D.meta.years[1]}, no new joint NSF award started after ${T.newest_joint_award_year};
-   NEO-SMART, awarded in July 2026, came after them. <b>Whether it reverses the thinning
-   is a live question PIC is positioned to ask</b>, and it is a different conversation from the one an unbounded negative would have
-   started. <b>The limit stays in force:</b> ${D.meta.what_a_null_would_mean}`;
+  `At least ${Math.floor((1 - T.subject_total / T.coauthored) * 100)} percent of the papers naming both universities are classified in neither polymers and plastics nor biomaterials. Publication databases and grant records do not systematically capture industry contracts, consortium membership, joint teaching or conversations.`;
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 await PV.methodology({page: "collaboration", meta: D.meta});

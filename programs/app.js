@@ -206,11 +206,12 @@ figures([
       `${r.full}: ${pct(r.d.survive_pct)} active in 2023 (${r.d.still} of ${r.d.ever})`);
   });
   document.getElementById("spinesrc").innerHTML =
-    `The technician share falls below both comparison groups. This is a descriptive comparison of observed
-     filing records. Counts are floors because the record only sees what institutions filed under polymer
+    `<p class="src">Counts are floors because the record only sees what institutions filed under polymer
      codes, and a program quiet in 2023 is &ldquo;not conferring&rdquo; rather than
      &ldquo;closed&rdquo;. (IPEDS 1991&ndash;2023 via the Urban Institute API, 2020 excluded;
-     construct details in the methodology below.)`;
+     construct details in the methodology below.)</p>
+     <details class="pv-more"><summary>More</summary><p>The technician share falls below both comparison groups. This is a descriptive comparison of observed
+     filing records. Six peer trades provide a comparison: welding, machining, industrial maintenance, manufacturing engineering technology, electrical engineering technology and mechanical engineering technology.</p></details>`;
   document.getElementById("spinetable").innerHTML = tableView("spine",
     "Active share by layer, programs past ten lifetime completions",
     ["Layer", "Programs ever", "Active in 2023", "Active share"],
@@ -235,7 +236,7 @@ figures([
        266px past the column). HTML wraps; that is what .fig-sub is for. */
     document.getElementById("seriessub").textContent =
       `US polymer completions per year, all award levels. Axis starts at 300, not zero. ` +
-      `The line breaks at 2020: ${D.quarantine_caption}.`;
+      `${D.quarantine_caption}.`;
   /* A BREAK, NOT A BRIDGE. 2020 is quarantined (the federal mirror republished 2019 under
      it), and drawing straight through the hole would assert a value nobody measured - the
      one thing a line chart does that a table cannot. So the path restarts wherever the
@@ -264,15 +265,14 @@ figures([
     "US polymer completions per year, 1991–2023",
     ["Year", "Completions"], rows.map(r => [r.year, N(r.awards)]));
   document.getElementById("seriessrc").innerHTML =
-    `The thing to get right about this line: neither endpoint tells it alone. Two earlier
+    `<p class="src">(IPEDS completions, three polymer CIP codes, all levels; ${N(M.first.awards)} in
+     ${M.first.year}, a floor of ${N(M.trough.awards)} in ${M.trough.year}, a peak of
+     ${N(M.peak.awards)} in ${M.peak.year}, ${N(M.latest.awards)} in ${M.latest.year}.)</p>
+     <details class="pv-more"><summary>More</summary><p>The thing to get right about this line: neither endpoint tells it alone. Two earlier
      tellings cherry-picked it in opposite directions, one reporting that
      &ldquo;235 of 315 programs ended&rdquo; and the other that completions
      &ldquo;rose 476&rarr;807&rdquo;. The first overstates the collapse, the second
-     understates the decline. And there is no denominator here: total US conferrals rose over
-     the same period, so the polymer <i>share</i> fell further than the count.
-     (IPEDS completions, three polymer CIP codes, all levels; ${N(M.first.awards)} in
-     ${M.first.year}, a floor of ${N(M.trough.awards)} in ${M.trough.year}, a peak of
-     ${N(M.peak.awards)} in ${M.peak.year}, ${N(M.latest.awards)} in ${M.latest.year}.)`;
+     understates the decline. Since that peak, completions have fallen in four of the five years that can be compared with the year before them.</p></details>`;
 }
 
 /* --------------------------------------------------------- 3. the base rate */
@@ -289,13 +289,13 @@ figures([
      reporting rate does not establish identical source coverage. */
   const CB = L.control.base;
   document.getElementById("basecontrol").textContent =
-    `The trades next door are the control here too: of the ${N(CB.ever)} peer-trade ` +
-    `technician program records counted under the same rule, ${pct(CB.le10_awards_pct)} ` +
-    `were small and ${pct(CB.both_pct)} were both small and brief. The small-record share ` +
+    `Of ${N(CB.ever)} peer-trade ` +
+    `technician records, ${pct(CB.le10_awards_pct)} ` +
+    `were small and ${pct(CB.both_pct)} were both small and brief. The share with ten or fewer completions ` +
     /* Ratios use unrounded count-based shares; round once for the displayed sentence. */
-    `was about ${((B.le10_awards / B.ever) / (CB.le10_awards / CB.ever)).toFixed(1)} times as high for polymer technician records ` +
-    `(${N(B.le10_awards)} of ${N(B.ever)}, against ${N(CB.le10_awards)} of ${N(CB.ever)}). ` +
-    `The polymer census and peer-trade control use different pull dates; revisions may affect the comparison.`;
+    `was about ${((B.le10_awards / B.ever) / (CB.le10_awards / CB.ever)).toFixed(1)} times as high for polymer records ` +
+    `(${N(B.le10_awards)} of ${N(B.ever)}, against ${N(CB.le10_awards)} of ${N(CB.ever)} peer records). ` +
+    `The two counts come from different dates, so revisions may affect the comparison.`;
   const ROW = MOBILE ? 88 : 42;
   const {svg, W, m, w} = chart("base", {W: COL, rows: rows.length, rowH: ROW,
     m: {t: 66, r: 24, b: 56, l: 198}});
@@ -326,19 +326,17 @@ figures([
     `All ${B.ever} technician records since 1991, by size and duration`,
     ["Measure", "Records", "Share"],
     rows.map(r => [r.label, r.v, pct(r.p)]));
-  document.getElementById("basesrc").innerHTML =
+  document.getElementById("basedetail").innerHTML =
     `The half-line is the reading, and &ldquo;both at once&rdquo; is the strict test: ten or
      fewer completions ever AND a run of five years or less, not either. (All ${B.ever}
      associate and certificate records under the polymer codes, no size threshold;
      certificate award levels canonicalised across the bureau&rsquo;s 2020 renumbering, which
-     is the correction described in &ldquo;What we got wrong&rdquo; below.) Missing source
-     years can understate lifetime totals and reporting spans, changing threshold membership.
-     Recovered years may also add records, so these are snapshot shares, not failure
+     is the correction described in &ldquo;What we got wrong&rdquo; below.) Recovered years may also add records, so these are snapshot shares, not failure
      probabilities. The same mirror is used on both sides, but missingness may affect
      fields differently; a shared source does not guarantee that the ratio is unaffected.`;
   const OH = D.ohio;
   document.getElementById("basenote").innerHTML =
-    `<b>Ohio makes the base rate concrete.</b> Of the state&rsquo;s <b>${OH.tech_ever}</b>
+    `Of Ohio&rsquo;s <b>${OH.tech_ever}</b>
      technician records, <b>${OH.never_took_off}</b> reported ten or fewer lifetime completions.
      Akron has two such records, an associate degree and a certificate, with nine completions
      between them. These records do not establish separate failed attempts or current capacity.`;
@@ -373,8 +371,7 @@ figures([
     xt: ticks(0, maxV, MOBILE ? 3 : 4), yt: [], xlab: "Lifetime completions, 1991–2023"});
   chartTitle(svg, "One program conferred more than the next two combined, and it is in Michigan");
     document.getElementById("workingsub").textContent =
-      `The largest ${SHOWN} of the ${all.length} US polymer technician programs that ever ` +
-      `passed one hundred completions. All ${all.length} are in the table. Bars start at zero.`;
+      `Lifetime completions for the largest ${SHOWN} of ${all.length} qualifying programs.`;
   rows.forEach((r, i) => {
     const y = m.t + i * ROW + 4, bh = 16;
     const active = r.status === "active";
@@ -407,11 +404,9 @@ figures([
     all.map(r => [Cap(r.institution), r.state, r.award, `${r.first_year}–${r.last_year}`,
       N(r.total_awards), r.status]));
   const ferris = all[0], next2 = all[1].total_awards + all[2].total_awards;
-  document.getElementById("worksrc").innerHTML =
-    `A bar is one <i>program</i> (institution &times; code &times; award level), which is why
-     two colleges appear twice, and a light bar means the filings stopped, not that the
-     school did. Ferris State&rsquo;s <b>${N(ferris.total_awards)}</b> exceed the next two programs
-     combined (<b>${N(next2)}</b>). Both Ohio entries were checked against the ground: Akron
+  document.getElementById("workdetail").innerHTML =
+    `Ferris State&rsquo;s <b>${N(ferris.total_awards)}</b> exceed the next two programs
+     combined (<b>${N(next2)}</b>), across 32 counted years from 1991 to 2023, excluding 2020. Both Ohio entries were checked against the ground: Akron
      Machining Institute&rsquo;s owner wound down around 2006&ndash;08; Terra State narrowed
      to a single certificate.`;
   const terra = rows.find(r => /TERRA/i.test(r.institution));
@@ -423,7 +418,7 @@ figures([
      (Akron Machining Institute&rsquo;s 347 is larger, but the institution itself wound
      down.) Terra State was placed under state fiscal watch in March 2026: the
      Auditor of State wrote to the Chancellor on 17 March and Directive 2026-009 followed on
-     23 March. Any conversation about routing money there needs that fact first.
+     23 March.
      The college remains open and operating.`;
 }
 
@@ -438,11 +433,12 @@ figures([
     ["State", "Ever", "Still conferring 2023"],
     D.states.map(r => [r.state, r.ever, r.still]));
   document.getElementById("statessrc").innerHTML =
-    `Ohio leads the table (${D.states[0].ever} substantive programs ever,
+    `<p class="src">Ohio leads the table (${D.states[0].ever} substantive programs ever,
      ${D.states[0].still} still conferring). <b>Low numbers are filing behaviour, not
-     confirmed absence</b>: Illinois, North Carolina and Texas all teach polymer science
+     confirmed absence</b>.</p>
+     <details class="pv-more"><summary>More</summary><p>Illinois, North Carolina and Texas all teach polymer science
      under chemistry codes this census cannot see, so no per-state &ldquo;no programs&rdquo;
-     claim can be built on this table in either direction.`;
+     claim can be built on this table in either direction.</p></details>`;
 }
 
 /* -------------------------------------------------------------- 6. the anchor */
@@ -458,7 +454,7 @@ figures([
   frame(svg, {x: m.l, y: m.t, w, h, xs, ys, yt: [25, 50, 75, 100],
     xt: MOBILE ? [1991, 2007, 2023] : [1991, 2000, 2010, 2016, 2023]});
   chartTitle(svg, `Akron’s polymer completions are ${pct(D.ua.pct_off)} below its own 2016 peak`,
-    "University of Akron polymer completions per year, all levels. Axis starts at 20, not zero.");
+    "University of Akron polymer completions per year, all levels. Axis starts at 20. The gap is the missing 2020 record.");
   const path = rows.map((r, i) => `${i && r.year - rows[i - 1].year === 1 ? "L" : "M"}${xs(r.year)},${ys(r.awards)}`).join("");
   el("path", {d: path, fill: "none", stroke: SEQ[5], "stroke-width": 2.5}, svg);
   const peakAll = rows.reduce((a, r) => r.awards > a.awards ? r : a);
@@ -480,7 +476,7 @@ figures([
   document.getElementById("uatable").innerHTML = tableView("ua",
     "University of Akron polymer completions per year",
     ["Year", "Completions"], rows.map(r => [r.year, N(r.awards)]));
-  document.getElementById("uasrc").innerHTML =
+  document.getElementById("uadetail").innerHTML =
     `Graduate degrees account for most of the decline: from ${N(D.ua.peak_recent)} completions in
      2016 to <b>${N(D.ua.latest)}</b> in 2023 (<b>${pct(D.ua.pct_off)}</b> down), with
      master&rsquo;s <b>${D.ua.masters_2016} &rarr; ${D.ua.masters_2023}</b>, doctorates
@@ -490,12 +486,9 @@ figures([
      graduate degrees are 42 of the 44 completions left in 2023. The
      undergraduate line runs between zero and three in each reported year from 2016 to 2023
      (2020 is quarantined, not zero), so the two in 2023 is a small number in a small
-     series, not the shape of the fall. (IPEDS completions, Akron Main Campus, the three polymer codes, all
-     levels.)`;
+     series, not the shape of the fall.`;
   document.getElementById("uanote").innerHTML =
-    `<b>The series ends in 2023.</b> This record measures completions through 2023.
-     Subsequent institutional changes and grant awards require later completions data
-     before their timing or outcomes can be compared. The earlier claim that regional
+    `The earlier claim that regional
      grant investment rose during the same years as this decline has been withdrawn.`;
 }
 
@@ -549,30 +542,22 @@ figures([
      "Median federal-loan debt"],
     rows.map(r => [r.institution, r.state, money(r.earn_1yr), money(r.earn_4yr),
       money(r.debt)]));
-  document.getElementById("paysrc").innerHTML =
-    `Five institutions is the <b>complete published record, not a selection from it</b>: 84%
-     of this program code&rsquo;s cells are privacy-suppressed, suppression tracks program
-     size, and Akron&rsquo;s cells are among the suppressed. So these five are the biggest
+  document.getElementById("paydetail").innerHTML =
+    `<p>So these five are the biggest
      programs rather than a sample, and no average of them describes the field. The vintages
      differ by measure, which is why no debt-to-earnings ratio survives this chart: earnings
      one year out are the pooled 2020 cohorts, four years out the 2022 file, debt the 2019
-     file. (College Scorecard field-of-study files, program code 14.32, federally aided
-     graduates.)`;
+     file.</p>`;
 }
 
 /* closer */
 {
   document.getElementById("closersub").innerHTML =
-    `The numbers behind the sentence: <b>${pct(L.technician.survive_pct)}</b> technician
-     active share in 2023 against <b>${pct(L.degree.survive_pct)}</b> for degrees and
-     <b>${pct(L.control.survive_pct)}</b> for the peer trades; <b>${pct(D.base.both_pct)}</b>
-     of all ${D.base.ever} records both small and brief; Akron completions in the selected
-     codes <b>${pct(D.ua.pct_off)}</b> below their 2016 peak. These measures describe federal
-     filings; verifying current teaching requires institutional evidence.`;
+    `Verifying current teaching requires institutional evidence.`;
 }
 
 /* The page’s own corrections, standing together — editorial standard rule 6. */
-PV.whatWeGotWrong([
+const corrections = PV.whatWeGotWrong([
   {when: "2026-09-08 &middot; ratio review",
    was: `The small-record comparison said about 2.5 times. Its stored ratio was 2.48,
      and the small-and-brief ratio was 2.37.`,
@@ -633,6 +618,14 @@ PV.whatWeGotWrong([
    is: "The computed figure is 61% (44 completions against 114).",
    why: "A hand-rounded number outlived the calculation that produced it. The published figure is now computed and asserted."},
 ]);
+
+for (const entry of corrections.querySelectorAll(".entry")) {
+  const fold = document.createElement("details");
+  fold.className = "pv-more";
+  fold.innerHTML = "<summary>What changed</summary>";
+  fold.append(...entry.querySelectorAll("p:not(.when)"));
+  entry.append(fold);
+}
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 await PV.methodology({page: "programs", meta: D.meta});

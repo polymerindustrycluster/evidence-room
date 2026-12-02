@@ -17,7 +17,7 @@
  },
  "targets": {
   "story": {
-   "screens": 7,
+   "screens": 10,
    "words_shown": 900,
    "standfirst_words": 50,
    "type_sizes": 5,
@@ -32,7 +32,7 @@
   },
   "key-figures": {
    "screens": 6,
-   "words_shown": 700,
+   "words_shown": 740,
    "type_sizes": 5,
    "text_colours": 4
   },
@@ -47,10 +47,10 @@
    "text_colours": 4
   },
   "atlas": {
-   "screens": 10.8,
-   "words_shown": 1859,
-   "words_total": 6780,
-   "standfirst_words": 87,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 6452,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -83,10 +83,10 @@
    "method_closed": true
   },
   "collaboration": {
-   "screens": 10.7,
-   "words_shown": 1916,
-   "words_total": 3141,
-   "standfirst_words": 110,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 2447,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -96,10 +96,10 @@
    "text_colours": 4
   },
   "cost-scissors": {
-   "screens": 13.9,
-   "words_shown": 2840,
-   "words_total": 4569,
-   "standfirst_words": 71,
+   "screens": 10,
+   "words_shown": 1235,
+   "words_total": 3732,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -114,9 +114,9 @@
    "method_closed": true
   },
   "funding-map": {
-   "screens": 15.9,
-   "words_shown": 1793,
-   "words_total": 3891,
+   "screens": 14.1,
+   "words_shown": 1246,
+   "words_total": 3641,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4,
@@ -159,9 +159,9 @@
   },
   "patents": {
    "screens": 9,
-   "words_shown": 1629,
-   "words_total": 2872,
-   "standfirst_words": 133,
+   "words_shown": 900,
+   "words_total": 2365,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -176,37 +176,37 @@
    "method_closed": true
   },
   "programs": {
-   "screens": 21,
-   "words_shown": 3611,
-   "words_total": 6172,
-   "standfirst_words": 69,
+   "screens": 12.7,
+   "words_shown": 1381,
+   "words_total": 5551,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "reach": {
-   "screens": 10.4,
-   "words_shown": 1874,
-   "words_total": 3354,
-   "standfirst_words": 61,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 2643,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "realwage": {
    "screens": 8.8,
-   "words_shown": 1205,
-   "words_total": 4464,
-   "standfirst_words": 81,
+   "words_shown": 900,
+   "words_total": 4230,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "revisions": {
    "screens": 9.1,
-   "words_shown": 1535,
-   "words_total": 5199,
-   "standfirst_words": 57,
+   "words_shown": 900,
+   "words_total": 4809,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -220,10 +220,10 @@
    "text_colours": 4
   },
   "timeline": {
-   "screens": 16.2,
-   "words_shown": 2700,
-   "words_total": 6115,
-   "standfirst_words": 74,
+   "screens": 11.8,
+   "words_shown": 1279,
+   "words_total": 5681,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true

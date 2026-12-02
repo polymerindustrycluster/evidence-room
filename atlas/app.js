@@ -326,18 +326,12 @@ figures([
     `<b>A big dot is a long record, not a large program today</b>: a dot&rsquo;s radius
      follows the square root of the institution’s cumulative conferrals in the selected codes,
      with a floor keeping small records visible, so the dots rank the record and do
-     not compare areas. <b>Leaving the federal directory is not closing</b>, and which of
-     the early leavers actually closed is set out with the register below. IPEDS
+     not compare areas. IPEDS
      completions by six-digit program code, 1991&ndash;2023, aggregated to institution identifiers,
      joined to IPEDS directory coordinates.`;
-  document.getElementById("mapnote").innerHTML =
-    `<b>What the diamonds mean, and what this version leaves out.</b>
-     UChicago&rsquo;s molecular engineering school, Dartmouth, Rutgers and Brown are
-     documented examples of polymer or materials teaching absent from this census, so
-     they are drawn at the same scale as everything it catches and the blind spot is on the
-     map itself. A research layer, institution-level polymer output from OpenAlex, is
-     absent from this version: its candidate institutions have not been individually
-     verified. This edition maps teaching records.`;
+  document.getElementById("maplede").innerHTML =
+    `The eight states that touch the Great Lakes hold ${glN} of the ${N(T.ever)} institution records.
+     Hollow diamonds mark four documented examples of polymer or materials teaching missing from the count.`;
 }
 
 /* -------------------------------------------------------- the largest records */
@@ -392,20 +386,20 @@ figures([
      to carry advertised a category with no marks in it. The fact is worth a sentence
      instead, and it is counted here rather than asserted in the markup. */
   const stillN = rows.filter(still).length;
+  document.getElementById("toplede").innerHTML =
+    `The three deepest records sum to ${N(awards3)} of the record&rsquo;s ${N(awardsAll)}
+     completions, ${pct(awards3 / awardsAll)}: ${Cap(top3[0].name)} in Lowell,
+     Massachusetts, Ferris State in Big Rapids, Michigan, and the University of Akron.`;
   document.getElementById("topsrc").innerHTML =
-    `${stillN === rows.length
+    `<p class="src">${stillN === rows.length
       ? `<b>All ${rows.length} of these institution records still had a polymer program conferring
          in 2023</b>, which is why every bar is the same colour.`
       : `<b>${stillN} of these ${rows.length} still had a polymer program conferring in
-         2023</b>; the pale bars are the ones with no polymer-coded award that year.`}
-     <b>The three deepest records sum to ${N(awards3)} of the record&rsquo;s ${N(awardsAll)}
-     completions, ${pct(awards3 / awardsAll)}</b>: ${Cap(top3[0].name)} in Lowell,
-     Massachusetts, Ferris State in Big Rapids, Michigan, and the University of Akron. Each
-     bar totals the programs filed under one federal institution identifier in the polymer
-     headings, summed. The state ranking depends on which unit you pick: Michigan has
+         2023</b>; the pale bars are the ones with no polymer-coded award that year.`}</p>
+     <p class="body">The state ranking depends on which unit you pick: Michigan has
      ${D.states_list[0].ever} institution records ever to Ohio&rsquo;s
      ${D.states_list.find(s => s.state === "OH").ever}, while Ohio leads on substantive
-     <i>programs</i> over on the programs page. The units differ.`;
+     <i>programs</i> over on the programs page. The units differ.</p>`;
 }
 
 /* ------------------------------------------------------- the register (appendix)
@@ -432,19 +426,9 @@ figures([
      A gate would not have caught it; loading the page did. */
   const offp = D.off_projection[0];
   document.getElementById("dirlede").innerHTML =
-    `Every dot on the map is a row here, largest record first, and so is the one institution
-     the projection could not place. Sort any column; filter by institution, city or state.
-     <b>Seven records left the federal directory before it carried coordinates in 2009</b>
-     and sit at their city&rsquo;s centroid, each saying so in its hover. Three of those seven
-     rows are confirmed closures, Akron Machining Institute in 2007 and Acme Institute of
-     Technology&rsquo;s two Wisconsin campuses in 1995, which is two institutions across three
-     rows; Westlawn Institute of Marine Technology and the Red Wing campus of Minnesota State
-     College Southeast are both still operating; the remaining two are unestablished.
-     <b>${Cap(offp.name)}</b> (${offp.city}, PR; ${N(offp.total_awards)} completions, last in
-     ${offp.last_year}; the university is open) is the row the map cannot draw, because the
-     standard AlbersUSA projection carries no Puerto Rico inset. Alaska and Hawaii are drawn
-     in their usual insets and are empty because no polymer-coded institution has ever filed
-     from either.`;
+    `Sort any column or filter by institution, city or state. The directory includes
+     ${Cap(offp.name)} (${offp.city}, PR; ${N(offp.total_awards)} completions, last in
+     ${offp.last_year}; the university is open).`;
   document.getElementById("maptable").innerHTML = tableView("map",
     "The full directory: every institution record, largest first",
     ["Institution", "City", "State", "Programs", "Levels", "Years", "Lifetime completions",
@@ -460,27 +444,20 @@ figures([
      directory before the build&rsquo;s coordinate vintage), and the last column links that
      institution&rsquo;s page in the federal record, which lists its programs by code.
      <b>There are no program-level links because the record holds none</b>: a deep link to
-     a specific programme page would be a guess. Levels are the award levels the
-     institution filed under the polymer headings across the whole span, not what it offers
-     today.`;
+     a specific programme page would be a guess.`;
 }
 
 /* closer */
 {
   document.getElementById("closersub").innerHTML =
-    `${N(T.ever)} institution records contain polymer awards since 1991;
-     ${N(T.active)} were still awarding one in 2023; the record reaches ${realStates}
-     states, the District of Columbia and Puerto Rico; ${D.invisible.length} additional
-     examples of polymer or materials teaching are absent from this census. The deepest record is
-     ${Cap(D.top.name)}&rsquo;s ${N(D.top.total_awards)} completions. Research output is
-     not mapped in this edition.`;
+    `The deepest record is ${Cap(D.top.name)}&rsquo;s ${N(D.top.total_awards)} completions.`;
 }
 
 /* THE PAGE’S OWN CORRECTIONS, standing together on the page where the error was made
    (editorial standard rule 6, the same block the programs page carries). A reader could
    have quoted the closure sentence at a named college, so the retraction belongs here and
    not only in CORRECTIONS.md. */
-PV.whatWeGotWrong([
+const corrections = PV.whatWeGotWrong([
   {when: "2026-09-01 &middot; found by a documentary check of the institutions themselves",
    was: `This page said <b>&ldquo;Seven institutions closed before the federal directory
      carried coordinates in 2009&rdquo;</b>, described the seven institutions without a
@@ -514,6 +491,14 @@ PV.whatWeGotWrong([
    why: `The build joined the census to the federal directory by identifier and nothing
      asked whether one institution could arrive under two of them.`},
 ]);
+
+for (const entry of corrections.querySelectorAll(".entry")) {
+  const fold = document.createElement("details");
+  fold.className = "pv-more";
+  fold.innerHTML = "<summary>What changed</summary>";
+  fold.append(...entry.querySelectorAll("p:not(.when)"));
+  entry.append(fold);
+}
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 const method = await PV.methodology({page: "atlas", meta: D.meta});

@@ -55,10 +55,10 @@ const budgetCase = (defect, expect, change, {exempt, args = []} = {}) => ({
   inject: s => JSON.stringify(change(JSON.parse(s))),
 });
 const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
-/* The fixture page is one screen long, so the gate compares a ceiling with the 7-screen target;
+/* The fixture page is one screen long, so the gate compares a ceiling with the 10-screen target;
    the recorded raise keeps the case about the allowance, not about an unrecorded raise. */
 const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
-  raises: [{page: "budget-story", measure: "screens", from: 7, to, decision: "2026-12-01"}]});
+  raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
 const CASES = [
   budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
@@ -71,7 +71,7 @@ const CASES = [
   budgetPage("a longer standfirst", /FAIL  standfirst_words .* exceeds ceiling/,
     budgetInsert('<div class="hero"><p class="stand">' + "word ".repeat(100) + "</p></div>")),
   budgetPage("extra scroll height", /FAIL  screens .* exceeds ceiling/,
-    budgetInsert('<div style="height:1500px"></div>')),
+    budgetInsert('<div style="height:5000px"></div>')),  // six screens: past the target from any page under it
   budgetPage("300 more words in a closed fold", /FAIL  words_total .* exceeds ceiling/,
     budgetInsert("<details><summary></summary><p>" + "word ".repeat(300) + "</p></details>")),
   budgetPage("a bundle with no main", /FAIL  no <main>/, () => "<!doctype html><p>Evidence</p>"),
@@ -89,11 +89,11 @@ const CASES = [
   budgetCase("a ceiling raised with a dated decision", /Measured 1\/1 page folders; page budgets pass/,
     d => ({...d, ceilings: {words_total: 5}, html: d.html.replace("Folded text", "More folded text"),
       raises: [{page: "budget-story", measure: "words_total", from: 4, to: 5, decision: "2026-12-01"}]}), {exempt: true}),
-  budgetCase("a page three tenths of a screen under its ceiling", /screens can tighten from 7\.3 to 7;/,
-    d => ({...d, ...screensCeiling(7.3)})),
+  budgetCase("a page three tenths of a screen under its ceiling", /screens can tighten from 10\.3 to 10;/,
+    d => ({...d, ...screensCeiling(10.3)})),
   budgetCase("a page a tenth of a screen under its ceiling, as the CI image lays one out",
     /Measured 1\/1 page folders; page budgets pass/,
-    d => ({...d, ...screensCeiling(7.1)}), {exempt: true}),
+    d => ({...d, ...screensCeiling(10.1)}), {exempt: true}),
   budgetCase("a page folder with no bundle", /FAIL  no bundle/, d => ({...d, html: ""})),
   budgetCase("Git cannot resolve origin/main", /NOT_INSPECTED origin\/main:_data\/budget.json/,
     d => ({...d, ref: "refs/remotes/origin/other"})),

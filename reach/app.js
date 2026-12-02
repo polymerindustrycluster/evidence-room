@@ -110,9 +110,9 @@ const T = D.totals;
 const pctf = v => (v * 100).toFixed(0) + "%";
 
 PV.figures([
-  ["key", N(T.works), "polymer papers", `${D.meta.home.length} universities, 2015–2024`],
+  ["", N(T.works), "polymer papers", `${D.meta.home.length} universities, 2015–2024`],
   ["", N(T.partners_shown), "partner institutions", `across ${T.countries} countries; ${N(T.partners)} before ${N(T.quarantined)} flagged affiliation matches are set aside`, {scope: "rch-partner-bases"}],
-  ["", pctf(T.led_share), "corresponding author here", `at Akron or Case Western, on the ${N(T.attributable)} papers naming one; papers with no outside coauthor count too`, {scope: "rch-region-leads"}],
+  ["key", pctf(T.led_share), "corresponding author here", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author list one at Akron or Case Western`, {scope: "rch-region-leads"}],
   ["", pctf(T.top10_share), "in their field’s top tenth", `field- and age-weighted citations, on the ${N(T.pct_n)} of ${N(T.works)} papers OpenAlex scores`, {scope: "rch-impact-top-decile"}]
 ]);
 
@@ -216,8 +216,9 @@ PV.figures([
   const qWorks = Q.reduce((s, x) => s + (x.total || 0), 0);
   const qCN = Q.filter(x => x.country === "CN");
   document.getElementById("mapsrc").innerHTML =
-    `${D.meta.source} ${D.meta.row} <b>${D.meta.polymer_bound}</b>
-     ${D.meta.why_corresponding} <b>The map has no benchmark and does not claim the network
+    `<p class="src">${D.meta.source}</p>
+     <details class="pv-more"><summary>More</summary><p>${D.meta.row} <b>${D.meta.polymer_bound}</b>
+     An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. <b>The map has no benchmark and does not claim the network
      is unusually large</b>: no comparable region was measured the same way, so read
      it as a description of where the work goes, not as a ranking.
      ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} works between them:
@@ -232,7 +233,7 @@ PV.figures([
      They are excluded from the map and the table and reported here rather than silently
      dropped.` : ""}
      ${N(T.no_corresponding)} of the ${N(T.works)} papers name no corresponding author at
-     all; they are in the total and in neither direction.`;
+     all; they are in the total and in neither direction.</p></details>`;
 }
 
 /* ------------------------------------------------------------ 2. which direction */
@@ -290,19 +291,12 @@ PV.figures([
   const level = R.filter(p => p.joined === p.led);
 
   document.getElementById("dirsrc").innerHTML =
-    `${D.meta.led_joined} Across all attributable papers the region corresponded on
-     <b>${N(T.led)} of ${N(T.attributable)}</b>, or ${pctf(T.led_share)}.
-     <b>A high led-share is not automatically the better result.</b> It says the region
-     originates work; a region that never joins other people’s projects is also a region
-     nobody is inviting. The two counts are shown side by side and never differenced,
-     because “net leadership” is not a quantity. <b>The pattern in the bars is worth
-     naming:</b> of these ${R.length} partners the region corresponds on most of the work
+    `<p class="src">${D.meta.source}</p>
+     <p class="body">Of these ${R.length} partners the region corresponds on most of the work
      with ${leads.length} of them, including ${namelist(leads.slice(0, 3).map(nm))}; it is
      level with ${namelist(level.map(nm))}; and it joins more often than it leads with
-     ${namelist(joins.map(nm))}. <b>Read that last group carefully rather than as a
-     weakness</b>: on this evidence the region is originating nearly everywhere it
-     appears, which is the profile of a place that runs its own program and is invited
-     into very few of anyone else’s.`;
+     ${namelist(joins.map(nm))}.</p>
+     <details class="pv-more"><summary>More</summary><p>${D.meta.led_joined}</p></details>`;
 }
 
 /* ------------------------------------------------------------------- 3. impact */
@@ -340,29 +334,19 @@ PV.figures([
     ["Point in the distribution", "Citations against world average"],
     dec.map((v, i) => [LAB[i], v.toFixed(2) + "×"]));
   document.getElementById("impactsrc").innerHTML =
-    `${D.meta.source} <b>${D.meta.no_raw_trends}</b> ${D.meta.impact_is_separate}
-     The median paper sits at <b>${T.fwci_median.toFixed(2)}×</b> the world average and
-     <b>${pctf(T.top10_share)} of ${N(T.pct_n)} papers land in the top tenth of their
-     field</b>, against the ten percent you would expect by definition;
-     ${(T.top1_share * 100).toFixed(1)} percent reach the top hundredth.
+    `<p class="src">${D.meta.source}</p>
+     <p class="body">The measure here is field-weighted citation impact (FWCI), where 1.0 is the world average for a paper of that field and age. The median paper sits at <b>${T.fwci_median.toFixed(2)}×</b> the world average.
      <b>The mean is ${T.fwci_mean}× and is not the number to quote</b>: a long
      right tail pulls it to ${(T.fwci_mean / T.fwci_median).toFixed(1)} times the typical paper. A tenth of the papers have
-     never been cited at all, which is the ${dec[0].toFixed(1)}× bar.`;
+     never been cited at all, which is the ${dec[0].toFixed(1)}× bar.</p>
+     <details class="pv-more"><summary>More</summary><p>Of the ${N(T.pct_n)} papers scored for citation percentile,
+     ${(T.top1_share * 100).toFixed(1)} percent reach the top hundredth.</p></details>`;
 }
 
 document.getElementById("closersub").innerHTML =
-  `<b>${N(T.works)} papers, ${N(T.partners_shown)} partner institutions once the flagged affiliation matches are set aside, ${T.countries} countries,
-   and ${pctf(T.top10_share)} of the work in the top tenth of its field.</b> The reason to
-   measure this is not the size of the number. It is that the case made by the Polymer
-   Industry Cluster (PIC), an initiative of the Greater Akron Chamber, rests on assets that
-   can be named, and until now the research network was described in adjectives. <b>What the page does not say:</b> it has no peer benchmark, so it cannot
-   tell you whether ${N(T.partners_shown)} partners is many for a region this size. It counts
-   papers, which are not products, patents or hires. <b>And ${pctf(T.us_share)} of the
-   collaboration is domestic while ${pctf((D.countries.find(c => c.code === "CN") || {share: 0}).share)}
-   is with institutions in China</b>, reported as measured. A looser earlier version of
-   this page, bounded by the word “polymer” rather than the subject classification, put the
-   domestic share at half and made the international picture look like a footnote. That was
-   the bound, not the field.`;
+  `Counted by partner country, ${pctf(T.us_share)} of the collaboration is domestic and
+   ${pctf((D.countries.find(c => c.code === "CN") || {share: 0}).share)} is with institutions in China.
+   No comparable region was measured the same way.`;
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 await PV.methodology({page: "reach", meta: D.meta});
