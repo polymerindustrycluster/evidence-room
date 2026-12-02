@@ -513,7 +513,7 @@ document.getElementById("tiles").innerHTML = T.map(t => `
       <p class="t-dim">${t.dimension}</p>
       <p class="t-q">${t.question}</p>
       ${valueBlock(t)}
-      <p class="t-move" style="color:${dirColor(t)}">${t.direction.short_move}
+      <p class="t-move">${t.direction.short_move}
         <span>${t.direction.of}</span></p>
       <span class="t-pill ${t.band.verdict}">${verdictShort(t)}</span>
     </div>

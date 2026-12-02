@@ -15,10 +15,10 @@
   --sans:Lato,"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);
-  font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.02em;line-height:1.04}
-a{color:var(--action)}
+body{margin:0;color:var(--text);font-family:var(--sans);
+  font-size:var(--fs-3);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:900;line-height:1.04}
+a{color:var(--teal)}
 
 /* ---------------------------------------------------------------- masthead */
 .mast{background:var(--deeper);color:#EAF4F5;padding:14px 0;
@@ -38,10 +38,10 @@ a{color:var(--action)}
    prose, so it opens tighter, closes almost flush against the legend, and sets a smaller
    display size than a hero whose only job is a sentence. */
 .hero{padding:52px 0 8px}
-.hero h1{font-size:clamp(29px,3.5vw,46px)}
+.hero h1{font-size:var(--fs-1)}
 /* margin:...auto 0 0 left-aligned this block on a centred layer — the only off-axis
    block on 23 pages (centres gate, 2026-09-01). */
-.hero .stand{margin:12px auto 0;font-size:16.5px;line-height:1.5}
+.hero .stand{margin:12px auto 0;font-size:var(--fs-3);line-height:1.5}
 /* .takeaway survives as a small band label on the paper bands, never as a headline. */
 .takeaway{max-width:var(--measure)}
 
@@ -49,23 +49,23 @@ a{color:var(--action)}
 .query{margin:20px 0 4px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;
   appearance:none;display:none}
-.qbox{flex:1 1 460px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);
+.qbox{flex:1 1 460px;display:flex;align-items:center;gap:12px;
   border:1px solid rgba(255,255,255,.26);border-radius:2px;padding:0 16px;
   transition:border-color .14s,background .14s}
 .qbox:focus-within{border-color:var(--lime);background:rgba(255,255,255,.14)}
 .qbox svg{flex:none;opacity:.75}
-#q{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:18px;
+#q{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:var(--fs-3);
   padding:13px 0;font-weight:600;-webkit-appearance:none;appearance:none}
-#q::placeholder{color:#8FBEC6;font-weight:400}
-.qclear{background:none;border:0;color:#8FBEC6;font:inherit;cursor:pointer;padding:6px;
-  font-size:22px;line-height:1}
+#q::placeholder{color:var(--muted);font-weight:400}
+.qclear{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:6px;
+  font-size:var(--fs-3);line-height:1}
 .qclear:hover{color:#fff}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
-.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#DCEEF0;
-  font:inherit;font-size:13px;padding:7px 13px;border-radius:100px;cursor:pointer;
+.chip{border:1px solid rgba(255,255,255,.22);color:var(--muted);
+  font:inherit;font-size:var(--fs-4);padding:7px 13px;border-radius:100px;cursor:pointer;
   transition:all .14s;white-space:nowrap}
 .chip:hover{background:var(--hover);border-color:var(--hover);color:#fff}
-.chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#123}
+.chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:var(--teal)}
 
 /* ------------------------------------------------------------------- chain */
 .chainwrap{margin:18px 0 0;position:relative}
@@ -77,20 +77,20 @@ a{color:var(--action)}
 .cbar{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;
   border-bottom:1px solid rgba(255,255,255,.13);cursor:pointer}
 .cbar:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.cbar .cb-lab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
-  color:#C0DBE1;align-self:center}
-.cbar .cb-num{font-size:27px;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1}
-.cbar.thin .cb-num{color:var(--lime)}
+.cbar .cb-lab{font-size:var(--fs-4);font-weight:700;
+  color:var(--muted);align-self:center}
+.cbar .cb-num{font-size:var(--fs-2);font-weight:900;color:var(--text);line-height:1}
+.cbar.thin .cb-num{color:var(--teal)}
 .cbar .cb-track{grid-column:1/-1;height:11px;background:rgba(255,255,255,.12);position:relative;
   margin:5px 0 0}
 .cbar .cb-fill{position:absolute;inset:0 auto 0 0;background:var(--t5)}
 .cbar .cb-exp{position:absolute;top:-3px;bottom:-3px;width:2px;background:#EAF4F5;opacity:.8}
-.cbar .cb-sub{grid-column:1/-1;font-size:12px;color:#C0DBE1;margin:5px 0 0}
+.cbar .cb-sub{grid-column:1/-1;font-size:var(--fs-4);color:var(--muted);margin:5px 0 0}
 /* 12px text on the hero needs 4.5:1: #9FCBD2 and #7FB3BC measured 3.87 and 2.94 on --ink
    (tools/verify.mjs, rendered pass at 390, 5 October 2026). #C0DBE1 is the hero legend's
    colour, 4.69:1; a pressed bar darkens rather than lightens so it keeps that margin. */
 .cbar[aria-pressed=true]{background:rgba(0,0,0,.14)}
-.cbar[aria-pressed=true] .cb-num{color:var(--lime)}
+.cbar[aria-pressed=true] .cb-num{color:var(--teal)}
 .tierlab{font-size:15.7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   fill:#9FCBD2}
 .tiernum{font-size:44px;font-weight:900;fill:#fff;letter-spacing:-.03em}
@@ -110,22 +110,22 @@ a{color:var(--action)}
 /* On the ink ground: #7FB3BC reads 2.94:1 there. Same fix as .tiersub. */
 .axisnote{font-size:15.7px;fill:#C6E2E6}
 .legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:6px 0 0;
-  padding:14px 0 34px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#A8CDD4}
+  padding:14px 0 34px;border-top:1px solid rgba(255,255,255,.14);font-size:var(--fs-4);color:var(--muted)}
 /* On the ink ground #A8CDD4 measured 4.00:1 at 13px; #C0DBE1 is 4.69:1 (4 October 2026). */
-.hero .legend{color:#C0DBE1}
-.legend b{color:#fff;font-weight:700}
+.hero .legend{color:var(--muted)}
+.legend b{color:var(--text);font-weight:700}
 .key{display:inline-flex;align-items:center;gap:8px}
 .key i{width:26px;height:11px;display:block;border-radius:1px}
 
 /* ------------------------------------------------------------------- bands */
 .band{padding:64px 0}
-.band.paper{background:var(--paper)}
-.band h2{font-size:clamp(26px,3vw,38px);max-width:var(--measure)}
-.band .lede{margin:14px auto 0;max-width:var(--measure);font-size:18px;color:#394346}
-.src{margin:18px 0 0;font-size:13px;color:var(--caption);max-width:var(--measure);line-height:1.5}
+.band.paper{}
+.band h2{font-size:var(--fs-2);max-width:var(--measure)}
+.band .lede{margin:14px auto 0;max-width:var(--measure);font-size:var(--fs-3);color:var(--text)}
+.src{margin:18px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure);line-height:1.5}
 /* How the register is built (2026-10-04): running prose at the measure. */
-#register h3{max-width:var(--measure);margin-top:24px;font-size:18px}
-#register p:not(.lede){max-width:var(--measure);margin-top:8px;font-size:16px;line-height:1.6;color:#394346}
+#register h3{max-width:var(--measure);margin-top:24px;font-size:var(--fs-3)}
+#register p:not(.lede){max-width:var(--measure);margin-top:8px;font-size:var(--fs-3);line-height:1.6;color:var(--text)}
 
 /* --------------------------------------------------------------------- map */
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;
@@ -144,57 +144,56 @@ a{color:var(--action)}
 .county:hover{opacity:.78}
 .county.on{stroke:var(--hover);stroke-width:3}
 /* map scale is 0.99 on desktop, so 12 renders at 11.9 — just under the P3 floor */
-.clab{font-size:15.7px;font-weight:700;pointer-events:none}
+.clab{font-size:var(--fs-3);font-weight:700;pointer-events:none}
 .thin-list{border-left:3px solid var(--lime);padding:2px 0 2px 20px;margin:0 0 26px}
-.thin-list h3{font-size:20px;margin:0 0 8px}
-.thin-list p{margin:0 0 14px;color:#394346;font-size:15.5px}
-table.cov{width:100%;border-collapse:collapse;font-size:14px}
+.thin-list h3{font-size:var(--fs-3);margin:0 0 8px}
+.thin-list p{margin:0 0 14px;color:var(--text);font-size:var(--fs-3)}
+table.cov{width:100%;border-collapse:collapse;font-size:var(--fs-4)}
 table.cov th,table.cov td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
 table.cov th:first-child,table.cov td:first-child{text-align:left}
-table.cov thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--caption);font-weight:700;border-bottom:2px solid var(--text)}
+table.cov thead th{font-size:var(--fs-4);
+  color:var(--muted);font-weight:700;border-bottom:2px solid var(--text)}
 table.cov tbody tr{cursor:pointer}
 table.cov tbody tr:hover{background:#F0EDE8}
-.ratio{display:inline-block;min-width:56px;color:var(--caption);font-variant-numeric:tabular-nums}
+.ratio{display:inline-block;min-width:56px;color:var(--muted);font-variant-numeric:tabular-nums}
 
 /* ----------------------------------------------------------------- results */
-.band.dark{background:var(--deep);color:#fff}
-.band.dark h2{color:#fff}
-.band.dark .lede{color:#B7D9DE}
-.band.dark .src{color:#7FB3BC}
+.band.dark{color:var(--text)}
+.band.dark h2{color:var(--text)}
+.band.dark .lede{color:var(--muted)}
+.band.dark .src{color:var(--muted)}
 /* The evidence band header is a CONTROL ROW, not a composed block: a title beside a
    Copy-CSV button. One-axis centring is for band CONTENT; a row whose right half is a
    button reads as broken when its left half is centred, so it keeps the left rail. */
 .reshead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
   flex-wrap:wrap;margin:0 0 22px}
 .reshead .lede{margin-left:0;margin-right:auto}
-.copybtn{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;font:inherit;
-  font-size:13px;padding:9px 16px;cursor:pointer;transition:all .14s;letter-spacing:.02em}
+.copybtn{background:none;border:1px solid rgba(255,255,255,.4);color:var(--text);font:inherit;
+  font-size:var(--fs-4);padding:9px 16px;cursor:pointer;transition:all .14s;}
 .copybtn:hover{background:var(--hover);border-color:var(--hover)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14)}
-.card{background:var(--deep);padding:20px;transition:background .14s}
-.card:hover{background:#0A5361}
-.card h3{font-size:19px;margin:0 0 5px}
-.card h3 a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(184,214,55,.5)}
-.card h3 a:hover{color:var(--lime)}
-.card .where{font-size:12.5px;color:#8FBEC6;letter-spacing:.02em;margin:0 0 12px}
-.card .badge{display:inline-block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;
-  font-weight:800;padding:3px 8px;background:var(--lime);color:#123;margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:20px;transition:background .14s}
+.card:hover{background:rgba(12,100,115,.05)}
+.card h3{font-size:var(--fs-3);margin:0 0 5px}
+.card h3 a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(184,214,55,.5)}
+.card h3 a:hover{color:var(--teal)}
+.card .where{font-size:var(--fs-4);color:var(--muted);margin:0 0 12px}
+.card .badge{display:inline-block;font-size:var(--fs-4);
+  font-weight:800;padding:3px 8px;color:var(--teal);margin:0 0 10px}
 .card .roles{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.card .role{font-size:12px;background:rgba(255,255,255,.13);padding:3px 9px;color:#DCEEF0}
-.card p.sum{margin:0;font-size:14px;color:#B7D9DE;line-height:1.5}
-.card .hits{margin:11px 0 0;font-size:12.5px;color:var(--lime)}
-.empty{padding:46px 0;text-align:center;color:#8FBEC6}
-.empty strong{display:block;color:#fff;font-size:22px;margin:0 0 8px;font-weight:900}
+.card .role{font-size:var(--fs-4);padding:3px 9px;color:var(--muted)}
+.card p.sum{margin:0;font-size:var(--fs-4);color:var(--muted);line-height:1.5}
+.card .hits{margin:11px 0 0;font-size:var(--fs-4);color:var(--teal)}
+.empty{padding:46px 0;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:var(--fs-3);margin:0 0 8px;font-weight:900}
 
 /* --------------------------------------------------------------- methods */
-.band.methods{background:#F0EDE8;padding:52px 0}
+.band.methods{padding:52px 0}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:30px;
   margin:26px 0 0}
-.mgrid h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--action);
+.mgrid h3{font-size:var(--fs-4);color:var(--teal);
   margin:0 0 9px}
-.mgrid p{margin:0;font-size:14.5px;color:#394346;line-height:1.55}
+.mgrid p{margin:0;font-size:var(--fs-4);color:var(--text);line-height:1.55}
 .mgrid b{font-weight:900;color:var(--text)}
 
 @media (max-width:900px){
@@ -205,20 +204,20 @@ table.cov tbody tr:hover{background:#F0EDE8}
   #chain{display:none}
   #chainbars{display:block}
   .legend{padding-top:16px}
-  .hero .stand{font-size:15.5px}
+  .hero .stand{font-size:var(--fs-3)}
   .chips{gap:6px}
-  .chip{font-size:12.5px;padding:6px 11px}
+  .chip{font-size:var(--fs-4);padding:6px 11px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Footer: .foot-id/.foot-links are promoted (_shared/pic-viz.css) and already fit the
    dark ground; .foot itself, .foot-k, and the reason text under each link were never
    promoted, so they stay local here. */
-.foot{background:var(--deep);color:#A8CDD4;padding:44px 0 52px;font-size:14px}
+.foot{color:var(--muted);padding:44px 0 52px;font-size:var(--fs-4)}
 .foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
-.foot-k{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  font-weight:900;color:#7FB3BC}
-.foot-links span{display:block;margin-top:4px;color:#8FBAC2;font-size:13px}
+.foot-k{margin:0;font-size:var(--fs-4);
+  font-weight:900;color:var(--muted)}
+.foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
 @media (max-width: 760px){
   .foot-links{grid-template-columns:1fr}
 }
