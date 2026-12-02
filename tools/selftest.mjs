@@ -894,7 +894,7 @@ const CASES = [
    defect: "a numbers Question drifting from the story's eyebrow",
    inject: s => s.replace("How big is the Tech Hub award?", "Where does federal money go?")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /nojs:19 of 20 expected hub entries render/,
+  {gate: "verify", page: "index", args: ["index"], expect: /nojs:20 of 21 expected hub entries render/,
    defect: "a hub card that exists only when JavaScript writes it",
    inject: s => s.replace(/<a class="card"[^>]*data-slug="laborshed"[\s\S]*?<\/a>/, card =>
      `<script>document.currentScript.insertAdjacentHTML("beforebegin", ${JSON.stringify(card)});</script>`)},
