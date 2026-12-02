@@ -20,25 +20,25 @@
 
 /* Pacing. The alternate ground is a real step against the paper, not a hairline: the
    scroll reads as acts (heritage, photographs, pace, calendar, promises, archive). */
-.band.tint{background:#EFE9E0}
+.band.tint{}
 
 /* Byline. Genre furniture, not decoration: a page that asks to be checked says who made
    it and when, under the standfirst. The hero's own caption ink, which clears AA at 13px. */
-.byline{margin:15px 0 0;font-size:13px;line-height:1.55;color:#B7D9DE}
+.byline{margin:15px 0 0;font-size:var(--fs-4);line-height:1.55;color:var(--muted)}
 .hero .wrap > .byline{max-width:var(--measure)}
 
 /* Per-figure chrome: every chart carries its own claim title and how-to-read line, so the
    H2 does section work instead of doubling as the chart title (chart-craft.md). */
-.fig-title{margin:30px 0 0;font-size:22px;font-weight:900;letter-spacing:-.01em;
+.fig-title{margin:30px 0 0;font-size:var(--fs-3);font-weight:900;
   line-height:1.3;max-width:var(--measure);color:var(--text)}
-.fig-sub{margin:6px 0 0;font-size:13.5px;color:var(--caption);max-width:var(--measure)}
+.fig-sub{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure)}
 .fig-title + .fig-sub + .chart{margin-top:16px}
-.pro-legend,.pre-list{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--pv-ink);
+.pro-legend,.pre-list{margin:14px 0 0;font-size:var(--fs-4);line-height:1.55;color:var(--text);
   max-width:var(--measure)}
 .pro-legend .sw{display:inline-block;width:11px;height:11px;border-radius:50%;
   vertical-align:-1px}
-.pre-list b,.pro-legend b{color:var(--ink)}
-.nojs{color:var(--caption)}
+.pre-list b,.pro-legend b{color:var(--teal)}
+.nojs{color:var(--muted)}
 /* The tooltips are absolutely positioned inside their own chart box. */
 .chart{position:relative}
 
@@ -47,27 +47,27 @@
    the prose edge rather than opening a second one. */
 .controls{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:flex-start;margin:26px 0 0;
   padding-bottom:20px;border-bottom:1px solid var(--line);max-width:var(--measure)}
-.ctl-h{display:block;font-weight:700;font-size:13.5px;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--caption);margin-bottom:9px}
+.ctl-h{display:block;font-weight:700;font-size:var(--fs-4);color:var(--muted);margin-bottom:9px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:600 15px/1 var(--sans);padding:9px 15px;border-radius:999px;cursor:pointer;
-  background:#fff;border:1.5px solid var(--line);color:var(--pv-ink);
+.chip{font:600 var(--fs-4)/1 var(--sans);padding:9px 15px;border-radius:999px;cursor:pointer;border:1.5px solid var(--line);color:var(--text);
   display:inline-flex;align-items:center;gap:8px;transition:background 140ms}
 .chip:hover{background:var(--paper)}
+/* the lane colour stays on the swatch and the pressed border; the name is text */
+.chip > span:not(.sw){color:var(--text)}
 .chip .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
 .chip[aria-pressed="false"]{opacity:.42}
 .chip[aria-pressed="true"]{border-color:currentColor}
-.reset{margin-left:auto;align-self:center;font:600 15px/1 var(--sans);cursor:pointer;
+.reset{margin-left:auto;align-self:center;font:600 var(--fs-4)/1 var(--sans);cursor:pointer;
   background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 20px}
 .legend .grp{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.legend .lg-h{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--caption)}
+.legend .lg-h{font-weight:700;font-size:var(--fs-4);
+  color:var(--muted)}
 .legend .item{display:inline-flex;align-items:center;gap:8px}
 
 /* -------------------------------------------------------------- the swimlane */
 .lane-band{fill:#F4F1EC}
 .lane-band.alt{fill:#fff}
-.lane-name{font:700 15px/1 var(--sans)}
+.lane-name{font:700 var(--fs-4)/1 var(--sans)}
 .lane-count{font:600 13.5px/1 var(--sans);fill:var(--caption)}
 .axis-y{font:600 14px/1 var(--sans);fill:var(--caption)}
 .axis-rule{stroke:var(--pv-grid);stroke-width:1}
@@ -116,7 +116,7 @@
 
 /* Mobile small multiples. Both SVG charts re-lay out per form below 900px rather than
    shrinking: the era strip stacks its blocks, the swimlane becomes five panels. */
-.pnl-name{font:700 14px/1 var(--sans)}
+.pnl-name{font:700 var(--fs-4)/1 var(--sans)}
 .pnl-count{font:600 12.5px/1 var(--sans);fill:var(--caption)}
 .pnl-band{fill:#fff}
 .m-axis{font:600 12px/1 var(--sans);fill:var(--caption);font-variant-numeric:tabular-nums}
@@ -125,28 +125,26 @@
 
 /* ------------------------------------------------------ tooltip and event panel */
 .tip{position:absolute;z-index:20;max-width:var(--tip);background:#fff;color:var(--text);
-  border:1px solid var(--line);padding:13px 15px;pointer-events:none;font-size:15px;
+  border:1px solid var(--line);padding:13px 15px;pointer-events:none;font-size:var(--fs-4);
   box-shadow:0 10px 34px rgba(12,100,115,.17)}
-.tip .t-d{font-weight:700;font-size:13.5px;color:var(--caption);letter-spacing:.05em;
-  text-transform:uppercase;margin-bottom:5px}
+.tip .t-d{font-weight:700;font-size:var(--fs-4);color:var(--muted);margin-bottom:5px}
 .tip .t-t{font-weight:600;line-height:1.4}
-.tip .t-o{color:var(--pv-ink);font-size:14.5px;margin-top:6px}
+.tip .t-o{color:var(--text);font-size:var(--fs-4);margin-top:6px}
 .scrim{position:fixed;inset:0;background:rgba(20,32,34,.42);z-index:40}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;
   z-index:50;overflow-y:auto;padding:30px 30px 44px;box-shadow:-14px 0 44px rgba(0,0,0,.2)}
-.panel h2{margin:6px 0 10px;font-size:26px;line-height:1.2;max-width:none;color:var(--text)}
-.panel h3{margin:20px 0 8px;font-size:15px;font-weight:700;line-height:1.2;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--caption)}
-.panel .p-kind{font-weight:700;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--action)}
+.panel h2{margin:6px 0 10px;font-size:var(--fs-2);line-height:1.2;max-width:none;color:var(--text)}
+.panel h3{margin:20px 0 8px;font-size:var(--fs-4);font-weight:700;line-height:1.2;color:var(--muted)}
+.panel .p-kind{font-weight:700;font-size:var(--fs-4);
+  color:var(--teal)}
 .panel .p-close{position:absolute;top:20px;right:22px;width:38px;height:38px;
-  border:1px solid var(--line);background:#fff;cursor:pointer;font-size:19px;line-height:1}
+  border:1px solid var(--line);background:#fff;cursor:pointer;font-size:var(--fs-3);line-height:1}
 .panel .p-meta{display:grid;gap:10px;margin:18px 0 0;padding:16px;background:var(--paper)}
-.panel .p-meta div{display:flex;gap:12px;font-size:15.5px}
-.panel .p-meta dt{font-weight:700;color:var(--caption);min-width:118px}
-.panel .p-note{margin-top:18px;color:var(--pv-ink);font-size:15.5px}
-.panel .p-one{font-size:16px;color:var(--text)}
-.panel .p-src{margin:0;padding-left:18px;font-size:14.5px;color:var(--pv-ink)}
+.panel .p-meta div{display:flex;gap:12px;font-size:var(--fs-3)}
+.panel .p-meta dt{font-weight:700;color:var(--muted);min-width:118px}
+.panel .p-note{margin-top:18px;color:var(--text);font-size:var(--fs-3)}
+.panel .p-one{font-size:var(--fs-3);color:var(--text)}
+.panel .p-src{margin:0;padding-left:18px;font-size:var(--fs-4);color:var(--text)}
 .panel .p-src li{margin-bottom:8px;overflow-wrap:anywhere}
 
 /* ---------------------------------------------------------------- the photo strip
@@ -157,7 +155,7 @@
 .photos figure{flex:0 0 min(340px,82%);margin:0;scroll-snap-align:start}
 .photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
   background:var(--paper)}
-.photos figcaption{margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--pv-ink)}
+.photos figcaption{margin-top:8px;font-size:var(--fs-4);line-height:1.45;color:var(--text)}
 @media (min-width:900px){
   .photos{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none}
   .photos figure{flex:0 0 calc((100% - 32px) / 3)}
@@ -165,56 +163,52 @@
 
 /* ------------------------------------------------------------- the archive tables */
 .pro-table{margin:26px 0 0;max-width:var(--figure)}
-.pro-table summary{cursor:pointer;color:var(--action);font-weight:700;font-size:13.5px;
+.pro-table summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:var(--fs-4);
   max-width:var(--measure);margin:0 auto}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);background:#fff;margin-top:14px;
+.tablewrap{overflow-x:auto;border:1px solid var(--line);margin-top:14px;
   max-width:var(--figure)}
-.dtable{border-collapse:collapse;width:100%;min-width:820px;font-size:15.5px;
+.dtable{border-collapse:collapse;width:100%;min-width:820px;font-size:var(--fs-3);
   font-variant-numeric:tabular-nums}
 .dtable th,.dtable td{text-align:left;padding:12px 16px;vertical-align:top;
   border-bottom:1px solid var(--pv-grid)}
-.dtable thead th{background:var(--ink);color:#fff;font-size:14px;letter-spacing:.06em;
-  text-transform:uppercase;position:sticky;top:0}
-.dtable .t-date{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--pv-ink)}
+.dtable thead th{color:var(--muted);background:var(--bg);font-size:var(--fs-4);position:sticky;top:0}
+.dtable .t-date{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text)}
 .dtable .t-lane{white-space:nowrap;font-weight:600}
-.dtable .t-one{min-width:320px;color:var(--pv-ink);font-size:14.5px}
+.dtable .t-one{min-width:320px;color:var(--text);font-size:var(--fs-4)}
 #htable{min-width:960px}
-.yrhead th{position:sticky;top:43px;background:#F1EEE9;color:var(--ink);font-size:13.5px;
-  letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;
+.yrhead th{position:sticky;top:43px;color:var(--teal);font-size:var(--fs-4);padding:9px 16px;
   border-bottom:1px solid var(--line)}
-.badge{display:inline-block;margin-left:10px;font-weight:700;font-size:12.5px;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--caption);
+.badge{display:inline-block;margin-left:10px;font-weight:700;font-size:var(--fs-4);color:var(--muted);
   border:1.5px dashed var(--line);border-radius:999px;padding:2px 9px;vertical-align:1px}
-.linkish{background:none;border:0;padding:0;color:var(--action);cursor:pointer;
-  font:600 16px/1 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.linkish{background:none;border:0;padding:0;color:var(--teal);cursor:pointer;
+  font:600 var(--fs-3)/1 var(--sans);text-decoration:underline;text-underline-offset:3px}
 .dl{margin:16px 0 0;max-width:var(--measure)}
-.dl-sep{color:var(--caption);margin:0 10px}
+.dl-sep{color:var(--muted);margin:0 10px}
 
 /* -------------------------------------------------- the promises list and asides */
-.watch-h{margin:26px 0 0;font-size:19px;font-weight:700;line-height:1.3;color:var(--ink);max-width:var(--measure)}
-.watch{margin:12px 0 0;padding-left:22px;color:var(--pv-ink);max-width:var(--measure)}
+.watch-h{margin:26px 0 0;font-size:var(--fs-3);font-weight:700;line-height:1.3;color:var(--teal);max-width:var(--measure)}
+.watch{margin:12px 0 0;padding-left:22px;color:var(--text);max-width:var(--measure)}
 .watch li{margin-bottom:10px}
-.watch b{color:var(--ink);font-variant-numeric:tabular-nums}
+.watch b{color:var(--teal);font-variant-numeric:tabular-nums}
 .asides{display:grid;gap:18px;margin:28px 0 0;max-width:var(--figure)}
 @media (min-width:900px){.asides{grid-template-columns:1fr 1fr}}
-.aside{background:#fff;border:1px solid var(--line);border-left:4px solid var(--action);
+.aside{border:1px solid var(--line);border-left:4px solid var(--action);
   padding:16px 20px}
-.aside .aside-h{margin:0 0 6px;font-size:13.5px;font-weight:700;line-height:1.2;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--action)}
-.aside p{margin:0;font-size:15.5px;color:var(--pv-ink)}
+.aside .aside-h{margin:0 0 6px;font-size:var(--fs-4);font-weight:700;line-height:1.2;color:var(--teal)}
+.aside p{margin:0;font-size:var(--fs-3);color:var(--text)}
 
 /* ---------------------------------------------------------------------- the foot */
-.foot{background:var(--paper);border-top:1px solid var(--line);padding:30px 0 42px}
+.foot{border-top:1px solid var(--line);padding:30px 0 42px}
 .foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
-.foot-lede{margin:0;font-size:15px;line-height:1.55;color:#3A4448}
-.foot-id{margin:12px 0 0;font-size:13px;color:var(--caption)}
-.foot-id a{color:var(--action);font-weight:900}
-.foot-k{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  font-weight:900;color:var(--caption)}
+.foot-lede{margin:0;font-size:var(--fs-4);line-height:1.55;color:var(--text)}
+.foot-id{margin:12px 0 0;font-size:var(--fs-4);color:var(--muted)}
+.foot-id a{color:var(--teal);font-weight:900}
+.foot-k{margin:0;font-size:var(--fs-4);
+  font-weight:900;color:var(--muted)}
 .foot-links{grid-template-columns:1fr}
-.foot-links a{color:var(--action)}
-.foot-links a:hover{color:var(--hover)}
-.foot-links span{display:block;margin-top:4px;color:#5B6569;font-size:13px}
+.foot-links a{color:var(--teal)}
+.foot-links a:hover{color:var(--teal)}
+.foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
 
 /* ------------------------------------------------------------ mobile re-layout */
 /* Both SVG charts re-lay out per form below 900px, so the shared sideways-scroll
@@ -223,7 +217,7 @@
   .chart{overflow-x:visible;padding-bottom:0}
   .chart svg{min-width:0}
   .chart::after{content:none}
-  .fig-title{font-size:20px}
+  .fig-title{font-size:var(--fs-3)}
 }
 /* The cadence chart's two-phase annotation is set over the short early bars and has to
    clear the tall 2025 bar. It used to be measured in Aptos, which this page named and the
@@ -240,18 +234,16 @@
   .dtable,#htable{min-width:0;display:block;width:100%}
   .dtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .dtable tbody,.dtable tr,.dtable td,.dtable th{display:block}
-  .dtable tbody tr{border:1px solid var(--line);background:#fff;padding:13px 15px;
+  .dtable tbody tr{border:1px solid var(--line);padding:13px 15px;
     margin-bottom:10px}
   .dtable td{border:0;padding:0}
   .dtable td:empty{display:none}
-  .dtable td.t-date{font-weight:700;font-size:13.5px;color:var(--caption);
-    letter-spacing:.04em;text-transform:uppercase}
-  .dtable td.t-lane{margin-top:7px;font-size:13px;letter-spacing:.05em;
-    text-transform:uppercase;white-space:normal}
-  .dtable td.t-org,.dtable td.t-one{margin-top:4px;color:var(--pv-ink);font-size:14.5px}
+  .dtable td.t-date{font-weight:700;font-size:var(--fs-4);color:var(--muted);}
+  .dtable td.t-lane{margin-top:7px;font-size:var(--fs-4);white-space:normal}
+  .dtable td.t-org,.dtable td.t-one{margin-top:4px;color:var(--text);font-size:var(--fs-4)}
   .dtable td.t-one{min-width:0}
-  .dtable td.t-src{margin-top:7px;font-size:14.5px}
-  .dtable td:not([class]){margin-top:4px;font-weight:600;line-height:1.42;font-size:16px}
+  .dtable td.t-src{margin-top:7px;font-size:var(--fs-4)}
+  .dtable td:not([class]){margin-top:4px;font-weight:600;line-height:1.42;font-size:var(--fs-3)}
   .dtable tr.yrhead{border:0;background:none;padding:0;margin:18px 0 8px}
   .dtable .yrhead th{position:static;padding:7px 12px;border-bottom:0}
 }

@@ -5,15 +5,14 @@
 
 /* Figure chrome: every chart carries its own claim-title + how-to-read line, so the H2
    does section work instead of doubling as the chart title (chart-craft.md). */
-.fig-title{margin:30px 0 0;font-size:22px;font-weight:900;letter-spacing:-.01em;
+.fig-title{margin:30px 0 0;font-size:var(--fs-3);font-weight:900;
   line-height:1.3;max-width:var(--measure);color:var(--text)}
-.fig-sub{margin:6px 0 0;font-size:13.5px;color:var(--caption);max-width:var(--measure)}
+.fig-sub{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure)}
 .fig-title + .fig-sub + .chart{margin-top:16px}
 
 /* Byline: genre furniture under the standfirst. #BEDCE1 on the hero ink is 3.7:1 at
    13px, matching the sibling pages' byline treatment. */
-.hero .byline{margin:0 auto;max-width:var(--measure);font-size:13px;line-height:1.55;
-  letter-spacing:.01em;color:#BEDCE1}
+.hero .byline{margin:0 auto;max-width:var(--measure);font-size:var(--fs-4);line-height:1.55;color:var(--muted)}
 
 /* THE COLD-OPEN STRIP, pinned to the TEXT rail. `var(--figure)` would put it 980px wide
    and start it 151px left of the headline above it, which is the two-rail defect the house
@@ -26,28 +25,28 @@
 /* Hero overflow, moved into band 1 per page-design's ≤4-line hero lede: the nominal/real
    framing and the two definitions, at body register rather than lede register so the
    lede above them still reads as the band's opening. */
-.gloss{margin:18px 0 0;max-width:var(--measure);font-size:17px;line-height:1.6;
-  color:#394346}
+.gloss{margin:18px 0 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.6;
+  color:var(--text)}
 
 /* Detail demoted out of a figure's visible caption and into the table disclosure it
    already opens. Caption scale, one weight: depth, not disclosure. */
 
 /* Footer: the furniture that says the story ended and the page belongs to something.
    Distinct ground from the closer above it, so the boundary is visible. */
-.foot{background:var(--deep);color:#A8CDD4;padding:44px 0 52px;font-size:14px}
+.foot{color:var(--muted);padding:44px 0 52px;font-size:var(--fs-4)}
 .foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
-.foot-k{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  font-weight:900;color:#7FB3BC}
+.foot-k{margin:0;font-size:var(--fs-4);
+  font-weight:900;color:var(--muted)}
 .foot-links{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;
   grid-template-columns:repeat(3,minmax(0,1fr))}
-.foot-links a{display:block;color:#fff;font-weight:900;text-decoration:none;
+.foot-links a{display:block;color:var(--teal);font-weight:900;text-decoration:none;
   border-top:2px solid #1A8A9E;padding-top:9px}
-.foot-links a:hover{color:var(--lime)}
-.foot-links span{display:block;margin-top:4px;color:#8FBAC2;font-size:13px}
+.foot-links a:hover{color:var(--teal)}
+.foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
 .foot-cta{margin:28px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
-.foot-cta b{color:#fff;font-weight:700}
-.foot-id{margin:14px 0 0;font-size:13px;color:#93B6BD}
-.foot-id a{color:#A8CDD4}
+.foot-cta b{color:var(--text);font-weight:700}
+.foot-id{margin:14px 0 0;font-size:var(--fs-4);color:var(--muted)}
+.foot-id a{color:var(--teal)}
 
 /* Metro comparator — quick chips for the named rivals, a select for the full field.
    The default state tells the whole story; the picker only re-tells it from one seat.
@@ -56,19 +55,19 @@
    through the middle of the reading column. */
 .csel{display:flex;flex-wrap:wrap;gap:8px;margin:20px auto 0;max-width:var(--measure);
   align-items:center}
-.csel button{font:700 13px/1 var(--sans);letter-spacing:.03em;padding:11px 13px;
-  border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+.csel button{font:700 var(--fs-4)/1 var(--sans);padding:11px 13px;
+  border:1px solid var(--line);background:#fff;color:var(--teal);cursor:pointer;
   border-radius:999px;min-height:38px}
 .csel button:hover{border-color:var(--ink)}
 .csel button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .csel button:focus-visible{outline:2px solid var(--action);outline-offset:2px}
-.csel select{font:700 13px/1.2 var(--sans);padding:10px 12px;min-height:38px;
-  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);
+.csel select{font:700 var(--fs-4)/1.2 var(--sans);padding:10px 12px;min-height:38px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--teal);
   max-width:230px}
 .csel select:focus-visible{outline:2px solid var(--action);outline-offset:2px}
-.verdict{margin:14px 0 0;font-size:17px;line-height:1.55;max-width:var(--measure);
-  color:#243135}
-.verdict b{color:var(--ink)}
+.verdict{margin:14px 0 0;font-size:var(--fs-3);line-height:1.55;max-width:var(--measure);
+  color:var(--text)}
+.verdict b{color:var(--teal)}
 
 /* The shared `.legend span{display:inline-flex}` outranks the `hidden` attribute, so a
    legend entry for a series that is not on the plot stayed visible. The magenta swatch
@@ -76,7 +75,7 @@
 .legend span[hidden]{display:none}
 
 /* Pacing: the human-scale band sits on its own ground so the scroll reads as a wave. */
-.band.tint{background:#F4F1EC}
+.band.tint{}
 
 /* Mobile: this page re-lays every chart out per form (compact rank list for the slope,
    full-width strip, subject-first scatter) — so the shared sideways-scroll fallback is

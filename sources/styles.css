@@ -17,9 +17,9 @@
 
 /* Figure chrome: every chart carries its own claim-title and how-to-read line, so the H2
    does section work instead of doubling as the chart title (chart-craft.md). */
-.fig-title{margin:30px 0 0;font-size:22px;font-weight:900;letter-spacing:-.01em;
+.fig-title{margin:30px 0 0;font-size:var(--fs-3);font-weight:900;
   line-height:1.3;max-width:var(--measure);color:var(--text)}
-.fig-sub{margin:6px 0 0;font-size:13.5px;color:var(--caption);max-width:var(--measure)}
+.fig-sub{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure)}
 .fig-title + .fig-sub + .chart{margin-top:16px}
 
 /* THE CHARTS ON THIS PAGE RE-LAY OUT RATHER THAN PANNING. Every one is drawn into a
@@ -32,10 +32,9 @@
 
 /* Body prose that is not a lede. The house sheet has .lede and .src and nothing between,
    so a procedure's explanatory paragraphs had no register of their own. */
-.band .body{margin:14px auto 0;max-width:var(--measure);font-size:17px;line-height:1.62;
-  color:#333B3E}
-.band .sub-h{margin:38px auto 0;max-width:var(--measure);font-size:20px;font-weight:900;
-  letter-spacing:-.01em;color:var(--text);line-height:1.25}
+.band .body{margin:14px auto 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.62;
+  color:var(--text)}
+.band .sub-h{margin:38px auto 0;max-width:var(--measure);font-size:var(--fs-3);font-weight:900;color:var(--text);line-height:1.25}
 /* INSIDE A STEP, .body IS A STEP PARAGRAPH. The rule above centres at measure width in
    the band's own wrap, which is right in the band and wrong inside a list item: the item
    already carries 52px of padding for its numeral, so `margin:auto` centred the paragraph
@@ -44,7 +43,7 @@
    it, because 451px is a legal width and the column audit checks the width a block lands
    on rather than whether it lands on the same one as its own siblings. Found by looking
    at it. */
-.steps > li > .body{margin-left:0;margin-right:0;max-width:none;font-size:16px;
+.steps > li > .body{margin-left:0;margin-right:0;max-width:none;font-size:var(--fs-3);
   line-height:1.6}
 
 /* The award reference table. Two columns so it fits a phone without scrolling, with the
@@ -53,7 +52,7 @@
 .pv-table.awards table{min-width:0}
 .pv-table.awards th[scope=row]{line-height:1.35}
 .pv-table.awards th[scope=row] .code{display:block;width:fit-content;margin:4px 0 0;
-  font-size:13px;font-weight:700}
+  font-size:var(--fs-4);font-weight:700}
 
 /* THE PROCEDURE. A numbered list is the right element: the steps are ordered, a reader
    returns to step 4, and an <ol> is what a screen reader announces as one. The numerals
@@ -64,37 +63,34 @@
 .steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 30px}
 .steps > li::before{content:counter(step);position:absolute;left:0;top:1px;
   width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
-  font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:var(--fs-4);display:flex;align-items:center;justify-content:center;
   font-variant-numeric:tabular-nums}
-.steps > li > h3{font-size:19px;font-weight:900;letter-spacing:-.01em;line-height:1.25;
+.steps > li > h3{font-size:var(--fs-3);font-weight:900;line-height:1.25;
   margin:5px 0 0;color:var(--text)}
-.steps > li > p{margin:9px 0 0;font-size:16px;line-height:1.6;color:#333B3E}
+.steps > li > p{margin:9px 0 0;font-size:var(--fs-3);line-height:1.6;color:var(--text)}
 .steps.tight > li{margin:0 0 20px}
-.steps.tight > li > p{font-size:15.5px}
+.steps.tight > li > p{font-size:var(--fs-3)}
 
 /* A code, set so it cannot be mistaken for emphasis. These are the strings a reader has
    to type into somebody else's search box, so they get a monospace face and a ground. */
-.code{font-family:ui-monospace,Consolas,monospace;font-size:14.5px;font-weight:700;
-  background:#E9E4DB;padding:1px 6px;color:#1F3236;letter-spacing:0}
+.code{font-size:var(--fs-4);font-weight:700;padding:1px 6px;color:var(--text);}
 /* A path or a filename inside running prose. pic-viz.css defines .mono only inside the
    methodology box, so an unqualified one rendered as body text everywhere else. */
-.band .mono{font-family:ui-monospace,Consolas,monospace;font-size:12.9px;
-  background:#E9E4DB;padding:1px 5px;overflow-wrap:anywhere}
+.band .mono{font-size:var(--fs-4);padding:1px 5px;overflow-wrap:anywhere}
 /* IT WRAPS, IT DOES NOT SCROLL. A <pre> with overflow-x:auto clipped this endpoint at
    ".../cew/data/api/{ye" on a 390px screen, which is the one string on the page a reader
    has to retype, on the page whose whole purpose is that they can. A wrapped URL is
    uglier than a scrolled one and a clipped URL is useless, so it wraps. */
-.endpoint{margin:12px 0 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;
-  background:#EFEBE3;border-left:3px solid var(--action);padding:11px 14px;
-  white-space:pre-wrap;overflow-wrap:anywhere;color:#1F3236;line-height:1.5}
-.formula{margin:12px 0 0;font-size:16px;font-weight:700;background:#EFEBE3;
-  border-left:3px solid var(--ink);padding:13px 16px;line-height:1.7;color:#1F3236}
+.endpoint{margin:12px 0 0;font-size:var(--fs-4);border-left:3px solid var(--action);padding:11px 14px;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);line-height:1.5}
+.formula{margin:12px 0 0;font-size:var(--fs-3);font-weight:700;
+  border-left:3px solid var(--ink);padding:13px 16px;line-height:1.7;color:var(--text)}
 
 /* The one warning inside a step. Not the page's .note box: it is the trap belonging to
    that step, and it has to sit inside the step's own indent rather than break out of it. */
-.warn{margin:11px 0 0;font-size:15px;line-height:1.55;max-width:var(--measure);color:#3A3A36;background:#F6EEF3;
+.warn{margin:11px 0 0;font-size:var(--fs-4);line-height:1.55;max-width:var(--measure);color:var(--text);
   border-left:3px solid var(--hover);padding:11px 15px}
-.warn b{color:var(--hover)}
+.warn b{color:var(--teal)}
 
 /* THE THREE CLASSIFICATIONS, side by side because the argument is that they are the same
    decision three times. Stacked below the rail width they read as three sections, which
@@ -102,21 +98,21 @@
 .tax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
   margin:26px auto 0;max-width:var(--measure)}
 .tax .t{border-top:3px solid var(--ink);padding:12px 0 0}
-.tax .t h4{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-  font-weight:900;color:var(--action)}
-.tax .t .w{margin:6px 0 0;font-size:19px;font-weight:900;letter-spacing:-.01em;
+.tax .t h4{margin:0;font-size:var(--fs-4);
+  font-weight:900;color:var(--teal)}
+.tax .t .w{margin:6px 0 0;font-size:var(--fs-3);font-weight:900;
   color:var(--text);line-height:1.2}
-.tax .t p{margin:7px 0 0;font-size:14px;line-height:1.5;color:#4A5255}
-.tax .t .s{margin:8px 0 0;font-size:12.5px;color:var(--caption)}
+.tax .t p{margin:7px 0 0;font-size:var(--fs-4);line-height:1.5;color:var(--muted)}
+.tax .t .s{margin:8px 0 0;font-size:var(--fs-4);color:var(--muted)}
 /* THE SET, not its size. Each card now carries the codes it counts, folded so the three
    cards still read as one parallel argument at rest. */
 .tax .t .codes{margin:9px 0 0}
-.tax .t .codes summary{cursor:pointer;color:var(--action);font-weight:700;font-size:13.5px}
-.tax .t .codes summary:hover{color:var(--hover)}
-.tax .t .codes dl{margin:7px 0 0;font-size:12.5px;line-height:1.45;
+.tax .t .codes summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:var(--fs-4)}
+.tax .t .codes summary:hover{color:var(--teal)}
+.tax .t .codes dl{margin:7px 0 0;font-size:var(--fs-4);line-height:1.45;
   display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
-.tax .t .codes dt{font-weight:900;color:#2A3A3E;font-variant-numeric:tabular-nums}
-.tax .t .codes dd{margin:0;color:#4A5255}
+.tax .t .codes dt{font-weight:900;color:var(--text);font-variant-numeric:tabular-nums}
+.tax .t .codes dd{margin:0;color:var(--muted)}
 
 /* THE REGISTER. Fourteen entries, each of which is a small document: three sentences of
    plain language, an endpoint, a filter list and a dependency line. A grid of cards would
@@ -126,76 +122,76 @@
 .entry{border-top:1px solid var(--line);padding:20px 0 22px}
 .entry:first-child{border-top:2px solid var(--text)}
 .entry .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.entry h4{margin:0;font-size:18px;font-weight:900;letter-spacing:-.01em;line-height:1.25;
+.entry h4{margin:0;font-size:var(--fs-3);font-weight:900;line-height:1.25;
   color:var(--text)}
-.entry .agency{margin:4px 0 0;font-size:13px;color:var(--caption)}
+.entry .agency{margin:4px 0 0;font-size:var(--fs-4);color:var(--muted)}
 .entry .lines{margin:12px 0 0}
-.entry .lines p{margin:0 0 7px;font-size:15px;line-height:1.55;color:#333B3E}
+.entry .lines p{margin:0 0 7px;font-size:var(--fs-4);line-height:1.55;color:var(--text)}
 .entry .lines p:last-child{margin-bottom:0}
-.entry .lines b{color:var(--ink);letter-spacing:.02em}
-.entry .lines .no b{color:var(--hover)}
-.entry .ep{margin:12px 0 0;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;
-  color:#3A4448;overflow-wrap:anywhere;background:#F1EEE9;padding:8px 11px}
+.entry .lines b{color:var(--teal);}
+.entry .lines .no b{color:var(--teal)}
+.entry .ep{margin:12px 0 0;font-size:var(--fs-4);
+  color:var(--text);overflow-wrap:anywhere;padding:8px 11px}
 /* TERMS ARE NOT A LICENCE and the register keeps them visually apart from both the
    plain-language lines and the chips: a public-domain series with a citation request is
    a different obligation from CC BY, and printing nothing invited a reader to think no
    term was published at all. */
-.entry .terms{margin:10px 0 0;font-size:13px;line-height:1.5;color:#4A5255}
-.entry .terms b{color:var(--ink);letter-spacing:.02em}
-.entry .dep{margin:10px 0 0;font-size:13px;color:var(--caption)}
+.entry .terms{margin:10px 0 0;font-size:var(--fs-4);line-height:1.5;color:var(--muted)}
+.entry .terms b{color:var(--teal);}
+.entry .dep{margin:10px 0 0;font-size:var(--fs-4);color:var(--muted)}
 .entry details{margin:10px 0 0}
-.entry summary{cursor:pointer;color:var(--action);font-weight:700;font-size:13.5px;
+.entry summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:var(--fs-4);
   padding:5px 0}
-.entry summary:hover{color:var(--hover)}
-.entry dl{margin:8px 0 0;font-size:13.5px;line-height:1.5}
-.entry dt{font-weight:900;color:#2A3A3E;margin:7px 0 0}
-.entry dd{margin:0;color:#3A4448;overflow-wrap:anywhere}  /* long filter tokens wrapped at 360px, opened (PR #54) */
+.entry summary:hover{color:var(--teal)}
+.entry dl{margin:8px 0 0;font-size:var(--fs-4);line-height:1.5}
+.entry dt{font-weight:900;color:var(--text);margin:7px 0 0}
+.entry dd{margin:0;color:var(--text);overflow-wrap:anywhere}  /* long filter tokens wrapped at 360px, opened (PR #54) */
 
 /* Chips. Three facts a reader scans for before reading a word: how you get it, whether
    you need a key, and whether a licence binds what you do next. Colour is not the only
    carrier: each chip says its own word. */
 /* 12px, not 11.5: the accessibility floor this repo asserts (tools/textsize.mjs) is a
    RENDERED 12px, and a chip is real prose a reader has to read, not chart furniture. */
-.chip{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:900;
-  padding:3px 8px;background:#E4E0D8;color:#3A4448;white-space:nowrap}
-.chip.api{background:#D6EBEF;color:#0A5764}
-.chip.bulk{background:#E7E3DA;color:#4A4438}
-.chip.portal{background:#EDE3EC;color:#7A2A5C}
-.chip.internal{background:#F6DCC6;color:#8A4508}
-.chip.key{background:#F6DCC6;color:#8A4508}
-.chip.lic{background:#E3EBD0;color:#4A5A16}
+.chip{font-size:var(--fs-4);font-weight:900;
+  padding:3px 8px;color:var(--text);white-space:nowrap}
+.chip.api{color:var(--teal)}
+.chip.bulk{color:var(--text)}
+.chip.portal{color:var(--teal)}
+.chip.internal{color:var(--teal)}
+.chip.key{color:var(--teal)}
+.chip.lic{color:var(--teal)}
 
 /* The gaps. Same ruled-entry idiom as the register, because they are the same kind of
    object: a thing with a name, a reason and a next action. */
 .gaps{margin:24px auto 0;max-width:var(--measure)}
 .gap{border-left:3px solid var(--hover);padding:2px 0 2px 16px;margin:0 0 22px}
-.gap h4{margin:0;font-size:17px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
-.gap .pg{margin:4px 0 0;font-size:12px;letter-spacing:.11em;text-transform:uppercase;
-  font-weight:900;color:var(--caption)}
-.gap p{margin:8px 0 0;font-size:15px;line-height:1.55;color:#333B3E}
-.gap .fix{color:var(--caption);font-size:14px}
+.gap h4{margin:0;font-size:var(--fs-3);font-weight:900;color:var(--text)}
+.gap .pg{margin:4px 0 0;font-size:var(--fs-4);
+  font-weight:900;color:var(--muted)}
+.gap p{margin:8px 0 0;font-size:var(--fs-4);line-height:1.55;color:var(--text)}
+.gap .fix{color:var(--muted);font-size:var(--fs-4)}
 
 /* Footer — the guide visibly ends on its own ground, identity then hub link then the one
    licence this page is obliged to print. */
-.page-foot{background:var(--deep);color:#BEDDE2;padding:30px 0 38px;font-size:14px}
+.page-foot{color:var(--muted);padding:30px 0 38px;font-size:var(--fs-4)}
 .page-foot p{margin:0 0 6px;max-width:var(--measure);margin-left:auto;margin-right:auto}
 .page-foot p:last-child{margin-bottom:0}
-.page-foot b{color:#fff;letter-spacing:.06em}
+.page-foot b{color:var(--text);}
 /* TWO LICENCES ARE CONDITIONS OF USE, not captions: they belong once per page, in the
    footer, which is where boilerplate lives. Both require a LINK to the licence text, so
    the anchor here is not decoration and must stay visible against the dark footer —
    this block was set with textContent until 2026-08-29 and carried no link at all. */
-.foot-licence{margin-top:14px;font-size:12.5px;line-height:1.55;color:#8FB6BE}
+.foot-licence{margin-top:14px;font-size:var(--fs-4);line-height:1.55;color:var(--muted)}
 .foot-licence .attr{margin:0 0 7px}
 .foot-licence .attr:last-child{margin-bottom:0}
-.foot-licence a{color:#CFE7EC;text-decoration:underline}
+.foot-licence a{color:var(--teal);text-decoration:underline}
 .foot-licence a:hover{color:#fff}
 
 @media (max-width:760px){
   .tax{grid-template-columns:1fr;gap:20px}
   .hero .hero-row{grid-template-columns:1fr}
   .steps > li{padding-left:44px}
-  .steps > li::before{width:30px;height:30px;font-size:14px}
+  .steps > li::before{width:30px;height:30px;font-size:var(--fs-4)}
 }
 
 /* ============================================================ SECTION NAVIGATION
@@ -222,15 +218,15 @@
   .docnav{display:block;position:fixed;top:96px;width:160px;
     left:max(16px, calc(50vw - 522px - 176px));z-index:5;
     background:rgba(250,249,246,.98);padding:12px 8px;box-sizing:border-box}
-  .docnav .docnav-h{font-size:12px;letter-spacing:.13em;text-transform:uppercase;
-    color:var(--caption);font-weight:900;margin:0 0 10px}
+  .docnav .docnav-h{font-size:var(--fs-4);
+    color:var(--muted);font-weight:900;margin:0 0 10px}
   .docnav ol{list-style:none;margin:0;padding:0;
     border-left:2px solid var(--line)}
   .docnav a{display:block;padding:6px 0 6px 12px;margin-left:-2px;
     border-left:2px solid transparent;
-    font-size:13px;line-height:1.3;color:#5A6A6E;text-decoration:none;font-weight:700}
-  .docnav a:hover{color:var(--hover)}
-  .docnav a[aria-current]{color:var(--ink);border-left-color:var(--ink)}
+    font-size:var(--fs-4);line-height:1.3;color:var(--teal);text-decoration:none;font-weight:700}
+  .docnav a:hover{color:var(--teal)}
+  .docnav a[aria-current]{color:var(--teal);border-left-color:var(--ink)}
 }
 
 /* --- the bar, everywhere else. Scrolls sideways rather than wrapping to three rows:
@@ -243,10 +239,10 @@
     max-width:calc(var(--figure) + 64px);overflow-x:auto;scrollbar-width:none}
   .docbar ol::-webkit-scrollbar{display:none}
   .docbar li{flex:0 0 auto}
-  .docbar a{display:block;padding:11px 10px;font-size:12.5px;line-height:1.2;
-    white-space:nowrap;color:#5A6A6E;text-decoration:none;font-weight:700;
+  .docbar a{display:block;padding:11px 10px;font-size:var(--fs-4);line-height:1.2;
+    white-space:nowrap;color:var(--teal);text-decoration:none;font-weight:700;
     border-bottom:2px solid transparent}
-  .docbar a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+  .docbar a[aria-current]{color:var(--teal);border-bottom-color:var(--ink)}
   .docbar{position:sticky}
   .docbar::after{content:"";position:absolute;top:0;right:0;bottom:1px;width:34px;
     pointer-events:none;
@@ -259,9 +255,9 @@ section[id]{scroll-margin-top:56px}
 
 /* The substitution table's second line: where a value appears and how to find it. Small,
    because it is reference under a label rather than prose, but above the 12px floor. */
-.swapnote{display:block;margin:5px 0 0;font-size:12.5px;font-weight:400;line-height:1.45;
-  color:#5A6A6E}
+.swapnote{display:block;margin:5px 0 0;font-size:var(--fs-4);font-weight:400;line-height:1.45;
+  color:var(--muted)}
 
 /* An INTERNAL page's link carries its status (DECISIONS.md, 2026-10-04). */
-.status-tag{display:inline-block;border:1px solid currentColor;padding:0 5px;font-size:max(12px,.8em);
-  font-weight:700;letter-spacing:.04em;line-height:1.4;white-space:nowrap}
+.status-tag{display:inline-block;border:1px solid currentColor;padding:0 5px;font-size:var(--fs-4);
+  font-weight:700;line-height:1.4;white-space:nowrap}
