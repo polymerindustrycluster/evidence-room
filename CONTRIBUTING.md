@@ -24,6 +24,8 @@ in our methods policy, not a courtesy.
 6. **Corrections are dated, never silent.** If your PR changes a published number, it must
    also add the correction note. If the correction retires a phrasing, add it to
    `_data/withdrawn.json`; the style gate then fails any page that prints it again.
+7. **Read the rendered page.** A page change is ready only when someone has read it at desktop
+   and phone width and its pull request shows before and after pictures.
 
 ## Style
 

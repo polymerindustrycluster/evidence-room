@@ -250,6 +250,18 @@ const CASES = [
    defect: "an undefined footer class on a page styled through :has(footer.foot)",
    inject: s => s.replace('class="page-foot foot"', 'class="page-foot foot unseen-footer-class"')},
 
+  {gate: "centres", page: "wages", args: [".","wages"], expect: /panel-text-inset/,
+   defect: "opening chart labels drawn flush with the panel edge",
+   inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
+
+  {gate: "centres", page: "freight", args: [".","freight"], expect: /panel-text-alignment/,
+   defect: "the source line inset farther than the panel title",
+   inject: s => s.replace("</head>", "<style>.hero-viz .src{margin-left:95px}</style></head>")},
+
+  {gate: "centres", page: "chain", args: [".","chain"], expect: /panel-overflow/,
+   defect: "the ribbon extends past its dark panel",
+   inject: s => s.replace("</head>", "<style>.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
+
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
    defect: "a narrow lede centred by its own auto margins",
    inject: s => s.replace("</head>", "<style>.band .lede{width:488px;margin-inline:auto!important}</style></head>")},

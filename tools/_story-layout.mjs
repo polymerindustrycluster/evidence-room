@@ -29,17 +29,78 @@ export function geometry() {
   return rows;
 }
 
-export async function audit(root, names, widths, check) {
+// Filled content blocks in a wrap. A band paints the page background; its wrap lays out the story.
+export function panelGeometry() {
+  const faults = [], name = e => e.id || e.className.baseVal || String(e.className) || e.localName;
+  let panels = 0, lines = 0;
+  for (const panel of document.querySelectorAll("main .wrap > :is(div,section,aside,figure,article,details), .hero .wrap > div")) {
+    const cs = getComputedStyle(panel), box = panel.getBoundingClientRect();
+    if (!box.width || !box.height || cs.backgroundColor === "rgba(0, 0, 0, 0)" || !panel.checkVisibility()) continue;
+    panels++;
+    const opening = panel.matches(".hero-viz,.chainwrap");
+    const pad = Math.max(opening ? 18 : 0, parseFloat(cs.paddingLeft));
+    const fail = (rule, child) => faults.push(rule + " in " + name(panel) + " (" + child + ")");
+    if (opening && (parseFloat(cs.paddingLeft) !== 18 || parseFloat(cs.paddingRight) !== 18))
+      fail("panel-padding", "expected 18px on both sides");
+    const line = (r, text) => {
+      if (!r.width || !r.height) return;
+      lines++;
+      if (r.left < box.left + pad - 1 || r.right > box.right - 4 + 0.5)
+        fail("panel-text-inset", text.trim().slice(0,32));
+    };
+    let first;
+    for (const el of panel.querySelectorAll("*")) {
+      if (el.closest("defs,clipPath,mask,title,desc,noscript,script,style,.pv-sr,.pv-skipchart") ||
+          !el.checkVisibility({visibilityProperty:true,opacityProperty:true})) continue;
+      // A closed disclosure has no painted body, even when Chromium retains its layout boxes.
+      if (el.closest("details:not([open]) > :not(summary)")) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      if (r.left < box.left-1 || r.right > box.right+1 || r.top < box.top-1 || r.bottom > box.bottom+1)
+        fail("panel-overflow", name(el));
+      if (el.matches("svg text")) line(r,el.textContent);
+    }
+    const walker = document.createTreeWalker(panel,NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode, el = node.parentElement;
+      if (!node.textContent.trim() || el.closest("svg,script,style,noscript,.pv-sr,.pv-skipchart,details:not([open]) > :not(summary)") ||
+          !el.checkVisibility({visibilityProperty:true,opacityProperty:true})) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const rect of range.getClientRects()) line(rect,node.textContent);
+    }
+    for (const el of panel.children) {
+      if (!el.matches("p,h1,h2,h3,h4,h5,h6,blockquote,figcaption") || !el.textContent.trim() || !el.checkVisibility()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rect = [...range.getClientRects()].find(r=>r.width && r.height);
+      if (!rect) { fail("panel-uninspectable",name(el)); continue; }
+      if (first === undefined) first = rect.left;
+      if (Math.abs(rect.left-first)>2) fail("panel-text-alignment",name(el));
+    }
+  }
+  return {panels,lines,faults:[...new Set(faults)]};
+}
+
+export async function audit(root, names, widths, check, inspectPanels = false) {
   const pages = names.length ? names : readdirSync(root,{withFileTypes:true})
     .filter(d=>d.isDirectory() && !d.name.startsWith("_") && d.name !== "dist" && existsSync(resolve(root,d.name,"index.html")))
     .map(d=>d.name);
   const browser = await launch();
-  let faults=0, checked=0;
+  let faults=0, checked=0, panels=0, lines=0;
   try {
     for (const width of widths) {
       const page=await browser.newPage({viewport:{width,height:900}});
       for (const slug of pages.filter(p=>!standalone.includes(p))) {
         await gotoReady(page,pathToFileURL(resolve(root,"dist",slug+".html")).href);
+        if (inspectPanels && (width === 390 || width === 1280)) {
+          const result=await page.evaluate(panelGeometry);
+          panels+=result.panels;
+          lines+=result.lines;
+          faults+=result.faults.length;
+          for (const fault of result.faults) console.log(slug,width,fault);
+        }
+        if (width <= 760) continue;
         const rows=await page.evaluate(geometry);
         const bad=rows.filter(row=>check(row,width));
         for (const r of bad) console.log(`${slug} ${width} ${r.block}: left ${r.left.toFixed(1)}, width ${r.width.toFixed(1)}, masthead ${r.edge.toFixed(1)}`);
@@ -49,6 +110,7 @@ export async function audit(root, names, widths, check) {
       await page.close();
     }
   } finally { await browser.close(); }
+  if (inspectPanels) console.log(`${panels} filled panels, ${lines} text lines or labels`);
   console.log(`${checked} block measurements, ${faults} violations`);
   if (faults) process.exitCode=1;
 }
