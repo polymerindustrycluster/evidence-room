@@ -54,8 +54,9 @@ and are exempt from the length budget.
 
 **Folded, closed until the reader opens it**
 
-- Methodology, sources, limits and "Reproduce this". One line stays shown above the fold: what
-  is inside, and how to report an error.
+- Methodology, sources, limits and "Reproduce this". Two things stay shown above the fold: one
+  line saying what is inside and how to report an error, and any attribution a data licence
+  requires. A credit a licence obliges us to print is not reference matter.
 - The rest of a chart's notes, under "More".
 - Words on this page; how this was made and checked; cite as; quote this.
 
