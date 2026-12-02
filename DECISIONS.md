@@ -22,8 +22,9 @@ John's decisions:
 
 1. **The hub is picture-led** (mockup A): one lead finding with its chart, then each story as a
    card of chart picture, published headline, and one line of where and when.
-2. **The numbers get their own page**, `numbers/`: one row per story with its question, key
-   figure, finding and basis. It is the public scorecard for the industry. PIC's own performance
+2. **The numbers get their own page**, `key-figures/`: one row per story with its question, key
+   figure, finding and basis. (The folder is not `numbers/` because the corrections log tags a
+   page by its name in prose, and "numbers" is an ordinary word there.) It is the public scorecard for the industry. PIC's own performance
    scorecard (`scorecard/`) stays unlisted; publishing it is a separate decision.
 3. **Story pages take the restyle**: white ground, at most five type sizes and four text colours,
    no capital-letter labels, and one filled box (the panel behind the opening chart).

@@ -20,7 +20,7 @@ A page serves a reader on a phone first. If it reads long there, it is long.
 |---|---|---|
 | **Hub** (`index/`) | Show what is here and let a reader pick | One lead finding with its chart, then every story as a card: chart picture, published headline, one line of where and when |
 | **Story** | Make one finding and show the working | Opening, sections, closer; reference matter folded |
-| **Numbers** (`numbers/`) | The scorecard: one figure per story | One table: question, figure, finding, basis |
+| **Key figures** (`key-figures/`) | The scorecard: one figure per story | One table: question, figure, finding, basis |
 
 `sources/` and `corrections/` are reference pages. They follow the type and colour rules below
 and are exempt from the length budget.
