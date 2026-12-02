@@ -1,0 +1,30 @@
+:root { --action: var(--teal); }
+body { background: var(--bg); color: var(--text); }
+.numbers { padding-top: 28px; }
+.numbers h1 { margin: 0; font-size: var(--fs-1); line-height: 1.1; }
+.numbers-intro { margin: 10px 0 20px; font-size: var(--fs-3); }
+.numbers-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+.numbers-table th, .numbers-table td { padding: 8px 14px 8px 0; vertical-align: top; }
+.numbers-table th { text-align: left; }
+.numbers-table thead { font-size: var(--fs-4); }
+.numbers-table thead th:nth-child(1) { width: 21%; }
+.numbers-table thead th:nth-child(2) { width: 19%; }
+.numbers-table thead th:nth-child(3) { width: 34%; }
+.numbers-table thead th:nth-child(4) { width: 26%; }
+.numbers-group th { border-top: 2px solid var(--text); font-size: var(--fs-3); }
+.numbers-row { border-top: 1px solid var(--line); font-size: var(--fs-4); line-height: 1.4; }
+.numbers-row a { color: var(--teal); }
+.numbers-row .value { display: block; font-size: var(--fs-2); line-height: 1.15; color: var(--teal); }
+.numbers-row .basis { color: var(--muted); }
+.numbers-foot { margin-top: 20px; border-top: 1px solid var(--line); padding: 10px 0 16px; }
+.numbers-foot p { color: var(--muted); font-size: var(--fs-4); }
+.numbers-foot a { color: var(--teal); }
+@media (max-width: 760px) {
+  .numbers-table, .numbers-table tbody, .numbers-group { display: block; }
+  .numbers-table thead { position: absolute; clip-path: inset(50%); }
+  .numbers-group { border-top: 2px solid var(--text); }
+  .numbers-group th { display: block; border-top: 0; }
+  .numbers-row { display: grid; gap: 3px; padding: 8px 0; }
+  .numbers-row th, .numbers-row td { padding: 0; }
+  .numbers-row td:nth-child(3) { font-size: var(--fs-3); font-weight: 700; }
+}

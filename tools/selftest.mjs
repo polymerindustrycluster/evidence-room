@@ -161,8 +161,7 @@ const CASES = [
    expect: /hub card says PUBLISHED, the page declares PROTOTYPE/,
    defect: "a prototype's hub card shown without its status, beside the published articles " +
            "(the gallery before 2026-09-29)",
-   inject: s => s.replace('<span class="pill geo">PIC-12+2</span><span class="pill proto">Prototype</span>',
-                          '<span class="pill geo">PIC-12+2</span>')},
+   inject: s => s.replace(/(data-slug="chain"[^>]*>[\s\S]*?) · <span class="prototype">Prototype<\/span>/, "$1")},
 
   {gate: "breaksif", page: "peers", file: "peers/claims.json", args: ["peers"],
    expect: /hero claim oh-rank-1 has no breaks_if/,
@@ -218,13 +217,11 @@ const CASES = [
            "same file carries a USAspending check read on 1 September 2026 (PR #46 review)",
    inject: s => s.replace('  "as_of": "2026-09-01",\n', "")},
 
-  {gate: "consistency", page: "index", file: "index/app.js",
+  {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[neo14-name\] index/,
-   defect: "NEO-14 naming the chain register's PIC-12+2 counties, the vault's set's name on " +
-           "a different set (the hub's definitions before 2026-10-04)",
-   inject: s => s.replace("<b>PIC-12+2</b> is the\n      fourteen-county CODEBOOK area",
-                          "<b>NEO-14</b> is the\n      fourteen-county CODEBOOK area")},
+   defect: "NEO-14 naming the chain register's PIC-12+2 counties",
+   inject: s => s.replace("PIC-12+2 · Aug 2026", "NEO-14 includes Columbiana and Tuscarawas · Aug 2026")},
 
   {gate: "style", page: "peers", args: ["peers"],
    defect: "a bare acronym on first reference: AP's define-on-first-reference law, the " +
@@ -443,8 +440,8 @@ const CASES = [
 
   {gate: "style", page: "index", args: ["index"], expect: /href-raw-markdown: \.\.\/CORRECTIONS\.md/,
    defect: "the front page's correction-log link opening raw Markdown source (until 2026-10-04)",
-   inject: s => s.replace('href="../corrections/">correction log',
-                          'href="../CORRECTIONS.md">correction log')},
+   inject: s => s.replace('href="../corrections/">Corrections log',
+                          'href="../CORRECTIONS.md">Corrections log')},
 
   {gate: "style", page: "wages", args: ["wages"], expect: /correction-above-headline/,
    defect: "a dated correction note between the byline and the headline figure, so a reader " +
@@ -652,10 +649,9 @@ const CASES = [
    defect: "a 404 page whose story-list link points at nothing",
    inject: s => s.replace("/evidence-room/index/#alltitle", "/evidence-room/index/#stories")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /contrast 5 under AA/,  /* byline, its name, the made-and-checked toggle row (3) */
-   defect: "the hero byline at #9CC4CA, 3.62:1 on the teal hero (ER-11)",
-   inject: s => s.replace("line-height:1.5;color:#C0DBE1;letter-spacing:.02em}",
-                          "line-height:1.5;color:#9CC4CA;letter-spacing:.02em}")},
+  {gate: "verify", page: "index", args: ["index"], expect: /under AA: p\.byline/,
+   defect: "the hub byline cannot be read because its ink fails AA (ER-11)",
+   inject: s => s.replace('<p class="byline">By', '<p class="byline" style="color:#9CC4CA">By')},
 
   /* From the Codex review of PR #44 (4 October 2026). */
   {gate: "access", page: "funding-map", args: ["funding-map"], expect: /390: chart #viz takes \d+ Tab stops/,
@@ -739,7 +735,7 @@ const CASES = [
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
    inject: s => s.replace("about 28 in the year to the third quarter of 2025.", "about 28 today.")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /eyebrow[^,]* 4\.12:1/,
+  {gate: "verify", page: "peers", args: ["peers"], expect: /eyebrow[^,]* 4\.12:1/,
    defect: "the brand lime eyebrow on the teal hero at 4.12:1, exempt from the check until 5 October 2026",
    inject: s => s.replace(".hero .eyebrow{color:#C6DE5D}", ".hero .eyebrow{color:#B8D637}")},
 
@@ -861,28 +857,54 @@ const CASES = [
            "while the closed-disclosure pass stayed clean (394px at 360 and 390, PR #54)",
    inject: s => s.replace(".pv-jobcounts-scroll{overflow-x:auto;max-width:100%}", "")},
 
-  /* W4 content (7 October 2026): the short card kicker as the one source, and the
-     "If you run a plant here" box bound to the claims it names. */
-  {gate: "consistency", page: "index", file: "index/index.html",
+  {gate: "consistency", page: "key-figures", file: "key-figures/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[kicker\] index:peers\s+card kicker .* is 45 characters, over 40/,
-   defect: "a hub card kicker grown past the 40 characters a short question gets",
-   inject: s => s.replace('<p class="kick"><span aria-hidden="true">Where does Ohio rank?</span></p>',
-                          '<p class="kick"><span aria-hidden="true">Where does Ohio rank among states and metros?</span></p>')},
+   expect: /\[kicker\] key-figures:peers\s+Question .* is 45 characters, over 40/,
+   defect: "a numbers Question grown past the 40 characters a short question gets",
+   inject: s => s.replace("Where does Ohio rank?", "Where does Ohio rank among states and metros?")},
 
-  /* 1 November 2026: the kicker repeats the card's <h4>, so it is hidden from screen readers. */
   {gate: "disclosure", page: "index", args: ["index"],
-   expect: /card peers: its kicker "Where does Ohio rank\?" is read aloud/,
-   defect: "a hub card whose short question a screen reader hears before the same question in its heading",
-   inject: s => s.replace('<p class="kick"><span aria-hidden="true">Where does Ohio rank?</span></p>',
-                          '<p class="kick">Where does Ohio rank?</p>')},
+   expect: /card peers: its heading .* is read aloud twice/,
+   defect: "a hub card whose heading is repeated aloud in the same link",
+   inject: s => s.replace(/(data-slug="peers"[^>]*>[\s\S]*?)(<h3>(.*?)<\/h3>)/,
+                          '$1<p class="hub-scope">$3</p>$2')},
+
+  {gate: "consistency", page: "key-figures", file: "key-figures/index.html",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[kicker\] federal-money\s+kicker reads .* the Key figures page asks 'Where does federal money go\?'/,
+   defect: "a numbers Question drifting from the story's eyebrow",
+   inject: s => s.replace("How big is the Tech Hub award?", "Where does federal money go?")},
+
+  {gate: "verify", page: "index", args: ["index"], expect: /nojs:19 of 20 expected cards render/,
+   defect: "a hub card that exists only when JavaScript writes it",
+   inject: s => s.replace(/<a class="card"[^>]*data-slug="peers"[\s\S]*?<\/a>/, card =>
+     `<script>document.currentScript.insertAdjacentHTML("beforebegin", ${JSON.stringify(card)});</script>`)},
+
+  {gate: "coldopen", page: "index", args: ["index"], expect: /FAIL  lead picture @\d+px on phone/,
+   defect: "the hub lead picture starts below the first phone screen",
+   inject: s => s.replace("</head>", "<style>@media (max-width: 390px){.hub-lead{margin-top:900px}}</style></head>")},
+
+  {gate: "coldopen", page: "key-figures", args: ["key-figures"], expect: /FAIL  first data row @\d+px on desktop/,
+   defect: "the Key figures page starts its evidence below the first screen",
+   inject: s => s.replace("</head>", "<style>.numbers-table{margin-top:1000px}</style></head>")},
 
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[kicker\] index:federal-money\s+Start with a question link reads 'Where does federal money go\?'/,
-   defect: "a Start with a question link drifting from its story's card kicker (federal money's link before W4)",
-   inject: s => s.replace('<a href="../federal-money/">How big is the Tech Hub award?</a>',
-                          '<a href="../federal-money/">Where does federal money go?</a>')},
+   expect: /\[static\] index\s+the static cards region is stale/,
+   defect: "a hand-edited card headline differs from the story",
+   inject: s => s.replace(/(<h3>)Ohio led the country/, "$1Ohio trailed the country")},
+
+  {gate: "consistency", page: "chain", file: "chain/app.js",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[static\] chain\s+no marked key figure in the story/,
+   defect: "a story's key figure lost its key marker",
+   inject: s => s.replace('["key", feedstock,', '["", feedstock,')},
+
+  {gate: "consistency", page: "peers", file: "peers/data/peers.json",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[static\] peers\s+chart or key figure inputs changed/,
+   defect: "a chart data input changed without a new picture",
+   inject: s => s.replace(/("subject_emp"\s*:\s*)54846/, (_, prefix) => prefix + "50000")},
 
   {gate: "consistency", page: "peers", file: "peers/claims.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],

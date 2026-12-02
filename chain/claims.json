@@ -63,6 +63,7 @@
   },
   {
    "id": "chain-supply-demand",
+   "scope": {"industry": "value_chain", "place": "PIC-12+2", "period": "Aug 2026", "source": "GAC-PIC vault"},
    "text": "The register has 12 feedstock companies and 235 converters; the 2026 funding round has 26 applications naming feedstock and 20 naming conversion. These sources cover different populations, register records and funding applications, and neither is a supply or demand measure (section label).",
    "source": "GAC-PIC vault value_chain against the 2026 intake export value-chain position; register counts cross-checked against each company's own role tags in chain-data.json",
    "assert": "one(s for s in D['viz']['spine'] if s['key']=='feedstock')['supply'] == 12 and one(s for s in D['viz']['spine'] if s['key']=='feedstock')['demand'] == 26 and one(s for s in D['viz']['spine'] if s['key']=='converters')['supply'] == 235 and one(s for s in D['viz']['spine'] if s['key']=='converters')['demand'] == 20 and sum('monomer' in c['t'] for c in D['chain']['companies']) == 12 and sum('fabricate' in c['t'] for c in D['chain']['companies']) == 235",

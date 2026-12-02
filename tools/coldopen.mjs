@@ -59,6 +59,30 @@ for (const n of list) {
     return {top: c ? Math.round(c.getBoundingClientRect().top + scrollY) : null,
             hidden: [...new Set(hidden)]};
   });
+  const room = n === "index" || n === "key-figures";
+  const roomEvidence = async () => p.evaluate(n => {
+    const el = document.querySelector(n === "index" ? ".hub-lead img.hub-picture" : ".numbers-table tr.numbers-row");
+    if (!el || (n === "index" && (!el.alt.trim() || !el.complete || !el.naturalWidth))) return null;
+    const rect = el.getBoundingClientRect();
+    return rect.width && rect.height ? Math.round(rect.top + scrollY) : null;
+  }, n);
+  if (room) {
+    const desktop = await roomEvidence();
+    await p.setViewportSize({width: 390, height: 844});
+    const phone = await roomEvidence();
+    const failure = [["desktop", desktop, LIMIT], ["phone", phone, 844]].find(
+      ([, top, limit]) => top === null || top >= limit);
+    const label = n === "index" ? "lead picture" : "first data row";
+    if (failure) {
+      const [view, top, limit] = failure;
+      bad++;
+      console.log(`${n.padEnd(18)} FAIL  ${label} ${top === null ? "missing" : `@${top}px`} on ${view} (limit ${limit}px)`);
+    } else {
+      console.log(`${n.padEnd(18)} PASS  ${label} @${desktop}px desktop, @${phone}px phone`);
+    }
+    await p.close();
+    continue;
+  }
   await p.close();
   if (hidden.length) loose++,
     console.log(`${" ".repeat(18)}      note: graphic built from HTML, unmeasurable by ` +
