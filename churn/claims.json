@@ -49,7 +49,8 @@
     {
       "id": "churn-totals",
       "text": "111,529 hire events and 111,361 separation events across the period.",
-      "source": "Census QWI, not seasonally adjusted, NAICS 326, PIC-12 counties summed",
+      "source": "Census QWI, not seasonally adjusted, NAICS 326, PIC-12 counties summed; 2012 Q1–2025 Q3",
+      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012 Q1–2025 Q3", "source": "Census QWI", "unchipped": "The opening uses the net-flow tile for the scope shared by these counts."},
       "assert": "sum(q['hires'] for q in D['ch']['quarters']) == 111529 and sum(q['seps'] for q in D['ch']['quarters']) == 111361",
       "actual": "(sum(q['hires'] for q in D['ch']['quarters']), sum(q['seps'] for q in D['ch']['quarters']))",
       "falsified_if": "QWI re-benchmarks, which it does periodically and substantially — the most volatile series published here. UNITS: these are events, not people; one worker hired three times is three hires. Summing counties also counts a Summit-to-Stark move as one separation AND one hire, so the regional figure is inflated relative to any single-county comparison by an amount QWI cannot measure. Never write 'people'. FOOTPRINT: these are the 12 PIC-12 counties only. An earlier version published 139,180/137,727 because the derivation summed every row in qwi.json, which deliberately holds BOTH footprints — so the total was a 14-county mixture labeled PIC-12. The H1 now prints the exact 111,529 rather than a rounded 111,500, because the hero stat card beside it prints the exact figure and two numbers for one quantity read as an error.",

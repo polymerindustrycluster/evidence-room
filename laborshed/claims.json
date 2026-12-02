@@ -26,6 +26,7 @@
       "id": "ls-summit-under-half",
       "text": "Summit County, the cluster's center, fills 48.4 percent of its jobs from home (standfirst, hero card, matrix callout, diagonal figure title).",
       "source": "LODES 2022, Summit work end, all home ends",
+      "scope": {"industry": "all home ends", "place": "Summit County", "period": "2022", "source": "LODES", "unchipped": "The opening already names the county, denominator and year."},
       "assert": "abs([r for r in D['ls']['matrix'] if r['work_name']=='Summit'][0]['in_county'] - 0.484) < 0.003",
       "actual": "[(r['work_name'], r['in_county'], r['jobs_total']) for r in D['ls']['matrix'] if r['work_name']=='Summit']",
       "falsified_if": "LODES revises, or the footprint changes. Cross-checked: these shares reproduce the figures in the LODES codebook independently derived by another session, which is the only cross-session validation in the stack.",

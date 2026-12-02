@@ -1,6 +1,7 @@
 """Write the W4 reader furniture into each page's HTML as static markup.
 
-    python3 _data/build/render_static.py           # write every marked region
+    python3 _data/build/render_static.py           # update shared regions, verify cards and rows
+    python3 _data/build/render_static.py --stories # also write the cards and rows
     python3 _data/build/render_static.py --check   # list regions that differ; exit 1 if any
 
 WHY STATIC (PR #54 review, 7 October 2026). The hub's job-count table and peers' "Words on
@@ -43,12 +44,14 @@ where the block belongs (empty between them), and run this file.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 import masthead
 import stamp_cite
@@ -140,6 +143,8 @@ def nojs_html(page: str) -> str:
     word = status_of(page)
     st = STATUS.get(word or "")
     status = f'\n<p class="pv-status" data-status="{word}"><b>{st[0]}</b> {st[1]}</p>' if st else ""
+    if page in ("index", "key-figures"):
+        return "<!-- All figures and links are available without JavaScript. -->"
     return ('<noscript><div class="wrap pv-nojs">'
             "<p>This page\u2019s charts and tables need JavaScript; the figures below are the text version.</p>"
             f"{status}</div></noscript>")
@@ -150,7 +155,7 @@ def nojs_byline_html(page: str, spec: dict, corr: dict, title: str, url: str) ->
     when = revised(page)
     out = [f'<p>Revised <time datetime="{when}">{long_date(when)}</time>.']
     pub = [e for e in corr.get("pages", {}).get(page, []) if not e.get("before_publication")]
-    if pub:
+    if pub and page != "index":
         moved = sorted(set(corr.get("headlines", {}).get(page) or []))
         n = len(pub)
         out[0] += (f" {n} correction{'' if n == 1 else 's'} since publication. " + (
@@ -176,12 +181,164 @@ def nojs_byline_html(page: str, spec: dict, corr: dict, title: str, url: str) ->
     return '<noscript><div class="pv-nojs">\n' + "\n".join(out) + "\n</div></noscript>"
 
 
-def expected() -> dict[str, dict[str, str]]:
+def story_groups() -> dict:
+    groups = _load("index", "story-order.json")
+    slugs = [a for stories in groups.values() for a in stories]
+    want = {a for a in os.listdir(WEB) if not a.startswith(("_", "."))
+            and a not in {"index", "dist", "tools", "node_modules", "shots"}
+            and a not in masthead.UNCARDED and not Path(WEB, a, ".unlisted").exists()
+            and Path(WEB, a, "index.html").is_file()}
+    if len(slugs) != len(set(slugs)) or set(slugs) != want:
+        raise ValueError(f"story order has duplicates or differs from listed stories: {sorted(set(slugs) ^ want)}")
+    return groups
+
+
+def thumb_inputs(slug: str) -> str:
+    root = Path(WEB)
+    inputs = [root / slug / "app.js", root / "_shared/picviz.js", root / "tools/shots.mjs"]
+    for folder in ("data", "img", "assets"):
+        inputs += [p for p in (root / slug / folder).rglob("*") if p.is_file() and not p.name.startswith(".")]
+    inputs += list((root / slug).glob("*.css"))
+    inputs += list((root / "_shared").rglob("*.css"))
+    inputs += list((root / "_shared/fonts").glob("*.woff2"))
+    pairs = [(str(p.relative_to(root)), hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(inputs)]
+    return hashlib.sha256(json.dumps(pairs).encode()).hexdigest()
+
+
+SCOPE_FIELDS = ("industry", "place", "period", "source")
+# These tiles predate scope chips or carry a recorded reason to omit one.
+# A tile's data-claim takes precedence; a changed key must name its own claim.
+KEY_CLAIMS = {
+    "laborshed": ("ls-summit-under-half", "7c53a74008ffe615"),
+    "wages": ("headline-median-premium", "02e5b57b1652e5ed"),
+    "federal-money": ("fed-closed-average", "2db1da15d678c537"),
+    "cluster-health": ("workplaces-recent-contrast", "958bdc7f00162021"),
+    "churn": ("churn-totals", "8dd2013226f76836"),
+    "reach": ("rch-impact-top-decile", "f26573fd545647bc"),
+    "revisions": ("rev-share", "a5abb0a5380db382"),
+    "sources": ("src-register-size", "6e1fbb8a6894cd49"),
+    "timeline": ("tl-cadence-before-after", "d7c5e3f1f596d334"),
+}
+STATIC_KEY = re.compile(r'<div class="figv key">\s*<div class="n">(.*?)</div>\s*<div class="k">(.*?)</div>', re.S)
+
+
+def flat(markup: str) -> str:
+    markup = re.sub(r"<br\b[^>]*>", " ", markup, flags=re.I)
+    return " ".join(html.unescape(re.sub(r"<[^>]*>", "", markup)).split())
+
+
+def story_html(slug: str, geo: str, capture: dict) -> tuple[str, str, str]:
+    src = Path(WEB, slug, "index.html").read_text(encoding="utf-8")
+    headlines = re.findall(r"<h1\b[^>]*>(.*?)</h1>", src, re.S)
+    eyebrows = re.findall(r"<p\b[^>]*\bdata-kicker\b[^>]*>(.*?)</p>", src, re.S)
+    if len(headlines) != 1 or len(eyebrows) != 1:
+        raise ValueError(f"{slug}: expected one headline and one data-kicker eyebrow")
+    spec = _load(slug, "claims.json")
+    title, question = map(lambda value: html.escape(flat(value)), (headlines[0], eyebrows[0]))
+    figure = capture["figure"]
+    static = STATIC_KEY.findall(src)
+    if static:
+        if len(static) != 1:
+            raise ValueError(f"{slug}: expected exactly one key figure")
+        if tuple(map(flat, static[0])) != (figure["value"], figure["label"]):
+            raise ValueError(f"{slug}: the marked key figure changed; run node tools/shots.mjs --thumbs {slug}")
+    number, label = figure["value"], figure["label"]
+    if not number or not label:
+        raise ValueError(f"{slug}: key figure has no value or label")
+    claim_id = figure.get("claim")
+    if not claim_id:
+        claim_id, expected_signature = KEY_CLAIMS.get(slug, (None, None))
+        signature = hashlib.sha256(f"{number}\0{label}".encode()).hexdigest()[:16]
+        if signature != expected_signature:
+            raise ValueError(f"{slug}: the changed key figure must name its claim")
+    claim = next((c for c in spec["claims"] if c["id"] == claim_id), None)
+    scope = (claim or {}).get("scope")
+    if not scope or not all(scope.get(field) for field in SCOPE_FIELDS):
+        raise ValueError(f"{slug}: the key figure's claim {claim_id!r} has no complete scope")
+    alt = html.escape(capture["alt"])
+    if not alt:
+        raise ValueError(f"{slug}: the first chart has no description")
+    status = status_of(slug)
+    if status not in ("PUBLISHED", "PROTOTYPE"):
+        raise ValueError(f"{slug}: listed story declares {status!r}")
+    prototype = ' · <span class="prototype">Prototype</span>' if status == "PROTOTYPE" else ""
+    where_when = html.escape(f'{scope["place"]} · {scope["period"]}')
+    pic = (f'<img class="hub-picture" src="img/{slug}.jpg" width="600" height="400" '
+           f'alt="{alt}"')
+    href = f"../{slug}/"
+    link = f'<a class="card" href="{href}" data-slug="{slug}" data-geo="{html.escape(geo)}">'
+    location = f'<p class="hub-scope">{where_when}{prototype}</p>'
+    basis = html.escape(", ".join(scope[field] for field in SCOPE_FIELDS))
+    draft = '; <span class="prototype">Prototype</span>' if prototype else ""
+    row = (f'<tr class="numbers-row" data-story="{slug}" role="row">\n'
+           f'  <th scope="row" role="rowheader" class="question"><a href="{href}">{question}</a></th>\n'
+           f'  <td role="cell"><b class="value">{html.escape(number)}</b> <span>{html.escape(label)}</span></td>\n'
+           f'  <td role="cell">{title}</td><td class="basis" role="cell">{basis}{draft}</td>\n</tr>')
+    if slug == "peers":
+        quote = html.escape(spec["quote"]["text"])
+        lead = (f'<section class="hub-lead">\n{link}\n  <div>\n'
+                f'    <h1>{title}</h1>\n'
+                f'    <p class="hub-quote">{quote}</p>\n'
+                f'    {location}\n  </div>\n'
+                f'  {pic} fetchpriority="high">\n</a>\n</section>')
+        return "", row, lead
+    card = f'{link}\n  {pic} loading="lazy">\n  <h3>{title}</h3>\n  {location}\n</a>'
+    return card, row, ""
+
+
+def story_regions(groups: dict, captures: dict) -> tuple[str, str, str]:
+    cards, rows, lead = [], [], ""
+    if set(captures) != {slug for stories in groups.values() for slug in stories}:
+        raise ValueError("thumbnail manifest must contain every listed story exactly once")
+    for group, stories in groups.items():
+        name = html.escape(group)
+        cards.append(f'<section class="hub-group"><h2>{name}</h2><div class="cards">')
+        rows.append(f'<tbody role="rowgroup"><tr class="numbers-group" role="row">'
+                    f'<td colspan="4" role="rowheader"><h2>{name}</h2></td></tr>')
+        for slug, geo in stories.items():
+            card, row, opening = story_html(slug, geo, captures[slug])
+            if opening:
+                lead = opening
+            else:
+                cards.append(card)
+            rows.append(row)
+        cards.append("</div></section>")
+        rows.append("</tbody>")
+    if not lead:
+        raise ValueError("peers: missing the hub lead")
+    headings = "".join(f'<th scope="col" role="columnheader">{name}</th>'
+                       for name in ("Question", "Figure", "Finding", "Basis"))
+    table = ['<table class="numbers-table" role="table" aria-label="Key figures by story">',
+             f'<thead role="rowgroup"><tr role="row">{headings}</tr></thead>', *rows, "</table>"]
+    return "\n".join(cards), "\n".join(table), lead
+
+
+def check_thumbnails(groups: dict, captures: dict) -> list[tuple[str, str]]:
+    problems = []
+    for slug in (slug for stories in groups.values() for slug in stories):
+        capture = captures[slug]
+        picture = Path(WEB, "index", "img", f"{slug}.jpg")
+        if capture["inputs"] != thumb_inputs(slug):
+            problems.append((slug, f"chart or key figure inputs changed; run node tools/shots.mjs --thumbs {slug}"))
+        elif not picture.is_file() or picture.stat().st_size >= 60_000 \
+                or hashlib.sha256(picture.read_bytes()).hexdigest() != capture["image"]:
+            problems.append((slug, f"{picture.name} is missing, oversized or changed; recapture it"))
+        if not STATIC_KEY.search(Path(WEB, slug, "index.html").read_text(encoding="utf-8")):
+            app = Path(WEB, slug, "app.js").read_text(encoding="utf-8")
+            if not re.search(r"""\[\s*['"]key['"]\s*,""", app):
+                problems.append((slug, "no marked key figure in the story"))
+    return problems
+
+
+def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
     corr = _load("_data", "corrections_by_page.json")
     root = stamp_cite.base()
-    out: dict[str, dict[str, str]] = {"index": {"jobcounts": jobcounts_html(_load("_data", "jobcounts.json"))}}
+    cards, rows, lead = story_regions(groups, captures)
+    out = {"index": {"jobcounts": jobcounts_html(_load("_data", "jobcounts.json")),
+                     "cards": cards, "lead": lead},
+           "key-figures": {"key-figures": rows}}
     for a in sorted(os.listdir(WEB)):
         cp = os.path.join(WEB, a, "claims.json")
         if a.startswith(("_", ".")) or not os.path.isfile(cp):
@@ -197,15 +354,23 @@ def expected() -> dict[str, dict[str, str]]:
     return out
 
 
-def problems(write: bool = False) -> list[tuple[str, str]]:
+def problems(write: bool = False, write_stories: bool = False) -> list[tuple[str, str]]:
     """(page, message) for every region that is missing, empty or stale. With write=True,
     stale regions are rewritten first and only the unfixable (missing markers) remain."""
-    out = []
-    for page, regions in expected().items():
+    groups = story_groups()
+    captures = _load("index", "img", "stories.json")
+    out = check_thumbnails(groups, captures)
+    if out:
+        return out
+    regions_by_page = expected(groups, captures)
+    for page, regions in regions_by_page.items():
         path = os.path.join(WEB, page, "index.html")
         with open(path, encoding="utf-8") as fh:
             src = fh.read()
-        found = {m.group(3): m for m in REGION.finditer(src)}
+        markers = list(REGION.finditer(src))
+        found = {m.group(3): m for m in markers}
+        if page in ("index", "key-figures") and len(markers) != len(found):
+            out.append((page, "a pv:static region is repeated"))
         new = src
         for name, markup in regions.items():
             m = found.get(name)
@@ -214,12 +379,13 @@ def problems(write: bool = False) -> list[tuple[str, str]]:
                 continue
             if m.group(4).strip() == markup:
                 continue
-            if write:
+            if write and (name not in ("lead", "cards", "key-figures") or write_stories):
                 ind = m.group(1)
                 new = new.replace(m.group(0), f"{ind}{m.group(2)}\n{markup}\n{ind}<!-- /pv:static -->", 1)
             else:
                 out.append((page, f"the static {name} region is "
-                            f"{'empty' if not m.group(4).strip() else 'stale'}; run _data/build/render_static.py"))
+                            f"{'empty' if not m.group(4).strip() else 'stale'}; run _data/build/render_static.py"
+                            + (" --stories" if name in ("lead", "cards", "key-figures") else "")))
         for name in found:
             if name not in regions:
                 out.append((page, f"a pv:static {name} region the page's data does not declare"))
@@ -231,10 +397,20 @@ def problems(write: bool = False) -> list[tuple[str, str]]:
 
 
 if __name__ == "__main__":
+    if "--thumb-inputs" in sys.argv:
+        print(json.dumps({slug: thumb_inputs(slug) for stories in story_groups().values() for slug in stories}))
+        sys.exit(0)
     write = "--check" not in sys.argv
-    probs = problems(write=write)
-    if write:   # a page this run made dirty is dated today by stamp_cite, so settle its nojs-byline
-        probs = problems(write=True)
+    write_stories = write and "--stories" in sys.argv
+    try:
+        probs = problems(write=write, write_stories=write_stories)
+        if write and not probs:  # A written page can acquire today's revision date.
+            probs = problems(write=True, write_stories=write_stories)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        probs = [("story inputs", str(exc))]
     for page, msg in probs:
         print(f"{page}: {msg}")
+    if not probs:
+        n = sum(len(stories) for stories in story_groups().values())
+        print(f"{n} listed stories, 1 lead + {n - 1} hub cards, {n} key-figure rows and {n} current chart pictures")
     sys.exit(1 if probs else 0)
