@@ -16,7 +16,8 @@ commits. Adding was gated and cutting was not.
 
 **What the room is for** (John, 1 December 2026): a public scorecard for the polymer industry
 told from public data; a public experiment in data journalism from free sources; and proof of how
-PIC works, with every source and figure published so that others can check it.
+PIC works, with sources and figures published so that others can check them (the Chain
+register's records stay private, as decided on 2026-10-04; its rules are published).
 
 John's decisions:
 

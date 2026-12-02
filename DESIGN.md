@@ -8,9 +8,10 @@ and `tools/budget.mjs` holds every page to them.
 
 1. **A public scorecard for the polymer industry in Northeast Ohio**, told from public data.
 2. **A public experiment**: what careful data journalism from free sources can show.
-3. **Proof of how PIC works.** Every source, filter and correction is published, so anyone can
-   check a figure or rebuild it for another region. Nothing here rests on a report a reader
-   cannot see.
+3. **Proof of how PIC works.** Sources, filters and corrections are published, so anyone can
+   check a figure or rebuild it for another region. One page rests on records PIC cannot
+   publish, the Chain story's company register; it says so and publishes the rules that admit
+   a record.
 
 A page serves a reader on a phone first. If it reads long there, it is long.
 
