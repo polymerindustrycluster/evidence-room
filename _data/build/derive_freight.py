@@ -43,18 +43,31 @@ FOOTPRINT = set("39005 39007 39029 39035 39043 39055 39077 39085 39093 39099 391
 OUTSIDE = {"39005", "39029", "39099", "39139", "39155"}
 CFS_ROWS = 6_023_027  # Published table count.
 FAF_ROWS = 1_921_887  # Independent line count of the pinned release, excluding header.
-Z_90 = Decimal("1.645")
+# 2022 CFS Methodology, “Sampling Error,” p. 18: ten random groups, nine degrees of freedom.
+T_90 = Decimal("1.833")
+CFS_SIDES = ("from_zone", "to_zone")
+TRADE_TYPES = {"1": "domestic", "2": "imports", "3": "exports"}
 
 EXPECTED = {
-    "survey value ($m), leaves / arrives / difference": (16404, 10602, 5802),
-    "survey value CV (%), leaves / arrives": (8.2, 4.1),
-    "survey value 90% ranges ($m), leaves / arrives": ((14191, 18617), (9887, 11317)),
-    "survey weight (thousand short tons), leaves / arrives / difference": (3210, 3098, 112),
-    "survey weight CV (%), leaves / arrives": (11.8, 8.6),
+    "survey value ($m), from zone / to zone / difference": (16404, 10602, 5802),
+    "survey value CV (%), from zone / to zone": (8.2, 4.1),
+    "survey value 90% ranges ($m), from zone / to zone": ((13938, 18870), (9805, 11399)),
+    "survey weight (thousand short tons), from zone / to zone / difference": (3210, 3098, 112),
+    "survey weight CV (%), from zone / to zone": (11.8, 8.6),
     "framework value ($m), leaves / arrives / difference": (14950, 9785, 5165),
     "framework weight (thousand short tons), leaves / arrives / difference": (3030, 3243, -212),
-    "survey dollars per short ton, leaves / arrives / premium (%)": (5110, 3422, 49),
+    "survey dollars per short ton, from zone / to zone / premium (%)": (5110, 3422, 49),
     "framework dollars per short ton, leaves / arrives / premium (%)": (4933, 3018, 63),
+    "survey difference margins (value upper $m / weight lower thousand short tons)": (3262, 206),
+    "survey within zone (value $m / weight thousand short tons / CVs %)": (2454, 423, 17.9, 24.2),
+    "framework domestic value ($m), leaves / arrives": (12743.238, 8280.809),
+    "framework domestic weight (thousand short tons), leaves / arrives": (2549.648, 2708.248),
+    "framework imports value ($m), leaves / arrives": (714.736, 1489.852),
+    "framework imports weight (thousand short tons), leaves / arrives": (187.897, 530.771),
+    "framework exports value ($m), leaves / arrives": (1492.031, 14.625),
+    "framework exports weight (thousand short tons), leaves / arrives": (292.799, 3.519),
+    "framework within-zone import / export US legs ($m)": (249.235, 2.378),
+    "framework true starts / ends ($m)": (14237.647, 10019.895),
 }
 
 
@@ -167,7 +180,7 @@ def keyed_rows(lines, columns, delimiter=","):
 
 def survey(raw_dir):
     us = "0100000US"
-    pairs = {(CFS_ZONE, us): "leaves", (us, CFS_ZONE): "arrives", (CFS_ZONE, CFS_ZONE): "within"}
+    pairs = {(CFS_ZONE, us): "from_zone", (us, CFS_ZONE): "to_zone", (CFS_ZONE, CFS_ZONE): "within_zone"}
     fields = ("VAL", "TON", "VAL_S", "TON_S")
     columns = ("GEO_ID", "DDESTGEO", "DMODE", "COMM", "YEAR", *fields,
                *(field + "_F" for field in fields))
@@ -211,9 +224,11 @@ END { printf "%d %d %d %.9f %.9f %.9f %.9f\n", NR - 1, no, ni, ov, ot, iv, it }
 
 
 def framework(raw_dir, names):
-    columns = "dms_orig", "dms_dest", "sctg2", "value_2022", "tons_2022"
+    columns = "dms_orig", "dms_dest", "sctg2", "value_2022", "tons_2022", "trade_type"
     partners = {"leaves": defaultdict(float), "arrives": defaultdict(float)}
     weights = {"leaves": 0.0, "arrives": 0.0}
+    trade_totals = {kind: {side: [0.0, 0.0] for side in partners} for kind in TRADE_TYPES.values()}
+    within_zone = {"imports": 0.0, "exports": 0.0}
     selected = dict.fromkeys(partners, 0)
     count = 0
     with records(raw_dir, FAF_FILE, "FAF6.0.csv") as stream, TemporaryFile() as output:
@@ -225,15 +240,23 @@ def framework(raw_dir, names):
                     yield line
 
             try:
-                for row, (o, d, c, v, t) in keyed_rows(lines(), columns):
+                for row, (o, d, c, v, t, trade) in keyed_rows(lines(), columns):
                     count += 1
                     origin, destination = row[o], row[d]
-                    if row[c] != "24" or origin == destination or FAF_ZONE not in (origin, destination):
+                    if row[c] != "24" or FAF_ZONE not in (origin, destination):
+                        continue
+                    kind = TRADE_TYPES[row[trade]]
+                    value, weight = float(row[v]), float(row[t])
+                    if origin == destination:
+                        if kind in within_zone:
+                            within_zone[kind] += value
                         continue
                     direction, partner = (("leaves", destination) if origin == FAF_ZONE
                                           else ("arrives", origin))
-                    partners[direction][partner] += float(row[v])
-                    weights[direction] += float(row[t])
+                    partners[direction][partner] += value
+                    weights[direction] += weight
+                    trade_totals[kind][direction][0] += value
+                    trade_totals[kind][direction][1] += weight
                     selected[direction] += 1
             finally:
                 independent.stdin.close()
@@ -253,6 +276,14 @@ def framework(raw_dir, names):
         raise ValueError(f"Check 2: AWK sums differ: {awk}, expected {expected_counts} {measures}")
     print("Check 2 PASS: AWK boundary sums (million dollars / thousand short tons) "
           f"leaves {measures[0]:.3f}/{measures[1]:.3f}, arrives {measures[2]:.3f}/{measures[3]:.3f}")
+    # For imports the US origin is the entry zone, and for exports the US destination is the exit zone.
+    leaves, arrives = totals["leaves"][0], totals["arrives"][0]
+    starts = leaves - trade_totals["imports"]["leaves"][0] + within_zone["exports"]
+    ends = arrives - trade_totals["exports"]["arrives"][0] + within_zone["imports"]
+    if (starts - ends) * (leaves - arrives) <= 0:
+        raise ValueError("Check 1: framework true-end value gap has a different sign from the boundary gap")
+    print(f"Framework true-end value ($m): starts {starts:.3f}, ends {ends:.3f}, same gap sign as US legs")
+
     ranks = {}
     for direction, values in partners.items():
         top = sorted(values.items(), key=lambda pair: (-pair[1], pair[0]))[:5]
@@ -262,66 +293,108 @@ def framework(raw_dir, names):
             {"zone": zone, "name": names[zone], "value_millions": round(value, 2)}
             for zone, value in top
         ]
-    return totals, ranks
+    return {
+        **summarize(totals, 3),
+        "top_partners": ranks,
+        "by_trade_type": {
+            kind: {side: {"value_millions": round(value, 3), "weight_thousand_short_tons": round(weight, 3)}
+                   for side, (value, weight) in sides.items()}
+            for kind, sides in trade_totals.items()
+        },
+        "not_in_sums": {f"{kind}_value_millions": round(value, 3) for kind, value in within_zone.items()},
+        "by_true_end": {"starts_value_millions": round(starts, 3), "ends_value_millions": round(ends, 3)},
+    }
 
 
-def check_ranges(outgoing, incoming):
+def check_ranges(from_zone, to_zone):
     intervals = []
-    for estimate, _, cv, _ in (outgoing, incoming):
-        margin = estimate * cv / 100 * Z_90
-        intervals.append((estimate - margin, estimate + margin))
-    if intervals[0][0] <= intervals[1][1]:
-        raise ValueError(f"Check 4: survey 90% ranges overlap or fail to show higher outbound value: {intervals}")
+    value_margins, weight_margins = [], []
+    for value, weight, value_cv, weight_cv in (from_zone, to_zone):
+        value_margin = value * value_cv / 100 * T_90
+        value_margins.append(value_margin)
+        weight_margins.append(weight * weight_cv / 100 * T_90)
+        intervals.append((value - value_margin, value + value_margin))
+    # The difference's standard error lies between the absolute difference and sum of the two errors.
+    value_upper = sum(value_margins)
+    weight_lower = abs(weight_margins[0] - weight_margins[1])
+    value_gap, weight_gap = (start - end for start, end in zip(from_zone[:2], to_zone[:2]))
+    if intervals[0][0] <= intervals[1][1] or value_gap <= value_upper:
+        raise ValueError(f"Check 4: survey 90% ranges overlap or reverse, or value gap {value_gap} "
+                         f"does not exceed the upper margin {value_upper:.3f}")
+    if abs(weight_gap) > weight_lower:
+        raise ValueError(f"Check 4: survey absolute weight gap {abs(weight_gap)} exceeds "
+                         f"the lower margin {weight_lower:.3f}")
     ranges = tuple(tuple(round(value) for value in interval) for interval in intervals)
-    print(f"Check 4 PASS: survey 90% value ranges ($m) {ranges[0]} and {ranges[1]} are disjoint")
-    return ranges
+    print(f"Check 4 PASS: survey 90% value ranges ($m) from zone {ranges[0]} and to zone {ranges[1]} are disjoint")
+    print(f"  Value gap {value_gap} exceeds the upper margin {round(value_upper)} ($m). "
+          f"Absolute weight gap {abs(weight_gap)} is within the lower margin {round(weight_lower)} (thousand short tons).")
+    return ranges, round(value_upper), round(weight_lower)
 
 
-def summarize(totals, precision):
+def summarize(totals, precision, sides=("leaves", "arrives")):
     values = {}
     ratios = {}
-    for direction in ("leaves", "arrives"):
+    for direction in sides:
         value, weight = totals[direction][:2]
         ratios[direction] = 1000 * value / weight
         values[direction] = {"value_millions": round(value, precision),
                              "weight_thousand_short_tons": round(weight, precision),
                              "dollars_per_short_ton": round(ratios[direction])}
-    value_gap, weight_gap = (out - incoming for out, incoming in
-                             zip(totals["leaves"][:2], totals["arrives"][:2]))
+    first, second = sides
+    value_gap, weight_gap = (start - end for start, end in zip(totals[first][:2], totals[second][:2]))
     values["difference"] = {"value_millions": round(value_gap, precision),
                             "weight_thousand_short_tons": round(weight_gap, precision),
-                            "dollars_per_short_ton_premium_pct": round(100 * (ratios["leaves"] / ratios["arrives"] - 1))}
+                            "dollars_per_short_ton_premium_pct": round(100 * (ratios[first] / ratios[second] - 1))}
     return values
 
 
 def survey_figures(cells):
-    ranges = check_ranges(cells["leaves"], cells["arrives"])
-    result = summarize(cells, None)
-    for direction, interval in zip(("leaves", "arrives"), ranges):
+    ranges, value_upper, weight_lower = check_ranges(*(cells[side] for side in CFS_SIDES))
+    result = summarize(cells, None, CFS_SIDES)
+    for direction, interval in zip(CFS_SIDES, ranges):
         _, _, value_cv, weight_cv = cells[direction]
         result[direction].update(value_cv_pct=float(value_cv), weight_cv_pct=float(weight_cv),
                                  value_range_90_millions=list(interval))
-    result["within_zone_value_millions"] = int(cells["within"][0])
+    result["difference"].update(value_margin_90_upper_bound_millions=value_upper,
+                                weight_margin_90_lower_bound_thousand_short_tons=weight_lower)
+    value, weight, value_cv, weight_cv = cells["within_zone"]
+    result["within_zone"] = {"value_millions": int(value), "weight_thousand_short_tons": int(weight),
+                             "value_cv_pct": float(value_cv), "weight_cv_pct": float(weight_cv)}
     return result
 
 
 def check_figures(cfs, faf):
-    directions = ("leaves", "arrives")
-    cells = (*directions, "difference")
     figures = {}
-    for key, result in (("survey", cfs), ("framework", faf)):
+    comparisons = (
+        ("survey", cfs, CFS_SIDES, "from zone / to zone"),
+        ("framework", faf, ("leaves", "arrives"), "leaves / arrives"),
+    )
+    for key, result, directions, label in comparisons:
+        cells = (*directions, "difference")
         values = tuple(round(result[side]["value_millions"]) for side in cells)
         weights = tuple(round(result[side]["weight_thousand_short_tons"]) for side in cells)
         ratios = tuple(result[side]["dollars_per_short_ton"] for side in directions)
-        figures[f"{key} value ($m), leaves / arrives / difference"] = values
-        figures[f"{key} weight (thousand short tons), leaves / arrives / difference"] = weights
-        figures[f"{key} dollars per short ton, leaves / arrives / premium (%)"] = (
+        figures[f"{key} value ($m), {label} / difference"] = values
+        figures[f"{key} weight (thousand short tons), {label} / difference"] = weights
+        figures[f"{key} dollars per short ton, {label} / premium (%)"] = (
             *ratios, result["difference"]["dollars_per_short_ton_premium_pct"])
     for key in ("value", "weight"):
-        figures[f"survey {key} CV (%), leaves / arrives"] = tuple(
-            cfs[side][f"{key}_cv_pct"] for side in directions)
-    figures["survey value 90% ranges ($m), leaves / arrives"] = tuple(
-        tuple(cfs[side]["value_range_90_millions"]) for side in directions)
+        figures[f"survey {key} CV (%), from zone / to zone"] = tuple(
+            cfs[side][f"{key}_cv_pct"] for side in CFS_SIDES)
+    figures["survey value 90% ranges ($m), from zone / to zone"] = tuple(
+        tuple(cfs[side]["value_range_90_millions"]) for side in CFS_SIDES)
+    figures["survey difference margins (value upper $m / weight lower thousand short tons)"] = (
+        cfs["difference"]["value_margin_90_upper_bound_millions"],
+        cfs["difference"]["weight_margin_90_lower_bound_thousand_short_tons"],
+    )
+    figures["survey within zone (value $m / weight thousand short tons / CVs %)"] = tuple(cfs["within_zone"].values())
+    for kind, sides in faf["by_trade_type"].items():
+        figures[f"framework {kind} value ($m), leaves / arrives"] = tuple(
+            sides[side]["value_millions"] for side in ("leaves", "arrives"))
+        figures[f"framework {kind} weight (thousand short tons), leaves / arrives"] = tuple(
+            sides[side]["weight_thousand_short_tons"] for side in ("leaves", "arrives"))
+    figures["framework within-zone import / export US legs ($m)"] = tuple(faf["not_in_sums"].values())
+    figures["framework true starts / ends ($m)"] = tuple(faf["by_true_end"].values())
     for label, expected in EXPECTED.items():
         if figures[label] != expected:
             raise ValueError(f"Check 1: {label} figures differ: expected {expected}, got {figures[label]}")
@@ -329,7 +402,7 @@ def check_figures(cfs, faf):
         print(f"  {label}: {figure}")
 
 
-def build_result(cfs, faf, partners, employment_share):
+def build_result(cfs, faf, employment_share):
     return {
         "meta": {
             "year": 2022,
@@ -340,7 +413,7 @@ def build_result(cfs, faf, partners, employment_share):
             "rows_read": {CFS_FILE: CFS_ROWS, FAF_FILE: FAF_ROWS},
         },
         "survey": cfs,
-        "framework": {**faf, "top_partners": partners},
+        "framework": faf,
         "footprint": {"county_count": 18, "county_count_in_zone": 13,
                       "zone_jobs_share_bounds_pct": employment_share},
     }
@@ -357,10 +430,9 @@ def main():
         cfs = survey_figures(source_cells)
         counties, names = geography(raw_dir)
         employment_share = zone_jobs(raw_dir, counties)
-        totals, partners = framework(raw_dir, names)
-        faf = summarize(totals, 3)
+        faf = framework(raw_dir, names)
         check_figures(cfs, faf)
-        result = build_result(cfs, faf, partners, employment_share)
+        result = build_result(cfs, faf, employment_share)
         if args.check:
             if result != json.loads(OUT.read_text(encoding="utf-8")):
                 raise ValueError(f"Check 1: {OUT.name} differs from the raw rebuild")

@@ -43,34 +43,41 @@
     }
   },
   "survey": {
-    "leaves": {
+    "from_zone": {
       "value_millions": 16404,
       "weight_thousand_short_tons": 3210,
       "dollars_per_short_ton": 5110,
       "value_cv_pct": 8.2,
       "weight_cv_pct": 11.8,
       "value_range_90_millions": [
-        14191,
-        18617
+        13938,
+        18870
       ]
     },
-    "arrives": {
+    "to_zone": {
       "value_millions": 10602,
       "weight_thousand_short_tons": 3098,
       "dollars_per_short_ton": 3422,
       "value_cv_pct": 4.1,
       "weight_cv_pct": 8.6,
       "value_range_90_millions": [
-        9887,
-        11317
+        9805,
+        11399
       ]
     },
     "difference": {
       "value_millions": 5802,
       "weight_thousand_short_tons": 112,
-      "dollars_per_short_ton_premium_pct": 49
+      "dollars_per_short_ton_premium_pct": 49,
+      "value_margin_90_upper_bound_millions": 3262,
+      "weight_margin_90_lower_bound_thousand_short_tons": 206
     },
-    "within_zone_value_millions": 2454
+    "within_zone": {
+      "value_millions": 2454,
+      "weight_thousand_short_tons": 423,
+      "value_cv_pct": 17.9,
+      "weight_cv_pct": 24.2
+    }
   },
   "framework": {
     "leaves": {
@@ -143,6 +150,46 @@
           "value_millions": 373.38
         }
       ]
+    },
+    "by_trade_type": {
+      "domestic": {
+        "leaves": {
+          "value_millions": 12743.238,
+          "weight_thousand_short_tons": 2549.648
+        },
+        "arrives": {
+          "value_millions": 8280.809,
+          "weight_thousand_short_tons": 2708.248
+        }
+      },
+      "imports": {
+        "leaves": {
+          "value_millions": 714.736,
+          "weight_thousand_short_tons": 187.897
+        },
+        "arrives": {
+          "value_millions": 1489.852,
+          "weight_thousand_short_tons": 530.771
+        }
+      },
+      "exports": {
+        "leaves": {
+          "value_millions": 1492.031,
+          "weight_thousand_short_tons": 292.799
+        },
+        "arrives": {
+          "value_millions": 14.625,
+          "weight_thousand_short_tons": 3.519
+        }
+      }
+    },
+    "not_in_sums": {
+      "imports_value_millions": 249.235,
+      "exports_value_millions": 2.378
+    },
+    "by_true_end": {
+      "starts_value_millions": 14237.647,
+      "ends_value_millions": 10019.895
     }
   },
   "footprint": {
