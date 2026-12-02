@@ -230,7 +230,7 @@ for (const name of names) {
         const over = (t, u) => ({r: t.r * t.a + u.r * (1 - t.a), g: t.g * t.a + u.g * (1 - t.a),
           b: t.b * t.a + u.b * (1 - t.a), a: 1});
         const seen = new Set();
-        document.querySelectorAll(".mast, .hero").forEach(root => [root, ...root.querySelectorAll("*")].forEach(e => {
+        document.querySelectorAll(".mast, .hero, .hub-foot").forEach(root => [root, ...root.querySelectorAll("*")].forEach(e => {
           if (seen.has(e)) return; seen.add(e);
           if (e.closest("svg") || !e.checkVisibility({visibilityProperty: true, opacityProperty: true})) return;
           if (![...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) return;
@@ -310,6 +310,10 @@ for (const name of names) {
     const spec = owed ? JSON.parse(readFileSync(`${WEB}/${name}/claims.json`, "utf8")) : {};
     const hero = (spec.claims || []).find(c => c.id === spec.hero);
     const want = ["need JavaScript", "Revised ", "Cite as:", ...(hero?.breaks_if && hero?.guards ? ["This finding breaks if:"] : [])];
+    const staticRoom = name === "index" || name === "key-figures";
+    const stories = staticRoom ? Object.values(JSON.parse(readFileSync(`${WEB}/index/story-order.json`, "utf8")))
+      .flatMap(Object.keys).sort() : [];
+    const jobs = name === "index" ? JSON.parse(readFileSync(`${WEB}/_data/jobcounts.json`, "utf8")) : null;
     const page = await browser.newPage({viewport: {width: 1440, height: 900}, javaScriptEnabled: false});
     await page.goto(`file:///${file.replace(/\\/g, "/")}`);
     const r = await page.evaluate(() => {
@@ -319,10 +323,32 @@ for (const name of names) {
         has: ["need JavaScript; the figures below are the text version", "Revised ", "Cite as:",
               "This finding breaks if:", "Prototype:", "Internal working view:"].filter(t => text.includes(t))};
     });
-    if (owed && (r.n !== 2 || r.shown !== 2)) out.push(`nojs:${r.shown} of ${r.n} text-version block(s) shown with scripting off, not 2 of 2`);
-    else if (owed && !want.every(t => r.has.some(h => h.startsWith(t))))
-      out.push(`nojs:text version lacks ${want.filter(t => !r.has.some(h => h.startsWith(t))).join(", ")}`);
-    if (owed) out.push(`nojs=${r.has.map(h => h.split(/[ :;]/)[0]).join("+")}`);
+    if (staticRoom) {
+      const content = await page.evaluate(name => {
+        const shown = el => el && el.getClientRects().length && getComputedStyle(el).visibility === "visible";
+        const items = name === "index"
+          ? [...document.querySelectorAll(".card[data-slug]")].filter(el =>
+              shown(el) && el.querySelector("h1, h3")?.textContent.trim() &&
+              el.querySelector("img")?.complete && el.querySelector("img")?.naturalWidth)
+            .map(el => el.dataset.slug)
+          : [...document.querySelectorAll("tr[data-story]")].filter(el => shown(el) && el.cells.length === 4 &&
+              [...el.cells].every(cell => shown(cell) && cell.textContent.trim())).map(el => el.dataset.story);
+        const table = document.querySelector("#job-counts");
+        return {items: items.sort(), jobs: shown(table) ? table.querySelectorAll("tbody tr").length : 0,
+          ai: [...document.querySelectorAll(".byline")].some(el => shown(el) && el.textContent.includes("Claude (Anthropic)"))};
+      }, name);
+      if (!stories.length || content.items.join() !== stories.join())
+        out.push(`nojs:${content.items.length} of ${stories.length} expected ${name === "index" ? "hub entries" : "rows"} render`);
+      if (jobs && content.jobs !== jobs.rows.length) out.push(`nojs:job-count table has ${content.jobs} rows`);
+      if (!content.ai || !["Revised ", "Cite as:"].every(t => r.has.includes(t)) || r.shown !== 1)
+        out.push("nojs:missing visible byline, revision date or cite disclosure");
+      out.push(`nojs=${content.items.length} ${name === "index" ? "hub entries" : "rows"}, AI disclosure and cite`);
+    } else {
+      if (owed && (r.n !== 2 || r.shown !== 2)) out.push(`nojs:${r.shown} of ${r.n} text-version block(s) shown with scripting off, not 2 of 2`);
+      else if (owed && !want.every(t => r.has.some(h => h.startsWith(t))))
+        out.push(`nojs:text version lacks ${want.filter(t => !r.has.some(h => h.startsWith(t))).join(", ")}`);
+      if (owed) out.push(`nojs=${r.has.map(h => h.split(/[ :;]/)[0]).join("+")}`);
+    }
     await page.close();
   }
   const clean = out.every(s => /^(svg|nojs)=/.test(s));

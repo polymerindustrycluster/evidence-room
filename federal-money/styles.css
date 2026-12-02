@@ -19,58 +19,58 @@
 
 /* Footer: the site furniture that says the story ended and the page belongs to
    something. Distinct ground from the closer above it, so the boundary is visible. */
-.foot{background:var(--deep);color:#A8CDD4;padding:44px 0 52px;font-size:14px}
+.foot{color:var(--muted);padding:44px 0 52px;font-size:var(--fs-4)}
 .foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
-.foot-k{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  font-weight:900;color:#7FB3BC}
+.foot-k{margin:0;font-size:var(--fs-4);
+  font-weight:900;color:var(--muted)}
 .foot-links{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;
   grid-template-columns:repeat(3,minmax(0,1fr))}
-.foot-links a{display:block;color:#fff;font-weight:900;text-decoration:none;
+.foot-links a{display:block;color:var(--teal);font-weight:900;text-decoration:none;
   border-top:2px solid #1A8A9E;padding-top:9px}
-.foot-links a:hover{color:var(--lime)}
-.foot-links span{display:block;margin-top:4px;color:#8FBAC2;font-size:13px}
+.foot-links a:hover{color:var(--teal)}
+.foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
 .foot-cta{margin:28px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
-.foot-cta b{color:#fff;font-weight:700}
+.foot-cta b{color:var(--text);font-weight:700}
 /* #7FA7AF on this ground is 4.4:1, a hair under the 4.5 floor for 13px type. */
-.foot-id{margin:14px 0 0;font-size:13px;color:#93B6BD}
-.foot-id a{color:#A8CDD4}
+.foot-id{margin:14px 0 0;font-size:var(--fs-4);color:var(--muted)}
+.foot-id a{color:var(--teal)}
 
 /* The caveat BEAT — the strongest objection and the answer to it — is editorial narrative
    in body register, so it is set below the lede and above the apparatus, not inside a
    second callout box. Page-design allows one .note per page and this page spends it on
    "where the work is recorded". */
-.beat{margin:24px 0 0;max-width:var(--measure);font-size:17px;line-height:1.6;
-  color:#394346}
+.beat{margin:24px 0 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.6;
+  color:var(--text)}
 
 /* Detail that used to sit visible under each chart, moved inside the figure's own
    table disclosure. Caption scale, one weight: this is depth, not the disclosure. */
 
 /* Figure chrome: every chart carries its own claim-title + how-to-read line, so the H2
    does section work instead of doubling as the chart title (chart-craft.md). */
-.fig-title{margin:30px 0 0;font-size:22px;font-weight:900;letter-spacing:-.01em;
+.fig-title{margin:30px 0 0;font-size:var(--fs-3);font-weight:900;
   line-height:1.3;max-width:var(--measure);color:var(--text)}
-.fig-sub{margin:6px 0 0;font-size:13.5px;color:var(--caption);max-width:var(--measure)}
+.fig-sub{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure)}
 .fig-title + .fig-sub + .chart{margin-top:16px}
 
 /* The definition sits beside the first chart, where the word is first used, at caption
    weight: jargon translation, not part of the argument, and not a second dek. */
-.deffn{margin:16px 0 0;max-width:var(--measure);font-size:15.5px;line-height:1.5;
-  color:#4E5654}
+.deffn{margin:16px 0 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.5;
+  color:var(--muted)}
 .deffn dfn{font-style:normal}
-.deffn b{color:var(--ink)}
+.deffn b{color:var(--teal)}
 
 /* Pacing: alternate band grounds so the scroll reads as a wave, not a loop. */
-.band.tint{background:#F4F1EC}
+.band.tint{}
 
 /* The award ladder — the page's register change: seven named awards at display weight,
    which is the one place on the page where the money has a face. */
 .leads{margin:26px 0 0;max-width:var(--figure);border-top:1px solid var(--line)}
 .lead{display:flex;gap:24px;align-items:baseline;padding:14px 0;
   border-bottom:1px solid var(--line)}
-.lead .amt{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1;
-  color:var(--ink);font-variant-numeric:tabular-nums;min-width:104px}
-.lead .who{font-size:17px;font-weight:900;color:var(--text);min-width:210px}
-.lead .what{font-size:14.5px;color:#5A625E;flex:1}
+.lead .amt{font-size:var(--fs-2);font-weight:900;line-height:1;
+  color:var(--teal);font-variant-numeric:tabular-nums;min-width:104px}
+.lead .who{font-size:var(--fs-3);font-weight:900;color:var(--text);min-width:210px}
+.lead .what{font-size:var(--fs-4);color:var(--muted);flex:1}
 .lead .bar{display:block;height:5px;background:var(--ink);opacity:.28;margin:8px 0 0}
 
 @media (max-width:760px){
@@ -80,9 +80,9 @@
   .chart{overflow-x:visible;padding-bottom:0}
   .chart svg{min-width:0}
   .chart::after{content:none}
-  .fig-title{font-size:19px;margin-top:24px}
+  .fig-title{font-size:var(--fs-3);margin-top:24px}
   .lead{display:block;padding:13px 0}
-  .lead .amt{font-size:23px}
+  .lead .amt{font-size:var(--fs-3)}
   .lead .who{display:block;margin:3px 0 0}
   .lead .what{display:block;margin:2px 0 0}
   .foot-links{grid-template-columns:1fr}

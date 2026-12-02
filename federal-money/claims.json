@@ -410,7 +410,7 @@
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
         {"figure": "6,630", "noun": "prime contracts"},
-        {"figure": "$329.5 million every prime contract", "noun": "share"}
+        {"figure": "$329.5 million across all prime contracts", "noun": "share"}
       ]
     },
     {

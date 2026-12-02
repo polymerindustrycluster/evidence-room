@@ -6,6 +6,117 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-02 — A false statement gets a dated note, with or without a number (John Swanson)
+
+Rule 6 of `CONTRIBUTING.md` and the head of `CORRECTIONS.md` speak of a published number that
+changes. The December copy edit found labels and sentences on the live site that were false
+while every number stood. John ruled on 2 December 2026: each statement that was false as
+published gets a dated note on its page and an entry in `CORRECTIONS.md`, whether or not a number
+changes. A statement wrong only on an unmerged branch is fixed with no note.
+
+A dated note keeps its dated first sentence in view; the rest may fold. A note is text the page
+owes, so it may lift that page's words-total ceiling by its own length (recorded under `raises`
+in `_data/budget.json`). The 900 words shown and ten screens stay as they are.
+
+## 2026-12-02 — A story's target is ten phone screens (John Swanson)
+
+The first seven-screen target came from a four-minute read and was marked provisional. Fourteen
+stories were then cut to about 900 words shown, and most would not fit seven screens with every
+word removed: charts, tables and the plant box set the floor. John read the cut pages on a phone
+on 2 December 2026 and accepted nine to ten screens.
+
+- **The story target is 10 phone screens.** 900 words shown stays, and stays the limit that binds.
+- **Ceilings work as before.** A page over a target keeps its ceiling, which may only go down. A
+  page under both targets may grow up to them, and no further.
+- **The key-figures page may show 740 words, up from 700** (Claude, for John's review). The 700 was
+  copied from the hub. This page prints one row a story: its question, its figure, its headline and
+  what the figure covers, about 37 words. Twenty rows measured 706 once the copy edit switched
+  several key figures, and no row had a word to spare. A new story adds a row and about 37 words to this
+  limit, recorded here when it lands.
+- **Supersedes** the "7 phone screens" line of 2026-12-01. `DESIGN.md` and `_data/budget.json` carry
+  the new number.
+
+## 2026-12-01 — One design: a picture-led hub, a numbers page, and reference matter folded (John Swanson decided the direction; mechanism by Claude, for John's review)
+
+John reviewed four hub mockups and a restyled patents story on 1 December 2026. His standing
+complaint was that the room read as cluttered and long, most of all on a phone. Measured that day
+at 390px: the nineteen stories had a median of 3,070 words on screen over 19.9 phone screens, at
+most 38 percent of it narrative, and every page sampled had grown at almost every round of
+commits. Adding was gated and cutting was not.
+
+**What the room is for** (John, 1 December 2026): a public scorecard for the polymer industry
+told from public data; a public experiment in data journalism from free sources; and proof of how
+PIC works, with sources and figures published so that others can check them (the Chain
+register's records stay private, as decided on 2026-10-04; its rules are published).
+
+John's decisions:
+
+1. **The hub is picture-led** (mockup A): one lead finding with its chart, then each story as a
+   card of chart picture, published headline, and one line of where and when.
+2. **The numbers get their own page**, `key-figures/`: one row per story with its question, key
+   figure, finding and basis. (The folder is not `numbers/` because the corrections log tags a
+   page by its name in prose, and "numbers" is an ordinary word there.) It is the public scorecard for the industry. PIC's own performance
+   scorecard (`scorecard/`) stays unlisted; publishing it is a separate decision.
+3. **Story pages take the restyle**: white ground, at most five type sizes and four text colours,
+   no capital-letter labels, and one filled box (the panel behind the opening chart).
+4. **Reference matter is folded.** The methodology box is closed until opened, and a chart's notes
+   show only what changes how the chart is read.
+5. **The highlighted numbers are audited**, and so is the copy on every story, which reads too
+   long on a phone.
+
+Mechanism (Claude, for John's review):
+
+- **`DESIGN.md` is the one design page**, and `_data/budget.json` holds its numbers: a target for
+  each measure and a ceiling for each page. The ceiling is what the page measures today and may
+  only go down. `tools/budget.mjs` fails a page over its ceiling.
+- **Words are counted twice**: what a reader sees without opening anything, and everything in the
+  page. Both are held, so text cut from view cannot pile up in a fold.
+- **To add an element, remove one or record a decision here** and raise the number in the same
+  change. This is the rule that was missing.
+- **The targets of 900 words shown and 7 phone screens are provisional** until the patents worked
+  example is reviewed. They come from a four-minute read.
+- **The numbers page reads each story's own key figure** and fails on a story that marks none, so
+  it cannot print a number its story does not.
+
+Earlier decisions this reverses or moves, and where each job went:
+
+- **"The index says who PIC is and who the room is for"** (2026-10-04). The hub's headline ("The
+  polymer economy, with the working shown.") and standfirst are cut. The who-line moves, word for
+  word, to the hub's foot.
+- **"Three statuses, everywhere"** (2026-10-04). The three-word legend on the hub is cut. Status
+  still shows on every page that is not Published, and a prototype's card says "Prototype".
+- **"Corrections move below the headline finding, with a generated one-line summary"**
+  (2026-10-04; placement 2026-10-05 and 2026-10-06). Unchanged on stories. On the hub the summary
+  in the byline is cut; the record strip links the log.
+- **"The hub card is the one source of each kicker"** and **"the kicker must equal the hub's
+  question"** (both 2026-10-07). A card now shows the story's published headline, so the numbers
+  page's Question column becomes the one source of each kicker, and `[kicker]` reads it there. A
+  story's eyebrow keeps its question.
+- **The hub's "Start with a question" links** (the kicker's other source, 2026-10-07) are cut.
+  The lead finding and the first group of cards do that job.
+- **Hub cards lose their question, answer line, paragraph and pills** (the geography labels of
+  2026-10-04 and 2026-10-07). The hub writes no findings of its own; the claims that guarded card
+  sentences retire with them, and each figure stays guarded on its story.
+- **Scope chips, "Quote this", the glossary, the job-count table and "If you run a plant here"**
+  (2026-10-07) are unchanged. The job-count table stays on the hub, at its foot.
+- **On stories**: the label above each section heading is cut; the masthead's section label is
+  cut and its data date moves to the byline, still labelled (2026-10-05); the methodology box is
+  closed by default, with one line above it saying what is inside and how to report an error.
+  "How this was made and checked" and what would prove the headline wrong (2026-10-04) are
+  unchanged. The note saying which counties a page adds up moves from above the headline to
+  the end of the opening: a page starts with its question.
+
+Two ceilings in `_data/budget.json` rise with the build, both on words in the page. Chain rises by
+7 for the key figure decision 2 requires of every story. Peers rises by 20 because its county note
+moved from the masthead, where the check did not count it, into the page, where it does.
+
+Held until PIC Marcom answers, with today's treatment kept meanwhile: a serif display face for
+headlines; body text in brand charcoal (#585955) rather than #141A1C; and the colour mark on a
+light masthead.
+
+Fitness (proposed, for John to confirm): John is the first user, taking a row of the numbers page
+into a board, funder or Marcom piece; non-use by 28 February 2027 is a finding.
+
 ## 2026-11-03 — PIC-18 replaces PIC-12 for federal-data pages (John Swanson)
 
 - **The footprint is now PIC-18.** It is the NEO-SMART eighteen-county region: JobsOhio's Team NEO (14)

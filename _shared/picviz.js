@@ -511,8 +511,9 @@ const PV = (() => {
       ${FP.note || ""}
       ${extra ? `<span class="d">${extra}</span>` : ""}
       ${FP.differs ? `<span class="d">${FP.differs}</span>` : ""}</div>`;
-    const mast = document.querySelector(".mast");
-    if (mast) mast.after(b);
+    // After the opening, not above the headline: a page starts with its question (DESIGN.md).
+    const at = document.querySelector(".hero") || document.querySelector(".mast");
+    if (at) at.after(b);
     return b;
   }
 
@@ -1075,16 +1076,17 @@ const PV = (() => {
        rule. A page that supplies neither gets no dateline, so it logs an error, and
        tools/verify.mjs fails the gate on any console error. Before 2026-09-30 it skipped
        the dateline silently and seven pages went without one. */
-    const mast = document.querySelector("header.mast .wrap");
+    /* Moved from the masthead to the byline (DESIGN.md, December 2026): the date belongs with
+       the other dates, and the masthead keeps only the mark and the status flag. Written before
+       madeAndChecked, so it sits ahead of "Revised" and the toggle. */
+    const by = document.querySelector(".byline");
     const asOf = m.as_of || m.fetched;
-    if (mast && !mast.querySelector(".dateline")) {
-      if (asOf) {
-        const d = document.createElement("span");
-        d.className = "dateline";
-        d.textContent = `Newest data retrieved ${longDate(asOf)}`;
-        mast.appendChild(d);
+    if (!by?.querySelector(".dateline")) {
+      if (asOf && by) {
+        by.insertAdjacentHTML("beforeend",
+          ` &middot; <span class="dateline">Newest data retrieved ${longDate(asOf)}</span>`);
       } else {
-        console.error(`PV.methodology: page "${o.page || "index"}" supplied no meta.fetched or meta.as_of, so its masthead has no data date.`);
+        console.error(`PV.methodology: page "${o.page || "index"}" ${by ? "supplied no meta.fetched or meta.as_of" : "has no .byline"}, so it shows no data date.`);
       }
     }
     statusBanner(m.status, o.page);
@@ -1093,9 +1095,37 @@ const PV = (() => {
 
     const sec = document.createElement("section");
     sec.className = "band pv-method";
+    /* CLOSED BY DEFAULT (DESIGN.md, December 2026). The heading is the fold's summary, so
+       the box costs a phone reader one line; a native <details> opens without scripting and
+       its text stays in the page and in search. Two things stay shown under it: one line on
+       what is inside and how to report an error, and any credit a licence obliges us to
+       print, which is not reference matter (tools/disclosure.mjs). */
+    const R = o.registry, keys = (R && R.by_artifact && R.by_artifact[o.page]) || [];
+    const contact = o.contact || "jswanson@greaterakronchamber.org";
+    const issue = "https://github.com/polymerindustrycluster/evidence-room/issues/new?template=data-error.yml";
+    const attrib = (() => {
+      /* LICENCE ATTRIBUTION IS AN OBLIGATION, NOT A COURTESY, and it belongs on
+         every page that USES the data rather than only on the one that describes
+         it. A hostile review on 2026-08-29 found IPEDS reaching this site through
+         the Urban Institute's portal under ODC-By 1.0, which requires attribution,
+         with none printed anywhere; and the O*NET credit rendered without the
+         registered-trademark symbol and with no link to CC BY 4.0, both of which
+         that licence explicitly requires ("The trademark symbol must be properly
+         displayed"). The compliant strings and the licence URLs were already in the
+         registry. Nothing rendered them. Emitted here, from the same by-artifact
+         list the reproduce block uses, so a page cannot use a licensed source and omit
+         its credit. */
+      const cred = keys.map(k => R.sources[k])
+        .filter(src => src && src.attribution);
+      return !cred.length ? "" : `<div class="pv-src pv-attrib"><h4>Required attribution</h4>` +
+        cred.map(src => `<p class="pv-method-note">${src.attribution}` +
+          (src.licence_url
+            ? ` <a href="${src.licence_url}" rel="license">Licence</a>.` : "") +
+          `</p>`).join("") + `</div>`;
+    })();
     sec.innerHTML = `<div class="wrap">
-      <p class="takeaway">How we did this</p>
-      <h2>Methodology, limits, and who to argue with</h2>
+      <details class="pv-method-fold">
+      <summary><h2>Methodology, limits, and who to argue with</h2></summary>
       <div class="pv-method-grid">
         ${(() => {
           /* REPRODUCE THIS. An audit on 2026-08-17 found only three of twenty datasets
@@ -1104,7 +1134,6 @@ const PV = (() => {
              without naming NAICS 3252 tells a reader where to start, not what was done.
              The registry is _data/SOURCES.json, extracted from the fetch scripts rather
              than written from memory, and rendered here so it cannot drift from them. */
-          const R = o.registry, keys = (R && R.by_artifact && R.by_artifact[o.page]) || [];
           if (!keys.length) return "";
           return `<details class="pv-repro">
             <summary><h3>Reproduce this</h3></summary>
@@ -1130,28 +1159,7 @@ const PV = (() => {
                   <span class="mono">${src.script}</span></p>` : ""}
               </div>`;
             }).join("")}
-          </details>
-          ${(() => {
-            /* LICENCE ATTRIBUTION IS AN OBLIGATION, NOT A COURTESY, and it belongs on
-               every page that USES the data rather than only on the one that describes
-               it. A hostile review on 2026-08-29 found IPEDS reaching this site through
-               the Urban Institute's portal under ODC-By 1.0, which requires attribution,
-               with none printed anywhere; and the O*NET credit rendered without the
-               registered-trademark symbol and with no link to CC BY 4.0, both of which
-               that licence explicitly requires ("The trademark symbol must be properly
-               displayed"). The compliant strings and the licence URLs were already in the
-               registry. Nothing rendered them. Emitted here, from the same by-artifact
-               list the block above uses, so a page cannot use a licensed source and omit
-               its credit. */
-            const cred = keys.map(k => R.sources[k])
-              .filter(src => src && src.attribution);
-            if (!cred.length) return "";
-            return `<div class="pv-src pv-attrib"><h4>Required attribution</h4>` +
-              cred.map(src => `<p class="pv-method-note">${src.attribution}` +
-                (src.licence_url
-                  ? ` <a href="${src.licence_url}" rel="license">Licence</a>.` : "") +
-                `</p>`).join("") + `</div>`;
-          })()}`;
+          </details>`;
         })()}
         <div>
           <h3>Data sources</h3>
@@ -1194,12 +1202,8 @@ const PV = (() => {
         </div>
         <div>
           <h3>Corrections</h3>
-          <p>If you think something is wrong, say so. Write to
-            <a href="mailto:${o.contact || "jswanson@greaterakronchamber.org"}"><b>${o.contact
-            || "jswanson@greaterakronchamber.org"}</b></a>, or <a
-            href="https://github.com/polymerindustrycluster/evidence-room/issues/new?template=data-error.yml">open
-            a data-error issue</a>. The most useful note names the sentence and what you
-            think it fails against.</p>
+          <p>The most useful error report names the sentence and what you think it fails
+            against.</p>
           <p><b>Nobody named on this site was contacted before it was published.</b>
             Companies, colleges and institutions here are characterised from public records,
             and so are the twenty or so people named in the record and the timeline, and none has been offered a right of reply. That is a real
@@ -1209,6 +1213,10 @@ const PV = (() => {
             is dated and published like every other.</p>
         </div>
       </div>
+      </details>
+      <p class="pv-method-line">To report an error, write to <a href="mailto:${contact}"><b>${contact}</b></a> or <a
+        href="${issue}">open a data-error issue</a>.</p>
+      ${attrib}
     </div>`;
     const closer = document.querySelector(".closer");
     if (closer) closer.parentNode.insertBefore(sec, closer);
@@ -1423,7 +1431,6 @@ const PV = (() => {
     const sec = document.createElement("section");
     sec.className = "band pv-wrong";
     sec.innerHTML = `<div class="wrap">
-      <p class="takeaway">The record of this page</p>
       <h2>What we got wrong</h2>
       <p class="lede">Readers and authors can both find errors in published claims.
         These are this page’s own corrections, dated, oldest

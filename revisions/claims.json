@@ -11,14 +11,15 @@
   },
   "plant": [
     {"text": "If a contract escalator rides on one of these producer price indexes, plan on the first published month being revised: 259 of 273 months were later changed.", "claims": ["rev-counts"]},
-    {"text": "Budget for revisions that are small: the typical one is 0.15 percent, and the largest total revision on record is 1.41 percent.", "claims": ["rev-median", "rev-max"]},
+    {"text": "Budget for small revisions: the typical one is 0.15 percent, and the largest total revision on record is 1.41 percent.", "claims": ["rev-median", "rev-max"]},
     {"text": "Check an index month again before you settle on it: in this archive, 250 of the 259 revised months saw their last change within four months of first publication.", "claims": ["rev-settle"]}
   ],
   "claims": [
     {
       "id": "rev-share",
       "text": "About 95 percent of published months were revised at least once (hero card).",
-      "source": "ALFRED archival vintages for three PPI series",
+      "source": "ALFRED archival vintages for three PPI series; reference months January 2019 to July 2026",
+      "scope": {"industry": "three PPI series", "place": "US", "period": "Jan 2019–Jul 2026", "source": "ALFRED", "unchipped": "The revision tiles share the scope printed under the direction tile."},
       "assert": "0.92 <= len(D['periods']) / len(set((r['series'], r['date']) for r in D['all'])) <= 0.98",
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])))",
       "falsified_if": "A refetch adds recent months not yet revised, pulling the share down over time."
