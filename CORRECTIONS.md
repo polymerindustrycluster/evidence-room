@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-02 — What the zero impact score measures, *reach*
+
+The tenth percentile describes scored papers, not lifetime citations.
+
 ## 2026-12-02 — Match money in the recipient view, *funding-map*
 
 The phone caption described hatched areas. Only the diagram draws them.

@@ -217,7 +217,7 @@ PV.figures([
   const qCN = Q.filter(x => x.country === "CN");
   document.getElementById("mapsrc").innerHTML =
     `<p class="src">${D.meta.source}</p>
-     <details class="pv-more"><summary>More</summary><p>${D.meta.row} <b>${D.meta.polymer_bound}</b>
+     <details class="pv-more"><summary>More</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
      An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. <b>The map has no benchmark and does not claim the network
      is unusually large</b>: no comparable region was measured the same way, so read
      it as a description of where the work goes, not as a ranking.
@@ -335,10 +335,8 @@ PV.figures([
     dec.map((v, i) => [LAB[i], v.toFixed(2) + "×"]));
   document.getElementById("impactsrc").innerHTML =
     `<p class="src">${D.meta.source}</p>
-     <p class="body">The measure here is field-weighted citation impact (FWCI), where 1.0 is the world average for a paper of that field and age. The median paper sits at <b>${T.fwci_median.toFixed(2)}×</b> the world average.
-     <b>The mean is ${T.fwci_mean}× and is not the number to quote</b>: a long
-     right tail pulls it to ${(T.fwci_mean / T.fwci_median).toFixed(1)} times the typical paper. A tenth of the papers have
-     never been cited at all, which is the ${dec[0].toFixed(1)}× bar.</p>
+     <p class="body">On field-weighted citation impact (FWCI), 1.0 is the world average for a paper of that field and age. The median is <b>${T.fwci_median.toFixed(2)}×</b> the world average.
+     A few high scores pull the mean (${T.fwci_mean}×) to ${(T.fwci_mean / T.fwci_median).toFixed(1)} times the typical paper. At least a tenth of scored papers had zero impact on this measure (the ${dec[0].toFixed(1)}× bar).</p>
      <details class="pv-more"><summary>More</summary><p>Of the ${N(T.pct_n)} papers scored for citation percentile,
      ${(T.top1_share * 100).toFixed(1)} percent reach the top hundredth.</p></details>`;
 }
