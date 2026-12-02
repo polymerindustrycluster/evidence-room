@@ -652,10 +652,11 @@ const CASES = [
    defect: "a 404 page whose story-list link points at nothing",
    inject: s => s.replace("/evidence-room/index/#alltitle", "/evidence-room/index/#stories")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /contrast 5 under AA/,  /* byline, its name, the made-and-checked toggle row (3) */
-   defect: "the hero byline at #9CC4CA, 3.62:1 on the teal hero (ER-11)",
-   inject: s => s.replace("line-height:1.5;color:#C0DBE1;letter-spacing:.02em}",
-                          "line-height:1.5;color:#9CC4CA;letter-spacing:.02em}")},
+  /* Re-anchored December 2026: the hero went white, so the defect is a pale byline on white,
+     on a story page (the hub's restyle is separate). Six elements of the byline row fail. */
+  {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast 6 under AA: p\.byline/,
+   defect: "the hero byline at #9CC4CA, 3.62:1 on the teal hero (ER-11); 1.88:1 on today's white one",
+   inject: s => s.replace("line-height:1.5;color:var(--muted)}", "line-height:1.5;color:#9CC4CA}")},
 
   /* From the Codex review of PR #44 (4 October 2026). */
   {gate: "access", page: "funding-map", args: ["funding-map"], expect: /390: chart #viz takes \d+ Tab stops/,
@@ -739,16 +740,22 @@ const CASES = [
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
    inject: s => s.replace("about 28 in the year to the third quarter of 2025.", "about 28 today.")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /eyebrow[^,]* 4\.12:1/,
-   defect: "the brand lime eyebrow on the teal hero at 4.12:1, exempt from the check until 5 October 2026",
-   inject: s => s.replace(".hero .eyebrow{color:#C6DE5D}", ".hero .eyebrow{color:#B8D637}")},
+  /* Re-anchored December 2026 (white hero, sentence-case question line in --muted). */
+  {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /eyebrow[^,]* 3\.06:1/,
+   defect: "the question line under AA (the brand lime on the teal hero at 4.12:1, exempt until 5 October 2026; here a pale grey on white)",
+   inject: s => s.replace(".eyebrow{margin:0 0 8px;font-size:var(--fs-4);font-weight:700;color:var(--muted)}",
+                          ".eyebrow{margin:0 0 8px;font-size:var(--fs-4);font-weight:700;color:#8E9591}")},
 
   /* Moved from funding-map to cluster-health in the W4 content PR: funding-map's eyebrow became
      a short kicker that ends before the glow, so the injection no longer reached it there. */
   {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast-rendered[^:]*: p\.eyebrow/,
    defect: "the hero's radial glow under the eyebrow, 4.35:1 at 1440 (funding-map's, then cluster-health's), " +
            "which the ancestor-colour walk passed because a pseudo-element is not an ancestor (PR #48)",
-   inject: s => s.replace(".hero::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 84px,#000 150px);\n  mask-image:linear-gradient(to bottom,transparent 0,transparent 84px,#000 150px)}", "")},
+   /* The glow left with the teal hero in December 2026; the injection puts one back under the
+      question line, which only the rendered-pixel check can see. */
+   inject: s => s.replace(".hero{color:var(--text);padding:44px 0 0;position:relative}",
+     '.hero{color:var(--text);padding:44px 0 0;position:relative}\n.hero::before{content:"";position:absolute;inset:0;' +
+     'pointer-events:none;background:radial-gradient(900px 450px at 16% -12%,rgba(26,138,158,.5),transparent 64%)}')},
 
   {gate: "provenance", page: "accountability", args: ["accountability"], expect: /UNCREDITED/,
    defect: "a page printing signed-award figures while crediting only the USAspending contract " +
