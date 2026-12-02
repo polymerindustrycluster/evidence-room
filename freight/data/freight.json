@@ -7,6 +7,7 @@
     },
     "zone": {
       "name": "Cleveland–Akron–Canton freight zone",
+      "official_name": "Cleveland-Akron-Canton, OH CFS Area",
       "faf": "392",
       "cfs": "E330000US3918400000"
     },
@@ -95,59 +96,81 @@
       "weight_thousand_short_tons": -212.194,
       "dollars_per_short_ton_premium_pct": 63
     },
-    "top_partners": {
+    "top_domestic_partners": {
       "leaves": [
         {
-          "zone": "171",
-          "name": "Chicago IL-IN-WI (IL Part)",
-          "value_millions": 718.7
-        },
-        {
           "zone": "189",
-          "name": "Rest of IN",
-          "value_millions": 716.63
+          "name": "Remainder of Indiana",
+          "value_millions": 715.86,
+          "weight_thousand_short_tons": 117.2
         },
         {
           "zone": "429",
-          "name": "Rest of PA",
-          "value_millions": 701.75
+          "name": "Remainder of Pennsylvania",
+          "value_millions": 693.05,
+          "weight_thousand_short_tons": 185.4
         },
         {
-          "zone": "261",
-          "name": "Detroit MI",
-          "value_millions": 592.48
+          "zone": "171",
+          "name": "Chicago-Naperville, IL-IN-WI CFS Area (IL Part)",
+          "value_millions": 610.22,
+          "weight_thousand_short_tons": 123.0
         },
         {
           "zone": "182",
-          "name": "Indianapolis IN",
-          "value_millions": 456.56
+          "name": "Indianapolis-Carmel-Muncie, IN CFS Area",
+          "value_millions": 455.86,
+          "weight_thousand_short_tons": 97.7
+        },
+        {
+          "zone": "559",
+          "name": "Remainder of Wisconsin",
+          "value_millions": 417.28,
+          "weight_thousand_short_tons": 68.7
+        },
+        {
+          "zone": "131",
+          "name": "Atlanta-Athens-Clarke County-Sandy Springs, GA-AL CFS Area (GA Part)",
+          "value_millions": 416.29,
+          "weight_thousand_short_tons": 69.1
         }
       ],
       "arrives": [
         {
           "zone": "486",
-          "name": "Houston TX",
-          "value_millions": 733.5
-        },
-        {
-          "zone": "261",
-          "name": "Detroit MI",
-          "value_millions": 625.31
+          "name": "Houston-The Woodlands, TX CFS Area",
+          "value_millions": 707.87,
+          "weight_thousand_short_tons": 587.3
         },
         {
           "zone": "171",
-          "name": "Chicago IL-IN-WI (IL Part)",
-          "value_millions": 474.38
+          "name": "Chicago-Naperville, IL-IN-WI CFS Area (IL Part)",
+          "value_millions": 418.61,
+          "weight_thousand_short_tons": 79.8
         },
         {
-          "zone": "061",
-          "name": "Los Angeles CA",
-          "value_millions": 392.16
+          "zone": "261",
+          "name": "Detroit-Warren-Ann Arbor, MI CFS Area",
+          "value_millions": 384.6,
+          "weight_thousand_short_tons": 144.4
+        },
+        {
+          "zone": "482",
+          "name": "Beaumont-Port Arthur, TX CFS Area",
+          "value_millions": 356.18,
+          "weight_thousand_short_tons": 72.7
         },
         {
           "zone": "223",
-          "name": "New Orleans LA-MS (LA Part)",
-          "value_millions": 373.38
+          "name": "New Orleans-Metairie-Hammond, LA-MS CFS Area (LA Part)",
+          "value_millions": 322.84,
+          "weight_thousand_short_tons": 130.3
+        },
+        {
+          "zone": "422",
+          "name": "Pittsburgh-New Castle-Weirton, PA-OH-WV CFS Area (PA Part)",
+          "value_millions": 282.79,
+          "weight_thousand_short_tons": 52.6
         }
       ]
     },
@@ -189,7 +212,9 @@
     },
     "by_true_end": {
       "starts_value_millions": 14237.647,
-      "ends_value_millions": 10019.895
+      "ends_value_millions": 10019.895,
+      "starts_weight_thousand_short_tons": 2843.218,
+      "ends_weight_thousand_short_tons": 3304.808
     }
   },
   "footprint": {

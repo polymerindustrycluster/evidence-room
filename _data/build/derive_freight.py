@@ -68,6 +68,16 @@ EXPECTED = {
     "framework exports weight (thousand short tons), leaves / arrives": (292.799, 3.519),
     "framework within-zone import / export US legs ($m)": (249.235, 2.378),
     "framework true starts / ends ($m)": (14237.647, 10019.895),
+    "framework true starts / ends (thousand short tons)": (2843.218, 3304.808),
+    "framework zone 392 official name": "Cleveland-Akron-Canton, OH CFS Area",
+    "framework domestic destinations (zone / $m / thousand short tons)": (
+        ("189", 715.86, 117.2), ("429", 693.05, 185.4), ("171", 610.22, 123.0),
+        ("182", 455.86, 97.7), ("559", 417.28, 68.7), ("131", 416.29, 69.1),
+    ),
+    "framework domestic origins (zone / $m / thousand short tons)": (
+        ("486", 707.87, 587.3), ("171", 418.61, 79.8), ("261", 384.60, 144.4),
+        ("482", 356.18, 72.7), ("223", 322.84, 130.3), ("422", 282.79, 52.6),
+    ),
 }
 
 
@@ -124,7 +134,7 @@ def check_zone(county_zones):
 def geography(raw_dir):
     rows = list(sheet(raw_dir, "zones.xlsx"))[1:]
     by_area = {row["D"]: row["A"] for row in rows}
-    names = {row["A"]: row["B"] for row in rows}
+    names = {row["A"]: " ".join(row["C"].split()) for row in rows}
     if len(rows) != 134 or len(by_area) != 134 or len(names) != 134 or by_area.get(CFS_ZONE) != FAF_ZONE:
         raise ValueError("Check 5: unexpected zone crosswalk")
     county_zones = {}
@@ -225,10 +235,9 @@ END { printf "%d %d %d %.9f %.9f %.9f %.9f\n", NR - 1, no, ni, ov, ot, iv, it }
 
 def framework(raw_dir, names):
     columns = "dms_orig", "dms_dest", "sctg2", "value_2022", "tons_2022", "trade_type"
-    partners = {"leaves": defaultdict(float), "arrives": defaultdict(float)}
-    weights = {"leaves": 0.0, "arrives": 0.0}
+    partners = {side: defaultdict(lambda: [0.0, 0.0]) for side in ("leaves", "arrives")}
     trade_totals = {kind: {side: [0.0, 0.0] for side in partners} for kind in TRADE_TYPES.values()}
-    within_zone = {"imports": 0.0, "exports": 0.0}
+    within_zone = {"imports": [0.0, 0.0], "exports": [0.0, 0.0]}
     selected = dict.fromkeys(partners, 0)
     count = 0
     with records(raw_dir, FAF_FILE, "FAF6.0.csv") as stream, TemporaryFile() as output:
@@ -249,12 +258,14 @@ def framework(raw_dir, names):
                     value, weight = float(row[v]), float(row[t])
                     if origin == destination:
                         if kind in within_zone:
-                            within_zone[kind] += value
+                            within_zone[kind][0] += value
+                            within_zone[kind][1] += weight
                         continue
                     direction, partner = (("leaves", destination) if origin == FAF_ZONE
                                           else ("arrives", origin))
-                    partners[direction][partner] += value
-                    weights[direction] += weight
+                    if kind == "domestic":
+                        partners[direction][partner][0] += value
+                        partners[direction][partner][1] += weight
                     trade_totals[kind][direction][0] += value
                     trade_totals[kind][direction][1] += weight
                     selected[direction] += 1
@@ -266,8 +277,10 @@ def framework(raw_dir, names):
         awk = output.read().split()
 
     check_yield(FAF_FILE, count, FAF_ROWS)
-    totals = {direction: (math.fsum(values.values()), weights[direction])
-              for direction, values in partners.items()}
+    totals = {}
+    for direction in partners:
+        values, weights = zip(*(sides[direction] for sides in trade_totals.values()))
+        totals[direction] = (math.fsum(values), math.fsum(weights))
     expected_counts = (count, selected["leaves"], selected["arrives"])
     measures = (*totals["leaves"], *totals["arrives"])
     if (len(awk) != 7 or tuple(map(int, awk[:3])) != expected_counts
@@ -278,31 +291,40 @@ def framework(raw_dir, names):
           f"leaves {measures[0]:.3f}/{measures[1]:.3f}, arrives {measures[2]:.3f}/{measures[3]:.3f}")
     # For imports the US origin is the entry zone, and for exports the US destination is the exit zone.
     leaves, arrives = totals["leaves"][0], totals["arrives"][0]
-    starts = leaves - trade_totals["imports"]["leaves"][0] + within_zone["exports"]
-    ends = arrives - trade_totals["exports"]["arrives"][0] + within_zone["imports"]
+    starts, starts_weight = (
+        boundary - transit + local for boundary, transit, local in
+        zip(totals["leaves"], trade_totals["imports"]["leaves"], within_zone["exports"])
+    )
+    ends, ends_weight = (
+        boundary - transit + local for boundary, transit, local in
+        zip(totals["arrives"], trade_totals["exports"]["arrives"], within_zone["imports"])
+    )
     if (starts - ends) * (leaves - arrives) <= 0:
         raise ValueError("Check 1: framework true-end value gap has a different sign from the boundary gap")
     print(f"Framework true-end value ($m): starts {starts:.3f}, ends {ends:.3f}, same gap sign as US legs")
 
     ranks = {}
     for direction, values in partners.items():
-        top = sorted(values.items(), key=lambda pair: (-pair[1], pair[0]))[:5]
-        if len(top) != 5:
-            raise ValueError(f"Fewer than five framework partners: {direction}")
+        top = sorted(values.items(), key=lambda pair: (-pair[1][0], pair[0]))[:6]
+        if len(top) != 6:
+            raise ValueError(f"Fewer than six domestic framework partners: {direction}")
         ranks[direction] = [
-            {"zone": zone, "name": names[zone], "value_millions": round(value, 2)}
-            for zone, value in top
+            {"zone": zone, "name": names[zone], "value_millions": round(value, 2),
+             "weight_thousand_short_tons": round(weight, 1)}
+            for zone, (value, weight) in top
         ]
     return {
         **summarize(totals, 3),
-        "top_partners": ranks,
+        "top_domestic_partners": ranks,
         "by_trade_type": {
             kind: {side: {"value_millions": round(value, 3), "weight_thousand_short_tons": round(weight, 3)}
                    for side, (value, weight) in sides.items()}
             for kind, sides in trade_totals.items()
         },
-        "not_in_sums": {f"{kind}_value_millions": round(value, 3) for kind, value in within_zone.items()},
-        "by_true_end": {"starts_value_millions": round(starts, 3), "ends_value_millions": round(ends, 3)},
+        "not_in_sums": {f"{kind}_value_millions": round(value, 3) for kind, (value, _) in within_zone.items()},
+        "by_true_end": {"starts_value_millions": round(starts, 3), "ends_value_millions": round(ends, 3),
+                        "starts_weight_thousand_short_tons": round(starts_weight, 3),
+                        "ends_weight_thousand_short_tons": round(ends_weight, 3)},
     }
 
 
@@ -363,8 +385,8 @@ def survey_figures(cells):
     return result
 
 
-def check_figures(cfs, faf):
-    figures = {}
+def check_figures(cfs, faf, official_name):
+    figures = {"framework zone 392 official name": official_name}
     comparisons = (
         ("survey", cfs, CFS_SIDES, "from zone / to zone"),
         ("framework", faf, ("leaves", "arrives"), "leaves / arrives"),
@@ -394,7 +416,16 @@ def check_figures(cfs, faf):
         figures[f"framework {kind} weight (thousand short tons), leaves / arrives"] = tuple(
             sides[side]["weight_thousand_short_tons"] for side in ("leaves", "arrives"))
     figures["framework within-zone import / export US legs ($m)"] = tuple(faf["not_in_sums"].values())
-    figures["framework true starts / ends ($m)"] = tuple(faf["by_true_end"].values())
+    true_end = faf["by_true_end"]
+    figures["framework true starts / ends ($m)"] = (
+        true_end["starts_value_millions"], true_end["ends_value_millions"])
+    figures["framework true starts / ends (thousand short tons)"] = (
+        true_end["starts_weight_thousand_short_tons"], true_end["ends_weight_thousand_short_tons"])
+    for side, label in (("leaves", "destinations"), ("arrives", "origins")):
+        figures[f"framework domestic {label} (zone / $m / thousand short tons)"] = tuple(
+            (partner["zone"], partner["value_millions"], partner["weight_thousand_short_tons"])
+            for partner in faf["top_domestic_partners"][side]
+        )
     for label, expected in EXPECTED.items():
         if figures[label] != expected:
             raise ValueError(f"Check 1: {label} figures differ: expected {expected}, got {figures[label]}")
@@ -402,12 +433,13 @@ def check_figures(cfs, faf):
         print(f"  {label}: {figure}")
 
 
-def build_result(cfs, faf, employment_share):
+def build_result(cfs, faf, employment_share, official_name):
     return {
         "meta": {
             "year": 2022,
             "commodity": {"sctg": "24", "name": "Plastics and rubber"},
-            "zone": {"name": "Cleveland–Akron–Canton freight zone", "faf": FAF_ZONE, "cfs": CFS_ZONE},
+            "zone": {"name": "Cleveland–Akron–Canton freight zone", "official_name": official_name,
+                     "faf": FAF_ZONE, "cfs": CFS_ZONE},
             "sources": {name: {"url": url, "sha256": digest, "snapshot_date": directory.split("/")[-1][:10]}
                         for name, (directory, url, digest) in INPUTS.items()},
             "rows_read": {CFS_FILE: CFS_ROWS, FAF_FILE: FAF_ROWS},
@@ -431,8 +463,9 @@ def main():
         counties, names = geography(raw_dir)
         employment_share = zone_jobs(raw_dir, counties)
         faf = framework(raw_dir, names)
-        check_figures(cfs, faf)
-        result = build_result(cfs, faf, employment_share)
+        official_name = names[FAF_ZONE]
+        check_figures(cfs, faf, official_name)
+        result = build_result(cfs, faf, employment_share, official_name)
         if args.check:
             if result != json.loads(OUT.read_text(encoding="utf-8")):
                 raise ValueError(f"Check 1: {OUT.name} differs from the raw rebuild")

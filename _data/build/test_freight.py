@@ -25,6 +25,7 @@ WITHIN = f"{freight.CFS_ZONE}|{freight.CFS_ZONE}|00|24|2022|2454|423|17.9|24.2||
 class FreightTest(unittest.TestCase):
     def test_survey_mutations(self):
         snapshot = json.loads(freight.OUT.read_text(encoding="utf-8"))
+        names = {freight.FAF_ZONE: snapshot["meta"]["zone"]["official_name"]}
         cases = [
             ("control", (FROM_ZONE, TO_ZONE, WITHIN), None),
             ("changed value", (FROM_ZONE.replace("|16404|", "|16405|"), TO_ZONE, WITHIN),
@@ -51,7 +52,7 @@ class FreightTest(unittest.TestCase):
                                                     "--raw-dir", scratch]),
                           patch.object(freight, "CFS_ROWS", 3),
                           patch.object(freight, "OUT", fixture_output),
-                          patch.object(freight, "geography", return_value=(set(), {})),
+                          patch.object(freight, "geography", return_value=(set(), names)),
                           patch.object(freight, "zone_jobs",
                                        return_value=snapshot["footprint"]["zone_jobs_share_bounds_pct"]),
                           patch.object(freight, "framework", return_value=snapshot["framework"])):
@@ -74,16 +75,23 @@ class FreightTest(unittest.TestCase):
                                 print(f"Rejected {label}: {failure.exception}")
 
     def test_framework_true_end_gap(self):
-        names = {str(zone): str(zone) for zone in range(101, 106)}
+        names = {str(zone): str(zone) for zone in range(101, 108)}
         header = "dms_orig,dms_dest,sctg2,value_2022,tons_2022,trade_type"
-        rows = ["392,101,24,2,1,2", "101,392,24,2,1,3", "392,392,24,1,1,3"]
-        for zone in range(102, 106):
+        rows = ["392,101,24,200,1,2", "101,392,24,100,1,3", "392,392,24,1,1,3"]
+        for zone in range(102, 108):
             rows.extend((f"392,{zone},24,3,1,1", f"{zone},392,24,2,1,1"))
         with patch.object(freight, "FAF_ROWS", len(rows) + 1):
             with patch.object(freight, "records", return_value=StringIO("\n".join(
                     (header, *rows, "392,392,24,3,1,2", "")))):
                 result = freight.framework(Path("."), names)
-                self.assertEqual(result["by_true_end"], {"starts_value_millions": 13, "ends_value_millions": 11})
+                self.assertEqual(result["by_true_end"], {
+                    "starts_value_millions": 19, "ends_value_millions": 15,
+                    "starts_weight_thousand_short_tons": 7, "ends_weight_thousand_short_tons": 7,
+                })
+                for side in ("leaves", "arrives"):
+                    partners = result["top_domestic_partners"][side]
+                    self.assertEqual([partner["zone"] for partner in partners], list(map(str, range(102, 108))))
+                print("Rejected port legs from domestic rankings in both directions")
             with patch.object(freight, "records", return_value=StringIO("\n".join(
                     (header, *rows, "392,392,24,30,1,2", "")))):
                 with self.assertRaisesRegex(ValueError, "true-end value gap has a different sign") as failure:
