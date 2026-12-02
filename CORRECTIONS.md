@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-02 — Coverage of the production share, *occupations*
+
+The 58.7% counts production occupations BLS lists by name. The page called it the share for every production occupation.
+
 ## 2026-11-18 — Quarterly turnover, factory pay and coverage, *churn, wages, laborshed, location-quotient, peers, index*
 
 **Quarterly turnover, *churn*.** The opening called one tenth the turnover every quarter. It is the average over 55 quarters. The peer comparison uses the last four published quarters.
