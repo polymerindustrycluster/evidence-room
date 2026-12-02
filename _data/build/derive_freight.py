@@ -348,15 +348,10 @@ def build_result(cfs, faf, partners, employment_share):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, help="Read from this raw directory")
+    parser.add_argument("--raw-dir", required=True, type=Path, help="Read the pinned archives from this directory")
     parser.add_argument("--check", action="store_true", help="Compare the rebuild with the committed JSON")
     args = parser.parse_args()
     raw_dir = args.raw_dir
-    if raw_dir is None:
-        stores = list(Path("/Volumes").glob("*/work/*/polymer-atlas/atlas-store/raw"))
-        if len(stores) != 1:
-            parser.error("Supply --raw-dir for the directory holding the pinned archives")
-        raw_dir = stores[0]
     try:
         source_cells = survey(raw_dir)
         cfs = survey_figures(source_cells)
