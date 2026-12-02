@@ -70,9 +70,9 @@
     }
   },
   "churn": {
-    "inputs": "37c2dfae04ea8d28751f7be50f0d91cdfc05885e48da07b44f4ab385e1bbf8c3",
-    "image": "9316e884268aa7e60314e1c3930731b3c5037c80ef3e51c5be5571373ddc8b9a",
-    "alt": "Two panels sharing seven rows, ranked by turnover. On the left, the share of jobs starting or ending each quarter: Indiana, Texas and Ohio above this region, Pennsylvania, Illinois and California below it. On the right, the amount by which the separation rate exceeds the hire rate: positive for all seven, widest in California and second-widest in this region.",
+    "inputs": "2ee12f5aac3c2467b86221b3a3afce7c5f4f1afa17239f0d20a111f86779f7de",
+    "image": "b41003c7bf3388cd135d5d583e0cf825756a18cf2e0a5b7d163d56ab128074b3",
+    "alt": "Average quarterly turnover and the separation-minus-hire gap, 2024 Q4–2025 Q3. On the left, the share of jobs starting or ending each quarter: Indiana, Texas and Ohio above this region, Pennsylvania, Illinois and California below it. On the right, the amount by which the separation rate exceeds the hire rate: positive for all seven, widest in California and second-widest in this region.",
     "figure": {
       "value": "10.8%",
       "label": "average quarterly turnover",

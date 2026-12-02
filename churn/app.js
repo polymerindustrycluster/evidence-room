@@ -787,7 +787,7 @@ function peerVariant(W, _H, mob) {
      the plot edge they began 96 units in and ran 15 to 23 units past the page column at
      every width from 360 to 700; a heading that leaves the column is not a heading. */
   txt(svg, mob ? "Starting or ending, each quarter"
-               : "Share of jobs starting or ending, each quarter",
+               : "Jobs starting or ending per quarter, 2024 Q4–2025 Q3",
     {x: mob ? 0 : xA0, y: m.t - 32, class: "pv-lab"});
   /* Short enough to fit the panel it heads. The long form ran 28 units past the page
      column at 1180 and above; the sentence it was trying to be lives in the subtitle. */
