@@ -8,9 +8,10 @@ and `tools/budget.mjs` holds every page to them.
 
 1. **A public scorecard for the polymer industry in Northeast Ohio**, told from public data.
 2. **A public experiment**: what careful data journalism from free sources can show.
-3. **Proof of how PIC works.** Every source, filter and correction is published, so anyone can
-   check a figure or rebuild it for another region. Nothing here rests on a report a reader
-   cannot see.
+3. **Proof of how PIC works.** Sources, filters and corrections are published, so anyone can
+   check a figure or rebuild it for another region. One page rests on records PIC cannot
+   publish, the Chain story's company register; it says so and publishes the rules that admit
+   a record.
 
 A page serves a reader on a phone first. If it reads long there, it is long.
 
@@ -22,8 +23,8 @@ A page serves a reader on a phone first. If it reads long there, it is long.
 | **Story** | Make one finding and show the working | Opening, sections, closer; reference matter folded |
 | **Key figures** (`key-figures/`) | The scorecard: one figure per story | One table: question, figure, finding, basis |
 
-`sources/` and `corrections/` are reference pages. They follow the type and colour rules below
-and are exempt from the length budget.
+`sources/`, `corrections/` and the two unlisted pages, `scorecard/` and `accountability/`, are
+reference pages. They follow the type and colour rules below and are exempt from the length budget.
 
 ## The hub
 
@@ -95,11 +96,12 @@ each page's **ceiling**, which is what it measures today and may only go down.
 | Type sizes | 5 |
 | Text colours | 4 |
 | Method box | closed |
-| Hub: phone screens / words shown | 6 / 700 |
+| Hub and key figures: phone screens / words shown | 6 / 700 |
 
 "Words shown" counts what a reader sees without opening anything. The total is held too, so the
 fold cannot become the place where cut text goes to live. The 900 and 7 are provisional until the
-patents worked example is reviewed; the ceilings are not.
+patents worked example is reviewed; the ceilings are not. A page fails on length when it measures
+more than 0.2 of a screen over its ceiling, an allowance for rendering differences between machines.
 
 ## To add something
 
