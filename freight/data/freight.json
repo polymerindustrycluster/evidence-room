@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "year": 2022,
+    "commodity": {
+      "sctg": "24",
+      "name": "Plastics and rubber"
+    },
+    "zone": {
+      "name": "Cleveland–Akron–Canton freight zone",
+      "faf": "392",
+      "cfs": "E330000US3918400000"
+    },
+    "sources": {
+      "CF2200A17.zip": {
+        "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
+        "sha256": "05745fa0649ce9fdfb1f8a187f17bdd5e7dc5fe94fb9db89f6f941fc5d34deaf",
+        "snapshot_date": "2026-12-02"
+      },
+      "list2022.xlsx": {
+        "url": "https://www2.census.gov/programs-surveys/cfs/technical-documentation/geographies/list2022.xlsx",
+        "sha256": "59924e99394cc3ef6a32880e0c0d6654385ae60acd8957b3ac70a6e540258c7f",
+        "snapshot_date": "2026-12-02"
+      },
+      "FAF6.0.zip": {
+        "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
+        "sha256": "5322ca3ac1b1fd07d522bc00382a90c47261f80a3af52a4f6bcfbc7a6a503e29",
+        "snapshot_date": "2026-12-02"
+      },
+      "zones.xlsx": {
+        "url": "https://faf.ornl.gov/faf6/data/FAF6%20Zone%20ID%20with%202022%20CFS%20Area%20Code.xlsx",
+        "sha256": "3a08b907a19ce6589c296376533caa1fe6485fc7417a563a86f11a362baa53b9",
+        "snapshot_date": "2026-12-02"
+      },
+      "cbp22co.zip": {
+        "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip",
+        "sha256": "dcea1d9a7060cdb763c841d863163856ba8d5a50dce9056992bdeacd08ff99b4",
+        "snapshot_date": "2026-11-23"
+      }
+    },
+    "rows_read": {
+      "CF2200A17.zip": 6023027,
+      "FAF6.0.zip": 1921887
+    }
+  },
+  "survey": {
+    "leaves": {
+      "value_millions": 16404,
+      "weight_thousand_short_tons": 3210,
+      "dollars_per_short_ton": 5110,
+      "value_cv_pct": 8.2,
+      "weight_cv_pct": 11.8,
+      "value_range_90_millions": [
+        14191,
+        18617
+      ]
+    },
+    "arrives": {
+      "value_millions": 10602,
+      "weight_thousand_short_tons": 3098,
+      "dollars_per_short_ton": 3422,
+      "value_cv_pct": 4.1,
+      "weight_cv_pct": 8.6,
+      "value_range_90_millions": [
+        9887,
+        11317
+      ]
+    },
+    "difference": {
+      "value_millions": 5802,
+      "weight_thousand_short_tons": 112,
+      "dollars_per_short_ton_premium_pct": 49
+    },
+    "within_zone_value_millions": 2454
+  },
+  "framework": {
+    "leaves": {
+      "value_millions": 14950.005,
+      "weight_thousand_short_tons": 3030.343,
+      "dollars_per_short_ton": 4933
+    },
+    "arrives": {
+      "value_millions": 9785.285,
+      "weight_thousand_short_tons": 3242.537,
+      "dollars_per_short_ton": 3018
+    },
+    "difference": {
+      "value_millions": 5164.72,
+      "weight_thousand_short_tons": -212.194,
+      "dollars_per_short_ton_premium_pct": 63
+    },
+    "top_partners": {
+      "leaves": [
+        {
+          "zone": "171",
+          "name": "Chicago IL-IN-WI (IL Part)",
+          "value_millions": 718.7
+        },
+        {
+          "zone": "189",
+          "name": "Rest of IN",
+          "value_millions": 716.63
+        },
+        {
+          "zone": "429",
+          "name": "Rest of PA",
+          "value_millions": 701.75
+        },
+        {
+          "zone": "261",
+          "name": "Detroit MI",
+          "value_millions": 592.48
+        },
+        {
+          "zone": "182",
+          "name": "Indianapolis IN",
+          "value_millions": 456.56
+        }
+      ],
+      "arrives": [
+        {
+          "zone": "486",
+          "name": "Houston TX",
+          "value_millions": 733.5
+        },
+        {
+          "zone": "261",
+          "name": "Detroit MI",
+          "value_millions": 625.31
+        },
+        {
+          "zone": "171",
+          "name": "Chicago IL-IN-WI (IL Part)",
+          "value_millions": 474.38
+        },
+        {
+          "zone": "061",
+          "name": "Los Angeles CA",
+          "value_millions": 392.16
+        },
+        {
+          "zone": "223",
+          "name": "New Orleans LA-MS (LA Part)",
+          "value_millions": 373.38
+        }
+      ]
+    }
+  },
+  "footprint": {
+    "county_count": 18,
+    "county_count_in_zone": 13,
+    "zone_jobs_share_bounds_pct": [
+      96.2,
+      100.0
+    ]
+  }
+}
