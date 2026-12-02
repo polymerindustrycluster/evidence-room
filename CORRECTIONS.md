@@ -29,7 +29,7 @@ The heading called the four cities metros. Suburban filings fall outside the cou
 
 ## 2026-12-02 — Both reported concentrations are floors, *location-quotient*
 
-The headline treated paint’s floor as its full share. Withheld jobs make both the paint and rubber readings floors. The basis line gave the place as the 7 disclosed PIC-12 counties; the reading divides paint jobs in those seven by all twelve counties’ jobs.
+The headline treated paint’s floor as its full share. Withheld jobs make both the paint and rubber readings floors. The basis lines gave the place as the disclosed PIC-12 counties. Seven counties supply the paint jobs and eight the rubber jobs; both readings divide by all twelve counties’ jobs.
 
 ## 2026-12-02 — Quarterly turnover and its yearly average, *churn*
 

@@ -76,7 +76,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 9071,
+   "words_total": 9090,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -142,7 +142,7 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3722,
+   "words_total": 3721,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -169,7 +169,7 @@
   "peers": {
    "screens": 9,
    "words_shown": 988,
-   "words_total": 5124,
+   "words_total": 5141,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -271,7 +271,21 @@
    "page": "location-quotient",
    "measure": "words_total",
    "from": 3707,
-   "to": 3722,
+   "to": 3721,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "words_total",
+   "from": 9071,
+   "to": 9090,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "peers",
+   "measure": "words_total",
+   "from": 5124,
+   "to": 5141,
    "decision": "2026-12-02"
   }
  ]
