@@ -267,6 +267,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 /* ------------------------------------------------------------ disclosures */
 
 .disclose{max-width:var(--measure);margin:20px auto 0}
+.disclose > *{--measure:100%}  /* the fold is already one measure wide; its children fill it */
 .disclose > summary{cursor:pointer;list-style:none;display:inline-block;font-size:var(--fs-4);
   font-weight:700;color:var(--teal)}
 .disclose > summary::-webkit-details-marker{display:none}

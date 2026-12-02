@@ -11,7 +11,7 @@
   },
   "plant": [
     {"text": "If a contract escalator rides on one of these producer price indexes, plan on the first published month being revised: 259 of 273 months were later changed.", "claims": ["rev-counts"]},
-    {"text": "Budget for revisions that are small: the typical one is 0.15 percent, and the largest total revision on record is 1.41 percent.", "claims": ["rev-median", "rev-max"]},
+    {"text": "Budget for small revisions: the typical one is 0.15 percent, and the largest total revision on record is 1.41 percent.", "claims": ["rev-median", "rev-max"]},
     {"text": "Check an index month again before you settle on it: in this archive, 250 of the 259 revised months saw their last change within four months of first publication.", "claims": ["rev-settle"]}
   ],
   "claims": [

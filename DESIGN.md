@@ -90,14 +90,15 @@ each page's **ceiling**, which is what it measures today and may only go down.
 
 | Measure (phone, 390 x 844) | Target |
 |---|---|
-| Phone screens, story | 7 |
+| Phone screens, story | 10 |
 | Words shown, story | 900 |
 | Words in the page, shown and folded | no target; the ceiling may not rise |
 | Standfirst | 50 words |
 | Type sizes | 5 |
 | Text colours | 4 |
 | Method box | closed |
-| Hub and key figures: phone screens / words shown | 6 / 700 |
+| Hub: phone screens / words shown | 6 / 700 |
+| Key figures: phone screens / words shown | 6 / 740 |
 
 "Words shown" counts what a reader sees without opening anything. The total is held too, so the
 fold cannot become the place where cut text goes to live. The 900 and 7 are provisional until the

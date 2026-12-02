@@ -565,10 +565,11 @@ function recipsMobile() {
      moved into the Band 3 lede, where a fact a reader wants belongs, and out of here. */
   const leadDimes = A.leads.reduce((s, l) => s + Math.round(l.amount / 1e5), 0);
   document.getElementById("leadsrc").innerHTML =
-    `PIC funding map, verified against the signed federal Notices of Award. The seven
+    `<p class="src">PIC funding map, verified against the signed federal Notices of Award.</p>
+   <details class="pv-more"><summary>More</summary><p>The seven
      amounts sum to exactly ${usd(A.leads.reduce((s, l) => s + l.amount, 0))}, which is the
      award line on the first chart. Each figure above is rounded to the nearest $0.1M, so
-     the seven as printed add to $${(leadDimes / 10).toFixed(1)}M.`;
+     the seven as printed add to $${(leadDimes / 10).toFixed(1)}M.</p></details>`;
 }
 
 /* ------------------------------------------------------ tables and source lines */
@@ -601,10 +602,10 @@ document.getElementById("fytable").innerHTML = withNotes(tableView("y",
    finished years average ${short(avgNomClosed)}; both columns are in the table. Award line:
    ${A.meta.source} ${A.meta.note} ${D.meta.scope}`);
 document.getElementById("fysrc").innerHTML =
-  `${D.meta.source}, in the twelve PIC-12 counties, marked up to 2025 dollars with the
-   federal consumer price index (BLS CPI-U; 2025 averages eleven months). FY${PARTIAL} was partial when
-   retrieved on ${RETRIEVED}: drawn hatched, not comparable to the seven finished years.
-   Tire manufacturing in FY${trough} accounts for ${short(troughTires)} in 2025 dollars.`;
+  `<p class="src">${D.meta.source}, in the twelve PIC-12 counties. FY${PARTIAL} was partial when
+   retrieved on ${RETRIEVED}: drawn hatched, not comparable to the seven finished years.</p>
+   <details class="pv-more"><summary>More</summary><p>Marked up to 2025 dollars with the
+   federal consumer price index (BLS CPI-U; 2025 averages eleven months). Tire manufacturing in FY${trough} accounts for ${short(troughTires)} in 2025 dollars.</p></details>`;
 
 document.getElementById("natable").innerHTML = withNotes(tableView("n",
   "Federal chemical, plastics and rubber manufacturing obligations by industry code",
@@ -618,11 +619,12 @@ document.getElementById("natable").innerHTML = withNotes(tableView("n",
      ? `, and two codes both print ${short(tie.real)} while differing below the rounding`
      : ""}; the table has the exact figures.`);
 document.getElementById("nasrc").innerHTML =
-  `USAspending.gov prime-contract obligations by reported place of performance,
-   FY${fys[0]}–FY${fys.at(-1)}, in 2025 dollars. Of ${codes.length * fys.length}
+  `<p class="src">USAspending.gov prime-contract obligations by reported place of performance,
+   FY${fys[0]}–FY${fys.at(-1)}, in 2025 dollars.</p>
+   <details class="pv-more"><summary>More</summary><p>Of ${codes.length * fys.length}
    industry-year combinations, ${D.naics.length} have reported net amounts; missing
    combinations are not confirmed zeros. FY${PARTIAL} is partial. Rounded chart labels
-   can differ from exact table values.`;
+   can differ from exact table values.</p></details>`;
 
 /* The chart's twin holds every company, so the top-ten cut above drops no dollars a
    reader cannot recover: all 193 are here, sortable and filterable. */
@@ -643,11 +645,12 @@ document.getElementById("rctable").innerHTML = withNotes(tableView("rc",
    one ledger, and this page never adds them.`);
 PV.tableTools("#rctable", {placeholder: "company, agency, industry code…"});
 document.getElementById("rcsrc").innerHTML =
-  `USAspending.gov spending_by_award, prime contracts at place of performance in the
+  `<p class="src">USAspending.gov spending_by_award, prime contracts at place of performance.</p>
+   <details class="pv-more"><summary>More</summary><p>In the
    twelve PIC-12 counties, chemical, plastics and rubber manufacturing codes, awards with
    obligation activity FY2019&ndash;FY${fys.at(-1)}, retrieved ${R.meta.fetched}.
    Grants are not in this view: the National Science Foundation (NSF) and EDA money the page names elsewhere moves
-   through award types these filters exclude.`;
+   through award types these filters exclude.</p></details>`;
 
 document.getElementById("rgtable").innerHTML = withNotes(tableView("rg",
   "The award register: every contract of $500,000 or more",
@@ -669,11 +672,12 @@ document.getElementById("rgtable").innerHTML = withNotes(tableView("rg",
    modification included.`);
 PV.tableTools("#rgtable", {placeholder: "recipient, office, what it bought…"});
 document.getElementById("rgsrc").innerHTML =
-  `Same pull as the chart above. The ${R.register.length} contracts of
+  `<p class="src">Same pull as the chart above.</p>
+   <details class="pv-more"><summary>More</summary><p>The ${R.register.length} contracts of
    ${usd(R.meta.register_floor)} or more carry ${short(R.meta.register.total)} of the
    ${short(awTotal)} total; the ${N(R.meta.below_floor.count)} smaller awards (median
    ${usd(R.meta.below_floor.median)}) are each too small to list and all counted in the
-   company table above.`;
+   company table above.</p></details>`;
 
 /* ------------------------------------------------------------------------ assemble */
 function drawAll() { drawYears(); drawCodes(); drawRecips(); }

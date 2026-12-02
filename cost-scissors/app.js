@@ -146,19 +146,8 @@ const INFL = (CPI[CPIL] / CPIB - 1) * 100;
 {
   const pk = realPeak(prodMfg);
   document.getElementById("realnote").innerHTML =
-    `<b>These are cash prices, before inflation.</b> Every series here reports nominal
-     prices, indexed to January 2019 and never adjusted for the general rise in prices
-     since; on the consumer price index (BLS CPI-U, all items) consumer prices themselves
-     rose ${INFL.toFixed(1)}% from the ${D.deflator.base_year} annual average to the
-     ${CPIL} mean of eleven published months (October unavailable). Carrying that factor
-     into 2026 is an approximation, with no known error direction. Under this annual-CPI
-     approximation, the stage ordering still holds. Finished
-     products are up about ${(realNow(prodMfg) - 100).toFixed(0)}% rather than
-     ${(prodMfg.now.index - 100).toFixed(0)}%, their dearest month was ${monF(pk.date)}
-     and not the latest one, and resin is roughly back to 100
-     (${realNow(resinMfg).toFixed(0)} on the same scale, against
-     ${resinMfg.now.index.toFixed(0)} in cash). The deflator, its limits and the arithmetic
-     are in the methodology box.`;
+    `<p class="src">Under the annual inflation estimate, finished products are up about ${(realNow(prodMfg) - 100).toFixed(0)}%. Their dearest month was ${monF(pk.date)}.</p>
+     <details class="pv-more"><summary>More</summary><p>Consumer prices rose ${INFL.toFixed(1)}% from the ${D.deflator.base_year} annual average to the ${CPIL} mean of eleven published months (October unavailable). Carrying that factor into 2026 is an approximation, with no known error direction. Resin is roughly back to 100 (${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash).</p></details>`;
 }
 
 /* ------------------------------------------------------------------- hero stats
@@ -170,18 +159,14 @@ const INFL = (CPI[CPIL] / CPIB - 1) * 100;
    reading, because this is where a reader meets it first — five screens before the
    section that explains it. */
 PV.figures([
-  ["key", vsB(gas.now.index), "gas, against January 2019",
-   `cheaper than before the 2022 spike, which is the buyer’s good news. The whole rise
-    given back, and then some (${pct(gas.retraced)})`, {scope: "cs-gas-below-seven"}],
+  ["", vsB(gas.now.index), "gas, against January 2019",
+   `the whole rise given back, and then some (${pct(gas.retraced)})`, {scope: "cs-gas-below-seven"}],
   ["", vsB(resinMfg.now.index), "resin, against January 2019",
-   `the middle seat: about a third of the rise given back, the rest still on the
-    invoice in ${monF(resinMfg.now.date)}`, {scope: "cs-resin-about-third"}],
-  ["", vsB(prodMfg.now.index), "products, against January 2019",
-   `nothing given back in cash, and ${monF(prodMfg.now.date)} is the dearest month on record here`, {scope: "cs-product-forty"}],
+   `about a third of the rise given back`, {scope: "cs-resin-about-third"}],
+  ["key", vsB(prodMfg.now.index), "finished polymer products",
+   `against January 2019, a cash record in ${monF(prodMfg.now.date)}`, {scope: "cs-product-forty"}],
   ["", sp(last.v), "points, products over resin",
-   `since 2019 product prices have grown ${Math.abs(last.v).toFixed(1)} percentage points
-    more than resin prices; at the 2021 trough they trailed by
-    ${Math.abs(sTrough.v).toFixed(1)}. A gap between two indexes, not a profit margin.`, {scope: "cs-spread-now"}]
+   `difference in price growth since January 2019`, {scope: "cs-spread-now"}]
 ]);
 
 /* The vignette stat band: one part, priced at three moments, from the same indexes. */
@@ -223,7 +208,7 @@ document.getElementById("v2d").textContent =
      ${monF(tD)} they stood at ${r2(PM[tD])} and ${r2(RM[tD])}, a gap of ${r2(sTrough.v)}.
      Everywhere else this page rounds those same indexes (to ${rp} and ${rr} for ${monF(nD)}), and
      rounded numbers do not subtract: ${rp} − ${rr} comes to ${rp - rr}, which is a point
-     of rounding, not a second measurement. The gap is always taken from the full values.
+     of rounding, not a second measurement. The gap uses the full values.
      One more subtraction the headline invites and does not mean: going from
      ${sp(sTrough.v)} to ${sp(last.v)} is a swing of ${(last.v - sTrough.v).toFixed(1)}
      points in the parts maker’s favour, not a shrinking from
@@ -237,8 +222,7 @@ let SEL = null;
 function verdict() {
   const v = document.getElementById("verdict");
   if (!SEL) v.innerHTML = `<b>The whole chain:</b> gas sellers have given back the whole
-    rise, resin makers about a third, and product makers none of it. Tap a seat to
-    re-read the charts from it.`;
+    rise, resin makers about a third, and product makers none of it.`;
   else if (SEL === "feedstock") v.innerHTML = `<b>Feedstock:</b> the spike reversed.
     Gas peaked at nearly three times its January 2019 level in ${mon3(gas.peak.date)} and
     in ${monF(gas.now.date)} sat ${(100 - gas.now.index).toFixed(0)}% below it: the whole rise given back,
@@ -1083,10 +1067,10 @@ document.getElementById("laddertable").innerHTML = tableView("ld",
    the READING and never the rule, and the rule then sat five screens below the chart it
    defines — the reader had already decided what the bars meant. Forty-four words. */
 document.getElementById("laddersrc").innerHTML =
-  `${D.meta.sources}, monthly, 2015 through mid-2026, measured against January 2019
-   (midwinter, so gas enters at a seasonal high): the ordering survives that, the exact
+  `<p class="src">${D.meta.sources}, monthly, 2015 through mid-2026, measured against January 2019.</p>
+   <details class="pv-more"><summary>More</summary><p class="src">January 2019 (midwinter, so gas enters at a seasonal high): the ordering survives that, the exact
    percentages do not. Share of the rise given back = (peak &minus; latest) &divide;
-   (peak &minus; 100).`;
+   (peak &minus; 100).</p></details>`;
 
 /* THE LEVEL TABLE CARRIES EVERY SERIES THE PAGE DRAWS, INCLUDING THE ONE IT DRAWS ONLY
    AS A SUBTRACTION. Chemicals and allied products (BLS WPU06) is the comparator behind
@@ -1110,10 +1094,11 @@ document.getElementById("laddersrc").innerHTML =
       })]));
 }
 document.getElementById("linessrc").innerHTML =
-  `${D.meta.sources}, monthly, 2015 through mid-2026. These are national series: Henry
+  `<p class="src">${D.meta.sources}, monthly, 2015 through mid-2026.</p>
+   <details class="pv-more"><summary>More</summary><p class="src">These are national series: Henry
    Hub is not what an Ohio plant pays once pipeline charges and long-term supply
    contracts are settled, and a producer price index is what a whole industry charges at
-   the factory gate, not any member&rsquo;s realized price.`;
+   the factory gate, not any member&rsquo;s realized price.</p></details>`;
 
 /* Every January, plus the three months the prose and the chart both name: the peak, the
    near-closure and now. A reader checking "+0.7 in May 2026" should not have to
@@ -1167,13 +1152,14 @@ document.getElementById("linessrc").innerHTML =
    of the four labels on the charts above; a reader could not tell which two of the four
    near-twin series made the gap. Both namings now appear, in the page's order. */
 document.getElementById("spreadsrc").innerHTML =
-  `The two makers&rsquo; indexes, 2015 through July 2026, both set to 100 at January 2019:
+  `<p class="src">The two makers&rsquo; indexes, 2015 through July 2026, both set to 100 at January 2019:
    products from their makers (BLS plastics and rubber products manufacturing) minus resin
-   from its makers (BLS plastics material and resin manufacturing). Both are nominal:
+   from its makers (BLS plastics material and resin manufacturing).</p>
+   <details class="pv-more"><summary>More</summary><p class="src">Both are nominal:
    deflating them by one consumer price index scales the ${sp(last.v)} to
    ${sp(last.v / defl(last.date))} points and changes neither its sign nor its shape.
    Whether every downstream industry held price this way is a question this page cannot
-   answer.`;
+   answer.</p></details>`;
 
 /* The closer resolves the hero's question and hands the reader the next thing to watch:
    the gap the whole page is about came within a point of closing three months ago,
@@ -1185,16 +1171,11 @@ document.getElementById("spreadsrc").innerHTML =
 const dipAfterN = spr.length - 1 - spr.indexOf(sDip);
 const dipResinMove = RM[last.date] - RM[sDip.date];
 const dipAfter = !dipAfterN ? "the next resin move decides whether it holds."
-  : `it did not hold. In the ${dipAfterN === 1 ? "month" : (dipAfterN === 2 ? "two" : dipAfterN) + " months"}
+  : `in the ${dipAfterN === 1 ? "month" : (dipAfterN === 2 ? "two" : dipAfterN) + " months"}
      after, resin ${dipResinMove < 0 ? "fell" : "rose"} ${Math.abs(dipResinMove).toFixed(1)} points
      and the gap ${last.v > sDip.v ? "reopened to" : "stayed at"} ${sp(last.v)} by ${monF(last.date)}.`;
 document.getElementById("closersub").innerHTML =
-  `<b>The wellhead gave back its whole spike and then some (${pct(gas.retraced)}); resin
-   makers about a third; finished products none.</b> The converter&rsquo;s gap ran ${sp(sTrough.v)}
-   points at the 2021 trough and stood ${sp(last.v)} in ${monF(last.date)}, and a gap
-   between two indexes is not a margin: these series do not measure a producer&rsquo;s
-   full costs.
-   It has not been steady either. Resin rose ${sDipResin.toFixed(1)} points in the two
+  `Resin rose ${sDipResin.toFixed(1)} points in the two
    months to ${monF(sDip.date)} and the gap closed to +${sDip.v.toFixed(1)}; ${dipAfter}`;
 
 /* --------------------------------------------------------------------- assemble */

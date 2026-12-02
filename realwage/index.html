@@ -15,25 +15,17 @@
 <section class="hero"><div class="wrap">
   <p class="eyebrow" data-kicker>What do these wages buy here?</p>
   <h1>Local prices move Akron from <em>13th to 8th</em> among 29 disclosed polymer metros.</h1>
-  <p class="stand">Akron’s average plastics-and-rubber paycheck is $1,291 a week.
-    Adjusted for local prices, it buys like $1,383 at national-average prices.
-    The comparison covers metros with at least 2,000 private jobs in plastics and
-    rubber products manufacturing (NAICS 326). Akron is above the middle on both
-    measures.
-    <!-- Corrected 2026-09-28: added, since a bare rank of 8th sounds firmer than a
-         gap this small, and a small revision could move it again. -->
-    At 8th, Akron’s adjusted wage sits less than $6 a week from either
-    neighboring rank. Across all 155 matched, disclosed metros, Akron moves from 60th to
-    48th. The many metros whose wages are withheld remain unranked.</p>
+  <p class="stand">Akron’s average plastics-and-rubber paycheck is $1,291 a week, and it buys like $1,383 at national-average prices.
+    At 8th, Akron’s adjusted wage sits less than $6 a week from either neighboring rank.</p>
   <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI) &middot;
     Data: BLS Quarterly Census of Employment and Wages and BEA Regional Price Parities,
     2024</p>
   <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-01">1 December 2026</time>. 8 corrections since publication. Headline wording last changed 11 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/realwage/index.html">repository history</a>). See them in the <a href="../corrections/?page=realwage">corrections log</a>.</p>
-<p>What the headline figures cover:</p><ul><li>NAICS 326 · US metros · 2024 · BLS QCEW and BEA RPP</li><li>NAICS 326 · Akron metro · 2024 · BLS QCEW and BEA RPP</li></ul>
+<p>Revised <time datetime="2026-12-02">2 December 2026</time>. 8 corrections since publication. Headline wording last changed 11 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/realwage/index.html">repository history</a>). See them in the <a href="../corrections/?page=realwage">corrections log</a>.</p>
+<p>What the headline figures cover:</p><ul><li>NAICS 326 · 29 metros with 2,000+ jobs · 2024 · QCEW/RPP</li><li>NAICS 326 · Akron metro · 2024 · BLS QCEW and BEA RPP</li><li>NAICS 326 · US metros · 2024 · BLS QCEW and BEA RPP</li></ul>
 <p><b>This finding breaks if:</b> Revised 2024 wage or price figures move Akron’s ranks, or change which metros qualify.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>What The Paycheck Buys</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-01">1 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/realwage/">https://polymerindustrycluster.github.io/evidence-room/realwage/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>What The Paycheck Buys</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-02">2 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/realwage/">https://polymerindustrycluster.github.io/evidence-room/realwage/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
   <!-- /pv:static -->
   <div class="hero-viz"><svg id="open" role="img" aria-labelledby="open-t">
@@ -43,74 +35,62 @@
 </div></section>
 <section class="band"><div class="wrap">
   <h2 id="slopetitle">The geography must match before the wages can be compared</h2>
-  <p class="lede">Both sources here use the metropolitan boundaries in Office of
-    Management and Budget (OMB) bulletin
-    23-01, issued July 21, 2023. BLS began using those boundaries in 2024; BEA’s
-    downloaded price table explicitly declares the same definition. Matching a metro
-    code and a year alone was not enough in the earlier edition.</p>
+  <p class="lede">The 2024 wage and price figures use the same metropolitan boundaries in Office of Management and Budget (OMB) bulletin 23-01.
+    The rank comparison covers metros with at least 2,000 private jobs in plastics and rubber products manufacturing.</p>
   <p class="note"><b>Correction, September 8, 2026.</b> The old 2023 comparison ranked
     Akron 33rd on wages and 19th on purchasing power among 56 metros, but joined
-    different boundary vintages. We withdraw that ranking and its below-to-above-median
+    different boundary vintages.</p>
+  <details class="pv-more"><summary>What changed</summary><p>We withdraw that ranking and its below-to-above-median
     claim. Cleveland’s old 2023 wage was disclosed ($1,149 on 7,550 jobs); its absence
     was a failed geography join, not suppression. The rebuilt 2024 sample includes
     Cleveland. Canton, Chicago and New York are explicitly withheld in the 2024 source.
-    The change in sample and ranks between editions is not a time trend.</p>
+    The change in sample and ranks between editions is not a time trend.</p></details>
   <p class="gloss"><dfn><b>Nominal</b> is the average weekly wage in dollars.
     <b>Price-adjusted</b> divides that wage by the local price index / 100.</dfn>
     BEA’s index compares consumption prices with the national level of 100; Akron’s
     93.4 is about 7 percent lower. It is not a household budget. Industry averages
     do not compare the same occupation or hours worked across places.</p>
-  <p class="note">Youngstown–Warren has 960 industry jobs, below this chart’s 2,000-job
-    cutoff. Across all 155 matched metros, its adjusted pay ranks 45th, above Akron’s
-    48th. The display cutoff selects larger industry workforces, not higher wages.</p>
   <div class="csel" id="msel" role="group" aria-label="Pick a disclosed metro to compare" aria-describedby="verdict"></div>
   <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
   <p class="fig-title">Akron gains five places after the price adjustment</p>
-  <p class="fig-sub">All 29 matched metros with at least 2,000 jobs, ranked twice;
-    #1 is highest paid. Equal published values share a rank. BLS QCEW and BEA, 2024.</p>
+  <p class="fig-sub">All 29 qualifying metros, ranked twice;
+    #1 is highest paid. Ties share rank.</p>
   <div class="legend"><span><i style="background:#C85F0C"></i> Akron</span>
     <span id="picklegend" hidden><i style="background:#A32A78"></i> Selected metro</span></div>
   <div class="chart"><svg id="slope" role="img" aria-labelledby="slope-t">
     <title id="slope-t">Average wage ranks before and after local-price adjustment.</title></svg></div>
-  <div id="slopetable"></div><p class="src" id="slopesrc"></p>
+  <div id="slopetable"></div><div id="slopesrc"></div>
+  <p class="note">Across all 155 matched, disclosed metros, Akron moves from 60th to 48th.
+    Youngstown–Warren has 960 industry jobs, below this chart’s 2,000-job cutoff.
+    Across all 155 matched metros, its adjusted pay ranks 45th, above Akron’s 48th.</p>
 </div></section>
 <section class="band"><div class="wrap">
   <h2>Akron is below the sample’s middle price level</h2>
   <p class="lede">Among all 155 metros with disclosed wages and matched prices,
     61 have lower prices than Akron. The middle metro’s price index is 94.8, compared
-    with Akron’s 93.4. This is the middle of a disclosed industry sample, not a ranking
-    of every US metro. Each metro counts once in the median.</p>
+    with Akron’s 93.4.</p>
   <p class="fig-title">Every matched metro, from lower to higher prices</p>
   <p class="fig-sub">One tick per metro. BEA all-items price index, 2024; US = 100.</p>
   <div class="chart"><svg id="strip" role="img" aria-labelledby="strip-t">
     <title id="strip-t">Price levels for all 155 matched metros, with Akron and the median marked.</title></svg></div>
-  <div id="striptable"></div><div class="note" id="cheapnote"></div>
+  <div id="striptable"></div><details class="pv-more"><summary>More</summary><p id="cheapnote"></p></details>
 </div></section>
 <section class="band"><div class="wrap">
   <h2>A larger paycheck can still buy more</h2>
   <p class="lede">Los Angeles averages $1,908 a week and buys like $1,680 after
-    adjustment, above Akron’s $1,383. Its higher prices reduce its wage advantage;
-    they do not erase it. Five metros, including Seattle and Phoenix, pay more than
-    Akron before adjustment and less afterward. A real offer can differ from either
-    industry average.</p>
+    adjustment, above Akron’s $1,383.</p>
   <p class="fig-title">Average wages and consumption prices vary separately</p>
-  <p class="fig-sub">2024 weekly wages across; local prices up. Circle size represents
-    jobs. All 29 matched metros above the 2,000-job floor appear; points on the same
-    dashed diagonal have equal adjusted wages.</p>
+  <p class="fig-sub">2024 weekly wages across; local prices up. Circle size represents jobs. All 29 qualifying metros appear; points on the same dashed diagonal have equal adjusted wages.</p>
   <div class="chart"><svg id="scatter" role="img" aria-labelledby="scatter-t">
     <title id="scatter-t">Average weekly wages against local prices, with Akron’s purchasing-power diagonal.</title></svg></div>
-  <div id="scattertable"></div><p class="src" id="scattersrc"></p>
+  <div id="scattertable"></div><div id="scattersrc"></div>
 </div></section>
 <section class="band tint"><div class="wrap">
   <h2>Translate the offer, then compare the job</h2>
-  <p class="lede">Select a disclosed metro above to calculate the paycheck that
-    matches Akron’s average at that metro’s price level. This is a price translation,
-    not the average offer an employer makes. Check the occupation, hours, benefits and
-    household budget separately. Chicago and New York have price data but no disclosed
-    2024 industry wage in this source, so they are excluded from this wage ranking.</p>
-  <p class="src">This is an intentionally dated 2024 comparison. BLS ended detailed-industry
+  <p class="lede">Select a metro above to find the offer that matches Akron’s buying power. Check the occupation, hours, benefits and household budget separately.</p>
+  <details class="pv-more"><summary>More</summary><p class="src">This is an intentionally dated 2024 comparison. BLS ended detailed-industry
     QCEW metro publication beginning Q3 2025; updating it requires a new defensible
-    geography/source method, not repeatedly requesting the discontinued series.</p>
+    geography/source method, not repeatedly requesting the discontinued series.</p></details>
 </div></section>
 <section class="band pv-words-band"><div class="wrap">
     <!-- pv:static words -->
@@ -132,7 +112,7 @@
 <h2 id="pv-plant-h">If you run a plant here</h2>
 <ul><li data-claims="rw-wage">When you recruit from pricier metros, compare offers on what they buy: Akron’s average plastics-and-rubber paycheck is $1,291 a week, and it buys like $1,383 at national-average prices.</li><li data-claims="rw-la">Expect some metros to out-pay Akron even after local prices: Los Angeles averages $1,908 a week, which still buys like $1,680 against Akron’s $1,383.</li></ul>
 </aside>
-<noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">In 2024, Akron ranked 13th among 29 US metros with at least 2,000 NAICS 326 jobs on the average weekly wage and 8th once local prices are counted, where the average plastics-and-rubber paycheck of $1,291 a week buys like $1,383 (BLS QCEW and BEA RPP).</span>”</p></noscript></div></section>
+<noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">In 2024, Akron ranked 13th among 29 metros with 2,000+ jobs in NAICS 326 on the average weekly wage and 8th once local prices are counted, where the average plastics-and-rubber paycheck of $1,291 a week buys like $1,383 (QCEW/RPP).</span>”</p></noscript></div></section>
 <!-- /pv:static -->
 </main>
 <footer class="foot"><div class="wrap"><p class="foot-k">Read next</p><ul class="foot-links">

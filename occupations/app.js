@@ -169,12 +169,10 @@ const setters = MIX.find(m => m.soc === "51-4072");
    which is the page's whole scope problem in one sub-line: a regional referent hung on a
    number cut from the country. The distinction claim belongs where the regional numbers
    are, and this card now says what 4.2% is a share OF. */
-const US = `<span class="scope">United States</span>`;
 figures([
-  ["key", pct(setters.pct_of_industry), "of jobs: molding-machine setters", `${US}one job in ${WORDS[Math.round(100 / setters.pct_of_industry)]}, 2024. It is the industry’s largest occupation in the published national mix`, {scope: "occ-hero-figures"}],
-  ["", pct(setters.pct_of_occupation, 0), "of the nation’s molding-machine setters", `${US}work in plastics and rubber manufacturing, counted across the country. This share describes employment, not competition to hire`],
-  ["", N(D.mix_totals.industry_emp_2024_k * 1000), "jobs in the industry", `${US}in 2024, and the base the ${pct(setters.pct_of_industry)} and ${pct(D.mix_totals.eng_sci_share_pct)} are cut from`],
-  ["", pct(D.mix_totals.eng_sci_share_pct), "engineers, scientists, technicians", `${US}a small share of the national industry total`],
+  ["key", pct(D.mix_totals.production_share_pct), "jobs in itemized production occupations", `Of ${N(D.mix_totals.industry_emp_2024_k * 1000)} US plastics and rubber manufacturing jobs`, {scope: "occ-fourteen-share"}],
+  ["", pct(setters.pct_of_industry), "of the industry’s jobs", `Molding-machine setters, one job in ${WORDS[Math.round(100 / setters.pct_of_industry)]}`, {scope: "occ-hero-figures"}],
+  ["", pct(setters.pct_of_occupation, 0), "of US molding-machine setters", "Work in plastics and rubber manufacturing"],
 ]);
 
 /* The byline's month is read from the data vintage rather than typed, so it cannot drift
@@ -203,16 +201,8 @@ function verdict() {
        fourteen HIGH-SCHOOL-MAJORITY ones are different sets that happen to share a count,
        and a reader who fuses them carries away "the industry is 59% high-school work",
        which is false. The overlap is counted from the data, never typed. */
-    v.innerHTML = `<b>All ${D.pay_totals.occupations} occupations:</b> the industry’s
-      ${WORDS[MIX.length] || MIX.length} largest hold
-      ${pct(topShare)} of its national employment, and every metro pays
-      the ${WORDS[ET.ba_plus_majority.length]} degree occupations further under the nation
-      than the ${WORDS[ET.hs_majority.length]} high-school-majority ones. The
-      ${WORDS[MIX.length] || MIX.length} largest and the
-      ${WORDS[ET.hs_majority.length]} high-school-majority are different lists:
-      ${WORDS[MIX_NOT_HS] || MIX_NOT_HS} of the largest occupations are
-      not high-school-majority jobs. Pick an occupation to follow its row across the
-      charts.`;
+    v.innerHTML = `<b>All ${D.pay_totals.occupations} occupations:</b> ${Cap(WORDS[MIX_NOT_HS] || String(MIX_NOT_HS))} of the industry’s
+      ${WORDS[MIX.length] || MIX.length} largest occupations fall outside the high-school-majority group.`;
     return;
   }
   const p = paySoc[SEL], m = mixSoc[SEL], e = eduSoc[SEL];
@@ -384,29 +374,14 @@ function drawMixMobile() {
     `One row is one detailed occupation employed in the industry, from the Employment
      Projections matrix for industry 326000 on a 2024 base. The ${rows.length} shown hold
      ${N(MIX_EMP_K * 1000)} of the industry’s
-     ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding
-     the shares printed on the bars instead gives ${pct(topShareBars)}, because each of them
-     is rounded to a tenth of a point and the roundings run down; the ${pct(topShare)} is
-     computed from the job counts. Production occupations of every
-     kind are ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
-     together are ${pct(D.mix_totals.eng_sci_share_pct)}. Rows run largest first by job
-     count, not by the rounded share, so two occupations that both print 2.0% still sit in
-     the right order. The 2034 column is a projection,
-     a modelled path with no confidence band.`);
+     ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. The job counts give ${pct(topShare)}. Production occupations BLS itemizes account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
+     together are ${pct(D.mix_totals.eng_sci_share_pct)}. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
   document.getElementById("mixsrc").innerHTML =
-    `Bureau of Labor Statistics Employment Projections, National Employment Matrix, 2024
-     base. The staffing shares are national, not regional: this is the shape of the
-     industry across the country, not inside Ohio.`;
+    `<p class="src">National Employment Matrix, 2024 base.</p><details class="pv-more"><summary>More</summary><p>Bureau of Labor Statistics Employment Projections. The staffing shares are national, not regional: this is the shape of the
+     industry across the country, not inside Ohio.</p></details>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
-    `<b>One regional number, and what kind of number it is.</b> The <dfn>twelve counties the
-     Polymer Industry Cluster (PIC) measures against, the federal-data footprint of the
-     Greater Akron Chamber&rsquo;s polymer programme, running from Ashtabula to Wayne,</dfn> reported
-     ${N(R.emp)} plastics-and-rubber jobs in ${R.year}. Applying the national shares gives
-     about ${N(R.setters_estimate)} molding-machine setters and about
-     ${N(R.eng_sci_estimate)} engineers, scientists and technicians, on the assumption that
-     the region&rsquo;s plants staff like the national pattern. Nothing published counts
-     occupations inside the industry by county, so this is an estimate, not a measurement.`;
+    `At national staffing shares, twelve PIC counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding-machine setters and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
 }
 
 /* ------------------------------------------------------------ 2. what it pays */
@@ -684,9 +659,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
      contains all twelve counties and more. What a dollar buys in each metro is the
      <a href="../realwage/">real-wage page</a>&rsquo;s question.`);
   document.getElementById("paysrc").innerHTML =
-    `Bureau of Labor Statistics Occupational Employment and Wage Statistics, May 2024,
-     metropolitan and national files. Wages the bureau withheld are shown as withheld and
-     never as zero: tire builders are published for none of the four metros.`;
+    `Occupational Employment and Wage Statistics, May 2024.`;
 }
 
 /* -------------------------------------------------------- 3. what schooling */
@@ -854,10 +827,10 @@ function drawEduMobile() {
      high-school-or-less majority. None of it is regional. The licence for this database is
      in the page footer.`);
   document.getElementById("edusrc").innerHTML =
-    `O*NET 30.3, United States Department of Labor. One row is one occupation&rsquo;s
+    `<p class="src">O*NET 30.3.</p><details class="pv-more"><summary>More</summary><p>United States Department of Labor. One row is one occupation&rsquo;s
      distribution of reported required education, twelve federal levels binned to four.
      Neither that distribution nor the Job Zone is a hiring requirement, and none of it is
-     regional.`;
+     regional. Job Zone rates overall preparation from 1 to 5. The federal release combines the lowest two Zones.</p></details>`;
 }
 
 /* ------------------------------------------------- 4. where degrees are conferred
@@ -1064,11 +1037,10 @@ function drawProgMobile() {
      rounds to ${Math.round(halfEarly)}. A program recoded to a different federal
      program code would leave these counts without leaving the region.`);
   document.getElementById("trendsrc").innerHTML =
-    `Integrated Postsecondary Education Data System completions, summed across the
-     selected programs each year. The file ends at ${PT.latest_year}, the last year
+    `<p class="src">Integrated Postsecondary Education Data System completions.</p><details class="pv-more"><summary>More</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
      available when this page was built, so the fall rests on ${WORDS[LATE.length] || LATE.length}
      observed years. The 2020 and 2021 counts are the mirror&rsquo;s, filed a year late;
-     2022, which the mirror never served, is read from the NCES completions files.`;
+     2022, which the mirror never served, is read from the NCES completions files.</p></details>`;
   document.getElementById("progtable").innerHTML = withNote(tableView("prog",
     `Polymer and materials degrees conferred, by program, ${PT.latest_year} and ${WIN[0]}–${WIN[WIN.length - 1]} average`,
     ["Institution", "Program", "Level", String(PT.latest_year), `${WIN[0]}–${WIN[WIN.length - 1]} average`],
@@ -1078,9 +1050,8 @@ function drawProgMobile() {
      the years it mis-dated and 2022, which it never served, taken from NCES. Programs with no completions in
      the window are omitted, which is why the list has ${PT.institutions.length} names.`);
   document.getElementById("progsrc").innerHTML =
-    `Integrated Postsecondary Education Data System completions by six-digit program code,
-     via the Urban Institute, corrected against NCES. These are conferrals, not unique
-     graduates, hires or people staying in the region.`;
+    `<p class="src">Integrated Postsecondary Education Data System completions</p><details class="pv-more"><summary>More</summary><p>By six-digit program code, via the Urban Institute, corrected against NCES. These are conferrals, not unique
+     graduates, hires or people staying in the region.</p></details>`;
 }
 
 /* The O*NET licence is a condition of use, not a caption. It ran inline under the

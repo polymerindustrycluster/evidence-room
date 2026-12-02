@@ -82,7 +82,7 @@
    "actual": "(max(e['year'] for e in D['h']['events']), max(e['endYear'] for e in D['h']['events']), [(e['id'], e['dateDisplay'], e['endYear']) for e in D['h']['events'] if e['endYear'] > e['year']])",
    "falsified_if": "A proven row is dated after 2012, a recorded span is extended past 2016, or the designation moves. If the gap between the register's last coverage and the designation stops being seven years, the figure title, the block's own words and the Limitations paragraph are all wrong together, which is the point of pinning the two different last years side by side rather than only the one that made the better sentence. And it is falsified by any page string that attributes the silence to THE REGISTER rather than to the proven rows: the register is not empty in that window and this claim pins what is in it, so a rebuild cannot quietly restore the old wording. If H-015 is ever promoted to proven, the gap itself moves and every sentence here is rewritten rather than re-counted.",
    "counts": [
-    {"figure": "2016", "noun": ["nothing at all after", "later of them"]}
+    {"figure": "2016", "noun": ["nothing documented after", "earlier events continuing"]}
    ]
   },
   {

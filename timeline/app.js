@@ -449,8 +449,10 @@ function loadData(file) {
     cadBox.textContent = '';
     const { rows, before, since } = cadenceData();
     const narrow = W < 560;
-    const m = { t: 40, r: 12, b: narrow ? 56 : 44, l: 34 };
-    const Hpx = narrow ? 230 : 260;
+    // On a phone the two annotation lines sit above the plot: over it they met the tall bars' value labels at 360px.
+    const m = { t: narrow ? 58 : 40, r: 12, b: narrow ? 56 : 44, l: 34 };
+    const Hpx = narrow ? 248 : 260;
+    const annY = narrow ? 16 : m.t + 8;
     const w = W - m.l - m.r, hp = Hpx - m.t - m.b;
     const yMax = Math.max(...rows.map((r) => r.before + r.since)) + 4;
     const ys = (v) => m.t + hp - (v / yMax) * hp;
@@ -500,9 +502,9 @@ function loadData(file) {
     });
 
     // the two-phase annotation, stacked over the short early bars
-    svg.appendChild(el('text', { class: 'ann cad-ann-pre', x: m.l + 4, y: m.t + 8 },
+    svg.appendChild(el('text', { class: 'ann cad-ann-pre', x: m.l + 4, y: annY },
       `before · at least ${before} events in 34 months`));
-    svg.appendChild(el('text', { class: 'ann cad-ann-post', x: m.l + 4, y: m.t + 28 },
+    svg.appendChild(el('text', { class: 'ann cad-ann-post', x: m.l + 4, y: annY + 20 },
       `since · ${since} delivered in 34 months`));
 
     cadBox.appendChild(svg);
@@ -781,9 +783,7 @@ function loadData(file) {
       lg.appendChild(document.createTextNode(': ' + c.gloss));
     });
     lg.appendChild(document.createTextNode(
-      '. A dot sits at its first year, and a bar in the last block is a row that began earlier ' +
-      'and is recorded as running on into it. Height inside a row is packing, not rank. ' +
-      'Tap any dot for the register’s sentence and source.'));
+      '. Dots sit at their first year. Height is spacing. Tap a dot for its source.'));
   }
 
   /* MOBILE, chart 1. Until 2026-08-28 this was a stack of cards, about 8,400px of them,
@@ -1153,13 +1153,13 @@ function loadData(file) {
       h('span', { class: 'item' }, [svgDot('#06414B', true), h('span', { text: 'Scheduled, not delivered' })]),
     ]));
     lg.appendChild(grp('Size', [
-      h('span', { class: 'item' }, [h('span', { text: 'Every dot is the same size; the chips above filter by how long that kind of work takes to show a result.' })]),
+      h('span', { class: 'item' }, [h('span', { text: 'Every dot is the same size.' })]),
     ]));
     /* A reader asked what the stacking meant and read the top sub-row as the important
        one. It means nothing: dots are pushed down only when two dates are too close to
        draw side by side. Saying so is cheaper than a layout that cannot be misread. */
     lg.appendChild(grp('Height', [
-      h('span', { class: 'item' }, [h('span', { text: 'Within a workstream, a dot sits lower only because an earlier dot already holds that spot. Height is spacing, not rank.' })]),
+      h('span', { class: 'item' }, [h('span', { text: 'Dots stack to avoid overlap. Height is spacing, not rank.' })]),
     ]));
     lg.hidden = false;
   }

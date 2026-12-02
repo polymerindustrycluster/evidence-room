@@ -27,13 +27,12 @@
     <p class="eyebrow" data-kicker>Are jobs and workplaces moving together?</p>
     <h1>The region has fewer plastics-and-rubber jobs at roughly as many workplaces.</h1>
     <p class="stand" id="stand"></p>
-    <div class="hero-row" id="figs"></div>
     <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI) &middot; Recomputed from
       QCEW annual files and the linked Evidence Room data</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
 <p>Revised <time datetime="2026-12-02">2 December 2026</time>. 18 corrections since publication. Headline wording last changed 11 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/cluster-health/index.html">repository history</a>). See them in the <a href="../corrections/?page=cluster-health">corrections log</a>.</p>
-<p>What the headline figures cover:</p><ul><li>NAICS 326 · PIC-12 · 2025 against 2022 · BLS QCEW</li></ul>
+<p>What the headline figures cover:</p><ul><li>NAICS 326 · PIC-12 · 2022–2025 annual avg · BLS QCEW</li></ul>
 <p><b>This finding breaks if:</b> Revised records show no 2022 to 2025 job loss, or workplaces moving over 5 percent.</p>
 <p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Northeast Ohio Polymer Cluster Health</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-02">2 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/cluster-health/">https://polymerindustrycluster.github.io/evidence-room/cluster-health/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
@@ -45,23 +44,31 @@
   <div class="wrap">
     <h2>The recent job decline outpaced the change in workplaces</h2>
     <p class="lede" id="workplaceslede"></p>
-    <p class="fig-title">Jobs fell after 2022; the establishment count ended close to its starting point</p>
-    <p class="fig-sub">PIC-12 private plastics and rubber products (NAICS 326). Annual averages, indexed to 2022 = 100. One scale for both series.</p>
+    <p class="fig-title">Fewer jobs at roughly as many workplaces</p>
+    <p class="fig-sub">Annual averages, indexed to 2022 = 100. Scale starts above zero.</p>
     <div class="legend"><span><i class="ln" style="background:#C85F0C"></i>Jobs</span><span><i class="ln" style="background:#0C6473"></i>Establishments</span></div>
     <div class="chart"><svg id="workplaces-chart" role="img" aria-labelledby="workplaces-t"><title id="workplaces-t">PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.</title></svg></div>
-    <p class="src">Source: <a href="https://data.bls.gov/cew/doc/access/csv_data_slices.htm">BLS QCEW annual files</a>, private ownership, NAICS 326, all twelve PIC counties. Establishments are workplaces reported in the records, not unique companies.</p>
+    <p class="src">Source: <a href="https://data.bls.gov/cew/doc/access/csv_data_slices.htm">BLS QCEW annual files</a>, private ownership, NAICS 326, all twelve PIC counties.</p>
+    <div class="hero-row" id="figs"></div>
     <div id="workplacestable"></div>
-    <p class="body-note" id="workplaceswindows"></p>
-    <p class="note"><b>Corrected 30 September 2026.</b> The paragraph above said establishments were unchanged from 2019 to 2025; they rose from 364 to 365. The price-index stat card further down printed the largest revision as 1.42 percent; it is 1.41 percent, as the text beside it says. The card had rounded a figure that was already rounded.</p>
-    <p class="note">These are repeated totals, not a panel following the same plants. Openings and closures can offset each other; QCEW industry reclassification and changes in multi-unit employer reporting can also affect establishment counts. Jobs per establishment is not productivity, and these records cannot identify automation or labor shortages as the cause.</p>
+    <p class="note">Corrected 4 October 2026: this note said the wider definition adds those four counties and stopped there.</p>
+    <details class="pv-more"><summary>More</summary><p>On the correction: the wider fourteen-county definition adds Crawford, Huron, Richland and Tuscarawas and leaves out Ashtabula and Trumbull.</p><p>Both fell over ten years. All twelve county employment figures are disclosed in every year shown. Establishments are workplaces reported in the records, not unique companies.</p><p id="workplaceswindows"></p></details>
+    <p class="note"><b>Corrected 30 September 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>The paragraph above said establishments were unchanged from 2019 to 2025; they rose from 364 to 365. The price-index stat card further down printed the largest revision as 1.42 percent; it is 1.41 percent, as the text beside it says. The card had rounded a figure that was already rounded.</p></details>
+    <p class="note">Openings and closures can offset each other.</p>
+    <details class="pv-more"><summary>More</summary><p>QCEW industry reclassification and changes in multi-unit employer reporting can also affect establishment counts. Jobs per establishment is not productivity, and these records cannot identify automation or labor shortages as the cause.</p></details>
     <h2>Plastics and rubber lost jobs nationally too</h2>
     <p class="lede" id="workplacescompare"></p>
+    <details class="pv-more"><summary>More</summary><p id="workplacescomparemore"></p></details>
     <div id="workplacesbenchmarks"></div>
-    <p class="src">State comparisons cover every state bordering Ohio, selected by geography. They provide context, not a matched peer experiment. State boundaries are stable; Ohio and the United States include PIC-12. The manufacturing row uses NAICS 31–33 separately.</p>
+    <p class="src">Comparisons cover Ohio’s neighboring states.</p>
+    <details class="pv-more"><summary>More</summary><p>They provide context, not a matched peer experiment. State boundaries are stable; Ohio and the United States include PIC-12. The manufacturing row uses NAICS 31–33 separately.</p></details>
     <h2>Summit had the largest county job decline</h2>
     <p class="lede" id="workplacescounty"></p>
+    <details class="pv-more"><summary>More</summary><p id="workplacescountymore"></p></details>
     <div id="workplacescounties"></div>
-    <p class="note"><b>Updated 8 September 2026.</b> The jobs-and-workplaces comparison adds establishments and wider time windows to the existing jobs finding. The former national-tide note described a ratio of two growth rates as the share of the regional decline accounted for by the industry. That attribution has been removed: the comparison measures different rates of change and does not explain their causes.</p>
+    <p class="note"><b>Updated 8 September 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>The jobs-and-workplaces comparison adds establishments and wider time windows to the existing jobs finding. The former national-tide note described a ratio of two growth rates as the share of the regional decline accounted for by the industry. That attribution has been removed: the comparison measures different rates of change and does not explain their causes.</p></details>
   </div>
 </section>
 
@@ -69,6 +76,7 @@
   <div class="wrap">
     <h2>Each measure in its own range</h2>
     <p class="lede" id="standlede"></p>
+    <p class="fig-sub">Each dot marks the latest value.</p>
     <div class="legend">
       <span><i style="background:#0C6473;border-radius:50%"></i> Where the measure sits
         in its latest year, on a measure that has a better end</span>
@@ -85,42 +93,19 @@
         contracting in the middle, and paint concentration, which has no better end, at the
         top of its range.</title></svg></div>
     <div id="standtable"></div>
-    <p class="src" id="standsrc"></p>
-    <div class="note" id="standnote"></div>
-    <p class="note"><b>The broader industry comparison.</b> Counted on all
-      three federal industry codes this page counts on, plastics and rubber, resin, and
-      paint and coatings, national jobs are falling too, at a different rate from plastics
-      and rubber alone. The headline run is
-      three falls in a row, 2022 to 2025, and the tide is read across the same three years,
-      because a tide measured over two of them cannot be divided into a fall measured over
-      three. Private employment in those three across the United States went from 909,558
-      in 2022 to 857,341 in 2025, down 5.7 percent. The region&rsquo;s own count of the
-      same three fell 7.9 percent over those years, measured on the counties that publish a
-      figure in every year. The region fell faster. Comparing these two rates does not
-      identify how much of the regional loss was caused by national conditions.</p>
+    <div id="standsrc"></div>
+
+    <p class="body-note">Across plastics and rubber, resin, and paint, the 2022–2025 job count fell 7.9 percent on consistently disclosed county-industry figures, against 5.7 percent nationally.</p>
+    <details class="pv-more"><summary>More</summary><p>Private employment in those three across the United States went from 909,558 in 2022 to 857,341 in 2025, down 5.7 percent.</p></details>
   </div>
 </section>
 
 <section class="band tint">
   <div class="wrap">
     <h2>How far each measure moved, which is a different question from how it is doing</h2>
-    <p class="lede">This chart grades nothing. A bar is the SIZE of one step, the move
-      from the year before to the newest year that measure publishes, set against how far
-      that measure usually steps. The colour says whether the measure rose or fell, never
-      whether rising was good. The longest bar belongs to employment, which fell further
-      this year than it usually moves between years. The second longest is paint
-      concentration, which is how much more paint and coatings work these counties do, per
-      job, than the country does, and it is the one measure here where neither direction
-      counts as good news.</p>
+    <p class="lede">Employment fell furthest relative to its usual move. Only degrees moved less than usual.</p>
     <p class="fig-title" id="movetitle"></p>
-    <p class="fig-sub">Each bar is that measure&rsquo;s latest change divided by how far
-      it usually moves between years. Dividing lets moves in different units share one
-      axis. In the latest year the median county-industry wage ratio against its national industry moved 0.034, from 0.861 to
-      0.895 times that rate. Federal contract obligations moved $16.21 million, from $25.01 million
-      in FY2024 to $41.22 million in FY2025, in 2025 dollars. Both are drawn to the same scale. Past 1.0, the move was bigger than the middle one of that measure&rsquo;s own
-      earlier moves, which is all &ldquo;bigger than usual&rdquo; means here. About half
-      of years clear it. The upright mark on each row is the furthest that measure has
-      ever moved in a single year.</p>
+    <p class="fig-sub">Past 1.0, the move exceeded that measure&rsquo;s median earlier move.</p>
     <div class="legend">
       <span><i style="background:#0C6473"></i> The measure rose</span>
       <span><i style="background:#C85F0C"></i> The measure fell</span>
@@ -132,39 +117,27 @@
         range of its earlier moves. Employment, concentration and pay moved further than
         usual, as did federal contracting; degrees did not.</title></svg></div>
     <div id="movetable"></div>
-    <p class="src" id="movesrc"></p>
-    <p class="note"><b>Corrected 8 September 2026.</b> Completing the federal-data pagination
+    <details class="pv-more"><summary>More</summary><p>In the latest year the median county-industry wage ratio against its national industry moved 0.034, from 0.861 to 0.895 times that rate. Federal contract obligations moved $16.21 million, from $25.01 million in FY2024 to $41.22 million in FY2025, in 2025 dollars.</p></details>
+    <div id="movesrc"></div>
+    <p class="note"><b>Corrected 8 September 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>Completing the federal-data pagination
       and correcting the inflation input changes FY2025 contracting from $38.98 million
       to $41.22 million, and the FY2019–2025 annual average from $36.6 million to $41.4 million.
       The latest move now exceeds the median earlier move, so four of the five measures
       moved further than usual. These are signed prime-contract obligations under NAICS 325
       and 326, recorded at place of performance, not payments. The
-      <a href="../federal-money/">federal-money article</a> carries the full correction and source details.</p>
-    <p class="note"><b>The longest bar here used to belong to concentration, and that was
-      a disclosure artifact, not a move.</b> That bar was measured on whichever counties the bureau published each
-      year. Withholding takes a county out of the top of the concentration ratio and leaves
-      its whole workforce in the bottom, so the published figure falls when disclosure
-      thins and nobody has changed what they do. Lorain, which reported 465 paint jobs at
-      11.2 times the national share, went withheld this year. On the counties published in
-      both years the same measure rose, and on the five published in every year it reached
-      an eleven-year high. Both the bar and this measure&rsquo;s place on the standing
-      chart above are now read on that fixed set, which is the basis the employment rows
-      have always used.</p>
+      <a href="../federal-money/">federal-money article</a> carries the full correction and source details.</p></details>
+    <details class="pv-more"><summary>More</summary><p>Lorain, which reported 465 paint jobs at 11.2 times the national share, went withheld this year. On the counties published in both years the same measure rose, and on the five published in every year it reached an eleven-year high.</p></details>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <h2>Each one, the baseline it is read against, and what it cannot see</h2>
-    <p class="lede">Below is one tile for each of the five measures. We have set no
-      target for any of them, so no tile reports distance from one. Each tile gives the
-      measure&rsquo;s latest level and where that level sits in the measure&rsquo;s own
-      published range. It says which end of that range is the better one for the region,
-      on the measures that have a better end. It gives the direction of the latest move
-      against a baseline it names, and it links to the page the figure came from, where
-      the working is shown in full.</p>
-    <div class="tiles" id="tiles"></div>
-    <p class="note"><b>Corrected 2 November 2026.</b> Three more pieces of wording. The plant
+    <p class="lede">Each has a baseline and no target.</p>
+    <details class="pv-more"><summary>Baselines and limits</summary><div class="tiles" id="tiles"></div></details>
+    <p class="note"><b>Corrected 2 November 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>Three more pieces of wording. The plant
       box called 2016 &ldquo;a decade ago&rdquo;; it was seven years before 2023, and the box
       now says so. The Talent tile&rsquo;s basis ended that the federal mirror &ldquo;ran a year
       behind and skipped one&rdquo;, without saying one what; it now says the mirror ran a year
@@ -172,8 +145,9 @@
       to the NCES files; it now says 2020 and 2021 are the mirror&rsquo;s counts, filed a year
       late, and only 2022 comes from NCES. The Scale tile&rsquo;s paint row now
       says its change compares each year&rsquo;s published counties, which differ, so the fall
-      of 395 is not read as a fall on one fixed set of counties.</p>
-    <p class="note"><b>Corrected 1 November 2026.</b> Six pieces of wording on this page
+      of 395 is not read as a fall on one fixed set of counties.</p></details>
+    <p class="note"><b>Corrected 1 November 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>Six pieces of wording on this page
       said more or less than their figures. The Scale rail label, &ldquo;jobs on the fixed
       county set&rdquo;, did not say its 23,459 covers three industries, not plastics and
       rubber alone; it now does. Two different national declines were both &ldquo;the
@@ -185,62 +159,44 @@
       published in both years. The Talent tile and the plant box said three universities
       confer the polymer degrees; two do, the University of Akron and Case Western. The
       Talent tile printed a double full stop. The plant box&rsquo;s pay benchmark now names
-      its three industries, so it is not read as the wages page&rsquo;s figure on a wider set.</p>
-    <p class="note"><b>Corrected 5 October 2026.</b> The standing chart&rsquo;s key and table
+      its three industries, so it is not read as the wages page&rsquo;s figure on a wider set.</p></details>
+    <p class="note"><b>Corrected 5 October 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>The standing chart&rsquo;s key and table
       called each measure&rsquo;s latest year &ldquo;today&rdquo; and &ldquo;now&rdquo;, and
       the Capital tile said FY2026 &ldquo;is still open&rdquo;. FY2026 ended on 30 September;
       it was partial when the figures were retrieved, and each reading is now dated to its
       latest year. The page&rsquo;s list of sources now also names the signed Economic Development
       Administration (EDA) Notices of Award and the USAspending award lookup, which the Capital tile&rsquo;s $51.0 million and
-      its Huntsman exception rest on. No number changed.</p>
-    <p class="note"><b>Updated 4 October 2026.</b> The Capital tile now says what the funding map says: one of the seven signed awards, Huntsman&rsquo;s $5,970,805, has no USAspending record, so its execution is not verified. It stays in the $51.0 million; no figure changed.</p>
-    <p class="note"><b>Corrected 8 September 2026.</b> The Job quality tile previously described a “typical polymer job” and counted wage comparisons as counties. Its figures are unweighted median county-industry average-wage ratios, and its counts refer to county-industry pairings. The values are unchanged.</p>
+      its Huntsman exception rest on. No number changed.</p></details>
+    <p class="note"><b>Updated 4 October 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>The Capital tile now says what the funding map says: one of the seven signed awards, Huntsman&rsquo;s $5,970,805, has no USAspending record, so its execution is not verified. It stays in the $51.0 million; no figure changed.</p></details>
+    <p class="note"><b>Corrected 8 September 2026.</b></p>
+    <details class="pv-more"><summary>What changed</summary><p>The Job quality tile previously described a “typical polymer job” and counted wage comparisons as counties. Its figures are unweighted median county-industry average-wage ratios, and its counts refer to county-industry pairings. The values are unchanged.</p></details>
   </div>
 </section>
 
 <section class="band tint">
   <div class="wrap">
     <h2>How far these numbers normally move, and what nobody has measured</h2>
-    <p class="lede">The yardstick each bar is measured against is built one way for all
-      five measures: jobs, paint concentration, the median county-industry wage ratio against its national industry, polymer degrees
-      and federal contracting. Take the measure&rsquo;s own published history, work out
-      the change between every consecutive pair of years, hold out the newest one, and
-      compare it against the middle and the largest of the rest. Half a measure&rsquo;s
-      years land under its own middle by construction, which is why a tile reading
-      &ldquo;bigger than usual&rdquo; is a prompt to look rather than a verdict.</p>
-    <p class="body-note">That yardstick describes how far a series travels between
-      published years. It says nothing about revision, which is what happens when an
-      agency restates a figure it has already published. The two are different quantities,
-      and it is revision that decides how much weight a brand-new figure can carry. The
-      Evidence Room has measured revision for exactly three producer-price indexes, which
-      track the prices factories charge for what they make. A reference month is one month
-      of one of those indexes, paired with what the index first published for that month.
-      The archived releases cover 259 such months. Across them the middle revision moved
-      the published level by 0.15 percent and the largest moved it by 1.41 percent. For
-      the employment, degree and contracting series on this page, nobody has measured
-      revision at all. The <a href="../revisions/">revisions page</a> says so itself and
-      names archived employment releases as the file it needs.</p>
+    <p class="lede">About half of years exceed the median move. None of the five has a measured revision.</p>
+    <details class="pv-more"><summary>More</summary><p>A reference month is one month of one of the three producer-price indexes, paired with what the index first published for that month. The archived releases cover 259 such months. Across them the middle revision moved the published level by 0.15 percent and the largest moved it by 1.41 percent. The <a href="../revisions/">revisions page</a> names archived employment releases as the file it needs.</p></details>
     <div class="statgrid" id="statgrid"></div>
-    <div class="note" id="note"><b>Withheld is not zero.</b> Three of the five measures
+    <details class="pv-more"><summary>More</summary><div class="note" id="note"><b>Withheld is not zero.</b> Three of the five measures
       are built from one employment figure per county per industry, and the Bureau of
       Labor Statistics withholds a figure when publishing it would identify an employer.
       The set it withholds changes from year to year, so a raw comparison of two annual
       totals mixes real change with the bureau&rsquo;s publication decisions. Where that
       applies, the direction on this page is read from the figures present in every
-      year.</div>
+      year.</div></details>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <h2>For four of the five, the next thing to move them is a data release</h2>
-    <p class="lede">A dashboard that never says what would change its own numbers invites
-      the reader to treat them as settled. Each of these is a live federal series with a
-      known refresh. The polymer degree count is the slow one: the newest year it
-      publishes is <span id="lagsub"></span> older than the newest year of every other
-      measure here.</p>
-    <ul class="changes" id="changes"></ul>
-    <p class="body-note" id="scalesub"></p>
+    <p class="lede">Four measures await releases. Paint concentration depends on county disclosure. Polymer degrees lag by <span id="lagsub"></span>.</p>
+    <details class="pv-more"><summary>Release details</summary><ul class="changes" id="changes"></ul></details>
+    <details class="pv-more"><summary>Jobs and awards in context</summary><p class="body-note" id="scalesub"></p></details>
   </div>
 </section>
 

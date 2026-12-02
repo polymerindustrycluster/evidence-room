@@ -55,10 +55,10 @@ const budgetCase = (defect, expect, change, {exempt, args = []} = {}) => ({
   inject: s => JSON.stringify(change(JSON.parse(s))),
 });
 const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
-/* The fixture page is one screen long, so the gate compares a ceiling with the 7-screen target;
+/* The fixture page is one screen long, so the gate compares a ceiling with the 10-screen target;
    the recorded raise keeps the case about the allowance, not about an unrecorded raise. */
 const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
-  raises: [{page: "budget-story", measure: "screens", from: 7, to, decision: "2026-12-01"}]});
+  raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
 const CASES = [
   budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
@@ -71,7 +71,7 @@ const CASES = [
   budgetPage("a longer standfirst", /FAIL  standfirst_words .* exceeds ceiling/,
     budgetInsert('<div class="hero"><p class="stand">' + "word ".repeat(100) + "</p></div>")),
   budgetPage("extra scroll height", /FAIL  screens .* exceeds ceiling/,
-    budgetInsert('<div style="height:1500px"></div>')),
+    budgetInsert('<div style="height:5000px"></div>')),  // six screens: past the target from any page under it
   budgetPage("300 more words in a closed fold", /FAIL  words_total .* exceeds ceiling/,
     budgetInsert("<details><summary></summary><p>" + "word ".repeat(300) + "</p></details>")),
   budgetPage("a bundle with no main", /FAIL  no <main>/, () => "<!doctype html><p>Evidence</p>"),
@@ -89,11 +89,11 @@ const CASES = [
   budgetCase("a ceiling raised with a dated decision", /Measured 1\/1 page folders; page budgets pass/,
     d => ({...d, ceilings: {words_total: 5}, html: d.html.replace("Folded text", "More folded text"),
       raises: [{page: "budget-story", measure: "words_total", from: 4, to: 5, decision: "2026-12-01"}]}), {exempt: true}),
-  budgetCase("a page three tenths of a screen under its ceiling", /screens can tighten from 7\.3 to 7;/,
-    d => ({...d, ...screensCeiling(7.3)})),
+  budgetCase("a page three tenths of a screen under its ceiling", /screens can tighten from 10\.3 to 10;/,
+    d => ({...d, ...screensCeiling(10.3)})),
   budgetCase("a page a tenth of a screen under its ceiling, as the CI image lays one out",
     /Measured 1\/1 page folders; page budgets pass/,
-    d => ({...d, ...screensCeiling(7.1)}), {exempt: true}),
+    d => ({...d, ...screensCeiling(10.1)}), {exempt: true}),
   budgetCase("a page folder with no bundle", /FAIL  no bundle/, d => ({...d, html: ""})),
   budgetCase("Git cannot resolve origin/main", /NOT_INSPECTED origin\/main:_data\/budget.json/,
     d => ({...d, ref: "refs/remotes/origin/other"})),
@@ -494,8 +494,7 @@ const CASES = [
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /withdrawn:still running/,
    defect: "a fiscal year called \"still running\" on a snapshot taken before it ended, false " +
            "from 30 September 2026 with every number on the page unchanged",
-   inject: s => s.replace(/Fiscal 2026 had not closed when the data were retrieved, so its total is\s+partial\./,
-                          "Fiscal 2026 is still running.")},
+   inject: s => s.replace(/Including partial FY2026 gives/, "Fiscal 2026 is still running. Including it gives")},
 
   {gate: "provenance", page: "cost-scissors", args: ["cost-scissors"],
    defect: "a page crediting a federal source it has never read",
@@ -564,8 +563,8 @@ const CASES = [
            "(41 institutions printed as '41 recorded polymer awards', 2026-09-28)",
    /* Dropping "headcount" from beside churn's 17,725 reproduces the atlas shape: a true
       number, now missing the word it counts. */
-   inject: s => s.replace("the headcount fell by 719, to 17,725.",
-                          "the total fell by 719, to 17,725.")},
+   inject: s => s.replace("The headcount fell by 719, to 17,725.",
+                          "The total fell by 719, to 17,725.")},
 
   {gate: "nouns", page: "atlas", prepare: ["tools/pagetext.mjs", "atlas"],
    command: "python3", args: ["_data/build/verify_nouns.py", "atlas"],
@@ -705,9 +704,11 @@ const CASES = [
    inject: s => s.replace('if (t.classList.contains("pv-tick") || saidAlready(t.textContent, said)) t.setAttribute',
                           'if (true) t.setAttribute')},
 
-  {gate: "access", page: "atlas", args: ["atlas"],
+  /* Re-anchored December 2026: a fold now follows atlas's map, so the old code lands on its
+     summary there. Chain's map is still followed by another chart's bypass. */
+  {gate: "access", page: "chain", args: ["chain"],
    expect: /"Skip the chart" before #map lands on another chart's "Skip the chart"/,
-   defect: "atlas's map bypass landing on the next chart's bypass rather than the map's directory",
+   defect: "a map's bypass landing on the next chart's bypass rather than the map's directory (atlas, until 1 November 2026)",
    inject: s => s.replace("if (own) { own.focus(); return; }", "")
                  .replace('!n.classList.contains("pv-skipchart") &&', "")},
 
@@ -745,7 +746,7 @@ const CASES = [
 
   {gate: "style", page: "churn", args: ["churn"], expect: /withdrawn:today:.*28 today/,
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
-   inject: s => s.replace("about 28 in the year to the third quarter of 2025.", "about 28 today.")},
+   inject: s => s.replace("about 28 in the year to 2025Q3.", "about 28 today.")},
 
   /* Re-anchored December 2026 (white hero, sentence-case question line in --muted). */
   {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /eyebrow[^,]* 3\.06:1/,
@@ -942,8 +943,9 @@ const CASES = [
    defect: "a scope chip dating its figure to a year its claim never states",
    inject: s => s.replace('"period": "2024 annual avg"', '"period": "2023 annual avg"')},
 
-  {gate: "disclosure", page: "cluster-health", file: "cluster-health/claims.json", args: ["cluster-health"],
-   expect: /claim workplaces-recent-contrast carries a scope and no scope chip renders it/,
+  /* Re-anchored December 2026: cluster-health's claim became the key figure and has a chip. */
+  {gate: "disclosure", page: "federal-money", file: "federal-money/claims.json", args: ["federal-money"],
+   expect: /claim fed-closed-average carries a scope and no scope chip renders it/,
    defect: "a scope with no chip and no stated reason, the unchipped waiver dropped",
    inject: s => s.replace(/, "unchipped": "[^"]*"/, "")},
 

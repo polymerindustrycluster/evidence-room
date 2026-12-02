@@ -6,6 +6,36 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-02 — A false statement gets a dated note, with or without a number (John Swanson)
+
+Rule 6 of `CONTRIBUTING.md` and the head of `CORRECTIONS.md` speak of a published number that
+changes. The December copy edit found labels and sentences on the live site that were false
+while every number stood. John ruled on 2 December 2026: each statement that was false as
+published gets a dated note on its page and an entry in `CORRECTIONS.md`, whether or not a number
+changes. A statement wrong only on an unmerged branch is fixed with no note.
+
+A dated note keeps its dated first sentence in view; the rest may fold. A note is text the page
+owes, so it may lift that page's words-total ceiling by its own length (recorded under `raises`
+in `_data/budget.json`). The 900 words shown and ten screens stay as they are.
+
+## 2026-12-02 — A story's target is ten phone screens (John Swanson)
+
+The first seven-screen target came from a four-minute read and was marked provisional. Fourteen
+stories were then cut to about 900 words shown, and most would not fit seven screens with every
+word removed: charts, tables and the plant box set the floor. John read the cut pages on a phone
+on 2 December 2026 and accepted nine to ten screens.
+
+- **The story target is 10 phone screens.** 900 words shown stays, and stays the limit that binds.
+- **Ceilings work as before.** A page over a target keeps its ceiling, which may only go down. A
+  page under both targets may grow up to them, and no further.
+- **The key-figures page may show 740 words, up from 700** (Claude, for John's review). The 700 was
+  copied from the hub. This page prints one row a story: its question, its figure, its headline and
+  what the figure covers, about 37 words. Twenty rows measured 706 once the copy edit switched
+  several key figures, and no row had a word to spare. A new story adds a row and about 37 words to this
+  limit, recorded here when it lands.
+- **Supersedes** the "7 phone screens" line of 2026-12-01. `DESIGN.md` and `_data/budget.json` carry
+  the new number.
+
 ## 2026-12-01 — One design: a picture-led hub, a numbers page, and reference matter folded (John Swanson decided the direction; mechanism by Claude, for John's review)
 
 John reviewed four hub mockups and a restyled patents story on 1 December 2026. His standing

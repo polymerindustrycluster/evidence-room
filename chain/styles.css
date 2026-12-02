@@ -166,6 +166,7 @@ table.cov tbody tr:hover{background:#F0EDE8}
 .reshead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
   flex-wrap:wrap;margin:0 0 22px}
 .reshead .lede{margin-left:0;margin-right:auto}
+.reshead > div{flex:1 1 100%}  /* full row, so the text measure resolves against the page, not the space left beside the button */
 .copybtn{background:none;border:1px solid var(--muted);color:var(--text);font:inherit;
   font-size:var(--fs-4);padding:9px 16px;cursor:pointer;transition:all .14s;}
 .copybtn:hover{color:#fff;background:var(--hover);border-color:var(--hover)}
