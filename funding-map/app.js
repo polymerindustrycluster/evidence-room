@@ -1600,7 +1600,7 @@ function loadData(file) {
       ? 'Left to right: each award, the machine it runs through, then who receives the money. ' +
         'Taller means more dollars. The Ohio hub’s five bands sit on a larger scale of their ' +
         'own so the smallest can carry a label, and the threads into single recipients are not ' +
-        'to scale.'
+        'to scale. Hatching marks match money.'
       : '';
 
     const root = mode === 'diagram' ? (renderDiagram(W), viz) : renderCards();
