@@ -511,8 +511,9 @@ const PV = (() => {
       ${FP.note || ""}
       ${extra ? `<span class="d">${extra}</span>` : ""}
       ${FP.differs ? `<span class="d">${FP.differs}</span>` : ""}</div>`;
-    const mast = document.querySelector(".mast");
-    if (mast) mast.after(b);
+    // After the opening, not above the headline: a page starts with its question (DESIGN.md).
+    const at = document.querySelector(".hero") || document.querySelector(".mast");
+    if (at) at.after(b);
     return b;
   }
 

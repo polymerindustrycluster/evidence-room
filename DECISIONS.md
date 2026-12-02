@@ -73,7 +73,12 @@ Earlier decisions this reverses or moves, and where each job went:
   cut and its data date moves to the byline, still labelled (2026-10-05); the methodology box is
   closed by default, with one line above it saying what is inside and how to report an error.
   "How this was made and checked" and what would prove the headline wrong (2026-10-04) are
-  unchanged.
+  unchanged. The note saying which counties a page adds up moves from above the headline to
+  the end of the opening: a page starts with its question.
+
+Two ceilings in `_data/budget.json` rise with the build, both on words in the page. Chain rises by
+7 for the key figure decision 2 requires of every story. Peers rises by 20 because its county note
+moved from the masthead, where the check did not count it, into the page, where it does.
 
 Held until PIC Marcom answers, with today's treatment kept meanwhile: a serif display face for
 headlines; body text in brand charcoal (#585955) rather than #141A1C; and the colour mark on a

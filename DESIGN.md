@@ -49,9 +49,10 @@ reference pages. They follow the type and colour rules below and are exempt from
 3. Sections: a heading that states a finding, a lede, the chart, the body. No label above the
    heading.
 
-One column at every width: text and charts share one left edge and one measure, and the opening
-chart sits under the byline. A side-by-side opening was tried and dropped: on a desktop it squeezed
-the standfirst to under half the measure.
+One column at every width: prose holds one left edge and one measure, and the opening chart sits
+under the byline. On a wide screen a chart may run wider than the prose, centred on it. A
+side-by-side opening was tried and dropped: on a desktop it squeezed the standfirst to under half
+the measure.
 4. Under a chart: its title, one line on how to read it, the source line, and any sentence that
    changes how the chart is read.
 5. What would prove the headline wrong.
