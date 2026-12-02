@@ -145,14 +145,15 @@ for (const [page, values] of measurements) {
       errors.push(`${page} FAIL  invalid budget for ${key}`);
       continue;
     }
-    const over = ceiling !== undefined && key === "screens"
-      ? Math.round((value - limit) * 10) > 2 : amount(value) > amount(limit);
+    // Screens get 0.2 either way: the CI image lays a page out up to 0.1 shorter than a Mac.
+    const past = (a, b) => key === "screens" ? Math.round((a - b) * 10) > 2 : amount(a) > amount(b);
+    const over = ceiling !== undefined ? past(value, limit) : amount(value) > amount(limit);
     if (over) {
       errors.push(`${page} FAIL  ${key} ${value} exceeds ${ceiling === undefined ? "target" : "ceiling"} ${limit}`);
       continue;
     }
     const lower = target !== undefined && amount(target) > amount(value) ? target : value;
-    if (ceiling !== undefined && amount(lower) < amount(ceiling)) {
+    if (ceiling !== undefined && past(ceiling, lower)) {
       if (canTighten) { ceilings[key] = lower; lowered++; }
       else errors.push(`${page} FAIL  ${key} can tighten from ${ceiling} to ${lower}; run node tools/budget.mjs --tighten`);
     }
