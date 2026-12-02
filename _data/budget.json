@@ -1,0 +1,242 @@
+{
+ "_readme": [
+  "Phone page budgets at 390x844, measured in the built pages. See DESIGN.md.",
+  "",
+  "Ceilings hold each page at its recorded size. A measure without a ceiling",
+  "must meet its target where one is set. Reference pages have type and colour",
+  "limits. Words total counts shown and folded copy and has no fixed target.",
+  "",
+  "Run node tools/budget.mjs --tighten when a page shrinks. The gate lowers",
+  "ceilings as far as their targets, and lowers words total to the new count.",
+  "To raise a ceiling, record page, measure, from, to and the date of its",
+  "DECISIONS.md heading in raises."
+ ],
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "targets": {
+  "story": {
+   "screens": 7,
+   "words_shown": 900,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
+  "hub": {
+   "screens": 6,
+   "words_shown": 700,
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "numbers": {
+   "screens": 6,
+   "words_shown": 700,
+   "type_sizes": 5,
+   "text_colours": 4
+  },
+  "reference": {
+   "type_sizes": 5,
+   "text_colours": 4
+  }
+ },
+ "ceilings": {
+  "accountability": {
+   "type_sizes": 16,
+   "text_colours": 22
+  },
+  "atlas": {
+   "screens": 16.4,
+   "words_shown": 2783,
+   "words_total": 6793,
+   "standfirst_words": 87,
+   "type_sizes": 18,
+   "text_colours": 17,
+   "method_closed": false
+  },
+  "chain": {
+   "screens": 29.5,
+   "words_shown": 3561,
+   "words_total": 4259,
+   "standfirst_words": 58,
+   "type_sizes": 15,
+   "text_colours": 19,
+   "method_closed": false
+  },
+  "churn": {
+   "screens": 21.1,
+   "words_shown": 3585,
+   "words_total": 6615,
+   "standfirst_words": 23,
+   "type_sizes": 16,
+   "text_colours": 19,
+   "method_closed": false
+  },
+  "cluster-health": {
+   "screens": 37.3,
+   "words_shown": 7015,
+   "words_total": 10095,
+   "standfirst_words": 34,
+   "type_sizes": 21,
+   "text_colours": 20,
+   "method_closed": false
+  },
+  "collaboration": {
+   "screens": 14.1,
+   "words_shown": 2244,
+   "words_total": 3152,
+   "standfirst_words": 110,
+   "type_sizes": 14,
+   "text_colours": 14,
+   "method_closed": false
+  },
+  "corrections": {
+   "type_sizes": 10,
+   "text_colours": 12
+  },
+  "cost-scissors": {
+   "screens": 19.9,
+   "words_shown": 3545,
+   "words_total": 4582,
+   "standfirst_words": 71,
+   "type_sizes": 17,
+   "text_colours": 21,
+   "method_closed": false
+  },
+  "federal-money": {
+   "screens": 23.4,
+   "words_shown": 3599,
+   "words_total": 9355,
+   "standfirst_words": 70,
+   "type_sizes": 17,
+   "text_colours": 18,
+   "method_closed": false
+  },
+  "funding-map": {
+   "screens": 19.6,
+   "words_shown": 2282,
+   "words_total": 3911,
+   "standfirst_words": 0,
+   "type_sizes": 18,
+   "text_colours": 14,
+   "method_closed": false
+  },
+  "index": {
+   "screens": 18.2,
+   "words_shown": 3197,
+   "words_total": 3803,
+   "standfirst_words": 65,
+   "type_sizes": 17,
+   "text_colours": 16
+  },
+  "laborshed": {
+   "screens": 22.4,
+   "words_shown": 3430,
+   "words_total": 5063,
+   "standfirst_words": 42,
+   "type_sizes": 17,
+   "text_colours": 18,
+   "method_closed": false
+  },
+  "location-quotient": {
+   "screens": 19.9,
+   "words_shown": 3081,
+   "words_total": 4982,
+   "standfirst_words": 183,
+   "type_sizes": 15,
+   "text_colours": 19,
+   "method_closed": false
+  },
+  "occupations": {
+   "screens": 22.8,
+   "words_shown": 3068,
+   "words_total": 7094,
+   "standfirst_words": 59,
+   "type_sizes": 16,
+   "text_colours": 23,
+   "method_closed": false
+  },
+  "patents": {
+   "screens": 13.1,
+   "words_shown": 2102,
+   "words_total": 2873,
+   "standfirst_words": 133,
+   "type_sizes": 17,
+   "text_colours": 18,
+   "method_closed": false
+  },
+  "peers": {
+   "screens": 16.7,
+   "words_shown": 2597,
+   "words_total": 5630,
+   "standfirst_words": 40,
+   "type_sizes": 16,
+   "text_colours": 19,
+   "method_closed": false
+  },
+  "programs": {
+   "screens": 26.8,
+   "words_shown": 4259,
+   "words_total": 6198,
+   "standfirst_words": 69,
+   "type_sizes": 18,
+   "text_colours": 17,
+   "method_closed": false
+  },
+  "reach": {
+   "screens": 14.2,
+   "words_shown": 2316,
+   "words_total": 3362,
+   "standfirst_words": 61,
+   "type_sizes": 14,
+   "text_colours": 14,
+   "method_closed": false
+  },
+  "realwage": {
+   "screens": 12.3,
+   "words_shown": 1577,
+   "words_total": 4478,
+   "standfirst_words": 81,
+   "type_sizes": 16,
+   "text_colours": 18,
+   "method_closed": false
+  },
+  "revisions": {
+   "screens": 15.1,
+   "words_shown": 2532,
+   "words_total": 5208,
+   "standfirst_words": 57,
+   "type_sizes": 15,
+   "text_colours": 18,
+   "method_closed": false
+  },
+  "scorecard": {
+   "type_sizes": 15,
+   "text_colours": 21
+  },
+  "sources": {
+   "type_sizes": 20,
+   "text_colours": 26
+  },
+  "timeline": {
+   "screens": 23.7,
+   "words_shown": 4037,
+   "words_total": 6130,
+   "standfirst_words": 74,
+   "type_sizes": 17,
+   "text_colours": 19,
+   "method_closed": false
+  },
+  "wages": {
+   "screens": 20.9,
+   "words_shown": 3162,
+   "words_total": 5731,
+   "standfirst_words": 31,
+   "type_sizes": 17,
+   "text_colours": 21,
+   "method_closed": false
+  }
+ },
+ "raises": []
+}

@@ -1,0 +1,7 @@
+{
+ "ref": "refs/remotes/origin/main",
+ "decisions": "## 2026-12-01 — Set the phone budgets\n",
+ "raises": [],
+ "ceilings": {"words_total": 4},
+ "html": "<main><p>Evidence</p><section class='pv-method'><details><summary>Method</summary><div class='pv-method-grid'><p>Folded text</p></div></details></section></main>"
+}
