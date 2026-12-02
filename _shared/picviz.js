@@ -1213,8 +1213,7 @@ const PV = (() => {
         </div>
       </div>
       </details>
-      <p class="pv-method-line">Sources, method, limits and checks are inside. To report an
-        error, write to <a href="mailto:${contact}"><b>${contact}</b></a> or <a
+      <p class="pv-method-line">To report an error, write to <a href="mailto:${contact}"><b>${contact}</b></a> or <a
         href="${issue}">open a data-error issue</a>.</p>
       ${attrib}
     </div>`;

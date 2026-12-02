@@ -197,7 +197,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 /* one wide card per row reads as a stretched table row, so pair them up as soon as
    there is room; the ribbon diagram takes over before a third column would help. */
 @media (min-width:620px){.card-list{grid-template-columns:1fr 1fr}}
-.rcard{width:100%;text-align:left;font:inherit;cursor:pointer;
+.rcard{width:100%;text-align:left;font:inherit;cursor:pointer;background:var(--bg);
   border:1px solid var(--line);padding:13px 15px 12px;display:block;
   transition:border-color 140ms ease,box-shadow 140ms ease}
 .rcard:hover{border-color:var(--eda);box-shadow:0 2px 10px rgba(12,100,115,.09)}
@@ -242,7 +242,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   font-variant-numeric:tabular-nums}
 .dtable th,.dtable td{text-align:left;padding:11px 16px;
   border-bottom:1px solid var(--pv-grid);vertical-align:top}
-.dtable thead th{position:sticky;top:0;color:var(--teal);
+.dtable thead th{position:sticky;top:0;background:var(--bg);color:var(--teal);
   font-weight:900;font-size:var(--fs-4);
   border-bottom:1px solid var(--line);z-index:1}
 .dtable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}

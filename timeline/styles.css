@@ -176,7 +176,7 @@
 .dtable .t-lane{white-space:nowrap;font-weight:600}
 .dtable .t-one{min-width:320px;color:var(--text);font-size:var(--fs-4)}
 #htable{min-width:960px}
-.yrhead th{position:sticky;top:43px;color:var(--teal);font-size:var(--fs-4);padding:9px 16px;
+.yrhead th{position:sticky;top:43px;background:var(--bg);color:var(--teal);font-size:var(--fs-4);padding:9px 16px;
   border-bottom:1px solid var(--line)}
 .badge{display:inline-block;margin-left:10px;font-weight:700;font-size:var(--fs-4);color:var(--muted);
   border:1.5px dashed var(--line);border-radius:999px;padding:2px 9px;vertical-align:1px}

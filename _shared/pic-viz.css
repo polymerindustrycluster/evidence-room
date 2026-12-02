@@ -650,12 +650,13 @@ main > noscript > .pv-nojs{padding-block:14px}
 /* "MORE" (DESIGN.md, the fold rule): the rest of a chart's notes, closed until opened. The
    copy lane decides which sentence stays shown. Inline after the shown sentence; once open,
    its text takes the page's rail and measure like any other note. */
-details.pv-more{display:inline}
-details.pv-more[open]{display:block;margin-top:8px;max-width:var(--measure)}
+details.pv-more{max-width:var(--measure)}
 details.pv-more > summary{display:inline;cursor:pointer;color:var(--teal);font-weight:700;
   text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 details.pv-more > summary::-webkit-details-marker{display:none}
 details.pv-more > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 details.pv-more > *{--measure:100%;margin-left:0;margin-right:0}
 
+/* four tiles take two rows of two, not three and an orphan */
+@media (min-width:641px){ .hero-row:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:640px){ .hero-row{grid-template-columns:1fr;gap:16px 0} }
