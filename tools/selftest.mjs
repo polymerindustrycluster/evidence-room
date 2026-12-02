@@ -563,8 +563,8 @@ const CASES = [
            "(41 institutions printed as '41 recorded polymer awards', 2026-09-28)",
    /* Dropping "headcount" from beside churn's 17,725 reproduces the atlas shape: a true
       number, now missing the word it counts. */
-   inject: s => s.replace("the headcount fell by 719, to 17,725.",
-                          "the total fell by 719, to 17,725.")},
+   inject: s => s.replace("The headcount fell by 719, to 17,725.",
+                          "The total fell by 719, to 17,725.")},
 
   {gate: "nouns", page: "atlas", prepare: ["tools/pagetext.mjs", "atlas"],
    command: "python3", args: ["_data/build/verify_nouns.py", "atlas"],
@@ -744,7 +744,7 @@ const CASES = [
 
   {gate: "style", page: "churn", args: ["churn"], expect: /withdrawn:today:.*28 today/,
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
-   inject: s => s.replace("about 28 in the year to the third quarter of 2025.", "about 28 today.")},
+   inject: s => s.replace("about 28 in the year to 2025Q3.", "about 28 today.")},
 
   /* Re-anchored December 2026 (white hero, sentence-case question line in --muted). */
   {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /eyebrow[^,]* 3\.06:1/,
@@ -941,8 +941,9 @@ const CASES = [
    defect: "a scope chip dating its figure to a year its claim never states",
    inject: s => s.replace('"period": "2024 annual avg"', '"period": "2023 annual avg"')},
 
-  {gate: "disclosure", page: "cluster-health", file: "cluster-health/claims.json", args: ["cluster-health"],
-   expect: /claim workplaces-recent-contrast carries a scope and no scope chip renders it/,
+  /* Re-anchored December 2026: cluster-health's claim became the key figure and has a chip. */
+  {gate: "disclosure", page: "federal-money", file: "federal-money/claims.json", args: ["federal-money"],
+   expect: /claim fed-closed-average carries a scope and no scope chip renders it/,
    defect: "a scope with no chip and no stated reason, the unchipped waiver dropped",
    inject: s => s.replace(/, "unchipped": "[^"]*"/, "")},
 
