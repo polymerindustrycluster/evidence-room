@@ -13,6 +13,7 @@ main a, .hub-foot a { color: var(--teal); }
 .hub-lead h1 a:hover { text-decoration: underline; }
 .hub-quote { margin: 12px 0; font-size: var(--fs-3); line-height: 1.45; }
 .hub-scope { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-4); line-height: 1.4; }
+.hub-scope .prototype { font-weight: 700; }
 .hub-picture { display: block; width: 100%; height: auto; }
 .picker { display: none; }
 .js .picker {
