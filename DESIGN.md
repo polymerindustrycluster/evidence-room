@@ -20,7 +20,7 @@ A page serves a reader on a phone first. If it reads long there, it is long.
 |---|---|---|
 | **Hub** (`index/`) | Show what is here and let a reader pick | One lead finding with its chart, then every story as a card: chart picture, published headline, one line of where and when |
 | **Story** | Make one finding and show the working | Opening, sections, closer; reference matter folded |
-| **Numbers** (`numbers/`) | The scorecard: one figure per story | One table: question, figure, finding, basis |
+| **Key figures** (`key-figures/`) | The scorecard: one figure per story | One table: question, figure, finding, basis |
 
 `sources/` and `corrections/` are reference pages. They follow the type and colour rules below
 and are exempt from the length budget.
@@ -47,6 +47,10 @@ and are exempt from the length budget.
    byline with its dates, the opening chart, and at most four key figures, one marked as the key.
 3. Sections: a heading that states a finding, a lede, the chart, the body. No label above the
    heading.
+
+One column at every width: text and charts share one left edge and one measure, and the opening
+chart sits under the byline. A side-by-side opening was tried and dropped: on a desktop it squeezed
+the standfirst to under half the measure.
 4. Under a chart: its title, one line on how to read it, the source line, and any sentence that
    changes how the chart is read.
 5. What would prove the headline wrong.
