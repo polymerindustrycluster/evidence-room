@@ -63,10 +63,11 @@ const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
 const CASES = [
   budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
     budgetInsert("<p>" + "word ".repeat(300) + "</p>")),
+  /* Two of each: a page one under its target may add one size or colour and still pass. */
   budgetPage("new type size", /FAIL  type_sizes .* exceeds ceiling/,
-    budgetInsert('<p style="font-size:31.37px">More</p>')),
+    budgetInsert('<p style="font-size:31.37px">More</p><p style="font-size:33.41px">More</p>')),
   budgetPage("new text colour", /FAIL  text_colours .* exceeds ceiling/,
-    budgetInsert('<p style="color:rgb(1,2,3)">More</p>')),
+    budgetInsert('<p style="color:rgb(1,2,3)">More</p><p style="color:rgb(3,2,1)">More</p>')),
   budgetPage("a longer standfirst", /FAIL  standfirst_words .* exceeds ceiling/,
     budgetInsert('<div class="hero"><p class="stand">' + "word ".repeat(100) + "</p></div>")),
   budgetPage("extra scroll height", /FAIL  screens .* exceeds ceiling/,
