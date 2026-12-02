@@ -88,7 +88,7 @@ function search() {
    break marks and the flow caption need room of their own. They used to be written at
    470 and 464 inside a 470-tall viewBox, which put them on the same line as each other
    and clipped their descenders at the frame. */
-const CH = {w:1240, h:470, padL:78, padR:78, top:118, botPad:96, foot:46};
+const CH = {w:1180, h:470, padL:78, padR:78, top:118, botPad:96, foot:46};
 const svgNS = "http://www.w3.org/2000/svg";
 const el = (t, a) => { const n = document.createElementNS(svgNS, t);
   for (const k in a) if (a[k] != null) n.setAttribute(k, a[k]); return n; };

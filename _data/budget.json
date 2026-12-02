@@ -42,6 +42,8 @@
   }
  },
  "ceilings": {
+  "key-figures": {"words_shown": 742},
+  "freight": {"screens": 10, "words_shown": 900, "words_total": 1752, "standfirst_words": 50, "type_sizes": 5, "text_colours": 4, "method_closed": true},
   "accountability": {
    "type_sizes": 5,
    "text_colours": 4
@@ -125,7 +127,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 469,
+   "words_total": 487,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -239,6 +241,8 @@
   }
  },
  "raises": [
+  {"page": "index", "measure": "words_total", "from": 469, "to": 487, "decision": "2026-12-02"},
+  {"page": "key-figures", "measure": "words_shown", "from": 740, "to": 742, "decision": "2026-12-02"},
   {
    "page": "chain",
    "measure": "words_total",

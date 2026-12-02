@@ -246,6 +246,10 @@ const CASES = [
    inject: s => s.replace("</head>", "<style></style></head>")
                  .replace("<body>", "<body><p>The gap widened by -14% this year.</p>")},
 
+  {gate: "classes", page: "sources", file: "sources/index.html", args: ["sources"], expect: /unseen-footer-class/,
+   defect: "an undefined footer class on a page styled through :has(footer.foot)",
+   inject: s => s.replace('class="page-foot foot"', 'class="page-foot foot unseen-footer-class"')},
+
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
    defect: "a narrow lede centred by its own auto margins",
    inject: s => s.replace("</head>", "<style>.band .lede{width:488px;margin-inline:auto!important}</style></head>")},
@@ -909,7 +913,7 @@ const CASES = [
    defect: "a numbers Question drifting from the story's eyebrow",
    inject: s => s.replace("How big is the Tech Hub award?", "Where does federal money go?")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /nojs:19 of 20 expected hub entries render/,
+  {gate: "verify", page: "index", args: ["index"], expect: /nojs:20 of 21 expected hub entries render/,
    defect: "a hub card that exists only when JavaScript writes it",
    inject: s => s.replace(/<a class="card"[^>]*data-slug="laborshed"[\s\S]*?<\/a>/, card =>
      `<script>document.currentScript.insertAdjacentHTML("beforebegin", ${JSON.stringify(card)});</script>`)},

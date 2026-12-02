@@ -411,6 +411,43 @@
    ]
   },
   {
+   "script": "derive_freight.py",
+   "kind": "derive",
+   "what_it_adds": "The published survey totals and intervals, framework boundary flows and largest partners, and the employment bounds for the zone.",
+   "what_one_row_is": "A published survey cell, modeled shipment group, or county job cell.",
+   "traps": "Survey totals include trips within the zone. Framework totals use US legs crossing the boundary. A missing county industry row does not establish zero jobs.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 458
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [],
+   "consuming_pages": [],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
+    "not_in_SOURCES.json",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "derive_index.py",
    "kind": "derive",
    "what_it_adds": "Counts for the index page, read from the claims files themselves.",
@@ -1528,6 +1565,46 @@
     "no_house_docstring",
     "no_traps_section",
     "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
+   "script": "fetch_freight.py",
+   "kind": "fetch",
+   "what_it_adds": "Verifies each publisher file before it can enter the rebuild.",
+   "what_one_row_is": "One raw file with its URL, version path and SHA-256.",
+   "traps": "The rebuild reads the shared store. Fetch only into a separate directory.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 304
+   },
+   "hosts": [
+    "faf.ornl.gov",
+    "www2.census.gov"
+   ],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [],
+   "consuming_pages": [],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
+    "not_in_SOURCES.json",
     "observation_not_run"
    ]
   },

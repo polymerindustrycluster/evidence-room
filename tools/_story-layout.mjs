@@ -18,8 +18,11 @@ export function geometry() {
     if (e.closest("noscript") || e.matches(".pv-sr,.pv-skipchart")) continue;
     const r = e.getBoundingClientRect();
     if (!r.width || !r.height || !e.checkVisibility()) continue;
+    const panel = e.parentElement?.closest(".hero-viz,.chainwrap");
+    const inset = panel ? 18 : 0;
+    const measure = panel ? Math.min(678,panel.getBoundingClientRect().width - 2*inset) : 678;
     rows.push({block:e.localName + (e.id ? "#" + e.id : "") + [...e.classList].map(c => "."+c).join(""),
-      left:r.left, width:r.width, edge, chart:e.matches(".chart:not(.narrow), .chart:not(.narrow) svg, .chainwrap > svg"), narrow:e.matches(".chart.narrow"),
+      left:r.left, width:r.width, edge:edge+inset, measure, chart:e.matches(".chart:not(.narrow), .chart:not(.narrow) svg, .chainwrap, .chainwrap > svg"), narrow:e.matches(".chart.narrow"),
       text:e.matches("h1,h2,p.stand,p.lede,.pv-plant,.legend,.pv-table > summary")});
   }
   if (!rows.length) throw new Error("No rendered blocks");

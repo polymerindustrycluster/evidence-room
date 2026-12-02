@@ -293,14 +293,24 @@ accessibility fixes, trust features, reader-comprehension work and owner decisio
   chips) is John Swanson, citing a story in a board or funder packet. If none has been used that
   way by **31 December 2026**, that non-use is a finding, recorded here.
 
-## 2 December 2026 — Corrections sit in the page footer (owner's ruling)
+## 2026-12-02 — Corrections sit in the page footer (John Swanson)
 
 This replaces the 4 October 2026 placement in “Corrections move below the headline finding.”
 Each story puts its dated notes first in the footer. Each note keeps its opening sentence in
 view and its “What changed” fold with it. The summary line and the corrections log keep their roles.
 
-## 2 December 2026 — One left edge on story pages (owner's ruling)
+## 2026-12-02 — One left edge on story pages (John Swanson)
 
 This replaces the centred-chart rule in “A story page.” Above the phone breakpoint the
 masthead, text, chart and footer start at one edge. The wrap sets the text width at 678 px.
 Only a chart may extend to the right, up to 980 px. Narrow charts use the text width.
+
+## 2026-12-02 — Compare shipment value in the freight zone
+
+The owner chose the survey’s dollar totals for the headline. Shipments within the zone count on both sides. Show both survey ranges and no interval for their difference. Use the broader freight model to compare gaps on boundary-crossing US legs and by true shipment end. Weight supports no heavier direction. Value per ton is a ratio with no published error. Compare domestic partners only, keeping their published zone labels, values and weights. Give foreign-trade legs as totals. Both sources pool resin and products made from it.
+
+Use the Cleveland–Akron–Canton freight zone for 2022 only. It covers thirteen of the cluster’s eighteen counties plus Carroll. Employment bounds describe coverage but cannot assign freight to a county. The first reader is the owner. On 31 January 2027, record non-use here if the owner has not used the page.
+
+## 2026-12-02 — A new story may lift the hub's and Key figures' ceilings by its own card and row (John Swanson)
+
+The hub and the Key figures page each gain one card or one row when a story is added, so their word ceilings, set on 1 December for 19 stories, cannot hold. A pull request that adds a story may raise the hub's words-total ceiling and the Key figures words ceiling by the length of the new card and the new row, and by no more. Each raise is a row under `raises` in `_data/budget.json` that cites this entry. The screens ceilings do not move, and no other page's ceiling moves this way. First use: the freight story (hub 469 to 487 words; Key figures 740 to 742).

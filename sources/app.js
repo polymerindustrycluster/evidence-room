@@ -69,7 +69,7 @@ figures([
      page contradicting itself above the fold. */
   ["key", String(T.n_sources), "sources behind every page here",
    `${Word(T.n_public)} public. ${Word(T.n_key_required)} need a free key.
-    ${Word(T.n_no_endpoint)} have no endpoint at all`],
+    ${Word(T.n_no_endpoint)} have no endpoint at all`, {scope: "src-register-size"}],
   ["", String(T.n_filter_lines), "filter lines published, not described",
    "The exact codes, ownership and geography applied to each source"],
   ["", N(DC.doubled), "jobs counted twice if you add a code family to its own parts",

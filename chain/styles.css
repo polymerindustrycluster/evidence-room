@@ -73,8 +73,8 @@ a{color:var(--teal)}
   background:var(--panel);color:#fff}
 #chain{display:block;width:100%;height:auto}
 @media (min-width:761px){
-  .hero .wrap > .chainwrap{padding-inline:0}
-  #chain{width:var(--figure);background:var(--panel)}
+  .hero .wrap > .chainwrap{width:var(--figure)}
+  .chainwrap .legend{max-width:var(--measure)}
 }
 @media (min-width:901px) and (max-width:1015px){
   #chain{display:none}

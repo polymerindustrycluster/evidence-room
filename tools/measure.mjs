@@ -54,7 +54,9 @@ for (const name of pages) {
          named ancestor (aside cards, source boxes) */
       const keys = [...e.classList];
       allowKeys.forEach(k => { if (!keys.includes(k) && e.closest("." + CSS.escape(k) + ", " + k)) keys.push(k); });
-      out.push({w: Math.round(r.width), left: Math.round(r.left),
+      const panel = e.closest(".hero-viz,.chainwrap");
+      const panelWidth = panel && Math.min(678, panel.getBoundingClientRect().width - 36);
+      out.push({panelWidth,w: Math.round(r.width), left: Math.round(r.left),
                 cls: e.className || "(bare)", keys,
                 txt: e.textContent.trim().slice(0, 44)});
     });
@@ -68,12 +70,12 @@ for (const name of pages) {
   for (const row of rows) {
     checked++;
     const excuse = row.keys.find(k => allow[k] && (allow[k].includes("*") || allow[k].includes(name)));
-    if (Math.abs(row.w - MEASURE) > TOL) {
+    if (Math.abs(row.w - (row.panelWidth ?? MEASURE)) > TOL) {
       if (excuse) { tolerated++; continue; }
       console.log(`  \x1b[31mOFF-MEASURE\x1b[0m ${name}  <p class="${row.cls}"> at ${row.w}px against the ${MEASURE}px measure  "${row.txt}"`);
       fail++; continue;
     }
-    if (RAIL !== undefined && Math.abs(row.left - RAIL) > TOL) {
+    if (RAIL !== undefined && Math.abs(row.left - (RAIL + (row.panelWidth ? 18 : 0))) > TOL) {
       if (excuse) { tolerated++; continue; }
       console.log(`  \x1b[31mOFF-RAIL\x1b[0m ${name}  <p class="${row.cls}"> at left=${row.left} against the page's ${RAIL}px rail  "${row.txt}"`);
       fail++;
