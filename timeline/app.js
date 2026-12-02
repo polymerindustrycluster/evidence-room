@@ -946,7 +946,7 @@ function loadData(file) {
       tb.appendChild(h('tr', {}, [
         h('td', { class: 't-date', text: hDate(e) }),
         h('td', { text: e.title }),
-        h('td', { class: 't-lane', style: `color:${HCOL[e.collection]}`, text: hKind(e) }),
+        h('td', { class: 't-lane', text: hKind(e) }),
         h('td', { class: 't-one', text: e.oneLiner }),
         td,
       ]));
@@ -972,7 +972,7 @@ function loadData(file) {
       return h('tr', {}, [
         h('td', { class: 't-date', text: showDate(e) }),
         tdE,
-        h('td', { class: 't-lane', style: `color:${LANE_COLOR[e.laneKey]}`, text: e.lane }),
+        h('td', { class: 't-lane', text: e.lane }),
         h('td', { class: 't-org', text: e.org }),
       ]);
     };
