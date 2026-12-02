@@ -47,7 +47,47 @@ const KEEP = "const onFonts = redraw => {\n  const keep = () => {\n" +
   '      const n = [...document.querySelectorAll("[aria-label]")].find(e => e.getAttribute("aria-label") === k);\n' +
   "      if (n) n.focus({preventScroll: true});\n    }\n  };\n";
 
+const budgetPage = (defect, expect, inject) =>
+  ({gate: "budget", page: "patents", args: ["patents"], defect, expect, inject});
+const budgetCase = (defect, expect, change, {exempt, args = []} = {}) => ({
+  gate: "budget", page: "budget-story", command: "node", args: ["tools/fixtures/budget.mjs", ...args],
+  file: "tools/fixtures/budget.json", defect, expect, exempt,
+  inject: s => JSON.stringify(change(JSON.parse(s))),
+});
+const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
+
 const CASES = [
+  budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
+    budgetInsert("<p>" + "word ".repeat(300) + "</p>")),
+  budgetPage("new type size", /FAIL  type_sizes .* exceeds ceiling/,
+    budgetInsert('<p style="font-size:31.37px">More</p>')),
+  budgetPage("new text colour", /FAIL  text_colours .* exceeds ceiling/,
+    budgetInsert('<p style="color:rgb(1,2,3)">More</p>')),
+  budgetPage("a longer standfirst", /FAIL  standfirst_words .* exceeds ceiling/,
+    budgetInsert('<div class="hero"><p class="stand">' + "word ".repeat(100) + "</p></div>")),
+  budgetPage("extra scroll height", /FAIL  screens .* exceeds ceiling/,
+    budgetInsert('<div style="height:1500px"></div>')),
+  budgetPage("300 more words in a closed fold", /FAIL  words_total .* exceeds ceiling/,
+    budgetInsert("<details><summary></summary><p>" + "word ".repeat(300) + "</p></details>")),
+  budgetPage("a bundle with no main", /FAIL  no <main>/, () => "<!doctype html><p>Evidence</p>"),
+  budgetPage("a main with no words", /FAIL  zero words in <main>/, () => "<!doctype html><main></main>"),
+  budgetCase("method grid left open", /FAIL  method_closed false exceeds target true/,
+    d => ({...d, html: d.html.replace("<details>", "<details open>")})),
+  budgetCase("a new page over a target with no ceiling", /FAIL  words_shown .* exceeds target/,
+    d => ({...d, html: d.html.replace("Evidence", "word ".repeat(901))})),
+  budgetCase("a stale ceiling after a cut", /words_total can tighten .*node tools\/budget\.mjs --tighten/,
+    d => ({...d, html: d.html.replace("Folded text", "Folded")})),
+  budgetCase("a cut that --tighten records", /tightened 1 ceiling/,
+    d => ({...d, html: d.html.replace("Folded text", "Folded")}), {exempt: true, args: ["--tighten"]}),
+  budgetCase("a ceiling raised with no decision", /raised words_total ceiling from 4 to 5 without a matching decision/,
+    d => ({...d, ceilings: {words_total: 5}, html: d.html.replace("Folded text", "More folded text")})),
+  budgetCase("a ceiling raised with a dated decision", /Measured 1\/1 page folders; page budgets pass/,
+    d => ({...d, ceilings: {words_total: 5}, html: d.html.replace("Folded text", "More folded text"),
+      raises: [{page: "budget-story", measure: "words_total", from: 4, to: 5, decision: "2026-12-01"}]}), {exempt: true}),
+  budgetCase("a page folder with no bundle", /FAIL  no bundle/, d => ({...d, html: ""})),
+  budgetCase("Git cannot resolve origin/main", /NOT_INSPECTED origin\/main:_data\/budget.json/,
+    d => ({...d, ref: "refs/remotes/origin/other"})),
+
   {gate: "textsize", page: "laborshed", args: ["--sweep", "laborshed"],
    defect: "a chart collapsed to zero width, so its text cannot be measured at all",
    inject: s => s.replace("</head>", "<style>.chart svg{width:0 !important}</style></head>")},
