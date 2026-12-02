@@ -958,8 +958,7 @@ await PV.methodology({
      metros that run more establishments than Akron&rsquo;s ${N(M.subject_estabs)}. That bound
      was wrong: establishment counts do not bound employment, so the page states the rank
      among the ${M.of_disclosed} metros that disclose and nothing wider.
-     <br><b>Correction, October 4, 2026:</b> this note defined concentration as a share of
-     private jobs over a share of private jobs nationwide. The published figures divide
+     <br>The published figures divide
      private industry jobs by all jobs, public and private, as the definition above now
      says; no figure changed. It also said the wider fourteen-county definition adds
      Crawford, Huron, Richland and Tuscarawas and stopped there; that definition also leaves
