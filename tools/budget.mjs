@@ -145,7 +145,7 @@ for (const [page, values] of measurements) {
       errors.push(`${page} FAIL  invalid budget for ${key}`);
       continue;
     }
-    // Screens get 0.2 either way: the CI image lays a page out up to 0.1 shorter than a Mac.
+    // Screens get 0.2 either way: where a page has a screens ceiling, the CI image measured up to 0.1 shorter than a Mac.
     const past = (a, b) => key === "screens" ? Math.round((a - b) * 10) > 2 : amount(a) > amount(b);
     const over = ceiling !== undefined ? past(value, limit) : amount(value) > amount(limit);
     if (over) {

@@ -101,7 +101,8 @@ each page's **ceiling**, which is what it measures today and may only go down.
 "Words shown" counts what a reader sees without opening anything. The total is held too, so the
 fold cannot become the place where cut text goes to live. The 900 and 7 are provisional until the
 patents worked example is reviewed; the ceilings are not. A page fails on length when it measures
-more than 0.2 of a screen over its ceiling, an allowance for rendering differences between machines.
+more than 0.2 of a screen over its ceiling, and must lower its ceiling when it measures more than 0.2
+under. The allowance covers rendering differences between machines.
 
 ## To add something
 
