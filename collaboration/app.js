@@ -89,7 +89,7 @@ PV.figures([
   /* The bound here is OpenAlex subfield 2507, a classification — see meta.polymer_bound. An
      earlier version of this card said "a keyword in the text, not a subject code", which was
      the exact inverse of the method, and sat directly under a standfirst saying so. */
-  ["key", `${N(T.coauthored_polymer)} of ${N(T.coauthored)}`, "papers classified in polymers", "among papers naming both universities", {scope: "col-rarely-about-polymers"}],
+  ["key", `${N(T.coauthored_polymer)} of ${N(T.coauthored)}`, "papers naming both classified in polymers", "all fields", {scope: "col-rarely-about-polymers"}],
   ["", String(T.joint_awards), "joint NSF projects", usd(T.joint_award_dollars) + " combined", {scope: "col-they-do-collaborate"}],
   /* Bounded to the window on purpose: the award data ends with the window and cannot speak
      to what started after it. CWRU leads the NEO-SMART NSF Engine, awarded 2026-07-13, and Akron
@@ -148,7 +148,7 @@ PV.figures([
   document.getElementById("jointsrc").innerHTML =
     `<p class="src">${D.meta.sources}</p>
      <p class="body">The ${word(SUBJ_GAP)} years from ${SUBJ_YEARS.at(-2) + 1} to ${T.last_subject_year - 1} carry no paper naming both in either subject, and ${T.last_subject_year} carries one.
-     Across the series, ${T.coauthored} works over ${S.length} years is roughly ${(T.coauthored / S.length).toFixed(0)} a year between universities that published ${N(last.akron + last.cwru)} works between them in ${last.year}.</p>
+     In ${last.year}, ${N(last.akron + last.cwru - last.joint)} distinct works named either university.</p>
      <details class="pv-more"><summary>More</summary><p>${D.meta.row} ${D.meta.polymer_bound}
      Matching the word “polymer” in the text returned 24 of these papers; the subject classification returns
      ${T.polymer_total}, and ${T.bio_total} in biomaterials, at most ${T.subject_total} between them.

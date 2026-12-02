@@ -27,6 +27,10 @@ The phone chart described a matrix instead of stacked bars. The outside-resident
 
 The 58.7% counts production occupations BLS lists by name. The page called it the share for every production occupation.
 
+## 2026-12-02 — Distinct works in 2025, *collaboration*
+
+**Was:** 7,023 works between the two universities. **Is:** 7,017 distinct works named either university in 2025. Adding the institutional counts counted six papers naming both universities twice.
+
 ## 2026-11-18 — Quarterly turnover, factory pay and coverage, *churn, wages, laborshed, location-quotient, peers, index*
 
 **Quarterly turnover, *churn*.** The opening called one tenth the turnover every quarter. It is the average over 55 quarters. The peer comparison uses the last four published quarters.

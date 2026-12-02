@@ -140,12 +140,12 @@
     }
   },
   "collaboration": {
-    "inputs": "04825fd8f1f278b550463c3bbeb8749941e7f0ef7f8ac014f5147edbd131a6be",
+    "inputs": "e006a1ce2fc8229660799b7d398ed8008c823042b3d3fbd58065bcaf41a7ba04",
     "image": "b5a54600152e59f5b611f8d618d81a0380cb6eb52a9e5239db2d34ec25a8e94a",
     "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
     "figure": {
       "value": "8 of 208",
-      "label": "papers classified in polymers",
+      "label": "papers naming both classified in polymers",
       "claim": "col-rarely-about-polymers"
     }
   },
