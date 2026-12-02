@@ -433,8 +433,11 @@ const CASES = [
   {gate: "style", page: "collaboration", args: ["collaboration"], exempt: true,
    expect: /passed as a dated correction note[\s\S]*collaboration: withdrawn:joint work: \S*rrection, 28 September 2026: Joint work rose/,
    defect: "a bare dated correction note, which must exempt the phrase it corrects",
-   /* below the first h2: a dated note above it fails correction-above-headline (D3) */
-   inject: s => s.replace("</h2>", '</h2><p>Correction, 28 September 2026: Joint work rose.</p>')},
+   inject: s => s.replace("<h2>Corrections</h2>", '<h2>Corrections</h2><p>Correction, 28 September 2026: Joint work rose.</p>')},
+
+  {gate: "style", page: "reach", args: ["reach"], expect: /correction-outside-footer/,
+   defect: "a correction left under a story heading",
+   inject: s => s.replace("</h2>", "</h2><p>Correction: the chart used an old count.</p>")},
 
   /* From the 2026-10-04 review fixes (PR A). Each puts back the exact text that shipped. */
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /footprint-relationship/,
@@ -453,7 +456,7 @@ const CASES = [
    inject: s => s.replace('href="../corrections/">Corrections log',
                           'href="../CORRECTIONS.md">Corrections log')},
 
-  {gate: "style", page: "wages", args: ["wages"], expect: /correction-above-headline/,
+  {gate: "style", page: "wages", args: ["wages"], expect: /correction-outside-footer/,
    defect: "a dated correction note between the byline and the headline figure, so a reader " +
            "meets a finding's history before the finding (four pages until 2026-10-04, D3)",
    inject: s => s.replace(/(<p class="byline">By <b>John Swanson<\/b>[\s\S]*?<\/p>)/,

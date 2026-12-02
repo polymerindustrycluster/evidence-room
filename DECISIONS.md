@@ -292,3 +292,9 @@ accessibility fixes, trust features, reader-comprehension work and owner decisio
 - **Fitness:** the first user of the reader features (status banners, cite-as, breaks-if, scope
   chips) is John Swanson, citing a story in a board or funder packet. If none has been used that
   way by **31 December 2026**, that non-use is a finding, recorded here.
+
+## 2 December 2026 — Corrections sit in the page footer (owner's ruling)
+
+This replaces the 4 October 2026 placement in “Corrections move below the headline finding.”
+Each story puts its dated notes first in the footer. Each note keeps its opening sentence in
+view and its “What changed” fold with it. The summary line and the corrections log keep their roles.

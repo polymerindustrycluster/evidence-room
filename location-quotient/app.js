@@ -1287,13 +1287,13 @@ document.getElementById("closersub").innerHTML =
    alternative, while the binned ramp drew six cells in that same shade. A page that asks
    readers to re-run it owes them the walk-back in public, at the size of the original
    claim and not smaller. */
-document.getElementById("footcorr").innerHTML =
-  `Correction: an earlier version of this page called Cuyahoga&rsquo;s paint cell the
+document.getElementById("footcorr").insertAdjacentHTML("beforeend",
+  `<div>Correction: an earlier version of this page called Cuyahoga&rsquo;s paint cell the
    darkest in the grid.<details class="pv-more"><summary>What changed</summary><span> ${Cap(word(topBand.length))}
    cells share that shade and ${word(topOthers.filter(p => p.lq > cuyPaint.lq).length)} of
    them are higher, so the claim is now the one the evidence carries: of the cells in the
    darkest shade, Cuyahoga paint has the most jobs behind it.
-   </span></details>Correction, 29 August 2026: this page called paint the strongest of six polymer
+   </span></details></div><div>Correction, 29 August 2026: this page called paint the strongest of six polymer
    industries, and drew the six as one ranked strip.<details class="pv-more"><summary>What changed</summary><span> Two of the six, plastics products and
    rubber products, sit inside the third, and chemical manufacturing sits outside the
    cluster, so the six were never one ranking. Paint is the strongest of the
@@ -1306,21 +1306,21 @@ document.getElementById("footcorr").innerHTML =
       c.naics !== "3255").map(c => c.lq))).toFixed(2)} times the longest bar of any kind on
    the strip, which the picture&rsquo;s text alternative now calls about two and a half
    times. Neither is four.
-   </span></details>Correction, 4 October 2026: the footprint line near the top of this page said only
+   </span></details></div><div>Correction, 4 October 2026: the footprint line near the top of this page said only
    that a wider fourteen-county definition includes Crawford, Huron, Richland and
    Tuscarawas.<details class="pv-more"><summary>What changed</summary><span> That definition also leaves out Ashtabula and Trumbull, so the two share ten
    counties, and the line now says so.
-   </span></details>Correction, 1 November 2026: the section on holding the counties still said the teal
+   </span></details></div><div>Correction, 1 November 2026: the section on holding the counties still said the teal
    line sits above the grey one only because it counts five counties and the grey seven,
    &ldquo;not because it measures anything different&rdquo;.<details class="pv-more"><summary>What changed</summary><span> It does measure something
    different. The grey line divides the disclosed counties&rsquo; paint jobs by the jobs of
    all twelve counties; the teal line divides five counties&rsquo; paint jobs by those five
    counties&rsquo; own jobs. The sentence now says so, with the
    ${fx(disclosedOwn)} the seven disclosed counties read on the teal line&rsquo;s basis.
-   </span></details>Correction, 2 November 2026: the opening section said the bureau reports these jobs
+   </span></details></div><div>Correction, 2 November 2026: the opening section said the bureau reports these jobs
    as annual averages of the year&rsquo;s four quarters.<details class="pv-more"><summary>What changed</summary><span> A job count&rsquo;s annual average
    is of the year&rsquo;s twelve monthly counts, as the glossary says; only establishments
-   are averaged over four quarters, and this page counts jobs.</span></details>`;
+   are averaged over four quarters, and this page counts jobs.</span></details></div>`);
 
 /* --------------------------------------------------------------------- assemble */
 function drawAll() {

@@ -230,10 +230,6 @@ footer .pv-status{margin:0 auto 18px}
    figures — the svg, the table's data — run wide. */
 .src{margin:22px auto 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure);
   line-height:1.55}
-/* A dated correction note moved below the headline (DECISIONS.md D3): set like a source
-   line, but a correction is not chart apparatus, so tools/caveat.mjs does not count it. */
-.corr-note{margin:22px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure);
-  line-height:1.55;border-left:3px solid var(--line);padding:2px 0 2px 14px}
 
 /* chart chrome */
 /* The figure column. Capped because 1,136px for twelve points flattens a trend into a
@@ -281,8 +277,7 @@ footer .pv-status{margin:0 auto 18px}
 .pv-table{margin:18px 0 0;font-size:var(--fs-4)}
 /* The toggle line is prose and sits with the prose; the table it opens is a figure and
    keeps the figure width, because a six-column table at 678px is a horizontal scrollbar. */
-.pv-table summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:var(--fs-4);
-  padding:7px 0;max-width:var(--measure);margin-left:auto;margin-right:auto}
+.pv-table summary{padding:7px 0;max-width:var(--measure);margin-left:auto;margin-right:auto}
 .pv-table summary:hover{color:var(--hover)}
 .pv-tablewrap{overflow-x:auto;margin:10px 0 0;max-width:100%}
 details.pv-table:not([open]) .pv-tablewrap{display:none}
@@ -373,12 +368,8 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
 .pv-method-grid > *{--measure:100%}
 .pv-method-grid>div,.pv-method-grid>details{margin:0 0 30px;min-width:0}
 .pv-method h3{font-size:var(--fs-3);margin:0 0 8px}
+.pv-method summary h3{display:inline;font:inherit;color:inherit}
 .pv-method .pv-repro{max-width:var(--figure)}
-.pv-method .pv-repro summary{cursor:pointer;list-style:none;display:inline-block}
-.pv-method .pv-repro summary::-webkit-details-marker{display:none}
-.pv-method .pv-repro summary h3{display:inline;color:var(--teal)}
-.pv-method .pv-repro summary h3::before{content:"▸  " / "";font-size:.8em}  /* the alt text after "/" is empty, so the glyph is not read aloud */
-.pv-method .pv-repro[open] summary h3::before{content:"▾  " / ""}
 /* The reproduce block spans the full method column rather than sitting in one of its
    flow columns: a source entry with an endpoint and six filters is a table, not a column
    of a masonry, and breaking it mid-source would split a filter from its source. */
@@ -523,15 +514,13 @@ th.pv-sortable[aria-sort="ascending"]::after{content:" ↑";opacity:1;color:var(
 th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var(--action)}
 .pv-tablewrap td a,.pv-tablewrap th a{color:var(--teal)}
 
-/* What-we-got-wrong block (ported with whatWeGotWrong()). */
-/* WHAT WE GOT WRONG (editorial standard rule 6, 2026-08-21). Corrections standing
-   together, named, instead of scattered through source lines where they read as hedging.
-   Same generated-not-written contract as the methodology block; plum accent because it is
-   neither prose nor caveat — it is the page keeping its own score. */
-.pv-wrong .entry{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:18px 0 0;
-  max-width:var(--measure)}
-.pv-wrong .entry p{margin:0 0 .4em;font-size:var(--fs-3);line-height:1.55}
-.pv-wrong .entry .when{font-size:var(--fs-4);font-weight:700;color:var(--muted)}
+#footcorr.foot-note{max-width:var(--measure);margin:0 auto 24px;font-size:var(--fs-4);color:var(--muted)}
+#footcorr:empty{display:none}
+#footcorr h2{font-size:var(--fs-4);font-weight:700;color:var(--text);margin:0}
+#footcorr p{max-width:none;font-size:inherit;color:inherit;margin:8px 0 0;line-height:1.5}
+#footcorr > div{margin-top:8px;line-height:1.5}
+#footcorr details{max-width:none;margin:0}
+#footcorr .entry .when{font-weight:700}
 
 /* THE COLD-OPEN STRIP HOST, promoted from eight per-page copies on 2026-08-31 when four
    promoted pages used the class unstyled: a convention defined per page is a convention
@@ -583,7 +572,6 @@ th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var
 .pv-breaks-all{padding-block:26px}
 .pv-breaks-all details{max-width:var(--measure)}
 .pv-breaks-all details > *{--measure:100%}
-.pv-breaks-all summary{cursor:pointer;font-weight:700;font-size:var(--fs-3);color:var(--teal)}
 .pv-breaks-all .intro{margin:12px 0 0;font-size:var(--fs-3);line-height:1.55;color:var(--text)}
 .pv-breaks-all ul{list-style:none;padding:0;margin:6px 0 0}
 .pv-breaks-all li{border-top:1px solid var(--line);padding:12px 0 0;margin:14px 0 0}
@@ -606,9 +594,6 @@ th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var
 /* "Words on this page": the shared glossary, closed by default, at footnote scale beside
    the chart where its terms are first used. */
 .pv-words{margin:18px 0 0;max-width:var(--measure);font-size:var(--fs-4);line-height:1.6;color:var(--muted)}
-.pv-words summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:var(--fs-4)}
-.pv-words summary:hover{color:var(--hover)}
-.pv-words summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .pv-words ul{margin:10px 0 0;padding:2px 0 2px 14px;list-style:none;border-left:3px solid var(--line)}
 .pv-words li{margin:0 0 .45em}
 .pv-words b{font-weight:700;color:var(--text)}
@@ -652,10 +637,9 @@ main > noscript > .pv-nojs{padding-block:14px}
    copy lane decides which sentence stays shown. Inline after the shown sentence; once open,
    its text takes the page's rail and measure like any other note. */
 details.pv-more,.closer .wrap > details.pv-more{max-width:var(--measure);margin-left:auto;margin-right:auto}
-details.pv-more > summary{display:inline;cursor:pointer;color:var(--teal);font-weight:700;
-  text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-details.pv-more > summary::-webkit-details-marker{display:none}
-details.pv-more > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+details:not(.pv-method-fold) > summary{display:list-item;list-style-position:inside;cursor:pointer;
+  font-size:var(--fs-4);font-weight:700;color:var(--teal);text-decoration:none}
+details > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 details.pv-more > *{--measure:100%;margin-left:0;margin-right:0}
 
 /* four tiles take two rows of two, not three and an orphan */

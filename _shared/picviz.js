@@ -380,7 +380,9 @@ const PV = (() => {
      mark carries as data-pv-id; tools/access.mjs then holds the table to every plotted mark.
      The peers metro table held the top 25 of the 155 dots it sat under (review ER-07). */
   function tableView(id, caption, head, rows, opts = {}) {
-    return `<details class="pv-table" data-pv-for="${id}"${opts.twin ? ` data-pv-twin="${opts.twin}"` : ""}><summary>Table view: ${caption}</summary>
+    // Keep the explanation in the table caption when a chart needs a longer key.
+    const label = opts.label || caption.split(/\.\s/)[0];
+    return `<details class="pv-table" data-pv-for="${id}"${opts.twin ? ` data-pv-twin="${opts.twin}"` : ""}><summary>Table view: ${label}</summary>
       <div class="pv-tablewrap"><table>
         <caption>${caption}</caption>
         <thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead>
@@ -687,7 +689,9 @@ const PV = (() => {
       return p;
     };
     document.querySelector("header.mast .wrap")?.appendChild(banner("head"));
-    document.querySelector("footer .wrap")?.prepend(banner("foot"));
+    const corrections = document.getElementById("footcorr");
+    if (corrections) corrections.after(banner("foot"));
+    else document.querySelector("footer .wrap")?.prepend(banner("foot"));
   }
 
   /* ------------------------------------------------------------ made-and-checked box
@@ -1428,24 +1432,13 @@ const PV = (() => {
      ({when, was, is, why}) — same events, standing where a reader can find them. */
   function whatWeGotWrong(entries) {
     if (!entries || !entries.length) return null;
-    const sec = document.createElement("section");
-    sec.className = "band pv-wrong";
-    sec.innerHTML = `<div class="wrap">
-      <h2>What we got wrong</h2>
-      <p class="lede">Readers and authors can both find errors in published claims.
-        These are this page’s own corrections, dated, oldest
-        error first. Every correction on the site is in <a href="../corrections/">the
-        corrections log</a>.</p>
-      ${entries.map(e => `<div class="entry">
+    const sec = document.getElementById("footcorr");
+    sec.insertAdjacentHTML("beforeend", entries.map(e => `<div class="entry">
         <p class="when">${e.when}</p>
         <p><b>Was:</b> ${e.was}</p>
         <p><b>Is:</b> ${e.is}</p>
         ${e.why ? `<p><b>Why it happened:</b> ${e.why}</p>` : ""}
-      </div>`).join("")}
-    </div>`;
-    const closer = document.querySelector(".closer");
-    if (closer) closer.parentNode.insertBefore(sec, closer);
-    else (document.querySelector("main") || document.body).appendChild(sec);
+      </div>`).join(""));
     return sec;
   }
 

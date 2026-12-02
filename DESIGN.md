@@ -41,6 +41,8 @@ reference pages. They follow the type and colour rules below and are exempt from
 
 ## A story page
 
+Dated corrections sit first in the footer, above the links to other pages.
+
 **Shown, in this order**
 
 1. Masthead: the PIC mark and name, linking home. A status flag if the page is not Published.

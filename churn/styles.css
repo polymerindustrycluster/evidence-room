@@ -84,11 +84,6 @@
    be read is printed beside the chart it qualifies. Styled to match the shared
    .pv-repro disclosure, but capped at the text measure so it stays on the one rail. */
 .pv-method .fold{margin:0 0 30px;max-width:var(--measure)}
-.pv-method .fold summary{cursor:pointer;list-style:none;display:inline-block}
-.pv-method .fold summary::-webkit-details-marker{display:none}
-.pv-method .fold summary h3{display:inline;color:var(--teal)}
-.pv-method .fold summary h3::before{content:"\25B8  ";font-size:var(--fs-4)}
-.pv-method .fold[open] summary h3::before{content:"\25BE  "}
 
 /* Footer: the story visibly ends. Distinct ground, identity, and a way back to the
    other pages — the closer is the last editorial beat, this is the last page furniture. */

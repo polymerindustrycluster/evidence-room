@@ -77,8 +77,7 @@
    purpose (page-design.md, progressive disclosure). */
 .disclose{margin:26px 0 0;max-width:var(--measure);border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);padding:2px 0}
-.disclose > summary{cursor:pointer;padding:13px 2px;font-size:var(--fs-4);font-weight:700;
-  color:var(--teal);list-style-position:outside}
+.disclose > summary{padding:13px 2px}
 .disclose > summary:focus-visible{outline:2px solid var(--action);outline-offset:2px}
 .disclose[open] > summary{border-bottom:1px solid var(--line)}
 .disclose > div{padding:14px 2px 18px;font-size:var(--fs-4);line-height:1.6;color:var(--text)}

@@ -163,8 +163,7 @@
 
 /* ------------------------------------------------------------- the archive tables */
 .pro-table{margin:26px 0 0;max-width:var(--figure)}
-.pro-table summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:var(--fs-4);
-  max-width:var(--measure);margin:0 auto}
+.pro-table summary{max-width:var(--measure);margin:0 auto}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);margin-top:14px;
   max-width:var(--figure)}
 .dtable{border-collapse:collapse;width:100%;min-width:820px;font-size:var(--fs-3);
