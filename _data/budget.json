@@ -125,7 +125,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 479,
+   "words_total": 476,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -141,8 +141,8 @@
   },
   "location-quotient": {
    "screens": 14.5,
-   "words_shown": 2467,
-   "words_total": 4973,
+   "words_shown": 2462,
+   "words_total": 4968,
    "standfirst_words": 183,
    "type_sizes": 5,
    "text_colours": 4,
@@ -150,8 +150,8 @@
   },
   "occupations": {
    "screens": 16.3,
-   "words_shown": 2293,
-   "words_total": 7054,
+   "words_shown": 2290,
+   "words_total": 7051,
    "standfirst_words": 59,
    "type_sizes": 5,
    "text_colours": 4,
