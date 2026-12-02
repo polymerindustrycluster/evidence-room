@@ -65,9 +65,9 @@
    "method_closed": true
   },
   "churn": {
-   "screens": 16.9,
-   "words_shown": 3204,
-   "words_total": 6596,
+   "screens": 10.5,
+   "words_shown": 976,
+   "words_total": 5580,
    "standfirst_words": 23,
    "type_sizes": 5,
    "text_colours": 4,
@@ -167,9 +167,9 @@
    "method_closed": true
   },
   "peers": {
-   "screens": 11.3,
-   "words_shown": 1858,
-   "words_total": 5650,
+   "screens": 9,
+   "words_shown": 989,
+   "words_total": 5136,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,

@@ -228,7 +228,7 @@ footer .pv-status{margin:0 auto 18px}
    reads as raggedness a reader feels and cannot name. Now every line of prose, including
    the ones that live in chart chrome, stops where the lede stops. Only things that ARE
    figures — the svg, the table's data — run wide. */
-.src{margin:22px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure);
+.src{margin:22px auto 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure);
   line-height:1.55}
 /* A dated correction note moved below the headline (DECISIONS.md D3): set like a source
    line, but a correction is not chart apparatus, so tools/caveat.mjs does not count it. */
@@ -650,7 +650,7 @@ main > noscript > .pv-nojs{padding-block:14px}
 /* "MORE" (DESIGN.md, the fold rule): the rest of a chart's notes, closed until opened. The
    copy lane decides which sentence stays shown. Inline after the shown sentence; once open,
    its text takes the page's rail and measure like any other note. */
-details.pv-more{max-width:var(--measure)}
+details.pv-more,.closer .wrap > details.pv-more{max-width:var(--measure);margin-left:auto;margin-right:auto}
 details.pv-more > summary{display:inline;cursor:pointer;color:var(--teal);font-weight:700;
   text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 details.pv-more > summary::-webkit-details-marker{display:none}

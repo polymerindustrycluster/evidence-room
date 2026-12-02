@@ -175,16 +175,8 @@ function drawFlow() {
      number above a chart is a term of art the reader has to carry until the small grey
      type below finally translates it. */
   document.getElementById("flowsub").textContent = mob
-    ? `Hires above zero and separations below it in ${NAICS_NAME} (NAICS ${NAICS}), ` +
-      `${FP.words} counties summed, not seasonally adjusted, so the usual winter and ` +
-      `summer swing is still in them. Each bar is one calendar year, ${first.year} to ` +
-      `${last.year}; the pale last bar is three published quarters. Ends are plotted as ` +
-      `negative jobs. Across all of them the flow ledger comes to ${N(tNet)} more starts ` +
-      `than ends, too small to draw beside bars this size.`
-    : `Quarterly hires (above zero) and separations (below it, as negative jobs) in ` +
-      `${NAICS_NAME} (NAICS ${NAICS}), ${FP.words} counties summed, not seasonally ` +
-      `adjusted, so the usual winter and summer swing is still in them, ` +
-      `${D.meta.span[0]} to ${D.meta.span[1]}. The net line is the two bars added.`;
+    ? `Hires above zero, separations below. The pale last bar covers only three published quarters.`
+    : `Quarterly hires above zero, separations below. The net line adds the bars. The usual seasonal swing is still in the bars.`;
   document.getElementById("flow-t").textContent = mob
     ? `Hires and separations in plastics and rubber manufacturing across ${FP.words} ` +
       `counties, totalled by year, hires drawn up from zero and separations down as ` +
@@ -702,12 +694,7 @@ function countyVariant(W, H, mob) {
 function verdict() {
   const v = document.getElementById("verdict");
   if (!SEL) {
-    v.innerHTML = `<b>All ${FP.words} counties:</b> the lowest rate is
-      ${pc1(loCo.churn_rate)} in ${loCo.county} and the highest ${pc1(hiCo.churn_rate)} in
-      ${hiCo.county}, and ${outflowCo} of ${nCO} recorded more separations than hires over
-      the four quarters. So did the region as a whole, by ${N(Math.abs(last4Net))}; the
-      ${tNet >= 0 ? "+" : ""}${N(tNet)} in the headline is the ${Q.length}-quarter ledger, not
-      this one. Select a county to see its own numbers.`;
+    v.innerHTML = `<b>All ${FP.words} counties:</b> ${pc1(loCo.churn_rate)} in ${loCo.county} to ${pc1(hiCo.churn_rate)} in ${hiCo.county}. Separations exceeded hires in ${outflowCo} of ${nCO} counties, by ${N(Math.abs(last4Net))} regionwide over four quarters.`;
     return;
   }
   const c = CO.find(x => x.county === SEL);
@@ -992,11 +979,7 @@ function calc() {
      highest and least current of the page's three churn figures in front of a reader who
      was already holding three. */
   document.getElementById("calcout").innerHTML =
-    `At the most recent four quarters&rsquo; ${pc1(recent4)} a quarter, a ${N(hc)}-person
-     plant makes about <b>${N(perYrNow(hc))} replacement hires a year</b> and sees about
-     ${N(perYrNow(hc))} people leave. At the ${Q.length}-quarter average of ${pc1(meanChurn)},
-     about ${N(perYr(hc))}. Both are the cluster rate applied to one payroll, not a
-     forecast for any particular plant.`;
+    `At ${pc1(recent4)}, about <b>${N(perYrNow(hc))} replacement hires a year</b> and about ${N(perYrNow(hc))} departures. At the ${Q.length}-quarter average of ${pc1(meanChurn)}, about ${N(perYr(hc))} of each. Both estimates apply the region’s rate to your payroll.`;
 }
 document.getElementById("hc").addEventListener("input", calc);
 calc();
@@ -1068,14 +1051,8 @@ document.getElementById("flowtable").innerHTML = tableView("f",
    It is derived end to end: the example quarter is the widest gap between the two
    measures in the series, not a quarter somebody liked. */
 document.getElementById("flowreconcile").innerHTML =
-  `<b>Two measures, two questions.</b> Hires and separations are events counted through
-   the quarter. The jobs column is a headcount taken on one day at the start of it. The
-   Census publishes them as separate estimates, so they are not required to add up and
-   across this series they do not. <b>Net flow</b> answers how the ledger of starts
-   against ends came out. <b>The headcount</b> answers whether there are more jobs than
-   there were, and it is the one to quote when the question is growth. Differencing the
-   jobs column will not reproduce net flow, and in ${clashes.length} of the
-   ${pairs.length} quarter-to-quarter comparisons the two point opposite ways. The widest
+  `The Census counts hires and separations through the quarter and jobs at its start. These separate estimates point opposite ways in ${clashes.length} of the
+   ${pairs.length} quarter-to-quarter comparisons. The widest
    gap of all is ${label(clash.q)}, where the ledger ran
    ${N(Math.abs(clash.q.net))} jobs short while the headcount rose ${N(clash.d)} into the
    next quarter. Across the whole series the
@@ -1094,7 +1071,7 @@ document.getElementById("flowsrc").textContent =
   `${N(stockFall)} fewer jobs on the count, so the mismatch is not an end effect.`;
 /* The job-count link (W4) follows the first line under a chart that prints 17,725; after
    the standfirst it would push the first chart past its cold-open ceiling. */
-document.getElementById("flowsrc").insertAdjacentHTML("afterend", PV.differsLink());
+document.getElementById("flow-headcount").insertAdjacentHTML("afterend", PV.differsLink());
 /* The net-flow card's scope chip (W4). The hero row is static markup; this is the one card
    with room for the chip's line without moving the first chart. */
 PV.scopeChip(document.querySelector("#figs .figv:nth-child(3)"), "churn-net");
@@ -1104,8 +1081,8 @@ PV.scopeChip(document.querySelector("#figs .figv:nth-child(3)"), "churn-net");
    what a POINT is. That translation lands here because this is the page's first use of
    the unit; later sections use it bare. */
 document.getElementById("ratesub").textContent =
-  `Thin line: single quarters. Heavy line: the same share averaged over the four ` +
-  `quarters to date. One point is one job in every hundred. ` +
+  `Thin line: single quarters. Heavy line: four-` +
+  `quarter average. One point is one job in every hundred. ` +
   `${D.meta.span[0]} to ${D.meta.span[1]}.`;
 document.getElementById("ratetable").innerHTML = tableView("r",
   "Churn rate by quarter, and the same share averaged over a year",
@@ -1123,12 +1100,7 @@ document.getElementById("ratesrc").textContent =
    governs every number here and the revision exposure of the one claim most sensitive to
    it, and nothing else. */
 document.getElementById("revnote").innerHTML =
-  `<b>What this cannot tell you.</b> The Quarterly Workforce Indicators count jobs, so one
-   person holding two jobs appears twice, and a move between two plants inside the cluster
-   shows as one separation and one hire. They cannot separate a quit from a layoff. The
-   Census also revises the figures as later payroll records arrive, and this page shows
-   one download rather than updating itself, so the ${gapPts.toFixed(1)}-point rise is an
-   estimate. What a revision would have to reverse is the shape: the yearly average has
+  `The yearly average has
    sat above its 2012 level in ${aboveBase} of the ${nRoll} quarters it covers.`;
 
 document.getElementById("splittable").innerHTML = tableView("s",

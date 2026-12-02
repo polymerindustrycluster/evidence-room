@@ -1,8 +1,7 @@
 :root { --action: var(--teal); }
 body { background: var(--bg); color: var(--text); }
 .numbers { padding-top: 28px; }
-.numbers h1 { margin: 0; font-size: var(--fs-1); line-height: 1.1; }
-.numbers-intro { margin: 10px 0 20px; font-size: var(--fs-3); }
+.numbers h1 { margin: 0 0 20px; font-size: var(--fs-1); line-height: 1.1; }
 .numbers-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
 .numbers-table th, .numbers-table td { padding: 8px 14px 8px 0; vertical-align: top; }
 .numbers-table th { text-align: left; }
