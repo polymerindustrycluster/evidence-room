@@ -184,7 +184,8 @@ def nojs_byline_html(page: str, spec: dict, corr: dict, title: str, url: str) ->
 def story_groups() -> dict:
     groups = _load("index", "story-order.json")
     slugs = [a for stories in groups.values() for a in stories]
-    want = {a for a in os.listdir(WEB) if not a.startswith(("_", ".")) and a != "index"
+    want = {a for a in os.listdir(WEB) if not a.startswith(("_", "."))
+            and a not in {"index", "dist", "tools", "node_modules", "shots"}
             and a not in masthead.UNCARDED and not Path(WEB, a, ".unlisted").exists()
             and Path(WEB, a, "index.html").is_file()}
     if len(slugs) != len(set(slugs)) or set(slugs) != want:
@@ -293,7 +294,7 @@ def story_regions(groups: dict, captures: dict) -> tuple[str, str, str]:
         name = html.escape(group)
         cards.append(f'<section class="hub-group"><h2>{name}</h2><div class="cards">')
         rows.append(f'<tbody role="rowgroup"><tr class="numbers-group" role="row">'
-                    f'<th scope="rowgroup" colspan="4" role="rowheader">{name}</th></tr>')
+                    f'<td colspan="4" role="rowheader"><h2>{name}</h2></td></tr>')
         for slug, geo in stories.items():
             card, row, opening = story_html(slug, geo, captures[slug])
             lead = opening or lead
