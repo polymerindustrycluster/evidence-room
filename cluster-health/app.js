@@ -612,8 +612,7 @@ const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
       `completions are three named universities, and the openings ` +
       `estimate printed beside them is a state projection for an eighteen-county region; ` +
       `they are shown side by side and never divided into one another. ` +
-      `Corrected 4 October 2026: this note said the wider definition adds those four ` +
-      `counties and stopped there. It now names the two it leaves out.`;
+      `It now names the two counties the wider definition leaves out.`;
     h.parentNode.appendChild(p);
   }
 }

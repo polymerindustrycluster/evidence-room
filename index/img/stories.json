@@ -40,7 +40,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "bb05fdd2c3e52c31806c4c865a4fa353107eee3a8b13383ba45e7de68d33fdf1",
+    "inputs": "6562c978ac44b451e574d90e3644d543a759f3973b353c59ac977815d416606d",
     "image": "73df6a8ff4421eeed1e2b3113afbb20272ef3a5792705f79cd2838290788c8c6",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
