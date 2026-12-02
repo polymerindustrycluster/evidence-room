@@ -80,13 +80,13 @@
     }
   },
   "occupations": {
-    "inputs": "f7ba1df68131d8eb43e45d02ebd4dfa2e6849be4071c2abdfb6d1d6e93c05f82",
-    "image": "1ee81a4ed10fb9507863b41b5871ea86d1ec1902cedb3ec0edbf705be18734c3",
+    "inputs": "16e42244a801842bc5af648c712b03745e6041c7b8b27300b101013a16482614",
+    "image": "b275f49380ae491727b73f4857be1bfc848238984954a135655c5cab193f4153",
     "alt": "The fourteen largest occupations in plastics and rubber manufacturing by share of the industry’s national employment. The largest, molding-machine setters, holds more of the industry than every engineer and scientist occupation combined.",
     "figure": {
-      "value": "10.9%",
-      "label": "of the industry’s jobs",
-      "claim": "occ-hero-figures"
+      "value": "58.7%",
+      "label": "jobs in production occupations",
+      "claim": "occ-fourteen-share"
     }
   },
   "funding-map": {
@@ -110,8 +110,8 @@
     }
   },
   "chain": {
-    "inputs": "26fedcadce3f6167df97570ea6fa0430ba4d3ae3b5c41c868b56ed720f47396c",
-    "image": "a73c889072b1314ba2443873729f210f8adfdddc52a2698a6abaa6258d9a86e8",
+    "inputs": "c0c2d65f3e006aa43d7783aa7dff05b71388605e6dac80cc98b4af0dafc1e5d9",
+    "image": "e17c6801bcc4d18b1b3d2628206d3438235cbcd0df2a8350c1530560fe8eefff",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -170,7 +170,7 @@
     }
   },
   "revisions": {
-    "inputs": "00fbf97f69d5091fac38f0e996171b19048fc0fef85c91c99120c3607ea91f6a",
+    "inputs": "200e9001a1608cf8e47fd4ff5dbe89b84c1b881e7562317211863c6ae69a8777",
     "image": "00cd36c09bae2903a0e31ded8e2e2651d7e0168793d2c64c5120d93241f030f1",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {

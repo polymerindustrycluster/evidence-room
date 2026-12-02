@@ -56,10 +56,10 @@
    "method_closed": true
   },
   "chain": {
-   "screens": 25.8,
-   "words_shown": 3115,
-   "words_total": 4266,
-   "standfirst_words": 58,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 4074,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -125,7 +125,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 478,
+   "words_total": 475,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -142,17 +142,17 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3716,
+   "words_total": 3711,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "occupations": {
-   "screens": 16.3,
-   "words_shown": 2293,
-   "words_total": 7054,
-   "standfirst_words": 59,
+   "screens": 12.2,
+   "words_shown": 900,
+   "words_total": 6016,
+   "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true

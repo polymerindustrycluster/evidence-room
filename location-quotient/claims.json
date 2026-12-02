@@ -63,7 +63,7 @@
         {"figure": "5.96× its share", "noun": "of the country’s"},
         {"figure": "That 5.96× is summed", "noun": "across the seven counties"}
       ],
-      "scope": {"industry": "NAICS 3255", "place": "7 disclosed PIC-12 counties", "period": "2025", "source": "BLS QCEW"}
+      "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025", "source": "BLS QCEW"}
     },
     {
       "id": "lq-paint-leads-every-year",
@@ -91,7 +91,7 @@
       "counts": [
         {"figure": "2.44× of rubber products", "noun": "more than double the"}
       ],
-      "scope": {"industry": "NAICS 3262", "place": "disclosed PIC-12 counties", "period": "2025", "source": "BLS QCEW"}
+      "scope": {"industry": "NAICS 3262", "place": "PIC-12", "period": "2025", "source": "BLS QCEW"}
     },
     {
       "id": "lq-paint-beats-rubber",
