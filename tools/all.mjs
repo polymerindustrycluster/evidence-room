@@ -80,7 +80,7 @@ const GATES = [
   ["provenance",  "node",   ["tools/provenance.mjs"],        "the registry matches the page, not only the reverse"],
   ["verify",      "node",   ["tools/verify.mjs"],            "structure, titles, page-level overflow, hero text contrast"],
   ["columns",     "node",   ["tools/columns.mjs"],           "one text rail"],
-  ["centres",     "node",   ["tools/centres.mjs", "."],      "block centring across widths"],
+  ["centres",     "node",   ["tools/centres.mjs", "."],      "story blocks share the masthead edge"],
   ["disclosure",  "node",   ["tools/disclosure.mjs"],        "every page says an AI wrote it, in one wording"],
   ["breaksif",    "node",   ["tools/breaksif.mjs"],          "every listed story says what would prove its headline wrong"],
   ["style",       "node",   ["tools/style.mjs"],             "house style law in rendered prose"],

@@ -446,16 +446,26 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
    container's rule color shows through as a gray slab beside the last real card. */
 .pv-filler{background:#fff;pointer-events:none}
 
-/* ONE AXIS. Every block in a band — prose at the measure, charts at the figure, small
-   series at the narrow figure — is centred on the same vertical line, so a narrower block
-   is narrower symmetrically rather than shorter on the right. This is what makes an
-   editorial page read as composed: nothing is left-justified against a rail, and a
-   reader's eye finds one centre no matter which width a block chose. A left-rail layout
-   with three widths reads as ragged the moment two blocks of different width stack; a
-   centred one does not, because the asymmetry is gone. Tested both ways 2026-08-18. */
+/* On phones and the standalone reference indexes, blocks share a centre. */
 .band .wrap > *,.hero .wrap > *,.closer .wrap > *,.pv-method .wrap > *,
 .pv-method-grid > *{margin-left:auto;margin-right:auto}
 .pv-method-grid{margin-left:auto;margin-right:auto}
+
+@media (min-width:761px){
+  body:has(footer.foot){
+    --measure:678px;
+    --figure:min(980px, calc(100vw - 64px));
+    --figure-narrow:var(--measure);
+  }
+  body:has(footer.foot) .wrap{
+    width:var(--measure);max-width:calc(100% - 64px);padding-inline:0;
+    margin-inline:max(32px, calc((100% - 980px) / 2)) 0;
+  }
+  body:has(footer.foot) :is(main,footer,.hero) .wrap > *{margin-inline:0}
+  body:has(footer.foot) .wrap > .chart:not(.narrow){width:var(--figure)}
+  body:has(footer.foot) .hero .hero-viz{width:100%;margin-inline:0;padding-inline:0}
+  .hero-viz > p,.hero-viz .pv-table > summary{padding-inline:18px}
+}
 
 /* ------------------------------------------------------- FIGURE CHROME, PROMOTED
  * Every chart carries its own claim-title plus a how-to-read line, so the H2 does

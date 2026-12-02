@@ -246,11 +246,23 @@ const CASES = [
    inject: s => s.replace("</head>", "<style></style></head>")
                  .replace("<body>", "<body><p>The gap widened by -14% this year.</p>")},
 
+  {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
+   defect: "a narrow lede centred by its own auto margins",
+   inject: s => s.replace("</head>", "<style>.band .lede{width:488px;margin-inline:auto!important}</style></head>")},
+
+  {gate: "columns", page: "wages", args: ["wages"], expect: /div.legend: .*width 980/,
+   defect: "a legend at chart width",
+   inject: s => s.replace("</head>", "<style>.band .legend{width:980px;max-width:none}</style></head>")},
+
+  {gate: "measure", page: "wages", args: ["wages"], expect: /plant box at 488px/,
+   defect: "a plant box narrowed to 488 pixels inside the text column",
+   inject: s => s.replace("</head>", "<style>.pv-plant{width:488px}</style></head>")},
+
   {gate: "measure", page: "federal-money", args: ["federal-money"],
    defect: "measure-width prose on the wrong rail: table-drawer notes sat 678px wide at " +
            "the figure rail while every neighbour centred on the text rail (shipped on " +
            "five pages until 2026-09-01; a reader saw it before any gate)",
-   inject: s => s.replace("</head>", "<style>.tnote{margin-left:0 !important;" +
+   inject: s => s.replace("</head>", "<style>.tnote{margin-left:40px !important;" +
      "margin-right:auto !important}</style></head>")},
 
   {gate: "measure", page: "churn", args: ["churn"],

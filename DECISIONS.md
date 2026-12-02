@@ -298,3 +298,9 @@ accessibility fixes, trust features, reader-comprehension work and owner decisio
 This replaces the 4 October 2026 placement in “Corrections move below the headline finding.”
 Each story puts its dated notes first in the footer. Each note keeps its opening sentence in
 view and its “What changed” fold with it. The summary line and the corrections log keep their roles.
+
+## 2 December 2026 — One left edge on story pages (owner's ruling)
+
+This replaces the centred-chart rule in “A story page.” Above the phone breakpoint the
+masthead, text, chart and footer start at one edge. The wrap sets the text width at 678 px.
+Only a chart may extend to the right, up to 980 px. Narrow charts use the text width.

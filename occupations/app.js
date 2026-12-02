@@ -852,10 +852,8 @@ const LATE = progYears.filter(y => +y > 2020);
 const earlyMean = EARLY.reduce((s, y) => s + polyByYear[y], 0) / EARLY.length;
 const halfEarly = earlyMean / 2;
 
-function drawTrend() { MOBILE.matches ? drawTrendAt(375, true) : drawTrendAt(780, false); }
+function drawTrend() { MOBILE.matches ? drawTrendAt(375, true) : drawTrendAt(678, false); }
 
-/* Width 780 and not wider: `.chart.narrow` renders at 720 CSS px, so a bigger viewBox
-   scales the 13.6-unit labels below the 12px legibility floor (tools/textsize.mjs). */
 function drawTrendAt(W, phone) {
   const m = phone ? {t: 74, r: 118, b: 58, l: 34} : {t: 58, r: 178, b: 58, l: 50};
   const H = phone ? 340 : 350;

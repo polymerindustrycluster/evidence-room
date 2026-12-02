@@ -76,6 +76,8 @@ const html = `<title>${title}</title>
   </div>
 </section>
 
+<footer class="foot"><div class="wrap"><div id="footcorr" class="foot-note"></div></div></footer>
+
 <script src="../_shared/picviz.js"></script>
 <script src="app.js"></script>
 `;
