@@ -50,8 +50,8 @@
     }
   },
   "location-quotient": {
-    "inputs": "aeb2e85158597d026a6f16687d07a68df81454735194646c4b78ae36d8bb0817",
-    "image": "b52250054d733cdbc0e9f98b237e9ce3d629c5fb56ebce790258ada15f4d66a8",
+    "inputs": "0e029316d5145e6cb1a099d226b808f5e1005c44c8438ab42e9086dfe95e6d3d",
+    "image": "9b2a769d766a586c7f1971f7987b53e75cb2b3b08b24bec495c1e7b7e10c3899",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
       "value": "5.96×",
@@ -180,8 +180,8 @@
     }
   },
   "sources": {
-    "inputs": "9f8e600c54c5d4bd5d8227d30d52927ffc8a6fbd2b37fbadbb386320a94c56e5",
-    "image": "f3272a872569604da5c77ae81112ad9e2710135c36ce470ef4da01bdbee86256",
+    "inputs": "4b9a0f578fb99ae2975fe208ca7468bcc147ed04110fc7531479b494573892bd",
+    "image": "ffc4faf30d1c05974cf549cc5fbab7ef70015f98685343ce178696803e5f5b99",
     "alt": "Every concentration reading this site publishes for 2025, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
       "value": "31",

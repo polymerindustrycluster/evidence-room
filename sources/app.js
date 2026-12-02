@@ -113,7 +113,7 @@ const measure = (svg, s, a) => {
 function drawStrip() {
   const host = document.getElementById("lqstrip");
   if (!host) return;
-  const W = Math.round(host.parentElement.getBoundingClientRect().width);
+  const W = Math.round(host.getBoundingClientRect().width);  // its own box: the panel around it is padded
   if (!W) return;
   const {svg} = chart("lqstrip", {W, H: 10});
 
