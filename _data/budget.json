@@ -70,7 +70,7 @@
   "atlas": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 5921,
+   "words_total": 5976,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -197,9 +197,9 @@
    "method_closed": true
   },
   "programs": {
-   "screens": 12.2,
-   "words_shown": 1262,
-   "words_total": 4439,
+   "screens": 12.3,
+   "words_shown": 1287,
+   "words_total": 4475,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -560,6 +560,34 @@
    "measure": "words_total",
    "from": 4552,
    "to": 4561,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "atlas",
+   "measure": "words_total",
+   "from": 5921,
+   "to": 5976,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "programs",
+   "measure": "words_total",
+   "from": 4439,
+   "to": 4475,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "programs",
+   "measure": "words_shown",
+   "from": 1262,
+   "to": 1287,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "programs",
+   "measure": "screens",
+   "from": 12.2,
+   "to": 12.3,
    "decision": "2026-12-03"
   }
  ]

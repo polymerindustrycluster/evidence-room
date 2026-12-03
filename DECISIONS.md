@@ -390,3 +390,12 @@ John chose “Name the exception.” The method statement says that Chain uses t
 | timeline | 5155 | 5163 |
 | value-per-worker | 1418 | 1426 |
 | wages | 4552 | 4561 |
+
+The Open Data Commons Attribution License requires credit for the Urban Institute portal sources. Atlas and Programs show that credit in the existing attribution block. Each page prints the shared IPEDS completions credit once. The measured ceilings for this required text are below.
+
+| Page | Measure | Previous ceiling | New ceiling |
+|---|---|---:|---:|
+| atlas | words_total | 5921 | 5976 |
+| programs | words_total | 4439 | 4475 |
+| programs | words_shown | 1262 | 1287 |
+| programs | screens | 12.2 | 12.3 |

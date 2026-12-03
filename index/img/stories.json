@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "124411eb496909a35b6185083639b97256d7d516fbaced592862211947df44b4",
+    "inputs": "5e7827896fdf6a2538348f016139ec74853237508d0fa3488b8cf38572c5917b",
     "image": "aa17dd9fc320963607f6496223e47da8115a922ad521abcbcff62f2ef0afc5f6",
     "alt": "Plastics and rubber products employment by state, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
@@ -10,7 +10,7 @@
     }
   },
   "laborshed": {
-    "inputs": "dbc64f27ae95e586cd52672970ce4ed872b1269b7368cb70342c3863c5655f29",
+    "inputs": "35c49ac8183e57f4c0dd7f481e46fd0ff8b67ae60e911bc89a8cd282c9ff9e87",
     "image": "0377fbbbe39d13ab00ac5d0d5a9174d9937f0a9ca175b54b13edbac92892f65c",
     "alt": "Twelve by twelve matrix of jobs by work county and home county. No county fills 70 percent of the work inside it from its own residents, and four fill under half. Whether that is low is what the benchmark below settles.",
     "figure": {
@@ -20,7 +20,7 @@
     }
   },
   "wages": {
-    "inputs": "ba58461951700657fca3988c8ef4661cde32a211a9ee8df33a8d423c02880685",
+    "inputs": "54a436dbc33ea37139aedd30fdf392aa335000c11433bc04ccf9c015b117a38a",
     "image": "e1378d3ffa2e203743dee327d4cb165bd277bafa022bbc50614a682c8b1fc21b",
     "alt": "County average pay ratios. One times means the same pay as manufacturing outside both industries. Both exceed it in Ashtabula, Geauga and Portage.",
     "figure": {
@@ -30,7 +30,7 @@
     }
   },
   "federal-money": {
-    "inputs": "478eae884bd1d59256e34e4102896e786a90bf52e86312081ecbf166a6d78d3e",
+    "inputs": "e674a85ac6c65e1d6abc71f35f874098df63fcd3bc265246efe3ca0f117413e6",
     "image": "c32d306504e5cabee784f9864bddf1976dc3f6d82470c762d3177ab0d29f2172",
     "alt": "Federal chemical, plastics and rubber manufacturing obligations by fiscal year in 2025 dollars, with the EDA Tech Hub award drawn as a horizontal line across the bars and a dashed line at the $41.4 million average of the seven finished years, FY2019 to FY2025. Two years, 2019 and 2021, exceed the award. FY2019 reaches $59.9 million and FY2021 $55.7 million.",
     "figure": {
@@ -40,7 +40,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "87bc44904a60d40be0d8b1455e28d34faeac949581b3350fa630199e9a6376a2",
+    "inputs": "2b4cb3b941e3fad6bfb672969081b49149cb420104abec96cd2284d32bfc9985",
     "image": "73df6a8ff4421eeed1e2b3113afbb20272ef3a5792705f79cd2838290788c8c6",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
@@ -50,7 +50,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "2b23d448e92d5e7a497bd63f1078ab50fca9d42d84e65b643d54fda6369d44ee",
+    "inputs": "2e27ad4d46937ca14931e094ffc4cac7721dbb528bdc033531c0a4bbba95d8f9",
     "image": "5e37c2d6dfca657d4be0e15cd1fb67f7dc128c94dad1019fcbd51e2337843be4",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
@@ -60,7 +60,7 @@
     }
   },
   "forty-billion": {
-    "inputs": "0dbd760854c364c5492edc7c43e011fb0f5c373813fee3c6334679d5025d685a",
+    "inputs": "d617ddbf8f263d6d4abe18dbfabfd9c54a0ea17b09c761e1d3063a980de5c41f",
     "image": "eaafd3e46078403e2b6166b36e9cf025df9e4ad20c5a81c775a7a820cdf895e6",
     "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Undated · Claimed GDP · $40+B. 2017 · GDP, products · $6.03B. 2012 · Manufacturing value added · $10.29B. Products, resins, synthetic rubber and custom compounding. 2016 · Manufacturing value added · $11.911B. Products, broader resins and synthetics. 2020 · Separate revenue estimate · $42.3B",
     "figure": {
@@ -70,7 +70,7 @@
     }
   },
   "value-per-worker": {
-    "inputs": "d7d32cf6def2766400ca5529ea49fefbff9a1633d16c93c6b2ce97ae7a618c90",
+    "inputs": "a00de76db7fd665ac83bb9f2728aaa6e4ae2d837617310da338614de47dad086",
     "image": "6081a081944b9603ebed8bceee1312f672bbae3e2be67b99e942475f916c0dbd",
     "alt": "Ohio trails the national benchmark for its industry mix in both 2017 and 2022.",
     "figure": {
@@ -80,7 +80,7 @@
     }
   },
   "patents": {
-    "inputs": "200c0f94f0891c0db520a645e8f0db4331d0fb193dffe4ee072b00172f946bb1",
+    "inputs": "5298f04f4e44d2643c222769c4726a2e393133dc07a07e7a0fb153571da67e74",
     "image": "53af305aa5165b6f79cc05e6633b16eb18ebc5ad43055af37f20a2a0513353ce",
     "alt": "Four indexed lines, 2015 equals 100 through 2023: American patenting in all technology classes ends at 98 and Ohio’s at 88, while American polymer filings end at 78 and Ohio’s at 75. The two polymer lines fall together, far below the two all-technology lines.",
     "figure": {
@@ -90,7 +90,7 @@
     }
   },
   "churn": {
-    "inputs": "623d3892faf84bb4be3c6ea5ba2dcf02293e2bead4750f871c59c37c6b67b5fc",
+    "inputs": "f72f28ba79d2ee44b24149441ecb4934733fbff296a1fb7ea5f1c5e8fb66d62c",
     "image": "b41003c7bf3388cd135d5d583e0cf825756a18cf2e0a5b7d163d56ab128074b3",
     "alt": "Average quarterly turnover and the separation-minus-hire gap, 2024 Q4–2025 Q3. On the left, the share of jobs starting or ending each quarter: Indiana, Texas and Ohio above this region, Pennsylvania, Illinois and California below it. On the right, the amount by which the separation rate exceeds the hire rate: positive for all seven, widest in California and second-widest in this region.",
     "figure": {
@@ -100,7 +100,7 @@
     }
   },
   "occupations": {
-    "inputs": "c72ce0fabc3e79cf3f833daeaa5039335dd3c5b123e7e0b9ff38a94b856672ef",
+    "inputs": "8ebe47ebd9f5db2e5885c17ea7600b45262a4d23d312beab4f26a1676df7042c",
     "image": "b275f49380ae491727b73f4857be1bfc848238984954a135655c5cab193f4153",
     "alt": "The fourteen largest occupations in plastics and rubber manufacturing by share of the industry’s national employment. The largest, molding-machine setters, holds more of the industry than every engineer and scientist occupation combined.",
     "figure": {
@@ -110,7 +110,7 @@
     }
   },
   "defense-awards": {
-    "inputs": "7e48476830ba4f3af7af4ebbef814b82d4488b5a96e6fc11e8a6ccd569d09348",
+    "inputs": "007c88b1e5ffb4e7275f3d84551660f6e6ce8284fd0877aa9eb839e6181eb1b5",
     "image": "6c5dbed58b9c9f0293012e3b05ddcc17b1b68888ab01756e9b91701454ce73a2",
     "alt": "Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
@@ -120,7 +120,7 @@
     }
   },
   "funding-map": {
-    "inputs": "e988acfd4f36b9ff9709b7be61b890249fdbe4244db6dfa0333becc96aaef459",
+    "inputs": "45da3b2870cc4a1edea99454ce0e141e8b07cd07b52ca49b515afdbe5b38d8a4",
     "image": "71b7c3f32ae1ead619d69eb47db45d6cf9808af6a00b58ae8749571d04c3a315",
     "alt": "Every organization named so far as receiving this money, one row each, ordered by size. Nine of the twenty-one clear a million dollars and hold ninety-six percent of the $79.2 million named; twelve get under a million each, $2.9 million between them. The longest single row is the polymer pilot facility at $18.5 million.",
     "figure": {
@@ -130,7 +130,7 @@
     }
   },
   "realwage": {
-    "inputs": "f40eccba1dd967ec7929eafa2587b22d57aa08a264486a89db5ba0346eacc4bb",
+    "inputs": "3243136879923bcf46cff1806ffec0d01502196afbcf1c0820901d91a49bcc95",
     "image": "011ab49df52bb2281dbc347a8d2cfa804f4fffac46cbb2950fbaef8c6a0066f3",
     "alt": "Each of 29 matched metros drawn twice, by average weekly wage and its purchasing power. Akron ranks 13th and 8th, above both medians.",
     "figure": {
@@ -140,7 +140,7 @@
     }
   },
   "freight": {
-    "inputs": "a9ade189081e76e632be01d7ce36862cf302ca74ee16b55818ea4ffa5065d2b0",
+    "inputs": "00e47e007f9c79184c72330711cbac10c92466ec2ae7190b1345a60d4015e770",
     "image": "2cb784436db5019ae109222ca4bccf15874ffdad19a00e7287d31cc3b7cd2a58",
     "alt": "The entire range for plastics and rubber shipped from the zone lies above the range for shipments to it.",
     "figure": {
@@ -150,7 +150,7 @@
     }
   },
   "chain": {
-    "inputs": "c5e1586f6c13f90a882885bb057cf60cc9070908258f8c030d851b09ab23eb3c",
+    "inputs": "67868521b21e884f94109500cf683d16e475203b4245fdfc6ba722053d8c9e63",
     "image": "1d8a5558a49a06dbad2816eca0af76822e1cf6802cc49ae442cf3cede27f794b",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
@@ -160,7 +160,7 @@
     }
   },
   "programs": {
-    "inputs": "082ae7aaab298e33aa87e3128940bd8742f068801303c9bb2b30281766445374",
+    "inputs": "e32dc289d241997b7ccd2d4b0ff2c4bd42e07efd323288a30f1d5a01ebaad5c3",
     "image": "7ca82efa15717045f8b3c61592611ba9eb1785b1301f6c27c7927d78f258b18e",
     "alt": "Among programs with more than ten recorded lifetime completions, 27 percent of polymer technician programs reported a completion in 2023, compared with 48 percent of polymer degree programs and 48 percent of the six peer trades.",
     "figure": {
@@ -170,7 +170,7 @@
     }
   },
   "reach": {
-    "inputs": "9b3f06e925baf4e0f61514dcaa175e6f6047be070d62354764edc7f124d62357",
+    "inputs": "20b11e9caca732a37656341bde1d1e8929637c199ce78cc37c537d94d09edaa2",
     "image": "d755ff253833b718e81d0a5f844846d65a676d13650409d40c3bae0529bd91ba",
     "alt": "All 1,448 works drawn as one bar split three ways: 985 with a corresponding author here, 237 with one elsewhere, 226 naming no corresponding author.",
     "figure": {
@@ -180,7 +180,7 @@
     }
   },
   "collaboration": {
-    "inputs": "0d2961f23e7b70f8d3eb22e1d0ef924dcf84b96c08f39616c6c1f621c76a3ac1",
+    "inputs": "fa5f03487c8e406be5f7549756b67f09a763b8bf029007e88bc3f92226992e5b",
     "image": "333b3613016950f99b919538d379d811cda884698d3cdc49498b1872b19c8fd1",
     "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
     "figure": {
@@ -190,7 +190,7 @@
     }
   },
   "atlas": {
-    "inputs": "b880c6c13083513d0940fd1a2fc91de113cad0ff19ec17cc5d5c72ddd161c3b4",
+    "inputs": "23d463bf6b8fe2c7116d50dda34316d81b41f36ef9891a98a702d118e84cae41",
     "image": "652bc4c0d1aaf803235872849f11128458ee79e082cf4f7260bbcd063b847483",
     "alt": "Every institution record drawn as one tick, placed by the size of its lifetime polymer record. Most are small and recorded no polymer-coded award in 2023; three records, at Lowell, Big Rapids and Akron, are far larger than everything else.",
     "figure": {
@@ -200,7 +200,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "e6ac963a6648fff599f27a831a0882c229a6bd7a3a234122dd063989d09cadc1",
+    "inputs": "ee7fdf9d837123e9e00b3460c6eabd99ed500a8786d22827db2b4c7984b1a79b",
     "image": "9742cacf75a8af8c233e6eba45df3afb5414fa68c9a4bd0708d5a4e6ac3e744e",
     "alt": "Three prices along the polymer chain, each against its own January 2019 cost set to 100, drawn from its highest month to its latest, July 2026. By then natural gas had come all the way back and cost less than it did in 2019, resin had come part of the way, and finished polymer products had not come back at all.",
     "figure": {
@@ -210,7 +210,7 @@
     }
   },
   "revisions": {
-    "inputs": "789a6768ce4144dbd83dc7f92da580669348bb3acb448cf96d2a4d8bb0093482",
+    "inputs": "13567bf63c80b2a6708ee524ebaf37f0f87590baebfe9db118bf4ef459aa6938",
     "image": "00cd36c09bae2903a0e31ded8e2e2651d7e0168793d2c64c5120d93241f030f1",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {
@@ -220,7 +220,7 @@
     }
   },
   "sources": {
-    "inputs": "9f1f2406a14dcba410115e5802a8050047963faf9ec8b0f4c8a2d60b9daa44b8",
+    "inputs": "4a99fc02604a3cc87f6a55f41c7e5cf0bc1e1bcc62b8faa212f0b26d97f6ac08",
     "image": "6e50f2ba3ed15af98dd924306b6652311620b8ff438bfad1936c8dc93904ae73",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
@@ -230,7 +230,7 @@
     }
   },
   "timeline": {
-    "inputs": "11cbc79f1b291d538785af11a6eb48199398147491e1dd7066594435fbb1af16",
+    "inputs": "6c6be539b08457f584bb13359b4e656390ce5120d982289fed630d35457c68d4",
     "image": "610f7bf55d94a47d7765351443fc287bbbaab39336f6dc6bd2ed7acfdb79a92f",
     "alt": "Two rows of 31 documented heritage events dated 1898 to 2012, running earlier to later across five era columns that are each the same width however many years the era ran, so distance across is not years: 1898–1919, 1920–1945, 1946–1969, 1970–1999, 2000–2012, followed by a sixth column, 2013–2023, in which no new documented row is dated. Two earlier rows are recorded as running on into that column, the later of them to 2016, and each is drawn there as a bar. Top row: what changed the region’s capacity. Bottom row: research contributions with regional connections. Named labels mark Goodyear 1898, PVC 1926, the Case polymer department 1963, the ALCOM center 1991 and the last dated row in 2012. After 2016 no documented row is dated or still running until the 2023 designation. That is a silence in the documented rows, not in the register: 1 row it labels claimed falls inside that window and is withheld here, and 29 rows in its other collections are outside this view altogether. The same rows are in the table below.",
     "figure": {
