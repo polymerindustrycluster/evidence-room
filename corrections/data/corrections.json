@@ -5,10 +5,171 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 94
+  "n_entries": 99
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-03-13",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Timeline event count, *accountability, sources, timeline*",
+   "label": "",
+   "title_html": "Timeline event count, <em>accountability, sources, timeline</em>",
+   "pages": [
+    "accountability",
+    "sources",
+    "timeline"
+   ],
+   "html": "<p>The source note counted 104 public events. The timeline file holds 103, including the same 18 forward milestones.</p>",
+   "flags": {
+    "accountability": {},
+    "sources": {},
+    "timeline": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-12",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Disclosed county wage groups, *accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages*",
+   "label": "",
+   "title_html": "Disclosed county wage groups, <em>accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages</em>",
+   "pages": [
+    "accountability",
+    "cluster-health",
+    "location-quotient",
+    "occupations",
+    "peers",
+    "realwage",
+    "scorecard",
+    "sources",
+    "wages"
+   ],
+   "html": "<p>The source note called the wage comparison complete. It uses 23 of 24 possible county and industry-group rows. Trumbull lacks a disclosed chemical-manufacturing row.</p>",
+   "flags": {
+    "accountability": {},
+    "cluster-health": {},
+    "location-quotient": {},
+    "occupations": {},
+    "peers": {},
+    "realwage": {},
+    "scorecard": {},
+    "sources": {},
+    "wages": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-11",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Records and error reports",
+   "label": "",
+   "title_html": "Records and error reports",
+   "pages": [
+    "accountability",
+    "atlas",
+    "chain",
+    "churn",
+    "cluster-health",
+    "collaboration",
+    "cost-scissors",
+    "defense-awards",
+    "federal-money",
+    "forty-billion",
+    "freight",
+    "funding-map",
+    "laborshed",
+    "location-quotient",
+    "occupations",
+    "patents",
+    "peers",
+    "programs",
+    "reach",
+    "realwage",
+    "revisions",
+    "scorecard",
+    "sources",
+    "timeline",
+    "unanswered",
+    "value-per-worker",
+    "wages"
+   ],
+   "html": "<p>The shared method statement attributed its descriptions of people and organisations to public records alone. Some descriptions come from held records. The statement also directed readers above it to report an error. The email and issue links appear below it.</p><p>Affected pages: <em>accountability, atlas, chain, churn, cluster-health, collaboration, corrections, cost-scissors, defense-awards, federal-money, forty-billion, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages</em>.</p>",
+   "flags": {
+    "accountability": {},
+    "atlas": {},
+    "chain": {},
+    "churn": {},
+    "cluster-health": {},
+    "collaboration": {},
+    "cost-scissors": {},
+    "defense-awards": {},
+    "federal-money": {},
+    "forty-billion": {},
+    "freight": {},
+    "funding-map": {},
+    "laborshed": {},
+    "location-quotient": {},
+    "occupations": {},
+    "patents": {},
+    "peers": {},
+    "programs": {},
+    "reach": {},
+    "realwage": {},
+    "revisions": {},
+    "scorecard": {},
+    "sources": {},
+    "timeline": {},
+    "unanswered": {},
+    "value-per-worker": {},
+    "wages": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-10",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Scripts that read local records, *atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources*",
+   "label": "",
+   "title_html": "Scripts that read local records, <em>atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources</em>",
+   "pages": [
+    "atlas",
+    "chain",
+    "cluster-health",
+    "cost-scissors",
+    "federal-money",
+    "programs",
+    "sources"
+   ],
+   "html": "<p>Script credits said that the local repair for the county business counts and company register fetched its inputs. The credits for the program census and earnings extracts made the same error. Two lists of scripts credited local transformations as fetches alongside the scripts that make the requests. Each script now carries its own role.</p>",
+   "flags": {
+    "atlas": {},
+    "chain": {},
+    "cluster-health": {},
+    "cost-scissors": {},
+    "federal-money": {},
+    "programs": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-9",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Figures and instructions in the replication guide, *sources*",
+   "label": "",
+   "title_html": "Figures and instructions in the replication guide, <em>sources</em>",
+   "pages": [
+    "sources",
+    "laborshed"
+   ],
+   "html": "<p>The disclosed job counts differ by 9,497. The guide called all 15,759 chemical-manufacturing jobs outside its register, including 6,262 in its two selected chemical subcodes. The comparison uses disclosed rows. The 51 plotted concentration cells come from the county pay table. The 22.7 reading is the highest in that set. The 1.41% revision compares first and last values. One page lists two rebuild scripts in another checkout. Three portal entries lacked their licence fields. The funding schedule rounds its first tranche. The guide now identifies the two files and the step used in its concentration calculation, the classification section that shows duplicate jobs, the geographic fields in the labour-shed files, the examples that use counties and years, the state files needed, and the inputs a reader can substitute. It distinguishes contract purchase codes from recipient industries and research grants. A reviewer found the bad aggregation filter while its check passed. The program-code error occurred on an unpublished page. The byline dates the newest input. The register includes documentary sources, and its access rule recognises API hostnames as well as paths.</p>",
+   "flags": {
+    "sources": {},
+    "laborshed": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-03-8",
    "date": "2026-12-03",

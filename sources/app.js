@@ -147,8 +147,8 @@ function drawStrip() {
   const three = (D.readings || []).filter(r => String(r.naics).length === 3);
   const four = (D.readings || []).filter(r => String(r.naics).length === 4);
   const above = rs => rs.filter(r => r.lq > 1).length;
-  const headL = wrap(`${Word(L.n_above_one)} of the ${word(L.n_readings)} concentration ` +
-    `readings on this site sit above 1.0.`, HEAD, w);
+  const headL = wrap(`${Word(L.n_above_one)} of the ${word(L.n_readings)} county ` +
+    `readings in the pay table sit above 1.0.`, HEAD, w);
   const subL = wrap("Each dot is one industry in one county in 2025. The scale is " +
     "logarithmic, because the readings span a factor of 250. These are published cells, " +
     `not independent readings: ${three.length} are three-digit groups and ${four.length} ` +
@@ -524,7 +524,7 @@ function drawRegistry() {
       ${filters ? `<details><summary>Selections and source notes
         (${s.filters.length})</summary><dl>${filters}</dl></details>` : ""}
       <p class="dep">${s.docs ? `<a href="${s.docs}">Agency documentation</a> &middot; ` : ""}
-        ${s.script ? `${PV.scriptCredit(s.script)} <span class="mono">${s.script}</span> &middot; ` : ""}
+        ${s.script ? `${PV.scriptCredit(s)} &middot; ` : ""}
         Used by ${s.pages.length ? s.pages.map(pageLink).join(", ")
                                  : "no published page"}</p>
     </div>`;
@@ -664,7 +664,7 @@ function drawSwaps() {
   if (!S) return;
   document.getElementById("swaplist").innerHTML =
     `<div class="pv-table awards"><table>
-      <caption>Every value the recipes above depend on. Two of the ${word(S.length)} are
+      <caption>Inputs to adapt for another region. Two of the ${word(S.length)} are
         marked because you have to find them yourself.</caption>
       <thead><tr><th>What it is, and where it appears</th><th>Ours</th></tr></thead>
       <tbody>${S.map(x => `<tr>

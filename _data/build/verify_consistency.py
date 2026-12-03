@@ -33,6 +33,10 @@ USAGE
 
 from __future__ import annotations
 
+import ast
+from functools import lru_cache
+from pathlib import Path
+
 import hashlib
 import json
 import os
@@ -96,6 +100,80 @@ def load_json(path: str):
 
 
 # --------------------------------------------------------------- 1. registry scripts
+@lru_cache(maxsize=None)
+def script_makes_request(path: Path, function: str = "", seen: tuple = ()) -> bool:
+    """Inspect Python calls without executing a fetch script or its imports."""
+    if (path, function) in seen:
+        return False
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    functions = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+    node = functions.get(function) if function else tree
+    if node is None:
+        return False
+    imports = {}
+    for statement in ast.walk(tree):
+        if isinstance(statement, ast.ImportFrom) and statement.module:
+            for alias in statement.names:
+                imports[alias.asname or alias.name] = (statement.module, alias.name)
+        elif isinstance(statement, ast.Import):
+            for alias in statement.names:
+                if alias.asname:
+                    imports[alias.asname] = (alias.name, "")
+    defaults = {}
+    if isinstance(node, ast.FunctionDef):
+        for arg, default in zip(reversed(node.args.args), reversed(node.args.defaults)):
+            if isinstance(default, ast.Name):
+                defaults[arg.arg] = default.id
+    trail = seen + ((path, function),)
+    for call in (n for n in ast.walk(node) if isinstance(n, ast.Call)):
+        name = ast.unparse(call.func)
+        head, _, tail = name.partition(".")
+        module, member = imports.get(head, ("", head))
+        resolved = ".".join(filter(None, (module, member, tail)))
+        if resolved in {"urllib.request.urlopen", "urllib.request.urlretrieve",
+                        "requests.get", "requests.post", "requests.request"}:
+            return True
+        if resolved in {"subprocess.run", "subprocess.check_call", "subprocess.check_output"} and call.args:
+            cmd = call.args[0]
+            if isinstance(cmd, (ast.List, ast.Tuple)) and cmd.elts:
+                first = cmd.elts[0]
+                if isinstance(first, ast.Constant) and first.value in {"curl", "wget"}:
+                    return True
+        if module and member and not tail:
+            helper = path.with_name(module + ".py")
+            if helper.is_file() and script_makes_request(helper, member, trail):
+                return True
+        target = defaults.get(name, name)
+        if function and target in functions and script_makes_request(path, target, trail):
+            return True
+    return False
+
+
+def check_script_credits(reg: dict, published: dict, build: Path) -> None:
+    rows = {s["key"]: s for s in published["sources"]}
+    for key, src in reg["sources"].items():
+        names = [n.strip() for n in (src.get("script") or "").split(",") if n.strip()]
+        roles = src.get("script_roles")
+        row = rows.get(key, {})
+        if row.get("script") != src.get("script") or row.get("script_roles") != roles:
+            err("script-credit", key, "published scripts or roles differ from the source registry")
+        if not isinstance(roles, list) or len(names) != len(roles):
+            err("script-credit", key, "each named script needs one role")
+            continue
+        for name, role in zip(names, roles):
+            path = build / name.removeprefix("_data/build/")
+            if path.parent != build or not path.is_file():
+                err("script-credit", key, f"missing named script: {name}")
+            elif role not in ("fetch", "local", "check"):
+                err("script-credit", key, f"unknown role for {name}: {role!r}")
+            elif role == "fetch":
+                try:
+                    if not script_makes_request(path):
+                        err("script-credit", key, f"Fetched by {name}, which has no network call")
+                except (OSError, SyntaxError, UnicodeError) as exc:
+                    err("script-credit", key, f"cannot inspect {name}: {exc}")
+
+
 def check_registry_scripts(reg: dict) -> None:
     """`script` must name files that exist, or be null with a stated reason.
 
@@ -1340,6 +1418,11 @@ def main() -> int:
 
     check_meta_classified(arts)
     check_registry_scripts(reg)
+    try:
+        published = load_json(os.path.join(WEB, "sources", "data", "registry.json"))
+        check_script_credits(reg, published, Path(BUILD))
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        err("script-credit", "registry", f"cannot inspect script roles: {exc}")
     check_registry_coverage(reg, arts)
     check_published_register(reg, arts)
     check_masthead_dates(arts)
@@ -1371,6 +1454,7 @@ def main() -> int:
         return 1 if errors else 0
 
     print(f"Consistency check over {len(arts)} artifacts\n")
+    print(f"[script-credit] {len(reg.get('sources', {}))} sources inspected")
     for severity in ("ERROR", "WARN"):
         rows = [f for f in findings if f[0] == severity]
         if not rows:

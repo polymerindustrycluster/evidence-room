@@ -60,7 +60,21 @@ const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
 const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
   raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
+const creditFixture = (defect, expect, change) => ({
+  gate: "script-credit", page: "sources", file: "_data/SOURCES.json",
+  command: "python3", args: ["_data/build/verify_consistency.py"], defect, expect,
+  inject(text) {
+    const registry = JSON.parse(text);
+    change(registry.sources.cbp);
+    return JSON.stringify(registry);
+  },
+});
+
 const CASES = [
+  creditFixture("CBP credits the offline repair with a fetch", /Fetched by .*repair_chain.*no network call/,
+    src => { src.script_roles = ["fetch"]; }),
+  creditFixture("CBP names a missing script", /missing named script: missing_credit_fixture.py/,
+    src => { src.script = "missing_credit_fixture.py"; }),
   {gate: "provenance", page: "forty-billion", args: ["forty-billion"], expect: /SUSPECT.*bea_sagdp2/,
    defect: "the state GDP source fingerprint points to a different table",
    file: "tools/provenance.mjs",

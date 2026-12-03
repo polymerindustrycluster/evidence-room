@@ -53,7 +53,7 @@
          a reader meets it before the standfirst has explained anything. The recipe that
          produces it is the band directly below. Guarded by tools/coldopen.mjs. -->
     <div class="hero-viz"><svg id="lqstrip" role="img" aria-labelledby="lqstrip-t"><title
-      id="lqstrip-t">Every concentration reading this site publishes for 2025, drawn on a
+      id="lqstrip-t">County concentration readings for the six industry codes in the 2025 pay table, drawn on a
       logarithmic scale against 1.0, the point at which an industry fills the same share of
       local jobs as it does of the country&rsquo;s. Forty-five of the fifty-one published
       cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight
@@ -110,8 +110,7 @@
           <b class="code">3262</b> rubber products.</p>
         <p class="warn"><b>Never add a family to its own parts.</b> 326 contains 3261 and
           3262; 325 contains 3252 and 3255. Summing a column that holds both is the first
-          mistake, it is invisible in the output, and the next section draws exactly what
-          it costs here.</p>
+          mistake, it is invisible in the output, and the classification section shows how many jobs it counts twice.</p>
       </li>
       <li>
         <h3>Pull the data</h3>
@@ -128,8 +127,7 @@
           <b class="code">US000</b>, and it holds the national pair. The employment count
           you divide is the column named <b class="code">annual_avg_emplvl</b>. Do not
           reach for <b class="code">lq_annual_avg_emplvl</b> beside it: that is the
-          bureau&rsquo;s own finished location quotient, on its own basis, and step six
-          is about why the two differ.</p>
+          bureau&rsquo;s own finished location quotient, on its own basis, and step three explains the difference.</p>
         <p><b>The aggregation level is the county filter, and it is not the state one.</b>
           In plain words: these are the bureau&rsquo;s own ownership and aggregation codes,
           and each one says what a row is a total <em>of</em>, whether a whole county, one
@@ -194,7 +192,7 @@
           (3,824 &divide; 259,891) &divide; (700,297 &divide; 155,732,363) = <b>3.272</b>,
           which rounds to the 3.27 the file prints and this page publishes. Holding
           ownership at private throughout instead gives (3,824 &divide; 232,747) &divide;
-          (700,297 &divide; 133,160,274) = <b>3.124</b>. Same four files, same codes,
+          (700,297 &divide; 133,160,274) = <b>3.124</b>. Same two files, same codes,
           different measure. Read on 2026-09-11, after the bureau revised its first
           publication of 2025: local: own_code 5 industry 326 agglvl 75;
           own_code 0 industry 10 agglvl 70; own_code 5 industry 10 agglvl 71. national
@@ -370,18 +368,14 @@
           where a county publishes 3252 or 3255, drop its 325 row; where it publishes 3261
           or 3262, drop its 326. That leaves <b>35</b> rows, of which 27 pay above their
           county. <b>Weight the group-average ratios by employment</b>; a coarser set
-          can carry that: the two industry groups taken once per county, 33,529 jobs, 29,081
+          can carry that: the disclosed county totals for the two industry groups, 33,529 jobs, 29,081
           of them in a group that out-pays its county.</p>
         <p class="formula" id="paymath">
           median of 51 cell-average ratios = 1.21&times; &nbsp;&middot;&nbsp;
           employment-weighted median of group-average ratios = 1.26&times;</p>
         <p class="body" id="paycover">
-          <b>Read the weighted group figure with its boundary attached.</b> The only complete
-          non-overlapping set the published data offer is NAICS 325 and 326 taken once per
-          county, so that is what a job weighting can run over at all. It is wider than this
-          site&rsquo;s own measurement register of 3252, 3255, 326, which covers 24,032
-          jobs: <b>15,759</b> of the 33,529 weighted jobs, about 47 percent, are chemistry
-          the register calls context rather than cluster. The finer set cannot be weighted
+          <b>Read the weighted group figure with its boundary attached.</b> The weighting uses the disclosed rows for NAICS 325 and 326. Their 33,529 jobs exceed the
+          <b>24,032</b> disclosed jobs in the measurement register (3252, 3255 and 326) by <b>9,497 jobs</b>. The finer set cannot be weighted
           because it is not published for every county. That is a real limit, not a rounding
           note. Neither statistic reveals the distribution of individual pay.</p>
         <p><b>The list median is the easy one to compute and the easy one to describe
@@ -511,8 +505,7 @@
           all.</b> That is 1.2 percent, small enough to round away and worth not rounding
           away: three numbers printed under a fourth read as a partition of it, and these
           are not one.</p>
-        <p><b>Adjacent against distant is your judgment, not a published field.</b> The
-          file gives you a home county code and nothing else. Any grouping into
+        <p><b>Adjacent against distant is your judgment, not a published field.</b> The home block identifies the county. Any grouping into
           neighbouring and far-away is a line you drew, so draw it explicitly, print the
           rule, and expect somebody to argue with it. The alternative is not objectivity;
           it is an unstated rule.</p>
@@ -527,7 +520,7 @@
 <section class="band" id="sec-basis" data-nav="Nominal or real">
   <div class="wrap">
     <h2>A dollar in 2019 and a dollar in 2026 are different units</h2>
-    <p class="lede">Both questions above are single-year, so nothing needed a basis. The
+    <p class="lede">The preceding examples each use a single year, so nothing needed a basis. The
       moment you compare two years, you are choosing one whether you say so or not, and
       the default choice is the wrong one. This is the shortest thing on the page and it
       changes more answers than anything else on it.</p>
@@ -689,7 +682,7 @@
 <section class="band" id="sec-awards" data-recipe="1" data-nav="Award lookup">
   <div class="wrap">
     <h2>Any dollar figure with an award behind it can be checked in about a minute</h2>
-    <p class="lede">Everything above this is a statistic built from a census. This is the
+    <p class="lede">The preceding recipes combine records. This is the
       opposite: one award, one identifier, one record, and no judgement calls at all. It is
       here because it is the only part of this page that teaches you to check
       <em>us</em>, and because the worked example is the largest error this site has
@@ -757,8 +750,7 @@
           award as reaching up to <b>$160 million over ten years</b>, phased and contingent
           on milestones: $7.5 million in each of the first two years, $15 million in each of
           the next three and $20 million in each of the last five. That schedule sums to
-          $160 million exactly, and its first tranche is the $7,499,984 the record shows
-          obligated. The ceiling is real, it belongs to this award, and none of it beyond
+          $160 million exactly, and the record shows $7,499,984 obligated toward the first tranche. The ceiling is real, it belongs to this award, and none of it beyond
           the first tranche is committed.</p>
         <p><b>Obligated</b> is money legally committed, and it is the only one of the three
           that is not a forecast. <b>Estimated total</b> is what the award is expected to
@@ -801,16 +793,12 @@
 <section class="band" id="sec-swap" data-nav="Run it on your region">
   <div class="wrap">
     <h2>Running all of this on your own region</h2>
-    <p class="lede">The recipes above are worked on twelve counties in Northeast Ohio and
-      one industry. None of that is load-bearing. Here is every value you would swap, and
-      the two you will have to find for yourself, because a guide that implies a
-      substitution without listing it has left the reader to discover which of its numbers
-      were examples.</p>
+    <p class="lede">The regional examples use twelve Northeast Ohio counties. The table lists common
+      substitutions and marks the two you supply.</p>
     <div id="swaplist"></div>
     <p class="note"><b>Two of these are not ours to give you.</b> Your counties&rsquo; FIPS
       codes are not in this repository, and neither is your industry&rsquo;s code set:
-      the first is a lookup, the second is a judgment, and the classification section above
-      is how to make it. Everything else on the list is a literal substitution.</p>
+      the first is a lookup, the second is a judgment, and the classification section below explains how to make it. Everything else on the list is a literal substitution.</p>
   </div>
 </section>
 
@@ -849,8 +837,7 @@
       nothing from the file it told you to download; a median described over the wrong unit;
       three published figures asserted to sum to a fourth that they miss by 2,552; and a
       source credited on a page that never used it, which had quietly made one dataset look
-      more central than it is. The first three were caught by a condition written next to
-      the sentence. The last was caught by a person reading the page.</p>
+      more central than it is. A reviewer caught the wrong aggregation codes while the check still passed. The last was caught by a person reading the page.</p>
     <p class="body"><b>The one that got through.</b> On an unpublished page in this
       series, one transposed federal classification code erased a university&rsquo;s degrees
       from a finding, and the condition beside the sentence kept passing: it tested that the
@@ -882,9 +869,7 @@
 
     <ol class="steps tight">
       <li><h3>A different vintage</h3><p>The series was revised between our pull and
-        yours. Federal series restate history routinely and quietly. Every figure here is
-        stamped with the date it was read; compare that to your own pull date before
-        anything else. A small difference in a recent month is almost always this.</p></li>
+        yours. Federal series restate history routinely and quietly. Compare the dates of the two pulls first. A small difference in a recent month is almost always this.</p></li>
       <li><h3>A different basis</h3><p>The commonest cause of a difference too large to be
         revision. Same data, different denominator or different population: private
         against all ownerships, one state&rsquo;s residents against any state&rsquo;s,
@@ -975,10 +960,8 @@
         <p><b>Where to look each one up.</b> Three routes, none of which needs a key.
         Census publishes the classification itself, with definitions and the full
         hierarchy, at <b class="mono">census.gov/naics</b>, and its search box takes a
-        plain description of what a plant makes. For a named firm, the federal award
-        record carries the code the government itself assigned: search the company at
-        <b class="mono">usaspending.gov</b> and read
-        <b class="code">naics_code</b> off any award. For a public company, its
+        plain description of what a plant makes. On <b class="mono">usaspending.gov</b>, a contract&rsquo;s
+        <b class="code">naics_code</b> identifies the purchase. For a public company, its
         <b class="code">SIC</b> is on the cover of every SEC filing at
         <b class="mono">sec.gov/edgar</b>, which is a different scheme but close enough
         to tell you which family you are in.</p>
@@ -996,10 +979,8 @@
       <li><h3>Draw the hierarchy before you sum anything</h3><p>Note which of your codes
         contain which. A two-minute drawing prevents the double count.</p></li>
       <li><h3>Say what the choice makes invisible</h3><p>Every code filter is a decision
-        about what you will not be able to see. Industry-coded federal award data cannot
-        see a university or a research institute, because they file under entirely
-        different codes, so a whole class of award is missing by construction rather than
-        by accident. Publish that sentence next to the number.</p></li>
+        about what you will not be able to see. The prime-contract filter excludes research grants. Contract industry codes identify
+        the purchase, whoever receives the award. Publish that sentence next to the number.</p></li>
       <li><h3>Publish the list</h3><p>The codes cost you weeks and cost a reader nothing.
         A methodology that names the dataset without naming the codes tells somebody where
         to start, not what you did.</p></li>
@@ -1049,9 +1030,8 @@
       computed over the visible half is not a national rank. And never let a filter that
       returns nothing render as a finding of zero: a code that comes back empty in every
       year at every geography is far more likely to be a bad code than a real absence.
-      This site published a transposed programme code once and erased a whole
-      university&rsquo;s degree programme, and every check passed, because the checks were
-      true of the data the mistake had already filtered out.</p>
+      On an unpublished page, a transposed programme code excluded a university&rsquo;s
+      degrees. The check still passed on the incomplete data.</p>
   </div>
 </section>
 
@@ -1059,15 +1039,13 @@
 <section class="band tint" id="sec-vintage" data-nav="Revision">
   <div class="wrap">
     <h2>Your number will not match ours, and that is expected</h2>
-    <p class="lede">Federal series revise for years after first publication. A figure
-      pulled today is a figure as of today, and the version this site printed was as of the
-      day it was pulled, which is why every page here stamps a date in its masthead. If you
+    <p class="lede">Federal series revise for years after first publication. The byline dates the newest input. If you
       re-run one of these recipes and land a little away from us, the first thing to check
       is not the arithmetic.</p>
     <p class="body" id="vintagemath">
       This site measured it, on three producer-price series it publishes: <b>259 of the 273
       published months</b> were changed after they were first printed, by a typical
-      <b>0.15%</b>. The largest single revision on record there was 1.41%. Small, and not
+      <b>0.15%</b>. The largest first-to-last revision was 1.41%. Small, and not
       nothing: it is enough to move a figure quoted to one decimal place, and it is why a
       number here is a number as of a date rather than a number.</p>
     <p class="body">So: stamp your own pull date on your own output, keep the raw file you
@@ -1098,9 +1076,8 @@
     </svg></div>
     <div id="depstable"></div>
     <p class="src" id="depssrc"></p>
-    <p class="src" id="regnote">The register below renders from
-      <span class="mono">_data/SOURCES.json</span>, which is extracted from the fetch
-      scripts rather than written from memory. With scripting off, read that file
+    <p class="src" id="regnote">The register uses <span class="mono">_data/SOURCES.json</span> for source details
+      and page links. With scripting off, read that file
       directly.</p>
     <div id="registry"></div>
     <p class="src" id="licencesrc"></p>

@@ -4,10 +4,10 @@
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
   "as_of": "2026-12-03",
-  "definition": "How you get it is DERIVED from the endpoint\u2019s shape, not declared in the registry, and the four tests run IN THIS ORDER: no endpoint at all is an internal record; then a URL ending in a file extension is a bulk download; then a URL with an api path segment is an API request; then a URL ending in a directory is a bulk download; and anything left is a portal query. The order is printed because it decides the answer rather than describing it: two of these endpoints end in a directory AND carry an api segment, and reading the tests in a different order relabels them. The rule is on the page so a reader can disagree with a label rather than inherit it.",
+  "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
-  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives both credits and licence links. Nineteen entries record terms alone. Two record both terms and a licence.",
+  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Nineteen entries record terms alone. Two record both terms and a licence.",
   "caution": "Six of the 48 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
@@ -19,6 +19,12 @@
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
    "docs": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
    "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py",
+   "script_roles": [
+    "fetch",
+    "fetch",
+    "fetch",
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -72,7 +78,7 @@
     ],
     [
      "wage_comparison",
-     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The complete non-overlapping group comparison weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
+     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
     ],
     [
      "cluster_health_workplaces",
@@ -103,6 +109,7 @@
    "url": null,
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "internal",
    "route_label": "internal record, no endpoint",
@@ -152,6 +159,13 @@
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6/{year}/",
    "docs": "https://educationdata.urban.org/documentation/colleges.html",
    "script": "_data/build/fetch_ipeds.py, fetch_ipeds_national.py, fetch_intl.py, _data/build/fetch_ipeds_cip.py, _data/build/fetch_ipeds_nces.py",
+   "script_roles": [
+    "fetch",
+    "fetch",
+    "fetch",
+    "fetch",
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
@@ -213,6 +227,11 @@
    "url": "https://api.usaspending.gov/api/v2/search/spending_by_category/{category}/",
    "docs": "https://api.usaspending.gov/",
    "script": "_data/build/fetch_rest.py, fetch_fed_contracts.py, federal_categories.py",
+   "script_roles": [
+    "fetch",
+    "fetch",
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
@@ -277,6 +296,9 @@
    "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
    "docs": "https://api.usaspending.gov/",
    "script": "_data/build/fetch_fed_outlays.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
@@ -318,6 +340,10 @@
    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2019&endyear=2025&annualaverage=true",
    "docs": "https://www.bls.gov/developers/api_signature_v2.htm",
    "script": "_data/build/fetch_federal_cpi.py, derive_federal.py",
+   "script_roles": [
+    "fetch",
+    "local"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
@@ -365,6 +391,10 @@
    "url": "https://api.stlouisfed.org/fred/series/observations?series_id={id}",
    "docs": "https://fred.stlouisfed.org/docs/api/fred/",
    "script": "_data/build/fetch_rest.py, fetch_chain_prices.py",
+   "script_roles": [
+    "fetch",
+    "fetch"
+   ],
    "key_required": true,
    "route": "api",
    "route_label": "API request",
@@ -404,6 +434,11 @@
    "url": "https://api.nsf.gov/services/v1/awards.json",
    "docs": "https://www.research.gov/common/webapi/awardapisearch-v1.htm",
    "script": "_data/build/fetch_collab.py, fetch_research_awards.py, fetch_federal_research.py",
+   "script_roles": [
+    "fetch",
+    "fetch",
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
@@ -447,6 +482,9 @@
    "url": "https://ohiolmi.com/_docs/PROJ/",
    "docs": "https://ohiolmi.com/Home/Projections/ProjectionsHome",
    "script": "_data/build/fetch_odjfs_projections.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -494,6 +532,7 @@
    "url": null,
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "internal",
    "route_label": "internal record, no endpoint",
@@ -537,6 +576,7 @@
    "url": null,
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "internal",
    "route_label": "internal record, no endpoint",
@@ -580,6 +620,9 @@
    "url": "https://api.census.gov/data/{year}/cbp",
    "docs": "https://www.census.gov/data/developers/data-sets/cbp-nonemp-zbp/cbp-api.html",
    "script": "_data/build/repair_chain.py",
+   "script_roles": [
+    "local"
+   ],
    "key_required": true,
    "route": "api",
    "route_label": "API request",
@@ -630,6 +673,9 @@
    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
    "docs": null,
    "script": "_data/build/fetch_value_added.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -672,6 +718,9 @@
    "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
    "docs": null,
    "script": "_data/build/fetch_freight.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -706,6 +755,9 @@
    "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
    "docs": null,
    "script": "_data/build/fetch_freight.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -744,12 +796,15 @@
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/{year}/",
    "docs": "https://educationdata.urban.org/documentation/colleges.html",
    "script": "derive_atlas.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "attribution": "IPEDS institution directory, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License.",
    "terms": null,
    "is": "The federal directory of institutions: who they are, and since 2009 where they are.",
    "good": "Placing a college on a map and confirming its identity across years.",
@@ -786,12 +841,15 @@
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6",
    "docs": "https://educationdata.urban.org/documentation/colleges.html",
    "script": "derive_programs.py",
+   "script_roles": [
+    "local"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "attribution": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License.",
    "terms": null,
    "is": "Degree and certificate completions by six-digit programme code, 1991 to 2023, for the three polymer codes.",
    "good": "Counting what American colleges actually conferred under a polymer heading, year by year, on one consistent national definition.",
@@ -848,6 +906,11 @@
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/od/{st}_od_{main|aux}_JT00_{year}.csv.gz",
    "docs": "https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.4.pdf",
    "script": "_data/build/fetch_lodes.py, fetch_lodes_resident.py, fetch_lodes_peers.py",
+   "script_roles": [
+    "fetch",
+    "fetch",
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -894,6 +957,9 @@
    "url": "https://data.bls.gov/projections/nationalMatrix?queryParams=326000&ioType=i",
    "docs": "https://www.bls.gov/emp/tables.htm",
    "script": "_data/build/fetch_occmix.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -936,6 +1002,9 @@
    "url": "https://www.bls.gov/oes/special-requests/oesm24ma.zip",
    "docs": "https://www.bls.gov/oes/tables.htm",
    "script": "_data/build/fetch_oews.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -978,6 +1047,10 @@
    "url": "https://api.openalex.org/works",
    "docs": "https://docs.openalex.org/",
    "script": "_data/build/fetch_reach.py, fetch_collab.py",
+   "script_roles": [
+    "fetch",
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
@@ -1032,6 +1105,7 @@
    "url": null,
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "internal",
    "route_label": "internal record, no endpoint",
@@ -1045,7 +1119,7 @@
    "filters": [
     [
      "compiled",
-     "Merged from eight internal and public record sets: operational status reports, funding and award files, verified deck facts, and primary-press dates from the quote bank. 487 raw rows reduced to 104 dated events."
+     "Merged from eight internal and public record sets: operational status reports, funding and award files, verified deck facts, and primary-press dates from the quote bank. 487 raw rows reduced to 103 dated events."
     ],
     [
      "publicOnly",
@@ -1053,7 +1127,7 @@
     ],
     [
      "forward_are_hollow",
-     "18 of the 104 are future milestones and are drawn hollow, so a plan never reads as a fact."
+     "18 of the 103 are future milestones and are drawn hollow, so a plan never reads as a fact."
     ],
     [
      "not_reproducible",
@@ -1074,6 +1148,11 @@
    "url": "https://api.census.gov/data/timeseries/qwi/sa",
    "docs": "https://www.census.gov/data/developers/data-sets/qwi.html",
    "script": "_data/build/fetch_footprint.py, fetch_qwi_demand.py, fetch_qwi_bench.py",
+   "script_roles": [
+    "fetch",
+    "fetch",
+    "fetch"
+   ],
    "key_required": true,
    "route": "api",
    "route_label": "API request",
@@ -1128,6 +1207,9 @@
    "url": "https://www.sbir.gov/data-resources",
    "docs": null,
    "script": "_data/build/derive_unanswered.py",
+   "script_roles": [
+    "local"
+   ],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1158,6 +1240,9 @@
    "url": "https://api.uspto.gov/api/v1/patent/applications/search",
    "docs": "https://data.uspto.gov/apis/getting-started",
    "script": "_data/build/fetch_patents.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": true,
    "route": "api",
    "route_label": "API request",
@@ -1212,6 +1297,7 @@
    "url": "https://www.census.gov/programs-surveys/asm.html",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1245,6 +1331,7 @@
    "url": "https://www.census.gov/programs-surveys/bds/data.html",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1278,6 +1365,9 @@
    "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
    "docs": "https://www.bea.gov/help/faq/109",
    "script": "_data/build/fetch_rpp.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -1335,6 +1425,9 @@
    "url": "https://apps.bea.gov/api/data/",
    "docs": null,
    "script": "_data/build/derive_forty_billion.py",
+   "script_roles": [
+    "check"
+   ],
    "key_required": true,
    "route": "api",
    "route_label": "API request",
@@ -1368,6 +1461,7 @@
    "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1401,6 +1495,9 @@
    "url": "https://greaterakronchamber.org/wp-content/uploads/2022/03/Polymer-Industry-Cluster-Strategic-Framework.pdf",
    "docs": null,
    "script": "_data/build/derive_forty_billion.py",
+   "script_roles": [
+    "check"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -1434,6 +1531,7 @@
    "url": "https://www.census.gov/topics/employment/commuting/guidance/flows.html",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1467,6 +1565,7 @@
    "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1500,6 +1599,9 @@
    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip",
    "docs": null,
    "script": "_data/build/fetch_freight.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -1533,6 +1635,7 @@
    "url": null,
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "internal",
    "route_label": "internal record, no endpoint",
@@ -1582,12 +1685,16 @@
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6",
    "docs": null,
    "script": "derive_programs.py, fetch_ipeds_control_baserate.py",
+   "script_roles": [
+    "local",
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "attribution": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License.",
    "terms": null,
    "is": "The identical pull run against six neighbouring technician programme codes, as a control.",
    "good": "Telling whether something that happened to polymer programmes happened to comparable technical programmes too.",
@@ -1627,6 +1734,9 @@
    "url": "https://www.bls.gov/oes/special-requests/oesm24nat.zip",
    "docs": "https://www.bls.gov/oes/tables.htm",
    "script": "_data/build/fetch_oews_national.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -1672,6 +1782,9 @@
    "url": "https://web.archive.org/web/20210512140721id_/https://development.ohio.gov/files/research/B1003.pdf",
    "docs": null,
    "script": "_data/build/derive_forty_billion.py",
+   "script_roles": [
+    "check"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -1705,6 +1818,9 @@
    "url": "https://www.onetcenter.org/dl_files/database/db_30_3_text.zip",
    "docs": "https://www.onetcenter.org/database.html",
    "script": "_data/build/fetch_onet_education.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -1754,6 +1870,7 @@
    "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview-data",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1787,6 +1904,9 @@
    "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
    "docs": null,
    "script": "_data/build/derive_unanswered.py",
+   "script_roles": [
+    "local"
+   ],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1816,6 +1936,7 @@
    "url": "https://content.govdelivery.com/accounts/USEDA/bulletins/3a61a13",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1857,6 +1978,7 @@
    "url": "https://dam.assets.ohio.gov/image/upload/development.ohio.gov/annualreports/Development-Annual-Report-2025.pdf",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
@@ -1898,6 +2020,9 @@
    "url": "https://www.sbir.gov/awards",
    "docs": null,
    "script": "_data/build/derive_defense_awards.py",
+   "script_roles": [
+    "local"
+   ],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1927,6 +2052,9 @@
    "url": "https://api.data.gov/ed/collegescorecard/v1/schools",
    "docs": "https://collegescorecard.ed.gov/data/documentation/",
    "script": "derive_programs.py",
+   "script_roles": [
+    "local"
+   ],
    "key_required": true,
    "route": "api",
    "route_label": "API request",
@@ -1972,6 +2100,7 @@
    "url": "https://development.ohio.gov/business/workforce-development/tech-cred/apply",
    "docs": null,
    "script": null,
+   "script_roles": [],
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -2005,6 +2134,9 @@
    "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
    "docs": "https://api.usaspending.gov/",
    "script": "_data/build/fetch_fed_awards.py",
+   "script_roles": [
+    "fetch"
+   ],
    "key_required": false,
    "route": "api",
    "route_label": "API request",
@@ -2054,6 +2186,9 @@
    "url": null,
    "docs": null,
    "script": "_data/build/repair_chain.py",
+   "script_roles": [
+    "local"
+   ],
    "key_required": false,
    "route": "internal",
    "route_label": "internal record, no endpoint",
@@ -2375,9 +2510,12 @@
    "api": 16,
    "portal": 12
   },
-  "n_licensed": 2,
+  "n_licensed": 5,
   "licensed_sources": [
    "ipeds",
+   "ipeds_control_cips",
+   "ipeds_directory",
+   "ipeds_programs_census",
    "onet_education"
   ],
   "n_terms": 21,
@@ -2601,6 +2739,30 @@
    "licence": "ODC (Open Data Commons)-By 1.0",
    "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
    "text": "Integrated Postsecondary Education Data System (IPEDS) Completions, via Education Data Portal v. 0.26.1, Urban Institute, accessed 18 August 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License."
+  },
+  {
+   "key": "ipeds_directory",
+   "name": "IPEDS institutional directory (coordinates and identity)",
+   "short": "IPEDS institution directory",
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "text": "IPEDS institution directory, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License."
+  },
+  {
+   "key": "ipeds_programs_census",
+   "name": "IPEDS completions by 6-digit CIP, held polymer-program census, 1991-2023",
+   "short": "IPEDS polymer completions",
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "text": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License."
+  },
+  {
+   "key": "ipeds_control_cips",
+   "name": "IPEDS snapshots for six peer technician trades",
+   "short": "IPEDS control programmes",
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "text": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License."
   },
   {
    "key": "onet_education",
@@ -3349,7 +3511,7 @@
    "325",
    "326"
   ],
-  "cover_outside_register": 15759,
+  "disclosed_job_difference": 9497,
   "register_naics": [
    "3252",
    "3255",
@@ -3753,7 +3915,7 @@
    "what": "The geography",
    "ours": "PIC-12, 39007, 39035, 39055 and 9 more",
    "yours": "your own county FIPS codes",
-   "where": "every recipe",
+   "where": "regional comparisons",
    "supply": true,
    "note": "Not in this repository, and not derivable from anything on this page. Census publishes a national county gazetteer; LEHD ships a geography crosswalk beside the LODES files."
   },
@@ -3763,13 +3925,13 @@
    "yours": "the codes your own plants file under",
    "where": "concentration, pay, federal money",
    "supply": true,
-   "note": "A judgment rather than a lookup. The classification section above is the method: start from the plants, test each code, keep the boundary calls in a named group."
+   "note": "A judgment rather than a lookup. The classification section below is the method: start from the plants, test each code, keep the boundary calls in a named group."
   },
   {
    "what": "The year",
    "ours": "2025",
    "yours": "any published year",
-   "where": "every recipe",
+   "where": "dated series",
    "supply": false,
    "note": "The QCEW endpoint takes it in the path. Annual averages only exist for completed years."
   },
@@ -3803,7 +3965,7 @@
    "yours": "your own state, and its neighbours if your region crosses a line",
    "where": "labour shed",
    "supply": false,
-   "note": "LODES is one file per state. A region spanning two states needs both, plus the aux file for each."
+   "note": "For all jobs, use the main and aux OD files for each work state."
   },
   {
    "what": "The deflator base year",
@@ -3870,12 +4032,12 @@
   },
   {
    "id": "rebuild-commands",
-   "page": "several",
-   "n": 2,
+   "page": "programs",
+   "n": 1,
    "jobs": null,
-   "unit": "pages",
-   "what": "Some pages name a rebuild script that is not in this repository",
-   "why": "The page READMEs that name build_db.py, fetch_control_cips.py tell a reader to run a file _data/build/ does not contain, so those pages ship a derived artifact that cannot be regenerated from this clone. The fetch scripts behind them are all present; it is the derivation step that is absent. Named here because a rebuild command that fails is worse than none: it reads as reproducibility.",
+   "unit": "page",
+   "what": "Rebuild commands that use another checkout",
+   "why": "The README references scripts outside this repository: build_db.py, fetch_control_cips.py.",
    "close": "Ship the derivation scripts, or change those READMEs to say the shipped file is the artifact, the way the two internal registers in the register above already do."
   },
   {

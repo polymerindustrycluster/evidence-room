@@ -955,10 +955,18 @@ const PV = (() => {
     return sec;
   }
 
-  function scriptCredit(script) {
-    if (script === "_data/build/derive_forty_billion.py") return "Checked by";
-    if (script === "_data/build/derive_unanswered.py" || script === "_data/build/derive_defense_awards.py") return "Local script";
-    return "Fetched by";
+  function scriptCredit(source) {
+    const names = source.script.split(",").map(name => name.trim());
+    const labels = {fetch: "Fetched by", local: "Local script", check: "Checked by"};
+    const groups = new Map();
+    names.forEach((name, i) => {
+      const role = source.script_roles[i];
+      if (!labels[role]) throw new Error(`Missing script role for ${name}`);
+      if (!groups.has(role)) groups.set(role, []);
+      groups.get(role).push(name);
+    });
+    return [...groups].map(([role, scripts]) =>
+      `${labels[role]} <span class="mono">${scripts.join(", ")}</span>`).join(" &middot; ");
   }
 
   /* ------------------------------------------------------------ methodology box
@@ -1160,8 +1168,7 @@ const PV = (() => {
                 ${src.url ? `<p class="mono pv-endpoint">${src.url}</p>` : ""}
                 ${src.docs ? `<p class="pv-method-note"><a href="${src.docs}">Documentation</a></p>` : ""}
                 ${f ? `<dl class="pv-filters">${f}</dl>` : ""}
-                ${src.script ? `<p class="pv-method-note">${scriptCredit(src.script)}
-                  <span class="mono">${src.script}</span></p>` : ""}
+                ${src.script ? `<p class="pv-method-note">${scriptCredit(src)}</p>` : ""}
               </div>`;
             }).join("")}
           </details>`;
@@ -1203,12 +1210,10 @@ const PV = (() => {
           <p>The most useful error report names the sentence and what you think it fails
             against.</p>
           <p><b>Nobody named on this site was contacted before it was published.</b>
-            Companies, colleges and institutions here are characterised from public records,
-            and so are the twenty or so people named in the record and the timeline, and none has been offered a right of reply. That is a real
+            We describe organisations and people from public and held records. We did not offer them a right of reply. That is a real
             limitation of this work rather than an oversight of wording: a filing describes
             what an organisation reported, never what it knows about itself. If a page names
-            yours and has it wrong, the two routes above reach a person, and the correction
-            is dated and published like every other.</p>
+            yours and has it wrong, use either link below to reach the desk. We date and publish corrections.</p>
         </div>
       </div>
       </details>
