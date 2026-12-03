@@ -1303,12 +1303,12 @@
    "name": "State GDP by industry",
    "short": "State GDP by industry",
    "agency": "BEA (regional accounts)",
-   "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
+   "url": "https://apps.bea.gov/api/data/",
    "docs": null,
    "script": "_data/build/derive_forty_billion.py",
-   "key_required": false,
-   "route": "bulk",
-   "route_label": "bulk file download",
+   "key_required": true,
+   "route": "api",
+   "route_label": "API request",
    "licence": null,
    "licence_url": null,
    "attribution": null,
@@ -1319,7 +1319,7 @@
    "filters": [
     [
      "table",
-     "SAGDP2, release 2026-04-09, Ohio 39000"
+     "Regional GetData, SAGDP2, release 2026-04-09, Ohio 39000"
     ],
     [
      "lines",
@@ -2313,8 +2313,9 @@
  "totals": {
   "n_sources": 47,
   "n_pages": 27,
-  "n_key_required": 5,
+  "n_key_required": 6,
   "key_sources": [
+   "bea_sagdp2",
    "cbp",
    "fred",
    "qwi",
@@ -2332,9 +2333,9 @@
   ],
   "n_filter_lines": 205,
   "routes": {
-   "bulk": 12,
+   "bulk": 11,
    "internal": 6,
-   "api": 15,
+   "api": 16,
    "portal": 14
   },
   "n_licensed": 2,

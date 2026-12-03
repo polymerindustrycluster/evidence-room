@@ -695,13 +695,13 @@
   "bea_sagdp2": {
    "name": "State GDP by industry",
    "agency": "BEA (regional accounts)",
-   "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
+   "url": "https://apps.bea.gov/api/data/",
    "filters": {
-    "table": "SAGDP2, release 2026-04-09, Ohio 39000",
+    "table": "Regional GetData, SAGDP2, release 2026-04-09, Ohio 39000",
     "lines": "32 and 33, industry codes 325 and 326, millions of current dollars, 1997–2025; leave suppressed cells blank"
    },
    "script": "_data/build/derive_forty_billion.py",
-   "key_required": false,
+   "key_required": true,
    "terms": "Public statistical data."
   }
  },
