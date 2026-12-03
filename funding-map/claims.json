@@ -11,7 +11,7 @@
       "text": "$106.3M of public money awarded plus what others promised to put in beside it: the standfirst's 'the two added together are the $106.3 million the region reports as secured', the third hero stat card under the key 'The two added together', the meta description and the closer's 'every dollar of the $106.3 million, awarded and promised, has a line on it'. IT IS NO LONGER THE HEADLINE NUMBER. Until 2026-08-29 the H1 printed $106 million one line above a standfirst saying governments awarded $85.3 million, so a reader met a contradiction and then four totals before any explanation. The H1 now prints the awarded money and the standfirst reaches the total in its next sentence.",
       "source": "meta.totals in funding.json: awards + match; awards and match; EDA, Ohio; register as of 13 August 2026",
       "scope": {"industry": "awards and match", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio"},
-      "assert": "D['meta']['totals']['total'] == 106290451 and D['meta']['totals']['awards'] + D['meta']['totals']['match'] == D['meta']['totals']['total'] and abs(D['meta']['totals']['total'] / 1e6 - 106.3) <= 0.05",
+      "assert": "D['meta']['totals']['total'] == 106290451 and D['meta']['totals']['awards'] + D['meta']['totals']['match'] == D['meta']['totals']['total'] and abs(D['meta']['totals']['total'] / 1e6 - 106.3) <= 0.05 and round(D['meta']['totals']['awards']/1e6,1) == 85.3",
       "actual": "D['meta']['totals']",
       "falsified_if": "Any award or match figure revises, so the hand-typed $106.3M and the $106 million headline no longer round from the data.",
       "counts": [

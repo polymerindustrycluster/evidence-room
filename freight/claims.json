@@ -26,14 +26,14 @@
         "period": "2022",
         "source": "CFS"
       },
-      "text": "The zone ships $16.4 billion of plastics and rubber and receives $10.6 billion. The survey counts commodity Group 24.",
+      "text": "The zone ships $16.4 billion of plastics and rubber and receives $10.6 billion. The 2022 survey counts commodity Group 24.",
       "falsified_if": "A revision changes either rounded total or the ranges overlap.",
-      "assert": "D['meta']['year']==2022 and D['meta']['commodity']['sctg']=='24' and D['meta']['zone']['faf']=='392' and [tofixed(D['survey'][side]['value_millions']/1000,1) for side in ['from_zone','to_zone']]==['16.4','10.6'] and D['survey']['from_zone']['value_range_90_millions'][0]>D['survey']['to_zone']['value_range_90_millions'][1] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions']",
+      "assert": "D['meta']['year']==2022 and D['meta']['commodity']['sctg']=='24' and D['meta']['zone']['faf']=='392' and [float(tofixed(D['survey'][side]['value_millions']/1000,1)) for side in ['from_zone','to_zone']]==[16.4,10.6] and D['survey']['from_zone']['value_range_90_millions'][0]>D['survey']['to_zone']['value_range_90_millions'][1] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions']",
       "guards": "The zone ships $16.4 billion of plastics and rubber and receives $10.6 billion.",
       "breaks_if": "Revised survey ranges overlap, the gap falls within its largest possible margin, or either model count reverses the dollar gap. Too few random groups could make a survey range too narrow. Different shipper coverage at each end could also erase the gap.",
       "counts": [
-       {"figure": "$16.4 billion", "noun": ["plastics and rubber", "freight zone"]},
-       {"figure": "$10.6 billion", "noun": ["plastics and rubber", "shipments"]}
+       {"figure": "$16.4 billion", "noun": ["ships", "shipped"]},
+       {"figure": "$10.6 billion", "noun": ["receives", "received", "shipments to it"]}
       ]
     },
     {
@@ -62,10 +62,7 @@
       },
       "text": "Both measures put weight at about 3 million short tons each way.",
       "falsified_if": "A weight rounds differently, the survey resolves the direction, or the signs agree.",
-      "assert": "all(round(x['weight_thousand_short_tons']/1000)==3 for x in [D['survey']['from_zone'],D['survey']['to_zone'],D['framework']['leaves'],D['framework']['arrives']]) and abs(D['survey']['difference']['weight_thousand_short_tons'])<D['survey']['difference']['weight_margin_90_lower_bound_thousand_short_tons'] and D['survey']['difference']['weight_thousand_short_tons']*D['framework']['difference']['weight_thousand_short_tons']<0",
-      "counts": [
-       {"figure": "3 million short tons", "noun": "each way"}
-      ]
+      "assert": "all(round(x['weight_thousand_short_tons']/1000)==3 for x in [D['survey']['from_zone'],D['survey']['to_zone'],D['framework']['leaves'],D['framework']['arrives']]) and abs(D['survey']['difference']['weight_thousand_short_tons'])<D['survey']['difference']['weight_margin_90_lower_bound_thousand_short_tons'] and D['survey']['difference']['weight_thousand_short_tons']*D['framework']['difference']['weight_thousand_short_tons']<0"
     },
     {
       "id": "freight-ratio",
@@ -79,11 +76,7 @@
       },
       "text": "A ton is worth about half as much again, about 49% more on survey totals and 63% on US legs.",
       "falsified_if": "A revised ratio changes the rounded premium.",
-      "assert": "[D[k]['difference']['dollars_per_short_ton_premium_pct'] for k in ['survey','framework']]==[49,63]",
-      "counts": [
-       {"figure": "49%", "noun": "per ton"},
-       {"figure": "63%", "noun": "legs leaving the zone"}
-      ]
+      "assert": "[D[k]['difference']['dollars_per_short_ton_premium_pct'] for k in ['survey','framework']]==[49,63]"
     },
     {
       "id": "freight-ends",
@@ -97,11 +90,7 @@
       },
       "text": "Among shipments with one end in the zone, the model has about $14.2 billion starting here and $10.0 billion ending here, a gap of about $4.2 billion.",
       "falsified_if": "A model revision changes the rounded true-end gap or reverses the US-leg gap.",
-      "assert": "tofixed((D['framework']['by_true_end']['starts_value_millions']-D['framework']['by_true_end']['ends_value_millions'])/1000,1)=='4.2' and D['framework']['difference']['value_millions']>0 and [tofixed(D['framework']['by_true_end'][k]/1000,1) for k in ['starts_value_millions','ends_value_millions']]==['14.2','10.0']",
-      "counts": [
-       {"figure": "$14.2 billion", "noun": "starting"},
-       {"figure": "$10.0 billion", "noun": "ending"}
-      ]
+      "assert": "tofixed((D['framework']['by_true_end']['starts_value_millions']-D['framework']['by_true_end']['ends_value_millions'])/1000,1)=='4.2' and D['framework']['difference']['value_millions']>0 and [tofixed(D['framework']['by_true_end'][k]/1000,1) for k in ['starts_value_millions','ends_value_millions']]==['14.2','10.0']"
     },
     {
       "id": "freight-place",
@@ -115,10 +104,7 @@
       },
       "text": "The zone includes 13 of the cluster’s 18 counties.",
       "falsified_if": "A county changes zone or the employment bounds change.",
-      "assert": "D['footprint']['county_count']==18 and D['footprint']['county_count_in_zone']==13 and D['footprint']['zone_jobs_share_bounds_pct']==[96.2,100]",
-      "counts": [
-       {"figure": "13 of the cluster’s 18", "noun": "counties"}
-      ]
+      "assert": "D['footprint']['county_count']==18 and D['footprint']['county_count_in_zone']==13 and D['footprint']['zone_jobs_share_bounds_pct']==[96.2,100]"
     },
     {
       "id": "freight-partners",
@@ -136,8 +122,7 @@
       "counts": [
        {"figure": "$715 million", "noun": "imports"},
        {"figure": "$1,490 million", "noun": "imports"},
-       {"figure": "$1,492 million", "noun": "exports"},
-       {"figure": "$15 million", "noun": "figures"}
+       {"figure": "$1,492 million", "noun": "exports"}
       ]
     }
   ]

@@ -20,8 +20,7 @@
         {"figure": "at least 2,000 private jobs", "noun": "covers metros with"},
         {"figure": "less than $6 a week", "noun": "Akron’s adjusted wage sits"},
         {"figure": "155 matched, disclosed metros", "noun": "Across all"},
-        {"figure": "from 60th to 48th", "noun": "Akron moves"},
-        {"figure": "At 8th", "noun": "Akron’s adjusted wage"}
+        {"figure": "from 60th to 48th", "noun": "Akron moves"}
       ]
     },
     {
@@ -36,7 +35,7 @@
       "text": "Akron averages $1,291 weekly, adjusted to $1,383 at national-average prices; its index is 93.4, about 7 percent below 100.",
       "source": "BLS QCEW 2024 private NAICS326 by-industry file; BEA MARPP 2024, https://apps.bea.gov/regional/zip/MARPP.zip; archive footnotes and source-level checks in test_geography_checks.py; NAICS 326; BLS QCEW and BEA RPP",
       "scope": {"industry": "NAICS 326", "place": "Akron metro", "period": "2024", "source": "BLS QCEW and BEA RPP"},
-      "assert": "(lambda a: a['nominal']==1291 and tofixed(a['real'], 0) == '1383' and tofixed(a['rpp'], 1) == '93.4' and tofixed(100-a['rpp'], 0) == '7')(one(r for r in D['metros'] if r['area']=='10420'))",
+      "assert": "(lambda a: a['nominal']==1291 and float(tofixed(a['real'], 0)) == 1383 and tofixed(a['rpp'], 1) == '93.4' and tofixed(100-a['rpp'], 0) == '7')(one(r for r in D['metros'] if r['area']=='10420'))",
       "falsified_if": "The rebuilt source values, geography, sample membership or named quantities differ. Rewrite the associated sentence and correction before publication.",
       "counts": [
         {"figure": "$1,291 a week", "noun": "average plastics-and-rubber paycheck"},

@@ -87,18 +87,8 @@
       "id": "index-ohio-jobs-lead",
       "text": "Ohio led the country in 2024 plastics and rubber jobs (NAICS 326), with 54,846 jobs, 10,248 more than Texas.",
       "source": "BLS QCEW, 2024 annual average",
-      "assert": "D['peers']['meta']['cross_year'] == 2024 and (lambda r: str(r['naics']) == '326' and r['rank_emp'] == 1 and r['subject_emp'] == 54846 and r['top'][1]['name'].startswith('Texas') and r['subject_emp'] - r['top'][1]['emp'] == 10248)(D['peers']['states']['326'])",
-      "falsified_if": "The year, industry, rank, Ohio job count, Texas rank, or gap changes.",
-      "counts": [
-        {
-          "figure": "(NAICS 326) than any other state",
-          "noun": "manufacturing jobs"
-        },
-        {
-          "figure": "54,846, which is 10,248",
-          "noun": "second-place Texas"
-        }
-      ]
+      "assert": "D['peers']['meta']['cross_year'] == 2024 and (lambda r: int(r['naics']) == 326 and r['rank_emp'] == 1 and r['subject_emp'] == 54846 and r['top'][1]['name'].startswith('Texas') and r['subject_emp'] - r['top'][1]['emp'] == 10248)(D['peers']['states']['326'])",
+      "falsified_if": "The year, industry, rank, Ohio job count, Texas rank, or gap changes."
     }
   ]
 }

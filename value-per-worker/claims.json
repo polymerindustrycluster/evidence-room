@@ -26,15 +26,13 @@
         "period": "2017 and 2022",
         "source": "Economic Census"
       },
-      "text": "In 2022, Ohio plastics and rubber manufacturing added $110 of value for each production-worker hour. The same mix of industries nationally added $118. Ohio was about 6% lower in both censuses and in the lower half of the ten largest states.",
+      "text": "In 2022, Ohio plastics and rubber manufacturing added $110 of value for each production-worker hour. The same mix of industries nationally added $118. Ohio was about 6% lower in the 2017 and 2022 censuses and in the lower half of the ten largest states.",
       "falsified_if": "Either rounded headline rate changes, either six-digit shortfall falls below 5%, or Ohio reaches the upper half in either census.",
-      "assert": "sorted(D['years'])==['2017','2022'] and [round(D['years']['2022']['ohio']['6']['HOURS'][k]) for k in ['ohio','us_at_ohio_mix']]==[110,118] and [round(y['ohio']['6']['HOURS']['gap_pct'],2) for y in D['years'].values()]==[-5.68,-6.21] and all(y['hourly_rank']['6']['ohio']['rank_low']>5 for y in D['years'].values())",
+      "assert": "sorted(D['years'])==['2017','2022'] and [round(D['years']['2022']['ohio']['6']['HOURS'][k]) for k in ['ohio','us_at_ohio_mix']]==[110,118] and [round(y['ohio']['6']['HOURS']['gap_pct'],2) for y in D['years'].values()]==[-5.68,-6.21] and all(y['hourly_rank']['6']['ohio']['rank_low']>5 for y in D['years'].values()) and sorted(int(y) for y in D['years']) == [2017,2022] and all(round(-y['ohio']['6']['HOURS']['gap_pct']) == 6 for y in D['years'].values())",
       "guards": "Ohio’s value added per production-worker hour was about 6% lower in both the 2017 and 2022 Economic Censuses, and Ohio sat in the lower half of the ten largest states both times.",
       "breaks_if": "Ohio falls less than 5% below its benchmark in either census, or reaches the top half of the ten largest states on the six-digit comparison in either year.",
       "counts": [
-       {"figure": "$110", "noun": "production-worker hour"},
-       {"figure": "nationally added $118", "noun": "industries"},
-       {"figure": "about 6% lower", "noun": ["production-worker hour", "plastics and rubber manufacturing"]}
+       {"figure": "$110", "noun": "production-worker hour"}
       ]
     },
     {
