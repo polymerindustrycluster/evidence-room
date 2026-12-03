@@ -23,7 +23,7 @@ Affected pages: *accountability, atlas, chain, churn, cluster-health, collaborat
 
 ## 2026-12-03 — What the reproduction box and source register list
 
-The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it. The guide counted 199 fields as exact filters. Some record limits or results. Accountability and Scorecard also called an award lookup a cross-check. Those pages use its outlay figures. The funding map alone uses it for corroboration.
+The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it. The guide counted 199 fields as exact filters. Some record limits or results. Accountability and Scorecard also called an award lookup a cross-check. Those pages use its outlay figures. On the funding map, the lookup cross-checks the signed federal notices.
 
 Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, value-per-worker, wages*.
 
