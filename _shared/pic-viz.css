@@ -533,7 +533,8 @@ th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var
 #footcorr p{max-width:none;font-size:inherit;color:inherit;margin:8px 0 0;line-height:1.5}
 #footcorr > div{margin-top:8px;line-height:1.5}
 #footcorr details{max-width:none;margin:0}
-#footcorr .entry .when{font-weight:700}
+#footcorr :is(b,strong,.when){font-weight:inherit}   /* one weight for every dated first line */
+#footcorr details :is(b,strong){font-weight:700}
 
 /* THE COLD-OPEN STRIP HOST, promoted from eight per-page copies on 2026-08-31 when four
    promoted pages used the class unstyled: a convention defined per page is a convention
