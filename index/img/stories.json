@@ -60,9 +60,9 @@
     }
   },
   "forty-billion": {
-    "inputs": "91b6a0506424f4f273567bfd2e16bc6ae4f51b4c4ca7c2f14cc894a3cb5a76d0",
-    "image": "b4f236f2e9116cdfe015cc88576767476d7ae09f7bede9e3c6584c223d4d967f",
-    "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Undated · Claimed GDP · $40+B. 2017 · GDP, products · $6.03B. 2012 · Manufacturing value added · $10.29B. Products, resins and custom compounding. 2016 · Manufacturing value added · $11.911B. Products, broader resins and synthetics. 2020 · Separate revenue estimate · $42.3B",
+    "inputs": "dde693e1b1da7f9b864aaa9cdfde23843172ae79954ebeb4484c5b8a0e269714",
+    "image": "eaafd3e46078403e2b6166b36e9cf025df9e4ad20c5a81c775a7a820cdf895e6",
+    "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Undated · Claimed GDP · $40+B. 2017 · GDP, products · $6.03B. 2012 · Manufacturing value added · $10.29B. Products, resins, synthetic rubber and custom compounding. 2016 · Manufacturing value added · $11.911B. Products, broader resins and synthetics. 2020 · Separate revenue estimate · $42.3B",
     "figure": {
       "value": "$6.03B",
       "label": "Ohio GDP from plastics and rubber products",

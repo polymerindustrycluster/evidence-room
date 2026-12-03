@@ -264,8 +264,8 @@
   },
   "forty-billion": {
    "screens": 3.7,
-   "words_shown": 489,
-   "words_total": 1143,
+   "words_shown": 492,
+   "words_total": 1146,
    "standfirst_words": 50,
    "type_sizes": 4,
    "text_colours": 4,
@@ -376,6 +376,20 @@
    "measure": "words_shown",
    "from": 791,
    "to": 834,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "forty-billion",
+   "measure": "words_shown",
+   "from": 489,
+   "to": 492,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "forty-billion",
+   "measure": "words_total",
+   "from": 1143,
+   "to": 1146,
    "decision": "2026-12-03"
   }
  ]

@@ -1,4 +1,3 @@
-.hero .wrap > .hero-viz svg { height: 255px; }
 .hero-viz svg text { fill: white; font: 13px Lato, sans-serif; }
 .hero-row { grid-template-columns: minmax(0, 1fr); }
 .band blockquote { margin-inline: 0; max-width: var(--measure); }

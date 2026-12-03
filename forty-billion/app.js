@@ -10,7 +10,7 @@
     [f.revenue, "Separate revenue estimate", ""]
   ];
   const scope = new Map([
-    [f.three, "Products, resins and custom compounding"],
+    [f.three, f.three.scope],
     [f.proxy, "Products, broader resins and synthetics"]
   ]);
   const svg = document.querySelector("#amounts");
@@ -21,7 +21,7 @@
     [labels[i], scope.get(row)].filter(Boolean).join(". ")).join(". ");
   function draw() {
     const width = svg.clientWidth;
-    svg.setAttribute("viewBox", "0 0 " + width + " 255");
+    let height = 255;
     marks.replaceChildren();
     let y = 17;
     bars.forEach(([row], i) => {
@@ -29,12 +29,22 @@
       PV.txt(marks, labels[i], {x: 1, y});
       if (scope.has(row)) {
         y += 16;
-        PV.txt(marks, scope.get(row), {x: 1, y});
+        const label = scope.get(row);
+        const line = PV.txt(marks, label, {x: 1, y});
+        if (line.getComputedTextLength() > width - 2) {
+          const at = label.lastIndexOf(" and ");
+          line.textContent = label.slice(0, at);
+          y += 16;
+          height += 16;
+          PV.txt(marks, label.slice(at + 1), {x: 1, y});
+        }
       }
       PV.el("rect", {x: 1, y: y + 6, width: (width - 2) * row.value / 45,
         height: 9, fill: row === f.revenue ? "#ffffff" : "#70d5dd"}, marks);
       y += 41;
     });
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.style.height = height + "px";
   }
   draw();
   new ResizeObserver(draw).observe(svg);

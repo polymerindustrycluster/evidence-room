@@ -102,6 +102,15 @@ def build(root):
     ]:
         value = Decimal(match(pp[page-1], pattern)[1].replace(',', '')) / divisor
         figure(key, int(value) if value == int(value) else float(value), measure, unit, year, codes, path, page, page-7)
+    # Table A3 gives the Ohio industries behind the rounded 2012 total.
+    table = pp[79].partition('2012 Data:')[2]
+    parts = re.findall(r'^\s*(326|325211|325212|325991)\s+[^\n$]*\$([\d,]+)', table, re.M)
+    require(sorted(code for code, _ in parts) == ['325211', '325212', '325991', '326'],
+            'PDF 80: expected four distinct Ohio industries in Table A3')
+    require(sum(int(v.replace(',', '')) for _, v in parts) == round(figures['three']['value'] * 1000),
+            'PDF 80: industry rows differ from 2012 manufacturing value added')
+    print(f'PDF 80: {len(parts)}/4 component rows sum to the 2012 total')
+    figures['three']['scope'] = 'Products, resins, synthetic rubber and custom compounding'
     match(pp[30], r'72,581')
     match(pp[30], r'996')
     editions = []
@@ -168,6 +177,7 @@ def bind_figures(html, data):
         'check-date': f"{checked.day} {checked:%B %Y}",
         'quoted-jobs': format(data['quoted_job_floor'], ','),
         'reference': str(march['footnote']),
+        'three-scope': f['three']['scope'].lower(),
         'range': f"${round(f['three']['value'])}–{round(f['proxy']['value'])}",
         'calculation': '$' + str(data['revenue_calculation']),
     })
