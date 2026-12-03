@@ -350,3 +350,9 @@ Publish the citation check on the cluster’s own scorecard. The June 2019 repor
 The hub dates the state’s products GDP and says the cluster gave no year for its claim. Those four extra words take the hub’s total word ceiling from 542 to 546. Each value-added bar names the industries it covers.
 
 The 2012 value-added label includes synthetic rubber. Table A3 counts it within industry 32521. The complete scope brings the page to 492 words shown and 1,146 total.
+
+## 2026-12-03 — Count Defense awards across all research fields
+
+Use the recipient’s recorded state and all SBIR and STTR awards for 2020–23. Check the Ohio–US gap by dollars, by year and after removing the five Ohio firms with the most awards. Rank states only. The polymer screen supports two observed shares and no claim about a difference beyond these awards. The first reader is the owner. Record non-use here on 31 January 2027 if the owner has not used the story.
+
+The Defense story adds 28 words to the hub card list and 44 to Key figures. The hub’s total word ceiling rises from 546 to 574 and the Key figures ceiling for words shown rises from 834 to 878.

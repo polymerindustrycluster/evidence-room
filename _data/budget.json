@@ -52,7 +52,7 @@
    "words_total": 1418
   },
   "key-figures": {
-   "words_shown": 834
+   "words_shown": 878
   },
   "freight": {
    "screens": 10,
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 546,
+   "words_total": 574,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -270,6 +270,15 @@
    "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true
+  },
+  "defense-awards": {
+   "screens": 4.3,
+   "words_shown": 441,
+   "words_total": 1096,
+   "standfirst_words": 35,
+   "type_sizes": 4,
+   "text_colours": 4,
+   "method_closed": true
   }
  },
  "raises": [
@@ -390,6 +399,20 @@
    "measure": "words_total",
    "from": 1143,
    "to": 1146,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "index",
+   "measure": "words_total",
+   "from": 546,
+   "to": 574,
+   "decision": "2026-12-03"
+  },
+  {
+   "page": "key-figures",
+   "measure": "words_shown",
+   "from": 834,
+   "to": 878,
    "decision": "2026-12-03"
   }
  ]

@@ -143,6 +143,10 @@ def nojs_html(page: str) -> str:
     word = status_of(page)
     st = STATUS.get(word or "")
     status = f'\n<p class="pv-status" data-status="{word}"><b>{st[0]}</b> {st[1]}</p>' if st else ""
+    if page == "defense-awards":
+        return ('<noscript><div class="wrap pv-nojs"><p>The charts need JavaScript. '
+                'Read the figures below or download the <a href="../defense-awards/data/defense-awards.json">'
+                f'text version with all figures</a>.</p>{status}</div></noscript>')
     if page == "unanswered":
         return ('<noscript><div class="wrap pv-nojs"><p>The chart and question list need JavaScript. '
                 'Read the <a href="../unanswered/data/questions.json">text version with all questions and figures</a>.</p>'
@@ -335,6 +339,34 @@ def check_thumbnails(groups: dict, captures: dict) -> list[tuple[str, str]]:
     return problems
 
 
+def defense_regions(data: dict) -> dict[str, str]:
+    ohio, us, trim = data["ohio"], data["us"], data["trimmed"]
+    polymer, redacted = data["polymer"], data["redacted"]
+    paragraphs = {
+        "totals": (
+            f'Defense made {ohio["defense"]:,} of {ohio["rows"]:,} Ohio awards and '
+            f'{us["defense"]:,} of {us["rows"]:,} US awards. In Ohio it awarded '
+            f'${ohio["defense_dollars"]/1e6:.1f} million of ${ohio["dollars"]/1e6:.1f} million. '
+            f'Nationwide it awarded ${us["defense_dollars"]/1e9:.2f} billion of ${us["dollars"]/1e9:.2f} billion.'),
+        "trimmed": (
+            f'When Ohio’s {trim["firms_removed"]} most-awarded firms and their {trim["removed"]} awards '
+            f'are left out, Defense made {trim["share"]:.1f}% of the remaining awards, '
+            f'{trim["gap"]:.1f} points above the US share.'),
+        "polymer": (
+            f'Defense made {polymer["defense"]} of the {polymer["rows"]} Ohio awards whose title or abstract '
+            f'matched the polymer word list ({100*polymer["defense"]/polymer["rows"]:.0f}%). '
+            f'Across all fields, it made {ohio["defense"]:,} of {ohio["rows"]:,} Ohio awards ({ohio["share"]:.0f}%).'),
+        "redactions": (
+            f'For {redacted["us"]} Defense awards nationwide, including {redacted["ohio"]} in Ohio, '
+            'the abstract held only a redaction marker. Only the title could match.'),
+    }
+    regions = {key: f'<p id="{key}">{value}</p>' for key, value in paragraphs.items()}
+    years = " ".join(f'The award-count gap was {row["gap"]:.1f} points in {year}.'
+                     for year, row in data["years"].items())
+    regions["annual-text"] = f"<noscript><p>{years}</p></noscript>"
+    return regions
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -344,6 +376,9 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out = {"index": {"jobcounts": jobcounts_html(_load("_data", "jobcounts.json")),
                      "cards": cards, "lead": lead},
            "key-figures": {"key-figures": rows}}
+    out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
+    count = len(_load("sources", "data", "registry.json")["sources"])
+    out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for a in sorted(os.listdir(WEB)):
         cp = os.path.join(WEB, a, "claims.json")
         if a.startswith(("_", ".")) or not os.path.isfile(cp):

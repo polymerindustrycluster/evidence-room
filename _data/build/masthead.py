@@ -25,6 +25,7 @@ MASTHEAD_FILE = {
     "federal-money": "federal.json", "funding-map": "funding.json",
     "laborshed": "laborshed.json", "location-quotient": "lq.json",
     "forty-billion": "forty-billion.json",
+    "defense-awards": "defense-awards.json",
     "value-per-worker": "edition.json",
     "freight": "edition.json",
     "key-figures": "edition.json",
@@ -51,7 +52,8 @@ UNCARDED = {
 # Files a derive script reads that neither the page's claims nor its app.js load.
 # derive_sources.py reads these page files when building registry.json.
 EXTRA_READS = {
-    "sources": ["wages/data/wages.json", "laborshed/data/laborshed.json",
+    "key-figures": ["index/data/counts.json"],
+    "sources": ["index/data/counts.json", "wages/data/wages.json", "laborshed/data/laborshed.json",
                 "laborshed/data/bench.json", "timeline/data/timeline.json",
                 "revisions/data/revisions.json", "peers/data/peers.json",
                 "occupations/data/viz-data.json", "location-quotient/data/lq.json",
@@ -147,12 +149,12 @@ def inputs(web, page):
     return sorted(files)
 
 
-def newest_input(web, page, own=True):
+def newest_input(web, page, own=True, exclude=()):
     """(date, path) of the newest dated input, or None when there is none. own=False leaves out the page's own masthead
     file, which is what a derive script needs: it is about to overwrite that file's date."""
     found = []
     for f in inputs(web, page):
-        if not own and f in masthead_files(page):
+        if f in exclude or (not own and f in masthead_files(page)):
             continue
         p = os.path.join(web, f)
         if os.path.exists(p):

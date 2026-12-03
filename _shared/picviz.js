@@ -955,6 +955,12 @@ const PV = (() => {
     return sec;
   }
 
+  function scriptCredit(script) {
+    if (script === "_data/build/derive_forty_billion.py") return "Checked by";
+    if (script === "_data/build/derive_unanswered.py" || script === "_data/build/derive_defense_awards.py") return "Local script";
+    return "Fetched by";
+  }
+
   /* ------------------------------------------------------------ methodology box
 
      Data journalism's standard "How we did this" disclosure, generated rather than
@@ -1154,7 +1160,7 @@ const PV = (() => {
                 ${src.url ? `<p class="mono pv-endpoint">${src.url}</p>` : ""}
                 ${src.docs ? `<p class="pv-method-note"><a href="${src.docs}">Documentation</a></p>` : ""}
                 ${f ? `<dl class="pv-filters">${f}</dl>` : ""}
-                ${src.script ? `<p class="pv-method-note">${src.script === "_data/build/derive_forty_billion.py" ? "Checked by" : "Fetched by"}
+                ${src.script ? `<p class="pv-method-note">${scriptCredit(src.script)}
                   <span class="mono">${src.script}</span></p>` : ""}
               </div>`;
             }).join("")}
@@ -1445,7 +1451,7 @@ const PV = (() => {
   }
 
   return {PIC18_PENDING, PIC18_SWITCHED, jobCounts, differsLink, wordsOnPage, plantBox, scopeChip, scopeLine, tableTools, onFill, whatWeGotWrong, correctionsSummary, correctionsSentence, el, txt, axlab, face, lead, ticks, frame, hoverable, rove, showTip, hideTip, tableView, data, footprint,
-          methodology, figures, chart, chartTitle, footprintBanner, padGrid, mark, allStories, favicon, N,
+          scriptCredit, methodology, figures, chart, chartTitle, footprintBanner, padGrid, mark, allStories, favicon, N,
           CAT, SEQ, GRAY, INK, usd, usdShort, reduced};
 })();
 PV.mark();

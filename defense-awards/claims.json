@@ -1,0 +1,266 @@
+{
+  "hero": "defense-share",
+  "data": "defense-awards.json",
+  "kicker": true,
+  "quote": {
+    "text": "SBA records show that in 2020–23 the Department of Defense made two of every three SBIR and STTR awards to Ohio firms and one in two nationally.",
+    "claims": [
+      "defense-share"
+    ]
+  },
+  "plant": [
+    {
+      "text": "If you run a plant here, these records tell you which department funded work in these programs but cannot tell you your chance of winning an award.",
+      "claims": [
+        "defense-share"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "defense-share",
+      "text": "In 2020–23 the Department of Defense made two of every three small-business research awards (SBIR and STTR) to Ohio firms and one in two nationally. Ohio led by 15.8 percentage points in award counts and 15.5 in dollars. The count gap was 7.3–21.5 points by year and 12.4 points without Ohio’s five most-awarded firms. Defense made 763 of 1,144 Ohio awards and 13,815 of 27,122 US awards. It awarded $370.1 million of $564.9 million in Ohio and $7.95 billion of $15.91 billion nationwide. Removing the five most-awarded Ohio firms drops 271 awards and leaves Defense with 63.3% of the rest.",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
+      "scope": {
+        "industry": "SBIR and STTR",
+        "place": "Ohio",
+        "period": "2020–2023",
+        "source": "SBA"
+      },
+      "assert": "sorted(D['years']) == ['2020','2021','2022','2023'] and [(D[k]['defense'],D[k]['rows'],round(D[k]['share'],1),round(D[k]['dollar_share'],1)) for k in ['ohio','us']]==[(763,1144,66.7,65.5),(13815,27122,50.9,50.0)] and min(D['ohio'][k]-D['us'][k] for k in ['share','dollar_share'])>=10 and min(v['gap'] for v in D['years'].values())>=5 and D['trimmed']['gap']>=10 and D['trimmed']['firms_removed']==5 and [round(D['ohio'][k]-D['us'][k],1) for k in ('share','dollar_share')]==[15.8,15.5] and (D['trimmed']['removed'],round(D['trimmed']['share'],1),round(D['trimmed']['gap'],1))==(271,63.3,12.4) and [(round(D[k]['defense_dollars']/scale,n),round(D[k]['dollars']/scale,n)) for k,scale,n in [('ohio',1e6,1),('us',1e9,2)]]==[(370.1,564.9),(7.95,15.91)]",
+      "falsified_if": "Either pooled gap falls below ten percentage points, any annual count gap below five, or the count gap without Ohio’s five most-awarded firms below ten.",
+      "guards": "Ohio led by 15.8 percentage points in award counts and 15.5 in dollars. The count gap was 7.3–21.5 points by year and 12.4 points without Ohio’s five most-awarded firms.",
+      "breaks_if": "Either pooled gap falls below ten percentage points, any annual count gap below five, or the count gap without Ohio’s five most-awarded firms below ten.",
+      "counts": [
+        {
+          "figure": "In 2020–23 the Department",
+          "noun": "Defense"
+        },
+        {
+          "figure": "two of every three small-business research awards",
+          "noun": "Defense"
+        },
+        {
+          "figure": "(SBIR and STTR) to Ohio firms and one in two",
+          "noun": "nationally"
+        },
+        {
+          "figure": "in 2020–23 the Department",
+          "noun": "SBA records"
+        },
+        {
+          "figure": "two of every three SBIR and STTR awards",
+          "noun": "Defense"
+        },
+        {
+          "figure": "STTR awards to Ohio firms and one in two",
+          "noun": "nationally"
+        },
+        {
+          "figure": "15.8 percentage points",
+          "noun": "award counts"
+        },
+        {
+          "figure": "15.5 in dollars",
+          "noun": "award counts"
+        },
+        {
+          "figure": "7.3–21.5 points",
+          "noun": "count gap"
+        },
+        {
+          "figure": "12.4 points without",
+          "noun": "most-awarded firms"
+        },
+        {
+          "figure": "without Ohio’s five most-awarded",
+          "noun": "firms"
+        },
+        {
+          "figure": "pooled gap falls below ten",
+          "noun": "percentage points"
+        },
+        {
+          "figure": "annual count gap below five",
+          "noun": "points"
+        },
+        {
+          "figure": "without Ohio’s five",
+          "noun": "most-awarded firms"
+        },
+        {
+          "figure": "most-awarded firms below ten",
+          "noun": "count gap"
+        },
+        {
+          "figure": "66.7%",
+          "noun": "Ohio firms"
+        },
+        {
+          "figure": "50.9%",
+          "noun": "nationwide"
+        },
+        {
+          "figure": "65.5%",
+          "noun": "award dollars"
+        },
+        {
+          "figure": "50.0%",
+          "noun": "award dollars"
+        },
+        {
+          "figure": "including Ohio · SBIR and STTR · 2020–23",
+          "noun": "Small Business Administration"
+        },
+        {
+          "figure": "763 of 1,144",
+          "noun": "Ohio awards"
+        },
+        {
+          "figure": "13,815 of 27,122",
+          "noun": "US awards"
+        },
+        {
+          "figure": "$370.1 million",
+          "noun": "Ohio"
+        },
+        {
+          "figure": "$564.9 million",
+          "noun": "Ohio"
+        },
+        {
+          "figure": "$7.95 billion",
+          "noun": "nationwide"
+        },
+        {
+          "figure": "$15.91 billion",
+          "noun": "nationwide"
+        },
+        {
+          "figure": "5 most-awarded firms",
+          "noun": "Ohio"
+        },
+        {
+          "figure": "271 awards",
+          "noun": "left out"
+        },
+        {
+          "figure": "63.3%",
+          "noun": "remaining awards"
+        },
+        {
+          "figure": "12.4 points above",
+          "noun": "US share"
+        }
+      ]
+    },
+    {
+      "id": "annual-gaps",
+      "text": "Ohio’s Defense share exceeded the US share each year.",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
+      "scope": {
+        "industry": "SBIR and STTR",
+        "place": "Ohio",
+        "period": "2020–2023",
+        "source": "SBA",
+        "unchipped": "The chart or text gives the programs, places, period and source."
+      },
+      "assert": "{y:round(v['gap'],1) for y,v in D['years'].items()} == {'2020':7.3,'2021':17.9,'2022':21.5,'2023':16.8}",
+      "falsified_if": "A year’s gap changes at the precision shown.",
+      "counts": [
+        {
+          "figure": "award counts · 2020–23",
+          "noun": "Small Business Administration"
+        },
+        {
+          "figure": "7.3 points in 2020",
+          "noun": "gap"
+        },
+        {
+          "figure": "17.9 points in 2021",
+          "noun": "award"
+        },
+        {
+          "figure": "21.5 points in 2022",
+          "noun": "award"
+        },
+        {
+          "figure": "16.8 points in 2023",
+          "noun": "award"
+        }
+      ]
+    },
+    {
+      "id": "state-shares",
+      "text": "Ohio ranked third among the 26 states with at least 200 awards.",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
+      "scope": {
+        "industry": "SBIR and STTR",
+        "place": "Ohio",
+        "period": "2020–2023",
+        "source": "SBA",
+        "unchipped": "The chart or text gives the programs, places, period and source."
+      },
+      "assert": "[(r['code'],r['name'],r['rows'],r['defense'],round(r['share'],1)) for r in D['states']]==[('AL', 'Alabama', 561, 425, 75.8), ('VA', 'Virginia', 1619, 1125, 69.5), ('OH', 'Ohio', 1144, 763, 66.7), ('FL', 'Florida', 905, 542, 59.9), ('NM', 'New Mexico', 293, 168, 57.3), ('TX', 'Texas', 1522, 853, 56.0), ('MA', 'Massachusetts', 2665, 1441, 54.1), ('NH', 'New Hampshire', 319, 171, 53.6), ('NJ', 'New Jersey', 486, 258, 53.1), ('CO', 'Colorado', 1289, 681, 52.8), ('IN', 'Indiana', 259, 133, 51.4), ('CA', 'California', 5418, 2732, 50.4), ('MD', 'Maryland', 1098, 550, 50.1), ('MI', 'Michigan', 509, 248, 48.7), ('PA', 'Pennsylvania', 1018, 496, 48.7), ('GA', 'Georgia', 360, 168, 46.7), ('AZ', 'Arizona', 531, 243, 45.8), ('UT', 'Utah', 347, 157, 45.2), ('TN', 'Tennessee', 234, 103, 44.0), ('CT', 'Connecticut', 298, 131, 44.0), ('NY', 'New York', 1258, 552, 43.9), ('NC', 'North Carolina', 862, 306, 35.5), ('IL', 'Illinois', 573, 199, 34.7), ('WA', 'Washington', 562, 187, 33.3), ('OR', 'Oregon', 326, 100, 30.7), ('MN', 'Minnesota', 312, 88, 28.2)] and D['ranks']=={'100':3,'200':3,'500':3}",
+      "falsified_if": "Any plotted state changes count, share or rank.",
+      "counts": [
+        {
+          "figure": "third among 26 states with at least 200 awards",
+          "noun": "Ohio ranked"
+        },
+        {
+          "figure": "States with at least 200 SBIR",
+          "noun": "STTR awards"
+        },
+        {
+          "figure": "STTR awards · 2020–23",
+          "noun": "Small Business Administration"
+        },
+        {
+          "figure": "also ranked third",
+          "noun": "cutoff"
+        },
+        {
+          "figure": "100 or 500",
+          "noun": "awards"
+        }
+      ]
+    },
+    {
+      "id": "polymer-counts",
+      "text": "Defense made 27 of the 50 Ohio awards whose title or abstract matched the polymer terms.",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
+      "scope": {
+        "industry": "SBIR and STTR",
+        "place": "Ohio",
+        "period": "2020–2023",
+        "source": "SBA",
+        "unchipped": "The chart or text gives the programs, places, period and source."
+      },
+      "assert": "D['polymer']['defense']==27 and D['polymer']['rows']==50 and D['redacted']=={'ohio':20,'us':441} and round(100*D['polymer']['defense']/D['polymer']['rows'])==54 and round(D['ohio']['share'])==67 and [round(v) for v in D['polymer']['interval']]==[39,68] and D['polymer']['confidence']==95",
+      "falsified_if": "Any matched count or redacted abstract count changes.",
+      "counts": [
+        {
+          "figure": "27 of the 50",
+          "noun": "Ohio awards"
+        },
+        {
+          "figure": "54%",
+          "noun": "polymer"
+        },
+        {
+          "figure": "67%",
+          "noun": "Ohio awards"
+        },
+        {
+          "figure": "441 Defense awards",
+          "noun": "nationwide"
+        },
+        {
+          "figure": "20 in Ohio",
+          "noun": "abstract"
+        }
+      ]
+    }
+  ]
+}

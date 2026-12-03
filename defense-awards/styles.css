@@ -1,0 +1,15 @@
+.hero-viz svg, .band svg { display: block; width: 100%; }
+.hero .wrap > .hero-viz svg { height: 156px; }
+svg text { fill: var(--text); font: 13px Lato, sans-serif; }
+.hero-viz svg text { fill: white; }
+.hero-row { grid-template-columns: minmax(0,1fr); }
+#annual { height: 116px; }
+#states { height: 624px; }
+.foot{border-top:1px solid var(--line);padding:34px 0 40px;
+  font-size:var(--fs-4);line-height:1.6;color:var(--text)}
+.foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
+.foot p{margin:0 0 12px}
+.foot a{color:var(--teal)}
+.foot-more{font-size:var(--fs-3);font-weight:700;color:var(--teal)}
+.foot-note{font-size:var(--fs-4);color:var(--muted)}
+.foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}

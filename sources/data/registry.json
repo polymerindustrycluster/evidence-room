@@ -3,12 +3,12 @@
   "status": "PUBLISHED",
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
-  "as_of": "2026-09-11",
+  "as_of": "2026-12-03",
   "definition": "How you get it is DERIVED from the endpoint\u2019s shape, not declared in the registry, and the four tests run IN THIS ORDER: no endpoint at all is an internal record; then a URL ending in a file extension is a bulk download; then a URL with an api path segment is an API request; then a URL ending in a directory is a bulk download; and anything left is a portal query. The order is printed because it decides the answer rather than describing it: two of these endpoints end in a directory AND carry an api segment, and reading the tests in a different order relabels them. The rule is on the page so a reader can disagree with a label rather than inherit it.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives both credits and licence links. Nineteen entries record terms alone. Two record both terms and a licence.",
-  "caution": "Six of the 47 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "caution": "Six of the 48 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
   {
@@ -1121,6 +1121,36 @@
    "n_pages": 2
   },
   {
+   "key": "sbir",
+   "name": "Small business research awards",
+   "short": "Small business research awards",
+   "agency": "US Small Business Administration",
+   "url": "https://www.sbir.gov/data-resources",
+   "docs": null,
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Research award rows by phase and award year.",
+   "good": "Counting awards under alternative topic screens.",
+   "cannot": "No verified link to each project\u2019s first award.",
+   "filters": [
+    [
+     "scope",
+     "2020\u20132023, SBIR and STTR, all phases. Ohio and US by recipient address and awarding department. Polymer screen uses title and abstract."
+    ]
+   ],
+   "pages": [
+    "defense-awards",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
    "key": "uspto",
    "name": "USPTO Open Data Portal, patent applications search",
    "short": "USPTO patent applications",
@@ -1861,13 +1891,13 @@
    "n_pages": 1
   },
   {
-   "key": "sbir",
-   "name": "Small business research awards",
-   "short": "Small business research awards",
+   "key": "sbir_directory",
+   "name": "Small business research award directory",
+   "short": "Research award directory",
    "agency": "US Small Business Administration",
-   "url": "https://www.sbir.gov/data-resources",
+   "url": "https://www.sbir.gov/awards",
    "docs": null,
-   "script": "_data/build/derive_unanswered.py",
+   "script": "_data/build/derive_defense_awards.py",
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1875,17 +1905,17 @@
    "licence_url": null,
    "attribution": null,
    "terms": null,
-   "is": "Research award rows by phase and award year.",
-   "good": "Counting awards under alternative topic screens.",
-   "cannot": "No verified link to each project\u2019s first award.",
+   "is": "Directory counts by award year.",
+   "good": "Checking coverage of the award file.",
+   "cannot": "No explanation for a difference between counts.",
    "filters": [
     [
      "scope",
-     "2020\u20132023, Ohio award addresses, both programs and all phases, title and abstract screens"
+     "Award-year counts for 2020\u20132023, retrieved 2 December 2026"
     ]
    ],
    "pages": [
-    "unanswered"
+    "defense-awards"
    ],
    "n_pages": 1
   },
@@ -2220,6 +2250,14 @@
    "n_sources": 2
   },
   {
+   "slug": "defense-awards",
+   "sources": [
+    "sbir",
+    "sbir_directory"
+   ],
+   "n_sources": 2
+  },
+  {
    "slug": "realwage",
    "sources": [
     "bea_rpp",
@@ -2310,8 +2348,8 @@
   }
  ],
  "totals": {
-  "n_sources": 47,
-  "n_pages": 27,
+  "n_sources": 48,
+  "n_pages": 28,
   "n_key_required": 6,
   "key_sources": [
    "bea_sagdp2",
@@ -2330,12 +2368,12 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 205,
+  "n_filter_lines": 206,
   "routes": {
    "bulk": 14,
    "internal": 6,
    "api": 16,
-   "portal": 11
+   "portal": 12
   },
   "n_licensed": 2,
   "licensed_sources": [
@@ -2343,7 +2381,7 @@
    "onet_education"
   ],
   "n_terms": 21,
-  "n_public": 41,
+  "n_public": 42,
   "most_used": "qcew",
   "most_used_pages": 8,
   "n_single_source_pages": 9,
@@ -2358,7 +2396,7 @@
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 65,
+  "n_build_scripts": 66,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -2370,6 +2408,7 @@
   "collaboration": "PROTOTYPE",
   "corrections": "PUBLISHED",
   "cost-scissors": "PUBLISHED",
+  "defense-awards": "PUBLISHED",
   "federal-money": "PUBLISHED",
   "forty-billion": "PUBLISHED",
   "freight": "PUBLISHED",
@@ -3776,14 +3815,14 @@
   }
  ],
  "checks": {
-  "n_pages": 27,
-  "n_claims": 576,
+  "n_pages": 28,
+  "n_claims": 580,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 554,
+  "n_auto": 558,
   "n_hub_claims": 7,
-  "n_site_claims": 583,
-  "n_site_pages": 29
+  "n_site_claims": 587,
+  "n_site_pages": 30
  },
  "vintage": {
   "n_revised": 259,
