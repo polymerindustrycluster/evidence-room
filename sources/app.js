@@ -524,7 +524,7 @@ function drawRegistry() {
       ${filters ? `<details><summary>Selections and source notes
         (${s.filters.length})</summary><dl>${filters}</dl></details>` : ""}
       <p class="dep">${s.docs ? `<a href="${s.docs}">Agency documentation</a> &middot; ` : ""}
-        ${s.script ? `Fetched by <span class="mono">${s.script}</span> &middot; ` : ""}
+        ${s.script ? `${s.script === "_data/build/derive_forty_billion.py" ? "Checked by" : "Fetched by"} <span class="mono">${s.script}</span> &middot; ` : ""}
         Used by ${s.pages.length ? s.pages.map(pageLink).join(", ")
                                  : "no published page"}</p>
     </div>`;

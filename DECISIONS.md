@@ -342,3 +342,11 @@ Readers with JavaScript off can still read entries that live in a data file. A p
 Name the data files that the assertions test and the site-wide scope of each record’s filters. On Sources, distinguish licence coverage from filled registry fields and identify the geography and files behind the worked examples. The new correction summary brings Value per worker to 1,458 total words, seven above its former ceiling.
 
 The figure-and-noun check reads the no-script article text. It skips the marked correction summary because the count there refers to log entries. The consistency check verifies those entries. The revision date and the rest of the article stay in the noun check.
+
+## 2026-12-03 — Test the cluster’s Ohio GDP citation
+
+Publish the citation check on the cluster’s own scorecard. The June 2019 report supports the employee count and counts workplaces. Its Ohio GDP and manufacturing value-added figures cover different industries and years. Keep the separate revenue estimate in its own section. The documents give no basis for linking the two figures. Use the report’s printed GDP figure and date the later federal release. The new story adds a chart card to the hub and a row to Key figures. The first reader is the owner. Check for non-use on 31 January 2027.
+
+The hub dates the state’s products GDP and says the cluster gave no year for its claim. Those four extra words take the hub’s total word ceiling from 542 to 546. Each value-added bar names the industries it covers.
+
+The 2012 value-added label includes synthetic rubber. Table A3 counts it within industry 32521. The complete scope brings the page to 492 words shown and 1,146 total.
