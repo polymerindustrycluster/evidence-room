@@ -284,7 +284,7 @@
    "falsified_if": "Any of the three counts moves. They are printed together because the recipe's claim is that one table holds three defensible units, and a reader who cannot see all three will pick the first one and describe it as one of the others. The 72 is asserted as a product rather than a constant, so a footprint or code-set change fails here. The literals in this assertion were added on 2026-09-01, when this sentence stopped being rendered from the registry at runtime and became text in index.html. While app.js printed it, the sentence could not disagree with the data; now it can, and this is the only thing standing between a refetch and a paragraph nobody re-read. The nesting clause is what keeps the sentence honest about WHICH set is wider: every register code has to sit inside a cover code, because the paragraph's claim is that the weightable set contains the measured one and not the other way round. The difference compares disclosed totals. Suppressed rows prevent assigning the residual to specific industries.",
    "counts": [
     {"figure": "51 published cells out of 72 possible", "noun": "The table holds"},
-    {"figure": "six industry codes", "noun": "across twelve counties"},
+    {"figure": "72 possible, six", "noun": "industry codes"},
     {"figure": "35 rows", "noun": "That leaves"},
     {"figure": "27 pay above", "noun": "their county"},
     {"figure": "29,081", "noun": "in a group that out-pays"},
