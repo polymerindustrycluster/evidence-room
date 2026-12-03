@@ -356,3 +356,7 @@ The 2012 value-added label includes synthetic rubber. Table A3 counts it within 
 Use the recipient’s recorded state and all SBIR and STTR awards for 2020–23. Check the Ohio–US gap by dollars, by year and after removing the five Ohio firms with the most awards. Rank states only. The polymer screen supports two observed shares and no claim about a difference beyond these awards. The first reader is the owner. Record non-use here on 31 January 2027 if the owner has not used the story.
 
 The Defense story adds 28 words to the hub card list and 44 to Key figures. The hub’s total word ceiling rises from 546 to 574 and the Key figures ceiling for words shown rises from 834 to 878.
+
+## 2026-12-03 — Check the figures in each headline and standfirst
+
+Walk the page folders and the source registry. Use Chromium with scripts off to read each bundle’s headline and standfirst. Bind each printed numeral in that text to a data-checked claim and report when a page or its text cannot be inspected. Report the year tokens skipped and the pages inspected. Keep the eight-word noun rule for every declared binding.

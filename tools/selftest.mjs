@@ -88,6 +88,26 @@ const CASES = [
    expect: /figure '15\.8 percentage points'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed pooled count gap in the standfirst",
    inject: s => s.replace(/(<p class="stand">[^<]*?)15\.8 percentage points/, (_, prefix) => prefix + "19.8 percentage points")},
+  {gate: "nouns", page: "freight", file: "freight/claims.json",
+   prepare: ["tools/pagetext.mjs", "freight"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "freight"],
+   expect: /headlines: unbound numeral/,
+   defect: "every freight binding is removed",
+   inject: s => {
+     const spec = JSON.parse(s);
+     for (const claim of spec.claims) delete claim.counts;
+     return JSON.stringify(spec);
+   }},
+  {gate: "nouns", page: "freight", prepare: ["tools/pagetext.mjs", "freight"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "freight"],
+   expect: /standfirsts: unbound numeral '\$17\.4'/,
+   defect: "the freight standfirst changes the shipped value while the headline stays correct",
+   inject: s => s.replace("freight zone shipped about $16.4 billion", "freight zone shipped about $17.4 billion")},
+  {gate: "nouns", page: "unanswered", prepare: ["tools/pagetext.mjs", "unanswered"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "unanswered"],
+   expect: /standfirsts: unbound numeral '16'/,
+   defect: "the unanswered standfirst replaces a word with an unchecked numeral",
+   inject: s => s.replace("questions aside, some after a lookup", "questions aside, 16 after a lookup")},
   {gate: "claims", page: "defense-awards", file: "defense-awards/data/defense-awards.json",
    command: "python3", args: ["_data/build/verify_claims.py", "defense-awards"],
    expect: /FAIL[^\n]*state-shares/,
