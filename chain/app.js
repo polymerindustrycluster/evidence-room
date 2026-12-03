@@ -606,7 +606,7 @@ PV.figures([
 
 /* The page's own dated correction, in the house block (2026-10-04, DECISIONS.md D1). */
 PV.whatWeGotWrong([{
-  when: "4 October 2026",
+  when: "Correction, 4 October 2026.",
   was: "The methods called this register&rsquo;s fourteen counties NEO-14.",
   is: "They are PIC-12+2: the twelve PIC-12 counties plus Columbiana and Tuscarawas. " +
     "NEO-14 now names only the different fourteen-county set that PIC&rsquo;s company vault " +

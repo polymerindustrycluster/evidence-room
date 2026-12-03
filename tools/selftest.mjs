@@ -248,7 +248,7 @@ const CASES = [
 
   {gate: "classes", page: "sources", file: "sources/index.html", args: ["sources"], expect: /unseen-footer-class/,
    defect: "an undefined footer class on a page styled through :has(footer.foot)",
-   inject: s => s.replace('class="page-foot foot"', 'class="page-foot foot unseen-footer-class"')},
+   inject: s => s.replace('<footer class="foot">', '<footer class="foot unseen-footer-class">')},
 
   {gate: "centres", page: "wages", args: [".","wages"], expect: /panel-text-inset/,
    defect: "opening chart labels drawn flush with the panel edge",
@@ -265,6 +265,18 @@ const CASES = [
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
    defect: "a narrow lede centred by its own auto margins",
    inject: s => s.replace("</head>", "<style>.band .lede{width:488px;margin-inline:auto!important}</style></head>")},
+
+  {gate: "columns", page: "scorecard", args: ["scorecard"], expect: /sc cell spills:/,
+   defect: "scorecard cells spill into their neighbours in a fixed 678px table",
+   inject: s => s.replace("</head>", "<style>#board{width:678px!important}.sc{table-layout:fixed}</style></head>")},
+
+  {gate: "columns", page: "timeline", args: ["timeline"], expect: /table scrolls below figure width/,
+   defect: "the timeline archive scrolls in a 678px box on a wide screen",
+   inject: s => s.replace("</head>", "<style>.tablewrap{width:678px!important}</style></head>")},
+
+  {gate: "columns", page: "occupations", args: ["occupations"], expect: /table box at 850px/,
+   defect: "a table that fits without scrolling takes a third desktop width",
+   inject: s => s.replace("</head>", "<style>#paytable .pv-tablewrap{width:850px}</style></head>")},
 
   {gate: "columns", page: "wages", args: ["wages"], expect: /div.legend: .*width 980/,
    defect: "a legend at chart width",

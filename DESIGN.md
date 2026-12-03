@@ -58,6 +58,7 @@ Dated corrections sit first in the footer, above the links to other pages.
 The masthead, story and footer share one left edge. Above the phone breakpoint the wrap sets
 a 678 px text column. Headings, controls, legends, table links and source lines fill that
 column. A chart can extend to the right, up to 980 px. Narrow charts take the text width.
+A table uses the text width if it fits. Otherwise it takes the figure width from the same edge and may scroll if it still needs more room.
 The opening chart follows the byline. A side-by-side opening was tried and dropped: on a desktop it squeezed the standfirst to under half the measure.
 
 **Folded, closed until the reader opens it**

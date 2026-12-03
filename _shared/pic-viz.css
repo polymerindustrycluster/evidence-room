@@ -464,7 +464,9 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
   }
   body:has(footer.foot) .closer .wrap{width:var(--measure);padding-inline:0;margin-inline:max(32px, calc((100% - 980px) / 2)) 0}
   body:has(footer.foot) :is(main,footer,.hero) .wrap > *{margin-inline:0}
-  body:has(footer.foot) .wrap > .chart:not(.narrow){width:var(--figure)}
+  body:has(footer.foot) .wrap > .chart:not(.narrow),
+  body:has(footer.foot) .wide-table:is(.board,.tablewrap,.table-scroll),
+  body:has(footer.foot) .wide-table .pv-tablewrap{width:var(--figure);max-width:var(--figure)}
   body:has(footer.foot) .hero .hero-viz{width:100%;margin-inline:0}
 }
 

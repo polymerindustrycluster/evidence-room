@@ -30,12 +30,8 @@
   line-height:1.62;color:var(--muted);border-top:2px solid var(--lime);padding:13px 0 0}
 .realnote b{color:var(--text)}
 
+.foot{color:var(--muted);padding:30px 0 42px;font-size:var(--fs-4)}
 /* Footer — the story visibly ends on its own ground, identity then hub link. */
-.page-foot{color:var(--muted);padding:30px 0 38px;font-size:var(--fs-4)}
-.page-foot p{margin:0 0 6px;max-width:var(--measure);margin-left:auto;margin-right:auto}
-.page-foot p:last-child{margin-bottom:0}
-.page-foot b{color:var(--text);}
-.page-foot a{color:var(--teal)}
 .foot-k{margin:0;font-size:var(--fs-4);
   font-weight:900;color:var(--muted)}
 .foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}

@@ -23,6 +23,7 @@ export function geometry() {
     const measure = panel ? Math.min(678,panel.getBoundingClientRect().width - 2*inset) : 678;
     rows.push({block:e.localName + (e.id ? "#" + e.id : "") + [...e.classList].map(c => "."+c).join(""),
       left:r.left, width:r.width, edge:edge+inset, measure, chart:e.matches(".chart:not(.narrow), .chart:not(.narrow) svg, .chainwrap, .chainwrap > svg"), narrow:e.matches(".chart.narrow"),
+      wideTable:e.matches(".wide-table:is(.board,.table-scroll,.tablewrap)"),
       text:e.matches("h1,h2,p.stand,p.lede,.pv-plant,.legend,.pv-table > summary")});
   }
   if (!rows.length) throw new Error("No rendered blocks");
@@ -82,18 +83,51 @@ export function panelGeometry() {
   return {panels,lines,faults:[...new Set(faults)]};
 }
 
-export async function audit(root, names, widths, check, inspectPanels = false) {
+// Measure the scrollport, then each cell. An oversized table inside a full-width scrollport is valid.
+function tableGeometry() {
+  const faults = [];
+  let tables = 0, cells = 0;
+  const figure = Math.min(980, innerWidth - 64);
+  for (const table of document.querySelectorAll("main table")) {
+    if (!table.checkVisibility() || !table.offsetWidth || table.closest("details:not([open])")) continue;
+    tables++;
+    let box = table;
+    for (let el = table.parentElement; el && !el.matches(".wrap"); el = el.parentElement) {
+      if (["scroll", "auto"].includes(getComputedStyle(el).overflowX)) {
+        box = el;
+        break;
+      }
+    }
+    const width = box.getBoundingClientRect().width;
+    const panel = table.closest(".hero-viz,.chainwrap");
+    const measure = panel ? Math.min(678, panel.clientWidth - 36) : 678;
+    const name = table.id || table.className || table.caption?.textContent.trim().slice(0,40) || "table";
+    if (Math.abs(width - measure) > 2 && Math.abs(width - figure) > 2)
+      faults.push(name + " table box at " + width + "px");
+    if (box.scrollWidth > box.clientWidth + 1 && width < figure - 2)
+      faults.push(name + " table scrolls below figure width");
+    for (const cell of table.querySelectorAll("th,td")) {
+      if (!cell.checkVisibility() || !cell.clientWidth) continue;
+      cells++;
+      if (cell.scrollWidth > cell.clientWidth + 1)
+        faults.push(name + " cell spills: " + cell.textContent.trim().slice(0,40));
+    }
+  }
+  return {tables, cells, faults};
+}
+
+export async function audit(root, names, widths, check, inspect) {
   const pages = names.length ? names : readdirSync(root,{withFileTypes:true})
     .filter(d=>d.isDirectory() && !d.name.startsWith("_") && d.name !== "dist" && existsSync(resolve(root,d.name,"index.html")))
     .map(d=>d.name);
   const browser = await launch();
-  let faults=0, checked=0, panels=0, lines=0;
+  let faults=0, checked=0, panels=0, lines=0, tables=0, cells=0;
   try {
     for (const width of widths) {
       const page=await browser.newPage({viewport:{width,height:900}});
       for (const slug of pages.filter(p=>!standalone.includes(p))) {
         await gotoReady(page,pathToFileURL(resolve(root,"dist",slug+".html")).href);
-        if (inspectPanels && (width === 390 || width === 1280)) {
+        if (inspect === "panels" && (width === 390 || width === 1280)) {
           const result=await page.evaluate(panelGeometry);
           panels+=result.panels;
           lines+=result.lines;
@@ -106,11 +140,25 @@ export async function audit(root, names, widths, check, inspectPanels = false) {
         for (const r of bad) console.log(`${slug} ${width} ${r.block}: left ${r.left.toFixed(1)}, width ${r.width.toFixed(1)}, masthead ${r.edge.toFixed(1)}`);
         faults+=bad.length;
         checked+=rows.length;
+        if (inspect === "tables" && (width === 1024 || width === 1280)) {
+          for (const state of ["closed","open"]) {
+            await page.evaluate(open => {
+              document.querySelectorAll("details").forEach(d => d.open = open);
+              return new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+            }, state === "open");
+            const result = await page.evaluate(tableGeometry);
+            tables += result.tables;
+            cells += result.cells;
+            faults += result.faults.length;
+            for (const fault of result.faults) console.log(slug, width, state, fault);
+          }
+        }
       }
       await page.close();
     }
   } finally { await browser.close(); }
-  if (inspectPanels) console.log(`${panels} filled panels, ${lines} text lines or labels`);
+  if (inspect === "tables") console.log(`${tables} visible tables, ${cells} cells in closed and open states`);
+  if (inspect === "panels") console.log(`${panels} filled panels, ${lines} text lines or labels`);
   console.log(`${checked} block measurements, ${faults} violations`);
   if (faults) process.exitCode=1;
 }

@@ -557,7 +557,7 @@ figures([
 }
 
 /* The page’s own corrections, standing together — editorial standard rule 6. */
-const corrections = PV.whatWeGotWrong([
+PV.whatWeGotWrong([
   {when: "2026-09-08 &middot; ratio review",
    was: `The small-record comparison said about 2.5 times. Its stored ratio was 2.48,
      and the small-and-brief ratio was 2.37.`,
@@ -618,14 +618,6 @@ const corrections = PV.whatWeGotWrong([
    is: "The computed figure is 61% (44 completions against 114).",
    why: "A hand-rounded number outlived the calculation that produced it. The published figure is now computed and asserted."},
 ]);
-
-for (const entry of corrections.querySelectorAll(".entry")) {
-  const fold = document.createElement("details");
-  fold.className = "pv-more";
-  fold.innerHTML = "<summary>What changed</summary>";
-  fold.append(...entry.querySelectorAll("p:not(.when)"));
-  entry.append(fold);
-}
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 await PV.methodology({page: "programs", meta: D.meta});

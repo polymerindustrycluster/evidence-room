@@ -314,3 +314,9 @@ Use the Cleveland–Akron–Canton freight zone for 2022 only. It covers thirtee
 ## 2026-12-02 — A new story may lift the hub's and Key figures' ceilings by its own card and row (John Swanson)
 
 The hub and the Key figures page each gain one card or one row when a story is added, so their word ceilings, set on 1 December for 19 stories, cannot hold. A pull request that adds a story may raise the hub's words-total ceiling and the Key figures words ceiling by the length of the new card and the new row, and by no more. Each raise is a row under `raises` in `_data/budget.json` that cites this entry. The screens ceilings do not move, and no other page's ceiling moves this way. First use: the freight story (hub 469 to 487 words; Key figures 740 to 742).
+
+## 2026-12-02 — A table is a figure (controller's reading, owner to confirm at merge)
+
+This extends the one-left-edge ruling to tables. A table that fits the text column stays there.
+A table that needs more space takes the full figure width from the same edge. It may scroll
+horizontally once it reaches that width. Its fold link and source line keep the text width.

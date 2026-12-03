@@ -1433,12 +1433,12 @@ const PV = (() => {
   function whatWeGotWrong(entries) {
     if (!entries || !entries.length) return null;
     const sec = document.getElementById("footcorr");
-    sec.insertAdjacentHTML("beforeend", entries.map(e => `<div class="entry">
-        <p class="when">${e.when}</p>
-        <p><b>Was:</b> ${e.was}</p>
-        <p><b>Is:</b> ${e.is}</p>
-        ${e.why ? `<p><b>Why it happened:</b> ${e.why}</p>` : ""}
-      </div>`).join(""));
+    for (const e of entries) {
+      const body = [`<p><b>Was:</b> ${e.was}</p>`, `<p><b>Is:</b> ${e.is}</p>`];
+      if (e.why) body.push(`<p><b>Why it happened:</b> ${e.why}</p>`);
+      sec.insertAdjacentHTML("beforeend", `<div class="entry"><p class="when">${e.when}</p>
+        <details class="pv-more"><summary>What changed</summary>${body.join("")}</details></div>`);
+    }
     return sec;
   }
 
