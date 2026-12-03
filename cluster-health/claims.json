@@ -100,7 +100,10 @@
    "source": "workplaces.json county contributions, derived from QCEW county cells",
    "assert": "(lambda cs: len(cs)==12 and len([r for r in cs if r['jobs_change']<0])==8 and len([r for r in cs if r['jobs_change']>0])==4 and sum(r['jobs_change'] for r in cs)==-2041 and sum(r['establishments_change'] for r in cs)==4 and min(cs,key=lambda r:r['jobs_change'])['name']=='Summit' and one(r for r in cs if r['name']=='Summit')['jobs_change']==-516 and [(r['establishments_2022'],r['establishments_2025']) for r in cs if r['name']=='Summit']==[(74,76)])(D['workplaces']['counties'])",
    "actual": "D['workplaces']['counties']",
-   "falsified_if": "Any county switches direction, Summit ceases to have the largest decline, or county changes do not sum to the region. This describes county totals, not the same plants over time."
+   "falsified_if": "Any county switches direction, Summit ceases to have the largest decline, or county changes do not sum to the region. This describes county totals, not the same plants over time.",
+   "counts": [
+    {"figure": "2,041", "noun": "jobs"}
+   ]
   },
   {
    "id": "scale-level",

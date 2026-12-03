@@ -360,3 +360,5 @@ The Defense story adds 28 words to the hub card list and 44 to Key figures. The 
 ## 2026-12-03 — Check the figures in each headline and standfirst
 
 Walk the page folders and the source registry. Use Chromium with scripts off to read each bundle’s headline and standfirst. Bind each printed numeral in that text to a data-checked claim and report when a page or its text cannot be inspected. Report the year tokens skipped and the pages inspected. Keep the eight-word noun rule for every declared binding.
+
+Unanswered and Corrections pass by name with zero headline or standfirst numerals. Body numerals fall outside this rule. The per-page coverage table records them alongside passing bindings for later review.
