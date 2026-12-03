@@ -285,7 +285,7 @@
    "docs": "https://www.bls.gov/oes/tables.htm",
    "filters": {
     "sheet": "MSA_M2024_dl",
-    "geography": "Metropolitan areas may cross the county footprint, as in the Bureau of Economic Analysis (BEA) regional price parities (RPP) series.",
+    "geography": "Metro areas can cross county boundaries used for local comparisons.",
     "note": "One year only. This is a level, not a trend; the wage trend on the talent page comes from QWI instead.",
     "user_agent": "www.bls.gov returns 403 to a scripted request with no User-Agent and to one impersonating a browser, and 200 to one naming a contact address. contact.py holds the single address this repository sends. data.bls.gov, which the QCEW (the Quarterly Census of Employment and Wages) pulls use, serves any of them."
    },
