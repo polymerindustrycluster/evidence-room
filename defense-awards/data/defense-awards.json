@@ -113,6 +113,7 @@
     "defense_dollars": 268943119.0,
     "share": 63.34478808705613,
     "dollar_share": 61.362284225540236,
+    "firms_removed": 5,
     "removed": 271,
     "gap": 12.408278980058121
   },
@@ -386,6 +387,7 @@
   "polymer": {
     "rows": 50,
     "defense": 27,
+    "confidence": 95,
     "interval": [
       39.324198,
       68.185082
@@ -396,5 +398,6 @@
     "ohio": 20
   },
   "file_rows": 207731,
+  "excluded_year": "2024",
   "excluded_2024": 23
 }

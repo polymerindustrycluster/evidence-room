@@ -37,7 +37,7 @@ POLYMER = re.compile(r"\b(polymers?|polymeric|polymerization|copolymers?|thermop
 FACET = re.compile(r'<label\b[^>]*\bfor="edit-year-(\d{4})"[^>]*>\s*\1\s*\(([\d,]+)\)\s*</label>')
 
 
-def interval(k, n):
+def interval(k, n, confidence):
     """Invert the two binomial tails for the exact 95% interval."""
     ends = []
     for lower in (True, False):
@@ -46,7 +46,7 @@ def interval(k, n):
         for _ in range(55):
             p = (lo + hi) / 2
             tail = sum(comb(n, i) * p**i * (1-p)**(n-i) for i in terms)
-            if (tail < .025) == lower:
+            if (tail < (100-confidence)/200) == lower:
                 lo = p
             else:
                 hi = p
@@ -67,11 +67,12 @@ def derive(records, directory):
     by_state, by_year, by_firm = defaultdict(list), defaultdict(list), defaultdict(list)
     ohio_year = defaultdict(list)
     polymer, redacted = Counter(), Counter()
+    excluded_year = "2024"
     total = year24 = 0
     for row in records:
         total += 1
         year = row["Award Year"]
-        year24 += year == "2024"
+        year24 += year == excluded_year
         if year not in YEARS or row["Program"] not in ("SBIR", "STTR"):
             continue
         state = row["State"].strip().upper()
@@ -99,20 +100,22 @@ def derive(records, directory):
         years[year] = dict(ohio=o, us=u, gap=o["share"]-u["share"],
                            directory=directory[year], difference=u["rows"]-directory[year])
     ordered = sorted(by_firm, key=lambda key: (-len(by_firm[key]), key))
-    trimmed = shares([r for key in ordered[5:] for r in by_firm[key]])
-    trimmed.update(removed=ohio["rows"]-trimmed["rows"], gap=trimmed["share"]-us["share"])
+    top_firms = 5
+    trimmed = shares([r for key in ordered[top_firms:] for r in by_firm[key]])
+    trimmed.update(firms_removed=top_firms, removed=ohio["rows"]-trimmed["rows"], gap=trimmed["share"]-us["share"])
     states = sorted((dict(code=s, name=STATES[s], **shares(rows)) for s, rows in by_state.items() if s in STATES),
                     key=lambda s: (-s["share"], s["code"]))
     ranks = {}
     for cutoff in (100, 200, 500):
         cohort = [s["code"] for s in states if s["rows"] >= cutoff]
         ranks[str(cutoff)] = cohort.index("OH")+1 if "OH" in cohort else None
-    polymer["interval"] = interval(polymer["defense"], polymer["rows"])
+    polymer["confidence"] = 95
+    polymer["interval"] = interval(polymer["defense"], polymer["rows"], polymer["confidence"])
     return dict(meta=dict(status="PUBLISHED", as_of="2026-12-02",
                           source="SBA award_data.csv and awards-facets.html, retrieved 2 December 2026."),
                 ohio=ohio, us=us, years=years, trimmed=trimmed, ranks=ranks,
                 states=[s for s in states if s["rows"] >= 200], polymer=dict(polymer),
-                redacted=dict(redacted), file_rows=total, excluded_2024=year24)
+                redacted=dict(redacted), file_rows=total, excluded_year=excluded_year, excluded_2024=year24)
 
 
 def check(data, published):

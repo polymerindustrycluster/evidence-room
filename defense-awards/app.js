@@ -51,10 +51,9 @@ function dots(id, rows, max) {
   });
 }
 dots("annual", Object.entries(d.years).map(([label,r]) => ({label, value:r.gap, unit:r.gap.toFixed(1)+" pts"})), 25);
-set("trimmed", "Set aside Ohio’s five firms with the most awards, and " + d.trimmed.removed +
+set("trimmed", "Set aside Ohio’s " + d.trimmed.firms_removed + " firms with the most awards, and " + d.trimmed.removed +
   " awards drop out. Defense still made " + pct(d.trimmed.share) + " of the remaining awards, " + d.trimmed.gap.toFixed(1) + " percentage points above the full US share.");
 dots("states", d.states.map(r => ({label:r.name, value:r.share, unit:pct(r.share)})), 100);
-set("ranks", "Ohio ranked third among these " + d.states.length + " states. It also ranked third with the cutoff at 100 or 500 awards.");
 set("polymer", "Defense made " + d.polymer.defense + " of the " + d.polymer.rows +
   " Ohio awards whose title or abstract matched the polymer word list (" + Math.round(100*d.polymer.defense/d.polymer.rows) +
   "%). Across all fields, it made " + count(d.ohio.defense) + " of " + count(d.ohio.rows) + " Ohio awards (" + Math.round(d.ohio.share) + "%).");
@@ -62,10 +61,10 @@ set("redactions", "For " + d.redacted.us + " Defense awards nationwide, includin
   " in Ohio, the abstract held only a redaction marker. Only the title could match.");
 await PV.methodology({page:"defense-awards",meta:{...d.meta,
   definition:"We counted one row per award in the Small Business Innovation Research (SBIR) and Small Business Technology Transfer (STTR) programs, all phases. The state is the firm’s recorded address. Work may take place elsewhere. Each row names one awarding department.",
-  method:"We pooled award years 2020–23. The national share includes Ohio, DC and territories. The state ranking excludes DC and territories. We grouped Ohio firms by hashed names after converting letters to lowercase and replacing punctuation and spaces with single spaces.",
-  bases:"The award file contained " + count(d.file_rows) + " rows. We excluded 2024 because the file held only " + d.excluded_2024 + " rows for that year. Compared with the SBA directory, the file counts differed by " +
+  method:"We pooled the award years shown. The national share includes Ohio, DC and territories. The state ranking excludes DC and territories. We grouped Ohio firms by hashed names after converting letters to lowercase and replacing punctuation and spaces with single spaces.",
+  bases:"The award file contained " + count(d.file_rows) + " rows. We excluded " + d.excluded_year + " because the file held only " + d.excluded_2024 + " rows for that year. Compared with the SBA directory, the file counts differed by " +
     Object.entries(d.years).map(([year,r]) => (r.difference>0?"+":"−")+Math.abs(r.difference)+" in "+year).join(", ")+".",
-  source:"US Small Business Administration award file and award directory, retrieved 2 December 2026. Dollar shares use the award amount as recorded.",
-  limitations:"The file gives no application counts, win rates or reason for the Ohio gap. The polymer screen matches whole words for polymer, polymerization, copolymer, thermoplastic, thermoset, elastomer, polyethylene, polypropylene, polyurethane, polystyrene and epoxy, including listed plurals, polymeric and elastomeric. The exact 95% binomial interval for the matched Ohio share is " +
+  source:d.meta.source + " Dollar shares use the award amount as recorded.",
+  limitations:"The file gives no application counts, win rates or reason for the Ohio gap. The polymer screen matches whole words for polymer, polymerization, copolymer, thermoplastic, thermoset, elastomer, polyethylene, polypropylene, polyurethane, polystyrene and epoxy, including listed plurals, polymeric and elastomeric. The exact " + d.polymer.confidence + "% binomial interval for the matched Ohio share is " +
     d.polymer.interval.map(Math.round).join("–") + "%."}});
 })();
