@@ -1,7 +1,8 @@
 """Extract the held 2017 and 2022 Economic Census manufacturing tables.
 
 WHAT IT ADDS. Reads the two ECxx31BASIC ZIPs and writes the _data/build/value_added.json
-cache. Records the Census URL, snapshot date, size, SHA-256 and row counts.
+cache. Records the Census URL, snapshot date, size, SHA-256 and row counts,
+and counts the county rows for NAICS 326, which stop at three digits.
 
 WHAT ONE ROW IS. One US or state row for NAICS 326, 3261, 3262 or a six-digit
 descendant. Preserves VALADD, EMP, HOURS and their flags as published.
@@ -41,6 +42,8 @@ FILE_COUNTS = {
     2022: dict(zip(("01", "02", "03", "07", "08", "09", "10"), (630, 22076, 20961, 3749, 6850, 4315, 919))),
 }
 SELECTED_COUNTS = {2017: 690, 2022: 673}
+# Independent counts of county rows whose industry code starts 326. All are three-digit.
+COUNTY_ROWS = {2017: 902, 2022: 860}
 CODES = set(("326 3261 3262 326111 326112 326113 326121 326122 326130 326140 "
              "326150 326160 326191 326199 326211 326212 326220 326291 326299").split())
 STATES = set(("01 02 04 05 06 08 09 10 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 "
@@ -107,12 +110,20 @@ def check_coverage(year, rows, read_counts, file_counts):
         raise ValueError(f"{year} expected {SELECTED_COUNTS[year]} state industry rows, read {selected}")
 
 
+def check_county_rows(year, county):
+    # The page says counties get plastics and rubber as one total; a finer county row would make that false.
+    if county["finer"] or county["naics_326"] != COUNTY_ROWS[year]:
+        raise ValueError(f"{year} county rows for NAICS 326: expected {COUNTY_ROWS[year]} three-digit and none finer, "
+                         f"read {county['naics_326']} and {county['finer']}")
+
+
 def extract(year, raw_dir, *, download=False):
     data, receipt = read_archive(year, raw_dir, download=download)
     # Count source lines by geography separately from the CSV parser.
     file_counts = Counter(line.split(b"|", 1)[0].decode("ascii")
                           for line in data.splitlines()[1:])
     read_counts = Counter()
+    county = Counter()
     rows = {}
     reader = csv.DictReader(io.TextIOWrapper(io.BytesIO(data), encoding="utf-8-sig", newline=""),
                             delimiter="|")
@@ -122,6 +133,8 @@ def extract(year, raw_dir, *, download=False):
         geo = row.get("GEOTYPE", row.get("#GEOTYPE"))
         read_counts[geo] += 1
         code = row[f"NAICS{year}"]
+        if geo == "03" and code.startswith("326"):
+            county["naics_326" if len(code) == 3 else "finer"] += 1
         if geo not in ("01", "02") or row["GEOCOMP"] != "00" or not re.fullmatch(r"326(?:\d|\d{3})?", code):
             continue
         key = (row["ST"], code)
@@ -130,8 +143,10 @@ def extract(year, raw_dir, *, download=False):
         rows[key] = {"st": key[0], "i": code, "geo": row["GEO_TTL"],
                      **{name: row[name] for field in FIELDS for name in (field, field + "_F")}}
     check_coverage(year, rows, read_counts, file_counts)
+    check_county_rows(year, county)
     receipt["yield"] = {g: {"read": read_counts[g], "file": file_counts[g]} for g in sorted(file_counts)}
     receipt["selected"] = {"us": len(CODES), "states": SELECTED_COUNTS[year]}
+    receipt["county_rows"] = {"naics_326": county["naics_326"], "finer": county["finer"]}
     return rows, receipt
 
 

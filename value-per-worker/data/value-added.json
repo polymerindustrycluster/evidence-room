@@ -1,6 +1,7 @@
 {
   "meta": {
     "source": "U.S. Census Bureau Economic Census",
+    "cluster_county_count": 18,
     "scope": "NAICS 326; Ohio compared with U.S. rates at Ohio's industry mix",
     "units": {
       "EMP": "dollars per employee",
@@ -287,6 +288,10 @@
         },
         "ohio_above_us": 8,
         "ohio_value_added_published": 16
+      },
+      "county_rows": {
+        "naics_326": 902,
+        "finer": 0
       }
     },
     "2022": {
@@ -585,6 +590,10 @@
         },
         "ohio_above_us": 7,
         "ohio_value_added_published": 14
+      },
+      "county_rows": {
+        "naics_326": 860,
+        "finer": 0
       }
     }
   }

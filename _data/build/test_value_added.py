@@ -1,4 +1,5 @@
 """Check the implied US totals, withheld weights, coverage and a changed ZIP."""
+from collections import Counter
 import csv
 from contextlib import redirect_stdout
 from fractions import Fraction
@@ -18,7 +19,8 @@ HERE = Path(__file__).resolve().parent
 if sys.flags.isolated:
     sys.path.insert(0, str(HERE))
 from derive_value_added import OUT, WEIGHTS, available, check_hourly_rank, derive_year, measures
-from fetch_value_added import CODES, FILE_COUNTS, PINS, check_coverage, extract, read_archive
+from fetch_value_added import (CODES, COUNTY_ROWS, FILE_COUNTS, PINS, check_coverage, check_county_rows,
+                               extract, read_archive)
 
 
 class ValueAddedTest(unittest.TestCase):
@@ -65,6 +67,15 @@ class ValueAddedTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "geography yield mismatch"):
                 check_coverage(year, rows, bad_count, FILE_COUNTS[year])
         print("PASS: dropped state, industry, and geography count each fail")
+
+    def test_county_row_finer_than_three_digits_fails(self):
+        for year in PINS:
+            check_county_rows(year, Counter(naics_326=COUNTY_ROWS[year]))
+            for changed in (Counter(naics_326=COUNTY_ROWS[year], finer=1), Counter(naics_326=COUNTY_ROWS[year] - 1)):
+                with self.subTest(year=year, changed=dict(changed)):
+                    with self.assertRaisesRegex(ValueError, "county rows for NAICS 326"):
+                        check_county_rows(year, changed)
+        print("PASS: a county row finer than three digits, or a dropped county row, fails in both years")
 
     def test_cohort_and_six_digit_ranks(self):
         output = json.loads(OUT.read_text(encoding="utf-8"))["years"]
@@ -121,7 +132,7 @@ class ValueAddedTest(unittest.TestCase):
             root = Path(tmp)
             build = root / "_data/build"
             build.mkdir(parents=True)
-            for name in ("fetch_value_added.py", "derive_value_added.py", "contact.py"):
+            for name in ("fetch_value_added.py", "derive_value_added.py", "contact.py", "footprints.py"):
                 copy(HERE / name, build)
             snapshot = root / "value-per-worker/data" / OUT.name
             snapshot.parent.mkdir(parents=True)

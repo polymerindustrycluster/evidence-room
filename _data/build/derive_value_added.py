@@ -1,7 +1,8 @@
 """Build value-per-worker/data/value-added.json from the two verified Census ZIPs.
 
 WHAT IT ADDS. Ohio's four- and six-digit mix-adjusted value-added gaps and the
-state ranks, with source receipts and the 2022 Ohio residual check.
+state ranks, with source receipts and the 2022 Ohio residual check. Also the
+cluster's county count and each year's count of county rows for NAICS 326.
 
 WHAT ONE ROW IS. One year, industry depth and labour denominator for the Ohio
 comparison, or one state in that year's top-ten cohort.
@@ -18,6 +19,7 @@ import sys
 if sys.flags.isolated:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_value_added import CODES, PINS, extract, print_yield, write_json
+from footprints import PIC18
 
 OUT = Path(__file__).resolve().parents[2] / "value-per-worker/data/value-added.json"
 WEIGHTS = ("EMP", "HOURS")
@@ -270,10 +272,12 @@ def main():
         try:
             rows, receipt = extract(year, args.raw_dir)
             print_yield(receipt)
-            years[str(year)] = derive_year(year, rows, receipt)
+            county_rows = receipt.pop("county_rows")
+            years[str(year)] = derive_year(year, rows, receipt) | {"county_rows": county_rows}
         except (OSError, ValueError, KeyError, ZeroDivisionError) as error:
             raise SystemExit(f"{year}: {error}") from error
     result = {"meta": {"source": "U.S. Census Bureau Economic Census",
+                       "cluster_county_count": len(PIC18),
                        "scope": "NAICS 326; Ohio compared with U.S. rates at Ohio's industry mix",
                        "units": {"EMP": "dollars per employee", "HOURS": "dollars per production-worker hour",
                                  "gap_pct": "percent difference from U.S. benchmark"},
