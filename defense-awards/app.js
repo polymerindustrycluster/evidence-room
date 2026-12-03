@@ -3,7 +3,6 @@
 const d = await PV.data("defense-awards.json");
 const pct = n => n.toFixed(1) + "%";
 const count = n => n.toLocaleString("en-US");
-const set = (id, text) => { document.getElementById(id).textContent = text; };
 function chart(id, draw) {
   const svg = document.getElementById(id);
   const g = PV.el("g", {}, svg);
@@ -29,10 +28,6 @@ chart("lead", (g, w) => {
     }
   });
 });
-set("totals", "Defense made " + count(d.ohio.defense) + " of " + count(d.ohio.rows) +
-  " awards to Ohio firms and " + count(d.us.defense) + " of " + count(d.us.rows) + " nationwide. In Ohio it awarded $" +
-  (d.ohio.defense_dollars/1e6).toFixed(1) + " million of $" + (d.ohio.dollars/1e6).toFixed(1) +
-  " million. Nationally it awarded $" + (d.us.defense_dollars/1e9).toFixed(2) + " billion of $" + (d.us.dollars/1e9).toFixed(2) + " billion.");
 PV.figures([["key", pct(d.ohio.share), "of Ohio awards came from Defense", "US share: " + pct(d.us.share), {scope:"defense-share"}]]);
 function dots(id, rows, max) {
   const title = document.getElementById(id + "-t");
@@ -51,14 +46,7 @@ function dots(id, rows, max) {
   });
 }
 dots("annual", Object.entries(d.years).map(([label,r]) => ({label, value:r.gap, unit:r.gap.toFixed(1)+" pts"})), 25);
-set("trimmed", "Set aside Ohio’s " + d.trimmed.firms_removed + " firms with the most awards, and " + d.trimmed.removed +
-  " awards drop out. Defense still made " + pct(d.trimmed.share) + " of the remaining awards, " + d.trimmed.gap.toFixed(1) + " percentage points above the full US share.");
 dots("states", d.states.map(r => ({label:r.name, value:r.share, unit:pct(r.share)})), 100);
-set("polymer", "Defense made " + d.polymer.defense + " of the " + d.polymer.rows +
-  " Ohio awards whose title or abstract matched the polymer word list (" + Math.round(100*d.polymer.defense/d.polymer.rows) +
-  "%). Across all fields, it made " + count(d.ohio.defense) + " of " + count(d.ohio.rows) + " Ohio awards (" + Math.round(d.ohio.share) + "%).");
-set("redactions", "For " + d.redacted.us + " Defense awards nationwide, including " + d.redacted.ohio +
-  " in Ohio, the abstract held only a redaction marker. Only the title could match.");
 await PV.methodology({page:"defense-awards",meta:{...d.meta,
   definition:"We counted one row per award in the Small Business Innovation Research (SBIR) and Small Business Technology Transfer (STTR) programs, all phases. The state is the firm’s recorded address. Work may take place elsewhere. Each row names one awarding department.",
   method:"We pooled the award years shown. The national share includes Ohio, DC and territories. The state ranking excludes DC and territories. We grouped Ohio firms by hashed names after converting letters to lowercase and replacing punctuation and spaces with single spaces.",

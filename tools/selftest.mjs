@@ -73,9 +73,27 @@ const CASES = [
    inject: s => s.replace("<em>two of every three</em>", "<em>three of every four</em>")},
   {gate: "nouns", page: "defense-awards", prepare: ["tools/pagetext.mjs", "defense-awards"],
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
-   expect: /figure 'at least ten percentage points'[\s\S]*cannot inspect: figure not on page/,
-   defect: "a changed standfirst threshold",
-   inject: s => s.replace(/(<p class="stand">[^<]*?at least )ten percentage points/, "$1twenty percentage points")},
+   expect: /figure '15\.8 percentage points'[\s\S]*cannot inspect: figure not on page/,
+   defect: "a changed pooled count gap in the standfirst",
+   inject: s => s.replace(/(<p class="stand">[^<]*?)15\.8 percentage points/, (_, prefix) => prefix + "19.8 percentage points")},
+  {gate: "claims", page: "defense-awards", file: "defense-awards/data/defense-awards.json",
+   command: "python3", args: ["_data/build/verify_claims.py", "defense-awards"],
+   expect: /FAIL[^\n]*state-shares/,
+   defect: "Indiana and Minnesota names are swapped in the source JSON",
+   inject: s => s.replace(/"name": "(Indiana|Minnesota)"/g, (_, name) =>
+     '"name": "' + (name === "Indiana" ? "Minnesota" : "Indiana") + '"')},
+  ...[
+    ["trimmed", "63.3%", "50.9%"],
+    ["polymer", "27 of the 50", "26 of the 49"],
+    ["totals", "$564.9 million", "$370.1 million"],
+    ["redactions", "441", "440"],
+  ].map(([id, before, after]) => ({
+    gate: "award-prose", page: "defense-awards", command: "node", args: ["defense-awards/check-chart.mjs"],
+    expect: new RegExp(id + ": printed figures differ"),
+    defect: "the page script changes " + before + " to " + after + " in " + id,
+    inject: s => s.replace('chart("lead",', () =>
+      `{const p = document.getElementById("${id}"); p.textContent = p.textContent.replace("${before}", "${after}");}\nchart("lead",`)
+  })),
   {gate: "state-chart", page: "defense-awards", command: "node", args: ["defense-awards/check-chart.mjs"],
    expect: /label or mark differs/,
    defect: "Indiana and Minnesota keep their dots but trade labels",

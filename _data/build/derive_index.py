@@ -51,9 +51,14 @@ for a in arts:
     assert len(found) == 1 and None not in found, f"derive_index: {a} declares no single meta.status ({found})."
     pages[a]["status"] = found.pop()
 
+# Sources reads this tally too. Use its independent inputs when dating the tally.
+dates = [masthead.masthead_date(WEB, a) for a in linked if a != "sources"]
+if "sources" in linked:
+    dates.append(masthead.newest_input(WEB, "sources", own=False, exclude=("index/data/counts.json",))[0])
+
 out = {"status": "PUBLISHED",
        "n_pieces": len(arts),
-       "as_of": max(masthead.masthead_date(WEB, a) for a in linked).isoformat(),
+       "as_of": max(dates).isoformat(),
        "total_claims": sum(v["claims"] for v in pages.values()),
        "total_manual": sum(v["manual"] for v in pages.values()),
        "pages": pages,
@@ -69,3 +74,8 @@ with open(p, "w", encoding="utf-8") as fh:
     fh.write("\n")
 print(f"wrote {p}\n  {out['n_pieces']} pieces, {out['total_claims']} claims, "
       f"{out['total_manual']} manual")
+
+# Key figures has one row for each linked story and shares the hub's retrieval date.
+with open(os.path.join(WEB, "key-figures", "data", "edition.json"), "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"status": "PUBLISHED", "as_of": out["as_of"]}}, fh)
+    fh.write("\n")

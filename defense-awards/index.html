@@ -9,12 +9,12 @@
 <header class="mast"><div class="wrap"><a class="mast-home" href="../index/"><strong>Polymer Industry Cluster</strong></a></div></header>
 <main id="main-content" tabindex="-1">
 <!-- pv:static nojs -->
-<noscript><div class="wrap pv-nojs"><p>This page’s charts and tables need JavaScript; the figures below are the text version.</p></div></noscript>
+<noscript><div class="wrap pv-nojs"><p>The charts need JavaScript. Read the figures below or download the <a href="../defense-awards/data/defense-awards.json">text version with all figures</a>.</p></div></noscript>
 <!-- /pv:static -->
 <section class="hero"><div class="wrap">
 <p class="eyebrow" data-kicker>Who funded research at Ohio firms?</p>
 <h1>In 2020–23 the Department of Defense made <em>two of every three</em> small-business research awards (SBIR and STTR) to Ohio firms and one in two nationally.</h1>
-<p class="stand">Ohio’s Defense share exceeded the US share by at least ten percentage points in awards and award dollars. The count gap reached five points each year and ten points after excluding Ohio’s five most-awarded firms.</p>
+<p class="stand">Ohio led by 15.8 percentage points in award counts and 15.5 in dollars. The count gap was 7.3–21.5 points by year and 12.4 points without Ohio’s five most-awarded firms.</p>
 <p class="byline" id="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk · Analysis and graphics by Claude (Anthropic), built with Codex (OpenAI) · Data from the US Small Business Administration (SBA)</p>
 <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
@@ -27,19 +27,38 @@
 <div class="hero-viz"><p class="fig-title">Defense share of awards and award dollars</p>
 <svg id="lead" role="img" aria-labelledby="lead-t"><title id="lead-t">Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.</title></svg>
 <p class="src">Ohio and US, including Ohio · SBIR and STTR · 2020–23 · Small Business Administration</p></div>
-<p id="totals"></p><div class="hero-row" id="figs"></div></div></section>
+
+<!-- pv:static totals -->
+<p id="totals">Defense made 763 of 1,144 Ohio awards and 13,815 of 27,122 US awards. In Ohio it awarded $370.1 million of $564.9 million. Nationwide it awarded $7.95 billion of $15.91 billion.</p>
+<!-- /pv:static -->
+<div class="hero-row" id="figs"></div></div></section>
 <section class="band"><div class="wrap"><h2>The gap held each year</h2>
 <p class="fig-title">Ohio’s Defense share minus the US share, in percentage points</p>
+<!-- pv:static annual-text -->
+<noscript><p>The award-count gap was 7.3 points in 2020. The award-count gap was 17.9 points in 2021. The award-count gap was 21.5 points in 2022. The award-count gap was 16.8 points in 2023.</p></noscript>
+<!-- /pv:static -->
 <svg id="annual" role="img" aria-labelledby="annual-t"><title id="annual-t">Annual gaps in Defense’s share of awards</title></svg>
 <p class="src">Ohio and US · SBIR and STTR award counts · 2020–23 · Small Business Administration</p>
-<p id="trimmed"></p></div></section>
-<section class="band"><div class="wrap"><h2>Only Alabama and Virginia had larger Defense shares</h2>
-<p class="fig-title">Defense share of awards in states with at least 200 awards</p>
+
+<!-- pv:static trimmed -->
+<p id="trimmed">When Ohio’s 5 most-awarded firms and their 271 awards are left out, Defense made 63.3% of the remaining awards, 12.4 points above the US share.</p>
+<!-- /pv:static -->
+</div></section>
+<section class="band"><div class="wrap"><h2>Ohio ranked third among 26 states with at least 200 awards</h2>
+<p class="fig-title">Defense share of awards by state</p>
 <svg id="states" role="img" aria-labelledby="states-t"><title id="states-t">States ranked by Defense share of awards</title></svg>
 <p class="src">States with at least 200 SBIR and STTR awards · 2020–23 · Small Business Administration</p>
-<p>Ohio ranked third among these 26 states. It also ranked third with the cutoff at 100 or 500 awards.</p></div></section>
+<p>Alabama and Virginia led Ohio. Ohio also ranked third with the cutoff at 100 or 500 awards.</p></div></section>
 <section class="band"><div class="wrap"><h2>Which Ohio awards mention polymers?</h2>
-<p id="polymer"></p><p id="redactions"></p></div></section>
+
+<!-- pv:static polymer -->
+<p id="polymer">Defense made 27 of the 50 Ohio awards whose title or abstract matched the polymer word list (54%). Across all fields, it made 763 of 1,144 Ohio awards (67%).</p>
+<!-- /pv:static -->
+
+<!-- pv:static redactions -->
+<p id="redactions">For 441 Defense awards nationwide, including 20 in Ohio, the abstract held only a redaction marker. Only the title could match.</p>
+<!-- /pv:static -->
+</div></section>
 <!-- pv:static plant -->
 <section class="pv-plant-band"><div class="wrap"><aside class="pv-plant" aria-labelledby="pv-plant-h">
 <h2 id="pv-plant-h">If you run a plant here</h2>
