@@ -339,4 +339,4 @@ Readers with JavaScript off can still read entries that live in a data file. A p
 
 ## 2026-12-03 — Describe what the checks read
 
-Name the data files that the assertions test and the site-wide scope of each record’s filters. On Sources, distinguish licence coverage from filled registry fields and identify the geography and files behind the worked examples.
+Name the data files that the assertions test and the site-wide scope of each record’s filters. On Sources, distinguish licence coverage from filled registry fields and identify the geography and files behind the worked examples. The new correction summary brings Value per worker to 1,458 total words, seven above its former ceiling.
