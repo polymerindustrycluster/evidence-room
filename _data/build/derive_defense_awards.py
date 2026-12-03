@@ -18,7 +18,21 @@ import re
 
 OUT = Path(__file__).resolve().parents[2] / "defense-awards/data/defense-awards.json"
 YEARS = ("2020", "2021", "2022", "2023")
-STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
+STATES = {
+    "AK": "Alaska", "AL": "Alabama", "AR": "Arkansas", "AZ": "Arizona",
+    "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "IA": "Iowa",
+    "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "KS": "Kansas",
+    "KY": "Kentucky", "LA": "Louisiana", "MA": "Massachusetts", "MD": "Maryland",
+    "ME": "Maine", "MI": "Michigan", "MN": "Minnesota", "MO": "Missouri",
+    "MS": "Mississippi", "MT": "Montana", "NC": "North Carolina", "ND": "North Dakota",
+    "NE": "Nebraska", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico",
+    "NV": "Nevada", "NY": "New York", "OH": "Ohio", "OK": "Oklahoma",
+    "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+    "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+    "VA": "Virginia", "VT": "Vermont", "WA": "Washington", "WI": "Wisconsin",
+    "WV": "West Virginia", "WY": "Wyoming",
+}
 POLYMER = re.compile(r"\b(polymers?|polymeric|polymerization|copolymers?|thermoplastics?|thermosets?|elastomers?|elastomeric|polyethylene|polypropylene|polyurethane|polystyrene|epoxy|epoxies)\b", re.I)
 FACET = re.compile(r'<label\b[^>]*\bfor="edit-year-(\d{4})"[^>]*>\s*\1\s*\(([\d,]+)\)\s*</label>')
 
@@ -87,14 +101,14 @@ def derive(records, directory):
     ordered = sorted(by_firm, key=lambda key: (-len(by_firm[key]), key))
     trimmed = shares([r for key in ordered[5:] for r in by_firm[key]])
     trimmed.update(removed=ohio["rows"]-trimmed["rows"], gap=trimmed["share"]-us["share"])
-    states = sorted((dict(code=s, **shares(rows)) for s, rows in by_state.items() if s in STATES),
+    states = sorted((dict(code=s, name=STATES[s], **shares(rows)) for s, rows in by_state.items() if s in STATES),
                     key=lambda s: (-s["share"], s["code"]))
     ranks = {}
     for cutoff in (100, 200, 500):
         cohort = [s["code"] for s in states if s["rows"] >= cutoff]
         ranks[str(cutoff)] = cohort.index("OH")+1 if "OH" in cohort else None
     polymer["interval"] = interval(polymer["defense"], polymer["rows"])
-    return dict(meta=dict(status="PUBLISHED", as_of="2026-12-03",
+    return dict(meta=dict(status="PUBLISHED", as_of="2026-12-02",
                           source="SBA award_data.csv and awards-facets.html, retrieved 2 December 2026."),
                 ohio=ohio, us=us, years=years, trimmed=trimmed, ranks=ranks,
                 states=[s for s in states if s["rows"] >= 200], polymer=dict(polymer),

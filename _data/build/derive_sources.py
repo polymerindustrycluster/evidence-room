@@ -140,6 +140,7 @@ def licence_of(src):
 # Harvested from the glosses the pages already carry, so the site says one thing.
 # Every source needs all three; the build fails below if one is missing.
 PLAIN = {
+    'sbir_directory': {'is': 'Directory counts by award year.', 'good': 'Checking coverage of the award file.', 'cannot': 'No explanation for a difference between counts.'},
     'sbir': {'is': 'Research award rows by phase and award year.', 'good': 'Counting awards under alternative topic screens.', 'cannot': "No verified link to each project’s first award."},
     'perm': {'is': 'Disclosure rows from sponsorship cases.', 'good': 'Checking which worker education fields appear.', 'cannot': 'Cannot establish where graduates took jobs.'},
     'techcred': {'is': 'State records on employer training credentials.', 'good': 'How employers apply for funding and request reimbursement.', 'cannot': 'Cannot identify polymer work from an employer name.'},
@@ -430,6 +431,7 @@ PLAIN = {
 # Occupation Data, Job Zones, Job Zone Refe...". Every registry key needs one; the build
 # fails below if a source is added without it.
 SHORT = {
+    'sbir_directory': 'SBA award directory',
     'sbir': 'Small business research awards',
     'perm': 'Permanent labor certification disclosures',
     'techcred': 'TechCred round announcements',

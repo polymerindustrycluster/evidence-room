@@ -9,7 +9,7 @@
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "A licence and a set of terms are different things and the register keeps them apart. Two sources state a LICENCE that conditions use: O*NET is CC BY 4.0 and IPEDS reaches this site through the Urban Institute\u2019s portal under ODC-By 1.0. Both require attribution, and both credits are printed in this page\u2019s footer with a link to the licence, because describing a licence is not complying with one. The federal statistical series state TERMS instead, which is public domain with a citation request, and those are quoted on each entry with the agency page they come from, rather than left as an implication that no term exists.",
-  "caution": "Six of the 44 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "caution": "Six of the 45 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
   {
@@ -1122,6 +1122,36 @@
    "n_pages": 2
   },
   {
+   "key": "sbir",
+   "name": "Small business research awards",
+   "short": "Small business research awards",
+   "agency": "US Small Business Administration",
+   "url": "https://www.sbir.gov/data-resources",
+   "docs": null,
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Research award rows by phase and award year.",
+   "good": "Counting awards under alternative topic screens.",
+   "cannot": "No verified link to each project\u2019s first award.",
+   "filters": [
+    [
+     "scope",
+     "2020\u20132023, SBIR and STTR, all phases. Ohio and US by recipient address and awarding department. Polymer screen uses title and abstract."
+    ]
+   ],
+   "pages": [
+    "defense-awards",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
    "key": "uspto",
    "name": "USPTO Open Data Portal, patent applications search",
    "short": "USPTO patent applications",
@@ -1763,13 +1793,13 @@
    "n_pages": 1
   },
   {
-   "key": "sbir",
-   "name": "Small business research awards",
-   "short": "Small business research awards",
+   "key": "sbir_directory",
+   "name": "Small business research award directory",
+   "short": "SBA award directory",
    "agency": "US Small Business Administration",
-   "url": "https://www.sbir.gov/data-resources",
+   "url": "https://www.sbir.gov/awards",
    "docs": null,
-   "script": "_data/build/derive_unanswered.py",
+   "script": "_data/build/derive_defense_awards.py",
    "key_required": false,
    "route": "portal",
    "route_label": "web portal query",
@@ -1777,17 +1807,17 @@
    "licence_url": null,
    "attribution": null,
    "terms": null,
-   "is": "Research award rows by phase and award year.",
-   "good": "Counting awards under alternative topic screens.",
-   "cannot": "No verified link to each project\u2019s first award.",
+   "is": "Directory counts by award year.",
+   "good": "Checking coverage of the award file.",
+   "cannot": "No explanation for a difference between counts.",
    "filters": [
     [
      "scope",
-     "2020\u20132023, Ohio award addresses, both programs and all phases, title and abstract screens"
+     "Award-year counts for 2020\u20132023, retrieved 2 December 2026"
     ]
    ],
    "pages": [
-    "unanswered"
+    "defense-awards"
    ],
    "n_pages": 1
   },
@@ -2113,6 +2143,14 @@
    "n_sources": 2
   },
   {
+   "slug": "defense-awards",
+   "sources": [
+    "sbir",
+    "sbir_directory"
+   ],
+   "n_sources": 2
+  },
+  {
    "slug": "realwage",
    "sources": [
     "bea_rpp",
@@ -2203,8 +2241,8 @@
   }
  ],
  "totals": {
-  "n_sources": 44,
-  "n_pages": 26,
+  "n_sources": 45,
+  "n_pages": 27,
   "n_key_required": 5,
   "key_sources": [
    "cbp",
@@ -2222,12 +2260,12 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 199,
+  "n_filter_lines": 200,
   "routes": {
    "bulk": 11,
    "internal": 6,
    "api": 15,
-   "portal": 12
+   "portal": 13
   },
   "n_licensed": 2,
   "licensed_sources": [
@@ -2235,7 +2273,7 @@
    "onet_education"
   ],
   "n_terms": 18,
-  "n_public": 38,
+  "n_public": 39,
   "most_used": "qcew",
   "most_used_pages": 8,
   "n_single_source_pages": 9,
@@ -2262,6 +2300,7 @@
   "collaboration": "PROTOTYPE",
   "corrections": "PUBLISHED",
   "cost-scissors": "PUBLISHED",
+  "defense-awards": "PUBLISHED",
   "federal-money": "PUBLISHED",
   "freight": "PUBLISHED",
   "funding-map": "PUBLISHED",
@@ -3667,14 +3706,14 @@
   }
  ],
  "checks": {
-  "n_pages": 26,
-  "n_claims": 572,
+  "n_pages": 27,
+  "n_claims": 576,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 550,
+  "n_auto": 554,
   "n_hub_claims": 7,
-  "n_site_claims": 579,
-  "n_site_pages": 28
+  "n_site_claims": 583,
+  "n_site_pages": 29
  },
  "vintage": {
   "n_revised": 259,

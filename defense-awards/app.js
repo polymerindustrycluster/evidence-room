@@ -53,11 +53,7 @@ function dots(id, rows, max) {
 dots("annual", Object.entries(d.years).map(([label,r]) => ({label, value:r.gap, unit:r.gap.toFixed(1)+" pts"})), 25);
 set("trimmed", "Set aside Ohio’s five firms with the most awards, and " + d.trimmed.removed +
   " awards drop out. Defense still made " + pct(d.trimmed.share) + " of the remaining awards, " + d.trimmed.gap.toFixed(1) + " percentage points above the full US share.");
-const names = {AL:"Alabama", VA:"Virginia", OH:"Ohio", FL:"Florida", NM:"New Mexico", TX:"Texas", MA:"Massachusetts",
-  NH:"New Hampshire", NJ:"New Jersey", CO:"Colorado", IN:"Indiana", CA:"California", MD:"Maryland", MI:"Michigan",
-  PA:"Pennsylvania", GA:"Georgia", AZ:"Arizona", UT:"Utah", TN:"Tennessee", CT:"Connecticut", NY:"New York",
-  NC:"North Carolina", IL:"Illinois", WA:"Washington", OR:"Oregon", MN:"Minnesota"};
-dots("states", d.states.map(r => ({label:names[r.code] || r.code, value:r.share, unit:pct(r.share)})), 100);
+dots("states", d.states.map(r => ({label:r.name, value:r.share, unit:pct(r.share)})), 100);
 set("ranks", "Ohio ranked third among these " + d.states.length + " states. It also ranked third with the cutoff at 100 or 500 awards.");
 set("polymer", "Defense made " + d.polymer.defense + " of the " + d.polymer.rows +
   " Ohio awards whose title or abstract matched the polymer word list (" + Math.round(100*d.polymer.defense/d.polymer.rows) +

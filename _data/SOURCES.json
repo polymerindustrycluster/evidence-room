@@ -134,12 +134,22 @@
    "script": "_data/build/derive_unanswered.py",
    "key_required": false
   },
+  "sbir_directory": {
+   "name": "Small business research award directory",
+   "agency": "US Small Business Administration",
+   "url": "https://www.sbir.gov/awards",
+   "filters": {
+    "scope": "Award-year counts for 2020–2023, retrieved 2 December 2026"
+   },
+   "script": "_data/build/derive_defense_awards.py",
+   "key_required": false
+  },
   "sbir": {
    "name": "Small business research awards",
    "agency": "US Small Business Administration",
    "url": "https://www.sbir.gov/data-resources",
    "filters": {
-    "scope": "2020–2023, Ohio award addresses, both programs and all phases, title and abstract screens"
+    "scope": "2020–2023, SBIR and STTR, all phases. Ohio and US by recipient address and awarding department. Polymer screen uses title and abstract."
    },
    "script": "_data/build/derive_unanswered.py",
    "key_required": false
@@ -741,6 +751,7 @@
    "techcred",
    "uspto"
   ],
+  "defense-awards": ["sbir", "sbir_directory"],
   "value-per-worker": [
    "economic_census_manufacturing"
   ],

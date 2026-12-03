@@ -320,6 +320,46 @@
    ]
   },
   {
+   "script": "derive_defense_awards.py",
+   "kind": "derive",
+   "what_it_adds": "Department of Defense shares by count and dollars, with annual, firm, state and polymer comparisons and yields against the SBA directory.",
+   "what_one_row_is": "One published SBIR or STTR award record, all phases.",
+   "traps": "Use award year and recipient address. Keep all jurisdictions in the US denominator. Remove the five largest Ohio recipients only from the Ohio side.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 449
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "sbir_directory"
+   ],
+   "consuming_pages": [
+    "defense-awards"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "derive_fed_awards.py",
    "kind": "derive",
    "what_it_adds": "Reads fed_awards.json (fetch_fed_awards.py, raw, not committed) and writes federal-money/data/awards.json (committed): four page-shaped views of one pull. recipients is one row per company, EVERY company, so the shipped register drops no dollars; register is one row per award of $500,000 or more, description included, largest first (a size cut for the page, not a truncated fetch: the rows below the floor are counted and summed in the meta, and their dollars are all in the recipients view); codes is per-NAICS totals with each code's top recipient, which is what lets the page say the leftovers c",

@@ -99,6 +99,16 @@
       "claim": "occ-fourteen-share"
     }
   },
+  "defense-awards": {
+    "inputs": "49318333c9ed5eb48c477bf51970820b7ca9435243e66dcbe9a81c8109968796",
+    "image": "6c5dbed58b9c9f0293012e3b05ddcc17b1b68888ab01756e9b91701454ce73a2",
+    "alt": "Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
+    "figure": {
+      "value": "66.7%",
+      "label": "of Ohio awards came from Defense",
+      "claim": "defense-share"
+    }
+  },
   "funding-map": {
     "inputs": "9fed3af419bf2cd8c6d0df3911cf62f7c7ce40af096591e6d12740923eff26f7",
     "image": "71b7c3f32ae1ead619d69eb47db45d6cf9808af6a00b58ae8749571d04c3a315",
@@ -200,11 +210,11 @@
     }
   },
   "sources": {
-    "inputs": "acecc5bdff62ff78852c0fc596bc3b766a9231cd975b766adaba800f0cf02031",
+    "inputs": "5765924e5bc2935955f719f34fd02187f280be9ff8abdf3087726bf2a28d2dd7",
     "image": "efa6928428227f31695fde6553aa87484a074f2e645002babe64f0ff3b4fca1d",
     "alt": "Every concentration reading this site publishes for 2025, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
-      "value": "44",
+      "value": "45",
       "label": "sources behind every page here",
       "claim": "src-register-size"
     }

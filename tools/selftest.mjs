@@ -61,6 +61,18 @@ const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
   raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
 const CASES = [
+  {gate: "state-chart", page: "defense-awards", command: "node", args: ["defense-awards/check-chart.mjs"],
+   expect: /label or mark differs/,
+   defect: "Indiana and Minnesota keep their dots but trade labels",
+   inject: s => s.replace("label:r.name", 'label:r.code === "IN" ? "Minnesota" : r.code === "MN" ? "Indiana" : r.name')},
+  {gate: "annual-chart", page: "defense-awards", command: "node", args: ["defense-awards/check-chart.mjs"],
+   expect: /label or mark differs/,
+   defect: "the gaps for 2020 and 2021 trade years",
+   inject: s => s.replace("({label, value:r.gap", '({label:label === "2020" ? "2021" : label === "2021" ? "2020" : label, value:r.gap')},
+  {gate: "provenance", page: "defense-awards", file: "_data/SOURCES.json", args: ["defense-awards"],
+   expect: /UNCREDITED.*sbir_directory/,
+   defect: "the award directory comparison lost its source credit",
+   inject: s => s.replace('"defense-awards": ["sbir", "sbir_directory"]', '"defense-awards": ["sbir"]')},
   budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
     budgetInsert("<p>" + "word ".repeat(300) + "</p>")),
   /* Two of each: a page one under its target may add one size or colour and still pass. */

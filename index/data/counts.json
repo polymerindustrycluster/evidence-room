@@ -1,8 +1,8 @@
 {
  "status": "PUBLISHED",
- "n_pieces": 24,
+ "n_pieces": 25,
  "as_of": "2026-12-02",
- "total_claims": 572,
+ "total_claims": 576,
  "total_manual": 22,
  "pages": {
   "accountability": {
@@ -38,6 +38,11 @@
   "cost-scissors": {
    "claims": 34,
    "manual": 2,
+   "status": "PUBLISHED"
+  },
+  "defense-awards": {
+   "claims": 4,
+   "manual": 0,
    "status": "PUBLISHED"
   },
   "federal-money": {

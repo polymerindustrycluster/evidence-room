@@ -19,8 +19,8 @@
   "claims": [
     {
       "id": "defense-share",
-      "text": "In 2020–23 the Department of Defense made two of every three small-business research awards (SBIR and STTR) to Ohio firms and one in two nationally. Ohio’s Defense share exceeded the national share in both award counts and dollars. The gap in counts held each year and after setting aside Ohio’s five most-awarded firms.",
-      "source": "Small Business Administration, SBIR and STTR, 2020–2023",
+      "text": "In 2020–23 the Department of Defense made two of every three small-business research awards (SBIR and STTR) to Ohio firms and one in two nationally. Ohio’s Defense share exceeded the US share by at least ten percentage points in awards and award dollars. The count gap reached five points each year and ten points after excluding Ohio’s five most-awarded firms.",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
       "scope": {
         "industry": "SBIR and STTR",
         "place": "Ohio",
@@ -29,13 +29,13 @@
       },
       "assert": "sorted(D['years']) == ['2020','2021','2022','2023'] and [(D[k]['defense'],D[k]['rows'],round(D[k]['share'],1),round(D[k]['dollar_share'],1)) for k in ['ohio','us']]==[(763,1144,66.7,65.5),(13815,27122,50.9,50.0)] and min(D['ohio'][k]-D['us'][k] for k in ['share','dollar_share'])>=10 and min(v['gap'] for v in D['years'].values())>=5 and D['trimmed']['gap']>=10",
       "falsified_if": "Either pooled gap falls below ten percentage points, any annual count gap below five, or the count gap without Ohio’s five most-awarded firms below ten.",
-      "guards": "Ohio’s Defense share exceeded the national share in both award counts and dollars. The gap in counts held each year and after setting aside Ohio’s five most-awarded firms.",
+      "guards": "Ohio’s Defense share exceeded the US share by at least ten percentage points in awards and award dollars. The count gap reached five points each year and ten points after excluding Ohio’s five most-awarded firms.",
       "breaks_if": "Either pooled gap falls below ten percentage points, any annual count gap below five, or the count gap without Ohio’s five most-awarded firms below ten."
     },
     {
       "id": "annual-gaps",
       "text": "Ohio’s Defense share exceeded the US share each year.",
-      "source": "Small Business Administration, SBIR and STTR, 2020–2023",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
       "scope": {
         "industry": "SBIR and STTR",
         "place": "Ohio",
@@ -49,7 +49,7 @@
     {
       "id": "state-shares",
       "text": "Ohio ranked third among the 26 states with at least 200 awards.",
-      "source": "Small Business Administration, SBIR and STTR, 2020–2023",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
       "scope": {
         "industry": "SBIR and STTR",
         "place": "Ohio",
@@ -63,7 +63,7 @@
     {
       "id": "polymer-counts",
       "text": "Defense made 27 of the 50 Ohio awards whose title or abstract matched the polymer terms.",
-      "source": "Small Business Administration, SBIR and STTR, 2020–2023",
+      "source": "Small Business Administration (SBA), SBIR and STTR, 2020–2023",
       "scope": {
         "industry": "SBIR and STTR",
         "place": "Ohio",

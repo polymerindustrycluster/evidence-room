@@ -1,7 +1,7 @@
 {
   "meta": {
     "status": "PUBLISHED",
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-02",
     "source": "SBA award_data.csv and awards-facets.html, retrieved 2 December 2026."
   },
   "ohio": {
@@ -124,6 +124,7 @@
   "states": [
     {
       "code": "AL",
+      "name": "Alabama",
       "rows": 561,
       "defense": 425,
       "dollars": 296081531.0,
@@ -133,6 +134,7 @@
     },
     {
       "code": "VA",
+      "name": "Virginia",
       "rows": 1619,
       "defense": 1125,
       "dollars": 990220486.0,
@@ -142,6 +144,7 @@
     },
     {
       "code": "OH",
+      "name": "Ohio",
       "rows": 1144,
       "defense": 763,
       "dollars": 564938252.0,
@@ -151,6 +154,7 @@
     },
     {
       "code": "FL",
+      "name": "Florida",
       "rows": 905,
       "defense": 542,
       "dollars": 486242017.0,
@@ -160,6 +164,7 @@
     },
     {
       "code": "NM",
+      "name": "New Mexico",
       "rows": 293,
       "defense": 168,
       "dollars": 150351489.0,
@@ -169,6 +174,7 @@
     },
     {
       "code": "TX",
+      "name": "Texas",
       "rows": 1522,
       "defense": 853,
       "dollars": 748101393.0,
@@ -178,6 +184,7 @@
     },
     {
       "code": "MA",
+      "name": "Massachusetts",
       "rows": 2665,
       "defense": 1441,
       "dollars": 1643158016.0,
@@ -187,6 +194,7 @@
     },
     {
       "code": "NH",
+      "name": "New Hampshire",
       "rows": 319,
       "defense": 171,
       "dollars": 195943448.0,
@@ -196,6 +204,7 @@
     },
     {
       "code": "NJ",
+      "name": "New Jersey",
       "rows": 486,
       "defense": 258,
       "dollars": 274828990.0,
@@ -205,6 +214,7 @@
     },
     {
       "code": "CO",
+      "name": "Colorado",
       "rows": 1289,
       "defense": 681,
       "dollars": 712175764.0,
@@ -214,6 +224,7 @@
     },
     {
       "code": "IN",
+      "name": "Indiana",
       "rows": 259,
       "defense": 133,
       "dollars": 151629650.0,
@@ -223,6 +234,7 @@
     },
     {
       "code": "CA",
+      "name": "California",
       "rows": 5418,
       "defense": 2732,
       "dollars": 3239825483.0,
@@ -232,6 +244,7 @@
     },
     {
       "code": "MD",
+      "name": "Maryland",
       "rows": 1098,
       "defense": 550,
       "dollars": 670925134.0,
@@ -241,6 +254,7 @@
     },
     {
       "code": "MI",
+      "name": "Michigan",
       "rows": 509,
       "defense": 248,
       "dollars": 291148987.0,
@@ -250,6 +264,7 @@
     },
     {
       "code": "PA",
+      "name": "Pennsylvania",
       "rows": 1018,
       "defense": 496,
       "dollars": 699904214.0,
@@ -259,6 +274,7 @@
     },
     {
       "code": "GA",
+      "name": "Georgia",
       "rows": 360,
       "defense": 168,
       "dollars": 223449846.0,
@@ -268,6 +284,7 @@
     },
     {
       "code": "AZ",
+      "name": "Arizona",
       "rows": 531,
       "defense": 243,
       "dollars": 285559390.0,
@@ -277,6 +294,7 @@
     },
     {
       "code": "UT",
+      "name": "Utah",
       "rows": 347,
       "defense": 157,
       "dollars": 240900216.0,
@@ -286,6 +304,7 @@
     },
     {
       "code": "TN",
+      "name": "Tennessee",
       "rows": 234,
       "defense": 103,
       "dollars": 125247382.0,
@@ -295,6 +314,7 @@
     },
     {
       "code": "CT",
+      "name": "Connecticut",
       "rows": 298,
       "defense": 131,
       "dollars": 172432643.0,
@@ -304,6 +324,7 @@
     },
     {
       "code": "NY",
+      "name": "New York",
       "rows": 1258,
       "defense": 552,
       "dollars": 743635366.0,
@@ -313,6 +334,7 @@
     },
     {
       "code": "NC",
+      "name": "North Carolina",
       "rows": 862,
       "defense": 306,
       "dollars": 594854467.0,
@@ -322,6 +344,7 @@
     },
     {
       "code": "IL",
+      "name": "Illinois",
       "rows": 573,
       "defense": 199,
       "dollars": 348400620.0,
@@ -331,6 +354,7 @@
     },
     {
       "code": "WA",
+      "name": "Washington",
       "rows": 562,
       "defense": 187,
       "dollars": 339519485.0,
@@ -340,6 +364,7 @@
     },
     {
       "code": "OR",
+      "name": "Oregon",
       "rows": 326,
       "defense": 100,
       "dollars": 185383854.0,
@@ -349,6 +374,7 @@
     },
     {
       "code": "MN",
+      "name": "Minnesota",
       "rows": 312,
       "defense": 88,
       "dollars": 197453599.0,

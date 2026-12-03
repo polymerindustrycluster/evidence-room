@@ -336,3 +336,7 @@ The two words of the new reference link raise the hub’s total word ceiling fro
 ## 2026-12-03 — Link the text version when the entries live in a data file
 
 Readers with JavaScript off can still read entries that live in a data file. A page may link to that file as its text version. The notice must say “need JavaScript” and label the link as the text version. The check resolves the link from the page and requires a file in the repository that parses as JSON and contains at least one entry. Pages that print the figures below the notice keep the existing wording.
+
+## 2026-12-03 — Count Defense awards across all research fields
+
+Use the recipient’s recorded state and all SBIR and STTR awards for 2020–23. Check the Ohio–US gap by dollars, by year and after removing the five Ohio firms with the most awards. Rank states only. The polymer screen supports two observed shares and no claim about a difference beyond these awards. The first reader is the owner. Record non-use here on 31 January 2027 if the owner has not used the story.
