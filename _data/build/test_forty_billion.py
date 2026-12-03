@@ -4,18 +4,28 @@ import os
 from pathlib import Path
 import unittest
 
-from derive_forty_billion import OUT, pages, scan_state, check_reference
+from derive_forty_billion import OUT, pages, scan_state, check_reference, bind_figures
 
 
 class Shipped(unittest.TestCase):
+    def test_printed_figures(self):
+        page = (OUT.parents[1]/'index.html').read_text()
+        data = json.loads(OUT.read_text())
+        self.assertEqual(page, bind_figures(page, data))
+        wrong = page.replace('996</span> workplaces', '966</span> workplaces', 1)
+        self.assertNotEqual(page, wrong)
+        self.assertNotEqual(wrong, bind_figures(wrong, data))
+
     def test_figures(self):
         data = json.loads(OUT.read_text())
         f = data['figures']
         self.assertEqual((f['chemicals']['value'] + f['plastics']['value']) * f['share']['value']/100,
                          data['revenue_calculation'])
         self.assertEqual(data['revenue_calculation'], 42.375)
-        for key in ['products', 'three', 'proxy', 'revenue', 'chemicals', 'plastics']:
+        for key in ['products', 'three', 'proxy']:
             self.assertEqual(f[key]['unit'], 'billion current dollars')
+        for key in ['chemicals', 'plastics', 'revenue']:
+            self.assertEqual(f[key]['unit'], 'billion dollars (price basis unstated)')
         for row in data['bea']['years'].values():
             total = None if None in (row['325'], row['326']) else round(row['325'] + row['326'], 1)
             self.assertEqual(total, row['sum'])

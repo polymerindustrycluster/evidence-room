@@ -522,7 +522,7 @@ function drawRegistry() {
       ${filters ? `<details><summary>The exact filters applied to it
         (${s.filters.length})</summary><dl>${filters}</dl></details>` : ""}
       <p class="dep">${s.docs ? `<a href="${s.docs}">Agency documentation</a> &middot; ` : ""}
-        ${s.script ? `Fetched by <span class="mono">${s.script}</span> &middot; ` : ""}
+        ${s.script ? `${s.script === "_data/build/derive_forty_billion.py" ? "Checked by" : "Fetched by"} <span class="mono">${s.script}</span> &middot; ` : ""}
         Used by ${s.pages.length ? s.pages.map(pageLink).join(", ")
                                  : "no published page"}</p>
     </div>`;
@@ -533,10 +533,7 @@ function drawRegistry() {
      use, and both require attribution: ${D.attributions.map(a =>
        `${a.short} under <a href="${a.licence_url}">${a.licence}</a>`)
        .join(" and ")}. Both credits are printed in the footer of this page, because
-     describing a licence is not complying with one. ${Word(T.n_terms)} sources state
-     TERMS rather than a licence, which is public domain with a citation request, and
-     each entry quotes them with the agency page they come from, so no source here should
-     be read as publishing no terms at all.`;
+     describing a licence is not complying with one. ${Word(T.n_terms)} entries include terms or reuse notes. Read the terms on each entry.`;
 
   /* THE FOOTER IS THE COMPLIANCE SURFACE, not a description of one. Both licences
      require a LINK to the licence text, and this was set with textContent, so the page

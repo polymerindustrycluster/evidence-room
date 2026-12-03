@@ -84,7 +84,7 @@
     "chemicals": {
       "value": 429,
       "measure": "US market revenue",
-      "unit": "billion current dollars",
+      "unit": "billion dollars (price basis unstated)",
       "year": 2020,
       "industries": [
         "selected 325"
@@ -96,7 +96,7 @@
     "plastics": {
       "value": 249,
       "measure": "US market revenue",
-      "unit": "billion current dollars",
+      "unit": "billion dollars (price basis unstated)",
       "year": 2020,
       "industries": [
         "326"
@@ -121,7 +121,7 @@
     "revenue": {
       "value": 42.3,
       "measure": "Ohio revenue estimate",
-      "unit": "billion current dollars",
+      "unit": "billion dollars (price basis unstated)",
       "year": 2020,
       "industries": [
         "selected 325",
@@ -132,6 +132,7 @@
       "printed_page": 16
     }
   },
+  "report_edition": "2019-06",
   "jobs_prose": {
     "printed_page": 24,
     "pdf_page": 31

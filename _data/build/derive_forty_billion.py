@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import subprocess
 from decimal import Decimal
+from datetime import date
 
 OUT = Path(__file__).resolve().parents[2] / 'forty-billion/data/forty-billion.json'
 THREE = ['326', '32521', '325991']
@@ -88,6 +89,7 @@ def build(root):
 
     path = document('02*/*2019-06.pdf')
     pp = pages(path)
+    match(pp[0], 'June 2019')
     peak = scan_state(pp)
     # A change to prose, an illustration or a new table also requires fresh review.
     require(documents[path.name] == '6991bcf118899dc4d135044528286ed3', 'June 2019 edition changed; review all pages')
@@ -110,10 +112,10 @@ def build(root):
         match(pp[ref-1], r'23\. Ohio .*?June 2019')
         for key, offset, pattern, value, measure, unit, year, codes in [
             ('claim', 0, r'\$40\+ billion to the Ohio GDP', 40, 'claimed GDP floor', 'billion dollars (price basis unstated)', None, []),
-            ('chemicals', 2, r'\$429 billion', 429, 'US market revenue', BILLIONS, 2020, ['selected 325']),
-            ('plastics', 3, r'\$249 billion', 249, 'US market revenue', BILLIONS, 2020, ['326']),
+            ('chemicals', 2, r'\$429 billion', 429, 'US market revenue', 'billion dollars (price basis unstated)', 2020, ['selected 325']),
+            ('plastics', 3, r'\$249 billion', 249, 'US market revenue', 'billion dollars (price basis unstated)', 2020, ['326']),
             ('share', 4, r'6\.25%', 6.25, 'estimated Ohio market share', 'percent', 2020, ['selected 325', '326']),
-            ('revenue', 4, r'annual revenue of \$42\.3 billion', 42.3, 'Ohio revenue estimate', BILLIONS, 2020, ['selected 325', '326']),
+            ('revenue', 4, r'annual revenue of \$42\.3 billion', 42.3, 'Ohio revenue estimate', 'billion dollars (price basis unstated)', 2020, ['selected 325', '326']),
         ]:
             page = claim + offset
             if date == '2023-04' and key == 'plastics':
@@ -142,10 +144,42 @@ def build(root):
         values['sum'] = None if None in values.values() else round(sum(values.values()), 1)
     print(f'SAGDP2: {len(series)*2}/58 Ohio cells')
     return dict(meta=dict(status='PUBLISHED', as_of='2026-12-03'), figures=figures,
-                jobs_prose=dict(printed_page=24, pdf_page=31), quoted_job_floor=72000,
+                report_edition='2019-06', jobs_prose=dict(printed_page=24, pdf_page=31), quoted_job_floor=72000,
                 editions=editions, documents=documents, max_ohio_billions=peak,
                 revenue_calculation=(figures['chemicals']['value']+figures['plastics']['value'])*figures['share']['value']/100,
                 bea=dict(document=path.name, release='2026-04-09', measure='GDP', unit='million current dollars', years=series))
+
+
+def bind_figures(html, data):
+    """Fill the story's static number spans for readers with or without scripting."""
+    f = data['figures']
+    values = {key: format(row['value'], ',') for key, row in f.items()}
+    values.update({key + '-year': str(row['year']) for key, row in f.items() if row['year']})
+    for key in ('claim', 'products', 'three', 'proxy', 'chemicals', 'plastics', 'revenue'):
+        values[key] = '$' + values[key]
+    values['claim-plus'] = values['claim'] + '+'
+    values['share'] += '%'
+    march = data['editions'][0]
+    checked = date.fromisoformat(data['meta']['as_of'])
+    values.update({
+        'report-edition': date.fromisoformat(data['report_edition']+'-01').strftime('%B %Y'),
+        'first-edition': date.fromisoformat(march['edition']+'-01').strftime('%B %Y'),
+        'claim-publication': march['edition'][:4],
+        'check-date': f"{checked.day} {checked:%B %Y}",
+        'quoted-jobs': format(data['quoted_job_floor'], ','),
+        'reference': str(march['footnote']),
+        'range': f"${round(f['three']['value'])}–{round(f['proxy']['value'])}",
+        'calculation': '$' + str(data['revenue_calculation']),
+    })
+    span = re.compile(r'<span data-figure="([a-z-]+)">[^<>]*</span>')
+    def render(m):
+        key = m[1]
+        return f'<span data-figure="{key}">{values[key]}</span>'
+    # The shared renderer owns its marked regions, including dates in the byline.
+    authored = re.sub(r'<!-- pv:static .*?<!-- /pv:static -->', '', html, flags=re.S)
+    unbound = re.sub(r'<[^>]*>', '', span.sub('', authored))
+    require(not re.search(r'\d', unbound), 'number outside a data-figure span')
+    return span.sub(render, html)
 
 
 if __name__ == '__main__':
@@ -154,7 +188,11 @@ if __name__ == '__main__':
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     data = build(args.corpus_dir)
+    page = OUT.parents[1] / 'index.html'
+    rendered = bind_figures(page.read_text(), data)
     if args.check:
+        require(rendered == page.read_text(), 'printed figures differ from corpus')
         require(data == json.loads(OUT.read_text()), 'committed data differ from corpus')
     else:
+        page.write_text(rendered)
         OUT.write_text(json.dumps(data, indent=2)+'\n')

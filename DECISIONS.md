@@ -340,3 +340,5 @@ Readers with JavaScript off can still read entries that live in a data file. A p
 ## 2026-12-03 — Test the cluster’s Ohio GDP citation
 
 Publish the citation check on the cluster’s own scorecard. The June 2019 report supports the employee count and counts workplaces. Its Ohio GDP and manufacturing value-added figures cover different industries and years. Keep the separate revenue estimate in its own section. The documents give no basis for linking the two figures. Use the report’s printed GDP figure and date the later federal release. The new story adds a chart card to the hub and a row to Key figures. The first reader is the owner. Check for non-use on 31 January 2027.
+
+The hub dates the state’s products GDP and says the cluster gave no year for its claim. Those four extra words take the hub’s total word ceiling from 542 to 546. Each value-added bar names the industries it covers.

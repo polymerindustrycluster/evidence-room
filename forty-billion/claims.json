@@ -23,28 +23,98 @@
       "guards": "The cluster says Ohio’s polymer industry adds $40 billion to the state’s GDP. The report it cites does not support that figure.",
       "source": "Ohio GDP in 2017 for plastics and rubber products and manufacturing value added in the June 2019 report, compared with the 2022 framework",
       "scope": {
-        "industry": "plastics and rubber products",
+        "industry": "products",
         "place": "Ohio",
-        "period": "2017",
-        "source": "2019 report"
+        "period": "2017 products GDP, claim undated",
+        "source": "report"
       },
       "breaks_if": "A page in the cited June 2019 report shows at least $40 billion in Ohio GDP or manufacturing value added for the named industries.",
       "falsified_if": "The cited edition contains an Ohio figure for these industries at or above the claimed floor.",
-      "assert": "D['figures']['products'] == {'value': 6.03, 'measure': 'GDP', 'unit': 'billion current dollars', 'year': 2017, 'industries': ['326'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 88, 'printed_page': 81} and D['figures']['three'] == {'value': 10.29, 'measure': 'manufacturing value added', 'unit': 'billion current dollars', 'year': 2012, 'industries': ['326', '32521', '325991'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 27, 'printed_page': 20} and D['figures']['proxy'] == {'value': 11.911, 'measure': 'manufacturing value added', 'unit': 'billion current dollars', 'year': 2016, 'industries': ['326', '3252'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 90, 'printed_page': 83} and D['figures']['claim'] == {'value': 40, 'measure': 'claimed GDP floor', 'unit': 'billion dollars (price basis unstated)', 'year': None, 'industries': [], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 12, 'printed_page': 12} and D['max_ohio_billions'] < D['figures']['claim']['value'] and all(e['footnote']==23 for e in D['editions']) and D['meta']['as_of']=='2026-12-03' and [(e['edition'],e['claim_page']) for e in D['editions']]==[('2022-03',12),('2022-04',12),('2023-04',13)]"
+      "assert": "D['figures']['products'] == {'value': 6.03, 'measure': 'GDP', 'unit': 'billion current dollars', 'year': 2017, 'industries': ['326'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 88, 'printed_page': 81} and D['figures']['three'] == {'value': 10.29, 'measure': 'manufacturing value added', 'unit': 'billion current dollars', 'year': 2012, 'industries': ['326', '32521', '325991'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 27, 'printed_page': 20} and D['figures']['proxy'] == {'value': 11.911, 'measure': 'manufacturing value added', 'unit': 'billion current dollars', 'year': 2016, 'industries': ['326', '3252'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 90, 'printed_page': 83} and D['figures']['claim'] == {'value': 40, 'measure': 'claimed GDP floor', 'unit': 'billion dollars (price basis unstated)', 'year': None, 'industries': [], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 12, 'printed_page': 12} and D['max_ohio_billions'] < D['figures']['claim']['value'] and all(e['footnote']==23 for e in D['editions']) and D['meta']['as_of']=='2026-12-03' and [(e['edition'],e['claim_page']) for e in D['editions']]==[('2022-03',12),('2022-04',12),('2023-04',13)]",
+      "counts": [
+        {
+          "figure": "$40 billion",
+          "noun": "GDP"
+        },
+        {
+          "figure": "$40+ billion",
+          "noun": "GDP"
+        },
+        {
+          "figure": "$6.03 billion in 2017",
+          "noun": "GDP"
+        },
+        {
+          "figure": "$10–12 billion",
+          "noun": "manufacturing value added"
+        },
+        {
+          "figure": "$10.29 billion",
+          "noun": "manufacturing value added"
+        },
+        {
+          "figure": "$11.911 billion",
+          "noun": "products"
+        },
+        {
+          "figure": "Footnote 23",
+          "noun": "state report"
+        }
+      ]
     },
     {
       "id": "workplaces",
       "text": "The report counts 72,581 employees at 996 establishments in 2016.",
       "source": "2016 County Business Patterns in the June 2019 state report",
       "falsified_if": "Either count changes or the report counts companies.",
-      "assert": "D['figures']['jobs'] == {'value': 72581, 'measure': 'employees', 'unit': 'people', 'year': 2016, 'industries': ['326', '32521', '325991'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 82, 'printed_page': 75} and D['figures']['sites'] == {'value': 996, 'measure': 'establishments', 'unit': 'workplaces', 'year': 2016, 'industries': ['326', '32521', '325991'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 82, 'printed_page': 75} and D['figures']['jobs']['value'] > D['quoted_job_floor'] == 72000 and D['jobs_prose']=={'printed_page':24,'pdf_page':31}"
+      "assert": "D['figures']['jobs'] == {'value': 72581, 'measure': 'employees', 'unit': 'people', 'year': 2016, 'industries': ['326', '32521', '325991'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 82, 'printed_page': 75} and D['figures']['sites'] == {'value': 996, 'measure': 'establishments', 'unit': 'workplaces', 'year': 2016, 'industries': ['326', '32521', '325991'], 'document': 'ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf', 'pdf_page': 82, 'printed_page': 75} and D['figures']['jobs']['value'] > D['quoted_job_floor'] == 72000 and D['jobs_prose']=={'printed_page':24,'pdf_page':31}",
+      "counts": [
+        {
+          "figure": "72,581 jobs",
+          "noun": "workplaces"
+        },
+        {
+          "figure": "996 workplaces",
+          "noun": "jobs"
+        },
+        {
+          "figure": "72,000 employees",
+          "noun": "companies"
+        },
+        {
+          "figure": "996 companies",
+          "noun": "employees"
+        }
+      ]
     },
     {
       "id": "revenue",
       "text": "The documents print $42.3 billion in Ohio revenue. The displayed inputs give $42.375 billion.",
       "source": "2022 cluster framework, sections 4.2 and 4.3",
       "falsified_if": "The printed amount or an input changes.",
-      "assert": "D['figures']['revenue'] == {'value': 42.3, 'measure': 'Ohio revenue estimate', 'unit': 'billion current dollars', 'year': 2020, 'industries': ['selected 325', '326'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 16, 'printed_page': 16} and D['figures']['chemicals'] == {'value': 429, 'measure': 'US market revenue', 'unit': 'billion current dollars', 'year': 2020, 'industries': ['selected 325'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 14, 'printed_page': 14} and D['figures']['plastics'] == {'value': 249, 'measure': 'US market revenue', 'unit': 'billion current dollars', 'year': 2020, 'industries': ['326'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 15, 'printed_page': 15} and D['figures']['share'] == {'value': 6.25, 'measure': 'estimated Ohio market share', 'unit': 'percent', 'year': 2020, 'industries': ['selected 325', '326'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 16, 'printed_page': 16} and D['revenue_calculation']==42.375"
+      "assert": "D['figures']['revenue'] == {'value': 42.3, 'measure': 'Ohio revenue estimate', 'unit': 'billion dollars (price basis unstated)', 'year': 2020, 'industries': ['selected 325', '326'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 16, 'printed_page': 16} and D['figures']['chemicals'] == {'value': 429, 'measure': 'US market revenue', 'unit': 'billion dollars (price basis unstated)', 'year': 2020, 'industries': ['selected 325'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 14, 'printed_page': 14} and D['figures']['plastics'] == {'value': 249, 'measure': 'US market revenue', 'unit': 'billion dollars (price basis unstated)', 'year': 2020, 'industries': ['326'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 15, 'printed_page': 15} and D['figures']['share'] == {'value': 6.25, 'measure': 'estimated Ohio market share', 'unit': 'percent', 'year': 2020, 'industries': ['selected 325', '326'], 'document': '2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf', 'pdf_page': 16, 'printed_page': 16} and D['revenue_calculation']==42.375",
+      "counts": [
+        {
+          "figure": "$429 billion",
+          "noun": "chemicals"
+        },
+        {
+          "figure": "$249 billion",
+          "noun": "products"
+        },
+        {
+          "figure": "6.25% Ohio share",
+          "noun": "gives"
+        },
+        {
+          "figure": "$42.375 billion",
+          "noun": "share"
+        },
+        {
+          "figure": "$42.3 billion revenue estimate",
+          "noun": "cluster"
+        }
+      ]
     },
     {
       "id": "vintage",

@@ -102,7 +102,7 @@ def route_of(src):
     if not url:
         return "internal"
     path = url.split("?")[0]
-    if re.search(r"\.(csv|gz|zip|txt|xlsx?)$", path, re.I):
+    if re.search(r"\.(csv|gz|zip|txt|xlsx?|pdf)$", path, re.I):
         return "bulk"
     if "/api/" in path or re.match(r"https?://api\.", path, re.I):
         return "api"

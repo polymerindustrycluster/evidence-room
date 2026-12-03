@@ -1159,7 +1159,7 @@ const PV = (() => {
                 ${src.url ? `<p class="mono pv-endpoint">${src.url}</p>` : ""}
                 ${src.docs ? `<p class="pv-method-note"><a href="${src.docs}">Documentation</a></p>` : ""}
                 ${f ? `<dl class="pv-filters">${f}</dl>` : ""}
-                ${src.script ? `<p class="pv-method-note">Fetched by
+                ${src.script ? `<p class="pv-method-note">${src.script === "_data/build/derive_forty_billion.py" ? "Checked by" : "Fetched by"}
                   <span class="mono">${src.script}</span></p>` : ""}
               </div>`;
             }).join("")}

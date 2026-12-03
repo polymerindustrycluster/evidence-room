@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-03 — Downloading PDF reports, *sources*
+
+The Sources page counted the state development annual report as a web portal query. Its link downloads a PDF. The published register of 44 sources should have counted 12 bulk downloads and 11 web portal queries, in place of 11 and 12. The register now includes two more downloadable reports and one more API source. Its 47 sources comprise 14 bulk downloads, 11 web portal queries, 16 API requests and six internal records. The rule for file downloads had omitted the PDF extension.
+
 ## 2026-12-02 — How many pages use federal employment and wage counts, *sources*
 
 **Was:** The chart description said the federal QCEW dataset fed nine of the twenty-three pages in the register.

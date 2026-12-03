@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 542,
+   "words_total": 546,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -264,9 +264,9 @@
   },
   "forty-billion": {
    "screens": 3.7,
-   "words_shown": 486,
-   "words_total": 1201,
-   "standfirst_words": 47,
+   "words_shown": 489,
+   "words_total": 1198,
+   "standfirst_words": 50,
    "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true
@@ -361,7 +361,7 @@
    "page": "index",
    "measure": "words_total",
    "from": 517,
-   "to": 542,
+   "to": 546,
    "decision": "2026-12-03"
   },
   {
