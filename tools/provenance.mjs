@@ -28,6 +28,9 @@ const REG = JSON.parse(readFileSync("_data/SOURCES.json", "utf8"));
 
 /* What each source leaves behind. Verified against a page known to use it. */
 const PRINTS = {
+  bea_sagdp2: ["sagdp2_ohio.csv"],
+  ohio_polymers: ["odsa_b403_ohio-polymers-industry_2019-06"],
+  cluster_framework: ["2022-03_gac_polymer-industry"],
   sbir: ["award_data.csv", "sbir"],
   sbir_directory: ["awards-facets.html"],
   qcew:            ["agglvl", "own_code", "annual_avg", "emplvl", "lq_", "qcew"],
@@ -65,6 +68,9 @@ const PRINTS = {
    leaves marks no other source can: its award IDs, its grant number, its totals to the
    dollar. A page whose own data or claims carry one must list that input. */
 const USES = {
+  bea_sagdp2: [/sagdp2_ohio\.csv/],
+  ohio_polymers: [/odsa_b403_ohio-polymers-industry_2019-06/],
+  cluster_framework: [/2022-03_gac_polymer-industry/],
   sbir: [/award_data\.csv/],
   sbir_directory: [/awards-facets\.html/],
   eda_notices_of_award:     [/\bed2\d(?:hdq|oie)0g\d{4}\b/, /\b51,?001,?413\b/],

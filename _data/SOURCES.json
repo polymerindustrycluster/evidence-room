@@ -677,6 +677,42 @@
    },
    "script": null,
    "key_required": false
+  },
+  "cluster_framework": {
+   "name": "Cluster strategic framework editions",
+   "agency": "Greater Akron Chamber",
+   "url": "https://greaterakronchamber.org/wp-content/uploads/2022/03/Polymer-Industry-Cluster-Strategic-Framework.pdf",
+   "filters": {
+    "April 2022 edition": "https://greaterakronchamber.org/wp-content/uploads/2022/04/Polymer-Industry-Cluster-Initiative-Final-Report.pdf",
+    "scope": "March and April 2022 and April 2023, sections 3.1 and 4.2–4.3, reference 23"
+   },
+   "script": "_data/build/derive_forty_billion.py",
+   "key_required": false,
+   "terms": "No open licence stated. Figures and page references only."
+  },
+  "ohio_polymers": {
+   "name": "Ohio’s Polymers Industry, June 2019",
+   "agency": "Ohio Development Services Agency",
+   "url": "https://web.archive.org/web/20210512140721id_/https://development.ohio.gov/files/research/B1003.pdf",
+   "filters": {
+    "edition": "B403, June 2019",
+    "tables": "Ohio industry rows in A3, A4, 9a, 9b, A10 and A12"
+   },
+   "script": "_data/build/derive_forty_billion.py",
+   "key_required": false,
+   "terms": "No open licence stated. Figures and page references only."
+  },
+  "bea_sagdp2": {
+   "name": "State GDP by industry",
+   "agency": "BEA (regional accounts)",
+   "url": "https://apps.bea.gov/api/data/",
+   "filters": {
+    "table": "Regional GetData, SAGDP2, release 2026-04-09, Ohio 39000",
+    "lines": "32 and 33, industry codes 325 and 326, millions of current dollars, 1997–2025; leave suppressed cells blank"
+   },
+   "script": "_data/build/derive_forty_billion.py",
+   "key_required": true,
+   "terms": "Public statistical data."
   }
  },
  "worked_example": {
@@ -755,7 +791,11 @@
   "value-per-worker": [
    "economic_census_manufacturing"
   ],
-  "freight": ["freight_cfs", "freight_faf", "freight_cbp"],
+  "freight": [
+   "freight_cfs",
+   "freight_faf",
+   "freight_cbp"
+  ],
   "laborshed": [
    "lodes"
   ],
@@ -863,6 +903,11 @@
   "chain": [
    "vault",
    "cbp"
+  ],
+  "forty-billion": [
+   "cluster_framework",
+   "ohio_polymers",
+   "bea_sagdp2"
   ]
  }
 }

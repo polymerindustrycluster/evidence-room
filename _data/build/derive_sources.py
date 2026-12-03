@@ -1,7 +1,7 @@
 """Build sources/data/registry.json — the public replication guide’s own dataset.
 
 WHAT IT ADDS
-  A page-shaped rendering of _data/SOURCES.json and _data/catalog.json, plus the worked
+  A page-shaped rendering of _data/SOURCES.json and _data/catalog.json, plus files from other pages for the worked
   numbers the guide teaches from: the concentration recipe’s own reading, the three
   classifications this site has to choose a subject inside (industry, occupation,
   education) and what moving the education boundary costs, the industry-code hierarchy
@@ -17,8 +17,8 @@ WHAT IT ADDS
   verify_consistency.py, so a page generated from it stays true by construction.
 
 WHAT ONE ROW IS
-  One row of `sources` is one dataset in the registry: its endpoint, the exact filter
-  values applied to it, whether it needs a key, how you actually get it, its licence,
+  One row of `sources` is one dataset in the registry: its endpoint, its selections
+  and source notes, whether it needs a key, how you actually get it, its licence,
   and every page here that rests on it. One row of `pages` is one artifact and the
   sources it rests on, which is the same relation read the other way.
 
@@ -54,9 +54,6 @@ import masthead
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, "..", ".."))
-
-FETCHED = "2026-09-08"
-
 
 def median(values):
     """The statistic this page's second recipe is about, so it is defined once here."""
@@ -102,7 +99,7 @@ def route_of(src):
     if not url:
         return "internal"
     path = url.split("?")[0]
-    if re.search(r"\.(csv|gz|zip|txt|xlsx?)$", path, re.I):
+    if re.search(r"\.(csv|gz|zip|txt|xlsx?|pdf)$", path, re.I):
         return "bulk"
     if "/api/" in path or re.match(r"https?://api\.", path, re.I):
         return "api"
@@ -115,7 +112,7 @@ def licence_of(src):
     """The only licence this registry records is the one the SOURCE states. Nothing is
     inferred, and nothing is guessed from the agency.
 
-    TWO SOURCES STATE ONE, and the second was missed for a fortnight because this
+    TWO REGISTRY ROWS NAME ONE, and the second was missed for a fortnight because this
     function only knew how to see a Creative Commons string. O*NET is CC BY 4.0 and says
     so in prose inside its own filters. IPEDS reaches this site through the Urban
     Institute's Education Data Portal, and everything served through that portal is
@@ -140,6 +137,9 @@ def licence_of(src):
 # Harvested from the glosses the pages already carry, so the site says one thing.
 # Every source needs all three; the build fails below if one is missing.
 PLAIN = {
+    'bea_sagdp2': {'is': 'Annual GDP by state and industry.', 'good': 'Comparing current-dollar output across years within one release.', 'cannot': 'All chemicals includes pharmaceuticals and farm chemicals.'},
+    'ohio_polymers': {'is': 'A state report on manufacturing in Ohio.', 'good': 'Checking jobs, workplaces, GDP and manufacturing value added by industry.', 'cannot': 'The GDP table covers plastics and rubber products alone.'},
+    'cluster_framework': {'is': 'The cluster’s statewide GDP claim and its separate revenue estimate.', 'good': 'Reading the claim in context and rebuilding the revenue arithmetic.', 'cannot': 'The documents give no year for the GDP claim or source specific to the Ohio share.'},
     'sbir_directory': {'is': 'Directory counts by award year.', 'good': 'Checking coverage of the award file.', 'cannot': 'No explanation for a difference between counts.'},
     'sbir': {'is': 'Research award rows by phase and award year.', 'good': 'Counting awards under alternative topic screens.', 'cannot': "No verified link to each project’s first award."},
     'perm': {'is': 'Disclosure rows from sponsorship cases.', 'good': 'Checking which worker education fields appear.', 'cannot': 'Cannot establish where graduates took jobs.'},
@@ -431,6 +431,9 @@ PLAIN = {
 # Occupation Data, Job Zones, Job Zone Refe...". Every registry key needs one; the build
 # fails below if a source is added without it.
 SHORT = {
+    'bea_sagdp2': 'State GDP by industry',
+    'ohio_polymers': 'Ohio’s Polymers Industry, June 2019',
+    'cluster_framework': 'Cluster strategic framework editions',
     'sbir_directory': 'Research award directory',
     'sbir': 'Small business research awards',
     'perm': 'Permanent labor certification disclosures',
@@ -900,14 +903,13 @@ def build():
         "status": "PUBLISHED",
         "source": "This page’s own dataset is _data/SOURCES.json (the source registry) and "
                   "_data/catalog.json (the generated inventory of build scripts), joined "
-                  "to five shipped page files: wages for the concentration reading and the "
+                  "to files from other pages, including wages for the concentration reading and the "
                   "industry-code arithmetic, occupations for the education-boundary "
                   "example, peers for the disclosure rates, revisions for how far these "
                   "series move after publication, and laborshed for the measured gap.",
-        "row": "One row of the register is one source: its endpoint, the exact filter "
-               "values applied to it, whether it needs a key, and every page here that "
+        "row": "One row of the register is one source: its endpoint, its selections "
+               "and source notes, whether it needs a key, and every page here that "
                "rests on it.",
-        "fetched": FETCHED,
         # Masthead date: the newest page data this build joins (masthead.EXTRA_READS), not
         # the day the registry was last regenerated.
         "as_of": masthead.newest_input(WEB, "sources", own=False)[0].isoformat(),
@@ -928,16 +930,10 @@ def build():
         "scope": "This page hands over method, not data. It does not republish any source, "
                  "and following it will not give you these numbers: it will give you the "
                  "same numbers for your own region, which is the point.",
-        "not": "A licence and a set of terms are different things and the register keeps "
-               "them apart. Two sources state a LICENCE that conditions use: O*NET is "
-               "CC BY 4.0 and IPEDS reaches this site through the Urban Institute’s "
-               "portal under ODC-By 1.0. Both require attribution, and both credits are "
-               "printed in this page’s footer with a link to the licence, because "
-               "describing a licence is not complying with one. The federal statistical "
-               "series state TERMS instead, which is public domain with a citation "
-               "request, and "
-               "those are quoted on each entry with the agency page they come from, "
-               "rather than left as an implication that no term exists.",
+        "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses "
+               "CC BY 4.0. Both licences require attribution. The footer gives both credits "
+               "and licence links. Nineteen entries record terms alone. Two record both terms "
+               "and a licence.",
         # Counted from the rows: this said "two of the fourteen" after the registry grew to 27
         # and after a third internal record (no endpoint) joined the two with no script.
         "caution": f"{SMALL[totals['n_no_endpoint']].capitalize()} of the {totals['n_sources']} "

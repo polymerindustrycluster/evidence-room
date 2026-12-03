@@ -61,6 +61,18 @@ const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
   raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
 const CASES = [
+  {gate: "provenance", page: "forty-billion", args: ["forty-billion"], expect: /SUSPECT.*bea_sagdp2/,
+   defect: "the state GDP source fingerprint points to a different table",
+   file: "tools/provenance.mjs",
+   inject: s => s.replace('bea_sagdp2: ["sagdp2_ohio.csv"]', 'bea_sagdp2: ["sagdp9_ohio.csv"]')},
+  {gate: "provenance", page: "forty-billion", args: ["forty-billion"], expect: /UNCREDITED.*ohio_polymers/,
+   defect: "the Ohio GDP citation check loses its state report credit",
+   file: "_data/SOURCES.json",
+   inject: s => {
+     const registry = JSON.parse(s);
+     registry.by_artifact["forty-billion"] = registry.by_artifact["forty-billion"].filter(key => key !== "ohio_polymers");
+     return JSON.stringify(registry);
+   }},
   {gate: "nouns", page: "defense-awards", prepare: ["tools/pagetext.mjs", "defense-awards"],
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
    expect: /figure '66\.7%'[\s\S]*cannot inspect: figure not on page/,
@@ -196,7 +208,7 @@ const CASES = [
    /* The sentence lives once, in _shared/picviz.js, and is rendered into every page, so
       the defect this reproduces arrives on the whole site in one commit. Injected into
       the inlined script, which is where a bundle carries it. */
-   inject: s => s.replace("consistency check, not a check against the world",
+   inject: s => s.replaceAll("consistency check, not a check against the world",
                           "written condition that would prove it wrong")},
 
   {gate: "disclosure", page: "occupations", args: ["occupations"],

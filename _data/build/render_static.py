@@ -166,11 +166,11 @@ def nojs_byline_html(page: str, spec: dict, corr: dict, title: str, url: str) ->
     if pub and page != "index":
         moved = sorted(set(corr.get("headlines", {}).get(page) or []))
         n = len(pub)
-        out[0] += (f" {n} correction{'' if n == 1 else 's'} since publication. " + (
+        out[0] += (f" <span data-pv-corr-sum>{n} correction{'' if n == 1 else 's'} since publication. " + (
             f"Headline wording last changed {long_date(moved[-1])} (<a href=\"https://github.com/"
             f"polymerindustrycluster/evidence-room/commits/main/{page}/index.html\">repository history</a>)."
             if moved else "Headline unchanged.") +
-            f' See them in the <a href="../corrections/?page={page}">corrections log</a>.')
+            f' See them in the <a href="../corrections/?page={page}">corrections log</a>.</span>')
     out[0] += "</p>"
     scopes = list(dict.fromkeys(" \u00b7 ".join(c["scope"][k] for k in ("industry", "place", "period", "source"))
                                 for c in spec.get("claims") or [] if c.get("scope")))

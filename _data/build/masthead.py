@@ -24,6 +24,7 @@ MASTHEAD_FILE = {
     "collaboration": "collaboration.json", "cost-scissors": "scissors.json",
     "federal-money": "federal.json", "funding-map": "funding.json",
     "laborshed": "laborshed.json", "location-quotient": "lq.json",
+    "forty-billion": "forty-billion.json",
     "defense-awards": "defense-awards.json",
     "value-per-worker": "edition.json",
     "freight": "edition.json",
@@ -49,7 +50,7 @@ UNCARDED = {
 }
 
 # Files a derive script reads that neither the page's claims nor its app.js load.
-# sources/derive_sources.py joins these five shipped page files, and more, into registry.json.
+# derive_sources.py reads these page files when building registry.json.
 EXTRA_READS = {
     "key-figures": ["index/data/counts.json"],
     "sources": ["index/data/counts.json", "wages/data/wages.json", "laborshed/data/laborshed.json",

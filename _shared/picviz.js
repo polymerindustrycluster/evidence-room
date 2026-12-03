@@ -721,6 +721,9 @@ const PV = (() => {
   /* "2026-10-05" -> "5 Oct 2026": the byline's short form, which keeps the byline row from
      wrapping a line on Linux (CI, PR #46); the cite line keeps the long form */
   const shortDate = iso => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1].slice(0, 3)} ${iso.slice(0, 4)}`;
+  function manualReviewNote(n) {
+    return n ? ` The automated check skips ${n === 1 ? "one claim" : n + " claims"} marked for manual review.` : "";
+  }
   async function madeAndChecked(page, nManual, spec) {
     const by = document.querySelector(".byline");
     if (!by || document.querySelector(".pv-made")) return;
@@ -740,9 +743,6 @@ const PV = (() => {
     const credit = by.textContent.replace(/\s+/g, " ").split("\u00b7").map(c => c.trim())
       .filter(c => MODEL.test(c)).join("; ");
     const checks = page === "sources" ? "#sec-checks" : "../sources/#sec-checks";
-    const reran = nManual === 0 ? "" : nManual === 1
-      ? ", except one that rests on a document read by a person"
-      : `, except ${nManual} that rest on a document read by a person`;
     const id = "pv-made-" + page;
     by.insertAdjacentHTML("beforeend", ` &middot; <span class="pv-revised">Revised
       <time datetime="${rec.revised}">${shortDate(rec.revised)}</time></span> &middot; <button type="button"
@@ -754,9 +754,8 @@ const PV = (() => {
     box.hidden = true;
     box.innerHTML = `<p><b>How this was made and checked.</b> Written and edited by John
       Swanson, who is responsible for it. <span class="pv-made-credit">${credit}</span>.
-      Every numbered sentence is re-run against the data it ships
-      with${reran}; that catches a sentence drifting from its data, not data that is wrong
-      about the world (<a href="${checks}">what the checks catch and miss</a>).</p>${
+      The site tests registered assertions against its data files.${manualReviewNote(nManual)}
+      This is a consistency check, not a check against the world (<a href="${checks}">what the checks catch and miss</a>).</p>${
       /* QUOTE THIS (W4): one board-safe sentence, scope built in, bound to the claims it
          names by verify_consistency.py [quote]; above the cite line, so the box reads
          "what to say, then how to cite it". */
@@ -1141,12 +1140,8 @@ const PV = (() => {
           if (!keys.length) return "";
           return `<details class="pv-repro">
             <summary><h3>Reproduce this</h3></summary>
-            <p class="pv-method-note">${keys.some(k => R.sources[k] && R.sources[k].role)
-              /* A source a page only checks against is not one it is built from: the
-                 funding map listed a USAspending contract pull it never used (2026-10-04). */
-              ? "Every figure on this page comes from the sources below, apart from any marked corroboration only: those check the figures rather than produce them."
-              : "Every figure on this page comes from the sources below."}
-              The filters are the exact values applied, not a description of them.</p>
+            <p class="pv-method-note">The desk draws on these records. Selections and source notes span the site.${o.page === "funding-map" && keys.includes("usaspending_award_lookup")
+              ? " Here the USAspending award lookup cross-checks the signed federal notices." : ""}</p>
             ${keys.map(k => {
               const src = R.sources[k]; if (!src) return "";
               const f = Object.entries(src.filters || {})
@@ -1159,7 +1154,7 @@ const PV = (() => {
                 ${src.url ? `<p class="mono pv-endpoint">${src.url}</p>` : ""}
                 ${src.docs ? `<p class="pv-method-note"><a href="${src.docs}">Documentation</a></p>` : ""}
                 ${f ? `<dl class="pv-filters">${f}</dl>` : ""}
-                ${src.script ? `<p class="pv-method-note">Fetched by
+                ${src.script ? `<p class="pv-method-note">${src.script === "_data/build/derive_forty_billion.py" ? "Checked by" : "Fetched by"}
                   <span class="mono">${src.script}</span></p>` : ""}
               </div>`;
             }).join("")}
@@ -1186,15 +1181,8 @@ const PV = (() => {
           <h3>How we checked it</h3>
           <p>${list.length
             ? `<b>${list.length}</b> sentences on this page carry a written condition tying
-               each one to the data it came from, and ${manual.length === 0
-                 ? `all ${auto.length}` : auto.length} of them re-run on every build. That is
-               a consistency check, not a check against the world: a sentence that matches
-               its data file and still misreads what happened passes.${manual.length === 0
-                 ? "" : manual.length === 1
-                   ? ` One rests on a person having read a document correctly instead, so
-                       attack that one first.`
-                   : ` The other ${manual.length} rest on a person having read a document
-                       correctly instead, so attack those first.`}`
+               each one to its data. The checks run ${auto.length} registered assertions against
+               the shipped files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
             : (o.noClaimsNote || "This page makes no numeric claim of its own: every " +
                "figure on it is carried by the page it links to, and is checked there.")}
             What the checks have missed is dated in <a href="../corrections/">the
@@ -1278,10 +1266,8 @@ const PV = (() => {
     sec.className = "band pv-breaks-all";
     sec.innerHTML = `<div class="wrap"><details>
       <summary>What would prove this page wrong</summary>
-      <p class="intro">Each finding below holds only while the data does. Under each is the
-        change in the data that would make it wrong. The checks re-run these sentences
-        against the files this page ships with, so a change in the world shows up here
-        only once the data is refreshed.</p>
+      <p class="intro">Under each finding is the change in the data that would overturn it.
+        The checks test each finding’s registered assertion against the shipped data files.</p>
       <ul>${[hero, ...list.filter(c => c !== hero)].filter(Boolean).map(c =>
         `<li><p class="said">${c.guards}</p><p><b>Breaks if:</b> ${c.breaks_if}</p></li>`).join("")}
       </ul></details></div>`;
