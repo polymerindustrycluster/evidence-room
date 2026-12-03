@@ -45,16 +45,11 @@ WHAT THIS CHECKS
   if the hero contains a numeral that needs binding. Each also needs inspectable
   headline text. An empty headline or standfirst element fails.
 
-  Every numeral in the headline and standfirst must fall within a `counts.figure`
-  occurrence on that same line, on a claim with a passing data assertion. A numeral is
-  a run of decimal digits, including grouped thousands and a decimal point, with a
-  sign, currency mark, percent sign, multiplier or ordinal suffix when attached. A leading
-  decimal point counts. A range has two numerals. Words such as "three" do not enter
-  this floor. Only unadorned four-digit years from 1800 through 2099 are skipped,
-  after the date words in DATE, in pairs after "between", "in" or "in both the",
-  in ascending year ranges, or before "dollars" or "annual average". The two-digit
-  end of a year range is skipped if it forms a later year in the same century.
-  Each page prints the number of skipped year tokens.
+  A numeral in a page's headline or standfirst cannot be added or changed unless a
+  claim on that page prints the same figure in its text and checks its value in its
+  assertion, and that assertion passes against the page's data. Only <time> is skipped.
+  Body figures are counted in a table. Changed units and swapped roles can pass unless
+  an opt-in noun binding catches them. Figures written as words are outside the check.
 
 WHAT THIS CANNOT CATCH
   It does not know whether the declared noun is the RIGHT noun for the number, only that
@@ -79,6 +74,8 @@ import json
 import os
 import re
 import sys
+import unicodedata
+from decimal import Decimal
 
 import verify_claims
 import verify_consistency
@@ -112,29 +109,11 @@ BACK_REFERENCE = {"them"}
 
 
 # Signs and units stay with the numeral. An en dash separates the ends of a range.
-NUMERAL = re.compile(r"(?:[+$£€−]|(?<!\d)-)?"
-                     r"(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
-                     r"(?:%|×|st|nd|rd|th)?")
-YEAR = r"(?:18|19|20)[0-9]{2}"
-DATE = re.compile(
-    rf"\b(?:in|since|from|to|through|between|during|for|January|February|March|"
-    rf"April|May|June|July|August|September|October|November|December)\s+({YEAR})\b"
-    rf"|\b({YEAR})\s+(?=(?:dollars|annual average)\b)", re.IGNORECASE)
-YEAR_PAIR = re.compile(rf"\b(?:between|in(?: both the)?)\s+({YEAR})\s+and\s+({YEAR})\b", re.IGNORECASE)
-YEAR_RANGE = re.compile(rf"\b({YEAR})[–-]({YEAR}|[0-9]{{2}})\b")
-
-
-def numeral_spans(text):
-    """Every numeral match and whether it is a calendar-year token."""
-    years = {m.span(m.lastindex) for m in DATE.finditer(text)}
-    for m in YEAR_PAIR.finditer(text):
-        years.update((m.span(1), m.span(2)))
-    for m in YEAR_RANGE.finditer(text):
-        start, end = m.groups()
-        end_year = end if len(end) == 4 else start[:2] + end
-        if int(end_year) > int(start):
-            years.update((m.span(1), m.span(2)))
-    return [(m, m.span() in years) for m in NUMERAL.finditer(text)]
+FRACTIONS = "¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞"
+NUMBER = rf"(?:\d{{1,3}}(?:,\d{{3}})+|\d+)(?:\.\d+)?|\.\d+|[{FRACTIONS}]"
+NUMERAL = re.compile(r"(?:[+−]|(?<!\d)-)?[$£€]?(?P<number>" + NUMBER + r")"
+                     r"(?:%|×|st\b|nd\b|rd\b|th\b|[MB]\b|\s+(?:thousand|million|billion|trillion)\b)?")
+REFERENCE = {"sources", "unanswered", "corrections", "scorecard", "accountability"}
 
 
 def page_dump(page):
@@ -340,28 +319,31 @@ def check_bindings(text, claims):
     return out
 
 
-def reads_data(claim):
-    """Reject manual or constant-only assertions before counting a hero binding."""
-    try:
-        tree = ast.parse(claim.get("assert", ""), mode="eval")
-    except (SyntaxError, TypeError):
-        return False
-    return any(isinstance(node, ast.Name) and node.id == "D" for node in ast.walk(tree))
+def checked_tokens(claim):
+    tree = ast.parse(claim["assert"], mode="eval")
+    if not any(isinstance(n, ast.Name) and n.id == "D" for n in ast.walk(tree)):
+        return set()
+    literals = {Decimal(str(n.value)) for n in ast.walk(tree) if isinstance(n, ast.Constant)
+                and type(n.value) in (float, int)}
+    tokens = set()
+    for m in NUMERAL.finditer(claim["text"]):
+        number = m["number"]
+        value = unicodedata.numeric(number) if number in FRACTIONS else Decimal(number.replace(",", ""))
+        if value in literals:
+            tokens.add(m.group())
+    return tokens
 
 
-def hero_floor(prose, checked_figures):
+def hero_floor(prose, checked):
     missing = []
-    skipped = required = 0
+    required = 0
     for field in ("headlines", "standfirsts"):
         for line in prose[field]:
-            spans = [span for figure in checked_figures for span in find_figure(line, figure)]
-            for numeral, year in numeral_spans(line):
-                if year:
-                    skipped += 1
-                    continue
+            for m in NUMERAL.finditer(line):
                 required += 1
-                if not any(start <= numeral.start() and numeral.end() <= end for start, end in spans):
-                    missing.append(f"{field}: unbound numeral {numeral.group()!r}")
+                if m.group() not in checked:
+                    missing.append(f"{field}: unbound numeral {m.group()!r}")
+    skipped = sum(len(NUMERAL.findall(line)) for line in prose["times"])
     return required, skipped, missing
 
 
@@ -382,9 +364,16 @@ def main():
             if not os.path.isfile(os.path.join(WEB, page, "index.html")):
                 raise ValueError("no page source")
             prose = page_dump(page)
-            if not prose["headlines"] or not all(prose["headlines"]):
+            words = prose["openingWords"]
+            if len(words) != len(prose["headlines"]) + len(prose["standfirsts"]):
+                raise ValueError("opening word counts missing")
+            stand_words = sum(words[len(prose["headlines"]):])
+            if stand_words != prose["budgetStandWords"] + prose["otherStandWords"]:
+                raise ValueError("standfirst word count differs from budget selector and alternate openings")
+            if not prose["headlines"] or not all(words[:len(prose["headlines"])]):
                 raise ValueError("no static headline text")
-            if not all(prose["standfirsts"]):
+            if (not prose["standfirsts"] and page not in REFERENCE and page != "key-figures"
+                    or not all(words[len(prose["headlines"]):])):
                 raise ValueError("empty static standfirst element")
             cp = os.path.join(WEB, page, "claims.json")
             no_claims = ""
@@ -393,7 +382,12 @@ def main():
                     spec = json.load(f)
             except FileNotFoundError:
                 required, _, _ = hero_floor(prose, ())
-                if required:
+                with open(os.path.join(WEB, "sources/data/registry.json"), encoding="utf-8") as f:
+                    census = json.load(f)["checks"]
+                with open(os.path.join(WEB, "index/data/counts.json"), encoding="utf-8") as f:
+                    by_page = json.load(f)["pages"]
+                expected = {"sources": census["this_page"], "index": census["n_hub_claims"]}
+                if required or expected.get(page, by_page.get(page, {}).get("claims", 0)):
                     raise ValueError("no claims.json") from None
                 spec = {"claims": []}
                 no_claims = " · no claims.json"
@@ -401,22 +395,19 @@ def main():
             if not isinstance(claims, list):
                 raise ValueError("claims.json claims must be a list")
             results = check_bindings(prose["text"], claims)
-            hero = prose["headlines"] + prose["standfirsts"]
-            candidates = {r["claim"] for r in results if r["ok"] and
-                          any(find_figure(line, r["figure"]) for line in hero)}
             checked = set()
-            if candidates and spec.get("data"):
+            if claims and spec.get("data"):
                 _, assertions = verify_claims.run(page)
-                checked = {c["id"] for c, ok, _ in assertions
-                           if c["id"] in candidates and ok is True and reads_data(c)}
-            required, skipped, missing = hero_floor(
-                prose, {r["figure"] for r in results if r["ok"] and r["claim"] in checked})
+                for claim, ok, _ in assertions:
+                    if ok is True:
+                        checked.update(checked_tokens(claim))
+            required, skipped, missing = hero_floor(prose, checked)
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as err:
             failed_pages += 1
             count = ""
-            if prose is not None:
+            if prose is not None and "times" in prose:
                 required, skipped, _ = hero_floor(prose, ())
-                count = f" · {required} headline/standfirst numeral(s), {skipped} year token(s) skipped"
+                count = f" · {required} headline/standfirst numeral(s), {skipped} <time> numeral(s) skipped"
             print(f"{page}  {RED}FAIL{OFF} cannot inspect: {err}{count}")
             continue
 
@@ -430,7 +421,9 @@ def main():
         failed_pages += failed
         status = f"{RED}FAIL{OFF}" if failed else f"{GREEN}PASS{OFF}"
         print(f"{page}  {status}  {required} headline/standfirst numeral(s), "
-              f"{skipped} year token(s) skipped · {len(results)} figure/noun binding(s){no_claims}")
+              f"{required - len(missing)} guarded, {skipped} <time> numeral(s) skipped · "
+              f"{sum(words)} opening words, {stand_words} standfirst words "
+              f"({'budget selector' if prose['budgetSelector'] else 'alternate layout'}) · {len(results)} figure/noun binding(s){no_claims}")
         for problem in missing:
             print(f"  {RED}FAIL{OFF} {problem}")
         for r in results:

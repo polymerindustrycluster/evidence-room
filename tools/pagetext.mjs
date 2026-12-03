@@ -68,19 +68,28 @@ for (const n of list) {
   await p.goto(pathToFileURL(file).href);
   const prose = await p.evaluate(() => {
     const SKIP = "script,style,iframe,noembed,noframes,.pv-nojs [data-pv-corr-sum]";
-    const read = root => {
+    const read = (root, skip = SKIP) => {
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       const out = [];
       for (let t; (t = w.nextNode());) {
-        if (!t.parentElement?.closest(SKIP)) out.push(t.textContent);
+        if (!t.parentElement?.closest(skip)) out.push(t.textContent);
       }
       return out.join(" ").replace(/\s+/g, " ").trim();
     };
-    const headings = document.querySelectorAll(".hero h1, .hub-lead h1");
+    const headings = [...document.querySelectorAll(".hero h1, .hub-lead h1, main h1")];
+    const stands = [...document.querySelectorAll(".hero .stand, .hub-lead .hub-quote, h1 + p.stand, #standfirst")];
+    const words = el => read(el).split(/\s+/).filter(Boolean).length;
+    const opening = el => read(el, SKIP + ",time");
+    const times = [...headings, ...stands].flatMap(el => [...el.querySelectorAll("time")]);
     return {
       text: read(document.body),
-      headlines: [...(headings.length ? headings : document.querySelectorAll("main h1"))].map(read),
-      standfirsts: [...document.querySelectorAll(".hero .stand, .hub-lead .hub-quote")].map(read),
+      headlines: headings.map(opening),
+      standfirsts: stands.map(opening),
+      times: times.map(el => read(el)),
+      openingWords: [...headings, ...stands].map(words),
+      budgetStandWords: [...document.querySelectorAll(".hero .stand")].reduce((n, el) => n + words(el), 0),
+      otherStandWords: stands.filter(el => !el.matches(".hero .stand")).reduce((n, el) => n + words(el), 0),
+      budgetSelector: stands.length > 0 && stands.every(el => el.matches(".hero .stand")),
     };
   });
   await p.close();

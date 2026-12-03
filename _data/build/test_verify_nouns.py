@@ -296,32 +296,33 @@ class CheckPageTest(unittest.TestCase):
             vn.main()
         return stopped.exception.code, output.getvalue()
 
-    def test_floor_counts_figures_and_only_skips_year_tokens(self):
-        line = "In 2020–23, $2,023 paid for 2,023 jobs. Rates fell from 7.3–21.5% to -0.5%."
-        found = [(m.group(), skip) for m, skip in vn.numeral_spans(line)]
-        self.assertEqual(found, [
-            ("2020", True), ("23", True), ("$2,023", False), ("2,023", False),
-            ("7.3", False), ("21.5%", False), ("-0.5%", False),
-        ])
+    def test_whole_amounts_and_years(self):
+        line = "In 2020–23, −$110 and $110 million cover ½ of 7.3–21.5%."
+        self.assertEqual([m.group() for m in vn.NUMERAL.finditer(line)],
+                         ["2020", "23", "−$110", "$110 million", "½", "7.3", "21.5%"])
 
     def test_floor_fails_on_unbound_numeral_missing_claims_and_foreign_dump(self):
-        claim = {"id": "c1", "assert": "D['institutions'] == 41",
+        claim = {"id": "c1", "text": "41 institutions", "assert": "D['institutions'] == 41",
                  "counts": [{"figure": "41", "noun": "institutions"}]}
-        html = '<header class="hero"><h1>41 institutions in 2023.</h1></header>'
+        html = '<header class="hero"><h1>41 institutions in <time>2023</time>.</h1><p class="stand">Summary</p></header>'
         self._make_page("story", html, [claim], rendered=False)
         self._make_page("other", html.replace("41", "42"), [], rendered=False)
         web = Path(vn.WEB)
+        (web / "sources/data").mkdir(parents=True)
+        (web / "sources/data/registry.json").write_text('{"checks":{"this_page":1,"n_hub_claims":0}}')
+        (web / "index/data").mkdir(parents=True)
+        (web / "index/data/counts.json").write_text('{"pages":{}}')
         (web / "_data").mkdir()
         (web / "_data" / "SOURCES.json").write_text('{"by_artifact": {"story": [], "other": []}}')
         (web / "story" / "data").mkdir()
         (web / "story" / "data" / "viz-data.json").write_text('{"institutions": 41}')
         render(web)
         self.assertEqual(self._run_gate("story")[0], 0)
-        self.assertIn("1 year token(s) skipped", self._run_gate("story")[1])
+        self.assertIn("1 <time> numeral(s) skipped", self._run_gate("story")[1])
 
         claims = web / "story" / "claims.json"
         original = claims.read_text()
-        for change in ({"assert": "True"}, {"assert": "D['institutions'] == 42"}, {"counts": []}):
+        for change in ({"assert": "True"}, {"assert": "D['institutions'] == 42"}, {"text": "141 institutions"}):
             claims.write_text(json.dumps({"data": "viz-data.json", "claims": [{**claim, **change}]}))
             status, output = self._run_gate("story")
             self.assertEqual(status, 1)
@@ -342,19 +343,23 @@ class CheckPageTest(unittest.TestCase):
         self.assertIn("rendered text is stale", output)
 
     def test_zero_numerals_and_missing_bundle_are_counted_by_name(self):
-        self._make_page("reference", '<main><h1>Reference</h1></main>', [], rendered=False)
+        self._make_page("corrections", '<main><h1>Reference</h1></main>', [], rendered=False)
         web = Path(vn.WEB)
-        (web / "reference" / "claims.json").unlink()
+        (web / "corrections" / "claims.json").unlink()
+        (web / "sources/data").mkdir(parents=True)
+        (web / "sources/data/registry.json").write_text('{"checks":{"this_page":1,"n_hub_claims":0}}')
+        (web / "index/data").mkdir(parents=True)
+        (web / "index/data/counts.json").write_text('{"pages":{}}')
         (web / "_data").mkdir()
         registry = web / "_data" / "SOURCES.json"
-        registry.write_text('{"by_artifact": {"reference": []}}')
+        registry.write_text('{"by_artifact": {"corrections": []}}')
         render(web)
         status, output = self._run_gate()
         self.assertEqual(status, 0)
         self.assertIn("0 headline/standfirst numeral(s)", output)
         self.assertIn("1 pages inspected / 1 registered pages", output)
 
-        registry.write_text('{"by_artifact": {"reference": [], "absent": []}}')
+        registry.write_text('{"by_artifact": {"corrections": [], "absent": []}}')
         status, output = self._run_gate()
         self.assertEqual(status, 1)
         self.assertIn("absent", output)
