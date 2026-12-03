@@ -296,6 +296,17 @@ class CheckPageTest(unittest.TestCase):
             vn.main()
         return stopped.exception.code, output.getvalue()
 
+    def test_opening_keeps_one_amount_across_inline_tags(self):
+        self._make_page("sign", '<main><h1>−<em>$110</em></h1>'
+                        '<p class="stand">9<b>8</b>.7% in <time>2026</time></p></main>', [])
+        prose = vn.page_dump("sign")
+        self.assertEqual(prose["headlines"], ["−$110"])
+        self.assertEqual(prose["standfirsts"], ["98.7% in"])
+        required, skipped, missing = vn.hero_floor(prose, {"$110", "8", "9"})
+        self.assertEqual((required, skipped), (2, 1))
+        self.assertEqual(missing, ["headlines: unbound numeral '−$110'",
+                                   "standfirsts: unbound numeral '98.7%'"])
+
     def test_whole_amounts_and_years(self):
         line = "In 2020–23, −$110 and $110 million cover ½ of 7.3–21.5%."
         self.assertEqual([m.group() for m in vn.NUMERAL.finditer(line)],

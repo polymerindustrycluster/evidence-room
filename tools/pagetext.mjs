@@ -69,11 +69,11 @@ for (const n of list) {
   await p.goto(pathToFileURL(file).href);
   const prose = await p.evaluate(() => {
     const SKIP = "script,style,iframe,noembed,noframes,.pv-nojs [data-pv-corr-sum]";
-    const read = (root, skip = SKIP) => {
+    const read = root => {
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       const out = [];
       for (let t; (t = w.nextNode());) {
-        if (!t.parentElement?.closest(skip)) out.push(t.textContent);
+        if (!t.parentElement?.closest(SKIP)) out.push(t.textContent);
       }
       return out.join(" ").replace(/\s+/g, " ").trim();
     };
@@ -90,7 +90,12 @@ for (const n of list) {
     }
     const usesBudget = el => budgetRoot?.contains(el) && el.matches(".hero .stand");
     const words = el => read(el).split(/\s+/).filter(Boolean).length;
-    const opening = el => read(el, SKIP + ",time");
+    const opening = el => {
+      // Emphasis can wrap just the digits or currency mark in one printed amount.
+      const copy = el.cloneNode(true);
+      for (const child of copy.querySelectorAll(SKIP + ",time,br")) child.replaceWith(" ");
+      return copy.textContent.replace(/\s+/g, " ").trim();
+    };
     const times = [...headings, ...stands].flatMap(el => [...el.querySelectorAll("time")]);
     return {
       text: read(document.body),
