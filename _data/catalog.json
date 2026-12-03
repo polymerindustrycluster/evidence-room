@@ -4,7 +4,7 @@
   "generated": "2026-09-12 19:16",
   "mode": "static-only",
   "seconds": 5.2,
-  "scripts": 58,
+  "scripts": 62,
   "outputs_on_disk": 89,
   "outputs_claimed": 43,
   "orphan_outputs": 52,
@@ -994,6 +994,47 @@
     "no_output_detected",
     "not_in_PIPELINES.md",
     "not_in_SOURCES.json",
+    "observation_not_run"
+   ]
+  },
+  {
+   "script": "derive_unanswered.py",
+   "kind": "derive",
+   "what_it_adds": "Counts of historical certification decisions and annual research award rows under two screens.",
+   "what_one_row_is": "One disclosure decision or one award record. Neither identifies a graduate's employment or an award conversion.",
+   "traps": "The old form covers national decisions. Award rows span all phases. Both screens depend on words in the record.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 416
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "perm",
+    "sbir"
+   ],
+   "consuming_pages": [
+    "unanswered"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
     "observation_not_run"
    ]
   },

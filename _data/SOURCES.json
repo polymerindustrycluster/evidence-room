@@ -33,6 +33,114 @@
    "key_required": false,
    "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html"
   },
+  "commuting_flows": {
+   "name": "County-to-county Commuting Flows",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/topics/employment/commuting/guidance/flows.html",
+   "filters": {
+    "scope": "2016–2020, Table 2, Summit County workplaces",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "county_adjacency": {
+   "name": "County Adjacency File",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
+   "filters": {
+    "scope": "Ohio counties adjoining regional plant counties",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "asm": {
+   "name": "Annual Survey of Manufactures",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/programs-surveys/asm.html",
+   "filters": {
+    "scope": "Ohio plastics and rubber manufacturing capital expenditures",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "economic_census": {
+   "name": "Economic Census manufacturing tables",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/programs-surveys/economic-census.html",
+   "filters": {
+    "scope": "Ohio plastics and rubber manufacturing",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "patent_support": {
+   "name": "Patent government-interest statements",
+   "agency": "US Patent and Trademark Office",
+   "url": "https://patentsview.org/download/data-download-tables",
+   "filters": {
+    "scope": "Government support statements and award identifiers",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "bds": {
+   "name": "Business Dynamics Statistics",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/programs-surveys/bds/data.html",
+   "filters": {
+    "scope": "State, county and metro manufacturing entries and exits, 1978–2023 release",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "cip_soc": {
+   "name": "Program-to-occupation crosswalk",
+   "agency": "National Center for Education Statistics",
+   "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56",
+   "filters": {
+    "scope": "Polymer technician programs and related occupations",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "techcred": {
+   "name": "TechCred round announcements",
+   "agency": "State of Ohio",
+   "url": "https://techcred.ohio.gov/",
+   "filters": {
+    "scope": "Ohio employer credentials, 2020–2025 rounds",
+    "reproducibility": "Review the public table layout for the stated scope."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "perm": {
+   "name": "Permanent labor certification disclosures",
+   "agency": "US Department of Labor",
+   "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+   "filters": {
+    "scope": "FY2024 old-form decisions nationwide, worker major and degree screens. FY2025 and FY2026 new-form layouts."
+   },
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false
+  },
+  "sbir": {
+   "name": "Small business research awards",
+   "agency": "US Small Business Administration",
+   "url": "https://www.sbir.gov/data-resources",
+   "filters": {
+    "scope": "2020–2023, Ohio award addresses, both programs and all phases, title and abstract screens"
+   },
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false
+  },
   "freight_faf": {
    "name": "Freight Analysis Framework",
    "agency": "Bureau of Transportation Statistics and Federal Highway Administration",
@@ -606,6 +714,30 @@
   }
  },
  "by_artifact": {
+  "unanswered": [
+   "asm",
+   "bds",
+   "cbp",
+   "cip_soc",
+   "commuting_flows",
+   "county_adjacency",
+   "economic_census",
+   "freight_cfs",
+   "freight_faf",
+   "ipeds",
+   "ipeds_directory",
+   "lodes",
+   "nem",
+   "nsf_awards",
+   "odjfs",
+   "oews",
+   "patent_support",
+   "perm",
+   "qwi",
+   "sbir",
+   "techcred",
+   "uspto"
+  ],
   "freight": ["freight_cfs", "freight_faf", "freight_cbp"],
   "laborshed": [
    "lodes"

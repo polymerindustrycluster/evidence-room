@@ -320,3 +320,7 @@ The hub and the Key figures page each gain one card or one row when a story is a
 This extends the one-left-edge ruling to tables. A table that fits the text column stays there.
 A table that needs more space takes the full figure width from the same edge. It may scroll
 horizontally once it reaches that width. Its fold link and source line keep the text width.
+
+## 2026-12-02 — Publish the questions set aside
+
+The Polymer Industry Cluster lists 15 questions that remain open. Each entry identifies what the desk checked, where the evidence stops and what could answer the question. A source that answers it earns a dated note. The hub links to this reference page alongside the corrections log.

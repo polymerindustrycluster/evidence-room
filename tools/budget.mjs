@@ -21,7 +21,7 @@ const folders = readdirSync(".", {withFileTypes: true})
   .map(d => d.name).sort();
 const pages = names.length ? [...new Set(names)] : folders;
 
-const reference = new Set(["sources", "corrections", "scorecard", "accountability"]);
+const reference = new Set(["sources", "unanswered", "corrections", "scorecard", "accountability"]);
 const kind = page => reference.has(page) ? "reference" : page === "index" ? "hub"
   : page === "key-figures" ? "key-figures" : "story";
 

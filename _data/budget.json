@@ -103,6 +103,10 @@
    "text_colours": 4,
    "method_closed": true
   },
+  "unanswered": {
+   "type_sizes": 5,
+   "text_colours": 4
+  },
   "corrections": {
    "type_sizes": 5,
    "text_colours": 4
