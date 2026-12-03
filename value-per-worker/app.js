@@ -56,7 +56,10 @@ for (const [year, row] of years) {
       const line = PV.el("g", {class: r.state === "Ohio" ? "ohio" : "peer"}, g);
       PV.txt(line, r.state, {x: 1, y});
       if (!r.exact) {
-        PV.el("line", {x1: x(r.gap_low_pct), x2: x(r.gap_high_pct), y1: y-4, y2: y-4,
+        // A range under 3 px would vanish; widen it away from zero so it stays on its own side of the axis.
+        let x1 = x(r.gap_low_pct), x2 = x(r.gap_high_pct);
+        if (x2 - x1 < 3) { if (r.gap_high_pct <= 0) x1 = x2 - 3; else x2 = x1 + 3; }
+        PV.el("line", {x1, x2, y1: y-4, y2: y-4,
           stroke: teal, "stroke-width": 6, "stroke-linecap": "butt"}, line);
       } else {
         PV.el("circle", {cx: x(r.gap_low_pct), cy: y-4, r: 3.5, fill: teal}, line);
