@@ -165,7 +165,8 @@ const CASES = [
    expect: /PROTOTYPE page has 0 footer status banners/,
    defect: "a prototype page whose footer banner is gone, so a reader leaving from the " +
            "bottom never learns it is a draft",
-   inject: s => s.replace('document.querySelector("footer .wrap")?.prepend(banner("foot"));', "")},
+   inject: s => s.replace('if (corrections) corrections.after(banner("foot"));', "")
+                 .replace('else document.querySelector("footer .wrap")?.prepend(banner("foot"));', "")},
 
   {gate: "disclosure", page: "chain", file: "dist/index.html", args: ["chain"],
    expect: /hub card says PUBLISHED, the page declares PROTOTYPE/,
