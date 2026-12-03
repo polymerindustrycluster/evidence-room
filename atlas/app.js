@@ -457,7 +457,7 @@ figures([
    (editorial standard rule 6, the same block the programs page carries). A reader could
    have quoted the closure sentence at a named college, so the retraction belongs here and
    not only in CORRECTIONS.md. */
-const corrections = PV.whatWeGotWrong([
+PV.whatWeGotWrong([
   {when: "2026-09-01 &middot; found by a documentary check of the institutions themselves",
    was: `This page said <b>&ldquo;Seven institutions closed before the federal directory
      carried coordinates in 2009&rdquo;</b>, described the seven institutions without a
@@ -491,14 +491,6 @@ const corrections = PV.whatWeGotWrong([
    why: `The build joined the census to the federal directory by identifier and nothing
      asked whether one institution could arrive under two of them.`},
 ]);
-
-for (const entry of corrections.querySelectorAll(".entry")) {
-  const fold = document.createElement("details");
-  fold.className = "pv-more";
-  fold.innerHTML = "<summary>What changed</summary>";
-  fold.append(...entry.querySelectorAll("p:not(.when)"));
-  entry.append(fold);
-}
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 const method = await PV.methodology({page: "atlas", meta: D.meta});

@@ -42,6 +42,18 @@
   }
  },
  "ceilings": {
+  "key-figures": {
+   "words_shown": 742
+  },
+  "freight": {
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 1752,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true
+  },
   "accountability": {
    "type_sizes": 5,
    "text_colours": 4
@@ -49,7 +61,7 @@
   "atlas": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 6452,
+   "words_total": 5983,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -58,7 +70,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 4117,
+   "words_total": 3886,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -66,8 +78,8 @@
   },
   "churn": {
    "screens": 10.5,
-   "words_shown": 976,
-   "words_total": 5578,
+   "words_shown": 942,
+   "words_total": 5218,
    "standfirst_words": 23,
    "type_sizes": 5,
    "text_colours": 4,
@@ -76,7 +88,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 9090,
+   "words_total": 8367,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -85,7 +97,7 @@
   "collaboration": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2439,
+   "words_total": 2181,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -97,8 +109,8 @@
   },
   "cost-scissors": {
    "screens": 10,
-   "words_shown": 1233,
-   "words_total": 3730,
+   "words_shown": 1037,
+   "words_total": 3343,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -107,16 +119,16 @@
   "federal-money": {
    "screens": 10.5,
    "words_shown": 900,
-   "words_total": 8176,
+   "words_total": 7846,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "funding-map": {
-   "screens": 14.1,
-   "words_shown": 1240,
-   "words_total": 3635,
+   "screens": 13.8,
+   "words_shown": 1010,
+   "words_total": 3242,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4,
@@ -125,7 +137,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 469,
+   "words_total": 487,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -133,7 +145,7 @@
   "laborshed": {
    "screens": 10.9,
    "words_shown": 900,
-   "words_total": 3636,
+   "words_total": 3495,
    "standfirst_words": 42,
    "type_sizes": 5,
    "text_colours": 4,
@@ -142,7 +154,7 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3721,
+   "words_total": 3711,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -151,7 +163,7 @@
   "occupations": {
    "screens": 12.2,
    "words_shown": 900,
-   "words_total": 5965,
+   "words_total": 5902,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -160,7 +172,7 @@
   "patents": {
    "screens": 9,
    "words_shown": 900,
-   "words_total": 2365,
+   "words_total": 2209,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -168,17 +180,17 @@
   },
   "peers": {
    "screens": 9,
-   "words_shown": 988,
-   "words_total": 5141,
+   "words_shown": 900,
+   "words_total": 4960,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "programs": {
-   "screens": 12.7,
-   "words_shown": 1381,
-   "words_total": 5551,
+   "screens": 12.2,
+   "words_shown": 1262,
+   "words_total": 4501,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -187,7 +199,7 @@
   "reach": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2633,
+   "words_total": 2558,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -196,7 +208,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4214,
+   "words_total": 4128,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -205,7 +217,7 @@
   "revisions": {
    "screens": 9.1,
    "words_shown": 900,
-   "words_total": 4830,
+   "words_total": 4592,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -221,17 +233,17 @@
   },
   "timeline": {
    "screens": 11.8,
-   "words_shown": 1275,
-   "words_total": 5677,
+   "words_shown": 1226,
+   "words_total": 5217,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "wages": {
-   "screens": 11.5,
-   "words_shown": 1212,
-   "words_total": 4970,
+   "screens": 11,
+   "words_shown": 985,
+   "words_total": 4613,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,6 +251,20 @@
   }
  },
  "raises": [
+  {
+   "page": "index",
+   "measure": "words_total",
+   "from": 469,
+   "to": 487,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "key-figures",
+   "measure": "words_shown",
+   "from": 740,
+   "to": 742,
+   "decision": "2026-12-02"
+  },
   {
    "page": "chain",
    "measure": "words_total",

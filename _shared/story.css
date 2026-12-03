@@ -1,31 +1,7 @@
-/* THE STORY LAYER — link this AFTER pic-viz.css on any page that tells a story.
-   Everything here was measured, not invented: see _data/LAYOUT-SPEC.md for the reference
-   measurements (Silver Bulletin: body text 728px AND figures 728px on one left edge, 20/32
-   type, 65px figure-to-text gap) and for the blind diagnoses from three model families.
-
-   WHAT IT DOES
-   1. ONE COLUMN. --figure, --measure and --figure-narrow collapse to one width, so a chart is
-      exactly as wide as the sentence above it. Two widths are what made charts read as centred.
-   2. ONE LEFT RAIL. The house stylesheet centres each block on a shared axis; a narrow block
-      then steps inward on both sides and the left edge alternates down the page. Every block
-      here is left-aligned instead, so the page has exactly one left edge (tools/_edges.mjs).
-   3. RHYTHM. A chart, its table toggle and its source line are one bundle; sections breathe
-      at 44px rather than 120px canyons.
-   4. AN ENDING. .appendix marks everything after the closer as reference: a double rule,
-      quieter headings, collapsed .refbox panels.
-
-   A page that uses charts must also set its svg viewBox to the column width 1:1 (W: 728) or
-   its in-chart type renders under the 12px floor. See LAYOUT-SPEC.md rule 2. */
-
-/* ONE COLUMN, MEASURED FROM THE REAL THING (2026-08-19).
-   tools/_refmeasure.mjs loaded the Silver Bulletin and measured it: body text 728px wide at
-   x=356, figures 728px wide at x=356 — ONE width for prose and graphics, 20px/32px type,
-   65px from a figure to the next paragraph. Not two widths. Our 678 prose / 980 figure split
-   is what made the charts read as centred: the ink inside a 980 box floats right of a 678
-   text column even when the boxes share a left edge. Gemini and MiniMax, shown screenshots
-   blind, both named it independently (plus zero-baselined axes leaving 40-50% dead canvas).
-   So: one width for everything, axes cropped to their data, charts shorter, rhythm locked. */
-:root{--figure:min(728px,100%); --measure:min(728px,100%); --figure-narrow:min(728px,100%)}
+/* Additional chart spacing and appendix styles on Atlas, Collaboration, Programs and Reach. */
+@media (max-width:760px){
+  :root{--figure:min(728px,100%);--measure:min(728px,100%);--figure-narrow:min(728px,100%)}
+}
 /* rhythm: a chart, its table toggle and its source line are ONE bundle; sections breathe */
 .band{padding-block:64px 0}
 .chart{margin:18px 0 0}

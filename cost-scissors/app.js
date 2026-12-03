@@ -1091,7 +1091,7 @@ document.getElementById("laddersrc").innerHTML =
       ...jans.map(d => {
         const p = s.points.find(x => x.date === d);
         return p ? p.index.toFixed(0) : "—";
-      })]));
+      })]), {label: "Index level by series"});
 }
 document.getElementById("linessrc").innerHTML =
   `<p class="src">${D.meta.sources}, monthly, 2015 through mid-2026.</p>
@@ -1120,7 +1120,7 @@ document.getElementById("linessrc").innerHTML =
        /* sp(), the page's own signed formatter (true minus), was defined at the top
           and not used here — eleven table cells printed hyphen-negatives. 2026-08-31. */
        sp(p.v),
-       p.date in CH ? sp(RM[p.date] - CH[p.date]) : "—"]));
+       p.date in CH ? sp(RM[p.date] - CH[p.date]) : "—"]), {label: "Both gaps and the three index levels behind them"});
 }
 
 /* --------------------------------------------------------------- the spread key

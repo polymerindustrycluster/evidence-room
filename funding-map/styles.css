@@ -268,11 +268,6 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 
 .disclose{max-width:var(--measure);margin:20px auto 0}
 .disclose > *{--measure:100%}  /* the fold is already one measure wide; its children fill it */
-.disclose > summary{cursor:pointer;list-style:none;display:inline-block;font-size:var(--fs-4);
-  font-weight:700;color:var(--teal)}
-.disclose > summary::-webkit-details-marker{display:none}
-.disclose > summary::before{content:"\25B8";margin-right:8px;font-size:var(--fs-4)}
-.disclose[open] > summary::before{content:"\25BE"}
 .disclose-body{margin-top:12px;padding-left:16px;border-left:2px solid var(--line)}
 .disclose-body p{margin:0 0 9px;font-size:var(--fs-4);line-height:1.6;color:var(--muted)}
 .prov{margin:0;padding:0;list-style:none;display:grid;gap:12px}

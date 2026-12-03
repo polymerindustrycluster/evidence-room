@@ -165,7 +165,8 @@ const CASES = [
    expect: /PROTOTYPE page has 0 footer status banners/,
    defect: "a prototype page whose footer banner is gone, so a reader leaving from the " +
            "bottom never learns it is a draft",
-   inject: s => s.replace('document.querySelector("footer .wrap")?.prepend(banner("foot"));', "")},
+   inject: s => s.replace('if (corrections) corrections.after(banner("foot"));', "")
+                 .replace('else document.querySelector("footer .wrap")?.prepend(banner("foot"));', "")},
 
   {gate: "disclosure", page: "chain", file: "dist/index.html", args: ["chain"],
    expect: /hub card says PUBLISHED, the page declares PROTOTYPE/,
@@ -246,11 +247,51 @@ const CASES = [
    inject: s => s.replace("</head>", "<style></style></head>")
                  .replace("<body>", "<body><p>The gap widened by -14% this year.</p>")},
 
+  {gate: "classes", page: "sources", file: "sources/index.html", args: ["sources"], expect: /unseen-footer-class/,
+   defect: "an undefined footer class on a page styled through :has(footer.foot)",
+   inject: s => s.replace('<footer class="foot">', '<footer class="foot unseen-footer-class">')},
+
+  {gate: "centres", page: "wages", args: [".","wages"], expect: /panel-text-inset/,
+   defect: "opening chart labels drawn flush with the panel edge",
+   inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
+
+  {gate: "centres", page: "freight", args: [".","freight"], expect: /panel-text-alignment/,
+   defect: "the source line inset farther than the panel title",
+   inject: s => s.replace("</head>", "<style>.hero-viz .src{margin-left:95px}</style></head>")},
+
+  {gate: "centres", page: "chain", args: [".","chain"], expect: /panel-overflow/,
+   defect: "the ribbon extends past its dark panel",
+   inject: s => s.replace("</head>", "<style>.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
+
+  {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
+   defect: "a narrow lede centred by its own auto margins",
+   inject: s => s.replace("</head>", "<style>.band .lede{width:488px;margin-inline:auto!important}</style></head>")},
+
+  {gate: "columns", page: "scorecard", args: ["scorecard"], expect: /sc cell spills:/,
+   defect: "scorecard cells spill into their neighbours in a fixed 678px table",
+   inject: s => s.replace("</head>", "<style>#board{width:678px!important}.sc{table-layout:fixed}</style></head>")},
+
+  {gate: "columns", page: "timeline", args: ["timeline"], expect: /table scrolls below figure width/,
+   defect: "the timeline archive scrolls in a 678px box on a wide screen",
+   inject: s => s.replace("</head>", "<style>.tablewrap{width:678px!important}</style></head>")},
+
+  {gate: "columns", page: "occupations", args: ["occupations"], expect: /table box at 850px/,
+   defect: "a table that fits without scrolling takes a third desktop width",
+   inject: s => s.replace("</head>", "<style>#paytable .pv-tablewrap{width:850px}</style></head>")},
+
+  {gate: "columns", page: "wages", args: ["wages"], expect: /div.legend: .*width 980/,
+   defect: "a legend at chart width",
+   inject: s => s.replace("</head>", "<style>.band .legend{width:980px;max-width:none}</style></head>")},
+
+  {gate: "measure", page: "wages", args: ["wages"], expect: /plant box at 488px/,
+   defect: "a plant box narrowed to 488 pixels inside the text column",
+   inject: s => s.replace("</head>", "<style>.pv-plant{width:488px}</style></head>")},
+
   {gate: "measure", page: "federal-money", args: ["federal-money"],
    defect: "measure-width prose on the wrong rail: table-drawer notes sat 678px wide at " +
            "the figure rail while every neighbour centred on the text rail (shipped on " +
            "five pages until 2026-09-01; a reader saw it before any gate)",
-   inject: s => s.replace("</head>", "<style>.tnote{margin-left:0 !important;" +
+   inject: s => s.replace("</head>", "<style>.tnote{margin-left:40px !important;" +
      "margin-right:auto !important}</style></head>")},
 
   {gate: "measure", page: "churn", args: ["churn"],
@@ -433,8 +474,11 @@ const CASES = [
   {gate: "style", page: "collaboration", args: ["collaboration"], exempt: true,
    expect: /passed as a dated correction note[\s\S]*collaboration: withdrawn:joint work: \S*rrection, 28 September 2026: Joint work rose/,
    defect: "a bare dated correction note, which must exempt the phrase it corrects",
-   /* below the first h2: a dated note above it fails correction-above-headline (D3) */
-   inject: s => s.replace("</h2>", '</h2><p>Correction, 28 September 2026: Joint work rose.</p>')},
+   inject: s => s.replace("<h2>Corrections</h2>", '<h2>Corrections</h2><p>Correction, 28 September 2026: Joint work rose.</p>')},
+
+  {gate: "style", page: "reach", args: ["reach"], expect: /correction-outside-footer/,
+   defect: "a correction left under a story heading",
+   inject: s => s.replace("</h2>", "</h2><p>Correction: the chart used an old count.</p>")},
 
   /* From the 2026-10-04 review fixes (PR A). Each puts back the exact text that shipped. */
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /footprint-relationship/,
@@ -453,7 +497,7 @@ const CASES = [
    inject: s => s.replace('href="../corrections/">Corrections log',
                           'href="../CORRECTIONS.md">Corrections log')},
 
-  {gate: "style", page: "wages", args: ["wages"], expect: /correction-above-headline/,
+  {gate: "style", page: "wages", args: ["wages"], expect: /correction-outside-footer/,
    defect: "a dated correction note between the byline and the headline figure, so a reader " +
            "meets a finding's history before the finding (four pages until 2026-10-04, D3)",
    inject: s => s.replace(/(<p class="byline">By <b>John Swanson<\/b>[\s\S]*?<\/p>)/,
@@ -894,7 +938,7 @@ const CASES = [
    defect: "a numbers Question drifting from the story's eyebrow",
    inject: s => s.replace("How big is the Tech Hub award?", "Where does federal money go?")},
 
-  {gate: "verify", page: "index", args: ["index"], expect: /nojs:19 of 20 expected hub entries render/,
+  {gate: "verify", page: "index", args: ["index"], expect: /nojs:20 of 21 expected hub entries render/,
    defect: "a hub card that exists only when JavaScript writes it",
    inject: s => s.replace(/<a class="card"[^>]*data-slug="laborshed"[\s\S]*?<\/a>/, card =>
      `<script>document.currentScript.insertAdjacentHTML("beforebegin", ${JSON.stringify(card)});</script>`)},

@@ -41,6 +41,8 @@ reference pages. They follow the type and colour rules below and are exempt from
 
 ## A story page
 
+Dated corrections sit first in the footer, above the links to other pages.
+
 **Shown, in this order**
 
 1. Masthead: the PIC mark and name, linking home. A status flag if the page is not Published.
@@ -48,15 +50,16 @@ reference pages. They follow the type and colour rules below and are exempt from
    byline with its dates, the opening chart, and at most four key figures, one marked as the key.
 3. Sections: a heading that states a finding, a lede, the chart, the body. No label above the
    heading.
-
-One column at every width: prose holds one left edge and one measure, and the opening chart sits
-under the byline. On a wide screen a chart may run wider than the prose, centred on it. A
-side-by-side opening was tried and dropped: on a desktop it squeezed the standfirst to under half
-the measure.
 4. Under a chart: its title, one line on how to read it, the source line, and any sentence that
    changes how the chart is read.
 5. What would prove the headline wrong.
 6. The closer, and "If you run a plant here".
+
+The masthead, story and footer share one left edge. Above the phone breakpoint the wrap sets
+a 678 px text column. Headings, controls, legends, table links and source lines fill that
+column. A chart can extend to the right, up to 980 px. Narrow charts take the text width.
+A table uses the text width if it fits. Otherwise it takes the figure width from the same edge and may scroll if it still needs more room.
+The opening chart follows the byline. A side-by-side opening was tried and dropped: on a desktop it squeezed the standfirst to under half the measure.
 
 **Folded, closed until the reader opens it**
 

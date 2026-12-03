@@ -21,6 +21,43 @@
   "absence here is stated in the README rather than left to be discovered."
  ],
  "sources": {
+  "freight_cfs": {
+   "name": "Commodity Flow Survey",
+   "agency": "US Census Bureau and Bureau of Transportation Statistics",
+   "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
+   "filters": {
+    "table": "CF2200A17, 2022, commodity 24, mode 00, E330000US3918400000",
+    "geography": "https://www2.census.gov/programs-surveys/cfs/technical-documentation/geographies/list2022.xlsx"
+   },
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html"
+  },
+  "freight_faf": {
+   "name": "Freight Analysis Framework",
+   "agency": "Bureau of Transportation Statistics and Federal Highway Administration",
+   "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
+   "filters": {
+    "release": "6.0, 2022, commodity group 24, zone 392, all modes",
+    "partners": "Domestic only, ranked by value",
+    "geography": "https://faf.ornl.gov/faf6/data/FAF6%20Zone%20ID%20with%202022%20CFS%20Area%20Code.xlsx"
+   },
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "terms": "The federal dataset catalog lists US government works terms: https://catalog.data.gov/dataset/freight-analysis-framework"
+  },
+  "freight_cbp": {
+   "name": "County Business Patterns, 2022 county file",
+   "agency": "US Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip",
+   "filters": {
+    "industry": "North American Industry Classification System (NAICS) 326, county employment in March 2022. Carroll County has no published 326 row, so its all-manufacturing row (31----) is the ceiling for the lower bound",
+    "geography": "Cluster counties in the Cleveland–Akron–Canton freight zone and Carroll"
+   },
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html"
+  },
   "qcew": {
    "name": "BLS Quarterly Census of Employment and Wages",
    "agency": "Bureau of Labor Statistics",
@@ -569,6 +606,7 @@
   }
  },
  "by_artifact": {
+  "freight": ["freight_cfs", "freight_faf", "freight_cbp"],
   "laborshed": [
    "lodes"
   ],

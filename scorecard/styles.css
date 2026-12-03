@@ -57,10 +57,10 @@
 .band.tint{}
 
 /* ------------------------------------------------------------------- the scorecard table
-   Data, so it takes the figure column. Fixed layout because the definition column has to
-   win the width argument against seven short ones. */
-.board{margin:16px 0 0;max-width:var(--figure)}
-.sc{width:100%;border-collapse:collapse;table-layout:fixed;
+   Data, so it takes the figure column. The column widths give definitions the most space.
+   Let the browser widen a cell when a word or dollar amount needs it. */
+.board{margin:16px 0 0;max-width:var(--figure);overflow-x:auto}
+.sc{width:100%;border-collapse:collapse;
   font-variant-numeric:tabular-nums}
 .sc caption{text-align:left;font-size:var(--fs-4);color:var(--muted);padding:0 0 10px}
 .sc thead th{font-size:var(--fs-4);font-weight:900;

@@ -136,7 +136,7 @@ const STATES = {"funding-map": ["#recipient/bioverde", "#recipient/huntsman"]};
 let bad = 0, total = 0, links = 0;
 const exempt = [], debts = [], records = [];
 return {async check(n, p, b) {
-  const READ = ({withdrawn, assumed, debtOwn, debtWild, foot}) => {
+  const READ = ({withdrawn, assumed, debtOwn, debtWild, foot, story}) => {
     const BANNED = /\b(crucial|delve|matters)\b/i;
     const out = [];
     const pageText = [];
@@ -502,26 +502,20 @@ return {async check(n, p, b) {
         out.push(["scope-chip-form", t.slice(0, 70) || "(an empty chip)"]);
     }
     if (verbatimNodes) out.push(["record:CORRECTIONS.md", `${verbatimNodes} text nodes quoted as written, not read as page prose`]);
-    /* DATED NOTES SIT BELOW THE HEADLINE (DECISIONS.md, 2026-10-04, D3). Four pages opened on
-       "Correction, <date>" paragraphs set between the byline and the headline figure, so a
-       reader met the history of a finding before the finding. A dated note belongs beside
-       what it corrects, and the page's first section heading is the line it may not cross.
-       A note is a block whose text opens with the dated form NOTE matches. A page with no
-       h2 has no line to check against, and fails rather than passing unread. */
-    const firstH2 = [...document.querySelectorAll("h2")].find(h => !h.closest("[data-verbatim],header.mast,footer"));
-    const OPENS = new RegExp(NOTE.source, "i");
-    if (!firstH2) out.push(["correction-placement-uninspectable", "no h2, so no headline boundary for dated notes"]);
-    else for (const el of document.body.querySelectorAll("p,li,dd,figcaption,blockquote,aside,div")) {
-      if (el.closest("[data-verbatim],script,style,noscript")) continue;
-      if (el.querySelector("p,li,dd,figcaption,blockquote,aside,div")) continue;
-      const t = el.textContent.replace(/\s+/g, " ").trim(), m = t.match(OPENS);
-      if (!m || m.index > 24) continue;
-      if (el.compareDocumentPosition(firstH2) & Node.DOCUMENT_POSITION_FOLLOWING)
-        out.push(["correction-above-headline", `before the first h2 ("${firstH2.textContent.trim().slice(0, 40)}"): ${t.slice(0, 70)}`]);
+    if (story) {
+      const mount = document.querySelector("footer.foot #footcorr");
+      if (!mount) out.push(["correction-footer-missing", "no footer mount"]);
+      for (const el of document.querySelectorAll("p,li,dd,figcaption,blockquote,aside,div,section,span,b,strong")) {
+        if (mount?.contains(el) || el.closest("[data-verbatim],noscript")) continue;
+        const text = el.textContent.trim();
+        if (/^Correct(?:ion|ed)\b/i.test(text))
+          out.push(["correction-outside-footer", text.slice(0, 70)]);
+      }
     }
     return out;
   };
   const ARGS = {withdrawn: WITHDRAWN.filter(w => w.pages.includes(n)).map(w => w.pattern), foot: FOOT,
+      story: !["index", "corrections", "key-figures", "404"].includes(n),
       assumed: ACRO.assumed_known || [],
       debtOwn: Object.entries(ACRO.debt || {}).filter(([,v]) => v.includes(n)).map(([k]) => k),
       debtWild: Object.entries(ACRO.debt || {}).filter(([,v]) => v.includes("*")).map(([k]) => k)};

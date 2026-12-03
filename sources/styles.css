@@ -60,6 +60,10 @@
 .steps{margin:26px auto 0;max-width:var(--measure);padding:0;list-style:none;
   counter-reset:step}
 .steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 30px}
+@media (min-width:761px){
+  /* The table belongs to the numbered step but uses the story's edge. */
+  .steps #edalist{margin-left:-52px;width:var(--measure)}
+}
 .steps > li::before{content:counter(step);position:absolute;left:0;top:1px;
   width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
   font-weight:900;font-size:var(--fs-4);display:flex;align-items:center;justify-content:center;
@@ -170,12 +174,9 @@
 .gap p{margin:8px 0 0;font-size:var(--fs-4);line-height:1.55;color:var(--text)}
 .gap .fix{color:var(--muted);font-size:var(--fs-4)}
 
+.foot{color:var(--muted);padding:30px 0 42px;font-size:var(--fs-4)}
 /* Footer — the guide visibly ends on its own ground, identity then hub link then the one
    licence this page is obliged to print. */
-.page-foot{color:var(--muted);padding:30px 0 38px;font-size:var(--fs-4)}
-.page-foot p{margin:0 0 6px;max-width:var(--measure);margin-left:auto;margin-right:auto}
-.page-foot p:last-child{margin-bottom:0}
-.page-foot b{color:var(--text);}
 /* TWO LICENCES ARE CONDITIONS OF USE, not captions: they belong once per page, in the
    footer, which is where boilerplate lives. Both require a LINK to the licence text, so
    the anchor here is not decoration and must stay visible against the dark footer —

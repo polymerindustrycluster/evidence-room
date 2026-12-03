@@ -68,7 +68,7 @@ const pages = (args.length ? args : readdirSync(WEB).filter(d => {
    that three rules had been written and five classes had gone quiet. */
 const decomment = css => css.replace(/\/\*[\s\S]*?\*\//g, " ");
 const classSelectors = css => new Set(
-  [...decomment(css).matchAll(/\.(-?[_a-zA-Z][\w-]*)\s*(?=[{,:.\s>+~])/g)].map(m => m[1]));
+  [...decomment(css).matchAll(/\.(-?[_a-zA-Z][\w-]*)\s*(?=[{,:.\s>+~)])/g)].map(m => m[1]));
 
 const sharedCss = readdirSync(join(WEB, "_shared")).filter(f => f.endsWith(".css"))
   .map(f => readFileSync(join(WEB, "_shared", f), "utf-8")).join("\n");

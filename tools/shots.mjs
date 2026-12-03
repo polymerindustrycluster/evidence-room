@@ -68,8 +68,16 @@ async function thumbs(names) {
   const inputs = () => JSON.parse(execFileSync("python3",
     ["_data/build/render_static.py", "--thumb-inputs"], {cwd: WEB, encoding: "utf8"}));
   const before = inputs();
-  const list = names.length ? names : Object.keys(before);
-  if (list.some(slug => !Object.hasOwn(before, slug))) throw new Error("Unknown story in thumbnail request");
+  const list = (names.length ? names : Object.keys(before)).filter(slug => {
+    if (Object.hasOwn(before, slug)) return true;
+    if (!/^[a-z0-9-]+$/.test(slug) || !existsSync(resolve(WEB, slug, "index.html")) ||
+        !existsSync(resolve(WEB, slug, ".unlisted"))) throw new Error("Unknown story in thumbnail request");
+    if (Object.hasOwn(manifest, slug) || existsSync(resolve(dir, slug + ".jpg")))
+      throw new Error(slug + ": unlisted page has a hub thumbnail");
+    console.log(slug + ": confirmed unlisted and absent from the hub thumbnails");
+    return false;
+  });
+  if (!list.length) return;
   execFileSync("python3", ["_data/build/stamp_cite.py"], {cwd: WEB});
   const browser = await launch();
   const captures = new Map();

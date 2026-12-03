@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "year": 2022,
+    "commodity": {
+      "sctg": "24",
+      "name": "Plastics and rubber"
+    },
+    "zone": {
+      "name": "Cleveland–Akron–Canton freight zone",
+      "official_name": "Cleveland-Akron-Canton, OH CFS Area",
+      "faf": "392",
+      "cfs": "E330000US3918400000"
+    },
+    "sources": {
+      "CF2200A17.zip": {
+        "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
+        "sha256": "05745fa0649ce9fdfb1f8a187f17bdd5e7dc5fe94fb9db89f6f941fc5d34deaf",
+        "snapshot_date": "2026-12-02"
+      },
+      "list2022.xlsx": {
+        "url": "https://www2.census.gov/programs-surveys/cfs/technical-documentation/geographies/list2022.xlsx",
+        "sha256": "59924e99394cc3ef6a32880e0c0d6654385ae60acd8957b3ac70a6e540258c7f",
+        "snapshot_date": "2026-12-02"
+      },
+      "FAF6.0.zip": {
+        "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
+        "sha256": "5322ca3ac1b1fd07d522bc00382a90c47261f80a3af52a4f6bcfbc7a6a503e29",
+        "snapshot_date": "2026-12-02"
+      },
+      "zones.xlsx": {
+        "url": "https://faf.ornl.gov/faf6/data/FAF6%20Zone%20ID%20with%202022%20CFS%20Area%20Code.xlsx",
+        "sha256": "3a08b907a19ce6589c296376533caa1fe6485fc7417a563a86f11a362baa53b9",
+        "snapshot_date": "2026-12-02"
+      },
+      "cbp22co.zip": {
+        "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip",
+        "sha256": "dcea1d9a7060cdb763c841d863163856ba8d5a50dce9056992bdeacd08ff99b4",
+        "snapshot_date": "2026-11-23"
+      }
+    },
+    "rows_read": {
+      "CF2200A17.zip": 6023027,
+      "FAF6.0.zip": 1921887
+    }
+  },
+  "survey": {
+    "from_zone": {
+      "value_millions": 16404,
+      "weight_thousand_short_tons": 3210,
+      "dollars_per_short_ton": 5110,
+      "value_cv_pct": 8.2,
+      "weight_cv_pct": 11.8,
+      "value_range_90_millions": [
+        13938,
+        18870
+      ]
+    },
+    "to_zone": {
+      "value_millions": 10602,
+      "weight_thousand_short_tons": 3098,
+      "dollars_per_short_ton": 3422,
+      "value_cv_pct": 4.1,
+      "weight_cv_pct": 8.6,
+      "value_range_90_millions": [
+        9805,
+        11399
+      ]
+    },
+    "difference": {
+      "value_millions": 5802,
+      "weight_thousand_short_tons": 112,
+      "dollars_per_short_ton_premium_pct": 49,
+      "value_margin_90_upper_bound_millions": 3262,
+      "weight_margin_90_lower_bound_thousand_short_tons": 206
+    },
+    "within_zone": {
+      "value_millions": 2454,
+      "weight_thousand_short_tons": 423,
+      "value_cv_pct": 17.9,
+      "weight_cv_pct": 24.2
+    }
+  },
+  "framework": {
+    "leaves": {
+      "value_millions": 14950.005,
+      "weight_thousand_short_tons": 3030.343,
+      "dollars_per_short_ton": 4933
+    },
+    "arrives": {
+      "value_millions": 9785.285,
+      "weight_thousand_short_tons": 3242.537,
+      "dollars_per_short_ton": 3018
+    },
+    "difference": {
+      "value_millions": 5164.72,
+      "weight_thousand_short_tons": -212.194,
+      "dollars_per_short_ton_premium_pct": 63
+    },
+    "top_domestic_partners": {
+      "leaves": [
+        {
+          "zone": "189",
+          "name": "Remainder of Indiana",
+          "value_millions": 715.86,
+          "weight_thousand_short_tons": 117.2
+        },
+        {
+          "zone": "429",
+          "name": "Remainder of Pennsylvania",
+          "value_millions": 693.05,
+          "weight_thousand_short_tons": 185.4
+        },
+        {
+          "zone": "171",
+          "name": "Chicago-Naperville, IL-IN-WI CFS Area (IL Part)",
+          "value_millions": 610.22,
+          "weight_thousand_short_tons": 123.0
+        },
+        {
+          "zone": "182",
+          "name": "Indianapolis-Carmel-Muncie, IN CFS Area",
+          "value_millions": 455.86,
+          "weight_thousand_short_tons": 97.7
+        },
+        {
+          "zone": "559",
+          "name": "Remainder of Wisconsin",
+          "value_millions": 417.28,
+          "weight_thousand_short_tons": 68.7
+        },
+        {
+          "zone": "131",
+          "name": "Atlanta-Athens-Clarke County-Sandy Springs, GA-AL CFS Area (GA Part)",
+          "value_millions": 416.29,
+          "weight_thousand_short_tons": 69.1
+        }
+      ],
+      "arrives": [
+        {
+          "zone": "486",
+          "name": "Houston-The Woodlands, TX CFS Area",
+          "value_millions": 707.87,
+          "weight_thousand_short_tons": 587.3
+        },
+        {
+          "zone": "171",
+          "name": "Chicago-Naperville, IL-IN-WI CFS Area (IL Part)",
+          "value_millions": 418.61,
+          "weight_thousand_short_tons": 79.8
+        },
+        {
+          "zone": "261",
+          "name": "Detroit-Warren-Ann Arbor, MI CFS Area",
+          "value_millions": 384.6,
+          "weight_thousand_short_tons": 144.4
+        },
+        {
+          "zone": "482",
+          "name": "Beaumont-Port Arthur, TX CFS Area",
+          "value_millions": 356.18,
+          "weight_thousand_short_tons": 72.7
+        },
+        {
+          "zone": "223",
+          "name": "New Orleans-Metairie-Hammond, LA-MS CFS Area (LA Part)",
+          "value_millions": 322.84,
+          "weight_thousand_short_tons": 130.3
+        },
+        {
+          "zone": "422",
+          "name": "Pittsburgh-New Castle-Weirton, PA-OH-WV CFS Area (PA Part)",
+          "value_millions": 282.79,
+          "weight_thousand_short_tons": 52.6
+        }
+      ]
+    },
+    "by_trade_type": {
+      "domestic": {
+        "leaves": {
+          "value_millions": 12743.238,
+          "weight_thousand_short_tons": 2549.648
+        },
+        "arrives": {
+          "value_millions": 8280.809,
+          "weight_thousand_short_tons": 2708.248
+        }
+      },
+      "imports": {
+        "leaves": {
+          "value_millions": 714.736,
+          "weight_thousand_short_tons": 187.897
+        },
+        "arrives": {
+          "value_millions": 1489.852,
+          "weight_thousand_short_tons": 530.771
+        }
+      },
+      "exports": {
+        "leaves": {
+          "value_millions": 1492.031,
+          "weight_thousand_short_tons": 292.799
+        },
+        "arrives": {
+          "value_millions": 14.625,
+          "weight_thousand_short_tons": 3.519
+        }
+      }
+    },
+    "not_in_sums": {
+      "imports_value_millions": 249.235,
+      "exports_value_millions": 2.378
+    },
+    "by_true_end": {
+      "starts_value_millions": 14237.647,
+      "ends_value_millions": 10019.895,
+      "starts_weight_thousand_short_tons": 2843.218,
+      "ends_weight_thousand_short_tons": 3304.808
+    }
+  },
+  "footprint": {
+    "county_count": 18,
+    "county_count_in_zone": 13,
+    "zone_jobs_share_bounds_pct": [
+      96.2,
+      100.0
+    ]
+  }
+}

@@ -11,6 +11,14 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-02 — How many pages use federal employment and wage counts, *sources*
+
+**Was:** The chart description said the federal QCEW dataset fed nine of the twenty-three pages in the register.
+
+**Is:** Eight pages use it. The claim and the bars already showed eight.
+
+**Cause:** The 7 October correction updated the claim and chart but missed the hand-written description. The check for its wording still looked for the old count.
+
 ## 2026-12-02 — Four labels on the value chain, *chain*
 
 The page said a stage filter rescales the ribbon; it does not. It called 710 records classified companies; 566 are classified. An empty search printed a widest stage of 1. It said 144 companies carry no capability tags; they carry no value-chain role, and 67 of them carry another tag.
