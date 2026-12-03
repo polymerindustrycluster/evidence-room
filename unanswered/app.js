@@ -1,5 +1,6 @@
 (async () => {
   const data = await PV.data("questions.json");
+  const registry = await PV.data("SOURCES.json");
   const groups = new Map(["The source does not hold the field or the place","Two sources cannot be joined to answer it","The public records cannot pick out polymer workers or polymer programs","The records lack the fields and the link the question needs","The two sources count different things","The source prints no error for the figure","Withheld data leave the direction of the gap open","Measured, and the result met neither test set in advance","The test is unfinished"].map(reason => [reason, []]));
   for (const row of data.questions) groups.get(row.reason).push(row);
   function add(parent, tag, text) {
@@ -60,11 +61,15 @@
         p.append(q.id === "U13" ? "These national counts depend on how the old form recorded degrees and majors. They cannot locate graduates at work." : "Both averages count all phases. Neither counts projects that moved from one phase to the next.");
       }
       const source = add(entry, "p");
-      add(source, "a", q.sources).href = "../sources/#sec-register";
+      for (const [key, label] of Object.entries(q.sources)) {
+        if (source.childNodes.length) source.append(" · ");
+        const name = encodeURIComponent(registry.sources[key].name).replace(/-/g, "%2D");
+        add(source, "a", label).href = "../sources/#sec-register:~:text=" + name;
+      }
       if (q.page) add(add(entry, "p"), "a", q.label).href = "../" + q.page + "/";
       add(entry, "p", "What would reopen it? " + q.reopen);
     }
   }
   svg.setAttribute("viewBox", "0 0 340 " + y);
-  await PV.methodology({page: "unanswered", meta: data.meta});
+  await PV.methodology({page: "unanswered", meta: data.meta, registry});
 })();

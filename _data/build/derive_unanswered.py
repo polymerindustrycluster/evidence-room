@@ -99,11 +99,17 @@ def validate(questions, claims, values):
     expected = {f'U{i:02}': q for i, q in enumerate(QUESTIONS, 1)}
     if len(questions) != len(expected) or {q['id']: q['question'] for q in questions} != expected:
         raise ValueError('Public questions changed')
+    registry = json.loads((PAGE.parent / '_data/SOURCES.json').read_text())
+    linked = {key for row in questions for key in row['sources']}
+    if linked != set(registry['by_artifact']['unanswered']) or linked - registry['sources'].keys():
+        raise ValueError('Linked sources differ from the public register')
     guards = {c['id']: c for c in claims}
     for q in questions:
         if not all(q[k] for k in ('sources','checked','reopen','month')) or type(q['lookup']) != bool:
             raise ValueError('Incomplete entry')
-        prose = ' '.join(v for v in q.values() if isinstance(v,str))
+        if not isinstance(q['sources'], dict) or not all(q['sources'].values()):
+            raise ValueError('Missing source labels')
+        prose = ' '.join([v for v in q.values() if isinstance(v, str)] + list(q['sources'].values()))
         if q['reason'] not in REASONS or BANNED.search(prose) or re.search(r'(?<!\w)[0-9](?!\w)', prose.replace('Table 2', 'Table two')):
             raise ValueError('Invalid entry wording')
         keys = {'U13':['old-form-narrow','old-form-wide'], 'U15':['award-narrow','award-wide']}.get(q['id'], [])

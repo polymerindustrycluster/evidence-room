@@ -25,6 +25,9 @@ class QuestionsTest(unittest.TestCase):
     def test_banned_verdict(self):
         self.inject("checked", "We found no effect.")
 
+    def test_unregistered_source(self):
+        self.inject("sources", {"unregistered": "Commuting flows"})
+
     def test_unapproved_reason(self):
         self.inject("reason", "Missing.")
 

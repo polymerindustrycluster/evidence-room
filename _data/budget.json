@@ -141,7 +141,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 487,
+   "words_total": 489,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -255,6 +255,13 @@
   }
  },
  "raises": [
+  {
+   "page": "index",
+   "measure": "words_total",
+   "from": 487,
+   "to": 489,
+   "decision": "2026-12-02"
+  },
   {
    "page": "index",
    "measure": "words_total",

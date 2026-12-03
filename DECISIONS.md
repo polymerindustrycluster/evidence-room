@@ -324,3 +324,5 @@ horizontally once it reaches that width. Its fold link and source line keep the 
 ## 2026-12-02 — Publish the questions set aside
 
 The Polymer Industry Cluster lists 15 questions that remain open. Each entry identifies what the desk checked, where the evidence stops and what could answer the question. A source that answers it earns a dated note. The hub links to this reference page alongside the corrections log.
+
+The two words of the new reference link raise the hub’s total word ceiling from 487 to 489 under the 2 December rule for new hub entries. First use is by the owner, with a usage check due 31 January 2027.
