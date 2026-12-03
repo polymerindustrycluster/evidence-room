@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "status": "PUBLISHED",
+    "as_of": "2026-12-03",
+    "source": "SBA award_data.csv and awards-facets.html, retrieved 2 December 2026."
+  },
+  "ohio": {
+    "rows": 1144,
+    "defense": 763,
+    "dollars": 564938252.0,
+    "defense_dollars": 370123191.0,
+    "share": 66.6958041958042,
+    "dollar_share": 65.51568949167209
+  },
+  "us": {
+    "rows": 27122,
+    "defense": 13815,
+    "dollars": 15911783713.0,
+    "defense_dollars": 7951084392.0,
+    "share": 50.93650910699801,
+    "dollar_share": 49.969786765665546
+  },
+  "years": {
+    "2020": {
+      "ohio": {
+        "rows": 287,
+        "defense": 172,
+        "dollars": 123876448.0,
+        "defense_dollars": 67438593.0,
+        "share": 59.930313588850176,
+        "dollar_share": 54.440205615194905
+      },
+      "us": {
+        "rows": 7315,
+        "defense": 3852,
+        "dollars": 3938552392.0,
+        "defense_dollars": 1834001614.0,
+        "share": 52.65892002734108,
+        "dollar_share": 46.56537304734678
+      },
+      "gap": 7.271393561509093,
+      "directory": 7316,
+      "difference": -1
+    },
+    "2021": {
+      "ohio": {
+        "rows": 317,
+        "defense": 217,
+        "dollars": 137444663.0,
+        "defense_dollars": 83915697.0,
+        "share": 68.45425867507886,
+        "dollar_share": 61.05416912404958
+      },
+      "us": {
+        "rows": 6878,
+        "defense": 3478,
+        "dollars": 3777277415.0,
+        "defense_dollars": 1688813763.0,
+        "share": 50.56702529805176,
+        "dollar_share": 44.70981549550816
+      },
+      "gap": 17.8872333770271,
+      "directory": 6881,
+      "difference": -3
+    },
+    "2022": {
+      "ohio": {
+        "rows": 266,
+        "defense": 191,
+        "dollars": 150168484.0,
+        "defense_dollars": 109459506.0,
+        "share": 71.80451127819549,
+        "dollar_share": 72.89113073819138
+      },
+      "us": {
+        "rows": 6646,
+        "defense": 3345,
+        "dollars": 4287909064.0,
+        "defense_dollars": 2209024458.0,
+        "share": 50.331026181161604,
+        "dollar_share": 51.51752112810198
+      },
+      "gap": 21.473485097033887,
+      "directory": 6639,
+      "difference": 7
+    },
+    "2023": {
+      "ohio": {
+        "rows": 274,
+        "defense": 183,
+        "dollars": 153448657.0,
+        "defense_dollars": 109309395.0,
+        "share": 66.78832116788321,
+        "dollar_share": 71.23515913208676
+      },
+      "us": {
+        "rows": 6283,
+        "defense": 3140,
+        "dollars": 3908044842.0,
+        "defense_dollars": 2219244557.0,
+        "share": 49.9761260544326,
+        "dollar_share": 56.786568392195534
+      },
+      "gap": 16.812195113450613,
+      "directory": 6325,
+      "difference": -42
+    }
+  },
+  "trimmed": {
+    "rows": 873,
+    "defense": 553,
+    "dollars": 438287333.0,
+    "defense_dollars": 268943119.0,
+    "share": 63.34478808705613,
+    "dollar_share": 61.362284225540236,
+    "removed": 271,
+    "gap": 12.408278980058121
+  },
+  "ranks": {
+    "100": 3,
+    "200": 3,
+    "500": 3
+  },
+  "states": [
+    {
+      "code": "AL",
+      "rows": 561,
+      "defense": 425,
+      "dollars": 296081531.0,
+      "defense_dollars": 236119475.0,
+      "share": 75.75757575757575,
+      "dollar_share": 79.74812687657982
+    },
+    {
+      "code": "VA",
+      "rows": 1619,
+      "defense": 1125,
+      "dollars": 990220486.0,
+      "defense_dollars": 736309988.0,
+      "share": 69.48733786287832,
+      "dollar_share": 74.35818571824619
+    },
+    {
+      "code": "OH",
+      "rows": 1144,
+      "defense": 763,
+      "dollars": 564938252.0,
+      "defense_dollars": 370123191.0,
+      "share": 66.6958041958042,
+      "dollar_share": 65.51568949167209
+    },
+    {
+      "code": "FL",
+      "rows": 905,
+      "defense": 542,
+      "dollars": 486242017.0,
+      "defense_dollars": 293267680.0,
+      "share": 59.889502762430936,
+      "dollar_share": 60.31310946951752
+    },
+    {
+      "code": "NM",
+      "rows": 293,
+      "defense": 168,
+      "dollars": 150351489.0,
+      "defense_dollars": 91967591.0,
+      "share": 57.33788395904437,
+      "dollar_share": 61.168393882683795
+    },
+    {
+      "code": "TX",
+      "rows": 1522,
+      "defense": 853,
+      "dollars": 748101393.0,
+      "defense_dollars": 390308398.0,
+      "share": 56.04467805519054,
+      "dollar_share": 52.17319492412708
+    },
+    {
+      "code": "MA",
+      "rows": 2665,
+      "defense": 1441,
+      "dollars": 1643158016.0,
+      "defense_dollars": 802398674.0,
+      "share": 54.071294559099435,
+      "dollar_share": 48.832715185439596
+    },
+    {
+      "code": "NH",
+      "rows": 319,
+      "defense": 171,
+      "dollars": 195943448.0,
+      "defense_dollars": 104921521.0,
+      "share": 53.60501567398119,
+      "dollar_share": 53.54683816730631
+    },
+    {
+      "code": "NJ",
+      "rows": 486,
+      "defense": 258,
+      "dollars": 274828990.0,
+      "defense_dollars": 143868458.0,
+      "share": 53.08641975308642,
+      "dollar_share": 52.34835597219929
+    },
+    {
+      "code": "CO",
+      "rows": 1289,
+      "defense": 681,
+      "dollars": 712175764.0,
+      "defense_dollars": 407341681.0,
+      "share": 52.83165244375485,
+      "dollar_share": 57.19679067876845
+    },
+    {
+      "code": "IN",
+      "rows": 259,
+      "defense": 133,
+      "dollars": 151629650.0,
+      "defense_dollars": 87614165.0,
+      "share": 51.351351351351354,
+      "dollar_share": 57.781683859324346
+    },
+    {
+      "code": "CA",
+      "rows": 5418,
+      "defense": 2732,
+      "dollars": 3239825483.0,
+      "defense_dollars": 1622665581.0,
+      "share": 50.42451088962717,
+      "dollar_share": 50.0849687587941
+    },
+    {
+      "code": "MD",
+      "rows": 1098,
+      "defense": 550,
+      "dollars": 670925134.0,
+      "defense_dollars": 296328127.0,
+      "share": 50.09107468123862,
+      "dollar_share": 44.167092866728105
+    },
+    {
+      "code": "MI",
+      "rows": 509,
+      "defense": 248,
+      "dollars": 291148987.0,
+      "defense_dollars": 137256871.0,
+      "share": 48.722986247544206,
+      "dollar_share": 47.14317312737207
+    },
+    {
+      "code": "PA",
+      "rows": 1018,
+      "defense": 496,
+      "dollars": 699904214.0,
+      "defense_dollars": 367982437.0,
+      "share": 48.722986247544206,
+      "dollar_share": 52.576113936642194
+    },
+    {
+      "code": "GA",
+      "rows": 360,
+      "defense": 168,
+      "dollars": 223449846.0,
+      "defense_dollars": 104872709.0,
+      "share": 46.666666666666664,
+      "dollar_share": 46.93344429514622
+    },
+    {
+      "code": "AZ",
+      "rows": 531,
+      "defense": 243,
+      "dollars": 285559390.0,
+      "defense_dollars": 135708190.0,
+      "share": 45.76271186440678,
+      "dollar_share": 47.523630723542304
+    },
+    {
+      "code": "UT",
+      "rows": 347,
+      "defense": 157,
+      "dollars": 240900216.0,
+      "defense_dollars": 128212974.0,
+      "share": 45.24495677233429,
+      "dollar_share": 53.22244044812314
+    },
+    {
+      "code": "TN",
+      "rows": 234,
+      "defense": 103,
+      "dollars": 125247382.0,
+      "defense_dollars": 50821118.0,
+      "share": 44.01709401709402,
+      "dollar_share": 40.576591054015005
+    },
+    {
+      "code": "CT",
+      "rows": 298,
+      "defense": 131,
+      "dollars": 172432643.0,
+      "defense_dollars": 65335962.0,
+      "share": 43.95973154362416,
+      "dollar_share": 37.89071539082075
+    },
+    {
+      "code": "NY",
+      "rows": 1258,
+      "defense": 552,
+      "dollars": 743635366.0,
+      "defense_dollars": 315742505.0,
+      "share": 43.879173290938,
+      "dollar_share": 42.45931802549585
+    },
+    {
+      "code": "NC",
+      "rows": 862,
+      "defense": 306,
+      "dollars": 594854467.0,
+      "defense_dollars": 194736470.0,
+      "share": 35.498839907192576,
+      "dollar_share": 32.73682569488042
+    },
+    {
+      "code": "IL",
+      "rows": 573,
+      "defense": 199,
+      "dollars": 348400620.0,
+      "defense_dollars": 112932381.0,
+      "share": 34.72949389179756,
+      "dollar_share": 32.41451780424501
+    },
+    {
+      "code": "WA",
+      "rows": 562,
+      "defense": 187,
+      "dollars": 339519485.0,
+      "defense_dollars": 109605650.0,
+      "share": 33.27402135231317,
+      "dollar_share": 32.282580188291696
+    },
+    {
+      "code": "OR",
+      "rows": 326,
+      "defense": 100,
+      "dollars": 185383854.0,
+      "defense_dollars": 61479379.0,
+      "share": 30.67484662576687,
+      "dollar_share": 33.16328670133269
+    },
+    {
+      "code": "MN",
+      "rows": 312,
+      "defense": 88,
+      "dollars": 197453599.0,
+      "defense_dollars": 47286929.0,
+      "share": 28.205128205128204,
+      "dollar_share": 23.94837533450074
+    }
+  ],
+  "polymer": {
+    "rows": 50,
+    "defense": 27,
+    "interval": [
+      39.324198,
+      68.185082
+    ]
+  },
+  "redacted": {
+    "us": 441,
+    "ohio": 20
+  },
+  "file_rows": 207731,
+  "excluded_2024": 23
+}
