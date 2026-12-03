@@ -28,9 +28,9 @@ QUESTIONS = [
     "How many people do polymer work outside the core manufacturing industries?",
     "How many polymer technician openings are there per graduate compared with other trades?",
     "Do local polymer employers award more TechCred credentials than local colleges award polymer technician qualifications?",
-    "Are polymer workers in the cluster’s 18 counties older than those elsewhere in Ohio?",
+    "Is the share of jobs held by older workers higher in polymer manufacturing across the cluster’s 18 counties than elsewhere in Ohio or in other local factories?",
     "Does the decline in polymer patent filings persist when each year has the same time to become public?",
-    "Does freight leaving the Cleveland–Akron–Canton zone travel by truck more often than freight arriving?",
+    "Do plastics and rubber leave the Cleveland–Akron–Canton zone by truck more often than they arrive by truck?",
     "Do employer-sponsored graduates of local polymer programs work in the cluster’s 18 counties?",
     "How many plastics and rubber plants open in Ohio?",
     "How often do early Ohio polymer research awards reach the next phase compared with awards nationwide?"
@@ -69,7 +69,7 @@ def rebuild(raw):
       SELECT *, regexp_matches(major, '(polymers?( and plastics)?|plastics( and polymers?)?) (science and )?engineering|polymer chemistry|plastics and polymer engineering technology') narrow,
              regexp_matches(major, '\b(polymer[a-z]*|macromolecular sciences?|plastics?|rubber|elastomers?)\b') extra
       FROM majors
-    ) SELECT count(*) total, countif(degree AND narrow) n, countif(degree AND (narrow OR extra)) w FROM screens"""
+    ) SELECT count(*) total, countif(degree AND narrow)::INTEGER n, countif(degree AND (narrow OR extra))::INTEGER w FROM screens"""
     row = json.loads(subprocess.check_output(['duckdb','-init','/dev/null','-json','-c',query]))[0]
     # Independent row counts from the workbook's used range and a second CSV parser.
     if row['total'] != 92258:

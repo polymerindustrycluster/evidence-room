@@ -16,8 +16,7 @@
     const section = add(document.querySelector("#questions"), "section");
     section.className = "band";
     section.id = "group-" + rows[0].id;
-    const group = document.createElementNS(ns, "a");
-    group.setAttribute("href", "#" + section.id);
+    const group = document.createElementNS(ns, "g");
     group.setAttribute("aria-label", reason);
     svg.append(group);
     let x = 2;

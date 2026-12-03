@@ -2,7 +2,8 @@
  "meta": {
   "status": "PUBLISHED",
   "as_of": "2026-12-02",
-  "method": "Each entry records the question, the limits of its sources and the evidence needed to reopen it."
+  "method": "Each entry records the question, the limits of its sources and the evidence needed to reopen it.",
+  "limitations": "These records show why the desk set a question aside. A source with a different geographic or industry scope can suggest an answer without settling it."
  },
  "questions": [
   {
@@ -99,7 +100,7 @@
   },
   {
    "id": "U10",
-   "question": "Are polymer workers in the cluster’s 18 counties older than those elsewhere in Ohio?",
+   "question": "Is the share of jobs held by older workers higher in polymer manufacturing across the cluster’s 18 counties than elsewhere in Ohio or in other local factories?",
    "month": "December 2026",
    "lookup": true,
    "reason": "Withheld data leave the direction of the gap open",
@@ -121,7 +122,7 @@
   },
   {
    "id": "U12",
-   "question": "Does freight leaving the Cleveland–Akron–Canton zone travel by truck more often than freight arriving?",
+   "question": "Do plastics and rubber leave the Cleveland–Akron–Canton zone by truck more often than they arrive by truck?",
    "month": "December 2026",
    "lookup": true,
    "reason": "The source prints no error for the figure",
