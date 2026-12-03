@@ -80,7 +80,10 @@
       "assert": "D['states']['326']['top'][1]['name'].startswith('Texas') and tofixed(D['states']['326']['subject_emp'] - D['states']['326']['top'][1]['emp'], 0) == '10248' and tofixed((D['states']['326']['subject_emp'] / D['states']['326']['top'][1]['emp'] - 1) * 100, 0) == '23'",
       "actual": "(D['states']['326']['top'][1]['name'], D['states']['326']['subject_emp'] - D['states']['326']['top'][1]['emp'], (D['states']['326']['subject_emp'] / D['states']['326']['top'][1]['emp'] - 1) * 100)",
       "falsified_if": "A revision changes either state's 2024 employment by even one job, another state takes second place, or the margin rounds off 23%. Tolerance is zero because the page prints the gap to the job. The percentage replaced a '1.23x the second-place state's' phrasing on 2026-08-28: the page spends the multiplier glyph on concentration, and one glyph carrying two meanings is unreadable.",
-      "official_check": "Both figures are published annual averages; the difference is arithmetic."
+      "official_check": "Both figures are published annual averages; the difference is arithmetic.",
+      "counts": [
+       {"figure": "10,248 more than", "noun": "second-place Texas"}
+      ]
     },
     {
       "id": "states-top20-share",

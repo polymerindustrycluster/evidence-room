@@ -52,7 +52,10 @@
       "assert": "(lambda s: s['pct_of_industry'] == 10.9 and tofixed(s['pct_of_occupation'], 0) == '51' and tofixed(100 / s['pct_of_industry'], 0) == '9')(one(m for m in D['mix'] if m['soc'] == '51-4072')) and D['mix_totals']['industry_emp_2024_k'] == 725.1 and D['mix_totals']['eng_sci_share_pct'] == 4.2",
       "actual": "(one(m for m in D['mix'] if m['soc'] == '51-4072')['pct_of_industry'], one(m for m in D['mix'] if m['soc'] == '51-4072')['pct_of_occupation'], D['mix_totals']['industry_emp_2024_k'], D['mix_totals']['eng_sci_share_pct'])",
       "falsified_if": "Any of the four hero figures changes in the next matrix release, or the setters' share stops rounding to one job in nine (the card computes the denominator from the share and prints the word for it, so a share of 11.9% would print 'one job in eight' without anyone editing the page). The engineer/scientist/technician share is the sum of detailed occupations with codes 17-2, 19-2, 19-4 and 17-3; a code added to or dropped from the matrix changes it.",
-      "scope": {"industry": "NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix"}
+      "scope": {"industry": "NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix"},
+      "counts": [
+       {"figure": "4.2%", "noun": "scientists and technicians"}
+      ]
     },
     {
       "id": "occ-fourteen-share",
@@ -63,7 +66,8 @@
       "actual": "(len(D['mix']), pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']), sum(m['pct_of_industry'] for m in D['mix']), D['mix_totals']['production_share_pct'])",
       "falsified_if": "The top-fourteen share stops computing to 59.6% from the job counts, stops rounding to the 60% the h2 prints, or the bar shares stop summing to the 59.4% the note prints beside it. A reader added the fourteen job counts, divided by 725,100 and got 59.6% against a printed 59.4%, and was right: the old figure was the sum of fourteen shares each rounded down to a tenth of a point. Both numbers are now printed with the reason they differ, so this assert holds the PAIR rather than either half, and the third clause fails if they ever stop differing, at which point the note explaining the gap would be describing a gap that is not there. Also fails if fewer than eight of the fourteen are production occupations, or the two fourteen-member sets on this page stop differing by four members.",
       "counts": [
-        {"figure": "60%", "noun": "industry"}
+        {"figure": "60%", "noun": "industry"},
+        {"figure": "58.7%", "noun": "Production workers"}
       ]
     },
     {

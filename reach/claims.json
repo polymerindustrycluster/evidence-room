@@ -50,7 +50,8 @@
         {"figure": "985 of 1,222.", "noun": "corresponding author name one"},
        {"figure": "985 of 1,222 papers", "noun": "corresponding author"},
        {"figure": "237", "noun": "elsewhere"},
-       {"figure": "226", "noun": "no corresponding author"}
+       {"figure": "226", "noun": "no corresponding author"},
+       {"figure": "985 polymer papers", "noun": "University of Akron"}
       ]
     },
     {

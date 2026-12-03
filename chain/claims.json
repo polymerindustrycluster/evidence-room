@@ -39,7 +39,8 @@
    "counts": [
     {"figure": "566", "noun": "classified role"},
     {"figure": "490", "noun": ["stage roles", "regional records"]},
-    {"figure": "76", "noun": "carry only distribution"}
+    {"figure": "76", "noun": "carry only distribution"},
+    {"figure": "144", "noun": "records carry no value-chain role"}
    ]
   },
   {
@@ -75,7 +76,8 @@
     {"figure": "235", "noun": "converters and fabricators"},
     {"figure": "12 raw-material", "noun": "feedstock companies"},
     {"figure": "20", "noun": "applications naming conversion"},
-    {"figure": "26", "noun": "naming raw materials and feedstock"}
+    {"figure": "26", "noun": "naming raw materials and feedstock"},
+    {"figure": "12 are raw-material", "noun": "feedstock companies"}
    ]
   },
   {

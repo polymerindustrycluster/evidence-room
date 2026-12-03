@@ -74,7 +74,10 @@
       "source": "EIA Henry Hub spot, peak month, rebased to 2019-01",
       "assert": "(lambda g: 275 <= g['peak']['index'] <= 292 and g['peak']['index'] < 300 and g['peak']['date'] == '2022-08-01')(one(s for s in D['series'] if 'natural gas' in s['label'].lower()))",
       "actual": "(lambda g: (g['peak']['date'], g['peak']['index'], round(g['peak']['index']/100, 2)))(one(s for s in D['series'] if 'natural gas' in s['label'].lower()))",
-      "falsified_if": "The peak leaves 275-292 so the typed '283' stops rounding, or it reaches 300, at which point 'nearly three times' understates and the page has the opposite error. The peak month moving off August 2022 dates three annotations and the ladder lede at once."
+      "falsified_if": "The peak leaves 275-292 so the typed '283' stops rounding, or it reaches 300, at which point 'nearly three times' understates and the page has the opposite error. The peak month moving off August 2022 dates three annotations and the ladder lede at once.",
+      "counts": [
+       {"figure": "2022 spike", "noun": "gas"}
+      ]
     },
     {
       "id": "cs-ladder-worked-example",

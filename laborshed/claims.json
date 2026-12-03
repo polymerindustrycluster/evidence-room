@@ -164,7 +164,8 @@
       "actual": "(D['b']['totals']['work_region_share'], D['b']['totals']['res_region_share'])",
       "falsified_if": "Either share drops below 0.85. NOTE the two are different quantities with different denominators and are never summed or differenced; they agree here, which is a finding, not a construction. A LODES revision moves the share off 87.8 at one decimal, or the totals change. If the quote or plant box goes back to the in-state 89.5 percent beside the every-job county shares, the two halves are again on different bases; the counts binding below fails on any sentence that drops 87.8.",
       "counts": [
-       {"figure": "87.8 percent", "noun": "every job"}
+       {"figure": "87.8 percent", "noun": "every job"},
+       {"figure": "87.8%", "noun": "jobs"}
       ]
     },
     {

@@ -53,7 +53,8 @@
       "actual": "(lambda a: (lambda s, n: s[n//2] if n % 2 else (s[n//2-1] + s[n//2]) / 2)(sorted(a), len(a)))([abs(p['pct']) for p in D['periods'] if p['pct'] is not None])",
       "falsified_if": "The median leaves the band that rounds to 0.15 percent, which would break the hero card, both chart titles and the axis bracket at once. The base is the other half of this claim: the card and the bracket said 'half of months' until 2026-08-28, which reads as all 273 and overstates the reassurance the page is offering. THE UNIT IS THE OTHER HALF OF IT. This median is over the 259 revised MONTHS, each month's first-to-latest total. Over the 741 individual corrections behind those months the median is 0.055 percent and 77.5 percent land inside 0.15, so a sentence that says 'half of all revisions' instead of 'half of revised months' is describing a different distribution and understating how tight the corrections themselves are. The chart-2 title said exactly that until 2026-09-01; app.js had it right in both places it prints the same figure.",
       "counts": [
-        {"figure": "inside 0.15%", "noun": "revised months"}
+        {"figure": "inside 0.15%", "noun": "revised months"},
+        {"figure": "revision was 0.15%", "noun": "typical"}
       ]
     },
     {
