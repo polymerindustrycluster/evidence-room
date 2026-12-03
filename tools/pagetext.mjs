@@ -27,6 +27,8 @@
  * The <title> is in <head>, not on the page, so it is not read. Attributes, comments
  * and CSS generated content are not text nodes, so they never enter.
  *
+ * The correction summary counts log entries. Its numbers do not describe story figures.
+ *
  * FRESHNESS. Each entry records the sha256 of the bundle it was read from. verify_nouns.py
  * recomputes it and FAILS a page whose dump is missing or was read from a different
  * bundle; it never falls back to reading HTML itself. tools/all.mjs runs this after
@@ -63,7 +65,7 @@ for (const n of list) {
   const p = await b.newPage({viewport: {width: 1440, height: 1000}, javaScriptEnabled: false});
   await p.goto(pathToFileURL(file).href);
   const text = await p.evaluate(() => {
-    const SKIP = "script,style,iframe,noembed,noframes";
+    const SKIP = "script,style,iframe,noembed,noframes,.pv-nojs [data-pv-corr-sum]";
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const out = [];
     let t;

@@ -49,7 +49,7 @@ UNCARDED = {
 }
 
 # Files a derive script reads that neither the page's claims nor its app.js load.
-# sources/derive_sources.py joins these five shipped page files, and more, into registry.json.
+# derive_sources.py reads these page files when building registry.json.
 EXTRA_READS = {
     "sources": ["wages/data/wages.json", "laborshed/data/laborshed.json",
                 "laborshed/data/bench.json", "timeline/data/timeline.json",

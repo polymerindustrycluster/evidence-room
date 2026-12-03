@@ -163,7 +163,7 @@ const CASES = [
    /* The sentence lives once, in _shared/picviz.js, and is rendered into every page, so
       the defect this reproduces arrives on the whole site in one commit. Injected into
       the inlined script, which is where a bundle carries it. */
-   inject: s => s.replace("consistency check, not a check against the world",
+   inject: s => s.replaceAll("consistency check, not a check against the world",
                           "written condition that would prove it wrong")},
 
   {gate: "disclosure", page: "occupations", args: ["occupations"],
