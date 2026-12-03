@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "status": "PUBLISHED",
+    "as_of": "2026-12-03"
+  },
+  "figures": {
+    "jobs": {
+      "value": 72581,
+      "measure": "employees",
+      "unit": "people",
+      "year": 2016,
+      "industries": [
+        "326",
+        "32521",
+        "325991"
+      ],
+      "document": "ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf",
+      "pdf_page": 82,
+      "printed_page": 75
+    },
+    "sites": {
+      "value": 996,
+      "measure": "establishments",
+      "unit": "workplaces",
+      "year": 2016,
+      "industries": [
+        "326",
+        "32521",
+        "325991"
+      ],
+      "document": "ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf",
+      "pdf_page": 82,
+      "printed_page": 75
+    },
+    "products": {
+      "value": 6.03,
+      "measure": "GDP",
+      "unit": "billion current dollars",
+      "year": 2017,
+      "industries": [
+        "326"
+      ],
+      "document": "ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf",
+      "pdf_page": 88,
+      "printed_page": 81
+    },
+    "three": {
+      "value": 10.29,
+      "measure": "manufacturing value added",
+      "unit": "billion current dollars",
+      "year": 2012,
+      "industries": [
+        "326",
+        "32521",
+        "325991"
+      ],
+      "document": "ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf",
+      "pdf_page": 27,
+      "printed_page": 20
+    },
+    "proxy": {
+      "value": 11.911,
+      "measure": "manufacturing value added",
+      "unit": "billion current dollars",
+      "year": 2016,
+      "industries": [
+        "326",
+        "3252"
+      ],
+      "document": "ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf",
+      "pdf_page": 90,
+      "printed_page": 83
+    },
+    "claim": {
+      "value": 40,
+      "measure": "claimed GDP floor",
+      "unit": "billion current dollars",
+      "year": null,
+      "industries": [],
+      "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
+      "pdf_page": 12,
+      "printed_page": 12
+    },
+    "chemicals": {
+      "value": 429,
+      "measure": "US market revenue",
+      "unit": "billion current dollars",
+      "year": 2020,
+      "industries": [
+        "selected 325"
+      ],
+      "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
+      "pdf_page": 14,
+      "printed_page": 14
+    },
+    "plastics": {
+      "value": 249,
+      "measure": "US market revenue",
+      "unit": "billion current dollars",
+      "year": 2020,
+      "industries": [
+        "326"
+      ],
+      "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
+      "pdf_page": 15,
+      "printed_page": 15
+    },
+    "share": {
+      "value": 6.25,
+      "measure": "estimated Ohio market share",
+      "unit": "percent",
+      "year": 2020,
+      "industries": [
+        "selected 325",
+        "326"
+      ],
+      "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
+      "pdf_page": 16,
+      "printed_page": 16
+    },
+    "revenue": {
+      "value": 42.3,
+      "measure": "Ohio revenue estimate",
+      "unit": "billion current dollars",
+      "year": 2020,
+      "industries": [
+        "selected 325",
+        "326"
+      ],
+      "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
+      "pdf_page": 16,
+      "printed_page": 16
+    }
+  },
+  "editions": [
+    {
+      "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
+      "edition": "2022-03",
+      "claim_page": 12,
+      "reference_page": 59,
+      "footnote": 23
+    },
+    {
+      "document": "2022-04_GAC_Polymer-Industry-Cluster-Initiative-Final-Report.pdf",
+      "edition": "2022-04",
+      "claim_page": 12,
+      "reference_page": 59,
+      "footnote": 23
+    },
+    {
+      "document": "2023-04_GAC_Polymer-Industry-Cluster-Strategic-Framework_Canva-reissue.pdf",
+      "edition": "2023-04",
+      "claim_page": 13,
+      "reference_page": 58,
+      "footnote": 23
+    }
+  ],
+  "documents": {
+    "ODSA_B403_Ohio-Polymers-Industry_2019-06.pdf": "6991bcf118899dc4d135044528286ed3",
+    "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf": "61900d57f8784c74f7c1935409bdda38",
+    "2022-04_GAC_Polymer-Industry-Cluster-Initiative-Final-Report.pdf": "edea59c6b5e1fd97c8df2043f8a035eb",
+    "2023-04_GAC_Polymer-Industry-Cluster-Strategic-Framework_Canva-reissue.pdf": "04a3b2791cd4b3cc9d4435b8f79ecf4d",
+    "SAGDP2_ohio.csv": "c2eb304c917b7bef11564ea5f970ca33"
+  },
+  "max_ohio_billions": 11.911,
+  "revenue_calculation": 42.375,
+  "bea": {
+    "document": "SAGDP2_ohio.csv",
+    "release": "2026-04-09",
+    "measure": "GDP",
+    "unit": "million current dollars",
+    "years": {
+      "1997": {
+        "325": 7955.5,
+        "326": 5650.5,
+        "sum": 13606.0
+      },
+      "1998": {
+        "325": 8202.0,
+        "326": 5948.9,
+        "sum": 14150.9
+      },
+      "1999": {
+        "325": 8219.4,
+        "326": 6300.6,
+        "sum": 14520.0
+      },
+      "2000": {
+        "325": 7477.0,
+        "326": 5952.5,
+        "sum": 13429.5
+      },
+      "2001": {
+        "325": 7943.1,
+        "326": 5255.8,
+        "sum": 13198.9
+      },
+      "2002": {
+        "325": 8813.5,
+        "326": 5627.3,
+        "sum": 14440.8
+      },
+      "2003": {
+        "325": 9355.0,
+        "326": 5532.1,
+        "sum": 14887.1
+      },
+      "2004": {
+        "325": 9058.3,
+        "326": 5419.5,
+        "sum": 14477.8
+      },
+      "2005": {
+        "325": 8082.1,
+        "326": 5370.1,
+        "sum": 13452.2
+      },
+      "2006": {
+        "325": 8612.6,
+        "326": 5158.7,
+        "sum": 13771.3
+      },
+      "2007": {
+        "325": 9967.1,
+        "326": 5177.5,
+        "sum": 15144.6
+      },
+      "2008": {
+        "325": 10581.7,
+        "326": 4216.2,
+        "sum": 14797.9
+      },
+      "2009": {
+        "325": 11517.9,
+        "326": 4668.8,
+        "sum": 16186.7
+      },
+      "2010": {
+        "325": 11966.3,
+        "326": 4660.1,
+        "sum": 16626.4
+      },
+      "2011": {
+        "325": 12889.9,
+        "326": 5038.1,
+        "sum": 17928.0
+      },
+      "2012": {
+        "325": 12914.8,
+        "326": 5469.0,
+        "sum": 18383.8
+      },
+      "2013": {
+        "325": 10920.2,
+        "326": 5464.1,
+        "sum": 16384.3
+      },
+      "2014": {
+        "325": 12375.9,
+        "326": 5265.9,
+        "sum": 17641.8
+      },
+      "2015": {
+        "325": 14093.2,
+        "326": 5927.4,
+        "sum": 20020.6
+      },
+      "2016": {
+        "325": 16246.2,
+        "326": 5793.8,
+        "sum": 22040.0
+      },
+      "2017": {
+        "325": 15819.4,
+        "326": 5654.3,
+        "sum": 21473.7
+      },
+      "2018": {
+        "325": 19045.6,
+        "326": 6305.6,
+        "sum": 25351.2
+      },
+      "2019": {
+        "325": 17757.2,
+        "326": 6410.0,
+        "sum": 24167.2
+      },
+      "2020": {
+        "325": 18651.9,
+        "326": 6449.8,
+        "sum": 25101.7
+      },
+      "2021": {
+        "325": 21790.8,
+        "326": 6069.1,
+        "sum": 27859.9
+      },
+      "2022": {
+        "325": 23153.3,
+        "326": 6444.5,
+        "sum": 29597.8
+      },
+      "2023": {
+        "325": 21458.2,
+        "326": 6948.2,
+        "sum": 28406.4
+      },
+      "2024": {
+        "325": 24169.2,
+        "326": 6827.8,
+        "sum": 30997.0
+      },
+      "2025": {
+        "325": null,
+        "326": null,
+        "sum": null
+      }
+    }
+  }
+}
