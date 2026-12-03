@@ -2,13 +2,13 @@
 
 **Can another region rebuild this work for itself?** The page title reads “You can rebuild this for your own region. The codes are the hard part, and they are all on this page.”
 
-Source: `_data/SOURCES.json` (the source registry) and `_data/catalog.json` (the generated inventory of build scripts), joined to five shipped page files:
+Source: `_data/SOURCES.json` (the source registry) and `_data/catalog.json` (the generated inventory of build scripts), joined to files from other pages, including
 wages (concentration reading, industry-code arithmetic), occupations (the education-boundary
 example), peers (disclosure rates), revisions (how far series move after publication) and
-laborshed (the measured gap). Registry read 2026-09-08, as of 2026-09-11. Status in the
+laborshed (the measured gap). Status in the
 data: PUBLISHED.
 
-**What a row is:** one source in the register: its endpoint, the exact filter values applied,
+**What a row is:** one source in the register: its endpoint, its selections and source notes,
 whether it needs a key, how you get it, its licence, and every page here that rests on it.
 `pages` reads the same relation the other way.
 
@@ -33,7 +33,7 @@ python derive_sources.py     # writes ../../sources/data/registry.json
 
 Run `build_catalog.py` first only if the inventory of scripts changed. It regenerates
 `_data/catalog.json` and `_data/CATALOG.md`. The derivation reads the registry, the catalog
-and the five page files above, so it needs a populated checkout, not only this folder. It does not fetch from
+and files from other pages, so it needs a populated checkout, not only this folder. It does not fetch from
 any upstream. `reference-lq-2025.json` is a retained snapshot: validation preserves it, and a
 fresh upstream acquisition is not part of this build (`_data/REBUILDING.md`).
 
@@ -55,9 +55,9 @@ reports a catalog-mtime error. That is a known exception, not a content failure.
   directory is a bulk download, and the rest is a portal query. The rule is printed in
   `meta.definition` so a reader can disagree with a label.
 - **The plain-language “what it cannot tell you” lines are hand-written editorial text.** The build fails if a source lacks one.
-- **A licence and a set of terms are different things.** Two sources state a licence that
-  conditions use: O*NET (CC BY 4.0) and IPEDS via the Urban Institute portal (ODC-By 1.0).
-  Both credits print in the page footer. Federal series state terms instead, quoted on each entry.
+- Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0.
+  The footer gives both credits and licence links. Sixteen entries record terms alone.
+  Two record both terms and a licence.
 - **The double-count arithmetic reads `wages/data/wages.json`,** not this folder’s data.
   Change wages and this page must be rebuilt.
 

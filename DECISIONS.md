@@ -336,3 +336,9 @@ The two words of the new reference link raise the hub’s total word ceiling fro
 ## 2026-12-03 — Link the text version when the entries live in a data file
 
 Readers with JavaScript off can still read entries that live in a data file. A page may link to that file as its text version. The notice must say “need JavaScript” and label the link as the text version. The check resolves the link from the page and requires a file in the repository that parses as JSON and contains at least one entry. Pages that print the figures below the notice keep the existing wording.
+
+## 2026-12-03 — Describe what the checks read
+
+Name the data files that the assertions test and the site-wide scope of each record’s filters. On Sources, distinguish licence coverage from filled registry fields and identify the geography and files behind the worked examples. The new correction summary brings Value per worker to 1,458 total words, seven above its former ceiling.
+
+The figure-and-noun check reads the no-script article text. It skips the marked correction summary because the count there refers to log entries. The consistency check verifies those entries. The revision date and the rest of the article stay in the noun check.

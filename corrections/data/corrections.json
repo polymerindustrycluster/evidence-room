@@ -1,14 +1,202 @@
 {
  "meta": {
   "status": "PUBLISHED",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 86
+  "n_entries": 92
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-03-6",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Pages in the article claim tally, *sources*",
+   "label": "",
+   "title_html": "Pages in the article claim tally, <em>sources</em>",
+   "pages": [
+    "sources"
+   ],
+   "html": "<p>The guide said its tally covered 25 pages. The tally already counted 26. The guide now reads the page count from the same tally.</p>",
+   "flags": {
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-5",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — What the claim checks read",
+   "label": "",
+   "title_html": "What the claim checks read",
+   "pages": [
+    "accountability",
+    "atlas",
+    "chain",
+    "churn",
+    "cluster-health",
+    "collaboration",
+    "cost-scissors",
+    "federal-money",
+    "freight",
+    "funding-map",
+    "index",
+    "key-figures",
+    "laborshed",
+    "location-quotient",
+    "occupations",
+    "patents",
+    "peers",
+    "programs",
+    "reach",
+    "realwage",
+    "revisions",
+    "scorecard",
+    "sources",
+    "timeline",
+    "unanswered",
+    "value-per-worker",
+    "wages"
+   ],
+   "html": "<p>The byline box said every numbered sentence was checked against its data. The checks run registered assertions against data files. They do not read the displayed figures. The story and method boxes also described the sentences themselves as the things being tested. The boxes also credited a person with every manual check. The automated checks skip claims marked for manual review, whoever reviewed them. The byline box appears on the corrections log as well as on the pages listed below.</p><p>Affected pages: <em>accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, index, key-figures, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages</em>.</p>",
+   "flags": {
+    "accountability": {},
+    "atlas": {},
+    "chain": {},
+    "churn": {},
+    "cluster-health": {},
+    "collaboration": {},
+    "cost-scissors": {},
+    "federal-money": {},
+    "freight": {},
+    "funding-map": {},
+    "index": {},
+    "key-figures": {},
+    "laborshed": {},
+    "location-quotient": {},
+    "occupations": {},
+    "patents": {},
+    "peers": {},
+    "programs": {},
+    "reach": {},
+    "realwage": {},
+    "revisions": {},
+    "scorecard": {},
+    "sources": {},
+    "timeline": {},
+    "unanswered": {},
+    "value-per-worker": {},
+    "wages": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-4",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — What the reproduction box and source register list",
+   "label": "",
+   "title_html": "What the reproduction box and source register list",
+   "pages": [
+    "accountability",
+    "atlas",
+    "chain",
+    "churn",
+    "cluster-health",
+    "collaboration",
+    "cost-scissors",
+    "federal-money",
+    "freight",
+    "funding-map",
+    "laborshed",
+    "location-quotient",
+    "occupations",
+    "patents",
+    "peers",
+    "programs",
+    "reach",
+    "realwage",
+    "revisions",
+    "scorecard",
+    "sources",
+    "timeline",
+    "value-per-worker",
+    "wages"
+   ],
+   "html": "<p>The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it. The guide counted 199 fields as exact filters. Some record limits or results. Accountability and Scorecard also called an award lookup a cross-check. Those pages use its outlay figures. On the funding map, the lookup cross-checks the signed federal notices.</p><p>Affected pages: <em>accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, value-per-worker, wages</em>.</p>",
+   "flags": {
+    "accountability": {},
+    "atlas": {},
+    "chain": {},
+    "churn": {},
+    "cluster-health": {},
+    "collaboration": {},
+    "cost-scissors": {},
+    "federal-money": {},
+    "freight": {},
+    "funding-map": {},
+    "laborshed": {},
+    "location-quotient": {},
+    "occupations": {},
+    "patents": {},
+    "peers": {},
+    "programs": {},
+    "reach": {},
+    "realwage": {},
+    "revisions": {},
+    "scorecard": {},
+    "sources": {},
+    "timeline": {},
+    "value-per-worker": {},
+    "wages": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-3",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Attribution licences and terms, *sources*",
+   "label": "",
+   "title_html": "Attribution licences and terms, <em>sources</em>",
+   "pages": [
+    "sources"
+   ],
+   "html": "<p>The guide counted two entries with attribution licences and eighteen with terms instead. It counted filled fields. Four entries use the licensed Urban Institute portal, and O*NET has its own licence. Sixteen entries record terms alone and two record both terms and a licence.</p>",
+   "flags": {
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-2",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Counties in the worked examples, *sources*",
+   "label": "",
+   "title_html": "Counties in the worked examples, <em>sources</em>",
+   "pages": [
+    "sources"
+   ],
+   "html": "<p>The guide described the twelve counties in its examples as the site’s footprint and said every federal-data page used them. Its worked examples use that footprint. Newer pages also use an eighteen-county footprint.</p>",
+   "flags": {
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-1",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Files behind the guide, *sources*",
+   "label": "",
+   "title_html": "Files behind the guide, <em>sources</em>",
+   "pages": [
+    "sources"
+   ],
+   "html": "<p>The guide called five examples its full set of page files. The build also reads other pages for its examples and claim counts. The guide gave 8 September 2026 as the retrieval date for the combined register. The register includes later inputs, so the guide has dropped that date.</p>",
+   "flags": {
+    "sources": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-02-12",
    "date": "2026-12-02",

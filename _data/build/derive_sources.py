@@ -1,7 +1,7 @@
 """Build sources/data/registry.json — the public replication guide’s own dataset.
 
 WHAT IT ADDS
-  A page-shaped rendering of _data/SOURCES.json and _data/catalog.json, plus the worked
+  A page-shaped rendering of _data/SOURCES.json and _data/catalog.json, plus files from other pages for the worked
   numbers the guide teaches from: the concentration recipe’s own reading, the three
   classifications this site has to choose a subject inside (industry, occupation,
   education) and what moving the education boundary costs, the industry-code hierarchy
@@ -17,8 +17,8 @@ WHAT IT ADDS
   verify_consistency.py, so a page generated from it stays true by construction.
 
 WHAT ONE ROW IS
-  One row of `sources` is one dataset in the registry: its endpoint, the exact filter
-  values applied to it, whether it needs a key, how you actually get it, its licence,
+  One row of `sources` is one dataset in the registry: its endpoint, its selections
+  and source notes, whether it needs a key, how you actually get it, its licence,
   and every page here that rests on it. One row of `pages` is one artifact and the
   sources it rests on, which is the same relation read the other way.
 
@@ -54,9 +54,6 @@ import masthead
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, "..", ".."))
-
-FETCHED = "2026-09-08"
-
 
 def median(values):
     """The statistic this page's second recipe is about, so it is defined once here."""
@@ -115,7 +112,7 @@ def licence_of(src):
     """The only licence this registry records is the one the SOURCE states. Nothing is
     inferred, and nothing is guessed from the agency.
 
-    TWO SOURCES STATE ONE, and the second was missed for a fortnight because this
+    TWO REGISTRY ROWS NAME ONE, and the second was missed for a fortnight because this
     function only knew how to see a Creative Commons string. O*NET is CC BY 4.0 and says
     so in prose inside its own filters. IPEDS reaches this site through the Urban
     Institute's Education Data Portal, and everything served through that portal is
@@ -898,14 +895,13 @@ def build():
         "status": "PUBLISHED",
         "source": "This page’s own dataset is _data/SOURCES.json (the source registry) and "
                   "_data/catalog.json (the generated inventory of build scripts), joined "
-                  "to five shipped page files: wages for the concentration reading and the "
+                  "to files from other pages, including wages for the concentration reading and the "
                   "industry-code arithmetic, occupations for the education-boundary "
                   "example, peers for the disclosure rates, revisions for how far these "
                   "series move after publication, and laborshed for the measured gap.",
-        "row": "One row of the register is one source: its endpoint, the exact filter "
-               "values applied to it, whether it needs a key, and every page here that "
+        "row": "One row of the register is one source: its endpoint, its selections "
+               "and source notes, whether it needs a key, and every page here that "
                "rests on it.",
-        "fetched": FETCHED,
         # Masthead date: the newest page data this build joins (masthead.EXTRA_READS), not
         # the day the registry was last regenerated.
         "as_of": masthead.newest_input(WEB, "sources", own=False)[0].isoformat(),
@@ -926,16 +922,10 @@ def build():
         "scope": "This page hands over method, not data. It does not republish any source, "
                  "and following it will not give you these numbers: it will give you the "
                  "same numbers for your own region, which is the point.",
-        "not": "A licence and a set of terms are different things and the register keeps "
-               "them apart. Two sources state a LICENCE that conditions use: O*NET is "
-               "CC BY 4.0 and IPEDS reaches this site through the Urban Institute’s "
-               "portal under ODC-By 1.0. Both require attribution, and both credits are "
-               "printed in this page’s footer with a link to the licence, because "
-               "describing a licence is not complying with one. The federal statistical "
-               "series state TERMS instead, which is public domain with a citation "
-               "request, and "
-               "those are quoted on each entry with the agency page they come from, "
-               "rather than left as an implication that no term exists.",
+        "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses "
+               "CC BY 4.0. Both licences require attribution. The footer gives both credits "
+               "and licence links. Sixteen entries record terms alone. Two record both terms "
+               "and a licence.",
         # Counted from the rows: this said "two of the fourteen" after the registry grew to 27
         # and after a third internal record (no endpoint) joined the two with no script.
         "caution": f"{SMALL[totals['n_no_endpoint']].capitalize()} of the {totals['n_sources']} "
