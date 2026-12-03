@@ -11,10 +11,10 @@
    one colour (an image or gradient under the text) is reported as unmeasured and fails.
    Until 5 October 2026 .eyebrow was exempt, the brand lime at 4.12:1 on --ink, pending
    John's call; he made it (lighten the lime on the hero only), so nothing is exempt now. */
-import {readdirSync, existsSync, readFileSync} from "fs";
+import {readdirSync, existsSync, readFileSync, realpathSync, statSync} from "fs";
 import {spawnSync} from "child_process";
-import {resolve, dirname} from "path";
-import {fileURLToPath} from "url";
+import {resolve, dirname, sep} from "path";
+import {fileURLToPath, pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -29,6 +29,23 @@ const UNCARDED = (() => {
 const names = process.argv.slice(2).length
   ? process.argv.slice(2)
   : readdirSync(`${WEB}/dist`).filter(f => f.endsWith(".html")).map(f => f.slice(0, -5));
+
+function checkTextVersion(page, href) {
+  if (!href || /^(?:[a-z][a-z\d+.-]*:|[/\\])/i.test(href))
+    throw new Error("text version needs a page-relative link");
+  const url = new URL(href, pathToFileURL(resolve(WEB, page, "index.html")));
+  const file = realpathSync(fileURLToPath(url));
+  if (!file.startsWith(realpathSync(WEB) + sep) || !statSync(file).isFile())
+    throw new Error("text version must resolve to a file in the repository");
+  const content = readFileSync(file, "utf8");
+  let data;
+  try { data = JSON.parse(content); }
+  catch { throw new Error("text version is not valid JSON"); }
+  const hasEntries = Array.isArray(data) ? data.length > 0 :
+    data && typeof data === "object" && Object.entries(data).some(([key, value]) =>
+      key !== "meta" && value !== null && typeof value === "object" && Object.keys(value).length > 0);
+  if (!hasEntries) throw new Error("text version JSON has no entries");
+}
 
 /* CONTRAST AGAINST THE PIXELS ACTUALLY BEHIND THE TEXT, added 5 October 2026. The layer
    walk below reads background colours off the text's ancestors, and a pseudo-element is
@@ -319,7 +336,10 @@ for (const name of names) {
     const r = await page.evaluate(() => {
       const box = [...document.querySelectorAll(".pv-nojs")];
       const text = box.map(e => e.innerText).join("\n");
-      return {n: box.length, shown: box.filter(e => e.getClientRects().length).length,
+      const notice = box.find(e => e.innerText.includes("need JavaScript"));
+      const link = [...(notice?.querySelectorAll("a[href]") || [])].find(a =>
+        a.checkVisibility({visibilityProperty: true, opacityProperty: true}) && /\btext version\b/i.test(a.innerText));
+      return {textLink: link?.getAttribute("href")?.trim(), n: box.length, shown: box.filter(e => e.getClientRects().length).length,
         has: ["need JavaScript; the figures below are the text version", "Revised ", "Cite as:",
               "This finding breaks if:", "Prototype:", "Internal working view:"].filter(t => text.includes(t))};
     });
@@ -344,6 +364,14 @@ for (const name of names) {
         out.push("nojs:missing visible byline, revision date or cite disclosure");
       out.push(`nojs=${content.items.length} ${name === "index" ? "hub entries" : "rows"}, AI disclosure and cite`);
     } else {
+      if (owed && r.textLink !== undefined && !r.has.some(t => t.startsWith("need JavaScript"))) {
+        r.has.push("need JavaScript");
+        try {
+          checkTextVersion(name, r.textLink);
+        } catch (e) {
+          out.push(`nojs:text version link "${r.textLink}": ${e.code === "ENOENT" ? "file not found" : e.message}`);
+        }
+      }
       if (owed && (r.n !== 2 || r.shown !== 2)) out.push(`nojs:${r.shown} of ${r.n} text-version block(s) shown with scripting off, not 2 of 2`);
       else if (owed && !want.every(t => r.has.some(h => h.startsWith(t))))
         out.push(`nojs:text version lacks ${want.filter(t => !r.has.some(h => h.startsWith(t))).join(", ")}`);

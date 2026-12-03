@@ -1,0 +1,33 @@
+{
+ "data": "questions.json",
+ "claims": [
+  {
+   "id": "old-form-narrow",
+   "text": "US old-form FY2024 · narrow screen, 16 decision rows.",
+   "source": "Permanent labor certification disclosures, FY2024 old form",
+   "assert": "one(f for q in D['questions'] for f in q.get('figures', []) if f['claim'] == 'old-form-narrow') == {\"claim\":\"old-form-narrow\",\"value\":16,\"unit\":\"decision rows\",\"scope\":\"US old-form FY2024 · narrow screen\"}",
+   "falsified_if": "The pinned release yields a different number of decision rows under this screen or the printed unit or scope changes."
+  },
+  {
+   "id": "old-form-wide",
+   "text": "US old-form FY2024 · wide screen, 28 decision rows.",
+   "source": "Permanent labor certification disclosures, FY2024 old form",
+   "assert": "one(f for q in D['questions'] for f in q.get('figures', []) if f['claim'] == 'old-form-wide') == {\"claim\":\"old-form-wide\",\"value\":28,\"unit\":\"decision rows\",\"scope\":\"US old-form FY2024 · wide screen\"}",
+   "falsified_if": "The pinned release yields a different number of decision rows under this screen or the printed unit or scope changes."
+  },
+  {
+   "id": "award-narrow",
+   "text": "Ohio all phases 2020–2023 · narrow screen, 12.5 award rows per year.",
+   "source": "Small business research awards, 2020–2023",
+   "assert": "one(f for q in D['questions'] for f in q.get('figures', []) if f['claim'] == 'award-narrow') == {\"claim\":\"award-narrow\",\"value\":12.5,\"unit\":\"award rows per year\",\"scope\":\"Ohio all phases 2020–2023 · narrow screen\"}",
+   "falsified_if": "The pinned release yields a different number of award rows per year under this screen or the printed unit or scope changes."
+  },
+  {
+   "id": "award-wide",
+   "text": "Ohio all phases 2020–2023 · wide screen, 40.25 award rows per year.",
+   "source": "Small business research awards, 2020–2023",
+   "assert": "one(f for q in D['questions'] for f in q.get('figures', []) if f['claim'] == 'award-wide') == {\"claim\":\"award-wide\",\"value\":40.25,\"unit\":\"award rows per year\",\"scope\":\"Ohio all phases 2020–2023 · wide screen\"}",
+   "falsified_if": "The pinned release yields a different number of award rows per year under this screen or the printed unit or scope changes."
+  }
+ ]
+}

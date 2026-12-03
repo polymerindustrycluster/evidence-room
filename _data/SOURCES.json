@@ -47,6 +47,103 @@
    "key_required": false,
    "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html"
   },
+  "commuting_flows": {
+   "name": "County-to-county Commuting Flows",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/topics/employment/commuting/guidance/flows.html",
+   "filters": {
+    "scope": "2016–2020, Table 2, Summit County workplaces",
+    "reproducibility": "Select Summit County as workplace and compare same-county residents with all workers there."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "county_adjacency": {
+   "name": "County Adjacency File",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
+   "filters": {
+    "scope": "Regional plant counties and their neighbors in any state",
+    "reproducibility": "The file identifies adjoining counties across state lines. Matching plants to classrooms would require both sets of locations."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "asm": {
+   "name": "Annual Survey of Manufactures",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/programs-surveys/asm.html",
+   "filters": {
+    "scope": "Ohio plastics and rubber manufacturing capital expenditures",
+    "reproducibility": "Check whether the Ohio spending tables identify individual plants or counties."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "patent_support": {
+   "name": "Patent government-interest statements",
+   "agency": "US Patent and Trademark Office",
+   "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview-data",
+   "filters": {
+    "scope": "Government support statements and award identifiers",
+    "reproducibility": "Compare the government-interest statement on a granted patent with the award numbers extracted from it."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "bds": {
+   "name": "Business Dynamics Statistics",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/programs-surveys/bds/data.html",
+   "filters": {
+    "scope": "State, county and metro manufacturing entries and exits, 1978–2023 release",
+    "reproducibility": "Check which industries the entry and exit tables distinguish at each geographic level."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "cip_soc": {
+   "name": "Program-to-occupation crosswalk",
+   "agency": "National Center for Education Statistics",
+   "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56",
+   "filters": {
+    "scope": "Polymer technician programs and related occupations",
+    "reproducibility": "Follow the occupations linked to a program and check whether the crosswalk allocates openings among programs."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "techcred": {
+   "name": "TechCred round announcements",
+   "agency": "State of Ohio",
+   "url": "https://development.ohio.gov/business/workforce-development/tech-cred/apply",
+   "filters": {
+    "scope": "Ohio employer funding approvals, 2020–2025 rounds",
+    "reproducibility": "Distinguish approval for funding from reimbursement for a credential a worker earned."
+   },
+   "script": null,
+   "key_required": false
+  },
+  "perm": {
+   "name": "Permanent labor certification disclosures",
+   "agency": "US Department of Labor",
+   "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+   "filters": {
+    "scope": "FY2024 old-form decisions nationwide, worker major and degree screens. FY2025 and FY2026 new-form layouts."
+   },
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false
+  },
+  "sbir": {
+   "name": "Small business research awards",
+   "agency": "US Small Business Administration",
+   "url": "https://www.sbir.gov/data-resources",
+   "filters": {
+    "scope": "2020–2023, Ohio award addresses, both programs and all phases, title and abstract screens"
+   },
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false
+  },
   "freight_faf": {
    "name": "Freight Analysis Framework",
    "agency": "Bureau of Transportation Statistics and Federal Highway Administration",
@@ -191,7 +288,7 @@
    "docs": "https://www.bls.gov/oes/tables.htm",
    "filters": {
     "sheet": "MSA_M2024_dl",
-    "geography": "metropolitan area, carrying the same non-nesting caveat as BEA RPP",
+    "geography": "Metro areas can cross county boundaries used for local comparisons.",
     "note": "One year only. This is a level, not a trend; the wage trend on the talent page comes from QWI instead.",
     "user_agent": "www.bls.gov returns 403 to a scripted request with no User-Agent and to one impersonating a browser, and 200 to one naming a contact address. contact.py holds the single address this repository sends. data.bls.gov, which the QCEW (the Quarterly Census of Employment and Wages) pulls use, serves any of them."
    },
@@ -620,6 +717,30 @@
   }
  },
  "by_artifact": {
+  "unanswered": [
+   "asm",
+   "bds",
+   "cbp",
+   "cip_soc",
+   "commuting_flows",
+   "county_adjacency",
+   "economic_census_manufacturing",
+   "freight_cfs",
+   "freight_faf",
+   "ipeds",
+   "ipeds_directory",
+   "lodes",
+   "nem",
+   "nsf_awards",
+   "odjfs",
+   "oews",
+   "patent_support",
+   "perm",
+   "qwi",
+   "sbir",
+   "techcred",
+   "uspto"
+  ],
   "value-per-worker": [
    "economic_census_manufacturing"
   ],

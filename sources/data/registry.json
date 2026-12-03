@@ -9,7 +9,7 @@
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "A licence and a set of terms are different things and the register keeps them apart. Two sources state a LICENCE that conditions use: O*NET is CC BY 4.0 and IPEDS reaches this site through the Urban Institute\u2019s portal under ODC-By 1.0. Both require attribution, and both credits are printed in this page\u2019s footer with a link to the licence, because describing a licence is not complying with one. The federal statistical series state TERMS instead, which is public domain with a citation request, and those are quoted on each entry with the agency page they come from, rather than left as an implication that no term exists.",
-  "caution": "Six of the 35 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "caution": "Six of the 44 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
   {
@@ -201,9 +201,10 @@
     "accountability",
     "cluster-health",
     "occupations",
-    "scorecard"
+    "scorecard",
+    "unanswered"
    ],
-   "n_pages": 4
+   "n_pages": 5
   },
   {
    "key": "usaspending",
@@ -397,6 +398,96 @@
    "n_pages": 3
   },
   {
+   "key": "nsf_awards",
+   "name": "NSF Awards API",
+   "short": "NSF award record",
+   "agency": "National Science Foundation",
+   "url": "https://api.nsf.gov/services/v1/awards.json",
+   "docs": "https://www.research.gov/common/webapi/awardapisearch-v1.htm",
+   "script": "_data/build/fetch_collab.py, fetch_research_awards.py, fetch_federal_research.py",
+   "key_required": false,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "The National Science Foundation\u2019s own record of what it awarded, to whom, and when.",
+   "good": "Establishing that a specific federal award exists, its size and its dates, from the awarding agency rather than from a press release.",
+   "cannot": "The PRIME RECIPIENT is not the lead institution of the work, and reading it as such is the single error this project has made most often. Collaborative work is frequently issued as separate awards to each institution, so one award naming one university is not evidence that the other was uninvolved.",
+   "filters": [
+    [
+     "scope",
+     "Collaboration analyses: every award to the two selected universities since 2012-01-01. The federal-money exclusion note instead retrieves two named awards by exact identifier, as described separately below."
+    ],
+    [
+     "joint detection",
+     "two ways: one award naming investigators at both institutions by email domain, and NSF\u2019s \u2018Collaborative Research\u2019 mechanism, which issues a separate award per institution under an identical title"
+    ],
+    [
+     "note",
+     "Only awards NSF itself labels \u2018Collaborative Research\u2019 are counted as joint. Matching on shared title alone booked \u2018Graduate Research Fellowship Program\u2019: an institutional block grant every university receives separately, as a $1.1M joint project. A pair whose two awards name the same principal investigator is one researcher moving between the universities, not a joint project, and is not counted (corrected 2026-09-29)."
+    ],
+    [
+     "federal_money",
+     "Exact award IDs 2532460 and 2330145, fetched from https://api.nsf.gov/services/v1/awards/{id}.json by fetch_federal_research.py. Preserve estimated award amount and obligated amount as different fields; these research awards illustrate exclusions from the prime-contract North American Industry Classification System (NAICS) scope, not additions to its totals."
+    ]
+   ],
+   "pages": [
+    "collaboration",
+    "federal-money",
+    "unanswered"
+   ],
+   "n_pages": 3
+  },
+  {
+   "key": "odjfs",
+   "name": "Ohio LMI long-term employment projections, 2022\u20132032",
+   "short": "Ohio LMI projections",
+   "agency": "Ohio Department of Job and Family Services, Bureau of Labor Market Information",
+   "url": "https://ohiolmi.com/_docs/PROJ/",
+   "docs": "https://ohiolmi.com/Home/Projections/ProjectionsHome",
+   "script": "_data/build/fetch_odjfs_projections.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Ohio\u2019s own long-term employment projections, published as spreadsheets by region and by occupation rather than through any API.",
+   "good": "A state agency\u2019s view of where an industry and its occupations are headed inside Ohio, at a geography federal files do not offer.",
+   "cannot": "A projection is a modelled path with no confidence band, and it historically under-calls turning points. Two of this site\u2019s three register codes are published only inside wider bundles, so the register cannot be rebuilt from it.",
+   "filters": [
+    [
+     "geography",
+     "JobsOhio Northeast (18 counties, superset of PIC-12) and the four MSAs; Ashtabula and Wayne appear only in region and state figures"
+    ],
+    [
+     "row",
+     "one industry or one SOC (the Standard Occupational Classification, the federal job-title code) occupation \u00d7 geography: 2022 base, 2032 projected, change, percent, annual openings split, median wage"
+    ],
+    [
+     "projection_not_forecast",
+     "a modelled path with no confidence band; historically under-calls turning points"
+    ],
+    [
+     "register_cannot_be_rebuilt",
+     "3252 is published only inside bundle 3250A1 and 3255 only inside 3250A2; only 326/3261/3262 are clean"
+    ],
+    [
+     "access",
+     "ohiolmi.com returns 403 to a scripted request, browser User-Agent or not, so this one is a manual download: open the directory in a browser and save the spreadsheet. Verified 2026-08-29."
+    ]
+   ],
+   "pages": [
+    "cluster-health",
+    "occupations",
+    "unanswered"
+   ],
+   "n_pages": 3
+  },
+  {
    "key": "ohio_hub_grant_agreement",
    "name": "Executed Ohio Innovation Hub grant agreement, SBIG20251005",
    "short": "Ohio hub grant agreement",
@@ -483,6 +574,212 @@
    "n_pages": 3
   },
   {
+   "key": "cbp",
+   "name": "Census County Business Patterns",
+   "short": "Census business patterns",
+   "agency": "US Census Bureau",
+   "url": "https://api.census.gov/data/{year}/cbp",
+   "docs": "https://www.census.gov/data/developers/data-sets/cbp-nonemp-zbp/cbp-api.html",
+   "script": "_data/build/repair_chain.py",
+   "key_required": true,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "A yearly Census count of business ESTABLISHMENTS, meaning physical sites. A firm with three plants appears three times.",
+   "good": "Comparing chemical manufacturing and plastics/rubber establishments and their disclosed employment across counties using the same industry codes.",
+   "cannot": "It cannot tell you what a site actually makes beyond its industry code, it suppresses any cell small enough to identify an employer, and it counts a different thing from PIC\u2019s own register: Census counts sites, PIC classifies company records. Dividing those records by establishments does not measure how completely PIC has identified a county\u2019s businesses.",
+   "filters": [
+    [
+     "NAICS",
+     "325 and 326"
+    ],
+    [
+     "unit",
+     "ESTABLISHMENTS: one physical site, not one company. A firm with three plants is three establishments."
+    ],
+    [
+     "note",
+     "The page compares chemical manufacturing (325) and plastics/rubber products (326). These broad groups are not the narrower PIC industry register. Census establishments and PIC company records are different units; their quotient is not a coverage rate."
+    ],
+    [
+     "geography",
+     "The company-register 14-county boundary: 39007 Ashtabula, 39029 Columbiana, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39157 Tuscarawas, 39169 Wayne. This is PIC-12+2: PIC-12 plus Columbiana and Tuscarawas. NEO-14, the vault\u2019s fourteen-county set in footprints.py, is a different list."
+    ],
+    [
+     "query",
+     "County Business Patterns (CBP), 2023; get NAME,ESTAB,EMP (area name, establishments, employees); for county:*; in state:39; NAICS2017=325 and NAICS2017=326 in separate requests, then select the fourteen county FIPS. Both responses were acquired on 2026-09-11 and retained with SHA256 receipts."
+    ],
+    [
+     "rebuild",
+     "repair_chain.py reads the two cached raw responses without a network call. fetch_cbp.py is a separate size-class investigation using PIC-12 and narrower industry codes; it does not produce this page\u2019s Census comparison."
+    ]
+   ],
+   "pages": [
+    "chain",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "economic_census_manufacturing",
+   "name": "Economic Census manufacturing tables",
+   "short": "Economic Census manufacturing tables",
+   "agency": "US Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
+   "docs": null,
+   "script": "_data/build/fetch_value_added.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "US federal statistical data. Credit the US Census Bureau.",
+   "is": "A census of manufacturers.",
+   "good": "Comparing state value added per production-worker hour at the same industry mix.",
+   "cannot": "County tables lack the detailed industries this comparison needs.",
+   "filters": [
+    [
+     "2017 archive",
+     "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector31/EC1731BASIC.zip"
+    ],
+    [
+     "industries",
+     "NAICS 326, 3261, 3262 and their sixteen six-digit descendants"
+    ],
+    [
+     "geography",
+     "US and states, including Ohio (39); county rows (GEOTYPE 03) counted to check they stop at three digits"
+    ],
+    [
+     "measures",
+     "VALADD, EMP and HOURS and their disclosure flags"
+    ]
+   ],
+   "pages": [
+    "unanswered",
+    "value-per-worker"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "freight_cfs",
+   "name": "Commodity Flow Survey",
+   "short": "Commodity Flow Survey",
+   "agency": "US Census Bureau and Bureau of Transportation Statistics",
+   "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
+   "docs": null,
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html",
+   "is": "A survey of US shippers.",
+   "good": "Values, weights and published sampling errors.",
+   "cannot": "Misses direct deliveries from abroad.",
+   "filters": [
+    [
+     "table",
+     "CF2200A17, 2022, commodity 24, mode 00, E330000US3918400000"
+    ],
+    [
+     "geography",
+     "https://www2.census.gov/programs-surveys/cfs/technical-documentation/geographies/list2022.xlsx"
+    ]
+   ],
+   "pages": [
+    "freight",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "freight_faf",
+   "name": "Freight Analysis Framework",
+   "short": "Freight Analysis Framework",
+   "agency": "Bureau of Transportation Statistics and Federal Highway Administration",
+   "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
+   "docs": null,
+   "script": "_data/build/fetch_freight.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "The federal dataset catalog lists US government works terms: https://catalog.data.gov/dataset/freight-analysis-framework",
+   "is": "A national freight model built on the survey.",
+   "good": "Comparing boundary crossings with true shipment ends.",
+   "cannot": "No published local sampling errors.",
+   "filters": [
+    [
+     "release",
+     "6.0, 2022, commodity group 24, zone 392, all modes"
+    ],
+    [
+     "partners",
+     "Domestic only, ranked by value"
+    ],
+    [
+     "geography",
+     "https://faf.ornl.gov/faf6/data/FAF6%20Zone%20ID%20with%202022%20CFS%20Area%20Code.xlsx"
+    ]
+   ],
+   "pages": [
+    "freight",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "ipeds_directory",
+   "name": "IPEDS institutional directory (coordinates and identity)",
+   "short": "IPEDS institution directory",
+   "agency": "National Center for Education Statistics, via the Urban Institute Education Data API",
+   "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/{year}/",
+   "docs": "https://educationdata.urban.org/documentation/colleges.html",
+   "script": "derive_atlas.py",
+   "key_required": false,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "The federal directory of institutions: who they are, and since 2009 where they are.",
+   "good": "Placing a college on a map and confirming its identity across years.",
+   "cannot": "The coordinate fields begin in 2009, so anything that stopped filing before then has no location and is placed by hand at its city centre. More importantly: a directory year omits institutions that were already gone, and absence from it is not evidence of closure. Several institutions missing from a recent year are open and teaching.",
+   "filters": [
+    [
+     "lookup",
+     "per-unitid, year 2023 with fallback to the institution\u2019s last active year"
+    ],
+    [
+     "trap",
+     "A directory year can omit an institution that stopped reporting under that identifier; absence is not proof of closure. Coordinate fields begin in 2009. Seven records without usable coordinates were placed at documented city centroids, with per-record provenance."
+    ],
+    [
+     "projection",
+     "points and basemap pre-projected at build time into the us-atlas AlbersUSA frame (975x610, scale 1300, translate 487.5/305): NOT d3 defaults"
+    ],
+    [
+     "identity",
+     "Totals count federal institution identifiers, which can change through reorganizations or recoding. Reporting in 2023 is a dated completion measure, not a current catalogue of teaching."
+    ]
+   ],
+   "pages": [
+    "atlas",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
    "key": "ipeds_programs_census",
    "name": "IPEDS completions by 6-digit CIP, held polymer-program census, 1991-2023",
    "short": "IPEDS polymer completions",
@@ -545,90 +842,132 @@
    "n_pages": 2
   },
   {
-   "key": "nsf_awards",
-   "name": "NSF Awards API",
-   "short": "NSF award record",
-   "agency": "National Science Foundation",
-   "url": "https://api.nsf.gov/services/v1/awards.json",
-   "docs": "https://www.research.gov/common/webapi/awardapisearch-v1.htm",
-   "script": "_data/build/fetch_collab.py, fetch_research_awards.py, fetch_federal_research.py",
-   "key_required": false,
-   "route": "api",
-   "route_label": "API request",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": null,
-   "is": "The National Science Foundation\u2019s own record of what it awarded, to whom, and when.",
-   "good": "Establishing that a specific federal award exists, its size and its dates, from the awarding agency rather than from a press release.",
-   "cannot": "The PRIME RECIPIENT is not the lead institution of the work, and reading it as such is the single error this project has made most often. Collaborative work is frequently issued as separate awards to each institution, so one award naming one university is not evidence that the other was uninvolved.",
-   "filters": [
-    [
-     "scope",
-     "Collaboration analyses: every award to the two selected universities since 2012-01-01. The federal-money exclusion note instead retrieves two named awards by exact identifier, as described separately below."
-    ],
-    [
-     "joint detection",
-     "two ways: one award naming investigators at both institutions by email domain, and NSF\u2019s \u2018Collaborative Research\u2019 mechanism, which issues a separate award per institution under an identical title"
-    ],
-    [
-     "note",
-     "Only awards NSF itself labels \u2018Collaborative Research\u2019 are counted as joint. Matching on shared title alone booked \u2018Graduate Research Fellowship Program\u2019: an institutional block grant every university receives separately, as a $1.1M joint project. A pair whose two awards name the same principal investigator is one researcher moving between the universities, not a joint project, and is not counted (corrected 2026-09-29)."
-    ],
-    [
-     "federal_money",
-     "Exact award IDs 2532460 and 2330145, fetched from https://api.nsf.gov/services/v1/awards/{id}.json by fetch_federal_research.py. Preserve estimated award amount and obligated amount as different fields; these research awards illustrate exclusions from the prime-contract North American Industry Classification System (NAICS) scope, not additions to its totals."
-    ]
-   ],
-   "pages": [
-    "collaboration",
-    "federal-money"
-   ],
-   "n_pages": 2
-  },
-  {
-   "key": "odjfs",
-   "name": "Ohio LMI long-term employment projections, 2022\u20132032",
-   "short": "Ohio LMI projections",
-   "agency": "Ohio Department of Job and Family Services, Bureau of Labor Market Information",
-   "url": "https://ohiolmi.com/_docs/PROJ/",
-   "docs": "https://ohiolmi.com/Home/Projections/ProjectionsHome",
-   "script": "_data/build/fetch_odjfs_projections.py",
+   "key": "lodes",
+   "name": "LEHD Origin-Destination Employment Statistics, LODES8",
+   "short": "LEHD LODES8 origin-destination",
+   "agency": "US Census Bureau / LEHD",
+   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/od/{st}_od_{main|aux}_JT00_{year}.csv.gz",
+   "docs": "https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.4.pdf",
+   "script": "_data/build/fetch_lodes.py, fetch_lodes_resident.py, fetch_lodes_peers.py",
    "key_required": false,
    "route": "bulk",
    "route_label": "bulk file download",
    "licence": null,
    "licence_url": null,
    "attribution": null,
-   "terms": null,
-   "is": "Ohio\u2019s own long-term employment projections, published as spreadsheets by region and by occupation rather than through any API.",
-   "good": "A state agency\u2019s view of where an industry and its occupations are headed inside Ohio, at a geography federal files do not offer.",
-   "cannot": "A projection is a modelled path with no confidence band, and it historically under-calls turning points. Two of this site\u2019s three register codes are published only inside wider bundles, so the register cannot be rebuilt from it.",
+   "terms": "Public domain. The Census Bureau asks to be cited as the source of the original data: https://www.census.gov/about/policies/citation.html",
+   "is": "A count of JOBS, each one linking the census block where the job is to the block where its holder\u2019s address is on file. LODES8 is the current vintage and JT00 is the segment meaning all jobs in all sectors.",
+   "good": "Where the people who work in a place live, and the reciprocal: where the people who live in a place work.",
+   "cannot": "It is not a commute. Nothing in it counts a trip, and the home end is a residence on file rather than evidence that anyone travelled. Its three broad industry groups cannot isolate polymer industries. The page uses all-job totals for the whole economy.",
    "filters": [
     [
+     "segment",
+     "JT00 all jobs, using S000 all-industry totals. LODES origin-destination has three broad industry groups, but cannot isolate polymer industries."
+    ],
+    [
+     "files",
+     "main (both ends in state) plus aux (work in state, home out of state). Omitting aux makes the region look artificially self-contained."
+    ],
+    [
+     "years",
+     "2022, with 2019 as a pre-pandemic baseline"
+    ],
+    [
      "geography",
-     "JobsOhio Northeast (18 counties, superset of PIC-12) and the four MSAs; Ashtabula and Wayne appear only in region and state figures"
+     "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal; peer comparison reads twelve states\u2019 main files"
     ],
     [
-     "row",
-     "one industry or one SOC (the Standard Occupational Classification, the federal job-title code) occupation \u00d7 geography: 2022 base, 2032 projected, change, percent, annual openings split, median wage"
-    ],
-    [
-     "projection_not_forecast",
-     "a modelled path with no confidence band; historically under-calls turning points"
-    ],
-    [
-     "register_cannot_be_rebuilt",
-     "3252 is published only inside bundle 3250A1 and 3255 only inside 3250A2; only 326/3261/3262 are clean"
-    ],
-    [
-     "access",
-     "ohiolmi.com returns 403 to a scripted request, browser User-Agent or not, so this one is a manual download: open the directory in a browser and save the spreadsheet. Verified 2026-08-29."
+     "note",
+     "Both ends are addresses on file. The home end is a residence record, not evidence anyone travelled."
     ]
    ],
    "pages": [
-    "cluster-health",
-    "occupations"
+    "laborshed",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "nem",
+   "name": "BLS Employment Projections, National Employment Matrix, industry to occupation",
+   "short": "BLS National Employment Matrix",
+   "agency": "Bureau of Labor Statistics",
+   "url": "https://data.bls.gov/projections/nationalMatrix?queryParams=326000&ioType=i",
+   "docs": "https://www.bls.gov/emp/tables.htm",
+   "script": "_data/build/fetch_occmix.py",
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Public domain. BLS asks to be cited as the source: https://www.bls.gov/bls/linksite.htm",
+   "is": "The projection of which occupations an industry is made of, published as an industry-by-occupation matrix with a base year and a projected year.",
+   "good": "Saying what mix of jobs an industry runs on, and how that mix is expected to change over ten years.",
+   "cannot": "It is national only. No state or metro cut exists, so any regional headcount built from it is a synthetic estimate resting on an assumption that has to be stated in the same sentence as the number.",
+   "filters": [
+    [
+     "industry",
+     "326000 plastics and rubber products manufacturing (325000, 326100, 326200 also fetched)"
+    ],
+    [
+     "base",
+     "2024, projected 2034"
+    ],
+    [
+     "rows",
+     "Line Item detailed occupations only; Summary rows excluded"
+    ],
+    [
+     "geography",
+     "NATIONAL ONLY: no state or metro cut exists; any regional count built from it is a synthetic estimate under a stated assumption, and the sentence says so"
+    ]
+   ],
+   "pages": [
+    "occupations",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "oews",
+   "name": "BLS Occupational Employment and Wage Statistics, metropolitan file",
+   "short": "OEWS metro wages",
+   "agency": "Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/oes/special-requests/oesm24ma.zip",
+   "docs": "https://www.bls.gov/oes/tables.htm",
+   "script": "_data/build/fetch_oews.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Public domain. BLS asks to be cited as the source: https://www.bls.gov/bls/linksite.htm",
+   "is": "A survey of employers about which occupations they employ and what they pay, published as one snapshot a year for metropolitan areas.",
+   "good": "What a named occupation pays where the work is, against the same occupation nationally.",
+   "cannot": "One vintage is a level and never a trend: methods and area definitions change between years. Its top code is a ceiling rather than a value, and a starred or hashed cell is unknown, never zero.",
+   "filters": [
+    [
+     "sheet",
+     "MSA_M2024_dl"
+    ],
+    [
+     "geography",
+     "Metro areas can cross county boundaries used for local comparisons."
+    ],
+    [
+     "note",
+     "One year only. This is a level, not a trend; the wage trend on the talent page comes from QWI instead."
+    ],
+    [
+     "user_agent",
+     "www.bls.gov returns 403 to a scripted request with no User-Agent and to one impersonating a browser, and 200 to one naming a contact address. contact.py holds the single address this repository sends. data.bls.gov, which the QCEW (the Quarterly Census of Employment and Wages) pulls use, serves any of them."
+    ]
+   ],
+   "pages": [
+    "occupations",
+    "unanswered"
    ],
    "n_pages": 2
   },
@@ -729,6 +1068,180 @@
    "n_pages": 2
   },
   {
+   "key": "qwi",
+   "name": "Census Quarterly Workforce Indicators, not seasonally adjusted",
+   "short": "Census QWI workforce indicators",
+   "agency": "US Census Bureau / LEHD",
+   "url": "https://api.census.gov/data/timeseries/qwi/sa",
+   "docs": "https://www.census.gov/data/developers/data-sets/qwi.html",
+   "script": "_data/build/fetch_footprint.py, fetch_qwi_demand.py, fetch_qwi_bench.py",
+   "key_required": true,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Public domain. The Census Bureau asks to be cited as the source of the original data: https://www.census.gov/about/policies/citation.html",
+   "is": "A quarterly panel built from the same state employment records, following jobs rather than counting them once: hires, separations and the earnings of jobs that persist from one quarter to the next.",
+   "good": "How much hiring and separating sits behind a flat job count, and what a stable job pays.",
+   "cannot": "It restates its own history when the programme re-benchmarks, so a figure pulled today is not necessarily the figure published last year, and no archive of past vintages is fetched anywhere in this build. EarnBeg counts only workers who were already at the same employer the quarter before.",
+   "filters": [
+    [
+     "variables",
+     "Emp, HirA, Sep, EarnBeg"
+    ],
+    [
+     "industry",
+     "326 (plastics and rubber products manufacturing); 00 (all industries) as the benchmark on the talent demand chart"
+    ],
+    [
+     "geography",
+     "state 39, the twelve PIC-12 counties; and states 39, 17, 48, 06, 42, 18 and 26 published whole, for the churn page\u2019s peer comparison"
+    ],
+    [
+     "agegrp",
+     "A00 (all ages) and A01 to A08, on the twelve PIC-12 counties, for the churn page\u2019s age structure. agegrp is a PREDICATE: asking for it in `get=` returns HTTP 204 with an empty body"
+    ],
+    [
+     "seasonadj",
+     "U (unadjusted), which is the API default and what every pull here uses. The `sa` in the path is the SEX-BY-AGE table, NOT seasonal adjustment; this registry called the series \u201cseasonally adjusted\u201d until 2026-09-01, when `seasonadj=U` was requested explicitly and returned identical values"
+    ],
+    [
+     "note",
+     "EarnBeg is average monthly earnings of employees who also worked for the same employer in the prior quarter: stable jobs rather than new hires."
+    ],
+    [
+     "caution",
+     "NOT keyless. A request without `key=` answers HTTP 200 with a web page titled \u201cMissing Key\u201d. HTTP 204 with an empty body is a real answer meaning no records, and is never a zero: Michigan returns 204 for every quarter from 2022Q1 at every industry."
+    ]
+   ],
+   "pages": [
+    "churn",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "uspto",
+   "name": "USPTO Open Data Portal, patent applications search",
+   "short": "USPTO patent applications",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://api.uspto.gov/api/v1/patent/applications/search",
+   "docs": "https://data.uspto.gov/apis/getting-started",
+   "script": "_data/build/fetch_patents.py",
+   "key_required": true,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Public domain United States government work.",
+   "is": "The Patent Office\u2019s live record of patent applications, searchable by classification code and by the addresses on the filing, roughly eighteen months after each application is filed.",
+   "good": "Whether a place still files inventions in a field: applications by filing year, cut by CPC class and by inventor or applicant address.",
+   "cannot": "It cannot see an application younger than the publication lag, so the newest years always look like a collapse and never are. An address is where the mail goes, not where the laboratory is: one Akron-assigned tire application carries a Luxembourg inventor, and the inventor and applicant bases differ by more than a factor of two. And an application is a filing, not a grant.",
+   "filters": [
+    [
+     "method",
+     "POST with a JSON body carrying q and pagination; the count field of the reply is the figure, and no rows are read for a count."
+    ],
+    [
+     "cpc",
+     "applicationMetaData.cpcClassificationBag:C08*, organic macromolecular compounds. One defensible definition of polymer, and a choice."
+    ],
+    [
+     "basis",
+     "inventor correspondence address (applicationMetaData.inventorBag.correspondenceAddressBag): geographicRegionCode for the state, countryCode for the nation, cityName for a city; swap inventorBag for applicantBag for the ownership basis, which gives 3,948 all-time against the inventor basis\u2019s 8,854. The year filter is applicationMetaData.filingDate:[YYYY-01-01 TO YYYY-12-31], and the all-technology series is the same query with the CPC clause removed."
+    ],
+    [
+     "lag",
+     "an application publishes about eighteen months after filing, so the newest filing years are undercounted by construction and always look like a collapse. Years after 2023 are flagged incomplete rather than dropped."
+    ],
+    [
+     "zero",
+     "a genuine zero arrives as HTTP 404 whose body reads No matching records. The fetch accepts that as 0 only when the body says so; any other 404 fails loudly, because a failed request silently becoming a zero is the suppression trap one endpoint over."
+    ],
+    [
+     "dead_routes",
+     "PatentsView (search.patentsview.org) shut down 2026-03-20, and Patent Public Search answered every query with a 500 when tried on 2026-08-30. Both were candidate routes; neither is callable."
+    ],
+    [
+     "worldwide_trap",
+     "a count with NO country filter is worldwide filings at the USPTO and reads flat across a window in which American polymer filings fell 22 percent, because foreign-origin filings filled the hole. The first version of the patents page made exactly this error and a replication reviewer caught it before publication: filter countryCode or say you did not."
+    ]
+   ],
+   "pages": [
+    "patents",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
+   "key": "asm",
+   "name": "Annual Survey of Manufactures",
+   "short": "Annual Survey of Manufactures",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/programs-surveys/asm.html",
+   "docs": null,
+   "script": null,
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Survey of manufacturing plants.",
+   "good": "State spending by industry.",
+   "cannot": "Cannot link spending to local changes in plant size.",
+   "filters": [
+    [
+     "scope",
+     "Ohio plastics and rubber manufacturing capital expenditures"
+    ],
+    [
+     "reproducibility",
+     "Check whether the Ohio spending tables identify individual plants or counties."
+    ]
+   ],
+   "pages": [
+    "unanswered"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "bds",
+   "name": "Business Dynamics Statistics",
+   "short": "Business Dynamics Statistics",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/programs-surveys/bds/data.html",
+   "docs": null,
+   "script": null,
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Establishment openings and closures.",
+   "good": "Following entry by sector.",
+   "cannot": "Local rows combine manufacturing industries.",
+   "filters": [
+    [
+     "scope",
+     "State, county and metro manufacturing entries and exits, 1978\u20132023 release"
+    ],
+    [
+     "reproducibility",
+     "Check which industries the entry and exit tables distinguish at each geographic level."
+    ]
+   ],
+   "pages": [
+    "unanswered"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "bea_rpp",
    "name": "BEA Regional Price Parities, metropolitan archive (MARPP)",
    "short": "BEA regional price parities",
@@ -786,92 +1299,101 @@
    "n_pages": 1
   },
   {
-   "key": "cbp",
-   "name": "Census County Business Patterns",
-   "short": "Census business patterns",
-   "agency": "US Census Bureau",
-   "url": "https://api.census.gov/data/{year}/cbp",
-   "docs": "https://www.census.gov/data/developers/data-sets/cbp-nonemp-zbp/cbp-api.html",
-   "script": "_data/build/repair_chain.py",
-   "key_required": true,
-   "route": "api",
-   "route_label": "API request",
+   "key": "cip_soc",
+   "name": "Program-to-occupation crosswalk",
+   "short": "Program-to-occupation crosswalk",
+   "agency": "National Center for Education Statistics",
+   "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56",
+   "docs": null,
+   "script": null,
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
    "licence": null,
    "licence_url": null,
    "attribution": null,
    "terms": null,
-   "is": "A yearly Census count of business ESTABLISHMENTS, meaning physical sites. A firm with three plants appears three times.",
-   "good": "Comparing chemical manufacturing and plastics/rubber establishments and their disclosed employment across counties using the same industry codes.",
-   "cannot": "It cannot tell you what a site actually makes beyond its industry code, it suppresses any cell small enough to identify an employer, and it counts a different thing from PIC\u2019s own register: Census counts sites, PIC classifies company records. Dividing those records by establishments does not measure how completely PIC has identified a county\u2019s businesses.",
+   "is": "Links between fields of study and occupations.",
+   "good": "Finding occupations related to a program.",
+   "cannot": "Does not apportion openings among programs.",
    "filters": [
     [
-     "NAICS",
-     "325 and 326"
+     "scope",
+     "Polymer technician programs and related occupations"
     ],
     [
-     "unit",
-     "ESTABLISHMENTS: one physical site, not one company. A firm with three plants is three establishments."
-    ],
-    [
-     "note",
-     "The page compares chemical manufacturing (325) and plastics/rubber products (326). These broad groups are not the narrower PIC industry register. Census establishments and PIC company records are different units; their quotient is not a coverage rate."
-    ],
-    [
-     "geography",
-     "The company-register 14-county boundary: 39007 Ashtabula, 39029 Columbiana, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39157 Tuscarawas, 39169 Wayne. This is PIC-12+2: PIC-12 plus Columbiana and Tuscarawas. NEO-14, the vault\u2019s fourteen-county set in footprints.py, is a different list."
-    ],
-    [
-     "query",
-     "County Business Patterns (CBP), 2023; get NAME,ESTAB,EMP (area name, establishments, employees); for county:*; in state:39; NAICS2017=325 and NAICS2017=326 in separate requests, then select the fourteen county FIPS. Both responses were acquired on 2026-09-11 and retained with SHA256 receipts."
-    ],
-    [
-     "rebuild",
-     "repair_chain.py reads the two cached raw responses without a network call. fetch_cbp.py is a separate size-class investigation using PIC-12 and narrower industry codes; it does not produce this page\u2019s Census comparison."
+     "reproducibility",
+     "Follow the occupations linked to a program and check whether the crosswalk allocates openings among programs."
     ]
    ],
    "pages": [
-    "chain"
+    "unanswered"
    ],
    "n_pages": 1
   },
   {
-   "key": "economic_census_manufacturing",
-   "name": "Economic Census manufacturing tables",
-   "short": "Economic Census manufacturing tables",
+   "key": "commuting_flows",
+   "name": "County-to-county Commuting Flows",
+   "short": "County-to-county Commuting Flows",
    "agency": "US Census Bureau",
-   "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
+   "url": "https://www.census.gov/topics/employment/commuting/guidance/flows.html",
    "docs": null,
-   "script": "_data/build/fetch_value_added.py",
+   "script": null,
    "key_required": false,
-   "route": "bulk",
-   "route_label": "bulk file download",
+   "route": "portal",
+   "route_label": "web portal query",
    "licence": null,
    "licence_url": null,
    "attribution": null,
-   "terms": "US federal statistical data. Credit the US Census Bureau.",
-   "is": "A census of manufacturers.",
-   "good": "Comparing state value added per production-worker hour at the same industry mix.",
-   "cannot": "County tables lack the detailed industries this comparison needs.",
+   "terms": null,
+   "is": "Surveyed workers by home and workplace county.",
+   "good": "Comparing home and workplace counties.",
+   "cannot": "Cannot identify polymer commuters.",
    "filters": [
     [
-     "2017 archive",
-     "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector31/EC1731BASIC.zip"
+     "scope",
+     "2016\u20132020, Table 2, Summit County workplaces"
     ],
     [
-     "industries",
-     "NAICS 326, 3261, 3262 and their sixteen six-digit descendants"
-    ],
-    [
-     "geography",
-     "US and states, including Ohio (39); county rows (GEOTYPE 03) counted to check they stop at three digits"
-    ],
-    [
-     "measures",
-     "VALADD, EMP and HOURS and their disclosure flags"
+     "reproducibility",
+     "Select Summit County as workplace and compare same-county residents with all workers there."
     ]
    ],
    "pages": [
-    "value-per-worker"
+    "unanswered"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "county_adjacency",
+   "name": "County Adjacency File",
+   "short": "County Adjacency File",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
+   "docs": null,
+   "script": null,
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Counties that share a boundary.",
+   "good": "Identifying neighboring counties.",
+   "cannot": "Cannot locate a classroom.",
+   "filters": [
+    [
+     "scope",
+     "Regional plant counties and their neighbors in any state"
+    ],
+    [
+     "reproducibility",
+     "The file identifies adjoining counties across state lines. Matching plants to classrooms would require both sets of locations."
+    ]
+   ],
+   "pages": [
+    "unanswered"
    ],
    "n_pages": 1
   },
@@ -901,76 +1423,6 @@
     [
      "geography",
      "Cluster counties in the Cleveland\u2013Akron\u2013Canton freight zone and Carroll"
-    ]
-   ],
-   "pages": [
-    "freight"
-   ],
-   "n_pages": 1
-  },
-  {
-   "key": "freight_cfs",
-   "name": "Commodity Flow Survey",
-   "short": "Commodity Flow Survey",
-   "agency": "US Census Bureau and Bureau of Transportation Statistics",
-   "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
-   "docs": null,
-   "script": "_data/build/fetch_freight.py",
-   "key_required": false,
-   "route": "bulk",
-   "route_label": "bulk file download",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html",
-   "is": "A survey of US shippers.",
-   "good": "Values, weights and published sampling errors.",
-   "cannot": "Misses direct deliveries from abroad.",
-   "filters": [
-    [
-     "table",
-     "CF2200A17, 2022, commodity 24, mode 00, E330000US3918400000"
-    ],
-    [
-     "geography",
-     "https://www2.census.gov/programs-surveys/cfs/technical-documentation/geographies/list2022.xlsx"
-    ]
-   ],
-   "pages": [
-    "freight"
-   ],
-   "n_pages": 1
-  },
-  {
-   "key": "freight_faf",
-   "name": "Freight Analysis Framework",
-   "short": "Freight Analysis Framework",
-   "agency": "Bureau of Transportation Statistics and Federal Highway Administration",
-   "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
-   "docs": null,
-   "script": "_data/build/fetch_freight.py",
-   "key_required": false,
-   "route": "bulk",
-   "route_label": "bulk file download",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": "The federal dataset catalog lists US government works terms: https://catalog.data.gov/dataset/freight-analysis-framework",
-   "is": "A national freight model built on the survey.",
-   "good": "Comparing boundary crossings with true shipment ends.",
-   "cannot": "No published local sampling errors.",
-   "filters": [
-    [
-     "release",
-     "6.0, 2022, commodity group 24, zone 392, all modes"
-    ],
-    [
-     "partners",
-     "Domestic only, ranked by value"
-    ],
-    [
-     "geography",
-     "https://faf.ornl.gov/faf6/data/FAF6%20Zone%20ID%20with%202022%20CFS%20Area%20Code.xlsx"
     ]
    ],
    "pages": [
@@ -1073,174 +1525,6 @@
    "n_pages": 1
   },
   {
-   "key": "ipeds_directory",
-   "name": "IPEDS institutional directory (coordinates and identity)",
-   "short": "IPEDS institution directory",
-   "agency": "National Center for Education Statistics, via the Urban Institute Education Data API",
-   "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/{year}/",
-   "docs": "https://educationdata.urban.org/documentation/colleges.html",
-   "script": "derive_atlas.py",
-   "key_required": false,
-   "route": "api",
-   "route_label": "API request",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": null,
-   "is": "The federal directory of institutions: who they are, and since 2009 where they are.",
-   "good": "Placing a college on a map and confirming its identity across years.",
-   "cannot": "The coordinate fields begin in 2009, so anything that stopped filing before then has no location and is placed by hand at its city centre. More importantly: a directory year omits institutions that were already gone, and absence from it is not evidence of closure. Several institutions missing from a recent year are open and teaching.",
-   "filters": [
-    [
-     "lookup",
-     "per-unitid, year 2023 with fallback to the institution\u2019s last active year"
-    ],
-    [
-     "trap",
-     "A directory year can omit an institution that stopped reporting under that identifier; absence is not proof of closure. Coordinate fields begin in 2009. Seven records without usable coordinates were placed at documented city centroids, with per-record provenance."
-    ],
-    [
-     "projection",
-     "points and basemap pre-projected at build time into the us-atlas AlbersUSA frame (975x610, scale 1300, translate 487.5/305): NOT d3 defaults"
-    ],
-    [
-     "identity",
-     "Totals count federal institution identifiers, which can change through reorganizations or recoding. Reporting in 2023 is a dated completion measure, not a current catalogue of teaching."
-    ]
-   ],
-   "pages": [
-    "atlas"
-   ],
-   "n_pages": 1
-  },
-  {
-   "key": "lodes",
-   "name": "LEHD Origin-Destination Employment Statistics, LODES8",
-   "short": "LEHD LODES8 origin-destination",
-   "agency": "US Census Bureau / LEHD",
-   "url": "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/od/{st}_od_{main|aux}_JT00_{year}.csv.gz",
-   "docs": "https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.4.pdf",
-   "script": "_data/build/fetch_lodes.py, fetch_lodes_resident.py, fetch_lodes_peers.py",
-   "key_required": false,
-   "route": "bulk",
-   "route_label": "bulk file download",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": "Public domain. The Census Bureau asks to be cited as the source of the original data: https://www.census.gov/about/policies/citation.html",
-   "is": "A count of JOBS, each one linking the census block where the job is to the block where its holder\u2019s address is on file. LODES8 is the current vintage and JT00 is the segment meaning all jobs in all sectors.",
-   "good": "Where the people who work in a place live, and the reciprocal: where the people who live in a place work.",
-   "cannot": "It is not a commute. Nothing in it counts a trip, and the home end is a residence on file rather than evidence that anyone travelled. Its three broad industry groups cannot isolate polymer industries. The page uses all-job totals for the whole economy.",
-   "filters": [
-    [
-     "segment",
-     "JT00 all jobs, using S000 all-industry totals. LODES origin-destination has three broad industry groups, but cannot isolate polymer industries."
-    ],
-    [
-     "files",
-     "main (both ends in state) plus aux (work in state, home out of state). Omitting aux makes the region look artificially self-contained."
-    ],
-    [
-     "years",
-     "2022, with 2019 as a pre-pandemic baseline"
-    ],
-    [
-     "geography",
-     "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal; peer comparison reads twelve states\u2019 main files"
-    ],
-    [
-     "note",
-     "Both ends are addresses on file. The home end is a residence record, not evidence anyone travelled."
-    ]
-   ],
-   "pages": [
-    "laborshed"
-   ],
-   "n_pages": 1
-  },
-  {
-   "key": "nem",
-   "name": "BLS Employment Projections, National Employment Matrix, industry to occupation",
-   "short": "BLS National Employment Matrix",
-   "agency": "Bureau of Labor Statistics",
-   "url": "https://data.bls.gov/projections/nationalMatrix?queryParams=326000&ioType=i",
-   "docs": "https://www.bls.gov/emp/tables.htm",
-   "script": "_data/build/fetch_occmix.py",
-   "key_required": false,
-   "route": "portal",
-   "route_label": "web portal query",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": "Public domain. BLS asks to be cited as the source: https://www.bls.gov/bls/linksite.htm",
-   "is": "The projection of which occupations an industry is made of, published as an industry-by-occupation matrix with a base year and a projected year.",
-   "good": "Saying what mix of jobs an industry runs on, and how that mix is expected to change over ten years.",
-   "cannot": "It is national only. No state or metro cut exists, so any regional headcount built from it is a synthetic estimate resting on an assumption that has to be stated in the same sentence as the number.",
-   "filters": [
-    [
-     "industry",
-     "326000 plastics and rubber products manufacturing (325000, 326100, 326200 also fetched)"
-    ],
-    [
-     "base",
-     "2024, projected 2034"
-    ],
-    [
-     "rows",
-     "Line Item detailed occupations only; Summary rows excluded"
-    ],
-    [
-     "geography",
-     "NATIONAL ONLY: no state or metro cut exists; any regional count built from it is a synthetic estimate under a stated assumption, and the sentence says so"
-    ]
-   ],
-   "pages": [
-    "occupations"
-   ],
-   "n_pages": 1
-  },
-  {
-   "key": "oews",
-   "name": "BLS Occupational Employment and Wage Statistics, metropolitan file",
-   "short": "OEWS metro wages",
-   "agency": "Bureau of Labor Statistics",
-   "url": "https://www.bls.gov/oes/special-requests/oesm24ma.zip",
-   "docs": "https://www.bls.gov/oes/tables.htm",
-   "script": "_data/build/fetch_oews.py",
-   "key_required": false,
-   "route": "bulk",
-   "route_label": "bulk file download",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": "Public domain. BLS asks to be cited as the source: https://www.bls.gov/bls/linksite.htm",
-   "is": "A survey of employers about which occupations they employ and what they pay, published as one snapshot a year for metropolitan areas.",
-   "good": "What a named occupation pays where the work is, against the same occupation nationally.",
-   "cannot": "One vintage is a level and never a trend: methods and area definitions change between years. Its top code is a ceiling rather than a value, and a starred or hashed cell is unknown, never zero.",
-   "filters": [
-    [
-     "sheet",
-     "MSA_M2024_dl"
-    ],
-    [
-     "geography",
-     "metropolitan area, carrying the same non-nesting caveat as BEA RPP"
-    ],
-    [
-     "note",
-     "One year only. This is a level, not a trend; the wage trend on the talent page comes from QWI instead."
-    ],
-    [
-     "user_agent",
-     "www.bls.gov returns 403 to a scripted request with no User-Agent and to one impersonating a browser, and 200 to one naming a contact address. contact.py holds the single address this repository sends. data.bls.gov, which the QCEW (the Quarterly Census of Employment and Wages) pulls use, serves any of them."
-    ]
-   ],
-   "pages": [
-    "occupations"
-   ],
-   "n_pages": 1
-  },
-  {
    "key": "oews_national",
    "name": "BLS Occupational Employment and Wage Statistics, national file",
    "short": "OEWS national wages",
@@ -1335,6 +1619,68 @@
    "n_pages": 1
   },
   {
+   "key": "patent_support",
+   "name": "Patent government-interest statements",
+   "short": "Patent government-interest statements",
+   "agency": "US Patent and Trademark Office",
+   "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview-data",
+   "docs": null,
+   "script": null,
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Patent disclosures of government support.",
+   "good": "Finding patents that cite an award.",
+   "cannot": "Missing identifiers leave some awards unmatched.",
+   "filters": [
+    [
+     "scope",
+     "Government support statements and award identifiers"
+    ],
+    [
+     "reproducibility",
+     "Compare the government-interest statement on a granted patent with the award numbers extracted from it."
+    ]
+   ],
+   "pages": [
+    "unanswered"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "perm",
+   "name": "Permanent labor certification disclosures",
+   "short": "Permanent labor certification disclosures",
+   "agency": "US Department of Labor",
+   "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
+   "docs": null,
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Disclosure rows from sponsorship cases.",
+   "good": "Checking which worker education fields appear.",
+   "cannot": "Cannot establish where graduates took jobs.",
+   "filters": [
+    [
+     "scope",
+     "FY2024 old-form decisions nationwide, worker major and degree screens. FY2025 and FY2026 new-form layouts."
+    ]
+   ],
+   "pages": [
+    "unanswered"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "programs_eda_announcement",
    "name": "EDA Sustainable Polymers Tech Hub planned implementation-funding announcement",
    "short": "EDA funding announcement",
@@ -1417,55 +1763,31 @@
    "n_pages": 1
   },
   {
-   "key": "qwi",
-   "name": "Census Quarterly Workforce Indicators, not seasonally adjusted",
-   "short": "Census QWI workforce indicators",
-   "agency": "US Census Bureau / LEHD",
-   "url": "https://api.census.gov/data/timeseries/qwi/sa",
-   "docs": "https://www.census.gov/data/developers/data-sets/qwi.html",
-   "script": "_data/build/fetch_footprint.py, fetch_qwi_demand.py, fetch_qwi_bench.py",
-   "key_required": true,
-   "route": "api",
-   "route_label": "API request",
+   "key": "sbir",
+   "name": "Small business research awards",
+   "short": "Small business research awards",
+   "agency": "US Small Business Administration",
+   "url": "https://www.sbir.gov/data-resources",
+   "docs": null,
+   "script": "_data/build/derive_unanswered.py",
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
    "licence": null,
    "licence_url": null,
    "attribution": null,
-   "terms": "Public domain. The Census Bureau asks to be cited as the source of the original data: https://www.census.gov/about/policies/citation.html",
-   "is": "A quarterly panel built from the same state employment records, following jobs rather than counting them once: hires, separations and the earnings of jobs that persist from one quarter to the next.",
-   "good": "How much hiring and separating sits behind a flat job count, and what a stable job pays.",
-   "cannot": "It restates its own history when the programme re-benchmarks, so a figure pulled today is not necessarily the figure published last year, and no archive of past vintages is fetched anywhere in this build. EarnBeg counts only workers who were already at the same employer the quarter before.",
+   "terms": null,
+   "is": "Research award rows by phase and award year.",
+   "good": "Counting awards under alternative topic screens.",
+   "cannot": "No verified link to each project\u2019s first award.",
    "filters": [
     [
-     "variables",
-     "Emp, HirA, Sep, EarnBeg"
-    ],
-    [
-     "industry",
-     "326 (plastics and rubber products manufacturing); 00 (all industries) as the benchmark on the talent demand chart"
-    ],
-    [
-     "geography",
-     "state 39, the twelve PIC-12 counties; and states 39, 17, 48, 06, 42, 18 and 26 published whole, for the churn page\u2019s peer comparison"
-    ],
-    [
-     "agegrp",
-     "A00 (all ages) and A01 to A08, on the twelve PIC-12 counties, for the churn page\u2019s age structure. agegrp is a PREDICATE: asking for it in `get=` returns HTTP 204 with an empty body"
-    ],
-    [
-     "seasonadj",
-     "U (unadjusted), which is the API default and what every pull here uses. The `sa` in the path is the SEX-BY-AGE table, NOT seasonal adjustment; this registry called the series \u201cseasonally adjusted\u201d until 2026-09-01, when `seasonadj=U` was requested explicitly and returned identical values"
-    ],
-    [
-     "note",
-     "EarnBeg is average monthly earnings of employees who also worked for the same employer in the prior quarter: stable jobs rather than new hires."
-    ],
-    [
-     "caution",
-     "NOT keyless. A request without `key=` answers HTTP 200 with a web page titled \u201cMissing Key\u201d. HTTP 204 with an empty body is a real answer meaning no records, and is never a zero: Michigan returns 204 for every quarter from 2022Q1 at every industry."
+     "scope",
+     "2020\u20132023, Ohio award addresses, both programs and all phases, title and abstract screens"
     ]
    ],
    "pages": [
-    "churn"
+    "unanswered"
    ],
    "n_pages": 1
   },
@@ -1511,6 +1833,39 @@
    ],
    "pages": [
     "programs"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "techcred",
+   "name": "TechCred round announcements",
+   "short": "TechCred round announcements",
+   "agency": "State of Ohio",
+   "url": "https://development.ohio.gov/business/workforce-development/tech-cred/apply",
+   "docs": null,
+   "script": null,
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "State records on employer training credentials.",
+   "good": "How employers apply for funding and request reimbursement.",
+   "cannot": "Cannot identify polymer work from an employer name.",
+   "filters": [
+    [
+     "scope",
+     "Ohio employer funding approvals, 2020\u20132025 rounds"
+    ],
+    [
+     "reproducibility",
+     "Distinguish approval for funding from reimbursement for a credential a worker earned."
+    ]
+   ],
+   "pages": [
+    "unanswered"
    ],
    "n_pages": 1
   },
@@ -1564,59 +1919,6 @@
    "n_pages": 1
   },
   {
-   "key": "uspto",
-   "name": "USPTO Open Data Portal, patent applications search",
-   "short": "USPTO patent applications",
-   "agency": "United States Patent and Trademark Office",
-   "url": "https://api.uspto.gov/api/v1/patent/applications/search",
-   "docs": "https://data.uspto.gov/apis/getting-started",
-   "script": "_data/build/fetch_patents.py",
-   "key_required": true,
-   "route": "api",
-   "route_label": "API request",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": "Public domain United States government work.",
-   "is": "The Patent Office\u2019s live record of patent applications, searchable by classification code and by the addresses on the filing, roughly eighteen months after each application is filed.",
-   "good": "Whether a place still files inventions in a field: applications by filing year, cut by CPC class and by inventor or applicant address.",
-   "cannot": "It cannot see an application younger than the publication lag, so the newest years always look like a collapse and never are. An address is where the mail goes, not where the laboratory is: one Akron-assigned tire application carries a Luxembourg inventor, and the inventor and applicant bases differ by more than a factor of two. And an application is a filing, not a grant.",
-   "filters": [
-    [
-     "method",
-     "POST with a JSON body carrying q and pagination; the count field of the reply is the figure, and no rows are read for a count."
-    ],
-    [
-     "cpc",
-     "applicationMetaData.cpcClassificationBag:C08*, organic macromolecular compounds. One defensible definition of polymer, and a choice."
-    ],
-    [
-     "basis",
-     "inventor correspondence address (applicationMetaData.inventorBag.correspondenceAddressBag): geographicRegionCode for the state, countryCode for the nation, cityName for a city; swap inventorBag for applicantBag for the ownership basis, which gives 3,948 all-time against the inventor basis\u2019s 8,854. The year filter is applicationMetaData.filingDate:[YYYY-01-01 TO YYYY-12-31], and the all-technology series is the same query with the CPC clause removed."
-    ],
-    [
-     "lag",
-     "an application publishes about eighteen months after filing, so the newest filing years are undercounted by construction and always look like a collapse. Years after 2023 are flagged incomplete rather than dropped."
-    ],
-    [
-     "zero",
-     "a genuine zero arrives as HTTP 404 whose body reads No matching records. The fetch accepts that as 0 only when the body says so; any other 404 fails loudly, because a failed request silently becoming a zero is the suppression trap one endpoint over."
-    ],
-    [
-     "dead_routes",
-     "PatentsView (search.patentsview.org) shut down 2026-03-20, and Patent Public Search answered every query with a 500 when tried on 2026-08-30. Both were candidate routes; neither is callable."
-    ],
-    [
-     "worldwide_trap",
-     "a count with NO country filter is worldwide filings at the USPTO and reads flat across a window in which American polymer filings fell 22 percent, because foreign-origin filings filled the hole. The first version of the patents page made exactly this error and a replication reviewer caught it before publication: filter countryCode or say you did not."
-    ]
-   ],
-   "pages": [
-    "patents"
-   ],
-   "n_pages": 1
-  },
-  {
    "key": "vault",
    "name": "GAC-PIC vault company records (catalogue)",
    "short": "PIC company catalogue",
@@ -1655,6 +1957,34 @@
   }
  ],
  "pages": [
+  {
+   "slug": "unanswered",
+   "sources": [
+    "asm",
+    "bds",
+    "cbp",
+    "cip_soc",
+    "commuting_flows",
+    "county_adjacency",
+    "economic_census_manufacturing",
+    "freight_cfs",
+    "freight_faf",
+    "ipeds",
+    "ipeds_directory",
+    "lodes",
+    "nem",
+    "nsf_awards",
+    "odjfs",
+    "oews",
+    "patent_support",
+    "perm",
+    "qwi",
+    "sbir",
+    "techcred",
+    "uspto"
+   ],
+   "n_sources": 22
+  },
   {
    "slug": "accountability",
    "sources": [
@@ -1873,8 +2203,8 @@
   }
  ],
  "totals": {
-  "n_sources": 35,
-  "n_pages": 25,
+  "n_sources": 44,
+  "n_pages": 26,
   "n_key_required": 5,
   "key_sources": [
    "cbp",
@@ -1892,12 +2222,12 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 183,
+  "n_filter_lines": 199,
   "routes": {
    "bulk": 11,
    "internal": 6,
    "api": 15,
-   "portal": 3
+   "portal": 12
   },
   "n_licensed": 2,
   "licensed_sources": [
@@ -1905,7 +2235,7 @@
    "onet_education"
   ],
   "n_terms": 18,
-  "n_public": 29,
+  "n_public": 38,
   "most_used": "qcew",
   "most_used_pages": 8,
   "n_single_source_pages": 9,
@@ -1920,7 +2250,7 @@
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 63,
+  "n_build_scripts": 64,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -1948,6 +2278,7 @@
   "scorecard": "INTERNAL",
   "sources": "PUBLISHED",
   "timeline": "PUBLISHED",
+  "unanswered": "PUBLISHED",
   "value-per-worker": "PUBLISHED",
   "wages": "PUBLISHED"
  },
@@ -3336,14 +3667,14 @@
   }
  ],
  "checks": {
-  "n_pages": 25,
-  "n_claims": 568,
+  "n_pages": 26,
+  "n_claims": 572,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 546,
+  "n_auto": 550,
   "n_hub_claims": 7,
-  "n_site_claims": 575,
-  "n_site_pages": 27
+  "n_site_claims": 579,
+  "n_site_pages": 28
  },
  "vintage": {
   "n_revised": 259,

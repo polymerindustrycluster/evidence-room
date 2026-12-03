@@ -140,6 +140,15 @@ def licence_of(src):
 # Harvested from the glosses the pages already carry, so the site says one thing.
 # Every source needs all three; the build fails below if one is missing.
 PLAIN = {
+    'sbir': {'is': 'Research award rows by phase and award year.', 'good': 'Counting awards under alternative topic screens.', 'cannot': "No verified link to each project’s first award."},
+    'perm': {'is': 'Disclosure rows from sponsorship cases.', 'good': 'Checking which worker education fields appear.', 'cannot': 'Cannot establish where graduates took jobs.'},
+    'techcred': {'is': 'State records on employer training credentials.', 'good': 'How employers apply for funding and request reimbursement.', 'cannot': 'Cannot identify polymer work from an employer name.'},
+    'cip_soc': {'is': 'Links between fields of study and occupations.', 'good': 'Finding occupations related to a program.', 'cannot': 'Does not apportion openings among programs.'},
+    'bds': {'is': 'Establishment openings and closures.', 'good': 'Following entry by sector.', 'cannot': 'Local rows combine manufacturing industries.'},
+    'patent_support': {'is': 'Patent disclosures of government support.', 'good': 'Finding patents that cite an award.', 'cannot': 'Missing identifiers leave some awards unmatched.'},
+    'asm': {'is': 'Survey of manufacturing plants.', 'good': 'State spending by industry.', 'cannot': 'Cannot link spending to local changes in plant size.'},
+    'county_adjacency': {'is': 'Counties that share a boundary.', 'good': 'Identifying neighboring counties.', 'cannot': 'Cannot locate a classroom.'},
+    'commuting_flows': {'is': 'Surveyed workers by home and workplace county.', 'good': 'Comparing home and workplace counties.', 'cannot': 'Cannot identify polymer commuters.'},
     'economic_census_manufacturing': {'is': 'A census of manufacturers.', 'good': 'Comparing state value added per production-worker hour at the same industry mix.', 'cannot': 'County tables lack the detailed industries this comparison needs.'},
     'freight_cbp': {'is': 'A county employment count.', 'good': 'Bounding the share of zone jobs in cluster counties.', 'cannot': 'Employment cannot allocate freight to counties.'},
     'freight_faf': {'is': 'A national freight model built on the survey.', 'good': 'Comparing boundary crossings with true shipment ends.', 'cannot': 'No published local sampling errors.'},
@@ -421,6 +430,15 @@ PLAIN = {
 # Occupation Data, Job Zones, Job Zone Refe...". Every registry key needs one; the build
 # fails below if a source is added without it.
 SHORT = {
+    'sbir': 'Small business research awards',
+    'perm': 'Permanent labor certification disclosures',
+    'techcred': 'TechCred round announcements',
+    'cip_soc': 'Program-to-occupation crosswalk',
+    'bds': 'Business Dynamics Statistics',
+    'patent_support': 'Patent government-interest statements',
+    'asm': 'Annual Survey of Manufactures',
+    'county_adjacency': 'County Adjacency File',
+    'commuting_flows': 'County-to-county Commuting Flows',
     'economic_census_manufacturing': 'Economic Census manufacturing tables',
     'freight_cbp': 'County Business Patterns, 2022 county file',
     'freight_faf': 'Freight Analysis Framework',

@@ -34,12 +34,14 @@ MASTHEAD_FILE = {
     # timeline has no one file: its app.js prints the newer of its two files' asOf dates.
     "timeline": ["timeline.json", "heritage.json"],
     # the rendered corrections log: its date is the newest entry's
+    "unanswered": "questions.json",
     "corrections": "corrections.json",
 }
 # Published pages with no hub card, and why. Apparatus a reader reaches from links on every
 # page rather than a story the hub lists: not counted among the pieces, not given a card,
 # and not INTERNAL. derive_index.py, verify_consistency.py and tools/disclosure.mjs read this.
 UNCARDED = {
+    "unanswered": "the public list of open questions, linked from the hub reference row",
     "key-figures": "the Key figures page, linked from the hub record; figures use each story's sources",
     "corrections": "the rendered corrections log, linked from every page's corrections link "
                    "and summary line (DECISIONS.md, 2026-10-04, D3); not a story",

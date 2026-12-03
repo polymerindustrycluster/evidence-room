@@ -143,6 +143,10 @@ def nojs_html(page: str) -> str:
     word = status_of(page)
     st = STATUS.get(word or "")
     status = f'\n<p class="pv-status" data-status="{word}"><b>{st[0]}</b> {st[1]}</p>' if st else ""
+    if page == "unanswered":
+        return ('<noscript><div class="wrap pv-nojs"><p>The chart and question list need JavaScript. '
+                'Read the <a href="../unanswered/data/questions.json">text version with all questions and figures</a>.</p>'
+                f"{status}</div></noscript>")
     if page in ("index", "key-figures"):
         return "<!-- All figures and links are available without JavaScript. -->"
     return ('<noscript><div class="wrap pv-nojs">'

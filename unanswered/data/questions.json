@@ -1,0 +1,238 @@
+{
+ "meta": {
+  "status": "PUBLISHED",
+  "as_of": "2026-12-02",
+  "method": "Each entry records the question, the limits of its sources and the evidence needed to reopen it.",
+  "limitations": "These records show why the desk set a question aside. A source with a different geographic or industry scope can suggest an answer without settling it."
+ },
+ "questions": [
+  {
+   "id": "U01",
+   "question": "How far do polymer workers travel to jobs in Summit County?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "The two sources count different things",
+   "sources": {
+    "commuting_flows": "County-to-county Commuting Flows, Table 2",
+    "lodes": "Longitudinal Employer-Household Dynamics (LEHD) Origin-Destination Employment Statistics (LODES)"
+   },
+   "checked": "The survey counts workers. The payroll lookup pooled 2016–2020 and counted each worker’s primary covered job (JT01). Both sources cover all industries. The share living in their work county tells us neither the distance traveled nor who worked in polymers. The pinned Atlas raw store lacks the survey table.",
+   "reopen": "Commute distances for workers identified by industry in Summit County.",
+   "page": "laborshed",
+   "label": "The Summit entry on Laborshed counts all LODES-covered jobs (JT00) in 2022."
+  },
+  {
+   "id": "U02",
+   "question": "Which large plastics and rubber plants lack a nearby technician classroom?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "The source does not hold the field or the place",
+   "sources": {
+    "cbp": "County Business Patterns",
+    "ipeds": "Postsecondary completions",
+    "ipeds_directory": "Postsecondary institution directory",
+    "county_adjacency": "County Adjacency File"
+   },
+   "checked": "The county tables count plants by size without naming them. A college reports completions at its reporting address, even when students study elsewhere.",
+   "reopen": "A roster of large plastics and rubber plants with their counties, plus recent technician teaching sites in the same or any adjoining county, across state lines too."
+  },
+  {
+   "id": "U03",
+   "question": "Did the local plants that cut jobs also increase capital spending?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "Two sources cannot be joined to answer it",
+   "sources": {
+    "asm": "Annual Survey of Manufactures",
+    "economic_census_manufacturing": "Economic Census manufacturing tables",
+    "cbp": "County Business Patterns"
+   },
+   "checked": "Spending covers all Ohio plants in the industry. The size tables group local plants by headcount. Neither identifies which local plant made an investment.",
+   "reopen": "Records that follow investment and employment at the same plants over time."
+  },
+  {
+   "id": "U04",
+   "question": "How often does a local polymer research grant lead to a locally owned patent?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "Two sources cannot be joined to answer it",
+   "sources": {
+    "nsf_awards": "Federal science research awards",
+    "sbir": "Small business research awards",
+    "patent_support": "Patent government-interest statements"
+   },
+   "checked": "A patent can acknowledge federal support without giving the award identifier. A grant without a match could still have supported a patent.",
+   "reopen": "Patent outcomes for every eligible grant over the same follow-up period. That includes checking grants without a recorded match and locating the owner of each resulting patent."
+  },
+  {
+   "id": "U05",
+   "question": "Are local polymer plants opening faster than they close?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "The source does not hold the field or the place",
+   "sources": {
+    "bds": "Business Dynamics Statistics"
+   },
+   "checked": "The county and metro tables group manufacturing industries together. The detailed industry tables cover the country as a whole.",
+   "reopen": "Plant openings and closures by detailed industry for the cluster’s 18 counties."
+  },
+  {
+   "id": "U06",
+   "question": "Do jobs turn over at a different rate in local polymer plants than in other factories?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "Measured, and the result met neither test set in advance",
+   "sources": {
+    "qwi": "Quarterly Workforce Indicators (QWI)"
+   },
+   "checked": "The gap in stable-job turnover between plastics and rubber plants and three peer industries exceeded the parity cutoff in too many quarters. The broader polymer group missed the test for a sustained gap against other manufacturing. Withheld counts leave the exact regional rates open. The pinned Atlas raw store lacks the county inputs.",
+   "reopen": "Released turnover and stable-job counts for the missing county and industry pairs."
+  },
+  {
+   "id": "U07",
+   "question": "How many people do polymer work outside the core manufacturing industries?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "The records do not separately identify polymer work, openings or employers",
+   "sources": {
+    "oews": "Occupational Employment and Wage Statistics",
+    "nem": "National Employment Matrix"
+   },
+   "checked": "Local occupation totals include many industries. Subtracting a national staffing estimate leaves a mix of jobs whose work could involve other materials.",
+   "reopen": "A count of distinct local workers that identifies polymer work and the industry of each employer outside the core industries."
+  },
+  {
+   "id": "U08",
+   "question": "How many polymer technician openings are there per graduate compared with other trades?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "The records do not separately identify polymer work, openings or employers",
+   "sources": {
+    "odjfs": "Ohio occupational projections",
+    "ipeds": "Postsecondary completions",
+    "cip_soc": "Program-to-occupation crosswalk"
+   },
+   "checked": "Several programs train people for the same occupation. The crosswalk assigns no share of openings to polymer programs. Completions by field count qualifications. One graduate can earn more than one.",
+   "reopen": "Comparable counts of openings and distinct graduates for polymer technicians and peer trades in the same region and period."
+  },
+  {
+   "id": "U09",
+   "question": "Do workers at local polymer employers earn more TechCred credentials than local colleges award polymer technician qualifications?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "The records do not separately identify polymer work, openings or employers",
+   "sources": {
+    "techcred": "TechCred round announcements",
+    "ipeds": "Postsecondary completions"
+   },
+   "checked": "Workers earn credentials through training providers. Employers apply for funding and reimbursement. A funding approval tells us neither how many credentials workers earned nor which employers are in the polymer industry.",
+   "reopen": "Counts of credentials earned, linked to employer industry and county for the period covered by the college figures."
+  },
+  {
+   "id": "U10",
+   "question": "Is the share of jobs held by older workers higher in polymer manufacturing across the cluster’s 18 counties than elsewhere in Ohio or in other local factories?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "Withheld data leave the direction of the gap open",
+   "sources": {
+    "qwi": "Quarterly Workforce Indicators (QWI)"
+   },
+   "checked": "The lookup compared jobs held by workers aged 55 or older in resin, coatings, plastics and rubber. It covered 2014 and April 2025 through March 2026. In the later period, the polymer share falls below that of other local factories if county counts add exactly to Ohio totals. Even fully reported county counts can sum to a different total. Withheld counts also leave the comparison with the rest of Ohio open. The pinned Atlas raw store lacks the county inputs.",
+   "reopen": "Age counts for the missing county and industry cells in both periods, on the same basis as the state totals.",
+   "page": "churn",
+   "label": "Churn reports age for plastics and rubber jobs in the former 12-county footprint."
+  },
+  {
+   "id": "U11",
+   "question": "Does the decline in polymer patent filings persist when each year has the same time to become public?",
+   "month": "December 2026",
+   "lookup": false,
+   "reason": "The test is unfinished",
+   "sources": {
+    "uspto": "US Patent and Trademark Office (USPTO) patent applications"
+   },
+   "checked": "The published series warns that recent filings arrive late. The desk read that series and its cutoff. It has yet to compare Ohio and US filing years at a common age.",
+   "reopen": "A count of each filing year’s applications at the same time since filing."
+  },
+  {
+   "id": "U12",
+   "question": "Do trucks carry a larger share of the value and weight of plastics and rubber leaving the Cleveland–Akron–Canton zone than entering it?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "The source prints no error for the figure",
+   "sources": {
+    "freight_faf": "Freight Analysis Framework",
+    "freight_cfs": "Commodity Flow Survey"
+   },
+   "checked": "The desk compared the truck shares of value and weight for shipments crossing the zone boundary. The survey gives sampling errors for shipment totals. It omits the uncertainty for the difference between the outbound and inbound shares.",
+   "reopen": "Published uncertainty for the outbound–inbound difference in truck shares, by value and by weight.",
+   "page": "freight",
+   "label": "Freight reports total shipment values and weights for the zone across modes."
+  },
+  {
+   "id": "U13",
+   "question": "Do employer-sponsored graduates of local polymer programs work in the cluster’s 18 counties?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "The records lack the fields and the link the question needs",
+   "sources": {
+    "perm": "Permanent labor certification disclosures",
+    "ipeds": "Postsecondary completions"
+   },
+   "checked": "The form asks for the worker’s degree and major. Recent public disclosure files omit both. A labor certification is a decision on an employer’s application. It cannot establish that a graduate took the job.",
+   "reopen": "Graduate records that link local program, employer immigration sponsorship, observed employment and worksite county.",
+   "figures": [
+    {
+     "claim": "old-form-narrow",
+     "value": 16,
+     "unit": "decision rows",
+     "scope": "US old-form FY2024 · narrow screen"
+    },
+    {
+     "claim": "old-form-wide",
+     "value": 28,
+     "unit": "decision rows",
+     "scope": "US old-form FY2024 · wide screen"
+    }
+   ]
+  },
+  {
+   "id": "U14",
+   "question": "How many plastics and rubber plants open in Ohio?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "The source does not hold the field or the place",
+   "sources": {
+    "bds": "Business Dynamics Statistics"
+   },
+   "checked": "The state table gives entries for manufacturing as a whole. The national industry table separates plastics and rubber but cannot locate those openings in Ohio.",
+   "reopen": "Ohio establishment entry counts for plastics and rubber manufacturing."
+  },
+  {
+   "id": "U15",
+   "question": "How often do early Ohio polymer research awards reach the next phase compared with awards nationwide?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "The records lack the fields and the link the question needs",
+   "sources": {
+    "sbir": "Small business research awards"
+   },
+   "checked": "The Ohio group of Phase I awards fell below the minimum set for the comparison, so the desk stopped before linking projects. The file also lacks a verified link from a later project to its first award.",
+   "reopen": "Comparable Ohio and national groups with enough Phase I awards, verified links to second-phase awards and the same complete follow-up period.",
+   "figures": [
+    {
+     "claim": "award-narrow",
+     "value": 12.5,
+     "unit": "award rows per year",
+     "scope": "Ohio all phases 2020–2023 · narrow screen"
+    },
+    {
+     "claim": "award-wide",
+     "value": 40.25,
+     "unit": "award rows per year",
+     "scope": "Ohio all phases 2020–2023 · wide screen"
+    }
+   ]
+  }
+ ]
+}
