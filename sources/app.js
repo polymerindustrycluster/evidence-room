@@ -537,7 +537,7 @@ function drawRegistry() {
      carried the words "CC BY 4.0" and no link anywhere. The licence name is now the
      anchor, and the trademark symbol travels in the attribution string itself, where
      _data/build/derive_sources.py asserts it rather than hoping for it. */
-  document.getElementById("footlicence").innerHTML = D.attributions.map(a => {
+  document.getElementById("footlicence").innerHTML = [...new Set(D.attributions.map(a => {
     const link = `<a href="${a.licence_url}">${a.licence}</a>`;
     /* The required wording differs per licence and neither is ours to paraphrase, so the
        link goes on the licence name where the text already names it, and is appended
@@ -546,7 +546,7 @@ function drawRegistry() {
       ? a.text.split(a.licence).join(link)
       : `${a.text} Licence: ${link}.`;
     return `<p class="attr">${linked}</p>`;
-  }).join("");
+  }))].join("");
 }
 
 /* --------------------------------------------------- checking one award, including ours */

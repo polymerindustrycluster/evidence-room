@@ -1135,10 +1135,10 @@ const PV = (() => {
       const cred = keys.map(k => R.sources[k])
         .filter(src => src && src.attribution);
       return !cred.length ? "" : `<div class="pv-src pv-attrib"><h4>Required attribution</h4>` +
-        cred.map(src => `<p class="pv-method-note">${src.attribution}` +
+        [...new Set(cred.map(src => `<p class="pv-method-note">${src.attribution}` +
           (src.licence_url
             ? ` <a href="${src.licence_url}" rel="license">Licence</a>.` : "") +
-          `</p>`).join("") + `</div>`;
+          `</p>`))].join("") + `</div>`;
     })();
     sec.innerHTML = `<div class="wrap">
       <details class="pv-method-fold">
