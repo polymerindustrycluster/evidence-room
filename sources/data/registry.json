@@ -1200,7 +1200,7 @@
     ],
     [
      "reproducibility",
-     "Review the public table layout for the stated scope."
+     "Check whether the Ohio spending tables identify individual plants or counties."
     ]
    ],
    "pages": [
@@ -1233,7 +1233,7 @@
     ],
     [
      "reproducibility",
-     "Review the public table layout for the stated scope."
+     "Check which industries the entry and exit tables distinguish at each geographic level."
     ]
    ],
    "pages": [
@@ -1323,7 +1323,7 @@
     ],
     [
      "reproducibility",
-     "Review the public table layout for the stated scope."
+     "Follow the occupations linked to a program and check whether the crosswalk allocates openings among programs."
     ]
    ],
    "pages": [
@@ -1356,7 +1356,7 @@
     ],
     [
      "reproducibility",
-     "Review the public table layout for the stated scope."
+     "Select Summit County as workplace and compare same-county residents with all workers there."
     ]
    ],
    "pages": [
@@ -1385,11 +1385,11 @@
    "filters": [
     [
      "scope",
-     "Ohio counties adjoining regional plant counties"
+     "Regional plant counties and their neighbors in any state"
     ],
     [
      "reproducibility",
-     "Review the public table layout for the stated scope."
+     "Match plant and teaching-site county codes. Include the plant county and neighbors across state lines."
     ]
    ],
    "pages": [
@@ -1623,7 +1623,7 @@
    "name": "Patent government-interest statements",
    "short": "Patent government-interest statements",
    "agency": "US Patent and Trademark Office",
-   "url": "https://patentsview.org/download/data-download-tables",
+   "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview-data",
    "docs": null,
    "script": null,
    "key_required": false,
@@ -1643,7 +1643,7 @@
     ],
     [
      "reproducibility",
-     "Review the public table layout for the stated scope."
+     "Compare the government-interest statement on a granted patent with the award numbers extracted from it."
     ]
    ],
    "pages": [
@@ -1841,27 +1841,27 @@
    "name": "TechCred round announcements",
    "short": "TechCred round announcements",
    "agency": "State of Ohio",
-   "url": "https://techcred.ohio.gov/",
+   "url": "https://development.ohio.gov/business/workforce-development/tech-cred/apply",
    "docs": null,
    "script": null,
    "key_required": false,
-   "route": "bulk",
-   "route_label": "bulk file download",
+   "route": "portal",
+   "route_label": "web portal query",
    "licence": null,
    "licence_url": null,
    "attribution": null,
    "terms": null,
    "is": "State records on employer training credentials.",
-   "good": "Identifying training awards.",
+   "good": "Identifying employers approved for funding.",
    "cannot": "Cannot identify polymer work from an employer name.",
    "filters": [
     [
      "scope",
-     "Ohio employer credentials, 2020\u20132025 rounds"
+     "Ohio employer funding approvals, 2020\u20132025 rounds"
     ],
     [
      "reproducibility",
-     "Review the public table layout for the stated scope."
+     "Distinguish approval for funding from reimbursement for a credential a worker earned."
     ]
    ],
    "pages": [
@@ -2224,10 +2224,10 @@
   ],
   "n_filter_lines": 199,
   "routes": {
-   "bulk": 12,
+   "bulk": 11,
    "internal": 6,
    "api": 15,
-   "portal": 11
+   "portal": 12
   },
   "n_licensed": 2,
   "licensed_sources": [

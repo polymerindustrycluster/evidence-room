@@ -236,9 +236,9 @@
   },
   {
    "id": "src-route-mix",
-   "text": "The 44 source endpoints classify as twelve bulk downloads, fifteen API requests, six internal records and eleven web portal queries. These route labels are derived from URL shapes, rather than declared by the agencies.",
+   "text": "The 44 source endpoints classify as eleven bulk downloads, fifteen API requests, six internal records and twelve web portal queries. These route labels are derived from URL shapes, rather than declared by the agencies.",
    "source": "SOURCES.json url fields, classified by _data/build/derive_sources.py",
-   "assert": "(lambda R: R == {'bulk': 12, 'api': 15, 'internal': 6, 'portal': 11} and sum(R.values()) == 44 and R['internal'] == D['totals']['n_no_endpoint'])(D['totals']['routes'])",
+   "assert": "(lambda R: R == {'bulk': 11, 'api': 15, 'internal': 6, 'portal': 12} and sum(R.values()) == 44 and R['internal'] == D['totals']['n_no_endpoint'])(D['totals']['routes'])",
    "actual": "D['totals']['routes']",
    "falsified_if": "An agency changes an endpoint, which is exactly the event this classification is meant to surface: a bulk file becoming an API, or an API acquiring a query string, changes what a replicator has to do and the chips on the register would say the old thing. The rule is derived, so it can be wrong about a source without the registry being wrong, which is why the page prints the rule next to the labels rather than only the labels. [2026-09-01: the register was rebuilt from fifteen sources and eighteen pages to all twenty-four and twenty-three, after the nine missing 'what it cannot tell you' glosses were written. Every figure in this claim moved with it. The set-equality check added to verify_consistency.py the same day is what makes a future drift fail loudly instead of silently.]"
   },

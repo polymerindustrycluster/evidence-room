@@ -16,10 +16,10 @@
     "commuting_flows": "County-to-county Commuting Flows, Table 2",
     "lodes": "Longitudinal Employer-Household Dynamics (LEHD) Origin-Destination Employment Statistics (LODES)"
    },
-   "checked": "The survey counts workers. The payroll files count jobs. Both cover all industries. Comparing the shares who live where they work cannot tell us how far polymer workers travel. We could not rebuild the survey comparison from our held files.",
+   "checked": "The survey counts workers. The payroll lookup pooled 2016–2020 and counted each worker’s primary covered job (JT01). Both sources cover all industries. The share living in their work county tells us neither the distance traveled nor who worked in polymers. The pinned Atlas raw store lacks the survey table.",
    "reopen": "Commute distances for workers identified by industry in Summit County.",
    "page": "laborshed",
-   "label": "The Summit entry on Laborshed counts all payroll jobs across industries in 2022."
+   "label": "The Summit entry on Laborshed counts all LODES-covered jobs (JT00) in 2022."
   },
   {
    "id": "U02",
@@ -33,8 +33,8 @@
     "ipeds_directory": "Postsecondary institution directory",
     "county_adjacency": "County Adjacency File"
    },
-   "checked": "The county size tables locate plants. A college reports completions at its reporting address, even when students study elsewhere.",
-   "reopen": "Classroom locations for recent plastics technician courses, including courses in adjoining counties."
+   "checked": "The county tables count plants by size without naming them. A college reports completions at its reporting address, even when students study elsewhere.",
+   "reopen": "A roster of large plastics and rubber plants with their counties, plus recent technician teaching sites in the same or any adjoining county, across state lines too."
   },
   {
    "id": "U03",
@@ -62,7 +62,7 @@
     "patent_support": "Patent government-interest statements"
    },
    "checked": "A patent can acknowledge federal support without giving the award identifier. A grant without a match could still have supported a patent.",
-   "reopen": "Verified grant-to-patent links and the location of the patent owner."
+   "reopen": "Patent outcomes for every eligible grant over the same follow-up period. That includes checking grants without a recorded match and locating the owner of each resulting patent."
   },
   {
    "id": "U05",
@@ -85,7 +85,7 @@
    "sources": {
     "qwi": "Quarterly Workforce Indicators (QWI)"
    },
-   "checked": "The plastics and rubber rate exceeded the cutoff for parity in too many quarters. The broader polymer group missed the separate test for a sustained gap. Withheld county figures leave the exact regional rates open. The held files do not cover the local comparison.",
+   "checked": "The gap in stable-job turnover between plastics and rubber plants and three peer industries exceeded the parity cutoff in too many quarters. The broader polymer group missed the test for a sustained gap against other manufacturing. Withheld counts leave the exact regional rates open. The pinned Atlas raw store lacks the county inputs.",
    "reopen": "Released turnover and stable-job counts for the missing county and industry pairs."
   },
   {
@@ -99,7 +99,7 @@
     "nem": "National Employment Matrix"
    },
    "checked": "Local occupation totals include many industries. Subtracting a national staffing estimate leaves a mix of jobs whose work could involve other materials.",
-   "reopen": "Local job counts that identify both the work and the material used."
+   "reopen": "A count of distinct local workers that identifies polymer work and the industry of each employer outside the core industries."
   },
   {
    "id": "U08",
@@ -112,12 +112,12 @@
     "ipeds": "Postsecondary completions",
     "cip_soc": "Program-to-occupation crosswalk"
    },
-   "checked": "Several programs train people for the same occupation. The crosswalk assigns no share of its openings to polymer programs.",
-   "reopen": "Regional projections that identify openings for polymer technicians."
+   "checked": "Several programs train people for the same occupation. The crosswalk assigns no share of openings to polymer programs. Completions by field count qualifications. One graduate can earn more than one.",
+   "reopen": "Comparable counts of openings and distinct graduates for polymer technicians and peer trades in the same region and period."
   },
   {
    "id": "U09",
-   "question": "Do local polymer employers award more TechCred credentials than local colleges award polymer technician qualifications?",
+   "question": "Do workers at local polymer employers earn more TechCred credentials than local colleges award polymer technician qualifications?",
    "month": "December 2026",
    "lookup": false,
    "reason": "The public records cannot pick out polymer workers or polymer programs",
@@ -125,8 +125,8 @@
     "techcred": "TechCred round announcements",
     "ipeds": "Postsecondary completions"
    },
-   "checked": "The employer list does not flag polymer work. Choosing which employers to include would require a private classification.",
-   "reopen": "Public employer industry classifications linked to counts of credentials earned."
+   "checked": "Workers earn credentials through training providers. Employers apply for funding and reimbursement. A funding approval tells us neither how many credentials workers earned nor which employers are in the polymer industry.",
+   "reopen": "Counts of credentials earned, linked to employer industry and county for the period covered by the college figures."
   },
   {
    "id": "U10",
@@ -137,8 +137,8 @@
    "sources": {
     "qwi": "Quarterly Workforce Indicators (QWI)"
    },
-   "checked": "The comparison covers resin, coatings, plastics and rubber jobs held by workers aged 55 or older. Depending on the withheld jobs, the local share could fall on either side of the share elsewhere in Ohio. The held files lack the county inputs.",
-   "reopen": "Age counts covering the missing counties and industries in both periods.",
+   "checked": "The lookup compared jobs held by workers aged 55 or older in resin, coatings, plastics and rubber. It covered 2014 and April 2025 through March 2026. In the later period, the polymer share falls below that of other local factories if county counts add exactly to Ohio totals. Even fully reported county counts can sum to a different total. Withheld counts also leave the comparison with the rest of Ohio open. The pinned Atlas raw store lacks the county inputs.",
+   "reopen": "Age counts for the missing county and industry cells in both periods, on the same basis as the state totals.",
    "page": "churn",
    "label": "Churn reports age for plastics and rubber jobs in the former 12-county footprint."
   },
@@ -156,7 +156,7 @@
   },
   {
    "id": "U12",
-   "question": "Do plastics and rubber leave the Cleveland–Akron–Canton zone by truck more often than they arrive by truck?",
+   "question": "Do trucks carry a larger share of the value and weight of plastics and rubber leaving the Cleveland–Akron–Canton zone than entering it?",
    "month": "December 2026",
    "lookup": true,
    "reason": "The source prints no error for the figure",
@@ -164,8 +164,8 @@
     "freight_faf": "Freight Analysis Framework",
     "freight_cfs": "Commodity Flow Survey"
    },
-   "checked": "For plastics and rubber, the survey gives sampling errors for shipment totals. It omits the joint uncertainty needed for the truck shares that cross the zone boundary.",
-   "reopen": "Published uncertainty for the inbound and outbound truck shares by value and weight.",
+   "checked": "The desk compared the truck shares of value and weight for shipments crossing the zone boundary. The survey gives sampling errors for shipment totals. It omits the uncertainty for the difference between the outbound and inbound shares.",
+   "reopen": "Published uncertainty for the outbound–inbound difference in truck shares, by value and by weight.",
    "page": "freight",
    "label": "Freight reports total shipment values and weights for the zone across modes."
   },
@@ -179,8 +179,8 @@
     "perm": "Permanent labor certification disclosures",
     "ipeds": "Postsecondary completions"
    },
-   "checked": "Recent forms omit the worker’s major and degree. A certification records an employer’s request. It does not establish that a graduate took the job.",
-   "reopen": "A linked graduate cohort with observed employment and worksite county.",
+   "checked": "The form asks for the worker’s degree and major. Recent public disclosure files omit both. A labor certification is a decision on an employer’s application. It cannot establish that a graduate took the job.",
+   "reopen": "Graduate records that link local program, employer immigration sponsorship, observed employment and worksite county.",
    "figures": [
     {
      "claim": "old-form-narrow",
@@ -217,8 +217,8 @@
    "sources": {
     "sbir": "Small business research awards"
    },
-   "checked": "The title and abstract screen picks out award rows across all phases. The file lacks a verified link from a later project to its first award.",
-   "reopen": "Linked first- and second-phase projects and enough first-phase awards in each cohort to compare rates.",
+   "checked": "The Ohio group of Phase I awards fell below the minimum set for the comparison, so the desk stopped before linking projects. The file also lacks a verified link from a later project to its first award.",
+   "reopen": "Comparable Ohio and national groups with enough Phase I awards, verified links to second-phase awards and the same complete follow-up period.",
    "figures": [
     {
      "claim": "award-narrow",

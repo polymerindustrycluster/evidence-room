@@ -27,10 +27,10 @@ QUESTIONS = [
     "Do jobs turn over at a different rate in local polymer plants than in other factories?",
     "How many people do polymer work outside the core manufacturing industries?",
     "How many polymer technician openings are there per graduate compared with other trades?",
-    "Do local polymer employers award more TechCred credentials than local colleges award polymer technician qualifications?",
+    "Do workers at local polymer employers earn more TechCred credentials than local colleges award polymer technician qualifications?",
     "Is the share of jobs held by older workers higher in polymer manufacturing across the cluster’s 18 counties than elsewhere in Ohio or in other local factories?",
     "Does the decline in polymer patent filings persist when each year has the same time to become public?",
-    "Do plastics and rubber leave the Cleveland–Akron–Canton zone by truck more often than they arrive by truck?",
+    "Do trucks carry a larger share of the value and weight of plastics and rubber leaving the Cleveland–Akron–Canton zone than entering it?",
     "Do employer-sponsored graduates of local polymer programs work in the cluster’s 18 counties?",
     "How many plastics and rubber plants open in Ohio?",
     "How often do early Ohio polymer research awards reach the next phase compared with awards nationwide?"

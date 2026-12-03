@@ -53,7 +53,7 @@
    "url": "https://www.census.gov/topics/employment/commuting/guidance/flows.html",
    "filters": {
     "scope": "2016–2020, Table 2, Summit County workplaces",
-    "reproducibility": "Review the public table layout for the stated scope."
+    "reproducibility": "Select Summit County as workplace and compare same-county residents with all workers there."
    },
    "script": null,
    "key_required": false
@@ -63,8 +63,8 @@
    "agency": "US Census Bureau",
    "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
    "filters": {
-    "scope": "Ohio counties adjoining regional plant counties",
-    "reproducibility": "Review the public table layout for the stated scope."
+    "scope": "Regional plant counties and their neighbors in any state",
+    "reproducibility": "Match plant and teaching-site county codes. Include the plant county and neighbors across state lines."
    },
    "script": null,
    "key_required": false
@@ -75,7 +75,7 @@
    "url": "https://www.census.gov/programs-surveys/asm.html",
    "filters": {
     "scope": "Ohio plastics and rubber manufacturing capital expenditures",
-    "reproducibility": "Review the public table layout for the stated scope."
+    "reproducibility": "Check whether the Ohio spending tables identify individual plants or counties."
    },
    "script": null,
    "key_required": false
@@ -83,10 +83,10 @@
   "patent_support": {
    "name": "Patent government-interest statements",
    "agency": "US Patent and Trademark Office",
-   "url": "https://patentsview.org/download/data-download-tables",
+   "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview-data",
    "filters": {
     "scope": "Government support statements and award identifiers",
-    "reproducibility": "Review the public table layout for the stated scope."
+    "reproducibility": "Compare the government-interest statement on a granted patent with the award numbers extracted from it."
    },
    "script": null,
    "key_required": false
@@ -97,7 +97,7 @@
    "url": "https://www.census.gov/programs-surveys/bds/data.html",
    "filters": {
     "scope": "State, county and metro manufacturing entries and exits, 1978–2023 release",
-    "reproducibility": "Review the public table layout for the stated scope."
+    "reproducibility": "Check which industries the entry and exit tables distinguish at each geographic level."
    },
    "script": null,
    "key_required": false
@@ -108,7 +108,7 @@
    "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56",
    "filters": {
     "scope": "Polymer technician programs and related occupations",
-    "reproducibility": "Review the public table layout for the stated scope."
+    "reproducibility": "Follow the occupations linked to a program and check whether the crosswalk allocates openings among programs."
    },
    "script": null,
    "key_required": false
@@ -116,10 +116,10 @@
   "techcred": {
    "name": "TechCred round announcements",
    "agency": "State of Ohio",
-   "url": "https://techcred.ohio.gov/",
+   "url": "https://development.ohio.gov/business/workforce-development/tech-cred/apply",
    "filters": {
-    "scope": "Ohio employer credentials, 2020–2025 rounds",
-    "reproducibility": "Review the public table layout for the stated scope."
+    "scope": "Ohio employer funding approvals, 2020–2025 rounds",
+    "reproducibility": "Distinguish approval for funding from reimbursement for a credential a worker earned."
    },
    "script": null,
    "key_required": false

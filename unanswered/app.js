@@ -71,5 +71,15 @@
     }
   }
   svg.setAttribute("viewBox", "0 0 340 " + y);
-  await PV.methodology({page: "unanswered", meta: data.meta, registry});
+  await PV.methodology({page: "unanswered", meta: data.meta, registry,
+    sourcesNote: "Each question links to the public records the desk reviewed."});
+  const repro = document.querySelector(".pv-repro");
+  repro.replaceChildren(repro.querySelector("summary"));
+  add(repro, "p", "For the national degree counts, check the old-form fiscal year 2024 permanent labor certification workbook (PERM_Disclosure_Data_FY2024_Q4.xlsx). Count decision rows by the degree and major recorded.");
+  add(repro, "p", "For the Ohio award averages, check award_data.csv. Search titles and abstracts, count award rows across all phases from 2020 through 2023, then divide by the number of years.");
+  const links = add(repro, "p");
+  add(links, "a", "Read the narrow and wide screening rules").href = "https://github.com/polymerindustrycluster/evidence-room/blob/main/_data/build/derive_unanswered.py";
+  links.append(" or ");
+  add(links, "a", "browse the source register").href = "../sources/#sec-register";
+  links.append(".");
 })();
