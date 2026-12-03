@@ -109,7 +109,7 @@ def build(root):
         check_reference(pp[claim-1])
         match(pp[ref-1], r'23\. Ohio .*?June 2019')
         for key, offset, pattern, value, measure, unit, year, codes in [
-            ('claim', 0, r'\$40\+ billion to the Ohio GDP', 40, 'claimed GDP floor', BILLIONS, None, []),
+            ('claim', 0, r'\$40\+ billion to the Ohio GDP', 40, 'claimed GDP floor', 'billion dollars (price basis unstated)', None, []),
             ('chemicals', 2, r'\$429 billion', 429, 'US market revenue', BILLIONS, 2020, ['selected 325']),
             ('plastics', 3, r'\$249 billion', 249, 'US market revenue', BILLIONS, 2020, ['326']),
             ('share', 4, r'6\.25%', 6.25, 'estimated Ohio market share', 'percent', 2020, ['selected 325', '326']),

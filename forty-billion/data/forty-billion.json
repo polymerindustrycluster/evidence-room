@@ -74,7 +74,7 @@
     "claim": {
       "value": 40,
       "measure": "claimed GDP floor",
-      "unit": "billion current dollars",
+      "unit": "billion dollars (price basis unstated)",
       "year": null,
       "industries": [],
       "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
