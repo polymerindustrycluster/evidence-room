@@ -1,0 +1,127 @@
+"""Rebuild the figures on the unanswered questions page.
+
+WHAT IT ADDS
+  Counts of historical certification decisions and annual research award rows under two screens.
+
+WHAT ONE ROW IS
+  One disclosure decision or one award record. Neither identifies a graduate's employment or an award conversion.
+
+TRAPS
+  The old form covers national decisions. Award rows span all phases. Both screens depend on words in the record.
+"""
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+PAGE = Path(__file__).resolve().parents[2] / 'unanswered'
+QUESTIONS = [
+    "How far do polymer workers travel to jobs in Summit County?",
+    "Which large plastics and rubber plants lack a nearby technician classroom?",
+    "Did the local plants that cut jobs also increase capital spending?",
+    "How often does a local polymer research grant lead to a locally owned patent?",
+    "Are local polymer plants opening faster than they close?",
+    "Do jobs turn over at a different rate in local polymer plants than in other factories?",
+    "How many people do polymer work outside the core manufacturing industries?",
+    "How many polymer technician openings are there per graduate compared with other trades?",
+    "Do local polymer employers award more TechCred credentials than local colleges award polymer technician qualifications?",
+    "Are polymer workers in the cluster’s 18 counties older than those elsewhere in Ohio?",
+    "Does the decline in polymer patent filings persist when each year has the same time to become public?",
+    "Does freight leaving the Cleveland–Akron–Canton zone travel by truck more often than freight arriving?",
+    "Do employer-sponsored graduates of local polymer programs work in the cluster’s 18 counties?",
+    "How many plastics and rubber plants open in Ohio?",
+    "How often do early Ohio polymer research awards reach the next phase compared with awards nationwide?"
+]
+REASONS = [
+    "The source does not hold the field or the place",
+    "Two sources cannot be joined to answer it",
+    "The public records cannot pick out polymer workers or polymer programs",
+    "The records lack the fields and the link the question needs",
+    "The two sources count different things",
+    "The source prints no error for the figure",
+    "Withheld data leave the direction of the gap open",
+    "Measured, and the result met neither test set in advance",
+    "The test is unfinished"
+]
+BANNED = re.compile(r'\b(no difference|no effect|no evidence of|not significant|too small|too uncertain to call)\b', re.I)
+
+
+def pinned(path, digest):
+    with path.open('rb') as stream:
+        if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
+            raise ValueError(f'Changed release: {path.name}')
+    return path
+
+
+def rebuild(raw):
+    book = pinned(raw / 'dol-oflc/2026-12-02-er/PERM_Disclosure_Data_FY2024_Q4.xlsx',
+                  '57fd1d69396113d04f1a02bb05baa3c0c1f2a393e3ad6bb9b69fa2b55291bee2')
+    path = str(book).replace("'", "''")
+    query = rf"""WITH majors AS (
+      SELECT trim(regexp_replace(lower(FOREIGN_WORKER_INFO_MAJOR), '[^a-z0-9]+', ' ', 'g')) major,
+             trim(regexp_replace(lower(FOREIGN_WORKER_EDUCATION), '[^a-z0-9]+', ' ', 'g'))
+               IN ('associate s','bachelor s','master s','doctorate') degree
+      FROM read_xlsx('{path}', all_varchar=true)
+    ), screens AS (
+      SELECT *, regexp_matches(major, '(polymers?( and plastics)?|plastics( and polymers?)?) (science and )?engineering|polymer chemistry|plastics and polymer engineering technology') narrow,
+             regexp_matches(major, '\b(polymer[a-z]*|macromolecular sciences?|plastics?|rubber|elastomers?)\b') extra
+      FROM majors
+    ) SELECT count(*) total, countif(degree AND narrow) n, countif(degree AND (narrow OR extra)) w FROM screens"""
+    row = json.loads(subprocess.check_output(['duckdb','-init','/dev/null','-json','-c',query]))[0]
+    # Independent row counts from the workbook's used range and a second CSV parser.
+    if row['total'] != 92258:
+        raise ValueError('Incomplete workbook')
+    awards = pinned(raw / 'sbir/2026-12-02-er/award_data.csv',
+                    '81e1662648f81e83b9571c91ee7c5baadcc92a96097de1fafcee7969ef46ea1d')
+    narrow = re.compile(r'\b(polymer(s|ic|ization)?|copolymers?|thermoplastics?|thermosets?|elastomer(s|ic)?|polyethylene|polypropylene|polyurethane|polystyrene|epox(y|ies))\b', re.I)
+    extra = re.compile(r'\b(composites?|resins?|rubber|plastics?|hydrogels?|silicones?|membranes?|adhesives?|coatings?)\b', re.I)
+    n = w = total = 0
+    csv.field_size_limit(10000000)
+    with awards.open(encoding='utf-8-sig', newline='') as stream:
+        for award in csv.DictReader(stream):
+            total += 1
+            if (award['Program'] not in ('SBIR','STTR') or award['State'].strip().upper() not in ('OH','OHIO')
+                    or not '2020' <= award['Award Year'] <= '2023'):
+                continue
+            words = award['Award Title'] + ' ' + award['Abstract']
+            hit = bool(narrow.search(words))
+            n += hit
+            w += hit or bool(extra.search(words))
+    if total != 207731:
+        raise ValueError('Incomplete award file')
+    return {'old-form-narrow':row['n'], 'old-form-wide':row['w'], 'award-narrow':n / 4, 'award-wide':w / 4}
+
+
+def validate(questions, claims, values):
+    expected = {f'U{i:02}': q for i, q in enumerate(QUESTIONS, 1)}
+    if len(questions) != len(expected) or {q['id']: q['question'] for q in questions} != expected:
+        raise ValueError('Public questions changed')
+    guards = {c['id']: c for c in claims}
+    for q in questions:
+        if not all(q[k] for k in ('sources','checked','reopen','month')) or type(q['lookup']) != bool:
+            raise ValueError('Incomplete entry')
+        prose = ' '.join(v for v in q.values() if isinstance(v,str))
+        if q['reason'] not in REASONS or BANNED.search(prose) or re.search(r'(?<!\w)[0-9](?!\w)', prose.replace('Table 2', 'Table two')):
+            raise ValueError('Invalid entry wording')
+        keys = {'U13':['old-form-narrow','old-form-wide'], 'U15':['award-narrow','award-wide']}.get(q['id'], [])
+        if [f['claim'] for f in q.get('figures', [])] != keys:
+            raise ValueError('Figure attached to the wrong claim')
+        for f in q.get('figures', []):
+            key = f['claim']
+            if f['value'] < 10 or f['value'] != values[key] or json.dumps(f, separators=(',', ':'), ensure_ascii=False) not in guards[key]['assert']:
+                raise ValueError(f'Figure differs from its source or guard: {key}')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check', action='store_true', required=True)
+    parser.add_argument('--raw-dir', type=Path, required=True)
+    values = rebuild(parser.parse_args().raw_dir)
+    validate(json.loads((PAGE/'data/questions.json').read_text())['questions'],
+             json.loads((PAGE/'claims.json').read_text())['claims'], values)
+    for key, value in values.items():
+        rows = '92,258 / 92,258' if key.startswith('old-form') else '207,731 / 207,731'
+        print(f'{key}: {value:g}, rows parsed / independent count: {rows}')
