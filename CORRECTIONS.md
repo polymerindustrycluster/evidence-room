@@ -13,7 +13,7 @@ page, the figure, and what you think it should be.
 
 ## 2026-12-03 — Script credit for the SBA award file, *unanswered, sources*
 
-The Sources register said “Fetched by” beside the script for the SBA award file used on the Unanswered page. The script reads a local copy to calculate award averages. The credit now says “Local script”.
+The Sources register said “Fetched by” beside the script for the SBA award file and the labor-certification disclosures used on the Unanswered page. The script reads local copies of both files to count yearly records. Both credits now say “Local script”.
 
 ## 2026-12-03 — Downloading PDF reports, *sources*
 
