@@ -17,8 +17,8 @@ WHAT IT ADDS
   verify_consistency.py, so a page generated from it stays true by construction.
 
 WHAT ONE ROW IS
-  One row of `sources` is one dataset in the registry: its endpoint, the exact filter
-  values applied to it, whether it needs a key, how you actually get it, its licence,
+  One row of `sources` is one dataset in the registry: its endpoint, its filters
+  and scope notes, whether it needs a key, how you actually get it, its licence,
   and every page here that rests on it. One row of `pages` is one artifact and the
   sources it rests on, which is the same relation read the other way.
 
@@ -902,8 +902,8 @@ def build():
                   "industry-code arithmetic, occupations for the education-boundary "
                   "example, peers for the disclosure rates, revisions for how far these "
                   "series move after publication, and laborshed for the measured gap.",
-        "row": "One row of the register is one source: its endpoint, the exact filter "
-               "values applied to it, whether it needs a key, and every page here that "
+        "row": "One row of the register is one source: its endpoint, its filters "
+               "and scope notes, whether it needs a key, and every page here that "
                "rests on it.",
         "fetched": FETCHED,
         # Masthead date: the newest page data this build joins (masthead.EXTRA_READS), not

@@ -8,7 +8,7 @@ example), peers (disclosure rates), revisions (how far series move after publica
 laborshed (the measured gap). Registry read 2026-09-08, as of 2026-09-11. Status in the
 data: PUBLISHED.
 
-**What a row is:** one source in the register: its endpoint, the exact filter values applied,
+**What a row is:** one source in the register: its endpoint, its filters and scope notes,
 whether it needs a key, how you get it, its licence, and every page here that rests on it.
 `pages` reads the same relation the other way.
 

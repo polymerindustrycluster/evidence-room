@@ -1181,10 +1181,8 @@ const PV = (() => {
           <h3>How we checked it</h3>
           <p>${list.length
             ? `<b>${list.length}</b> sentences on this page carry a written condition tying
-               each one to the data it came from, and ${manual.length === 0
-                 ? `all ${auto.length}` : auto.length} of them re-run on every build. That is
-               a consistency check, not a check against the world: a sentence that matches
-               its data file and still misreads what happened passes.${manual.length === 0
+               each one to its data. The checks run ${auto.length} registered assertions against
+               the shipped files. This is a consistency check, not a check against the world.${manual.length === 0
                  ? "" : manual.length === 1
                    ? ` One rests on a person having read a document correctly instead, so
                        attack that one first.`
@@ -1273,10 +1271,8 @@ const PV = (() => {
     sec.className = "band pv-breaks-all";
     sec.innerHTML = `<div class="wrap"><details>
       <summary>What would prove this page wrong</summary>
-      <p class="intro">Each finding below holds only while the data does. Under each is the
-        change in the data that would make it wrong. The checks re-run these sentences
-        against the files this page ships with, so a change in the world shows up here
-        only once the data is refreshed.</p>
+      <p class="intro">Under each finding is the change in the data that would overturn it.
+        The checks test each finding’s registered assertion against the shipped data files.</p>
       <ul>${[hero, ...list.filter(c => c !== hero)].filter(Boolean).map(c =>
         `<li><p class="said">${c.guards}</p><p><b>Breaks if:</b> ${c.breaks_if}</p></li>`).join("")}
       </ul></details></div>`;

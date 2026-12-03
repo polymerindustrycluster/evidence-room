@@ -11,17 +11,21 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-03 — Pages in the article claim tally, *sources*
+
+The guide said its tally covered 25 pages. The tally already counted 26. The guide now reads the page count from the same tally.
+
 ## 2026-12-03 — What the claim checks read
 
-The byline box said every numbered sentence was checked against its data. The checks run registered assertions against data files. They do not read the displayed figures.
+The byline box said every numbered sentence was checked against its data. The checks run registered assertions against data files. They do not read the displayed figures. The story and method boxes also described the sentences themselves as the things being tested. The byline box appears on the corrections log as well as on the pages listed below.
 
-Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, corrections, cost-scissors, federal-money, freight, funding-map, index, key-figures, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
+Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, index, key-figures, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
 
-## 2026-12-03 — What the reproduction box lists
+## 2026-12-03 — What the reproduction box and source register list
 
-The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it.
+The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it. The Sources guide also described these entries as exact filter values, though some are notes on what the records cover.
 
-Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, timeline, value-per-worker, wages*.
+Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, value-per-worker, wages*.
 
 ## 2026-12-03 — Attribution licences and terms, *sources*
 
@@ -29,7 +33,7 @@ The guide counted two entries with attribution licences and eighteen with terms 
 
 ## 2026-12-03 — Counties in the worked examples, *sources*
 
-The guide said every federal-data page used twelve counties. Its worked examples use that footprint. Newer pages also use an eighteen-county footprint.
+The guide described the twelve counties in its examples as the site’s footprint and said every federal-data page used them. Its worked examples use that footprint. Newer pages also use an eighteen-county footprint.
 
 ## 2026-12-03 — Files behind the guide, *sources*
 

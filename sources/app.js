@@ -50,6 +50,8 @@ const pageLink = p => `<a href="../${p}/">${p}</a>` + ((D.statuses || {})[p] ===
   ? ` <span class="status-tag" data-status="INTERNAL">Internal</span>` : "");
 const T = D.totals, DC = D.doublecount, C = D.classification;
 
+document.getElementById("articlecount").textContent = D.checks.n_pages + " ";
+
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight",
   "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
   "seventeen", "eighteen", "nineteen", "twenty"];
@@ -519,7 +521,7 @@ function drawRegistry() {
               : `<p class="ep">No endpoint. This is an internal record and cannot be
                  fetched by anyone, including us. The published file is the artifact.</p>`}
       ${s.terms ? `<p class="terms"><b>Terms.</b> ${s.terms}</p>` : ""}
-      ${filters ? `<details><summary>The exact filters applied to it
+      ${filters ? `<details><summary>Filters and scope notes
         (${s.filters.length})</summary><dl>${filters}</dl></details>` : ""}
       <p class="dep">${s.docs ? `<a href="${s.docs}">Agency documentation</a> &middot; ` : ""}
         ${s.script ? `Fetched by <span class="mono">${s.script}</span> &middot; ` : ""}
