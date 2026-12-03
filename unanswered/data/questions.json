@@ -44,7 +44,7 @@
    "reason": "Two sources cannot be joined to answer it",
    "sources": {
     "asm": "Annual Survey of Manufactures",
-    "economic_census": "Economic Census manufacturing tables",
+    "economic_census_manufacturing": "Economic Census manufacturing tables",
     "cbp": "County Business Patterns"
    },
    "checked": "Spending covers all Ohio plants in the industry. The size tables group local plants by headcount. Neither identifies which local plant made an investment.",

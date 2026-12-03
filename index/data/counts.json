@@ -1,8 +1,8 @@
 {
  "status": "PUBLISHED",
- "n_pieces": 23,
+ "n_pieces": 24,
  "as_of": "2026-12-02",
- "total_claims": 566,
+ "total_claims": 572,
  "total_manual": 22,
  "pages": {
   "accountability": {
@@ -122,6 +122,11 @@
   "unanswered": {
    "claims": 4,
    "manual": 0
+  },
+  "value-per-worker": {
+   "claims": 6,
+   "manual": 0,
+   "status": "PUBLISHED"
   },
   "wages": {
    "claims": 38,

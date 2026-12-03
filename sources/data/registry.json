@@ -624,6 +624,48 @@
    "n_pages": 2
   },
   {
+   "key": "economic_census_manufacturing",
+   "name": "Economic Census manufacturing tables",
+   "short": "Economic Census manufacturing tables",
+   "agency": "US Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
+   "docs": null,
+   "script": "_data/build/fetch_value_added.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "US federal statistical data. Credit the US Census Bureau.",
+   "is": "A census of manufacturers.",
+   "good": "Comparing state value added per production-worker hour at the same industry mix.",
+   "cannot": "County tables lack the detailed industries this comparison needs.",
+   "filters": [
+    [
+     "2017 archive",
+     "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector31/EC1731BASIC.zip"
+    ],
+    [
+     "industries",
+     "NAICS 326, 3261, 3262 and their sixteen six-digit descendants"
+    ],
+    [
+     "geography",
+     "US and states, including Ohio (39); county rows (GEOTYPE 03) counted to check they stop at three digits"
+    ],
+    [
+     "measures",
+     "VALADD, EMP and HOURS and their disclosure flags"
+    ]
+   ],
+   "pages": [
+    "unanswered",
+    "value-per-worker"
+   ],
+   "n_pages": 2
+  },
+  {
    "key": "freight_cfs",
    "name": "Commodity Flow Survey",
    "short": "Commodity Flow Survey",
@@ -1356,39 +1398,6 @@
    "n_pages": 1
   },
   {
-   "key": "economic_census",
-   "name": "Economic Census manufacturing tables",
-   "short": "Economic Census manufacturing tables",
-   "agency": "US Census Bureau",
-   "url": "https://www.census.gov/programs-surveys/economic-census.html",
-   "docs": null,
-   "script": null,
-   "key_required": false,
-   "route": "portal",
-   "route_label": "web portal query",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": null,
-   "is": "Manufacturing totals by industry.",
-   "good": "Comparing state investment with national figures.",
-   "cannot": "Cannot identify changes at the same plant.",
-   "filters": [
-    [
-     "scope",
-     "Ohio plastics and rubber manufacturing"
-    ],
-    [
-     "reproducibility",
-     "Review the public table layout for the stated scope."
-    ]
-   ],
-   "pages": [
-    "unanswered"
-   ],
-   "n_pages": 1
-  },
-  {
    "key": "freight_cbp",
    "name": "County Business Patterns, 2022 county file",
    "short": "County Business Patterns, 2022 county file",
@@ -1957,7 +1966,7 @@
     "cip_soc",
     "commuting_flows",
     "county_adjacency",
-    "economic_census",
+    "economic_census_manufacturing",
     "freight_cfs",
     "freight_faf",
     "ipeds",
@@ -2169,6 +2178,13 @@
    "n_sources": 1
   },
   {
+   "slug": "value-per-worker",
+   "sources": [
+    "economic_census_manufacturing"
+   ],
+   "n_sources": 1
+  },
+  {
    "slug": "wages",
    "sources": [
     "qcew"
@@ -2188,7 +2204,7 @@
  ],
  "totals": {
   "n_sources": 44,
-  "n_pages": 25,
+  "n_pages": 26,
   "n_key_required": 5,
   "key_sources": [
    "cbp",
@@ -2206,23 +2222,23 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 197,
+  "n_filter_lines": 199,
   "routes": {
-   "bulk": 11,
+   "bulk": 12,
    "internal": 6,
    "api": 15,
-   "portal": 12
+   "portal": 11
   },
   "n_licensed": 2,
   "licensed_sources": [
    "ipeds",
    "onet_education"
   ],
-  "n_terms": 17,
+  "n_terms": 18,
   "n_public": 38,
   "most_used": "qcew",
   "most_used_pages": 8,
-  "n_single_source_pages": 8,
+  "n_single_source_pages": 9,
   "single_source_pages": [
    "churn",
    "laborshed",
@@ -2231,9 +2247,10 @@
    "peers",
    "reach",
    "revisions",
+   "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 62,
+  "n_build_scripts": 64,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -2262,6 +2279,7 @@
   "sources": "PUBLISHED",
   "timeline": "PUBLISHED",
   "unanswered": "PUBLISHED",
+  "value-per-worker": "PUBLISHED",
   "wages": "PUBLISHED"
  },
  "footprint": {
@@ -3649,14 +3667,14 @@
   }
  ],
  "checks": {
-  "n_pages": 25,
-  "n_claims": 566,
+  "n_pages": 26,
+  "n_claims": 572,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 544,
+  "n_auto": 550,
   "n_hub_claims": 7,
-  "n_site_claims": 573,
-  "n_site_pages": 27
+  "n_site_claims": 579,
+  "n_site_pages": 28
  },
  "vintage": {
   "n_revised": 259,

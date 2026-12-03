@@ -1,0 +1,600 @@
+{
+  "meta": {
+    "source": "U.S. Census Bureau Economic Census",
+    "cluster_county_count": 18,
+    "scope": "NAICS 326; Ohio compared with U.S. rates at Ohio's industry mix",
+    "units": {
+      "EMP": "dollars per employee",
+      "HOURS": "dollars per production-worker hour",
+      "gap_pct": "percent difference from U.S. benchmark"
+    },
+    "method": "Four- and six-digit hourly gaps among the ten largest states by employment. Six-digit rows are ordered by their upper gap bound. Missing hours are bounded by assigning all unassigned hours to the missing code with the lowest or highest US rate.",
+    "derived_note": "The main US benchmark includes Ohio. The rest-of-US benchmark subtracts Ohio value added and hours from each US industry. Only for that benchmark in 2022, 326191 and 326199 are pooled because Ohio's value added is withheld for both. Their combined Ohio value added comes from the published 326 total less released cells."
+  },
+  "years": {
+    "2017": {
+      "source": {
+        "year": 2017,
+        "table": "EC1731BASIC",
+        "url": "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector31/EC1731BASIC.zip",
+        "snapshot_date": "2026-12-01",
+        "bytes": 3539042,
+        "sha256": "d32bd0d70f5bd19bf47bb11ac62c4a8a5cc9d7b3e003341edf38457356f9f8a1",
+        "member": "EC1731BASIC.dat",
+        "yield": {
+          "01": {
+            "read": 648,
+            "file": 648
+          },
+          "02": {
+            "read": 22555,
+            "file": 22555
+          },
+          "03": {
+            "read": 19998,
+            "file": 19998
+          },
+          "07": {
+            "read": 3127,
+            "file": 3127
+          },
+          "08": {
+            "read": 6166,
+            "file": 6166
+          },
+          "09": {
+            "read": 4204,
+            "file": 4204
+          },
+          "10": {
+            "read": 651,
+            "file": 651
+          }
+        },
+        "selected": {
+          "us": 19,
+          "states": 690
+        }
+      },
+      "ohio": {
+        "4": {
+          "EMP": {
+            "ohio": 141358.44059290926,
+            "us_at_ohio_mix": 154959.11666222184,
+            "gap_pct": -8.776944759538864
+          },
+          "HOURS": {
+            "ohio": 93.03951352288135,
+            "us_at_ohio_mix": 101.10537032008247,
+            "gap_pct": -7.977673957046975
+          }
+        },
+        "6": {
+          "EMP": {
+            "ohio": 141358.44059290926,
+            "us_at_ohio_mix": 149494.1931688241,
+            "gap_pct": -5.442186350828439
+          },
+          "HOURS": {
+            "ohio": 93.03951352288135,
+            "us_at_ohio_mix": 98.64701298243406,
+            "gap_pct": -5.684408772266869
+          }
+        }
+      },
+      "hourly_rank": {
+        "4": {
+          "included": [
+            {
+              "fips": "13",
+              "state": "Georgia",
+              "employees": 27553,
+              "rank": 1,
+              "gap_pct": 20.63433394152539
+            },
+            {
+              "fips": "17",
+              "state": "Illinois",
+              "employees": 40678,
+              "rank": 2,
+              "gap_pct": 14.24822424475948
+            },
+            {
+              "fips": "48",
+              "state": "Texas",
+              "employees": 41896,
+              "rank": 3,
+              "gap_pct": 5.945450324408298
+            },
+            {
+              "fips": "42",
+              "state": "Pennsylvania",
+              "employees": 38240,
+              "rank": 4,
+              "gap_pct": 2.4527048988980296
+            },
+            {
+              "fips": "06",
+              "state": "California",
+              "employees": 50386,
+              "rank": 5,
+              "gap_pct": 0.09909131372586398
+            },
+            {
+              "fips": "37",
+              "state": "North Carolina",
+              "employees": 33579,
+              "rank": 6,
+              "gap_pct": -3.5407423772928603
+            },
+            {
+              "fips": "55",
+              "state": "Wisconsin",
+              "employees": 31091,
+              "rank": 7,
+              "gap_pct": -6.876939293877297
+            },
+            {
+              "fips": "39",
+              "state": "Ohio",
+              "employees": 64563,
+              "rank": 8,
+              "gap_pct": -7.977673957046975
+            },
+            {
+              "fips": "26",
+              "state": "Michigan",
+              "employees": 50167,
+              "rank": 9,
+              "gap_pct": -12.783398964431337
+            },
+            {
+              "fips": "18",
+              "state": "Indiana",
+              "employees": 41050,
+              "rank": 10,
+              "gap_pct": -23.32211580245747
+            }
+          ],
+          "excluded": []
+        },
+        "6": {
+          "included": [
+            {
+              "fips": "13",
+              "state": "Georgia",
+              "employees": 27553,
+              "gap_low_pct": 18.09886335457042,
+              "gap_high_pct": 19.49080432976416,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 42616000,
+              "unassigned_hours": 1442000
+            },
+            {
+              "fips": "17",
+              "state": "Illinois",
+              "employees": 40678,
+              "gap_low_pct": 14.08717859219546,
+              "gap_high_pct": 14.08717859219546,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 62450000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "48",
+              "state": "Texas",
+              "employees": 41896,
+              "gap_low_pct": 4.370634914085438,
+              "gap_high_pct": 5.460633662562928,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 68942000,
+              "unassigned_hours": 1315000
+            },
+            {
+              "fips": "06",
+              "state": "California",
+              "employees": 50386,
+              "gap_low_pct": 3.4454384246953356,
+              "gap_high_pct": 3.4454384246953356,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 74379000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "42",
+              "state": "Pennsylvania",
+              "employees": 38240,
+              "gap_low_pct": 0.5633664427096715,
+              "gap_high_pct": 0.5633664427096715,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 59622000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "39",
+              "state": "Ohio",
+              "employees": 64563,
+              "gap_low_pct": -5.684408772266869,
+              "gap_high_pct": -5.684408772266869,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 98093000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "37",
+              "state": "North Carolina",
+              "employees": 33579,
+              "gap_low_pct": -5.867869240833315,
+              "gap_high_pct": -5.867869240833315,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 51242000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "55",
+              "state": "Wisconsin",
+              "employees": 31091,
+              "gap_low_pct": -5.968841214556077,
+              "gap_high_pct": -5.968841214556077,
+              "exact": true,
+              "cells_published": 15,
+              "hours": 46982000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "26",
+              "state": "Michigan",
+              "employees": 50167,
+              "gap_low_pct": -9.444364848416052,
+              "gap_high_pct": -9.155498180748998,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 71588000,
+              "unassigned_hours": 399000
+            },
+            {
+              "fips": "18",
+              "state": "Indiana",
+              "employees": 41050,
+              "gap_low_pct": -21.50898826182965,
+              "gap_high_pct": -21.50898826182965,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 66105000,
+              "unassigned_hours": 0
+            }
+          ],
+          "ohio": {
+            "rank_low": 6,
+            "rank_high": 6,
+            "of": 10
+          }
+        }
+      },
+      "ohio_withheld_pair": null,
+      "rest_of_us_hourly_gap_pct": -6.507591980805303,
+      "industries": {
+        "326199": {
+          "ohio_hours_share_pct": 52.38294271762511,
+          "ohio_value_added_per_hour": 82.25583839327417,
+          "us_value_added_per_hour": 91.10620562998871
+        },
+        "ohio_above_us": 8,
+        "ohio_value_added_published": 16
+      },
+      "county_rows": {
+        "naics_326": 902,
+        "finer": 0
+      }
+    },
+    "2022": {
+      "source": {
+        "year": 2022,
+        "table": "EC2231BASIC",
+        "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
+        "snapshot_date": "2026-12-01",
+        "bytes": 4264760,
+        "sha256": "eb1fd1a27a54550cffdaa1c19a97f2807547a47d15ed8c63ee14e97f04dbca0b",
+        "member": "EC2231BASIC.dat",
+        "yield": {
+          "01": {
+            "read": 630,
+            "file": 630
+          },
+          "02": {
+            "read": 22076,
+            "file": 22076
+          },
+          "03": {
+            "read": 20961,
+            "file": 20961
+          },
+          "07": {
+            "read": 3749,
+            "file": 3749
+          },
+          "08": {
+            "read": 6850,
+            "file": 6850
+          },
+          "09": {
+            "read": 4315,
+            "file": 4315
+          },
+          "10": {
+            "read": 919,
+            "file": 919
+          }
+        },
+        "selected": {
+          "us": 19,
+          "states": 673
+        }
+      },
+      "ohio": {
+        "4": {
+          "EMP": {
+            "ohio": 167800.85810423616,
+            "us_at_ohio_mix": 182730.33804716292,
+            "gap_pct": -8.170225099169608
+          },
+          "HOURS": {
+            "ohio": 110.29469485517814,
+            "us_at_ohio_mix": 120.11972446223297,
+            "gap_pct": -8.17936408948717
+          }
+        },
+        "6": {
+          "EMP": {
+            "ohio": 167800.85810423616,
+            "us_at_ohio_mix": 176387.53619402283,
+            "gap_pct": -4.868075304562057
+          },
+          "HOURS": {
+            "ohio": 110.29469485517814,
+            "us_at_ohio_mix": 117.59581294177306,
+            "gap_pct": -6.208654801519187
+          }
+        }
+      },
+      "hourly_rank": {
+        "4": {
+          "included": [
+            {
+              "fips": "13",
+              "state": "Georgia",
+              "employees": 35450,
+              "rank": 1,
+              "gap_pct": 20.296474477869324
+            },
+            {
+              "fips": "06",
+              "state": "California",
+              "employees": 52880,
+              "rank": 2,
+              "gap_pct": 13.66796527077226
+            },
+            {
+              "fips": "48",
+              "state": "Texas",
+              "employees": 52455,
+              "rank": 3,
+              "gap_pct": 5.059669941907684
+            },
+            {
+              "fips": "17",
+              "state": "Illinois",
+              "employees": 46249,
+              "rank": 4,
+              "gap_pct": 4.669831440143475
+            },
+            {
+              "fips": "55",
+              "state": "Wisconsin",
+              "employees": 33982,
+              "rank": 5,
+              "gap_pct": 0.11867191847865594
+            },
+            {
+              "fips": "42",
+              "state": "Pennsylvania",
+              "employees": 43292,
+              "rank": 6,
+              "gap_pct": -0.4014323413634082
+            },
+            {
+              "fips": "37",
+              "state": "North Carolina",
+              "employees": 38417,
+              "rank": 7,
+              "gap_pct": -5.632348072109986
+            },
+            {
+              "fips": "39",
+              "state": "Ohio",
+              "employees": 68057,
+              "rank": 8,
+              "gap_pct": -8.17936408948717
+            },
+            {
+              "fips": "18",
+              "state": "Indiana",
+              "employees": 41401,
+              "rank": 9,
+              "gap_pct": -12.697781147863553
+            },
+            {
+              "fips": "26",
+              "state": "Michigan",
+              "employees": 50006,
+              "rank": 10,
+              "gap_pct": -16.335657105466133
+            }
+          ],
+          "excluded": []
+        },
+        "6": {
+          "included": [
+            {
+              "fips": "13",
+              "state": "Georgia",
+              "employees": 35450,
+              "gap_low_pct": 18.339294597820388,
+              "gap_high_pct": 18.702043662766627,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 51725000,
+              "unassigned_hours": 1718000
+            },
+            {
+              "fips": "06",
+              "state": "California",
+              "employees": 52880,
+              "gap_low_pct": 13.423808418442881,
+              "gap_high_pct": 13.423808418442881,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 76028000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "17",
+              "state": "Illinois",
+              "employees": 46249,
+              "gap_low_pct": 3.8249899415575963,
+              "gap_high_pct": 4.017061185488829,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 69426000,
+              "unassigned_hours": 1381000
+            },
+            {
+              "fips": "48",
+              "state": "Texas",
+              "employees": 52455,
+              "gap_low_pct": 2.8527164569899064,
+              "gap_high_pct": 3.3842803815510485,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 81320000,
+              "unassigned_hours": 1337000
+            },
+            {
+              "fips": "42",
+              "state": "Pennsylvania",
+              "employees": 43292,
+              "gap_low_pct": -0.2483471391653492,
+              "gap_high_pct": -0.2483471391653492,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 68016000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "55",
+              "state": "Wisconsin",
+              "employees": 33982,
+              "gap_low_pct": -0.40333161574922727,
+              "gap_high_pct": -0.3131013049196964,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 49556000,
+              "unassigned_hours": 141000
+            },
+            {
+              "fips": "39",
+              "state": "Ohio",
+              "employees": 68057,
+              "gap_low_pct": -6.208654801519187,
+              "gap_high_pct": -6.208654801519187,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 103541000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "37",
+              "state": "North Carolina",
+              "employees": 38417,
+              "gap_low_pct": -6.584395513417164,
+              "gap_high_pct": -6.584395513417164,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 59262000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "18",
+              "state": "Indiana",
+              "employees": 41401,
+              "gap_low_pct": -10.603664268256964,
+              "gap_high_pct": -7.763006656809256,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 63956000,
+              "unassigned_hours": 5938000
+            },
+            {
+              "fips": "26",
+              "state": "Michigan",
+              "employees": 50006,
+              "gap_low_pct": -11.080027392648159,
+              "gap_high_pct": -10.95951354192055,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 72267000,
+              "unassigned_hours": 287000
+            }
+          ],
+          "ohio": {
+            "rank_low": 7,
+            "rank_high": 7,
+            "of": 10
+          }
+        }
+      },
+      "ohio_withheld_pair": {
+        "codes": [
+          "326191",
+          "326199"
+        ],
+        "combined_dollars": 5330095000,
+        "split_gaps_pct": {
+          "all_to_326191": {
+            "EMP": -4.868075304562057,
+            "HOURS": -6.208654801519187
+          },
+          "all_to_326199": {
+            "EMP": -4.868075304562057,
+            "HOURS": -6.208654801519187
+          },
+          "by_hours": {
+            "EMP": -4.868075304562057,
+            "HOURS": -6.208654801519187
+          }
+        }
+      },
+      "rest_of_us_hourly_gap_pct": -7.2889105361159565,
+      "industries": {
+        "326199": {
+          "ohio_hours_share_pct": 52.104963251272444,
+          "ohio_value_added_per_hour": null,
+          "us_value_added_per_hour": 107.24267564676839
+        },
+        "ohio_above_us": 7,
+        "ohio_value_added_published": 14
+      },
+      "county_rows": {
+        "naics_326": 860,
+        "finer": 0
+      }
+    }
+  }
+}

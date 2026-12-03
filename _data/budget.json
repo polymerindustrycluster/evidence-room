@@ -42,8 +42,17 @@
   }
  },
  "ceilings": {
+  "value-per-worker": {
+   "screens": 10,
+   "words_shown": 900,
+   "standfirst_words": 50,
+   "type_sizes": 5,
+   "text_colours": 4,
+   "method_closed": true,
+   "words_total": 1451
+  },
   "key-figures": {
-   "words_shown": 742
+   "words_shown": 791
   },
   "freight": {
    "screens": 10,
@@ -103,10 +112,6 @@
    "text_colours": 4,
    "method_closed": true
   },
-  "unanswered": {
-   "type_sizes": 5,
-   "text_colours": 4
-  },
   "corrections": {
    "type_sizes": 5,
    "text_colours": 4
@@ -141,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 489,
+   "words_total": 517,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -252,16 +257,13 @@
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
+  },
+  "unanswered": {
+   "type_sizes": 5,
+   "text_colours": 4
   }
  },
  "raises": [
-  {
-   "page": "index",
-   "measure": "words_total",
-   "from": 487,
-   "to": 489,
-   "decision": "2026-12-02"
-  },
   {
    "page": "index",
    "measure": "words_total",
@@ -323,6 +325,27 @@
    "measure": "words_total",
    "from": 5124,
    "to": 5141,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "index",
+   "measure": "words_total",
+   "from": 487,
+   "to": 515,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "key-figures",
+   "measure": "words_shown",
+   "from": 742,
+   "to": 791,
+   "decision": "2026-12-02"
+  },
+  {
+   "page": "index",
+   "measure": "words_total",
+   "from": 515,
+   "to": 517,
    "decision": "2026-12-02"
   }
  ]
