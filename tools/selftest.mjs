@@ -75,7 +75,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
    expect: /figure 'at least ten percentage points'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed standfirst threshold",
-   inject: s => s.replace("at least ten percentage points", "at least twenty percentage points")},
+   inject: s => s.replace(/(<p class="stand">[^<]*?at least )ten percentage points/, "$1twenty percentage points")},
   {gate: "state-chart", page: "defense-awards", command: "node", args: ["defense-awards/check-chart.mjs"],
    expect: /label or mark differs/,
    defect: "Indiana and Minnesota keep their dots but trade labels",
