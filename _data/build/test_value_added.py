@@ -1,9 +1,11 @@
 """Check the implied US totals, withheld weights, coverage and a changed ZIP."""
 import csv
+from contextlib import redirect_stdout
 from fractions import Fraction
 from hashlib import sha256
 import io
 import json
+import os
 from pathlib import Path
 from shutil import copy, copyfile
 import subprocess
@@ -15,14 +17,15 @@ from zipfile import ZIP_DEFLATED, ZipFile
 HERE = Path(__file__).resolve().parent
 if sys.flags.isolated:
     sys.path.insert(0, str(HERE))
-from derive_value_added import OUT, WEIGHTS, measures
+from derive_value_added import OUT, WEIGHTS, available, check_hourly_rank, derive_year, measures
 from fetch_value_added import CODES, FILE_COUNTS, PINS, check_coverage, extract, read_archive
 
 
 class ValueAddedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = {year: extract(year)[0] for year in PINS}
+        cls.raw_dir = Path(os.environ["VALUE_ADDED_RAW_DIR"])
+        cls.rows = {year: extract(year, cls.raw_dir)[0] for year in PINS}
 
     def test_implied_us_value_added(self):
         for year, rows in self.rows.items():
@@ -65,19 +68,53 @@ class ValueAddedTest(unittest.TestCase):
 
     def test_cohort_and_six_digit_ranks(self):
         output = json.loads(OUT.read_text(encoding="utf-8"))["years"]
-        expected = {
-            "2017": (["17", "06", "42", "39", "37", "18"], {"26", "48", "55", "13"}),
-            "2022": (["06", "42", "39", "37"], {"48", "26", "17", "18", "13", "55"}),
-        }
-        for year, (included, excluded) in expected.items():
+        for year, rank in (("2017", 6), ("2022", 7)):
             four = output[year]["hourly_rank"]["4"]
             six = output[year]["hourly_rank"]["6"]
             self.assertEqual(four["included"][7]["fips"], "39")
-            self.assertEqual(len(four["included"]), 10)
             self.assertEqual(four["excluded"], [])
-            self.assertEqual([r["fips"] for r in six["included"]], included)
-            self.assertEqual({r["fips"] for r in six["excluded"]}, excluded)
-            self.assertEqual({r["fips"] for r in four["included"]}, set(included) | excluded)
+            self.assertEqual(six["ohio"], {"rank_low": rank, "rank_high": rank, "of": 10})
+            self.assertEqual(len(six["included"]), 10)
+            self.assertEqual({r["fips"] for r in four["included"]}, {r["fips"] for r in six["included"]})
+
+        states = {r["fips"]: r for r in output["2017"]["hourly_rank"]["6"]["included"]}
+        wisconsin = states["55"]
+        self.assertTrue(wisconsin["exact"])
+        self.assertEqual((wisconsin["cells_published"], wisconsin["unassigned_hours"]), (15, 0))
+        texas = states["48"]
+        self.assertFalse(texas["exact"])
+        self.assertEqual((texas["cells_published"], texas["unassigned_hours"]), (14, 1_315_000))
+        self.assertTrue(all(available(self.rows[2017], "48", c, "EMP") for c in CODES if len(c) == 6))
+
+    def test_rank_guards_reject_mutations(self):
+        output = json.loads(OUT.read_text(encoding="utf-8"))["years"]
+        for year in output:
+            states = output[year]["hourly_rank"]["6"]["included"]
+            bounds = {r["fips"]: (r["gap_low_pct"], r["gap_high_pct"]) for r in states}
+            cohort = set(bounds)
+            dropped = dict(bounds)
+            del dropped["37"]
+            crossed = bounds | {"37": (-10, 0)}
+            top_half = bounds | {"42": (-30, -30)}
+            if year == "2022":
+                top_half["55"] = (-30, -30)
+            for changed, message in [(dropped, "must cover all ten states"),
+                                     (crossed, "overlap Ohio's gap"),
+                                     (top_half, "reaches the top half at rank 5")]:
+                with self.subTest(year=year, defect=message):
+                    with self.assertRaisesRegex(ValueError, message) as failure:
+                        check_hourly_rank(changed, cohort)
+                    print(f"{year} mutation rejected: {failure.exception}")
+
+    def test_withheld_texas_hours_filled_with_zero_fail(self):
+        rows = self.rows[2017]
+        key = ("48", "326211")
+        self.assertEqual((rows[key]["HOURS"], rows[key]["HOURS_F"]), ("0", "D"))
+        changed = rows | {key: {**rows[key], "HOURS_F": ""}}
+        with redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, "six-digit hourly bounds differ") as failure:
+                derive_year(2017, changed, {})
+        print(f"2017 mutation rejected after filling Texas 326211 HOURS with zero: {str(failure.exception).split(':')[0]}")
 
     def test_changed_zip_rejected_by_hash_and_figure_check(self):
         with TemporaryDirectory(dir=HERE.parents[1]) as tmp:
@@ -89,27 +126,22 @@ class ValueAddedTest(unittest.TestCase):
             snapshot = root / "value-per-worker/data" / OUT.name
             snapshot.parent.mkdir(parents=True)
             copyfile(OUT, snapshot)
-            for year in PINS:
-                data, receipt = read_archive(year)
-                if year == 2017:
-                    source = csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter="|")
-                    stream = io.StringIO(newline="")
-                    writer = csv.DictWriter(stream, fieldnames=source.fieldnames, delimiter="|")
-                    writer.writeheader()
-                    changed = 0
-                    for row in source:
-                        geo = row.get("GEOTYPE", row.get("#GEOTYPE"))
-                        if geo == "01" and row["GEOCOMP"] == "00" and row["NAICS2017"] == "3261":
-                            row["VALADD"] = str(int(row["VALADD"]) + 10_000_000)
-                            changed += 1
-                        writer.writerow(row)
-                    self.assertEqual(changed, 1)
-                    archive = root / (receipt["table"] + ".zip")
-                    with ZipFile(archive, "w", ZIP_DEFLATED) as zipped:
-                        zipped.writestr(receipt["member"], stream.getvalue().encode("utf-8"))
-                else:
-                    # The mutated 2017 figures fail before the 2022 input is read.
-                    break
+            data, receipt = read_archive(2017, self.raw_dir)
+            source = csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter="|")
+            stream = io.StringIO(newline="")
+            writer = csv.DictWriter(stream, fieldnames=source.fieldnames, delimiter="|")
+            writer.writeheader()
+            changed = 0
+            for row in source:
+                geo = row.get("GEOTYPE", row.get("#GEOTYPE"))
+                if geo == "01" and row["GEOCOMP"] == "00" and row["NAICS2017"] == "3261":
+                    row["VALADD"] = str(int(row["VALADD"]) + 10_000_000)
+                    changed += 1
+                writer.writerow(row)
+            self.assertEqual(changed, 1)
+            archive = root / (receipt["table"] + ".zip")
+            with ZipFile(archive, "w", ZIP_DEFLATED) as zipped:
+                zipped.writestr(receipt["member"], stream.getvalue().encode("utf-8"))
             command = [sys.executable, "-I", "_data/build/derive_value_added.py", "--check", "--raw-dir", str(root)]
             result = subprocess.run(command, cwd=root, capture_output=True, text=True)
             self.assertEqual(result.returncode, 1, result.stderr)

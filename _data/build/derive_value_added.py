@@ -7,7 +7,7 @@ WHAT ONE ROW IS. One year, industry depth and labour denominator for the Ohio
 comparison, or one state in that year's top-ten cohort.
 
 TRAPS. Use published NAICS 326 value added and industry labour weights.
-State rank at six digits requires both labour fields for every code.
+Six-digit rank bounds use only published hours and the NAICS 326 hours total.
 """
 import argparse
 from fractions import Fraction
@@ -30,6 +30,24 @@ EXPECTED = {
     (2017, 6): ("141358", "149494", "-5.44", "93.04", "98.65", "-5.68"),
     (2022, 4): ("167801", "182730", "-8.17", "110.29", "120.12", "-8.18"),
     (2022, 6): ("167801", "176388", "-4.87", "110.29", "117.60", "-6.21"),
+    (2017, "rank"): (6, 6, 10),
+    (2022, "rank"): (7, 7, 10),
+    (2017, "bounds"): {
+        "06": (3.45, 3.45), "13": (18.10, 19.49), "17": (14.09, 14.09),
+        "18": (-21.51, -21.51), "26": (-9.44, -9.16), "37": (-5.87, -5.87),
+        "39": (-5.68, -5.68), "42": (0.56, 0.56), "48": (4.37, 5.46),
+        "55": (-5.97, -5.97),
+    },
+    (2022, "bounds"): {
+        "06": (13.42, 13.42), "13": (18.34, 18.70), "17": (3.82, 4.02),
+        "18": (-10.60, -7.76), "26": (-11.08, -10.96), "37": (-6.58, -6.58),
+        "39": (-6.21, -6.21), "42": (-0.25, -0.25), "48": (2.85, 3.38),
+        "55": (-0.40, -0.31),
+    },
+    (2017, "industries"): (52, 8, 16),
+    (2022, "industries"): (52, 7, 14),
+    (2017, "rest_of_us"): -6.51,
+    (2017, "326199"): (82.26, 91.11),
 }
 
 
@@ -94,6 +112,21 @@ def ohio_value_check(year, rows, codes):
     return {"codes": list(PAIR), "combined_dollars": residual, "split_gaps_pct": splits}
 
 
+def check_hourly_rank(bounds, cohort):
+    if len(cohort) != 10 or set(bounds) != cohort:
+        raise ValueError("Six-digit hourly rank must cover all ten states")
+    ohio_low, ohio_high = bounds[OHIO]
+    peers = {state: (low, high) for state, (low, high) in bounds.items() if state != OHIO}
+    rank_low = 1 + sum(low > ohio_high for low, _ in peers.values())
+    overlap = [state for state, (low, high) in peers.items() if low <= ohio_high and high >= ohio_low]
+    rank_high = rank_low + len(overlap)
+    if overlap:
+        raise ValueError(f"Six-digit hourly ranges overlap Ohio's gap: {', '.join(overlap)}")
+    if rank_low <= 5:
+        raise ValueError(f"Ohio reaches the top half at rank {rank_low}")
+    return {"rank_low": rank_low, "rank_high": rank_high, "of": len(cohort)}
+
+
 def ranks(rows, groups):
     suppressed = []
     states = []
@@ -110,25 +143,39 @@ def ranks(rows, groups):
     states = sorted(states, reverse=True)
     if len(states) < 11 or states[9][0] == states[10][0] or any(limit >= states[9][0] for _, limit in suppressed):
         raise ValueError("Cannot identify the ten largest states by NAICS 326 employment")
-    by_depth = {}
-    for depth, codes in groups.items():
-        scores, omitted = [], []
-        for employment, state in states[:10]:
-            label = {"fips": state, "state": rows[state, "326"]["geo"], "employees": employment}
-            missing = [{"naics": code, "field": field,
-                        "flag": rows.get((state, code), {}).get(field + "_F")}
-                       for code in codes for field in WEIGHTS if not available(rows, state, code, field)]
-            if missing and depth == 6 and state != OHIO:
-                omitted.append({**label, "unavailable": missing})
-            else:
-                _, _, gap = measures(rows, state, codes, "HOURS")
-                scores.append((gap, label))
-        by_depth[str(depth)] = {
-            "included": [{**label, "rank": rank, "gap_pct": float(gap * 100)}
-                         for rank, (gap, label) in enumerate(sorted(scores, key=lambda x: -x[0]), 1)],
-            "excluded": omitted,
-        }
-    return by_depth
+    cohort = states[:10]
+    codes = groups[6]
+    us_rates = {c: Fraction(value(rows, US, c, "VALADD"), value(rows, US, c, "HOURS")) for c in codes}
+    four, six, bounds = [], [], {}
+    for employment, state in cohort:
+        label = {"fips": state, "state": rows[state, "326"]["geo"], "employees": employment}
+        _, _, gap = measures(rows, state, groups[4], "HOURS")
+        four.append((gap, label))
+
+        hours = value(rows, state, "326", "HOURS")
+        weights = {c: value(rows, state, c, "HOURS") for c in codes if available(rows, state, c, "HOURS")}
+        unknown_rates = [us_rates[c] for c in codes if c not in weights]
+        unassigned = hours - sum(weights.values())
+        if unassigned < 0 or (unassigned and not unknown_rates):
+            raise ValueError(f"{state} six-digit hourly rank has unreconciled hours: {unassigned}")
+        known = sum(weight * us_rates[c] for c, weight in weights.items())
+        implied_low = known + unassigned * min(unknown_rates, default=0)
+        implied_high = known + unassigned * max(unknown_rates, default=0)
+        dollars = value(rows, state, "326", "VALADD")
+        low = Fraction(dollars, implied_high) - 1
+        high = Fraction(dollars, implied_low) - 1
+        bounds[state] = (low, high)
+        six.append((high, {**label, "gap_low_pct": float(low * 100), "gap_high_pct": float(high * 100),
+                           "exact": low == high, "cells_published": len(weights),
+                           "hours": hours, "unassigned_hours": unassigned}))
+
+    ohio_rank = check_hourly_rank(bounds, {state for _, state in cohort})
+    return {
+        "4": {"included": [{**label, "rank": rank, "gap_pct": float(gap * 100)}
+                           for rank, (gap, label) in enumerate(sorted(four, key=lambda x: -x[0]), 1)],
+              "excluded": []},
+        "6": {"included": [label for _, label in sorted(six, key=lambda x: -x[0])], "ohio": ohio_rank},
+    }
 
 
 def derive_year(year, rows, receipt):
@@ -164,25 +211,64 @@ def derive_year(year, rows, receipt):
     ohio = next(r for r in rankings["4"]["included"] if r["fips"] == OHIO)
     if ohio["rank"] != 8 or len(rankings["4"]["included"]) != 10:
         raise ValueError(f"{year} Ohio four-digit hourly rank differs from the spec")
-    for depth, ranking in rankings.items():
-        included = ", ".join(r["state"] for r in ranking["included"])
-        excluded = ", ".join(r["state"] for r in ranking["excluded"]) or "none"
-        print(f"{year} {depth}-digit hourly rank: {included}; excluded: {excluded}")
+    six = rankings["6"]
+    printed_bounds = {r["fips"]: (round(r["gap_low_pct"], 2), round(r["gap_high_pct"], 2))
+                      for r in six["included"]}
+    if printed_bounds != EXPECTED[year, "bounds"]:
+        raise ValueError(f"{year} six-digit hourly bounds differ: {printed_bounds}")
+    ohio_rank = six["ohio"]
+    if (ohio_rank["rank_low"], ohio_rank["rank_high"], ohio_rank["of"]) != EXPECTED[year, "rank"]:
+        raise ValueError(f"{year} Ohio six-digit hourly rank differs: {ohio_rank}")
+    print(f"{year} four-digit hourly rank:", ", ".join(r["state"] for r in rankings["4"]["included"]))
+    print(f"{year} six-digit hourly rank: Ohio {ohio_rank['rank_low']} to {ohio_rank['rank_high']} of {ohio_rank['of']}")
+    for state in six["included"]:
+        print(f"  {state['state']}: {state['gap_low_pct']:+.2f}% to {state['gap_high_pct']:+.2f}%; "
+              f"{state['cells_published']}/16 cells, {state['hours']:,} hours, {state['unassigned_hours']:,} unassigned")
 
+    released = [c for c in groups[6] if available(rows, OHIO, c, "VALADD")]
+    hours = {c: value(rows, OHIO, c, "HOURS") for c in groups[6]}
+    us_hours = {c: value(rows, US, c, "HOURS") for c in groups[6]}
+    us_dollars = {c: value(rows, US, c, "VALADD") for c in groups[6]}
+    dollars = {c: value(rows, OHIO, c, "VALADD") for c in released}
+    ohio_hours = value(rows, OHIO, "326", "HOURS")
+    implied = sum(hours[c] * Fraction(us_dollars[c] - dollars[c], us_hours[c] - hours[c]) for c in released)
+    if residual:
+        pair_hours = sum(hours[c] for c in PAIR)
+        implied += pair_hours * Fraction(sum(us_dollars[c] for c in PAIR) - residual["combined_dollars"],
+                                         sum(us_hours[c] for c in PAIR) - pair_hours)
+    rest_gap = float((value(rows, OHIO, "326", "VALADD") / implied - 1) * 100)
+    if (year, "rest_of_us") in EXPECTED and round(rest_gap, 2) != EXPECTED[year, "rest_of_us"]:
+        raise ValueError(f"{year} rest-of-US hourly gap differs: {rest_gap:.2f}%")
+
+    share = Fraction(hours["326199"] * 100, ohio_hours)
+    ohio_rate = Fraction(dollars["326199"], hours["326199"]) if "326199" in dollars else None
+    us_rate = Fraction(us_dollars["326199"], us_hours["326199"])
+    above_us = sum(dollars[c] * us_hours[c] > us_dollars[c] * hours[c] for c in released)
+    if (round(share), above_us, len(released)) != EXPECTED[year, "industries"]:
+        raise ValueError(f"{year} industry hours share or count above the US rate differs")
+    if (year, "326199") in EXPECTED and (round(float(ohio_rate), 2), round(float(us_rate), 2)) != EXPECTED[year, "326199"]:
+        raise ValueError(f"{year} 326199 hourly rates differ")
+    print(f"{year} six-digit rest-of-US hourly gap: {rest_gap:.2f}%")
+    ohio_rate_text = f"${float(ohio_rate):.2f}" if ohio_rate is not None else "withheld"
+    print(f"{year} 326199: {float(share):.2f}% of Ohio hours; Ohio {ohio_rate_text}, US ${float(us_rate):.2f} per hour; "
+          f"Ohio above US in {above_us} of {len(released)} published industries")
     return {"source": receipt, "ohio": comparisons, "hourly_rank": rankings,
-            "ohio_withheld_pair": residual}
+            "ohio_withheld_pair": residual, "rest_of_us_hourly_gap_pct": rest_gap,
+            "industries": {"326199": {"ohio_hours_share_pct": float(share),
+                                    "ohio_value_added_per_hour": float(ohio_rate) if ohio_rate is not None else None,
+                                    "us_value_added_per_hour": float(us_rate)},
+                           "ohio_above_us": above_us, "ohio_value_added_published": len(released)}}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, help="Read archives from this directory")
+    parser.add_argument("--raw-dir", type=Path, required=True, help="Read archives from this directory")
     parser.add_argument("--check", action="store_true", help="Compare the rebuild with the committed JSON")
     args = parser.parse_args()
     years = {}
     for year in PINS:
         try:
             rows, receipt = extract(year, args.raw_dir)
-            receipt.pop("downloaded_utc", None)
             print_yield(receipt)
             years[str(year)] = derive_year(year, rows, receipt)
         except (OSError, ValueError, KeyError, ZeroDivisionError) as error:
@@ -192,7 +278,12 @@ def main():
                        "units": {"EMP": "dollars per employee", "HOURS": "dollars per production-worker hour",
                                  "gap_pct": "percent difference from U.S. benchmark"},
                        "rank": "Four- and six-digit hourly gaps among the ten largest states by employment. "
-                               "The six-digit rank requires all published industry labour cells."},
+                               "Six-digit rows are ordered by their upper gap bound. Missing hours are bounded "
+                               "by assigning all unassigned hours to the missing code with the lowest or highest US rate.",
+                       "rest_of_us": "The main US benchmark includes Ohio. The rest-of-US benchmark subtracts Ohio "
+                                     "value added and hours from each US industry. Only for that benchmark in 2022, "
+                                     "326191 and 326199 are pooled because Ohio's value added is withheld for both. "
+                                     "Their combined Ohio value added comes from the published 326 total less released cells."},
               "years": years}
     if args.check:
         if result != json.loads(OUT.read_text(encoding="utf-8")):

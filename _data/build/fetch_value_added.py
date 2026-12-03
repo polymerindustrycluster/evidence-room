@@ -28,7 +28,6 @@ if sys.flags.isolated:
     sys.path.insert(0, str(HERE))
 from contact import UA
 
-SHARED = Path.home() / "er-work/shared-raw/raw/census/econ-census"
 OUT = HERE / "value_added.json"
 SNAPSHOT_DATE = "2026-12-01"
 PINS = {
@@ -64,14 +63,12 @@ def write_json(path, value):
     write_atomic(path, (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
-def read_archive(year, raw_dir=None):
+def read_archive(year, raw_dir, *, download=False):
     table = f"EC{year % 100}31BASIC"
     filename = table + ".zip"
     url = f"https://www2.census.gov/programs-surveys/economic-census/data/{year}/sector31/{filename}"
-    path = (raw_dir or SHARED) / filename
-    if raw_dir is None and not path.exists():
-        path = HERE / filename
-    downloaded = raw_dir is None and not path.exists()
+    path = raw_dir / filename
+    downloaded = download and not path.exists()
     if downloaded:
         with urlopen(Request(url, headers=UA), timeout=120) as response:
             archive = response.read()
@@ -109,8 +106,8 @@ def check_coverage(year, rows, read_counts, file_counts):
         raise ValueError(f"{year} expected {SELECTED_COUNTS[year]} state industry rows, read {selected}")
 
 
-def extract(year, raw_dir=None):
-    data, receipt = read_archive(year, raw_dir)
+def extract(year, raw_dir, *, download=False):
+    data, receipt = read_archive(year, raw_dir, download=download)
     # Count source lines by geography separately from the CSV parser.
     file_counts = Counter(line.split(b"|", 1)[0].decode("ascii")
                           for line in data.splitlines()[1:])
@@ -145,11 +142,11 @@ def print_yield(receipt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, help="Read archives from this directory")
+    parser.add_argument("--raw-dir", type=Path, required=True, help="Read or fetch archives in this directory")
     args = parser.parse_args()
     series = []
     for year in PINS:
-        rows, receipt = extract(year, args.raw_dir)
+        rows, receipt = extract(year, args.raw_dir, download=True)
         print_yield(receipt)
         series.append({"receipt": receipt, "rows": list(rows.values())})
     write_json(OUT, {"series": series})

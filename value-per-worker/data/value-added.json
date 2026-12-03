@@ -7,7 +7,8 @@
       "HOURS": "dollars per production-worker hour",
       "gap_pct": "percent difference from U.S. benchmark"
     },
-    "rank": "Four- and six-digit hourly gaps among the ten largest states by employment. The six-digit rank requires all published industry labour cells."
+    "rank": "Four- and six-digit hourly gaps among the ten largest states by employment. Six-digit rows are ordered by their upper gap bound. Missing hours are bounded by assigning all unassigned hours to the missing code with the lowest or highest US rate.",
+    "rest_of_us": "The main US benchmark includes Ohio. The rest-of-US benchmark subtracts Ohio value added and hours from each US industry. Only for that benchmark in 2022, 326191 and 326199 are pooled because Ohio's value added is withheld for both. Their combined Ohio value added comes from the published 326 total less released cells."
   },
   "years": {
     "2017": {
@@ -159,141 +160,134 @@
         "6": {
           "included": [
             {
+              "fips": "13",
+              "state": "Georgia",
+              "employees": 27553,
+              "gap_low_pct": 18.09886335457042,
+              "gap_high_pct": 19.49080432976416,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 42616000,
+              "unassigned_hours": 1442000
+            },
+            {
               "fips": "17",
               "state": "Illinois",
               "employees": 40678,
-              "rank": 1,
-              "gap_pct": 14.08717859219546
-            },
-            {
-              "fips": "06",
-              "state": "California",
-              "employees": 50386,
-              "rank": 2,
-              "gap_pct": 3.4454384246953356
-            },
-            {
-              "fips": "42",
-              "state": "Pennsylvania",
-              "employees": 38240,
-              "rank": 3,
-              "gap_pct": 0.5633664427096715
-            },
-            {
-              "fips": "39",
-              "state": "Ohio",
-              "employees": 64563,
-              "rank": 4,
-              "gap_pct": -5.684408772266869
-            },
-            {
-              "fips": "37",
-              "state": "North Carolina",
-              "employees": 33579,
-              "rank": 5,
-              "gap_pct": -5.867869240833315
-            },
-            {
-              "fips": "18",
-              "state": "Indiana",
-              "employees": 41050,
-              "rank": 6,
-              "gap_pct": -21.50898826182965
-            }
-          ],
-          "excluded": [
-            {
-              "fips": "26",
-              "state": "Michigan",
-              "employees": 50167,
-              "unavailable": [
-                {
-                  "naics": "326211",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326211",
-                  "field": "HOURS",
-                  "flag": null
-                },
-                {
-                  "naics": "326212",
-                  "field": "EMP",
-                  "flag": "e"
-                },
-                {
-                  "naics": "326212",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "gap_low_pct": 14.08717859219546,
+              "gap_high_pct": 14.08717859219546,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 62450000,
+              "unassigned_hours": 0
             },
             {
               "fips": "48",
               "state": "Texas",
               "employees": 41896,
-              "unavailable": [
-                {
-                  "naics": "326211",
-                  "field": "HOURS",
-                  "flag": "D"
-                },
-                {
-                  "naics": "326212",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "gap_low_pct": 4.370634914085438,
+              "gap_high_pct": 5.460633662562928,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 68942000,
+              "unassigned_hours": 1315000
+            },
+            {
+              "fips": "06",
+              "state": "California",
+              "employees": 50386,
+              "gap_low_pct": 3.4454384246953356,
+              "gap_high_pct": 3.4454384246953356,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 74379000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "42",
+              "state": "Pennsylvania",
+              "employees": 38240,
+              "gap_low_pct": 0.5633664427096715,
+              "gap_high_pct": 0.5633664427096715,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 59622000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "39",
+              "state": "Ohio",
+              "employees": 64563,
+              "gap_low_pct": -5.684408772266869,
+              "gap_high_pct": -5.684408772266869,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 98093000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "37",
+              "state": "North Carolina",
+              "employees": 33579,
+              "gap_low_pct": -5.867869240833315,
+              "gap_high_pct": -5.867869240833315,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 51242000,
+              "unassigned_hours": 0
             },
             {
               "fips": "55",
               "state": "Wisconsin",
               "employees": 31091,
-              "unavailable": [
-                {
-                  "naics": "326211",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326211",
-                  "field": "HOURS",
-                  "flag": null
-                }
-              ]
+              "gap_low_pct": -5.968841214556077,
+              "gap_high_pct": -5.968841214556077,
+              "exact": true,
+              "cells_published": 15,
+              "hours": 46982000,
+              "unassigned_hours": 0
             },
             {
-              "fips": "13",
-              "state": "Georgia",
-              "employees": 27553,
-              "unavailable": [
-                {
-                  "naics": "326130",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326130",
-                  "field": "HOURS",
-                  "flag": null
-                },
-                {
-                  "naics": "326150",
-                  "field": "EMP",
-                  "flag": "f"
-                },
-                {
-                  "naics": "326150",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "fips": "26",
+              "state": "Michigan",
+              "employees": 50167,
+              "gap_low_pct": -9.444364848416052,
+              "gap_high_pct": -9.155498180748998,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 71588000,
+              "unassigned_hours": 399000
+            },
+            {
+              "fips": "18",
+              "state": "Indiana",
+              "employees": 41050,
+              "gap_low_pct": -21.50898826182965,
+              "gap_high_pct": -21.50898826182965,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 66105000,
+              "unassigned_hours": 0
             }
-          ]
+          ],
+          "ohio": {
+            "rank_low": 6,
+            "rank_high": 6,
+            "of": 10
+          }
         }
       },
-      "ohio_withheld_pair": null
+      "ohio_withheld_pair": null,
+      "rest_of_us_hourly_gap_pct": -6.507591980805303,
+      "industries": {
+        "326199": {
+          "ohio_hours_share_pct": 52.38294271762511,
+          "ohio_value_added_per_hour": 82.25583839327417,
+          "us_value_added_per_hour": 91.10620562998871
+        },
+        "ohio_above_us": 8,
+        "ohio_value_added_published": 16
+      }
     },
     "2022": {
       "source": {
@@ -444,198 +438,121 @@
         "6": {
           "included": [
             {
+              "fips": "13",
+              "state": "Georgia",
+              "employees": 35450,
+              "gap_low_pct": 18.339294597820388,
+              "gap_high_pct": 18.702043662766627,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 51725000,
+              "unassigned_hours": 1718000
+            },
+            {
               "fips": "06",
               "state": "California",
               "employees": 52880,
-              "rank": 1,
-              "gap_pct": 13.423808418442881
-            },
-            {
-              "fips": "42",
-              "state": "Pennsylvania",
-              "employees": 43292,
-              "rank": 2,
-              "gap_pct": -0.2483471391653492
-            },
-            {
-              "fips": "39",
-              "state": "Ohio",
-              "employees": 68057,
-              "rank": 3,
-              "gap_pct": -6.208654801519187
-            },
-            {
-              "fips": "37",
-              "state": "North Carolina",
-              "employees": 38417,
-              "rank": 4,
-              "gap_pct": -6.584395513417164
-            }
-          ],
-          "excluded": [
-            {
-              "fips": "48",
-              "state": "Texas",
-              "employees": 52455,
-              "unavailable": [
-                {
-                  "naics": "326211",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326211",
-                  "field": "HOURS",
-                  "flag": null
-                },
-                {
-                  "naics": "326212",
-                  "field": "EMP",
-                  "flag": "e"
-                },
-                {
-                  "naics": "326212",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
-            },
-            {
-              "fips": "26",
-              "state": "Michigan",
-              "employees": 50006,
-              "unavailable": [
-                {
-                  "naics": "326211",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326211",
-                  "field": "HOURS",
-                  "flag": null
-                },
-                {
-                  "naics": "326212",
-                  "field": "EMP",
-                  "flag": "c"
-                },
-                {
-                  "naics": "326212",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "gap_low_pct": 13.423808418442881,
+              "gap_high_pct": 13.423808418442881,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 76028000,
+              "unassigned_hours": 0
             },
             {
               "fips": "17",
               "state": "Illinois",
               "employees": 46249,
-              "unavailable": [
-                {
-                  "naics": "326130",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326130",
-                  "field": "HOURS",
-                  "flag": null
-                },
-                {
-                  "naics": "326150",
-                  "field": "EMP",
-                  "flag": "f"
-                },
-                {
-                  "naics": "326150",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "gap_low_pct": 3.8249899415575963,
+              "gap_high_pct": 4.017061185488829,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 69426000,
+              "unassigned_hours": 1381000
             },
             {
-              "fips": "18",
-              "state": "Indiana",
-              "employees": 41401,
-              "unavailable": [
-                {
-                  "naics": "326211",
-                  "field": "EMP",
-                  "flag": "h"
-                },
-                {
-                  "naics": "326211",
-                  "field": "HOURS",
-                  "flag": "D"
-                },
-                {
-                  "naics": "326212",
-                  "field": "EMP",
-                  "flag": "c"
-                },
-                {
-                  "naics": "326212",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "fips": "48",
+              "state": "Texas",
+              "employees": 52455,
+              "gap_low_pct": 2.8527164569899064,
+              "gap_high_pct": 3.3842803815510485,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 81320000,
+              "unassigned_hours": 1337000
             },
             {
-              "fips": "13",
-              "state": "Georgia",
-              "employees": 35450,
-              "unavailable": [
-                {
-                  "naics": "326130",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326130",
-                  "field": "HOURS",
-                  "flag": null
-                },
-                {
-                  "naics": "326150",
-                  "field": "EMP",
-                  "flag": "g"
-                },
-                {
-                  "naics": "326150",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "fips": "42",
+              "state": "Pennsylvania",
+              "employees": 43292,
+              "gap_low_pct": -0.2483471391653492,
+              "gap_high_pct": -0.2483471391653492,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 68016000,
+              "unassigned_hours": 0
             },
             {
               "fips": "55",
               "state": "Wisconsin",
               "employees": 33982,
-              "unavailable": [
-                {
-                  "naics": "326211",
-                  "field": "EMP",
-                  "flag": null
-                },
-                {
-                  "naics": "326211",
-                  "field": "HOURS",
-                  "flag": null
-                },
-                {
-                  "naics": "326212",
-                  "field": "EMP",
-                  "flag": "b"
-                },
-                {
-                  "naics": "326212",
-                  "field": "HOURS",
-                  "flag": "D"
-                }
-              ]
+              "gap_low_pct": -0.40333161574922727,
+              "gap_high_pct": -0.3131013049196964,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 49556000,
+              "unassigned_hours": 141000
+            },
+            {
+              "fips": "39",
+              "state": "Ohio",
+              "employees": 68057,
+              "gap_low_pct": -6.208654801519187,
+              "gap_high_pct": -6.208654801519187,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 103541000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "37",
+              "state": "North Carolina",
+              "employees": 38417,
+              "gap_low_pct": -6.584395513417164,
+              "gap_high_pct": -6.584395513417164,
+              "exact": true,
+              "cells_published": 16,
+              "hours": 59262000,
+              "unassigned_hours": 0
+            },
+            {
+              "fips": "18",
+              "state": "Indiana",
+              "employees": 41401,
+              "gap_low_pct": -10.603664268256964,
+              "gap_high_pct": -7.763006656809256,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 63956000,
+              "unassigned_hours": 5938000
+            },
+            {
+              "fips": "26",
+              "state": "Michigan",
+              "employees": 50006,
+              "gap_low_pct": -11.080027392648159,
+              "gap_high_pct": -10.95951354192055,
+              "exact": false,
+              "cells_published": 14,
+              "hours": 72267000,
+              "unassigned_hours": 287000
             }
-          ]
+          ],
+          "ohio": {
+            "rank_low": 7,
+            "rank_high": 7,
+            "of": 10
+          }
         }
       },
       "ohio_withheld_pair": {
@@ -658,6 +575,16 @@
             "HOURS": -6.208654801519187
           }
         }
+      },
+      "rest_of_us_hourly_gap_pct": -7.2889105361159565,
+      "industries": {
+        "326199": {
+          "ohio_hours_share_pct": 52.104963251272444,
+          "ohio_value_added_per_hour": null,
+          "us_value_added_per_hour": 107.24267564676839
+        },
+        "ohio_above_us": 7,
+        "ohio_value_added_published": 14
       }
     }
   }
