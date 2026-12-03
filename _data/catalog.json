@@ -963,13 +963,13 @@
   {
    "script": "derive_sources.py",
    "kind": "derive",
-   "what_it_adds": "A page-shaped rendering of _data/SOURCES.json and _data/catalog.json, plus the worked numbers the guide teaches from: the concentration recipe’s own reading, the three classifications this site has to choose a subject inside (industry, occupation, education) and what moving the education boundary costs, the industry-code hierarchy and what adding a family to its own children costs, the disclosure rates behind the suppression lesson, how far these series revise after they are published, and the dependency structure of which source feeds which page.  IT IS GENERATED BECAUSE A TYPED COPY DRIFTS. ",
+   "what_it_adds": "A page-shaped rendering of _data/SOURCES.json and _data/catalog.json, plus files from other pages for the worked numbers the guide teaches from: the concentration recipe’s own reading, the three classifications this site has to choose a subject inside (industry, occupation, education) and what moving the education boundary costs, the industry-code hierarchy and what adding a family to its own children costs, the disclosure rates behind the suppression lesson, how far these series revise after they are published, and the dependency structure of which source feeds which page.  IT IS GENERATED BE",
    "what_one_row_is": "One row of `sources` is one dataset in the registry: its endpoint, the exact filter values applied to it, whether it needs a key, how you actually get it, its licence, and every page here that rests on it. One row of `pages` is one artifact and the sources it rests on, which is the same relation read the other way.  `codes` is one NAICS code as this site uses it, with its parent, its plain-English",
    "traps": "- THE ROUTE IS DERIVED, NOT DECLARED. SOURCES.json has no \"how do I get this\" field, so `route` is classified from the URL shape. The rule is published on the page and stated in meta.definition, because a derived label that reads as a fact is the defect this whole site is about. Order matters: a null URL is checked first, then a file extension or directory path, then an /api/ segment. BLS QCEW’s endpoint contains BOTH \"/api/\" and \".csv\" and it is a bulk CSV slice, so extension wins. - THE PLAIN-LANGUAGE LINES ARE EDITORIAL AND HAND-AUTHORED, harvested from the glosses the pages already carry. ",
    "docstring": {
     "has_house_docstring": true,
     "has_traps": true,
-    "length": 3076
+    "length": 3204
    },
    "hosts": [],
    "outputs": [],

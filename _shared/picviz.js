@@ -740,9 +740,9 @@ const PV = (() => {
     const credit = by.textContent.replace(/\s+/g, " ").split("\u00b7").map(c => c.trim())
       .filter(c => MODEL.test(c)).join("; ");
     const checks = page === "sources" ? "#sec-checks" : "../sources/#sec-checks";
-    const reran = nManual === 0 ? "" : nManual === 1
-      ? ", except one that rests on a document read by a person"
-      : `, except ${nManual} that rest on a document read by a person`;
+    const manualNote = nManual === 0 ? "" : nManual === 1
+      ? " One claim rests on a document read by a person."
+      : ` ${nManual} claims rest on documents read by a person.`;
     const id = "pv-made-" + page;
     by.insertAdjacentHTML("beforeend", ` &middot; <span class="pv-revised">Revised
       <time datetime="${rec.revised}">${shortDate(rec.revised)}</time></span> &middot; <button type="button"
@@ -754,9 +754,8 @@ const PV = (() => {
     box.hidden = true;
     box.innerHTML = `<p><b>How this was made and checked.</b> Written and edited by John
       Swanson, who is responsible for it. <span class="pv-made-credit">${credit}</span>.
-      Every numbered sentence is re-run against the data it ships
-      with${reran}; that catches a sentence drifting from its data, not data that is wrong
-      about the world (<a href="${checks}">what the checks catch and miss</a>).</p>${
+      The site tests registered assertions against its data files.${manualNote}
+      This is a consistency check, not a check against the world (<a href="${checks}">what the checks catch and miss</a>).</p>${
       /* QUOTE THIS (W4): one board-safe sentence, scope built in, bound to the claims it
          names by verify_consistency.py [quote]; above the cite line, so the box reads
          "what to say, then how to cite it". */
@@ -1141,12 +1140,8 @@ const PV = (() => {
           if (!keys.length) return "";
           return `<details class="pv-repro">
             <summary><h3>Reproduce this</h3></summary>
-            <p class="pv-method-note">${keys.some(k => R.sources[k] && R.sources[k].role)
-              /* A source a page only checks against is not one it is built from: the
-                 funding map listed a USAspending contract pull it never used (2026-10-04). */
-              ? "Every figure on this page comes from the sources below, apart from any marked corroboration only: those check the figures rather than produce them."
-              : "Every figure on this page comes from the sources below."}
-              The filters are the exact values applied, not a description of them.</p>
+            <p class="pv-method-note">The desk draws on these records. Each source lists filters used across the site.${keys.some(k => R.sources[k] && R.sources[k].role)
+              ? " Records marked corroboration only serve as cross-checks." : ""}</p>
             ${keys.map(k => {
               const src = R.sources[k]; if (!src) return "";
               const f = Object.entries(src.filters || {})

@@ -528,15 +528,7 @@ function drawRegistry() {
     </div>`;
   }).join("");
 
-  document.getElementById("licencesrc").innerHTML =
-    `${Word(T.n_licensed)} of the ${word(T.n_sources)} state a licence that conditions
-     use, and both require attribution: ${D.attributions.map(a =>
-       `${a.short} under <a href="${a.licence_url}">${a.licence}</a>`)
-       .join(" and ")}. Both credits are printed in the footer of this page, because
-     describing a licence is not complying with one. ${Word(T.n_terms)} sources state
-     TERMS rather than a licence, which is public domain with a citation request, and
-     each entry quotes them with the agency page they come from, so no source here should
-     be read as publishing no terms at all.`;
+  document.getElementById("licencesrc").textContent = D.meta.not;
 
   /* THE FOOTER IS THE COMPLIANCE SURFACE, not a description of one. Both licences
      require a LINK to the licence text, and this was set with textContent, so the page
@@ -755,7 +747,7 @@ await PV.methodology({
   page: "sources",
   meta: D.meta,
   sourcesNote: "This page rests on no federal series of its own: its dataset is the " +
-    "source register for the whole site, plus five pages’ shipped files. The endpoints " +
+    "source register for the whole site, plus files from other pages. The endpoints " +
     "and filters for every federal source it describes are in the register above, at " +
     "reader scale, which is where they belong on this page rather than folded into a " +
     "disclosure box.",
@@ -763,8 +755,7 @@ await PV.methodology({
     codes that decide which employers count as an industry. <b>SOC</b> is the Standard
     Occupational Classification, the codes that decide which jobs count as an occupation.
     <b>CIP</b> is the Classification of Instructional Programs, the codes that decide
-    which degrees count as a field. <b>PIC-12</b> is the twelve-county footprint every
-    federal-data page here is built on. A <b>location quotient</b> is a share of a share:
+    which degrees count as a field. <b>PIC-12</b> is the twelve-county footprint used in the worked examples here. A <b>location quotient</b> is a share of a share:
     an industry’s share of local jobs divided by its share of national jobs, where 1.0
     means the two are equal. A <b>withheld cell</b> is a figure an agency suppressed
     because too few employers would be identifiable; it is unknown, never zero.`,
