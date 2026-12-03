@@ -533,7 +533,7 @@ th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var
 #footcorr p{max-width:none;font-size:inherit;color:inherit;margin:8px 0 0;line-height:1.5}
 #footcorr > div{margin-top:8px;line-height:1.5}
 #footcorr details{max-width:none;margin:0}
-#footcorr :is(b,strong,.when){font-weight:inherit}   /* one weight for every dated first line */
+#footcorr :is(b,strong),#footcorr .when{font-weight:inherit}   /* one weight for every dated first line; .when kept out of :is() so the next rule still wins */
 #footcorr details :is(b,strong){font-weight:700}
 
 /* THE COLD-OPEN STRIP HOST, promoted from eight per-page copies on 2026-08-31 when four
@@ -654,7 +654,7 @@ main > noscript > .pv-nojs{padding-block:14px}
 details.pv-more,.closer .wrap > details.pv-more{max-width:var(--measure);margin-left:auto;margin-right:auto}
 details:not(.pv-method-fold) > summary{display:list-item;list-style-position:inside;cursor:pointer;
   font-size:var(--fs-4);font-weight:700;color:var(--teal);text-decoration:none}
-details > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+details > summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}   /* the link's own colour, so the ring shows on dark panels too */
 details.pv-more > *{--measure:100%;margin-left:0;margin-right:0}
 
 /* four tiles take two rows of two, not three and an orphan */

@@ -331,7 +331,7 @@ figures([
      fewer completions ever AND a run of five years or less, not either. (All ${B.ever}
      associate and certificate records under the polymer codes, no size threshold;
      certificate award levels canonicalised across the bureau&rsquo;s 2020 renumbering, which
-     is the correction described in &ldquo;What we got wrong&rdquo; below.) Recovered years may also add records, so these are snapshot shares, not failure
+     is the correction described in &ldquo;Corrections&rdquo; below.) Recovered years may also add records, so these are snapshot shares, not failure
      probabilities. The same mirror is used on both sides, but missingness may affect
      fields differently; a shared source does not guarantee that the ratio is unaffected.`;
   const OH = D.ohio;
