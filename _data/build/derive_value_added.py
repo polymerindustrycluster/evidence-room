@@ -281,13 +281,13 @@ def main():
                        "scope": "NAICS 326; Ohio compared with U.S. rates at Ohio's industry mix",
                        "units": {"EMP": "dollars per employee", "HOURS": "dollars per production-worker hour",
                                  "gap_pct": "percent difference from U.S. benchmark"},
-                       "rank": "Four- and six-digit hourly gaps among the ten largest states by employment. "
-                               "Six-digit rows are ordered by their upper gap bound. Missing hours are bounded "
-                               "by assigning all unassigned hours to the missing code with the lowest or highest US rate.",
-                       "rest_of_us": "The main US benchmark includes Ohio. The rest-of-US benchmark subtracts Ohio "
-                                     "value added and hours from each US industry. Only for that benchmark in 2022, "
-                                     "326191 and 326199 are pooled because Ohio's value added is withheld for both. "
-                                     "Their combined Ohio value added comes from the published 326 total less released cells."},
+                       "method": "Four- and six-digit hourly gaps among the ten largest states by employment. "
+                                 "Six-digit rows are ordered by their upper gap bound. Missing hours are bounded "
+                                 "by assigning all unassigned hours to the missing code with the lowest or highest US rate.",
+                       "derived_note": "The main US benchmark includes Ohio. The rest-of-US benchmark subtracts Ohio "
+                                       "value added and hours from each US industry. Only for that benchmark in 2022, "
+                                       "326191 and 326199 are pooled because Ohio's value added is withheld for both. "
+                                       "Their combined Ohio value added comes from the published 326 total less released cells."},
               "years": years}
     if args.check:
         if result != json.loads(OUT.read_text(encoding="utf-8")):
