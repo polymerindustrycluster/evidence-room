@@ -140,6 +140,9 @@ def licence_of(src):
 # Harvested from the glosses the pages already carry, so the site says one thing.
 # Every source needs all three; the build fails below if one is missing.
 PLAIN = {
+    'bea_sagdp2': {'is': 'Annual GDP by state and industry.', 'good': 'Comparing current-dollar output across years within one release.', 'cannot': 'All chemicals includes pharmaceuticals and farm chemicals.'},
+    'ohio_polymers': {'is': 'A state report on manufacturing in Ohio.', 'good': 'Checking jobs, workplaces, GDP and manufacturing value added by industry.', 'cannot': 'The GDP table covers plastics and rubber products alone.'},
+    'cluster_framework': {'is': 'The cluster’s statewide GDP claim and its separate revenue estimate.', 'good': 'Reading the claim in context and rebuilding the revenue arithmetic.', 'cannot': 'The documents give no year for the GDP claim or source specific to the Ohio share.'},
     'sbir': {'is': 'Research award rows by phase and award year.', 'good': 'Counting awards under alternative topic screens.', 'cannot': "No verified link to each project’s first award."},
     'perm': {'is': 'Disclosure rows from sponsorship cases.', 'good': 'Checking which worker education fields appear.', 'cannot': 'Cannot establish where graduates took jobs.'},
     'techcred': {'is': 'State records on employer training credentials.', 'good': 'How employers apply for funding and request reimbursement.', 'cannot': 'Cannot identify polymer work from an employer name.'},
@@ -430,6 +433,9 @@ PLAIN = {
 # Occupation Data, Job Zones, Job Zone Refe...". Every registry key needs one; the build
 # fails below if a source is added without it.
 SHORT = {
+    'bea_sagdp2': 'State GDP by industry',
+    'ohio_polymers': 'Ohio’s Polymers Industry, June 2019',
+    'cluster_framework': 'Cluster strategic framework editions',
     'sbir': 'Small business research awards',
     'perm': 'Permanent labor certification disclosures',
     'techcred': 'TechCred round announcements',

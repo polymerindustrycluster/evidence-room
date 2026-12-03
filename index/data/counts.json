@@ -1,8 +1,8 @@
 {
  "status": "PUBLISHED",
- "n_pieces": 24,
- "as_of": "2026-12-02",
- "total_claims": 572,
+ "n_pieces": 25,
+ "as_of": "2026-12-03",
+ "total_claims": 576,
  "total_manual": 22,
  "pages": {
   "accountability": {
@@ -42,6 +42,11 @@
   },
   "federal-money": {
    "claims": 37,
+   "manual": 0,
+   "status": "PUBLISHED"
+  },
+  "forty-billion": {
+   "claims": 4,
    "manual": 0,
    "status": "PUBLISHED"
   },

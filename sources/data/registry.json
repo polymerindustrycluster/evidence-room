@@ -9,7 +9,7 @@
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "A licence and a set of terms are different things and the register keeps them apart. Two sources state a LICENCE that conditions use: O*NET is CC BY 4.0 and IPEDS reaches this site through the Urban Institute\u2019s portal under ODC-By 1.0. Both require attribution, and both credits are printed in this page\u2019s footer with a link to the licence, because describing a licence is not complying with one. The federal statistical series state TERMS instead, which is public domain with a citation request, and those are quoted on each entry with the agency page they come from, rather than left as an implication that no term exists.",
-  "caution": "Six of the 44 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "caution": "Six of the 47 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
   {
@@ -1299,6 +1299,39 @@
    "n_pages": 1
   },
   {
+   "key": "bea_sagdp2",
+   "name": "State GDP by industry",
+   "short": "State GDP by industry",
+   "agency": "BEA (regional accounts)",
+   "url": "https://apps.bea.gov/regional/zip/SAGDP.zip",
+   "docs": null,
+   "script": "_data/build/derive_forty_billion.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Public statistical data.",
+   "is": "Annual GDP by state and industry.",
+   "good": "Comparing current-dollar output across years within one release.",
+   "cannot": "All chemicals includes pharmaceuticals and farm chemicals.",
+   "filters": [
+    [
+     "table",
+     "SAGDP2, release 2026-04-09, Ohio 39000"
+    ],
+    [
+     "lines",
+     "32 and 33, industry codes 325 and 326, millions of current dollars, 1997\u20132025; leave suppressed cells blank"
+    ]
+   ],
+   "pages": [
+    "forty-billion"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "cip_soc",
    "name": "Program-to-occupation crosswalk",
    "short": "Program-to-occupation crosswalk",
@@ -1328,6 +1361,39 @@
    ],
    "pages": [
     "unanswered"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "cluster_framework",
+   "name": "Cluster strategic framework editions",
+   "short": "Cluster strategic framework editions",
+   "agency": "Greater Akron Chamber",
+   "url": "https://greaterakronchamber.org/wp-content/uploads/2022/03/Polymer-Industry-Cluster-Strategic-Framework.pdf",
+   "docs": null,
+   "script": "_data/build/derive_forty_billion.py",
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "No open licence stated. Figures and page references only.",
+   "is": "The cluster\u2019s statewide GDP claim and its separate revenue estimate.",
+   "good": "Reading the claim in context and rebuilding the revenue arithmetic.",
+   "cannot": "The documents give no year for the GDP claim or source specific to the Ohio share.",
+   "filters": [
+    [
+     "April 2022 edition",
+     "https://greaterakronchamber.org/wp-content/uploads/2022/04/Polymer-Industry-Cluster-Initiative-Final-Report.pdf"
+    ],
+    [
+     "scope",
+     "March and April 2022 and April 2023, sections 3.1 and 4.2\u20134.3, reference 23"
+    ]
+   ],
+   "pages": [
+    "forty-billion"
    ],
    "n_pages": 1
   },
@@ -1566,6 +1632,39 @@
    ],
    "pages": [
     "occupations"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "ohio_polymers",
+   "name": "Ohio\u2019s Polymers Industry, June 2019",
+   "short": "Ohio\u2019s Polymers Industry, June 2019",
+   "agency": "Ohio Development Services Agency",
+   "url": "https://web.archive.org/web/20210512140721id_/https://development.ohio.gov/files/research/B1003.pdf",
+   "docs": null,
+   "script": "_data/build/derive_forty_billion.py",
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "No open licence stated. Figures and page references only.",
+   "is": "A state report on manufacturing in Ohio.",
+   "good": "Checking jobs, workplaces, GDP and manufacturing value added by industry.",
+   "cannot": "The GDP table covers plastics and rubber products alone.",
+   "filters": [
+    [
+     "edition",
+     "B403, June 2019"
+    ],
+    [
+     "tables",
+     "Ohio industry rows in A3, A4, 9a, 9b, A10 and A12"
+    ]
+   ],
+   "pages": [
+    "forty-billion"
    ],
    "n_pages": 1
   },
@@ -2072,6 +2171,15 @@
    "n_sources": 4
   },
   {
+   "slug": "forty-billion",
+   "sources": [
+    "bea_sagdp2",
+    "cluster_framework",
+    "ohio_polymers"
+   ],
+   "n_sources": 3
+  },
+  {
    "slug": "freight",
    "sources": [
     "freight_cbp",
@@ -2203,8 +2311,8 @@
   }
  ],
  "totals": {
-  "n_sources": 44,
-  "n_pages": 26,
+  "n_sources": 47,
+  "n_pages": 27,
   "n_key_required": 5,
   "key_sources": [
    "cbp",
@@ -2222,20 +2330,20 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 199,
+  "n_filter_lines": 205,
   "routes": {
-   "bulk": 11,
+   "bulk": 12,
    "internal": 6,
    "api": 15,
-   "portal": 12
+   "portal": 14
   },
   "n_licensed": 2,
   "licensed_sources": [
    "ipeds",
    "onet_education"
   ],
-  "n_terms": 18,
-  "n_public": 38,
+  "n_terms": 21,
+  "n_public": 41,
   "most_used": "qcew",
   "most_used_pages": 8,
   "n_single_source_pages": 9,
@@ -2250,7 +2358,7 @@
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 64,
+  "n_build_scripts": 65,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -2263,6 +2371,7 @@
   "corrections": "PUBLISHED",
   "cost-scissors": "PUBLISHED",
   "federal-money": "PUBLISHED",
+  "forty-billion": "PUBLISHED",
   "freight": "PUBLISHED",
   "funding-map": "PUBLISHED",
   "key-figures": "PUBLISHED",
@@ -3667,14 +3776,14 @@
   }
  ],
  "checks": {
-  "n_pages": 26,
-  "n_claims": 572,
+  "n_pages": 27,
+  "n_claims": 576,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 550,
+  "n_auto": 554,
   "n_hub_claims": 7,
-  "n_site_claims": 579,
-  "n_site_pages": 28
+  "n_site_claims": 583,
+  "n_site_pages": 29
  },
  "vintage": {
   "n_revised": 259,

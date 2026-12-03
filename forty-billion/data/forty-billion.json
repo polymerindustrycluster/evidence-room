@@ -132,6 +132,11 @@
       "printed_page": 16
     }
   },
+  "jobs_prose": {
+    "printed_page": 24,
+    "pdf_page": 31
+  },
+  "quoted_job_floor": 72000,
   "editions": [
     {
       "document": "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf",
@@ -160,6 +165,7 @@
     "2022-03_GAC_Polymer-Industry-Cluster-Strategic-Framework_Word-export.pdf": "61900d57f8784c74f7c1935409bdda38",
     "2022-04_GAC_Polymer-Industry-Cluster-Initiative-Final-Report.pdf": "edea59c6b5e1fd97c8df2043f8a035eb",
     "2023-04_GAC_Polymer-Industry-Cluster-Strategic-Framework_Canva-reissue.pdf": "04a3b2791cd4b3cc9d4435b8f79ecf4d",
+    "SAGDP2_ohio_notes.txt": "f77dbfc9f0241caa6788c524f20c2d7e",
     "SAGDP2_ohio.csv": "c2eb304c917b7bef11564ea5f970ca33"
   },
   "max_ohio_billions": 11.911,

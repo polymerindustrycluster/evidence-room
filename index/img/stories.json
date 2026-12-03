@@ -59,6 +59,16 @@
       "claim": "lq-paint-latest"
     }
   },
+  "forty-billion": {
+    "inputs": "3a13951a3de7d169fa6c9183885e5addea0d8e18721e3f8708392304d1102202",
+    "image": "94c87cfcc1d592de72362e3c21f1d08b3c1fa427724f5354d1a9462be827ba9d",
+    "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Undated · Claimed GDP · $40+B. 2017 · GDP, products · $6.03B. 2012 · Manufacturing value added · $10.29B. 2016 · Manufacturing value added · $11.911B. 2020 · Separate revenue estimate · $42.3B",
+    "figure": {
+      "value": "$6.03B",
+      "label": "Ohio GDP from plastics and rubber products",
+      "claim": "state-gdp"
+    }
+  },
   "value-per-worker": {
     "inputs": "8b1805d1e850ea0ac970297664c011723c112e14bcd943b4aecaa44c29cb05a1",
     "image": "6081a081944b9603ebed8bceee1312f672bbae3e2be67b99e942475f916c0dbd",
@@ -200,11 +210,11 @@
     }
   },
   "sources": {
-    "inputs": "acecc5bdff62ff78852c0fc596bc3b766a9231cd975b766adaba800f0cf02031",
+    "inputs": "8f89f01d63d0fa8b628f7bbe06996459770fa4f801a08aa94eb9cf2f8a659535",
     "image": "efa6928428227f31695fde6553aa87484a074f2e645002babe64f0ff3b4fca1d",
     "alt": "Every concentration reading this site publishes for 2025, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
-      "value": "44",
+      "value": "47",
       "label": "sources behind every page here",
       "claim": "src-register-size"
     }

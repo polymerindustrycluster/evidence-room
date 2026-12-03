@@ -100,7 +100,8 @@ def build(root):
     ]:
         value = Decimal(match(pp[page-1], pattern)[1].replace(',', '')) / divisor
         figure(key, int(value) if value == int(value) else float(value), measure, unit, year, codes, path, page, page-7)
-    match(pp[30], r'72,581'); match(pp[30], r'996')
+    match(pp[30], r'72,581')
+    match(pp[30], r'996')
     editions = []
     for date, claim, ref in [('2022-03', 12, 59), ('2022-04', 12, 59), ('2023-04', 13, 58)]:
         path = document(f'01*/{date}*.pdf')
@@ -121,6 +122,8 @@ def build(root):
             if date == '2022-03':
                 figure(key, value, measure, unit, year, codes, path, page, page)
         editions.append(dict(document=path.name, edition=date, claim_page=claim, reference_page=ref, footnote=23))
+    notes = document('14*/raw/SAGDP2_ohio_notes.txt')
+    match(notes.read_text(), r'SAGDP2 .*?Last updated: April 9, 2026')
     path = document('14*/tidy/SAGDP2_ohio.csv')
     series = {}
     with path.open() as f:
@@ -139,6 +142,7 @@ def build(root):
         values['sum'] = None if None in values.values() else round(sum(values.values()), 1)
     print(f'SAGDP2: {len(series)*2}/58 Ohio cells')
     return dict(meta=dict(status='PUBLISHED', as_of='2026-12-03'), figures=figures,
+                jobs_prose=dict(printed_page=24, pdf_page=31), quoted_job_floor=72000,
                 editions=editions, documents=documents, max_ohio_billions=peak,
                 revenue_calculation=(figures['chemicals']['value']+figures['plastics']['value'])*figures['share']['value']/100,
                 bea=dict(document=path.name, release='2026-04-09', measure='GDP', unit='million current dollars', years=series))

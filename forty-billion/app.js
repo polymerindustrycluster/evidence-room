@@ -31,8 +31,8 @@
     "Current dollars in the cited state report", {scope: "state-gdp"}]]);
   await PV.methodology({page: "forty-billion", meta: {...data.meta,
     source: "Ohio Development Services Agency, June 2019. The March and April 2022 cluster documents cite it on PDF page 12. The April 2023 reissue repeats the citation on PDF page 13.",
-    definition: "NAICS 326 covers products. The employment count adds 32521 and 325991. For 2016 manufacturing value added the report pairs 326 with 3252, which includes synthetic fibers and omits custom compounding.",
-    method: "We checked the report’s Ohio columns and their units. Printed pages 24 and 75 (PDF 31 and 82) give the workplace and job counts. Printed pages 81, 20 and 83 (PDF 88, 27 and 90) give GDP and the two manufacturing value-added figures. We use the amounts as printed. The BEA SAGDP2 release of 9 April 2026 gives $5.65 billion for Ohio products GDP in 2017.",
+    definition: "Industry code 326 covers products. The employment count adds 32521 and 325991. For 2016 manufacturing value added the report pairs 326 with 3252, which includes synthetic fibers and omits custom compounding.",
+    method: "We checked the report’s Ohio columns and their units. Printed pages 24 and 75 (PDF 31 and 82) give the workplace and job counts. Printed pages 81, 20 and 83 (PDF 88, 27 and 90) give GDP and the two manufacturing value-added figures. We use the amounts as printed. The federal state GDP series (SAGDP2) in the release of 9 April 2026 gives $5.65 billion for Ohio products GDP in 2017.",
     limitations: "We did not verify the commercial market studies or the Ohio share, assess the authors’ intent, or estimate present-day polymer GDP."
   }});
 })();

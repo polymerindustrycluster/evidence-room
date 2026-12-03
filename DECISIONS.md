@@ -336,3 +336,7 @@ The two words of the new reference link raise the hub’s total word ceiling fro
 ## 2026-12-03 — Link the text version when the entries live in a data file
 
 Readers with JavaScript off can still read entries that live in a data file. A page may link to that file as its text version. The notice must say “need JavaScript” and label the link as the text version. The check resolves the link from the page and requires a file in the repository that parses as JSON and contains at least one entry. Pages that print the figures below the notice keep the existing wording.
+
+## 2026-12-03 — Test the cluster’s Ohio GDP citation
+
+Publish the citation check on the cluster’s own scorecard. The June 2019 report supports the employee count and counts workplaces. Its Ohio GDP and manufacturing value-added figures cover different industries and years. Keep the separate revenue estimate in its own section. The documents give no basis for linking the two figures. Use the report’s printed GDP figure and date the later federal release. The new story adds a chart card to the hub and a row to Key figures. The first reader is the owner. Check for non-use on 31 January 2027.
