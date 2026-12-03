@@ -49,7 +49,7 @@
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true,
-   "words_total": 1419
+   "words_total": 1418
   },
   "key-figures": {
    "words_shown": 791
@@ -57,7 +57,7 @@
   "freight": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 1711,
+   "words_total": 1710,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -70,7 +70,7 @@
   "atlas": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 5928,
+   "words_total": 5921,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -79,7 +79,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3832,
+   "words_total": 3831,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -88,7 +88,7 @@
   "churn": {
    "screens": 10.5,
    "words_shown": 942,
-   "words_total": 5164,
+   "words_total": 5163,
    "standfirst_words": 23,
    "type_sizes": 5,
    "text_colours": 4,
@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8306,
+   "words_total": 8298,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -106,7 +106,7 @@
   "collaboration": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2127,
+   "words_total": 2120,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -119,7 +119,7 @@
   "cost-scissors": {
    "screens": 10,
    "words_shown": 1037,
-   "words_total": 3288,
+   "words_total": 3281,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10.5,
    "words_shown": 900,
-   "words_total": 7792,
+   "words_total": 7791,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -137,7 +137,7 @@
   "funding-map": {
    "screens": 13.8,
    "words_shown": 1010,
-   "words_total": 3189,
+   "words_total": 3184,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4,
@@ -154,7 +154,7 @@
   "laborshed": {
    "screens": 10.9,
    "words_shown": 900,
-   "words_total": 3441,
+   "words_total": 3434,
    "standfirst_words": 42,
    "type_sizes": 5,
    "text_colours": 4,
@@ -163,7 +163,7 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3657,
+   "words_total": 3650,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -172,7 +172,7 @@
   "occupations": {
    "screens": 12.2,
    "words_shown": 900,
-   "words_total": 5848,
+   "words_total": 5847,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -181,7 +181,7 @@
   "patents": {
    "screens": 9,
    "words_shown": 900,
-   "words_total": 2155,
+   "words_total": 2154,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -190,7 +190,7 @@
   "peers": {
    "screens": 9,
    "words_shown": 900,
-   "words_total": 4906,
+   "words_total": 4899,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -199,7 +199,7 @@
   "programs": {
    "screens": 12.2,
    "words_shown": 1262,
-   "words_total": 4446,
+   "words_total": 4439,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -208,7 +208,7 @@
   "reach": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2504,
+   "words_total": 2497,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4074,
+   "words_total": 4073,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -226,7 +226,7 @@
   "revisions": {
    "screens": 9.1,
    "words_shown": 900,
-   "words_total": 4537,
+   "words_total": 4530,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -243,7 +243,7 @@
   "timeline": {
    "screens": 11.8,
    "words_shown": 1226,
-   "words_total": 5162,
+   "words_total": 5155,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -252,7 +252,7 @@
   "wages": {
    "screens": 11,
    "words_shown": 985,
-   "words_total": 4559,
+   "words_total": 4552,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
