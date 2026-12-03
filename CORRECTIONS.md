@@ -11,6 +11,30 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-03 — What the claim checks read
+
+The byline box said every numbered sentence was checked against its data. The checks run registered assertions against data files. They do not read the displayed figures.
+
+Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, corrections, cost-scissors, federal-money, freight, funding-map, index, key-figures, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
+
+## 2026-12-03 — What the reproduction box lists
+
+The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it.
+
+Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, timeline, value-per-worker, wages*.
+
+## 2026-12-03 — Attribution licences and terms, *sources*
+
+The guide counted two entries with attribution licences and eighteen with terms instead. It counted filled fields. Four entries use the licensed Urban Institute portal, and O*NET has its own licence. Sixteen entries record terms alone and two record both terms and a licence.
+
+## 2026-12-03 — Counties in the worked examples, *sources*
+
+The guide said every federal-data page used twelve counties. Its worked examples use that footprint. Newer pages also use an eighteen-county footprint.
+
+## 2026-12-03 — Files behind the guide, *sources*
+
+The guide called five examples its full set of page files. The build also reads other pages for its examples and claim counts.
+
 ## 2026-12-02 — How many pages use federal employment and wage counts, *sources*
 
 **Was:** The chart description said the federal QCEW dataset fed nine of the twenty-three pages in the register.
