@@ -72,8 +72,8 @@ figures([
   ["key", String(T.n_sources), "sources behind every page here",
    `${Word(T.n_public)} public. ${Word(T.n_key_required)} need a free key.
     ${Word(T.n_no_endpoint)} have no endpoint at all`, {scope: "src-register-size"}],
-  ["", String(T.n_filter_lines), "filter lines published, not described",
-   "The exact codes, ownership and geography applied to each source"],
+  ["", String(T.n_filter_lines), "registry fields for selections and source notes",
+   "Includes industry codes, geographic limits and notes on what the records show"],
   ["", N(DC.doubled), "jobs counted twice if you add a code family to its own parts",
    "The first mistake a replicator makes, drawn below", {scope: "src-double-count"}],
 ]);
@@ -521,7 +521,7 @@ function drawRegistry() {
               : `<p class="ep">No endpoint. This is an internal record and cannot be
                  fetched by anyone, including us. The published file is the artifact.</p>`}
       ${s.terms ? `<p class="terms"><b>Terms.</b> ${s.terms}</p>` : ""}
-      ${filters ? `<details><summary>Filters and scope notes
+      ${filters ? `<details><summary>Selections and source notes
         (${s.filters.length})</summary><dl>${filters}</dl></details>` : ""}
       <p class="dep">${s.docs ? `<a href="${s.docs}">Agency documentation</a> &middot; ` : ""}
         ${s.script ? `Fetched by <span class="mono">${s.script}</span> &middot; ` : ""}

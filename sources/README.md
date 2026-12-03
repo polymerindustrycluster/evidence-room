@@ -5,10 +5,10 @@
 Source: `_data/SOURCES.json` (the source registry) and `_data/catalog.json` (the generated inventory of build scripts), joined to files from other pages, including
 wages (concentration reading, industry-code arithmetic), occupations (the education-boundary
 example), peers (disclosure rates), revisions (how far series move after publication) and
-laborshed (the measured gap). Registry read 2026-09-08, as of 2026-09-11. Status in the
+laborshed (the measured gap). Status in the
 data: PUBLISHED.
 
-**What a row is:** one source in the register: its endpoint, its filters and scope notes,
+**What a row is:** one source in the register: its endpoint, its selections and source notes,
 whether it needs a key, how you get it, its licence, and every page here that rests on it.
 `pages` reads the same relation the other way.
 

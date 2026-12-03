@@ -35,7 +35,7 @@ window.PVSources = (function () {
     const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
     return `<div class="pv-repro">
       <h3>Reproduce this</h3>
-      <p class="pv-method-note">The desk draws on these records. Each source lists filters used across the site.</p>
+      <p class="pv-method-note">The desk draws on these records. Selections and source notes cover uses across the site.</p>
       ${keys.map(k => {
         const s = reg.sources[k];
         if (!s) return "";

@@ -17,13 +17,13 @@ The guide said its tally covered 25 pages. The tally already counted 26. The gui
 
 ## 2026-12-03 — What the claim checks read
 
-The byline box said every numbered sentence was checked against its data. The checks run registered assertions against data files. They do not read the displayed figures. The story and method boxes also described the sentences themselves as the things being tested. The byline box appears on the corrections log as well as on the pages listed below.
+The byline box said every numbered sentence was checked against its data. The checks run registered assertions against data files. They do not read the displayed figures. The story and method boxes also described the sentences themselves as the things being tested. The boxes also credited a person with every manual check. The automated checks skip claims marked for manual review, whoever reviewed them. The byline box appears on the corrections log as well as on the pages listed below.
 
 Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, index, key-figures, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
 
 ## 2026-12-03 — What the reproduction box and source register list
 
-The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it. The Sources guide also described these entries as exact filter values, though some are notes on what the records cover.
+The box attributed every figure to a listed record and described the filters as exact for the page. The desk also calculates figures. Each record lists filters across the pages that use it. The guide counted 199 fields as exact filters. Some record limits or results. Accountability and Scorecard also called an award lookup a cross-check. Those pages use its outlay figures. The funding map alone uses it for corroboration.
 
 Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, federal-money, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, value-per-worker, wages*.
 
@@ -37,7 +37,7 @@ The guide described the twelve counties in its examples as the site’s footprin
 
 ## 2026-12-03 — Files behind the guide, *sources*
 
-The guide called five examples its full set of page files. The build also reads other pages for its examples and claim counts.
+The guide called five examples its full set of page files. The build also reads other pages for its examples and claim counts. The guide gave 8 September 2026 as the retrieval date for the combined register. The register includes later inputs, so the guide has dropped that date.
 
 ## 2026-12-02 — How many pages use federal employment and wage counts, *sources*
 

@@ -721,6 +721,9 @@ const PV = (() => {
   /* "2026-10-05" -> "5 Oct 2026": the byline's short form, which keeps the byline row from
      wrapping a line on Linux (CI, PR #46); the cite line keeps the long form */
   const shortDate = iso => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1].slice(0, 3)} ${iso.slice(0, 4)}`;
+  function manualReviewNote(n) {
+    return n ? ` The automated check skips ${n === 1 ? "one claim" : n + " claims"} marked for manual review.` : "";
+  }
   async function madeAndChecked(page, nManual, spec) {
     const by = document.querySelector(".byline");
     if (!by || document.querySelector(".pv-made")) return;
@@ -740,9 +743,6 @@ const PV = (() => {
     const credit = by.textContent.replace(/\s+/g, " ").split("\u00b7").map(c => c.trim())
       .filter(c => MODEL.test(c)).join("; ");
     const checks = page === "sources" ? "#sec-checks" : "../sources/#sec-checks";
-    const manualNote = nManual === 0 ? "" : nManual === 1
-      ? " One claim rests on a document read by a person."
-      : ` ${nManual} claims rest on documents read by a person.`;
     const id = "pv-made-" + page;
     by.insertAdjacentHTML("beforeend", ` &middot; <span class="pv-revised">Revised
       <time datetime="${rec.revised}">${shortDate(rec.revised)}</time></span> &middot; <button type="button"
@@ -754,7 +754,7 @@ const PV = (() => {
     box.hidden = true;
     box.innerHTML = `<p><b>How this was made and checked.</b> Written and edited by John
       Swanson, who is responsible for it. <span class="pv-made-credit">${credit}</span>.
-      The site tests registered assertions against its data files.${manualNote}
+      The site tests registered assertions against its data files.${manualReviewNote(nManual)}
       This is a consistency check, not a check against the world (<a href="${checks}">what the checks catch and miss</a>).</p>${
       /* QUOTE THIS (W4): one board-safe sentence, scope built in, bound to the claims it
          names by verify_consistency.py [quote]; above the cite line, so the box reads
@@ -1140,8 +1140,8 @@ const PV = (() => {
           if (!keys.length) return "";
           return `<details class="pv-repro">
             <summary><h3>Reproduce this</h3></summary>
-            <p class="pv-method-note">The desk draws on these records. Each source lists filters used across the site.${keys.some(k => R.sources[k] && R.sources[k].role)
-              ? " Records marked corroboration only serve as cross-checks." : ""}</p>
+            <p class="pv-method-note">The desk draws on these records. Selections and source notes cover uses across the site.${o.page === "funding-map" && keys.includes("usaspending_award_lookup")
+              ? " Here the USAspending award lookup cross-checks the signed federal notices." : ""}</p>
             ${keys.map(k => {
               const src = R.sources[k]; if (!src) return "";
               const f = Object.entries(src.filters || {})
@@ -1182,12 +1182,7 @@ const PV = (() => {
           <p>${list.length
             ? `<b>${list.length}</b> sentences on this page carry a written condition tying
                each one to its data. The checks run ${auto.length} registered assertions against
-               the shipped files. This is a consistency check, not a check against the world.${manual.length === 0
-                 ? "" : manual.length === 1
-                   ? ` One rests on a person having read a document correctly instead, so
-                       attack that one first.`
-                   : ` The other ${manual.length} rest on a person having read a document
-                       correctly instead, so attack those first.`}`
+               the shipped files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
             : (o.noClaimsNote || "This page makes no numeric claim of its own: every " +
                "figure on it is carried by the page it links to, and is checked there.")}
             What the checks have missed is dated in <a href="../corrections/">the
