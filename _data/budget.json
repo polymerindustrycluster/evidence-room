@@ -264,9 +264,9 @@
   },
   "forty-billion": {
    "screens": 3.7,
-   "words_shown": 478,
-   "words_total": 1186,
-   "standfirst_words": 39,
+   "words_shown": 486,
+   "words_total": 1194,
+   "standfirst_words": 47,
    "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true
