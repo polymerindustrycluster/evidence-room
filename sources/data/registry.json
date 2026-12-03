@@ -9,7 +9,7 @@
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "A licence and a set of terms are different things and the register keeps them apart. Two sources state a LICENCE that conditions use: O*NET is CC BY 4.0 and IPEDS reaches this site through the Urban Institute\u2019s portal under ODC-By 1.0. Both require attribution, and both credits are printed in this page\u2019s footer with a link to the licence, because describing a licence is not complying with one. The federal statistical series state TERMS instead, which is public domain with a citation request, and those are quoted on each entry with the agency page they come from, rather than left as an implication that no term exists.",
-  "caution": "Six of the 34 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "caution": "Six of the 35 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
   {
@@ -831,6 +831,47 @@
    ],
    "pages": [
     "chain"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "economic_census_manufacturing",
+   "name": "Economic Census manufacturing tables",
+   "short": "Economic Census manufacturing tables",
+   "agency": "US Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
+   "docs": null,
+   "script": "_data/build/fetch_value_added.py",
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "US federal statistical data. Credit the US Census Bureau.",
+   "is": "A census of manufacturers.",
+   "good": "Comparing state value added per production-worker hour at the same industry mix.",
+   "cannot": "County tables lack the detailed industries this comparison needs.",
+   "filters": [
+    [
+     "2017 archive",
+     "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector31/EC1731BASIC.zip"
+    ],
+    [
+     "industries",
+     "NAICS 326, 3261, 3262 and their sixteen six-digit descendants"
+    ],
+    [
+     "geography",
+     "US and states, including Ohio (39); county rows (GEOTYPE 03) counted to check they stop at three digits"
+    ],
+    [
+     "measures",
+     "VALADD, EMP and HOURS and their disclosure flags"
+    ]
+   ],
+   "pages": [
+    "value-per-worker"
    ],
    "n_pages": 1
   },
@@ -1807,6 +1848,13 @@
    "n_sources": 1
   },
   {
+   "slug": "value-per-worker",
+   "sources": [
+    "economic_census_manufacturing"
+   ],
+   "n_sources": 1
+  },
+  {
    "slug": "wages",
    "sources": [
     "qcew"
@@ -1825,8 +1873,8 @@
   }
  ],
  "totals": {
-  "n_sources": 34,
-  "n_pages": 24,
+  "n_sources": 35,
+  "n_pages": 25,
   "n_key_required": 5,
   "key_sources": [
    "cbp",
@@ -1844,9 +1892,9 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 179,
+  "n_filter_lines": 183,
   "routes": {
-   "bulk": 10,
+   "bulk": 11,
    "internal": 6,
    "api": 15,
    "portal": 3
@@ -1856,11 +1904,11 @@
    "ipeds",
    "onet_education"
   ],
-  "n_terms": 17,
-  "n_public": 28,
+  "n_terms": 18,
+  "n_public": 29,
   "most_used": "qcew",
   "most_used_pages": 8,
-  "n_single_source_pages": 8,
+  "n_single_source_pages": 9,
   "single_source_pages": [
    "churn",
    "laborshed",
@@ -1869,9 +1917,10 @@
    "peers",
    "reach",
    "revisions",
+   "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 61,
+  "n_build_scripts": 63,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -1899,6 +1948,7 @@
   "scorecard": "INTERNAL",
   "sources": "PUBLISHED",
   "timeline": "PUBLISHED",
+  "value-per-worker": "PUBLISHED",
   "wages": "PUBLISHED"
  },
  "footprint": {
@@ -3286,14 +3336,14 @@
   }
  ],
  "checks": {
-  "n_pages": 24,
-  "n_claims": 562,
+  "n_pages": 25,
+  "n_claims": 568,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 540,
+  "n_auto": 546,
   "n_hub_claims": 7,
-  "n_site_claims": 569,
-  "n_site_pages": 26
+  "n_site_claims": 575,
+  "n_site_pages": 27
  },
  "vintage": {
   "n_revised": 259,

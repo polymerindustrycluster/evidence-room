@@ -320,3 +320,9 @@ The hub and the Key figures page each gain one card or one row when a story is a
 This extends the one-left-edge ruling to tables. A table that fits the text column stays there.
 A table that needs more space takes the full figure width from the same edge. It may scroll
 horizontally once it reaches that width. Its fold link and source line keep the text width.
+
+## 2026-12-02 — Compare value added per production-worker hour at Ohio’s industry mix
+
+The owner chose both 2022 dollar figures for the headline, $110 in Ohio and $118 for the same mix nationally. Use six-digit industries and the state’s production hours. The US benchmark includes Ohio. Keep the coarser comparison and value added per employee in the method box. Count all ten large states, bounding any missing hours from the published total. This replaces ranking only states with complete industry detail. Ohio falls in the lower half in both censuses. Close ranks carry no published error.
+
+Use establishment totals and Census definitions of value added, payroll employment and production hours. Leave withheld cells blank. Show where Ohio’s hours fall and leave the cause open. The desk’s finding breaks if either shortfall falls below 5% or Ohio reaches the top half on the six-digit measure. The first reader is the owner. Record non-use here on 31 January 2027 if the owner has not used the story.

@@ -21,6 +21,20 @@
   "absence here is stated in the README rather than left to be discovered."
  ],
  "sources": {
+  "economic_census_manufacturing": {
+   "name": "Economic Census manufacturing tables",
+   "agency": "US Census Bureau",
+   "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
+   "filters": {
+    "2017 archive": "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector31/EC1731BASIC.zip",
+    "industries": "NAICS 326, 3261, 3262 and their sixteen six-digit descendants",
+    "geography": "US and states, including Ohio (39); county rows (GEOTYPE 03) counted to check they stop at three digits",
+    "measures": "VALADD, EMP and HOURS and their disclosure flags"
+   },
+   "script": "_data/build/fetch_value_added.py",
+   "key_required": false,
+   "terms": "US federal statistical data. Credit the US Census Bureau."
+  },
   "freight_cfs": {
    "name": "Commodity Flow Survey",
    "agency": "US Census Bureau and Bureau of Transportation Statistics",
@@ -606,6 +620,9 @@
   }
  },
  "by_artifact": {
+  "value-per-worker": [
+   "economic_census_manufacturing"
+  ],
   "freight": ["freight_cfs", "freight_faf", "freight_cbp"],
   "laborshed": [
    "lodes"

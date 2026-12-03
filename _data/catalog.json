@@ -998,6 +998,43 @@
    ]
   },
   {
+   "script": "derive_value_added.py",
+   "kind": "derive",
+   "what_it_adds": "Ohio's four- and six-digit mix-adjusted value-added gaps and the state ranks, with source receipts and the 2022 Ohio residual check. Also the cluster's county count and each year's count of county rows for NAICS 326.",
+   "what_one_row_is": "One year, industry depth and labour denominator for the Ohio comparison, or one state in that year's top-ten cohort.",
+   "traps": "Use published NAICS 326 value added and industry labour weights. Six-digit rank bounds use only published hours and the NAICS 326 hours total.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 598
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [],
+   "consuming_pages": [],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
+    "not_in_SOURCES.json",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "fetch_bea.py",
    "kind": "fetch",
    "what_it_adds": "BEA county GDP by industry — value added, which QCEW cannot give.",
@@ -3296,6 +3333,45 @@
     "not_in_SOURCES.json",
     "observation_not_run"
    ]
+  },
+  {
+   "script": "fetch_value_added.py",
+   "kind": "fetch",
+   "what_it_adds": "Reads the two ECxx31BASIC ZIPs and writes the _data/build/value_added.json cache. Records the Census URL, snapshot date, size, SHA-256 and row counts, and counts the county rows for NAICS 326, which stop at three digits.",
+   "what_one_row_is": "One US or state row for NAICS 326, 3261, 3262 or a six-digit descendant. Preserves VALADD, EMP, HOURS and their flags as published.",
+   "traps": "A zero beside D is a withholding placeholder. The 2022 flash release has a different scope and is not an input. The published state detail is sparse.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 613
+   },
+   "hosts": [
+    "www2.census.gov"
+   ],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [],
+   "consuming_pages": [],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
+    "not_in_SOURCES.json",
+    "observation_not_run"
+   ]
   }
  ],
  "orphan_outputs": [
@@ -4764,6 +4840,13 @@
     "source": "USAspending.gov spending_by_category, place of performance, award_type_codes A-D",
     "footprint": "{\"key\": \"pic12\", \"n\": 12, \"label\": \"PIC-12\", \"counties\": [\"Ashtabula\", \"Cuyahoga\", \"Geauga\", \"Lake\", \"Lorain\", \"Mahoning\", \"Medina\", \"Portage\", \"Stark\", \"Summit"
    },
+   "unreadable": null
+  },
+  "value_added.json": {
+   "file": "value_added.json",
+   "bytes": 351539,
+   "mtime": "2026-12-02",
+   "meta": null,
    "unreadable": null
   },
   "vc_portfolios.json": {

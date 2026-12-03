@@ -140,6 +140,7 @@ def licence_of(src):
 # Harvested from the glosses the pages already carry, so the site says one thing.
 # Every source needs all three; the build fails below if one is missing.
 PLAIN = {
+    'economic_census_manufacturing': {'is': 'A census of manufacturers.', 'good': 'Comparing state value added per production-worker hour at the same industry mix.', 'cannot': 'County tables lack the detailed industries this comparison needs.'},
     'freight_cbp': {'is': 'A county employment count.', 'good': 'Bounding the share of zone jobs in cluster counties.', 'cannot': 'Employment cannot allocate freight to counties.'},
     'freight_faf': {'is': 'A national freight model built on the survey.', 'good': 'Comparing boundary crossings with true shipment ends.', 'cannot': 'No published local sampling errors.'},
     'freight_cfs': {'is': 'A survey of US shippers.', 'good': 'Values, weights and published sampling errors.', 'cannot': 'Misses direct deliveries from abroad.'},
@@ -420,6 +421,7 @@ PLAIN = {
 # Occupation Data, Job Zones, Job Zone Refe...". Every registry key needs one; the build
 # fails below if a source is added without it.
 SHORT = {
+    'economic_census_manufacturing': 'Economic Census manufacturing tables',
     'freight_cbp': 'County Business Patterns, 2022 county file',
     'freight_faf': 'Freight Analysis Framework',
     'freight_cfs': 'Commodity Flow Survey',
