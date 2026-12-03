@@ -26,6 +26,9 @@ from fetch_value_added import (CODES, COUNTY_ROWS, FILE_COUNTS, PINS, check_cove
 class ValueAddedTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # shortcut: CI holds no Census archives, so these run only where VALUE_ADDED_RAW_DIR names the raw store.
+        if "VALUE_ADDED_RAW_DIR" not in os.environ:
+            raise unittest.SkipTest("VALUE_ADDED_RAW_DIR unset: the Census archives are not on this machine")
         cls.raw_dir = Path(os.environ["VALUE_ADDED_RAW_DIR"])
         cls.rows = {year: extract(year, cls.raw_dir)[0] for year in PINS}
 
