@@ -28,6 +28,9 @@ const REG = JSON.parse(readFileSync("_data/SOURCES.json", "utf8"));
 
 /* What each source leaves behind. Verified against a page known to use it. */
 const PRINTS = {
+  bea_sagdp2: ["sagdp2_ohio.csv"],
+  ohio_polymers: ["odsa_b403_ohio-polymers-industry_2019-06"],
+  cluster_framework: ["2022-03_gac_polymer-industry"],
   qcew:            ["agglvl", "own_code", "annual_avg", "emplvl", "lq_", "qcew"],
   qwi:             ["qwi", "hira", "earnbeg", "sep", "quarter"],
   lodes:           ["lodes", "jt00", "home", "work", "commut", "resident"],
@@ -63,6 +66,9 @@ const PRINTS = {
    leaves marks no other source can: its award IDs, its grant number, its totals to the
    dollar. A page whose own data or claims carry one must list that input. */
 const USES = {
+  bea_sagdp2: [/sagdp2_ohio\.csv/],
+  ohio_polymers: [/odsa_b403_ohio-polymers-industry_2019-06/],
+  cluster_framework: [/2022-03_gac_polymer-industry/],
   eda_notices_of_award:     [/\bed2\d(?:hdq|oie)0g\d{4}\b/, /\b51,?001,?413\b/],
   ohio_hub_grant_agreement: [/\bsbig20251005\b/],
   pic_subgrant_agreements:  [/\bsub-?grant agreements?\b/, /\b3,?349,?892\b/],

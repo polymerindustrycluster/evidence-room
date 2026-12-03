@@ -61,6 +61,18 @@ const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
   raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
 const CASES = [
+  {gate: "provenance", page: "forty-billion", args: ["forty-billion"], expect: /SUSPECT.*bea_sagdp2/,
+   defect: "the state GDP source fingerprint points to a different table",
+   file: "tools/provenance.mjs",
+   inject: s => s.replace('bea_sagdp2: ["sagdp2_ohio.csv"]', 'bea_sagdp2: ["sagdp9_ohio.csv"]')},
+  {gate: "provenance", page: "forty-billion", args: ["forty-billion"], expect: /UNCREDITED.*ohio_polymers/,
+   defect: "the Ohio GDP citation check loses its state report credit",
+   file: "_data/SOURCES.json",
+   inject: s => {
+     const registry = JSON.parse(s);
+     registry.by_artifact["forty-billion"] = registry.by_artifact["forty-billion"].filter(key => key !== "ohio_polymers");
+     return JSON.stringify(registry);
+   }},
   budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
     budgetInsert("<p>" + "word ".repeat(300) + "</p>")),
   /* Two of each: a page one under its target may add one size or colour and still pass. */
