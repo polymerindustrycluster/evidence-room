@@ -431,7 +431,7 @@ PLAIN = {
 # Occupation Data, Job Zones, Job Zone Refe...". Every registry key needs one; the build
 # fails below if a source is added without it.
 SHORT = {
-    'sbir_directory': 'SBA award directory',
+    'sbir_directory': 'Research award directory',
     'sbir': 'Small business research awards',
     'perm': 'Permanent labor certification disclosures',
     'techcred': 'TechCred round announcements',

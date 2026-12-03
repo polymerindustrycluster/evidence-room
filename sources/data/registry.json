@@ -1795,7 +1795,7 @@
   {
    "key": "sbir_directory",
    "name": "Small business research award directory",
-   "short": "SBA award directory",
+   "short": "Research award directory",
    "agency": "US Small Business Administration",
    "url": "https://www.sbir.gov/awards",
    "docs": null,
@@ -2288,7 +2288,7 @@
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 64,
+  "n_build_scripts": 65,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
