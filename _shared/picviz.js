@@ -1140,7 +1140,7 @@ const PV = (() => {
           if (!keys.length) return "";
           return `<details class="pv-repro">
             <summary><h3>Reproduce this</h3></summary>
-            <p class="pv-method-note">The desk draws on these records. Selections and source notes cover uses across the site.${o.page === "funding-map" && keys.includes("usaspending_award_lookup")
+            <p class="pv-method-note">The desk draws on these records. Selections and source notes span the site.${o.page === "funding-map" && keys.includes("usaspending_award_lookup")
               ? " Here the USAspending award lookup cross-checks the signed federal notices." : ""}</p>
             ${keys.map(k => {
               const src = R.sources[k]; if (!src) return "";
