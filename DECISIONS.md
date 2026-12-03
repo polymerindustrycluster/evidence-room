@@ -332,3 +332,7 @@ Use establishment totals and Census definitions of value added, payroll employme
 The Polymer Industry Cluster lists 15 questions that remain open. Each entry identifies what the desk checked, where the evidence stops and what could answer the question. A source that answers it earns a dated note. The hub links to this reference page alongside the corrections log.
 
 The two words of the new reference link raise the hub’s total word ceiling from 515 to 517 under the 2 December rule for new hub entries. First use is by the owner, with a usage check due 31 January 2027.
+
+## 2026-12-03 — Link the text version when the entries live in a data file
+
+Readers with JavaScript off can still read entries that live in a data file. A page may link to that file as its text version. The notice must say “need JavaScript” and label the link as the text version. The check resolves the link from the page and requires a file in the repository that parses as JSON and contains at least one entry. Pages that print the figures below the notice keep the existing wording.
