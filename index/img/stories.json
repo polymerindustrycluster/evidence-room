@@ -59,6 +59,16 @@
       "claim": "lq-paint-latest"
     }
   },
+  "value-per-worker": {
+    "inputs": "b42ca057a25d4a6b3ed5d954833d0011cc80b3a3d1bc0f6ecef966784fb16696",
+    "image": "6081a081944b9603ebed8bceee1312f672bbae3e2be67b99e942475f916c0dbd",
+    "alt": "Ohio trails the national benchmark for its industry mix in both 2017 and 2022.",
+    "figure": {
+      "value": "About 6%",
+      "label": "lower value added per production-worker hour in Ohio",
+      "claim": "ohio-gap"
+    }
+  },
   "patents": {
     "inputs": "426521a7af6834e973efa5a9ad0dcd1df50aa2c7f871f1502f637718c8d31ad8",
     "image": "53af305aa5165b6f79cc05e6633b16eb18ebc5ad43055af37f20a2a0513353ce",
@@ -190,11 +200,11 @@
     }
   },
   "sources": {
-    "inputs": "ff67549466c8a4c91c7da6dadaa98417199a75f5ff59ed0298d1ca7381c5963b",
+    "inputs": "ab0b757213f544411adfc6eba1449f406d74545f403ff07fbe2aa2694cb66a3a",
     "image": "efa6928428227f31695fde6553aa87484a074f2e645002babe64f0ff3b4fca1d",
     "alt": "Every concentration reading this site publishes for 2025, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
-      "value": "34",
+      "value": "35",
       "label": "sources behind every page here",
       "claim": "src-register-size"
     }

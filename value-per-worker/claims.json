@@ -1,0 +1,112 @@
+{
+  "hero": "ohio-gap",
+  "data": "value-added.json",
+  "kicker": true,
+  "quote": {
+    "text": "Ohio’s plastics and rubber manufacturing (NAICS 326) had about 6% lower value added per production-worker hour than the same mix of industries nationally in the 2017 and 2022 Economic Censuses.",
+    "claims": [
+      "ohio-gap"
+    ]
+  },
+  "plant": [
+    {
+      "text": "If you run a plant here, compare value added per production-worker hour with your industry’s rate, since the statewide figure pools industries with different rates.",
+      "claims": [
+        "ohio-industries"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "ohio-gap",
+      "source": "Ohio, NAICS 326, 2017 and 2022, Economic Census",
+      "scope": {
+        "industry": "NAICS 326",
+        "place": "Ohio",
+        "period": "2017 and 2022",
+        "source": "Economic Census"
+      },
+      "text": "Ohio plastics and rubber manufacturing adds $110 of value for each production-worker hour. The same mix of industries nationally adds $118. Ohio was about 6% lower in both censuses.",
+      "falsified_if": "Either rounded headline rate changes, either six-digit shortfall falls below 5%, or Ohio reaches the upper half in either census.",
+      "assert": "sorted(D['years'])==['2017','2022'] and [round(D['years']['2022']['ohio']['6']['HOURS'][k]) for k in ['ohio','us_at_ohio_mix']]==[110,118] and [round(y['ohio']['6']['HOURS']['gap_pct'],2) for y in D['years'].values()]==[-5.68,-6.21] and all(y['hourly_rank']['6']['ohio']['rank_low']>5 for y in D['years'].values())",
+      "guards": "Ohio plastics and rubber manufacturing adds $110 of value for each production-worker hour. The same mix of industries nationally adds $118.",
+      "breaks_if": "Ohio falls less than 5% below its benchmark in either census, or reaches the top half of the ten largest states on the six-digit comparison in either year."
+    },
+    {
+      "id": "ohio-benchmark",
+      "source": "Ohio, NAICS 326, 2017 and 2022, Economic Census",
+      "scope": {
+        "industry": "NAICS 326",
+        "place": "Ohio",
+        "period": "2017 and 2022",
+        "source": "Economic Census",
+        "unchipped": "The chart names the place, industry, years and source."
+      },
+      "text": "The benchmark includes Ohio. Excluding Ohio puts the state further below it in both years.",
+      "falsified_if": "A rest-of-US shortfall is smaller than the headline shortfall.",
+      "assert": "all(y['rest_of_us_hourly_gap_pct'] < y['ohio']['6']['HOURS']['gap_pct'] < 0 for y in D['years'].values())"
+    },
+    {
+      "id": "ohio-peers",
+      "source": "Ohio, NAICS 326, 2017 and 2022, Economic Census",
+      "scope": {
+        "industry": "NAICS 326",
+        "place": "Ohio",
+        "period": "2017 and 2022",
+        "source": "Economic Census",
+        "unchipped": "The chart names the place, industry, years and source."
+      },
+      "text": "Ohio was in the lower half of the ten largest states in both censuses. North Carolina and Wisconsin sat close to Ohio in 2017.",
+      "falsified_if": "A state's bounds cross Ohio’s rate, the cohort changes size, or the spread among the three states in 2017 exceeds 0.3 percentage points.",
+      "assert": "[y['hourly_rank']['6']['ohio'] for y in D['years'].values()]==[{'rank_low':6,'rank_high':6,'of':10},{'rank_low':7,'rank_high':7,'of':10}] and all(len(y['hourly_rank']['6']['included'])==10 for y in D['years'].values()) and (lambda r: len(r)==3 and max(r)-min(r)<0.3)([r['gap_low_pct'] for r in D['years']['2017']['hourly_rank']['6']['included'] if r['state'] in ['Ohio','Wisconsin','North Carolina']])"
+    },
+    {
+      "id": "ohio-industries",
+      "source": "Ohio, NAICS 326, 2017 and 2022, Economic Census",
+      "scope": {
+        "industry": "NAICS 326",
+        "place": "Ohio",
+        "period": "2017 and 2022",
+        "source": "Economic Census",
+        "unchipped": "The chart names the place, industry, years and source."
+      },
+      "text": "All other plastics products accounted for about half of Ohio’s hours in each census. Ohio was ahead in 8 of 16 industries in 2017 and 7 of 14 published in 2022.",
+      "falsified_if": "The share no longer rounds to 52%, the published count changes, or the disclosed rates change at the precision shown.",
+      "assert": "[(round(y['industries']['326199']['ohio_hours_share_pct']),y['industries']['ohio_above_us'],y['industries']['ohio_value_added_published']) for y in D['years'].values()]==[(52,8,16),(52,7,14)] and [round(D['years']['2017']['industries']['326199'][k],2) for k in ['ohio_value_added_per_hour','us_value_added_per_hour']]==[82.26,91.11] and D['years']['2022']['industries']['326199']['ohio_value_added_per_hour'] is None",
+      "counts": [
+        {
+          "figure": "8 of 16 industries",
+          "noun": "Ohio was ahead of the US rate"
+        }
+      ]
+    },
+    {
+      "id": "ohio-residual",
+      "source": "Ohio, NAICS 326, 2022, Economic Census",
+      "scope": {
+        "industry": "NAICS 326",
+        "place": "Ohio",
+        "period": "2022",
+        "source": "Economic Census",
+        "unchipped": "The chart names the place, industry, years and source."
+      },
+      "text": "Withheld value added in two Ohio industries makes one residual. Any split gives the same statewide gap.",
+      "falsified_if": "The pair or the gap changes across splits.",
+      "assert": "(lambda p: p['codes']==['326191','326199'] and len(p['split_gaps_pct'])==3 and all(g['HOURS']==D['years']['2022']['ohio']['6']['HOURS']['gap_pct'] for g in p['split_gaps_pct'].values()))(D['years']['2022']['ohio_withheld_pair'])"
+    },
+    {
+      "id": "ohio-county-detail",
+      "text": "County manufacturing tables give one plastics and rubber total and lack value added by detailed industry.",
+      "source": "Ohio, NAICS 326, 2017 and 2022, Economic Census manufacturing summary statistics (EC1731BASIC and EC2231BASIC)",
+      "scope": {
+        "industry": "NAICS 326",
+        "place": "Ohio",
+        "period": "2017 and 2022",
+        "source": "Economic Census manufacturing summary statistics (EC1731BASIC and EC2231BASIC)",
+        "unchipped": "The chart names the place, industry, years and source."
+      },
+      "falsified_if": "The cluster footprint changes, either county file lacks a plastics and rubber total, or either includes a finer industry.",
+      "assert": "D['meta']['cluster_county_count']==18 and all(y['county_rows']['naics_326']>0 and y['county_rows']['finer']==0 for y in D['years'].values())"
+    }
+  ]
+}
