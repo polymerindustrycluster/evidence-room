@@ -126,6 +126,12 @@ class ValueAddedTest(unittest.TestCase):
             snapshot = root / "value-per-worker/data" / OUT.name
             snapshot.parent.mkdir(parents=True)
             copyfile(OUT, snapshot)
+            archive = root / "econ-census/2026-12-02-er/EC1731BASIC.zip"
+            command = [sys.executable, "-I", "_data/build/derive_value_added.py", "--check", "--raw-dir", str(root)]
+            result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn(f"No such file or directory: '{archive}'", result.stderr)
+            print("PASS: missing archive in raw store rejected")
             data, receipt = read_archive(2017, self.raw_dir)
             source = csv.DictReader(io.StringIO(data.decode("utf-8-sig")), delimiter="|")
             stream = io.StringIO(newline="")
@@ -139,10 +145,9 @@ class ValueAddedTest(unittest.TestCase):
                     changed += 1
                 writer.writerow(row)
             self.assertEqual(changed, 1)
-            archive = root / (receipt["table"] + ".zip")
+            archive.parent.mkdir(parents=True)
             with ZipFile(archive, "w", ZIP_DEFLATED) as zipped:
                 zipped.writestr(receipt["member"], stream.getvalue().encode("utf-8"))
-            command = [sys.executable, "-I", "_data/build/derive_value_added.py", "--check", "--raw-dir", str(root)]
             result = subprocess.run(command, cwd=root, capture_output=True, text=True)
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertIn("EC1731BASIC.zip SHA-256 mismatch", result.stderr)

@@ -262,7 +262,7 @@ def derive_year(year, rows, receipt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, required=True, help="Read archives from this directory")
+    parser.add_argument("--raw-dir", type=Path, required=True, help="Atlas raw store root (contains econ-census/)")
     parser.add_argument("--check", action="store_true", help="Compare the rebuild with the committed JSON")
     args = parser.parse_args()
     years = {}

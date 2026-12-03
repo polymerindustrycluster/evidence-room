@@ -30,6 +30,7 @@ from contact import UA
 
 OUT = HERE / "value_added.json"
 SNAPSHOT_DATE = "2026-12-01"
+ARCHIVE_DIRS = {2017: "2026-12-02-er", 2022: "2026-11-23-sector31"}
 PINS = {
     2017: "d32bd0d70f5bd19bf47bb11ac62c4a8a5cc9d7b3e003341edf38457356f9f8a1",
     2022: "eb1fd1a27a54550cffdaa1c19a97f2807547a47d15ed8c63ee14e97f04dbca0b",
@@ -67,7 +68,7 @@ def read_archive(year, raw_dir, *, download=False):
     table = f"EC{year % 100}31BASIC"
     filename = table + ".zip"
     url = f"https://www2.census.gov/programs-surveys/economic-census/data/{year}/sector31/{filename}"
-    path = raw_dir / filename
+    path = raw_dir / "econ-census" / ARCHIVE_DIRS[year] / filename
     downloaded = download and not path.exists()
     if downloaded:
         with urlopen(Request(url, headers=UA), timeout=120) as response:
@@ -142,7 +143,7 @@ def print_yield(receipt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, required=True, help="Read or fetch archives in this directory")
+    parser.add_argument("--raw-dir", type=Path, required=True, help="Atlas raw store root (contains econ-census/)")
     args = parser.parse_args()
     series = []
     for year in PINS:
