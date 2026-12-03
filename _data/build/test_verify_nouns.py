@@ -313,6 +313,7 @@ class CheckPageTest(unittest.TestCase):
         (web / "index/data").mkdir(parents=True)
         (web / "index/data/counts.json").write_text('{"pages":{}}')
         (web / "_data").mkdir()
+        (web / "_data/budget.json").write_text('{"ceilings":{}}')
         (web / "_data" / "SOURCES.json").write_text('{"by_artifact": {"story": [], "other": []}}')
         (web / "story" / "data").mkdir()
         (web / "story" / "data" / "viz-data.json").write_text('{"institutions": 41}')
@@ -351,6 +352,7 @@ class CheckPageTest(unittest.TestCase):
         (web / "index/data").mkdir(parents=True)
         (web / "index/data/counts.json").write_text('{"pages":{}}')
         (web / "_data").mkdir()
+        (web / "_data/budget.json").write_text('{"ceilings":{}}')
         registry = web / "_data" / "SOURCES.json"
         registry.write_text('{"by_artifact": {"corrections": []}}')
         render(web)

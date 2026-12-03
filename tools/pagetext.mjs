@@ -28,8 +28,9 @@
  * and CSS generated content are not text nodes, so they never enter.
  *
  * The dump also records the text of each headline and standfirst separately. Stories
- * use .hero h1 and .hero .stand. The hub calls its opening .hub-lead, and plain
- * reference headings live directly in main. An empty element is kept as evidence.
+ * use .hero h1 with .hero .stand, #standfirst, or an adjacent p.stand. The hub
+ * uses .hub-lead h1 and .hub-quote. Plain headings live under main. Keep text
+ * from opening time elements separately so only those numerals get skipped.
  *
  * FRESHNESS. Each entry records the sha256 of the bundle it was read from. verify_nouns.py
  * recomputes it and FAILS a page whose dump is missing or was read from a different
@@ -78,6 +79,16 @@ for (const n of list) {
     };
     const headings = [...document.querySelectorAll(".hero h1, .hub-lead h1, main h1")];
     const stands = [...document.querySelectorAll(".hero .stand, .hub-lead .hub-quote, h1 + p.stand, #standfirst")];
+    // budget.mjs walks main and excludes svg and noscript. Some openings sit outside main.
+    const budgetRoot = document.querySelector("main");
+    const walker = document.createTreeWalker(budgetRoot || document.body, NodeFilter.SHOW_TEXT);
+    let budgetStandWords = 0;
+    for (let t; budgetRoot && (t = walker.nextNode());) {
+      const el = t.parentElement;
+      if (el.closest(".hero .stand") && !el.closest("svg,script,style,noscript"))
+        budgetStandWords += t.textContent.trim().split(/\s+/).filter(Boolean).length;
+    }
+    const usesBudget = el => budgetRoot?.contains(el) && el.matches(".hero .stand");
     const words = el => read(el).split(/\s+/).filter(Boolean).length;
     const opening = el => read(el, SKIP + ",time");
     const times = [...headings, ...stands].flatMap(el => [...el.querySelectorAll("time")]);
@@ -87,9 +98,9 @@ for (const n of list) {
       standfirsts: stands.map(opening),
       times: times.map(el => read(el)),
       openingWords: [...headings, ...stands].map(words),
-      budgetStandWords: [...document.querySelectorAll(".hero .stand")].reduce((n, el) => n + words(el), 0),
-      otherStandWords: stands.filter(el => !el.matches(".hero .stand")).reduce((n, el) => n + words(el), 0),
-      budgetSelector: stands.length > 0 && stands.every(el => el.matches(".hero .stand")),
+      budgetStandWords,
+      otherStandWords: stands.filter(el => !usesBudget(el)).reduce((n, el) => n + words(el), 0),
+      budgetSelector: stands.length > 0 && stands.every(usesBudget),
     };
   });
   await p.close();

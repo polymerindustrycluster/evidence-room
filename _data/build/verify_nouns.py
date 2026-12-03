@@ -328,7 +328,8 @@ def checked_tokens(claim):
     tokens = set()
     for m in NUMERAL.finditer(claim["text"]):
         number = m["number"]
-        value = unicodedata.numeric(number) if number in FRACTIONS else Decimal(number.replace(",", ""))
+        value = (Decimal(str(unicodedata.numeric(number))) if number in FRACTIONS
+                 else Decimal(number.replace(",", "")))
         if value in literals:
             tokens.add(m.group())
     return tokens
@@ -352,6 +353,8 @@ def main():
     with open(os.path.join(WEB, "_data", "SOURCES.json"), encoding="utf-8") as f:
         registry = json.load(f)["by_artifact"]
     registered = set(verify_consistency.artifacts()) | registry.keys()
+    with open(os.path.join(WEB, "_data", "budget.json"), encoding="utf-8") as f:
+        ceilings = json.load(f)["ceilings"]
     pages = sorted(set(args) if args else registered)
 
     inspected = failed_pages = entries = failed_entries = occ_total = occ_failed = not_found = 0
@@ -370,6 +373,9 @@ def main():
             stand_words = sum(words[len(prose["headlines"]):])
             if stand_words != prose["budgetStandWords"] + prose["otherStandWords"]:
                 raise ValueError("standfirst word count differs from budget selector and alternate openings")
+            ceiling = ceilings.get(page, {}).get("standfirst_words")
+            if ceiling is not None and prose["budgetStandWords"] > ceiling:
+                raise ValueError(f"budget selector reads {prose['budgetStandWords']} words, ceiling {ceiling}")
             if not prose["headlines"] or not all(words[:len(prose["headlines"])]):
                 raise ValueError("no static headline text")
             if (not prose["standfirsts"] and page not in REFERENCE and page != "key-figures"
@@ -423,7 +429,8 @@ def main():
         print(f"{page}  {status}  {required} headline/standfirst numeral(s), "
               f"{required - len(missing)} guarded, {skipped} <time> numeral(s) skipped · "
               f"{sum(words)} opening words, {stand_words} standfirst words "
-              f"({'budget selector' if prose['budgetSelector'] else 'alternate layout'}) · {len(results)} figure/noun binding(s){no_claims}")
+              f"({'budget selector' if prose['budgetSelector'] else 'alternate layout'}, "
+              f"budget reads {prose['budgetStandWords']}, ceiling {ceiling}) · {len(results)} figure/noun binding(s){no_claims}")
         for problem in missing:
             print(f"  {RED}FAIL{OFF} {problem}")
         for r in results:
