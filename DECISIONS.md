@@ -362,3 +362,31 @@ The Defense story adds 28 words to the hub card list and 44 to Key figures. The 
 Source rows declare one role per script in list order. Both source displays use those roles.
 A fetch credit requires a network call in the script or a called helper. A local read or
 document check can share a source with a fetch and keeps its own credit.
+
+## 2026-12-03 — State which records describe companies and people (John Swanson)
+
+John chose “Name the exception.” The method statement says that Chain uses the cluster’s own company records for its company descriptions. It says that the site describes the people it names from public records and that none was offered a right of reply. The words add to the folded methods text. The table gives the measured total-word ceilings for pages the statement put over budget.
+
+| Page | Previous ceiling | New ceiling |
+|---|---:|---:|
+| chain | 3831 | 3839 |
+| churn | 5163 | 5171 |
+| cluster-health | 8298 | 8310 |
+| collaboration | 2120 | 2128 |
+| cost-scissors | 3281 | 3292 |
+| defense-awards | 1096 | 1117 |
+| federal-money | 7791 | 7802 |
+| forty-billion | 1146 | 1167 |
+| freight | 1710 | 1718 |
+| funding-map | 3184 | 3192 |
+| laborshed | 3434 | 3442 |
+| location-quotient | 3650 | 3659 |
+| occupations | 5847 | 5856 |
+| patents | 2154 | 2162 |
+| peers | 4899 | 4908 |
+| reach | 2497 | 2505 |
+| realwage | 4073 | 4082 |
+| revisions | 4530 | 4538 |
+| timeline | 5155 | 5163 |
+| value-per-worker | 1418 | 1426 |
+| wages | 4552 | 4561 |
