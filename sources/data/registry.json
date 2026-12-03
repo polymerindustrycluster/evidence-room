@@ -863,7 +863,7 @@
     ],
     [
      "geography",
-     "US and states, including Ohio (39)"
+     "US and states, including Ohio (39); county rows (GEOTYPE 03) counted to check they stop at three digits"
     ],
     [
      "measures",

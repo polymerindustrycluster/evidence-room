@@ -26,10 +26,10 @@
         "period": "2017 and 2022",
         "source": "Economic Census"
       },
-      "text": "Ohio plastics and rubber manufacturing adds $110 of value for each production-worker hour. The same mix of industries nationally adds $118. Ohio was about 6% lower in both censuses.",
+      "text": "In 2022, Ohio plastics and rubber manufacturing added $110 of value for each production-worker hour. The same mix of industries nationally added $118. Ohio was about 6% lower in both censuses and in the lower half of the ten largest states.",
       "falsified_if": "Either rounded headline rate changes, either six-digit shortfall falls below 5%, or Ohio reaches the upper half in either census.",
       "assert": "sorted(D['years'])==['2017','2022'] and [round(D['years']['2022']['ohio']['6']['HOURS'][k]) for k in ['ohio','us_at_ohio_mix']]==[110,118] and [round(y['ohio']['6']['HOURS']['gap_pct'],2) for y in D['years'].values()]==[-5.68,-6.21] and all(y['hourly_rank']['6']['ohio']['rank_low']>5 for y in D['years'].values())",
-      "guards": "Ohio plastics and rubber manufacturing adds $110 of value for each production-worker hour. The same mix of industries nationally adds $118.",
+      "guards": "In 2022, Ohio plastics and rubber manufacturing added $110 of value for each production-worker hour. The same mix of industries nationally added $118.",
       "breaks_if": "Ohio falls less than 5% below its benchmark in either census, or reaches the top half of the ten largest states on the six-digit comparison in either year."
     },
     {
@@ -70,7 +70,7 @@
         "source": "Economic Census",
         "unchipped": "The chart names the place, industry, years and source."
       },
-      "text": "All other plastics products accounted for about half of Ohio’s hours in each census. Ohio was ahead in 8 of 16 industries in 2017 and 7 of 14 published in 2022.",
+      "text": "All other plastics products accounted for about half of Ohio’s plastics and rubber production hours in each census. Ohio was ahead in 8 of 16 industries in 2017 and 7 of 14 published in 2022.",
       "falsified_if": "The share no longer rounds to 52%, the published count changes, or the disclosed rates change at the precision shown.",
       "assert": "[(round(y['industries']['326199']['ohio_hours_share_pct']),y['industries']['ohio_above_us'],y['industries']['ohio_value_added_published']) for y in D['years'].values()]==[(52,8,16),(52,7,14)] and [round(D['years']['2017']['industries']['326199'][k],2) for k in ['ohio_value_added_per_hour','us_value_added_per_hour']]==[82.26,91.11] and D['years']['2022']['industries']['326199']['ohio_value_added_per_hour'] is None",
       "counts": [

@@ -55,9 +55,9 @@ for (const [year, row] of years) {
       const y = 31 + i * 23;
       const line = PV.el("g", {class: r.state === "Ohio" ? "ohio" : "peer"}, g);
       PV.txt(line, r.state, {x: 1, y});
-      if (r.cells_published < 16) {
+      if (!r.exact) {
         PV.el("line", {x1: x(r.gap_low_pct), x2: x(r.gap_high_pct), y1: y-4, y2: y-4,
-          stroke: teal, "stroke-width": 6, "stroke-linecap": "round"}, line);
+          stroke: teal, "stroke-width": 6, "stroke-linecap": "butt"}, line);
       } else {
         PV.el("circle", {cx: x(r.gap_low_pct), cy: y-4, r: 3.5, fill: teal}, line);
       }
@@ -83,7 +83,7 @@ await PV.methodology({page: "value-per-worker", meta: {...edition.meta,
   source: "US Census Bureau, 2017 and 2022 Economic Census manufacturing tables. Dollar amounts use each census year’s prices.",
   definition: "Value added is shipments less materials, supplies, fuel, electricity and contract work, plus resale margin and the change in finished-goods and work-in-process inventories. Employment counts everyone on payroll in the pay period that includes March 12, full- and part-time. Hours count time worked by production workers only.",
   bases: comparisons.join("<br><br>"),
-  method: "Each gap equals the state rate divided by its benchmark, minus one. When a state withholds industry hours, its published total sets the hours left to assign. Assigning these to the missing industries with the highest or lowest US rates gives the ends of its range.",
+  method: "Each gap equals the state rate divided by its benchmark, minus one. The hourly benchmark weights each industry by its share of production-worker hours; the per-employee benchmark weights by its share of employment. When the Census table withholds a state’s hours for an industry (flag D, to protect individual companies), the state’s published total sets the hours left to assign. Assigning these to the missing industries with the highest or lowest US rates gives the ends of its range.",
   suppression: "Census withheld Ohio value added for two industries in 2022. The statewide total less the published industries gives one residual for the pair. Any split gives the same statewide gap. We never fill a withheld cell or count it as zero. For the comparison excluding Ohio, we pool those two industries in 2022.",
   limitations: "Census publishes no margin of error for these gaps. The desk chose the 5% threshold for this story. It has no Census basis."
 }});
