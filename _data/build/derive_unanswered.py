@@ -38,7 +38,7 @@ QUESTIONS = [
 REASONS = [
     "The source does not hold the field or the place",
     "Two sources cannot be joined to answer it",
-    "The public records cannot pick out polymer workers or polymer programs",
+    "The records do not separately identify polymer work, openings or employers",
     "The records lack the fields and the link the question needs",
     "The two sources count different things",
     "The source prints no error for the figure",

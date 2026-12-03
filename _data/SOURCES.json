@@ -64,7 +64,7 @@
    "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
    "filters": {
     "scope": "Regional plant counties and their neighbors in any state",
-    "reproducibility": "Match plant and teaching-site county codes. Include the plant county and neighbors across state lines."
+    "reproducibility": "The file identifies adjoining counties across state lines. Matching plants to classrooms would require both sets of locations."
    },
    "script": null,
    "key_required": false

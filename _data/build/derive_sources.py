@@ -142,7 +142,7 @@ def licence_of(src):
 PLAIN = {
     'sbir': {'is': 'Research award rows by phase and award year.', 'good': 'Counting awards under alternative topic screens.', 'cannot': "No verified link to each project’s first award."},
     'perm': {'is': 'Disclosure rows from sponsorship cases.', 'good': 'Checking which worker education fields appear.', 'cannot': 'Cannot establish where graduates took jobs.'},
-    'techcred': {'is': 'State records on employer training credentials.', 'good': 'Identifying employers approved for funding.', 'cannot': 'Cannot identify polymer work from an employer name.'},
+    'techcred': {'is': 'State records on employer training credentials.', 'good': 'How employers apply for funding and request reimbursement.', 'cannot': 'Cannot identify polymer work from an employer name.'},
     'cip_soc': {'is': 'Links between fields of study and occupations.', 'good': 'Finding occupations related to a program.', 'cannot': 'Does not apportion openings among programs.'},
     'bds': {'is': 'Establishment openings and closures.', 'good': 'Following entry by sector.', 'cannot': 'Local rows combine manufacturing industries.'},
     'patent_support': {'is': 'Patent disclosures of government support.', 'good': 'Finding patents that cite an award.', 'cannot': 'Missing identifiers leave some awards unmatched.'},

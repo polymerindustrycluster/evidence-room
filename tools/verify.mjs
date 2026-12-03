@@ -43,7 +43,7 @@ function checkTextVersion(page, href) {
   catch { throw new Error("text version is not valid JSON"); }
   const hasEntries = Array.isArray(data) ? data.length > 0 :
     data && typeof data === "object" && Object.entries(data).some(([key, value]) =>
-      key !== "meta" && value != null && (typeof value !== "object" || Object.keys(value).length > 0));
+      key !== "meta" && value !== null && typeof value === "object" && Object.keys(value).length > 0);
   if (!hasEntries) throw new Error("text version JSON has no entries");
 }
 

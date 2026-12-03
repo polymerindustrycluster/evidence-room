@@ -93,7 +93,7 @@
    "question": "How many people do polymer work outside the core manufacturing industries?",
    "month": "December 2026",
    "lookup": false,
-   "reason": "The public records cannot pick out polymer workers or polymer programs",
+   "reason": "The records do not separately identify polymer work, openings or employers",
    "sources": {
     "oews": "Occupational Employment and Wage Statistics",
     "nem": "National Employment Matrix"
@@ -106,7 +106,7 @@
    "question": "How many polymer technician openings are there per graduate compared with other trades?",
    "month": "December 2026",
    "lookup": false,
-   "reason": "The public records cannot pick out polymer workers or polymer programs",
+   "reason": "The records do not separately identify polymer work, openings or employers",
    "sources": {
     "odjfs": "Ohio occupational projections",
     "ipeds": "Postsecondary completions",
@@ -120,7 +120,7 @@
    "question": "Do workers at local polymer employers earn more TechCred credentials than local colleges award polymer technician qualifications?",
    "month": "December 2026",
    "lookup": false,
-   "reason": "The public records cannot pick out polymer workers or polymer programs",
+   "reason": "The records do not separately identify polymer work, openings or employers",
    "sources": {
     "techcred": "TechCred round announcements",
     "ipeds": "Postsecondary completions"

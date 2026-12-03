@@ -1389,7 +1389,7 @@
     ],
     [
      "reproducibility",
-     "Match plant and teaching-site county codes. Include the plant county and neighbors across state lines."
+     "The file identifies adjoining counties across state lines. Matching plants to classrooms would require both sets of locations."
     ]
    ],
    "pages": [
@@ -1852,7 +1852,7 @@
    "attribution": null,
    "terms": null,
    "is": "State records on employer training credentials.",
-   "good": "Identifying employers approved for funding.",
+   "good": "How employers apply for funding and request reimbursement.",
    "cannot": "Cannot identify polymer work from an employer name.",
    "filters": [
     [

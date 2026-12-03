@@ -1,7 +1,7 @@
 (async () => {
   const data = await PV.data("questions.json");
   const registry = await PV.data("SOURCES.json");
-  const groups = new Map(["The source does not hold the field or the place","Two sources cannot be joined to answer it","The public records cannot pick out polymer workers or polymer programs","The records lack the fields and the link the question needs","The two sources count different things","The source prints no error for the figure","Withheld data leave the direction of the gap open","Measured, and the result met neither test set in advance","The test is unfinished"].map(reason => [reason, []]));
+  const groups = new Map(["The source does not hold the field or the place","Two sources cannot be joined to answer it","The records do not separately identify polymer work, openings or employers","The records lack the fields and the link the question needs","The two sources count different things","The source prints no error for the figure","Withheld data leave the direction of the gap open","Measured, and the result met neither test set in advance","The test is unfinished"].map(reason => [reason, []]));
   for (const row of data.questions) groups.get(row.reason).push(row);
   function add(parent, tag, text) {
     const element = document.createElement(tag);
