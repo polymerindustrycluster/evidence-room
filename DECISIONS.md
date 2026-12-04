@@ -456,3 +456,9 @@ Naming the holder of the company records brings Chain to 3,832 total words.
 ## 2026-12-04 — Give the Programs year correction room
 
 The Programs page explains which annual counts came from the mirror and which came from the federal file. It also states which per-program figures still lack 2022. The measured ceilings rise from 1,330 to 1,363 words shown and from 4,503 to 4,525 words total.
+
+## 2026-12-04 — Add Ohio gas price coverage to Cost Scissors
+
+The owner chose a section on Cost Scissors. The section compares the share of industrial gas deliveries Ohio’s published price covers with the U.S. share. Stop publication if the latest annual year is other than 2025 or the Ohio share rounds to 2% or more. The owner is the first reader. Check for non-use on 31 January 2027.
+
+The section adds 69 words shown on a phone. The page’s measured ceilings rise from 1,037 to 1,106 words shown and from 3,277 to 3,503 words total. The phone screen ceiling falls from 10 to 9.9.
