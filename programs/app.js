@@ -208,8 +208,7 @@ figures([
   document.getElementById("spinesrc").innerHTML =
     `<p class="src">Counts are floors because the record only sees what institutions filed under polymer
      codes, and a program quiet in 2023 is &ldquo;not conferring&rdquo; rather than
-     &ldquo;closed&rdquo;. (IPEDS 1991&ndash;2023 via the Urban Institute API, 2020 excluded;
-     construct details in the methodology below.)</p>
+     &ldquo;closed&rdquo;. (IPEDS 1991&ndash;2023 via the Urban Institute API, 2022 is missing from these per-program counts. See the methodology.)</p>
      <details class="pv-more"><summary>More</summary><p>The technician share falls below both comparison groups. This is a descriptive comparison of observed
      filing records. Six peer trades provide a comparison: welding, machining, industrial maintenance, manufacturing engineering technology, electrical engineering technology and mechanical engineering technology.</p></details>`;
   document.getElementById("spinetable").innerHTML = tableView("spine",
@@ -236,11 +235,8 @@ figures([
        266px past the column). HTML wraps; that is what .fig-sub is for. */
     document.getElementById("seriessub").textContent =
       `US polymer completions per year, all award levels. Axis starts at 300, not zero. ` +
-      `${D.quarantine_caption}.`;
-  /* A BREAK, NOT A BRIDGE. 2020 is quarantined (the federal mirror republished 2019 under
-     it), and drawing straight through the hole would assert a value nobody measured - the
-     one thing a line chart does that a table cannot. So the path restarts wherever the
-     year step is bigger than one, and the subtitle says why. */
+      `${D.source_correction.why}.`;
+  // Restart the line at any missing year so the chart shows the gap.
   const path = rows.map((r, i) => {
     const jump = i && r.year - rows[i - 1].year > 1;
     return `${(i && !jump) ? "L" : "M"}${xs(r.year)},${ys(r.awards)}`;
@@ -272,7 +268,7 @@ figures([
      tellings cherry-picked it in opposite directions, one reporting that
      &ldquo;235 of 315 programs ended&rdquo; and the other that completions
      &ldquo;rose 476&rarr;807&rdquo;. The first overstates the collapse, the second
-     understates the decline. Since that peak, completions have fallen in four of the five years that can be compared with the year before them.</p></details>`;
+     understates the decline.</p></details>`;
 }
 
 /* --------------------------------------------------------- 3. the base rate */
@@ -406,7 +402,7 @@ figures([
   const ferris = all[0], next2 = all[1].total_awards + all[2].total_awards;
   document.getElementById("workdetail").innerHTML =
     `Ferris State&rsquo;s <b>${N(ferris.total_awards)}</b> exceed the next two programs
-     combined (<b>${N(next2)}</b>), across 32 counted years from 1991 to 2023, excluding 2020. Both Ohio entries were checked against the ground: Akron
+     combined (<b>${N(next2)}</b>), across 32 counted years from 1991 to 2023. The lifetime total omits 2022 and is a floor. Both Ohio entries were checked against the ground: Akron
      Machining Institute&rsquo;s owner wound down around 2006&ndash;08; Terra State narrowed
      to a single certificate.`;
   const terra = rows.find(r => /TERRA/i.test(r.institution));
@@ -429,9 +425,9 @@ figures([
    it is the register the page is drawn from, not a step in the argument. */
 {
   document.getElementById("statestable").innerHTML = tableView("states",
-    `Substantive polymer programs by state, all ${D.states.length} states`,
+    `Substantive polymer programs by state, ${D.states.filter(r => r.state !== "DC" && r.state !== "PR").length} states, D.C. and Puerto Rico`,
     ["State", "Ever", "Still conferring 2023"],
-    D.states.map(r => [r.state, r.ever, r.still]));
+    D.states.map(r => [r.state, r.ever, r.still]), {label: "Substantive polymer programs by state"});
   document.getElementById("statessrc").innerHTML =
     `<p class="src">Ohio leads the table (${D.states[0].ever} substantive programs ever,
      ${D.states[0].still} still conferring). <b>Low numbers are filing behaviour, not
@@ -454,7 +450,7 @@ figures([
   frame(svg, {x: m.l, y: m.t, w, h, xs, ys, yt: [25, 50, 75, 100],
     xt: MOBILE ? [1991, 2007, 2023] : [1991, 2000, 2010, 2016, 2023]});
   chartTitle(svg, `Akron’s polymer completions are ${pct(D.ua.pct_off)} below its own 2016 peak`,
-    "University of Akron polymer completions per year, all levels. Axis starts at 20. The gap is the missing 2020 record.");
+    "University of Akron polymer completions per year, all levels. Axis starts at 20.");
   const path = rows.map((r, i) => `${i && r.year - rows[i - 1].year === 1 ? "L" : "M"}${xs(r.year)},${ys(r.awards)}`).join("");
   el("path", {d: path, fill: "none", stroke: SEQ[5], "stroke-width": 2.5}, svg);
   const peakAll = rows.reduce((a, r) => r.awards > a.awards ? r : a);
@@ -484,8 +480,7 @@ figures([
      across those eight years of <b>${D.ua.bachelor_2016_2023.map(v => v == null ? "no data" : v).join(", ")}</b>. Of the 70-completion fall,
      50 are master&rsquo;s, 19 are doctorates and one is a bachelor&rsquo;s degree;
      graduate degrees are 42 of the 44 completions left in 2023. The
-     undergraduate line runs between zero and three in each reported year from 2016 to 2023
-     (2020 is quarantined, not zero), so the two in 2023 is a small number in a small
+     undergraduate line runs between zero and three in each year from 2016 to 2023, so the two in 2023 is a small number in a small
      series, not the shape of the fall.`;
   document.getElementById("uanote").innerHTML =
     `The earlier claim that regional
@@ -558,6 +553,19 @@ figures([
 
 /* The page’s own corrections, standing together — editorial standard rule 6. */
 PV.whatWeGotWrong([
+  {when: "2026-12-04 &middot; IPEDS mirror years and state appendix",
+   was: `Both charts skipped 2020. The national series gave 763 for 2021 and 673 for 2022.
+     At Akron those years showed 87 and 32. The appendix counted D.C. and Puerto Rico as states.`,
+   is: `In 2020, 2021 and 2022, national completions were 763, 673 and 690.
+     At Akron they were 87, 32 and 37. Completions fell in five of the seven years since the peak.
+     The appendix covers 28 states, D.C. and Puerto Rico.
+     The active shares, the 168 technician records and their small and brief counts, the Ohio and
+     state counts, and each program&rsquo;s lifetime total and run still lack 2022. Adding it can
+     only raise lifetime totals and the active shares&rsquo; numerators and denominators, so the
+     shares can move either way. The small and brief counts and a stopped record&rsquo;s last
+     year can also move either way.`,
+   why: `The federal mirror filed 2020 and 2021 a year late and skipped 2022. The earlier fix dropped
+     the duplicate. The national and Akron series now use the NCES completions file for 2022.`},
   {when: "2026-09-08 &middot; ratio review",
    was: `The small-record comparison said about 2.5 times. Its stored ratio was 2.48,
      and the small-and-brief ratio was 2.37.`,
@@ -589,13 +597,13 @@ PV.whatWeGotWrong([
      against 37 of 77 degree records and 3,185 of 6,648 peer-trade records. It establishes
      neither stability nor a historical first. Akron&rsquo;s 44 selected-code completions
      include 42 graduate degrees. Later grant outcomes are outside the series. Ferris spans
-     1991&ndash;2023 with 32 counted years because 2020 is quarantined.`,
+     1991&ndash;2023 with 32 counted years. The 2026-12-04 correction identifies the missing year as 2022.`,
    why: `Several different measures were given one label, and administrative-record
      absence was extended into claims about failure, history and grant timing. The
      corrected language states the measured population and keeps the missing year visible.`},
   {when: "2026-08-26 · found by an editorial audit, confirmed against the live API",
    was: "Every chart on this page counted a 2020, and the completions line described a flat pandemic year.",
-   is: "There is no 2020 in this record. The federal mirror republishes 2019’s award counts under year=2020 - identical totals and identical institution sets, with the 2020 certificate codes applied over the top. Verified across all six census codes and reproduced nationally and in three states. The year is dropped, the line is drawn broken, and lifetime totals fall slightly because they no longer count 2019 twice: Ferris State 1,282 to 1,253, the started-and-failed base rate 43% to 45%.",
+   is: "The page dropped the row labelled 2020. The federal mirror had republished 2019’s award counts under year=2020 - identical totals and identical institution sets, with the 2020 certificate codes applied over the top. Verified across all six census codes and reproduced nationally and in three states. The line broke at 2020 and lifetime totals fell slightly after removing the duplicate: Ferris State 1,282 to 1,253, the started-and-failed base rate 43% to 45%.",
    why: "Every gate here asked whether the prose matched the data. None asked whether the data matched the world, so a duplicated year read as a credible flat spot and passed everything. A fidelity gate now fails any dataset where several series repeat the same year at once."},
   {when: "2026-08-26 · same audit",
    was: "The peer-trades control survived at 35%, against 27% for polymer technician programs - a gap of 8 points.",

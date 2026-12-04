@@ -11,6 +11,14 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-04 — IPEDS mirror years and state appendix, *atlas, programs, sources*
+
+The Programs charts and tables skipped 2020. The national series gave 763 for 2021 and 673 for 2022. At Akron those years showed 87 and 32. The mirror filed 2020 and 2021 a year late and skipped 2022. The earlier fix dropped the duplicate but kept the late labels.
+
+National completions in 2020, 2021 and 2022 were 763, 673 and 690. Akron recorded 87, 32 and 37, with zero bachelor’s completions in each year. Its 37 includes two postbaccalaureate certificates. Completions fell in five of the seven years since the peak. The National Center for Education Statistics file C2022_A reproduces the mirror’s 673, and C2023_A supplies the missing year. The state appendix covers 28 states, D.C. and Puerto Rico.
+
+Per-program figures still lack 2022, including active shares, small and brief counts, Ohio and state counts, lifetime totals and runs. Ferris State’s 32 counted years omit 2022. Adding the year can raise lifetime totals and the counts above ten completions. Active shares, small and brief counts, and a stopped record’s last year can move either way. The shared source note on Atlas and Programs now gives the scope of the repair. The Sources tally moves from 580 to 582 article claims, from 558 to 560 automatic checks, and from 587 to 589 site claims.
+
 ## 2026-12-03 — Timeline event count, *accountability, sources, timeline*
 
 The source note counted 104 public events. The file holds 103 events. At the 13 August 2026 cutoff, 18 were scheduled. Hollow marks denote those plans.
