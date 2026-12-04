@@ -117,9 +117,9 @@
    "text_colours": 4
   },
   "cost-scissors": {
-   "screens": 10,
-   "words_shown": 1037,
-   "words_total": 3277,
+   "screens": 9.9,
+   "words_shown": 1106,
+   "words_total": 3503,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -661,6 +661,20 @@
    "measure": "words_total",
    "from": 1411,
    "to": 1662,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "cost-scissors",
+   "measure": "words_shown",
+   "from": 1037,
+   "to": 1106,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "cost-scissors",
+   "measure": "words_total",
+   "from": 3277,
+   "to": 3503,
    "decision": "2026-12-04"
   }
  ]

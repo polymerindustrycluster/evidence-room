@@ -466,3 +466,9 @@ The definition gives the end date of the twelve-county footprint. Seven story pa
 Use a section on Value per Worker, as the owner chose. Ohio spent less per employee than its US benchmark in 2022 at Ohio’s six-digit employment mix. The section gives both census years since the 2017 result points the other way at six digits. The owner is the first reader. Record non-use on 31 January 2027.
 
 The measured total-word ceiling rises from 1,411 to 1,662 to cover the section and its method. The other measured ceilings are 703 words shown, 32 standfirst words, 5.5 phone screens and four type sizes.
+
+## 2026-12-04 — Add Ohio gas price coverage to Cost Scissors
+
+The owner chose a section on Cost Scissors. The section compares the share of industrial gas deliveries Ohio’s published price covers with the U.S. share. Stop publication if the latest annual year is other than 2025 or the Ohio share rounds to 2% or more. The owner is the first reader. Check for non-use on 31 January 2027.
+
+The section adds 69 words shown on a phone. The page’s measured ceilings rise from 1,037 to 1,106 words shown and from 3,277 to 3,503 words total. The phone screen ceiling falls from 10 to 9.9.

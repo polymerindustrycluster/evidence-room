@@ -616,6 +616,16 @@ const CASES = [
            "from 30 September 2026 with every number on the page unchanged",
    inject: s => s.replace(/Including partial FY2026 gives/, "Fiscal 2026 is still running. Including it gives")},
 
+  {gate: "claims", page: "cost-scissors", file: "cost-scissors/data/gas-coverage.json",
+   command: "python3", args: ["_data/build/verify_claims.py", "cost-scissors"],
+   expect: /FAIL.*cs-gas-coverage-latest/,
+   defect: "the reported Ohio share changes while the section still prints 1.0%",
+   inject: s => {
+     const data = JSON.parse(s);
+     data.series.N3035OH4["2025"] = 1.9;
+     return JSON.stringify(data, null, 2) + "\n";
+   }},
+
   {gate: "provenance", page: "cost-scissors", args: ["cost-scissors"],
    defect: "a page crediting a federal source it has never read",
    /* Injected into SOURCES.json rather than the artifact, so this case names its own file.

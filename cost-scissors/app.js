@@ -14,6 +14,7 @@
 "use strict";
 const {el, txt, ticks, frame, hoverable, tableView, CAT, GRAY, INK} = PV;
 const D = await PV.data("scissors.json");
+const coverage = await PV.data("gas-coverage.json");
 const S = D.series;
 
 const STAGE = {feedstock: {c: "#A32A78", n: "Feedstock"},
@@ -1234,5 +1235,21 @@ addEventListener("resize", () => {
 /* This page is national throughout — no county footprint applies. */
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
-await PV.methodology({page: "cost-scissors", meta: D.meta});
+D.meta.as_of = [D.meta.as_of || D.meta.fetched, coverage.meta.fetched].sort().at(-1);
+D.meta.limitations = coverage.meta.limitations;
+const meth = await PV.methodology({page: "cost-scissors", meta: D.meta});
+const years = Object.keys(coverage.series.N3035OH4);
+const volume = n => (n / 1000).toFixed(3);
+const share = n => n.toFixed(1) + "%";
+const seriesRow = (label, key, format) => [label, ...years.map(year => format(coverage.series[key][year]))];
+meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", tableView("gas-coverage-method",
+  "Industrial gas price coverage. Ohio volumes in billion cubic feet.",
+  ["Measure", ...years], [
+    seriesRow("Ohio share", "N3035OH4", share),
+    seriesRow("U.S. share", "N3035US4", share),
+    seriesRow("Ohio total", "N3035OH2", volume),
+    seriesRow("Ohio delivered for others", "NA1562_SOH_2", volume),
+    ["Ohio difference", ...years.map(year => volume(coverage.ohio_reconciliation[year].covered_mmcf))],
+    ["Ohio difference as % of total", ...years.map(year => coverage.ohio_reconciliation[year].covered_pct.toFixed(2) + "%")],
+  ], {label: "Industrial gas price coverage"}));
 })();

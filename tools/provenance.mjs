@@ -38,6 +38,7 @@ const PRINTS = {
   lodes:           ["lodes", "jt00", "home", "work", "commut", "resident"],
   ipeds:           ["ipeds", "cip", "completion", "unitid", "degree"],
   bea_rpp:         ["rpp", "parit", "price_level", "adjusted"],
+  eia_gas_coverage: ["n3035oh4", "n3035us4", "n3035oh2", "na1562_soh_2"],
   fred:            ["fred", "alfred", "wpu", "pcu", "series", "vintage", "index"],
   oews:            ["oews", "soc", "occ", "wage", "metro"],
   oews_national:   ["oews", "soc", "occ", "national"],
