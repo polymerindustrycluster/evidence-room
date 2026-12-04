@@ -237,7 +237,7 @@
   },
   {
    "id": "src-route-mix",
-   "text": "The 50 source endpoints classify as fourteen bulk downloads, seventeen API requests, six internal records and thirteen web portal queries. These route labels are derived from URL shapes, rather than declared by the agencies.",
+   "text": "The 50 sources classify as fourteen bulk downloads, seventeen API requests, six internal records and thirteen web portal queries. These route labels are derived from URL shapes, rather than declared by the agencies.",
    "source": "SOURCES.json url fields, classified by _data/build/derive_sources.py",
    "assert": "(lambda R: R == {route: sum(s['route'] == route for s in D['sources']) for route in R} == {'bulk': 14, 'api': 17, 'internal': 6, 'portal': 13} and sum(R.values()) == 50 and R['internal'] == D['totals']['n_no_endpoint'])(D['totals']['routes'])",
    "actual": "D['totals']['routes']",

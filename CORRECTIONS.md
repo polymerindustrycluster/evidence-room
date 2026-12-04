@@ -11,9 +11,9 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
-## 2026-12-04 — Henry Hub unit and EIA price series, *cost-scissors, sources*
+## 2026-12-04 — Henry Hub unit and EIA price series, *cost-scissors, sources, key-figures*
 
-Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf). The series measures dollars per million British thermal units of gas ($/MMBtu). The Sources register omitted the two EIA price series used on Cost Scissors. One entry now credits both, bringing the register from 49 to 50 sources.
+Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf). The series measures dollars per million British thermal units of gas ($/MMBtu). The same list of units left out crude oil, which is priced in dollars per barrel. The Sources register omitted the two EIA price series used on Cost Scissors. One entry now credits both, bringing the register from 49 to 50 sources. Key figures showed the old count.
 
 ## 2026-12-04 — County codes and the former footprint, *chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages*
 

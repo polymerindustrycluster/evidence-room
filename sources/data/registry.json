@@ -1649,7 +1649,7 @@
    "licence": null,
    "licence_url": null,
    "attribution": null,
-   "terms": "Public domain. Credit the U.S. Energy Information Administration and include the release date: https://www.eia.gov/about/copyrights_reuse.php",
+   "terms": "EIA\u2019s own data are public domain. Credit the U.S. Energy Information Administration. EIA\u2019s series notes name the commercial supplier of the Henry Hub spot price, whose rights may apply. EIA\u2019s reuse policy is at https://www.eia.gov/about/copyrights_reuse.php.",
    "is": "Monthly Henry Hub natural gas spot and Ohio industrial electricity prices.",
    "good": "Following the two energy price series over time.",
    "cannot": "Neither series gives the price a particular plant pays.",
@@ -1660,7 +1660,7 @@
     ],
     [
      "Ohio industrial electricity price",
-     "electricity/retail-sales/data, facets[stateid][]=OH, facets[sectorid][]=IND (industrial), data[0]=price. Monthly from 2005-01. Cents per kilowatt-hour (\u00a2/kWh). Both series retrieved 15 August 2026 using EIA_API_KEY."
+     "electricity/retail-sales/data, facets[stateid][]=OH, facets[sectorid][]=IND (industrial), data[0]=price. Monthly from 2005-01. Cents per kilowatt-hour (\u00a2/kWh). The 15 August 2026 pull used EIA_API_KEY and did not record EIA\u2019s release dates."
     ]
    ],
    "pages": [

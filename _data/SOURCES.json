@@ -325,9 +325,9 @@
    "docs": "https://www.eia.gov/opendata/",
    "filters": {
     "Henry Hub natural gas spot": "natural-gas/pri/fut/data, facets[series][]=RNGWHHD, data[0]=value. Monthly from 2005-01. Dollars per million British thermal units ($/MMBtu).",
-    "Ohio industrial electricity price": "electricity/retail-sales/data, facets[stateid][]=OH, facets[sectorid][]=IND (industrial), data[0]=price. Monthly from 2005-01. Cents per kilowatt-hour (¢/kWh). Both series retrieved 15 August 2026 using EIA_API_KEY."
+    "Ohio industrial electricity price": "electricity/retail-sales/data, facets[stateid][]=OH, facets[sectorid][]=IND (industrial), data[0]=price. Monthly from 2005-01. Cents per kilowatt-hour (¢/kWh). The 15 August 2026 pull used EIA_API_KEY and did not record EIA’s release dates."
    },
-   "terms": "Public domain. Credit the U.S. Energy Information Administration and include the release date: https://www.eia.gov/about/copyrights_reuse.php",
+   "terms": "EIA’s own data are public domain. Credit the U.S. Energy Information Administration. EIA’s series notes name the commercial supplier of the Henry Hub spot price, whose rights may apply. EIA’s reuse policy is at https://www.eia.gov/about/copyrights_reuse.php.",
    "script": "_data/build/fetch_rest.py",
    "key_required": true
   },

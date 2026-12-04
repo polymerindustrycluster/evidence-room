@@ -287,7 +287,7 @@
       "source": "derive_rest.py indexes each series to its base month before any chart sees it",
       "assert": "all(s['base'] == '2019-01-01' for s in D['scissors']['series']) and 'rebasing' in D['scissors']['meta']",
       "actual": "sorted({s['unit'] for s in D['scissors']['series']})",
-      "falsified_if": "Any raw level reaches a shared axis. Dollars per million British thermal units, cents per kWh and index points are not comparable quantities, and indexing is the only thing that makes one axis honest here."
+      "falsified_if": "Any raw level reaches a shared axis. Dollars per million British thermal units of gas ($/MMBtu), dollars per barrel of crude oil, cents per kilowatt-hour of electricity (¢/kWh), and index points are not comparable quantities, and indexing is the only thing that makes one axis honest here."
     },
     {
       "id": "cs-byline-span",
@@ -343,11 +343,11 @@
     },
     {
       "id": "cs-henry-hub-unit",
-      "text": "The Henry Hub natural gas spot price is measured in dollars per million British thermal units of gas ($/MMBtu).",
-      "source": "EIA Henry Hub Natural Gas Spot Price, monthly, series RNGWHHD",
-      "assert": "(lambda s: [r['unit'] for r in s['series'] if r['label'] == 'Henry Hub natural gas spot'] == ['usd_per_mmbtu'] and 'dollars per million British thermal units of gas ($/MMBtu)' in s['meta']['rebasing'] and 'cubic feet' not in s['meta']['rebasing'].lower())(D['scissors'])",
+      "text": "The method lists dollars per million British thermal units of gas ($/MMBtu) for Henry Hub and dollars per barrel for crude oil.",
+      "source": "EIA Henry Hub Natural Gas Spot Price (RNGWHHD) and FRED West Texas Intermediate spot price (WTISPLC), monthly",
+      "assert": "(lambda s: [r['unit'] for r in s['series'] if r['label'] == 'Henry Hub natural gas spot'] == ['usd_per_mmbtu'] and 'dollars per million British thermal units of gas ($/MMBtu)' in s['meta']['rebasing'] and 'dollars per barrel of crude oil' in s['meta']['rebasing'] and 'cubic feet' not in s['meta']['rebasing'].lower())(D['scissors'])",
       "actual": "([r['unit'] for r in D['scissors']['series'] if r['label'] == 'Henry Hub natural gas spot'], D['scissors']['meta']['rebasing'])",
-      "falsified_if": "The Henry Hub row or the method fold gives another unit."
+      "falsified_if": "The Henry Hub row or the method fold gives another gas unit, or the fold leaves out the unit for crude oil."
     },
     {
       "id": "cs-gas-coverage-latest",

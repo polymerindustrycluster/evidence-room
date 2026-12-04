@@ -1,6 +1,8 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["sources"], "pattern": "each of the forty-nine sources feeds", "correction": "2026-12-04 Henry Hub unit and EIA price series"},
+    {"pages": ["sources", "key-figures"], "pattern": "49\\s+sources behind every page here", "correction": "2026-12-04 Henry Hub unit and EIA price series"},
     {"pages": ["cost-scissors"], "pattern": "dollars per thousand cubic feet of gas", "correction": "2026-12-04 Henry Hub unit and EIA price series"},
     {"pages": ["cost-scissors"], "pattern": "\\$/mcf\\b", "correction": "2026-12-04 Henry Hub unit and EIA price series"},
     {"pages": ["sources"], "pattern": "\\b49 sources, (?:one row each|largest footprint first)", "correction": "2026-12-04 Henry Hub unit and EIA price series"},

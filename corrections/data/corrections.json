@@ -12,17 +12,19 @@
   {
    "id": "2026-12-04-3",
    "date": "2026-12-04",
-   "heading": "2026-12-04 — Henry Hub unit and EIA price series, *cost-scissors, sources*",
+   "heading": "2026-12-04 — Henry Hub unit and EIA price series, *cost-scissors, sources, key-figures*",
    "label": "",
-   "title_html": "Henry Hub unit and EIA price series, <em>cost-scissors, sources</em>",
+   "title_html": "Henry Hub unit and EIA price series, <em>cost-scissors, sources, key-figures</em>",
    "pages": [
     "cost-scissors",
-    "sources"
+    "sources",
+    "key-figures"
    ],
-   "html": "<p>Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf). The series measures dollars per million British thermal units of gas ($/MMBtu). The Sources register omitted the two EIA price series used on Cost Scissors. One entry now credits both, bringing the register from 49 to 50 sources.</p>",
+   "html": "<p>Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf). The series measures dollars per million British thermal units of gas ($/MMBtu). The same list of units left out crude oil, which is priced in dollars per barrel. The Sources register omitted the two EIA price series used on Cost Scissors. One entry now credits both, bringing the register from 49 to 50 sources. Key figures showed the old count.</p>",
    "flags": {
     "cost-scissors": {},
-    "sources": {}
+    "sources": {},
+    "key-figures": {}
    },
    "after_html": ""
   },
