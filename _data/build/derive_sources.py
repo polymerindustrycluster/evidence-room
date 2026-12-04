@@ -525,6 +525,7 @@ def build():
             "url": s.get("url"),
             "docs": s.get("docs"),
             "script": s.get("script"),
+            "script_roles": s["script_roles"],
             "key_required": bool(s.get("key_required")),
             "route": route,
             "route_label": ROUTES[route],
@@ -875,17 +876,12 @@ def build():
         # has no business printing a command nobody can run. The set is scanned below
         # rather than typed, because a typed list of missing files is the one kind of
         # list that goes stale the moment somebody fixes one.
-        {"id": "rebuild-commands", "page": "several", "n": len(missing_builders),
-         "jobs": None, "unit": "pages",
-         "what": "Some pages name a rebuild script that is not in this repository",
-         "why": "The " + ("page README that names " if len(missing_builders) == 1 else
-                          "page READMEs that name ") +
-                ", ".join(sorted({m[1] for m in missing_builders})) +
-                " tell a reader to run a file _data/build/ does not contain, so those "
-                "pages ship a derived artifact that cannot be regenerated from this "
-                "clone. The fetch scripts behind them are all present; it is the "
-                "derivation step that is absent. Named here because a rebuild command "
-                "that fails is worse than none: it reads as reproducibility.",
+        {"id": "rebuild-commands", "page": ", ".join(sorted({slug for slug, _ in missing_builders})),
+         "n": len({slug for slug, _ in missing_builders}), "jobs": None,
+         "unit": "page" if len({slug for slug, _ in missing_builders}) == 1 else "pages",
+         "what": "Rebuild commands that use another checkout",
+         "why": "The README references scripts outside this repository: "
+                + ", ".join(sorted({script for _, script in missing_builders})) + ".",
          "close": "Ship the derivation scripts, or change those READMEs to say the "
                   "shipped file is the artifact, the way the two internal registers in "
                   "the register above already do."},
@@ -913,17 +909,10 @@ def build():
         # Masthead date: the newest page data this build joins (masthead.EXTRA_READS), not
         # the day the registry was last regenerated.
         "as_of": masthead.newest_input(WEB, "sources", own=False)[0].isoformat(),
-        "definition": "How you get it is DERIVED from the endpoint’s shape, not declared "
-                      "in the registry, and the four tests run IN THIS ORDER: no "
-                      "endpoint at all is an internal record; then a URL ending in a "
-                      "file extension is a bulk download; then a URL with an api path "
-                      "segment is an API request; then a URL ending in a directory is a "
-                      "bulk download; and anything left is a portal query. The order is "
-                      "printed because it decides the answer rather than describing it: "
-                      "two of these endpoints end in a directory AND carry an api "
-                      "segment, and reading the tests in a different order relabels "
-                      "them. The rule is on the page so a reader can disagree with a "
-                      "label rather than inherit it.",
+        "definition": "We classify a missing endpoint as an internal record. A recognised file "
+                      "extension means a bulk download. Next, an api hostname prefix or /api/ "
+                      "path means an API request. A remaining directory URL means a bulk download. "
+                      "Other URLs count as portal queries.",
         "why": "The register lists only the sources behind the analyses published in this "
                "repository. The internal series has more pages and more sources, and "
                "their absence is stated rather than left to be discovered.",
@@ -931,7 +920,7 @@ def build():
                  "and following it will not give you these numbers: it will give you the "
                  "same numbers for your own region, which is the point.",
         "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses "
-               "CC BY 4.0. Both licences require attribution. The footer gives both credits "
+               "CC BY 4.0. Both licences require attribution. The footer gives the credits "
                "and licence links. Nineteen entries record terms alone. Two record both terms "
                "and a licence.",
         # Counted from the rows: this said "two of the fourteen" after the registry grew to 27
@@ -1064,14 +1053,14 @@ def build():
     # NAME THE UNIT cannot leave its own population unnamed: nearly half those jobs are
     # outside the boundary the reader was given two sections earlier.
     register = ("3252", "3255", "326")
-    outside = [r for r in cover if r["naics"] not in register]
+    cover_jobs = round(sum(r["emp"] for r in cover))
+    register_jobs = round(sum(r["emp"] for r in pay_rows if r["naics"] in register))
     wage = {
         "year": WG["meta"]["latest"],
         "cover_naics": sorted({r["naics"] for r in cover}),
-        "cover_outside_register": round(sum(r["emp"] for r in outside)),
+        "disclosed_job_difference": cover_jobs - register_jobs,
         "register_naics": list(register),
-        "register_jobs": round(sum(r["emp"] for r in pay_rows
-                                   if r["naics"] in register)),
+        "register_jobs": register_jobs,
         "n_published": len(pay_rows),
         "n_industries": len(pay_naics),
         "n_counties": len(pay_counties),
@@ -1083,7 +1072,7 @@ def build():
         "n_below_us": len([r for r in pay_rows if r.get("vs_us") and r["vs_us"] < 1]),
         "median_vs_us": round(median([r["vs_us"] for r in pay_rows if r.get("vs_us")]), 4),
         "cover_rows": len(cover),
-        "cover_jobs": round(sum(r["emp"] for r in cover)),
+        "cover_jobs": cover_jobs,
         "cover_jobs_above": round(sum(r["emp"] for r in cover if r["vs_local_all"] > 1)),
         "dedup_rows": len(dedup),
         "dedup_above": len([r for r in dedup if r["vs_local_all"] > 1]),
@@ -1322,7 +1311,7 @@ def build():
          f"{', '.join(c['fips'] for c in footprint['counties'][:3])} and "
          f"{len(footprint['counties']) - 3} more",
          "yours": "your own county FIPS codes",
-         "where": "every recipe", "supply": True,
+         "where": "regional comparisons", "supply": True,
          "note": "Not in this repository, and not derivable from anything on this page. "
                  "Census publishes a national county gazetteer; LEHD ships a geography "
                  "crosswalk beside the LODES files."},
@@ -1330,11 +1319,11 @@ def build():
          "ours": ", ".join(wage["register_naics"]),
          "yours": "the codes your own plants file under",
          "where": "concentration, pay, federal money", "supply": True,
-         "note": "A judgment rather than a lookup. The classification section above is the "
+         "note": "A judgment rather than a lookup. The classification section below is the "
                  "method: start from the plants, test each code, keep the boundary calls "
                  "in a named group."},
         {"what": "The year", "ours": str(lq["worked"]["year"]),
-         "yours": "any published year", "where": "every recipe", "supply": False,
+         "yours": "any published year", "where": "dated series", "supply": False,
          "note": "The QCEW endpoint takes it in the path. Annual averages only exist for "
                  "completed years."},
         {"what": "The aggregation level", "ours": "75 for a three-digit code",
@@ -1352,8 +1341,7 @@ def build():
         {"what": "The state", "ours": shed["state"],
          "yours": "your own state, and its neighbours if your region crosses a line",
          "where": "labour shed", "supply": False,
-         "note": "LODES is one file per state. A region spanning two states needs both, "
-                 "plus the aux file for each."},
+         "note": "For all jobs, use the main and aux OD files for each work state."},
         {"what": "The deflator base year", "ours": deflator["base_year"],
          "yours": "any year you name and keep", "where": "the basis section, federal money",
          "supply": False,

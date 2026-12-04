@@ -11,6 +11,34 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-03 — Timeline event count, *accountability, sources, timeline*
+
+The source note counted 104 public events. The file holds 103 events. At the 13 August 2026 cutoff, 18 were scheduled. Hollow marks denote those plans.
+
+## 2026-12-03 — Disclosed county wage groups, *accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages*
+
+The source note called the wage comparison complete. It uses 23 of 24 possible county and industry-group rows. Trumbull lacks a disclosed chemical-manufacturing row.
+
+## 2026-12-03 — Records and error reports
+
+The shared method statement attributed its descriptions of people and organisations to public records alone. The company descriptions on the Chain page come from the cluster’s own company records. The statement also directed readers above it to report an error. The email and issue links appear below it.
+
+The replacement statement says that descriptions of organisations and people draw on public records and records the cluster holds. Each page’s source list identifies its records, and the vault entry identifies its company records as held by the cluster.
+
+Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, corrections, cost-scissors, defense-awards, federal-money, forty-billion, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
+
+## 2026-12-03 — Scripts that read local records, *atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources*
+
+Script credits said that the local repair for the county business counts and company register fetched its inputs. The credits for the program census and earnings extracts made the same error. Two lists of scripts credited local transformations as fetches alongside the scripts that make the requests. Each script now carries its own role.
+
+## 2026-12-03 — Figures and instructions in the replication guide, *sources*
+
+The disclosed job counts differ by 9,497. The guide called all 15,759 chemical-manufacturing jobs outside its register, including 6,262 in its two selected chemical subcodes. The comparison uses disclosed rows. The 51 plotted concentration cells come from the county pay table. The 22.7 reading is the highest in that set. The 1.41% revision compares first and last values. One page lists two rebuild scripts in another checkout. The funding schedule rounds its first tranche. The guide now identifies the two files, shared industry codes and step used in its concentration calculation, the geographic fields in the origin–destination files, the examples that use counties and years, and the state files needed. The award lookup now says the preceding recipes combine records, and the swap note directs readers to the classification section below, which shows duplicate jobs. Readers choose their counties and industries and look up any codes the repository does not supply. It distinguishes contract purchase codes from recipient industries and research grants. A reviewer found the bad aggregation filter while its check passed. The program-code error occurred on an unpublished page. The byline dates the newest input. The register includes documentary sources, and its access rule recognises API hostnames as well as paths.
+
+## 2026-12-03 — Urban Institute portal credits, *atlas, programs, sources, unanswered*
+
+Three portal entries lacked their licence fields. Atlas, Programs, Sources and Unanswered gained Required attribution text for the portal records they use. The citations now name the portal release and access date. The pulls did not record the release. The portal’s version history dates 0.26.1 from 5 August to 30 September 2026.
+
 ## 2026-12-03 — Script credit for the SBA award file, *unanswered, sources*
 
 The Sources register said “Fetched by” beside the script for the SBA award file and the labor-certification disclosures used on the Unanswered page. The script reads local copies of both files to count yearly records. Both credits now say “Local script”.
