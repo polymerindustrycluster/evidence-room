@@ -27,14 +27,17 @@
  * The <title> is in <head>, not on the page, so it is not read. Attributes, comments
  * and CSS generated content are not text nodes, so they never enter.
  *
- * The correction summary counts log entries. Its numbers do not describe story figures.
+ * The dump also records the text of each headline and standfirst separately. Stories
+ * use .hero h1 with .hero .stand, #standfirst, or an adjacent p.stand. The hub
+ * uses .hub-lead h1 and .hub-quote. Plain headings live under main. Keep text
+ * from opening time elements separately so only those numerals get skipped.
  *
  * FRESHNESS. Each entry records the sha256 of the bundle it was read from. verify_nouns.py
  * recomputes it and FAILS a page whose dump is missing or was read from a different
  * bundle; it never falls back to reading HTML itself. tools/all.mjs runs this after
  * bundle and before nouns.
  *
- * Output: DIR/.pagetext.json, {page: {"sha256": ..., "text": ...}}, beside
+ * Output: DIR/.pagetext.json, {page: {sha256, text, headlines, standfirsts}}, beside
  * dist/.inputs.json. Naming pages updates only those entries.
  */
 import {readdirSync, readFileSync, writeFileSync, existsSync} from "fs";
@@ -64,21 +67,50 @@ for (const n of list) {
   const sha256 = createHash("sha256").update(readFileSync(file)).digest("hex");
   const p = await b.newPage({viewport: {width: 1440, height: 1000}, javaScriptEnabled: false});
   await p.goto(pathToFileURL(file).href);
-  const text = await p.evaluate(() => {
+  const prose = await p.evaluate(() => {
     const SKIP = "script,style,iframe,noembed,noframes,.pv-nojs [data-pv-corr-sum]";
-    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const out = [];
-    let t;
-    while ((t = w.nextNode())) {
+    const read = root => {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const out = [];
+      for (let t; (t = w.nextNode());) {
+        if (!t.parentElement?.closest(SKIP)) out.push(t.textContent);
+      }
+      return out.join(" ").replace(/\s+/g, " ").trim();
+    };
+    const headings = [...document.querySelectorAll(".hero h1, .hub-lead h1, main h1")];
+    const stands = [...document.querySelectorAll(".hero .stand, .hub-lead .hub-quote, h1 + p.stand, #standfirst")];
+    // budget.mjs walks main and excludes svg and noscript. Some openings sit outside main.
+    const budgetRoot = document.querySelector("main");
+    const walker = document.createTreeWalker(budgetRoot || document.body, NodeFilter.SHOW_TEXT);
+    let budgetStandWords = 0;
+    for (let t; budgetRoot && (t = walker.nextNode());) {
       const el = t.parentElement;
-      if (el && el.closest(SKIP)) continue;
-      out.push(t.textContent);
+      if (el.closest(".hero .stand") && !el.closest("svg,script,style,noscript"))
+        budgetStandWords += t.textContent.trim().split(/\s+/).filter(Boolean).length;
     }
-    return out.join(" ").replace(/[\s ]+/g, " ").trim();
+    const usesBudget = el => budgetRoot?.contains(el) && el.matches(".hero .stand");
+    const words = el => read(el).split(/\s+/).filter(Boolean).length;
+    const opening = el => {
+      // Emphasis can wrap just the digits or currency mark in one printed amount.
+      const copy = el.cloneNode(true);
+      for (const child of copy.querySelectorAll(SKIP + ",time,br")) child.replaceWith(" ");
+      return copy.textContent.replace(/\s+/g, " ").trim();
+    };
+    const times = [...headings, ...stands].flatMap(el => [...el.querySelectorAll("time")]);
+    return {
+      text: read(document.body),
+      headlines: headings.map(opening),
+      standfirsts: stands.map(opening),
+      times: times.map(el => read(el)),
+      openingWords: [...headings, ...stands].map(words),
+      budgetStandWords,
+      otherStandWords: stands.filter(el => !usesBudget(el)).reduce((n, el) => n + words(el), 0),
+      budgetSelector: stands.length > 0 && stands.every(usesBudget),
+    };
   });
   await p.close();
-  dump[n] = {sha256, text};
-  console.log(`${n.padEnd(18)} ${String(text.length).padStart(7)} chars`);
+  dump[n] = {sha256, ...prose};
+  console.log(`${n.padEnd(18)} ${String(prose.text.length).padStart(7)} chars`);
 }
 await b.close();
 writeFileSync(OUT, JSON.stringify(dump, null, 1) + "\n", "utf8");

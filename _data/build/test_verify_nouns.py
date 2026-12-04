@@ -19,11 +19,14 @@ Page tests render their fixtures with node and Playwright's Chromium, as the gat
 Run: python3 -m unittest discover -s _data/build -p 'test_*.py'   (auto-discovered)
      python3 _data/build/test_verify_nouns.py
 """
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import verify_nouns as vn
 
@@ -227,7 +230,7 @@ class NounNearbyTest(unittest.TestCase):
                 for i, body in enumerate(bodies):
                     write_page(tmp, f"markup{i}", body)
                 render(tmp)
-                texts = [vn.page_text(f"markup{i}") for i in range(len(bodies))]
+                texts = [vn.page_dump(f"markup{i}")["text"] for i in range(len(bodies))]
             finally:
                 vn.WEB = web
         for body, text in zip(bodies, texts):
@@ -279,13 +282,110 @@ class CheckPageTest(unittest.TestCase):
         self.addCleanup(setattr, vn, "WEB", vn.WEB)
         vn.WEB = tmp.name
 
+    def _bindings(self, page):
+        path = Path(vn.WEB) / page / "claims.json"
+        claims = json.loads(path.read_text(encoding="utf-8"))["claims"]
+        return vn.check_bindings(vn.page_dump(page)["text"], claims)
+
+    def _run_gate(self, *args):
+        output = StringIO()
+        with (patch.object(vn.sys, "argv", ["verify_nouns.py", *args]),
+              patch.object(vn.verify_claims, "WEB", vn.WEB),
+              patch.object(vn.verify_consistency, "WEB", vn.WEB),
+              redirect_stdout(output), self.assertRaises(SystemExit) as stopped):
+            vn.main()
+        return stopped.exception.code, output.getvalue()
+
+    def test_opening_keeps_one_amount_across_inline_tags(self):
+        self._make_page("sign", '<main><h1>−<em>$110</em></h1>'
+                        '<p class="stand">9<b>8</b>.7% in <time>2026</time></p></main>', [])
+        prose = vn.page_dump("sign")
+        self.assertEqual(prose["headlines"], ["−$110"])
+        self.assertEqual(prose["standfirsts"], ["98.7% in"])
+        required, skipped, missing = vn.hero_floor(prose, {"$110", "8", "9"})
+        self.assertEqual((required, skipped), (2, 1))
+        self.assertEqual(missing, ["headlines: unbound numeral '−$110'",
+                                   "standfirsts: unbound numeral '98.7%'"])
+
+    def test_whole_amounts_and_years(self):
+        line = "In 2020–23, −$110 and $110 million cover ½ of 7.3–21.5%."
+        self.assertEqual([m.group() for m in vn.NUMERAL.finditer(line)],
+                         ["2020", "23", "−$110", "$110 million", "½", "7.3", "21.5%"])
+
+    def test_floor_fails_on_unbound_numeral_missing_claims_and_foreign_dump(self):
+        claim = {"id": "c1", "text": "41 institutions", "assert": "D['institutions'] == 41",
+                 "counts": [{"figure": "41", "noun": "institutions"}]}
+        html = '<header class="hero"><h1>41 institutions in <time>2023</time>.</h1><p class="stand">Summary</p></header>'
+        self._make_page("story", html, [claim], rendered=False)
+        self._make_page("other", html.replace("41", "42"), [], rendered=False)
+        web = Path(vn.WEB)
+        (web / "sources/data").mkdir(parents=True)
+        (web / "sources/data/registry.json").write_text('{"checks":{"this_page":1,"n_hub_claims":0}}')
+        (web / "index/data").mkdir(parents=True)
+        (web / "index/data/counts.json").write_text('{"pages":{}}')
+        (web / "_data").mkdir()
+        (web / "_data/budget.json").write_text('{"ceilings":{}}')
+        (web / "_data" / "SOURCES.json").write_text('{"by_artifact": {"story": [], "other": []}}')
+        (web / "story" / "data").mkdir()
+        (web / "story" / "data" / "viz-data.json").write_text('{"institutions": 41}')
+        render(web)
+        self.assertEqual(self._run_gate("story")[0], 0)
+        self.assertIn("1 <time> numeral(s) skipped", self._run_gate("story")[1])
+
+        claims = web / "story" / "claims.json"
+        original = claims.read_text()
+        for change in ({"assert": "True"}, {"assert": "D['institutions'] == 42"}, {"text": "141 institutions"}):
+            claims.write_text(json.dumps({"data": "viz-data.json", "claims": [{**claim, **change}]}))
+            status, output = self._run_gate("story")
+            self.assertEqual(status, 1)
+            self.assertIn("unbound numeral '41'", output)
+        claims.unlink()
+        status, output = self._run_gate("story")
+        self.assertEqual(status, 1)
+        self.assertIn("no claims.json", output)
+        claims.write_text(original)
+        self.assertEqual(self._run_gate("story")[0], 0)
+
+        dump = web / "dist" / ".pagetext.json"
+        entries = json.loads(dump.read_text())
+        entries["story"] = entries["other"]
+        dump.write_text(json.dumps(entries))
+        status, output = self._run_gate("story")
+        self.assertEqual(status, 1)
+        self.assertIn("rendered text is stale", output)
+
+    def test_zero_numerals_and_missing_bundle_are_counted_by_name(self):
+        self._make_page("corrections", '<main><h1>Reference</h1></main>', [], rendered=False)
+        web = Path(vn.WEB)
+        (web / "corrections" / "claims.json").unlink()
+        (web / "sources/data").mkdir(parents=True)
+        (web / "sources/data/registry.json").write_text('{"checks":{"this_page":1,"n_hub_claims":0}}')
+        (web / "index/data").mkdir(parents=True)
+        (web / "index/data/counts.json").write_text('{"pages":{}}')
+        (web / "_data").mkdir()
+        (web / "_data/budget.json").write_text('{"ceilings":{}}')
+        registry = web / "_data" / "SOURCES.json"
+        registry.write_text('{"by_artifact": {"corrections": []}}')
+        render(web)
+        status, output = self._run_gate()
+        self.assertEqual(status, 0)
+        self.assertIn("0 headline/standfirst numeral(s)", output)
+        self.assertIn("1 pages inspected / 1 registered pages", output)
+
+        registry.write_text('{"by_artifact": {"corrections": [], "absent": []}}')
+        status, output = self._run_gate()
+        self.assertEqual(status, 1)
+        self.assertIn("absent", output)
+        self.assertIn("no page source", output)
+        self.assertIn("1 pages inspected / 2 registered pages", output)
+
     def test_figure_with_correct_noun_nearby_passes(self):
         self._make_page(
             "goodpage",
             "<h1>41 institutions had a program still conferring in 2023.</h1>",
             [{"id": "c1", "counts": [{"figure": "41", "noun": ["institution"]}]}],
         )
-        results = vn.check_page("goodpage")
+        results = self._bindings("goodpage")
         self.assertEqual(len(results), 1)
         self.assertTrue(results[0]["ok"], results[0])
 
@@ -296,7 +396,7 @@ class CheckPageTest(unittest.TestCase):
             "<h1>41 recorded polymer awards in 2023.</h1>",
             [{"id": "c1", "counts": [{"figure": "41", "noun": ["institution"]}]}],
         )
-        results = vn.check_page("badpage")
+        results = self._bindings("badpage")
         self.assertEqual(len(results), 1)
         self.assertFalse(results[0]["ok"], results[0])
         self.assertIsNone(results[0]["note"])
@@ -311,7 +411,7 @@ class CheckPageTest(unittest.TestCase):
             "<h1>41 recorded polymer awards in 2023.</h1>",
             [{"id": "c1", "counts": [{"figure": "41", "noun": ["institution"]}]}],
         )
-        results = vn.check_page("hiddenpage")
+        results = self._bindings("hiddenpage")
         self.assertFalse(results[0]["ok"], results[0])
         self.assertIsNone(results[0]["note"])
 
@@ -336,7 +436,7 @@ class CheckPageTest(unittest.TestCase):
         render(vn.WEB)
         for i, body in enumerate(bodies):
             with self.subTest(body=body):
-                results = vn.check_page(f"browser{i}")
+                results = self._bindings(f"browser{i}")
                 self.assertEqual(len(results), 1)
                 self.assertFalse(results[0]["ok"], results[0])
                 self.assertIsNone(results[0]["note"], results[0])
@@ -355,7 +455,7 @@ class CheckPageTest(unittest.TestCase):
         render(vn.WEB)
         for i, body in enumerate(bodies):
             with self.subTest(body=body):
-                results = vn.check_page(f"hidden{i}")
+                results = self._bindings(f"hidden{i}")
                 self.assertFalse(results[0]["ok"], results[0])
                 self.assertIsNone(results[0]["note"], results[0])
 
@@ -367,7 +467,7 @@ class CheckPageTest(unittest.TestCase):
             "<h1><em>147 institution records</em> since 1991<noscript><!--</noscript>.<!-- -->"
             " <em>Only</em> 41 polymer awards were recorded.</h1>",
             [{"id": "c1", "counts": [{"figure": "41", "noun": ["institution"]}]}])
-        results = vn.check_page("noscriptpage")
+        results = self._bindings("noscriptpage")
         self.assertTrue(results[0]["ok"], results[0])
 
     def test_missing_or_stale_rendered_text_fails_as_uninspectable(self):
@@ -376,23 +476,20 @@ class CheckPageTest(unittest.TestCase):
         claims = [{"id": "c1", "counts": [{"figure": "41", "noun": ["institution"]}]}]
         self._make_page("undumped", "<h1>41 institutions had a program.</h1>", claims,
                         rendered=False)
-        results = vn.check_page("undumped")
-        self.assertFalse(results[0]["ok"])
-        self.assertIn("no rendered text", results[0]["note"])
+        with self.assertRaisesRegex(ValueError, "no rendered text"):
+            vn.page_dump("undumped")
 
         self._make_page("stalepage", "<h1>41 institutions had a program.</h1>", claims)
-        self.assertTrue(vn.check_page("stalepage")[0]["ok"])
+        self.assertTrue(self._bindings("stalepage")[0]["ok"])
         bundle = Path(vn.WEB) / "dist" / "stalepage.html"
         bundle.write_text(bundle.read_text(encoding="utf-8").replace(
             "41 institutions", "41 awards"), encoding="utf-8")
-        results = vn.check_page("stalepage")
-        self.assertFalse(results[0]["ok"])
-        self.assertIn("stale", results[0]["note"])
+        with self.assertRaisesRegex(ValueError, "stale"):
+            vn.page_dump("stalepage")
 
         bundle.unlink()
-        results = vn.check_page("stalepage")
-        self.assertFalse(results[0]["ok"])
-        self.assertIn("no dist/stalepage.html", results[0]["note"])
+        with self.assertRaisesRegex(ValueError, "no dist/stalepage.html"):
+            vn.page_dump("stalepage")
 
     def test_figure_absent_from_page_fails_not_silently(self):
         self._make_page(
@@ -400,7 +497,7 @@ class CheckPageTest(unittest.TestCase):
             "<h1>Nothing numeric here at all.</h1>",
             [{"id": "c1", "counts": [{"figure": "41", "noun": ["institution"]}]}],
         )
-        results = vn.check_page("missingpage")
+        results = self._bindings("missingpage")
         self.assertEqual(len(results), 1)
         self.assertFalse(results[0]["ok"])
         self.assertEqual(results[0]["note"], "cannot inspect: figure not on page")
@@ -414,7 +511,7 @@ class CheckPageTest(unittest.TestCase):
                 [{"id": "c1", "counts": [{"figure": "41", "noun": noun}]}],
             )
         for page in sorted(p.name for p in Path(vn.WEB).iterdir() if p.name != "dist"):
-            results = vn.check_page(page)
+            results = self._bindings(page)
             self.assertEqual(len(results), 1, page)
             self.assertFalse(results[0]["ok"], page)
             self.assertTrue(results[0]["note"].startswith("invalid entry"), page)
@@ -425,17 +522,17 @@ class CheckPageTest(unittest.TestCase):
             "<h1>41 institutions had a program.</h1>",
             [{"id": "c1", "counts": [{"figure": "", "noun": "institution"}]}],
         )
-        results = vn.check_page("emptyfigure")
+        results = self._bindings("emptyfigure")
         self.assertFalse(results[0]["ok"])
         self.assertTrue(results[0]["note"].startswith("invalid entry"))
 
-    def test_page_with_no_counts_field_is_skipped_not_passed(self):
+    def test_no_counts_field_produces_no_noun_bindings(self):
         self._make_page(
             "uncoveredpage",
             "<h1>41 institutions had a program.</h1>",
             [{"id": "c1"}],
         )
-        self.assertEqual(vn.check_page("uncoveredpage"), [])
+        self.assertEqual(self._bindings("uncoveredpage"), [])
 
 
 if __name__ == "__main__":

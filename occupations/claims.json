@@ -63,7 +63,8 @@
       "actual": "(len(D['mix']), pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']), sum(m['pct_of_industry'] for m in D['mix']), D['mix_totals']['production_share_pct'])",
       "falsified_if": "The top-fourteen share stops computing to 59.6% from the job counts, stops rounding to the 60% the h2 prints, or the bar shares stop summing to the 59.4% the note prints beside it. A reader added the fourteen job counts, divided by 725,100 and got 59.6% against a printed 59.4%, and was right: the old figure was the sum of fourteen shares each rounded down to a tenth of a point. Both numbers are now printed with the reason they differ, so this assert holds the PAIR rather than either half, and the third clause fails if they ever stop differing, at which point the note explaining the gap would be describing a gap that is not there. Also fails if fewer than eight of the fourteen are production occupations, or the two fourteen-member sets on this page stop differing by four members.",
       "counts": [
-        {"figure": "60%", "noun": "industry"}
+       {"figure": "60%", "noun": "industry"},
+       {"figure": "58.7%", "noun": "Production workers"}
       ]
     },
     {

@@ -82,6 +82,13 @@
       "verify": "manual",
       "checked_by": "Geography review inspected the official 2024 transition and Cleveland OEWS release. The browser regression verifies Ashtabula/Cuyahoga and Mahoning/Trumbull coverage, Stark source suppression and Wayne micropolitan exclusion.",
       "falsified_if": "A new metro delineation or a source-year change alters county membership. Coverage must follow the boundary used by the page, not the historical Cleveland name or a count of counties."
+    },
+    {
+      "id": "index-ohio-jobs-lead",
+      "text": "Ohio led the country in 2024 plastics and rubber jobs (NAICS 326), with 54,846 jobs, 10,248 more than Texas.",
+      "source": "BLS QCEW, 2024 annual average",
+      "assert": "D['peers']['meta']['cross_year'] == 2024 and (lambda r: int(r['naics']) == 326 and r['rank_emp'] == 1 and r['subject_emp'] == 54846 and r['top'][1]['name'].startswith('Texas') and r['subject_emp'] - r['top'][1]['emp'] == 10248)(D['peers']['states']['326'])",
+      "falsified_if": "The year, industry, rank, Ohio job count, Texas rank, or gap changes."
     }
   ]
 }

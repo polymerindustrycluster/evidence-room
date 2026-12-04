@@ -102,6 +102,44 @@ const CASES = [
    expect: /figure '15\.8 percentage points'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed pooled count gap in the standfirst",
    inject: s => s.replace(/(<p class="stand">[^<]*?)15\.8 percentage points/, (_, prefix) => prefix + "19.8 percentage points")},
+  ...[
+    ["freight", "freight zone shipped about $16.4 billion", "freight zone shipped about $17.4 billion", /unbound numeral '\$17\.4 billion'/],
+    ["value-per-worker", "<em>$110</em>", "<em>$110 million</em>", /unbound numeral '\$110 million'/],
+    ["value-per-worker", "<em>$110</em>", "<em>−$110</em>", /unbound numeral '−\$110'/],
+    ["wages", '<p class="stand">In 2025', '<p class="stand">In 1925', /unbound numeral '1925'/],
+    ["wages", '<p class="stand">', '<p class="other">', /empty static standfirst/],
+    ["index", '<p class="hub-quote">', '<p class="other">', /empty static standfirst/],
+    ["key-figures", "<h1>Key figures</h1>", '<h1>Key figures</h1><p class="stand">77 stories</p>', /unbound numeral '77'/],
+    ["wages", '<p class="stand">', '<p id="standfirst">77 firms. ', /unbound numeral '77'/],
+  ].map(([page, old, replacement, expect]) => ({
+    gate: "nouns", page, prepare: ["tools/pagetext.mjs", page],
+    command: "python3", args: ["_data/build/verify_nouns.py", page], expect,
+    defect: replacement, inject: s => s.replace(old, () => replacement),
+  })),
+  {gate: "nouns", page: "freight", prepare: ["tools/pagetext.mjs", "freight"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "freight"],
+   pairedFile: "freight/claims.json",
+   pairedInject: s => s.replace('"text": "The zone ships $16.4', '"text": "The zone ships $96.4'),
+   expect: /unbound numeral '\$96\.4 billion'/,
+   defect: "the page and claim print a figure absent from the passing assertion",
+   inject: s => s.replace("ships <em>$16.4", "ships <em>$96.4")},
+  {gate: "nouns", page: "sources", file: "sources/claims.json",
+   prepare: ["tools/pagetext.mjs", "sources"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "sources"],
+   expect: /no claims.json/, defect: "the Sources census expects a missing file", inject: () => null},
+  {gate: "nouns", page: "freight", file: "freight/claims.json",
+   prepare: ["tools/pagetext.mjs", "freight"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "freight"],
+   expect: /unbound numeral '\$16\.4 billion'/, defect: "a claim lacks its assertion",
+   inject: s => s.replace('"assert":', '"removed":')},
+  {gate: "nouns", page: "freight", command: "python3", args: ["_data/build/verify_nouns.py", "freight"],
+   prepare: ["tools/pagetext.mjs", "freight"], keepCleanDump: true,
+   expect: /rendered text is stale/, defect: "bundle changed since the dump", inject: s => s + " "},
+  {gate: "nouns", page: "unanswered", prepare: ["tools/pagetext.mjs", "unanswered"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "unanswered"],
+   expect: /standfirsts: unbound numeral '9876'/,
+   defect: "the unanswered standfirst replaces a word with an unchecked numeral",
+   inject: s => s.replace(/(<p class="stand">[^<]*questions aside, )some after a lookup/, (_, prefix) => prefix + "9876 after a lookup")},
   {gate: "claims", page: "defense-awards", file: "defense-awards/data/defense-awards.json",
    command: "python3", args: ["_data/build/verify_claims.py", "defense-awards"],
    expect: /FAIL[^\n]*state-shares/,
@@ -1141,10 +1179,23 @@ for (const c of selected) {
     const src = originalBytes.toString("utf8");
     const hurt = c.inject(src);
     if (hurt === src) throw new Error("injection changed nothing — the fixture is stale");
-    writeFileSync(f, hurt);
-    restoreTimes(f, originalTimes);
-    prepare(c);
-    after = run(c);                                     // must now fail
+    if (hurt === null) unlinkSync(f);
+    else {
+      writeFileSync(f, hurt);
+      restoreTimes(f, originalTimes);
+    }
+    const paired = c.pairedFile && readFileSync(c.pairedFile);
+    try {
+      if (paired) {
+        const edit = c.pairedInject(paired.toString("utf8"));
+        if (edit === paired.toString("utf8")) throw new Error("paired injection changed nothing");
+        writeFileSync(c.pairedFile, edit);
+      }
+      if (!c.keepCleanDump) prepare(c);
+      after = run(c);
+    } finally {
+      if (paired) writeFileSync(c.pairedFile, paired);
+    }                                     // must now fail
   } finally {
     copyFileSync(bak, f);
     verifyRestoration(f, originalBytes, originalTimes);

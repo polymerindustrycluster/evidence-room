@@ -39,7 +39,8 @@
    "counts": [
     {"figure": "566", "noun": "classified role"},
     {"figure": "490", "noun": ["stage roles", "regional records"]},
-    {"figure": "76", "noun": "carry only distribution"}
+    {"figure": "76", "noun": "carry only distribution"},
+    {"figure": "144", "noun": "records carry no value-chain role"}
    ]
   },
   {

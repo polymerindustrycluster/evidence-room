@@ -66,7 +66,7 @@
       "id": "oh-jobs",
       "text": "Ohio has 54,846 plastics and rubber jobs.",
       "source": "BLS QCEW 2024 annual average, NAICS 326, private",
-      "assert": "tofixed(D['states']['326']['subject_emp'], 0) == '54846'",
+      "assert": "float(tofixed(D['states']['326']['subject_emp'], 0)) == 54846",
       "actual": "D['states']['326']['subject_emp']",
       "falsified_if": "Any QCEW revision to Ohio 2024.",
       "counts": [
@@ -77,7 +77,7 @@
       "id": "oh-lead-texas",
       "text": "Ohio leads second-place Texas by 10,248 jobs, which the state chart draws as a rule at Texas, and the table note calls that 23% more than Texas.",
       "source": "BLS QCEW 2024, NAICS 326, private. Ohio 54,846 minus Texas 44,598.",
-      "assert": "D['states']['326']['top'][1]['name'].startswith('Texas') and tofixed(D['states']['326']['subject_emp'] - D['states']['326']['top'][1]['emp'], 0) == '10248' and tofixed((D['states']['326']['subject_emp'] / D['states']['326']['top'][1]['emp'] - 1) * 100, 0) == '23'",
+      "assert": "D['states']['326']['top'][1]['name'].startswith('Texas') and float(tofixed(D['states']['326']['subject_emp'] - D['states']['326']['top'][1]['emp'], 0)) == 10248 and tofixed((D['states']['326']['subject_emp'] / D['states']['326']['top'][1]['emp'] - 1) * 100, 0) == '23'",
       "actual": "(D['states']['326']['top'][1]['name'], D['states']['326']['subject_emp'] - D['states']['326']['top'][1]['emp'], (D['states']['326']['subject_emp'] / D['states']['326']['top'][1]['emp'] - 1) * 100)",
       "falsified_if": "A revision changes either state's 2024 employment by even one job, another state takes second place, or the margin rounds off 23%. Tolerance is zero because the page prints the gap to the job. The percentage replaced a '1.23x the second-place state's' phrasing on 2026-08-28: the page spends the multiplier glyph on concentration, and one glyph carrying two meanings is unreadable.",
       "official_check": "Both figures are published annual averages; the difference is arithmetic."

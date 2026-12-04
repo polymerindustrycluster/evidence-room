@@ -13,7 +13,7 @@ WHY THIS EXISTS
   verify_claims.py checks a number, never the word standing next to it.
 
 WHAT THIS CHECKS
-  A claim may carry an opt-in field: `"counts": [{"figure": "41", "noun": "institution"}]`
+  A claim binds figures with `"counts": [{"figure": "41", "noun": "institution"}]`
   (`noun` may also be a list of acceptable stems, or a short phrase). `figure` is the
   string exactly as printed on the page. For every claim that carries `counts`, this reads
   the claim's own page's STATIC prose, because claim-carrying text on this site is static
@@ -40,10 +40,16 @@ WHAT THIS CHECKS
 
   A figure that does not appear on the page at all is a FAILURE, never a silent pass:
   "cannot inspect: figure not on page". A check that stays quiet when it cannot see
-  anything is worse than no check — tools/furniture.mjs makes the identical declaration,
-  for the identical reason. Every run also prints its own coverage: how many claims on the
-  whole site carry `counts` against how many do not, because a gate covering five of a few
-  hundred claims must say so rather than look like a clean bill.
+  anything is worse than no check. The default run walks the page folders and the
+  source registry, independently of claims and bundles. A page needs a claims file
+  if the hero contains a numeral that needs binding. Each also needs inspectable
+  headline text. An empty headline or standfirst element fails.
+
+  A numeral in a page's headline or standfirst cannot be added or changed unless a
+  claim on that page prints the same figure in its text and checks its value in its
+  assertion, and that assertion passes against the page's data. Only <time> is skipped.
+  Body figures are counted in a table. Changed units and swapped roles can pass unless
+  an opt-in noun binding catches them. Figures written as words are outside the check.
 
 WHAT THIS CANNOT CATCH
   It does not know whether the declared noun is the RIGHT noun for the number, only that
@@ -52,28 +58,32 @@ WHAT THIS CANNOT CATCH
   verb, tense or comparison can still mislead. A noun that also doubles as a verb or
   appears for an unrelated reason nearby satisfies the gate too: the word "record" sitting
   near "41" (as in "41 recorded...") would pass a claim whose declared noun was "record",
-  whether or not that is the noun the sentence actually needs. And it only covers what a
-  claim opts into — a claims.json with no `counts` field anywhere is invisible to this
-  gate, which is why coverage is printed rather than assumed. An abbreviation ending in a
-  full stop ("U.S.") ends a clause early; that errs toward a failure, never a pass.
+  whether or not that is the noun the sentence actually needs. A passing assertion
+  must read page data. Reviewers still check that the assertion tests the bound figure.
+  Figures outside the headline and standfirst still opt into the gate. A full stop in
+  an abbreviation ("U.S.") ends a clause early; that can cause a failure.
 
 USAGE
   node tools/bundle.mjs && node tools/pagetext.mjs    first; tools/all.mjs does both
-  python3 verify_nouns.py            all pages that carry claims.json
+  python3 verify_nouns.py            all registered pages
   python3 verify_nouns.py atlas      one
 """
+import ast
 import hashlib
 import json
 import os
 import re
 import sys
+import unicodedata
+from decimal import Decimal
+
+import verify_claims
+import verify_consistency
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, "..", ".."))
 
-GREEN, RED, DIM, OFF = "\033[32m", "\033[31m", "\033[2m", "\033[0m"
-
-WS = re.compile(r"[\s\xa0]+")
+GREEN, RED, OFF = "\033[32m", "\033[31m", "\033[0m"
 # A token ends after clause punctuation even when no space follows it, so "1991;41" is two
 # tokens and the ";" still closes the clause. A full stop does the same when any letter or
 # digit follows it, past any closing or opening quote or bracket: "records.41",
@@ -98,32 +108,37 @@ CLAUSE_END = re.compile(r"[;.:?!][\"'\u2019\u201d)\]]*$")
 BACK_REFERENCE = {"them"}
 
 
-def all_pages():
-    """Every artifact folder carrying a claims.json, same discovery verify_claims.py uses."""
-    return sorted(d for d in os.listdir(WEB) if os.path.exists(os.path.join(WEB, d, "claims.json")))
+# Signs and units stay with the numeral. An en dash separates the ends of a range.
+FRACTIONS = "¼½¾⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞"
+NUMBER = rf"(?:\d{{1,3}}(?:,\d{{3}})+|\d+)(?:\.\d+)?|\.\d+|[{FRACTIONS}]"
+NUMERAL = re.compile(r"(?:[+−]|(?<!\d)-)?[$£€]?(?P<number>" + NUMBER + r")"
+                     r"(?:%|×|st\b|nd\b|rd\b|th\b|[MB]\b|\s+(?:thousand|million|billion|trillion)\b)?")
+REFERENCE = {"sources", "unanswered", "corrections", "scorecard", "accountability"}
 
 
-def page_text(page):
-    """The page's prose as Chromium parsed it, whitespace collapsed to single spaces: the
-    entry tools/pagetext.mjs wrote for dist/<page>.html. Raises ValueError, which fails
-    every binding on the page, when the bundle or its entry is missing or the entry was
-    read from a different bundle. Never falls back to reading HTML here."""
+def page_dump(page):
+    """Read the parser's dump only when its hash matches the current bundle."""
     bundle = os.path.join(WEB, "dist", f"{page}.html")
     dump = os.path.join(WEB, "dist", ".pagetext.json")
     if not os.path.exists(bundle):
-        raise ValueError(f"cannot inspect: no dist/{page}.html (run node tools/bundle.mjs)")
+        raise ValueError(f"no dist/{page}.html (run node tools/bundle.mjs)")
     entry = None
     if os.path.exists(dump):
         with open(dump, encoding="utf-8") as f:
             entry = json.load(f).get(page)
     if not entry:
-        raise ValueError(f"cannot inspect: no rendered text for {page} "
-                         "(run node tools/pagetext.mjs)")
+        raise ValueError("no rendered text (run node tools/pagetext.mjs)")
     with open(bundle, "rb") as f:
         if entry.get("sha256") != hashlib.sha256(f.read()).hexdigest():
-            raise ValueError(f"cannot inspect: rendered text is stale against dist/{page}.html "
+            raise ValueError(f"rendered text is stale against dist/{page}.html "
                              "(run node tools/pagetext.mjs)")
-    return WS.sub(" ", entry["text"]).strip()
+    for field in ("headlines", "standfirsts"):
+        if not isinstance(entry.get(field), list) or not all(
+                isinstance(line, str) for line in entry[field]):
+            raise ValueError(f"no {field} in the dump (run node tools/pagetext.mjs)")
+    if not isinstance(entry.get("text"), str) or not entry["text"].strip():
+        raise ValueError("no body text in the dump")
+    return entry
 
 
 def _cuts(chunk):
@@ -274,20 +289,9 @@ def entry_problem(entry):
     return None
 
 
-def check_page(page):
-    """Every (claim, count-entry, occurrence) result for one page. [] if nothing to check."""
-    cp = os.path.join(WEB, page, "claims.json")
-    spec = json.load(open(cp, encoding="utf-8"))
-    claims_with_counts = [c for c in spec.get("claims", []) if c.get("counts")]
-    if not claims_with_counts:
-        return []
-    try:
-        text = page_text(page)
-    except ValueError as err:
-        return [{"claim": c["id"], "figure": str(entry.get("figure")),
-                 "stems": [str(entry.get("noun"))], "ok": False,
-                 "occurrences": [], "note": str(err)}
-                for c in claims_with_counts for entry in c["counts"]]
+def check_bindings(text, claims):
+    """Every (claim, count-entry, occurrence) result for the page."""
+    claims_with_counts = [c for c in claims if c.get("counts")]
     tokens = tokenize(text)
     out = []
     for c in claims_with_counts:
@@ -315,80 +319,141 @@ def check_page(page):
     return out
 
 
-def coverage():
-    """Site-wide count of claims that opt into `counts`, independent of what this run
-    was actually asked to check — so a single-page run still reports the true site
-    denominator rather than a locally flattering one."""
-    per_page, total, with_counts = {}, 0, 0
-    for p in all_pages():
-        spec = json.load(open(os.path.join(WEB, p, "claims.json"), encoding="utf-8"))
-        claims = spec.get("claims", [])
-        n = len(claims)
-        w = sum(1 for c in claims if c.get("counts"))
-        per_page[p] = (w, n)
-        total += n
-        with_counts += w
-    return with_counts, total, per_page
+def checked_tokens(claim):
+    tree = ast.parse(claim["assert"], mode="eval")
+    if not any(isinstance(n, ast.Name) and n.id == "D" for n in ast.walk(tree)):
+        return set()
+    literals = {Decimal(str(n.value)) for n in ast.walk(tree) if isinstance(n, ast.Constant)
+                and type(n.value) in (float, int)}
+    tokens = set()
+    for m in NUMERAL.finditer(claim["text"]):
+        number = m["number"]
+        value = (Decimal(str(unicodedata.numeric(number))) if number in FRACTIONS
+                 else Decimal(number.replace(",", "")))
+        if value in literals:
+            tokens.add(m.group())
+    return tokens
+
+
+def hero_floor(prose, checked):
+    missing = []
+    required = 0
+    for field in ("headlines", "standfirsts"):
+        for line in prose[field]:
+            for m in NUMERAL.finditer(line):
+                required += 1
+                if m.group() not in checked:
+                    missing.append(f"{field}: unbound numeral {m.group()!r}")
+    skipped = sum(len(NUMERAL.findall(line)) for line in prose["times"])
+    return required, skipped, missing
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    pages = args or all_pages()
+    args = sys.argv[1:]
+    with open(os.path.join(WEB, "_data", "SOURCES.json"), encoding="utf-8") as f:
+        registry = json.load(f)["by_artifact"]
+    registered = set(verify_consistency.artifacts()) | registry.keys()
+    with open(os.path.join(WEB, "_data", "budget.json"), encoding="utf-8") as f:
+        ceilings = json.load(f)["ceilings"]
+    pages = sorted(set(args) if args else registered)
 
-    with_counts, total, per_page = coverage()
-    print(f"{with_counts} claims carry counts; {total - with_counts} of {total} claims "
-          f"on this site do not\n")
-    for p, (w, n) in per_page.items():
-        if w:
-            print(f"  {GREEN}{p:<16}{OFF} {w} of {n} claims carry counts")
-    print()
+    inspected = failed_pages = entries = failed_entries = occ_total = occ_failed = not_found = 0
+    with_counts = total = 0
+    for page in pages:
+        prose = None
+        try:
+            if page not in registered:
+                raise ValueError("not a registered page")
+            if not os.path.isfile(os.path.join(WEB, page, "index.html")):
+                raise ValueError("no page source")
+            prose = page_dump(page)
+            words = prose["openingWords"]
+            if len(words) != len(prose["headlines"]) + len(prose["standfirsts"]):
+                raise ValueError("opening word counts missing")
+            stand_words = sum(words[len(prose["headlines"]):])
+            if stand_words != prose["budgetStandWords"] + prose["otherStandWords"]:
+                raise ValueError("standfirst word count differs from budget selector and alternate openings")
+            ceiling = ceilings.get(page, {}).get("standfirst_words")
+            if ceiling is not None and prose["budgetStandWords"] > ceiling:
+                raise ValueError(f"budget selector reads {prose['budgetStandWords']} words, ceiling {ceiling}")
+            if not prose["headlines"] or not all(words[:len(prose["headlines"])]):
+                raise ValueError("no static headline text")
+            if (not prose["standfirsts"] and page not in REFERENCE and page != "key-figures"
+                    or not all(words[len(prose["headlines"]):])):
+                raise ValueError("empty static standfirst element")
+            cp = os.path.join(WEB, page, "claims.json")
+            no_claims = ""
+            try:
+                with open(cp, encoding="utf-8") as f:
+                    spec = json.load(f)
+            except FileNotFoundError:
+                required, _, _ = hero_floor(prose, ())
+                with open(os.path.join(WEB, "sources/data/registry.json"), encoding="utf-8") as f:
+                    census = json.load(f)["checks"]
+                with open(os.path.join(WEB, "index/data/counts.json"), encoding="utf-8") as f:
+                    by_page = json.load(f)["pages"]
+                expected = {"sources": census["this_page"], "index": census["n_hub_claims"]}
+                if required or expected.get(page, by_page.get(page, {}).get("claims", 0)):
+                    raise ValueError("no claims.json") from None
+                spec = {"claims": []}
+                no_claims = " · no claims.json"
+            claims = spec["claims"]
+            if not isinstance(claims, list):
+                raise ValueError("claims.json claims must be a list")
+            results = check_bindings(prose["text"], claims)
+            checked = set()
+            if claims and spec.get("data"):
+                _, assertions = verify_claims.run(page)
+                for claim, ok, _ in assertions:
+                    if ok is True:
+                        checked.update(checked_tokens(claim))
+            required, skipped, missing = hero_floor(prose, checked)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as err:
+            failed_pages += 1
+            count = ""
+            if prose is not None and "times" in prose:
+                required, skipped, _ = hero_floor(prose, ())
+                count = f" · {required} headline/standfirst numeral(s), {skipped} <time> numeral(s) skipped"
+            print(f"{page}  {RED}FAIL{OFF} cannot inspect: {err}{count}")
+            continue
 
-    entries = failed_entries = occ_total = occ_failed = not_found = 0
-    for p in pages:
-        cp = os.path.join(WEB, p, "claims.json")
-        if not os.path.exists(cp):
-            print(f"{p}: no claims.json")
-            continue
-        results = check_page(p)
-        if not results:
-            continue
-        print(f"{p}  {DIM}({len(results)} figure/noun binding(s)){OFF}")
+        inspected += 1
+        total += len(claims)
+        with_counts += sum(bool(c.get("counts")) for c in claims)
+        entries += len(results)
+        bad_results = [r for r in results if not r["ok"]]
+        failed_entries += len(bad_results)
+        failed = bool(missing or bad_results)
+        failed_pages += failed
+        status = f"{RED}FAIL{OFF}" if failed else f"{GREEN}PASS{OFF}"
+        print(f"{page}  {status}  {required} headline/standfirst numeral(s), "
+              f"{required - len(missing)} guarded, {skipped} <time> numeral(s) skipped · "
+              f"{sum(words)} opening words, {stand_words} standfirst words "
+              f"({'budget selector' if prose['budgetSelector'] else 'alternate layout'}, "
+              f"budget reads {prose['budgetStandWords']}, ceiling {ceiling}) · {len(results)} figure/noun binding(s){no_claims}")
+        for problem in missing:
+            print(f"  {RED}FAIL{OFF} {problem}")
         for r in results:
-            entries += 1
-            if r["note"]:
-                failed_entries += 1
-                not_found += 1
-                print(f"  {RED}FAIL{OFF} {r['claim']}  figure {r['figure']!r}")
-                print(f"       {RED}{r['note']}{OFF} — declared noun(s): "
-                      f"{', '.join(r['stems'])}")
-                continue
             occ_total += len(r["occurrences"])
-            bad = [o for o in r["occurrences"] if not o["ok"]]
-            occ_failed += len(bad)
-            if bad:
-                failed_entries += 1
-                print(f"  {RED}FAIL{OFF} {r['claim']}  figure {r['figure']!r}  "
-                      f"({len(bad)} of {len(r['occurrences'])} occurrence(s) missing "
-                      f"{'/'.join(r['stems'])})")
-                for o in bad:
-                    print(f"       {RED}context{OFF} …{o['context']}…")
-            else:
-                print(f"  {GREEN}PASS{OFF} {r['claim']}  figure {r['figure']!r}  "
-                      f"({len(r['occurrences'])} occurrence(s), {'/'.join(r['stems'])} "
-                      f"nearby every time)")
-        print()
+            if r["ok"]:
+                continue
+            print(f"  {RED}FAIL{OFF} {r['claim']}  figure {r['figure']!r}")
+            if r["note"]:
+                not_found += 1
+                print(f"       {r['note']} · declared noun(s): {', '.join(r['stems'])}")
+            for occurrence in r["occurrences"]:
+                if not occurrence["ok"]:
+                    occ_failed += 1
+                    print(f"       missing {'/'.join(r['stems'])} · …{occurrence['context']}…")
 
-    print("-" * 60)
-    print(f"{entries} figure/noun binding(s) checked over {len(pages)} page(s) · "
-          f"{GREEN}{entries - failed_entries} pass{OFF} · "
-          f"{RED if failed_entries else DIM}{failed_entries} fail{OFF} "
-          f"{DIM}({not_found} could not be inspected, {occ_failed} of {occ_total} "
-          f"occurrence(s) missing their noun){OFF}")
-    if failed_entries:
-        print(f"\n{RED}A failing binding means the page prints the right number next to "
-              f"the wrong word.{OFF}")
-        print("Fix the sentence, or the declared noun — never widen the window to make it pass.")
-    sys.exit(1 if failed_entries else 0)
+    print(f"{with_counts} of {total} inspected claims carry counts")
+    print(f"{entries} figure/noun binding(s) checked · {entries - failed_entries} pass · "
+          f"{failed_entries} fail ({not_found} could not be inspected, {occ_failed} of "
+          f"{occ_total} occurrence(s) missing their noun)")
+    scope = "selected pages" if args else "registered pages"
+    denominator = len(pages) if args else len(registered)
+    print(f"{inspected} pages inspected / {denominator} {scope} · {failed_pages} page(s) failed")
+    sys.exit(1 if failed_pages or inspected != denominator else 0)
 
 
 if __name__ == "__main__":

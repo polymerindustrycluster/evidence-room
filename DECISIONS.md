@@ -452,3 +452,15 @@ Naming the holder of the company records brings Chain to 3,832 total words.
 | Page | Measure | Previous ceiling | Measured ceiling |
 |---|---|---:|---:|
 | chain | words_total | 3831 | 3832 |
+
+## 2026-12-03 — Check the figures in each headline and standfirst
+
+Walk the page folders and the source registry. Use Chromium with scripts off to read each bundle’s headline and standfirst. Bind each printed numeral in that text to a data-checked claim and report when a page or its text cannot be inspected. Report the year tokens skipped and the pages inspected. Keep the eight-word noun rule for every declared binding.
+
+Unanswered and Corrections pass by name with zero headline or standfirst numerals. Body numerals fall outside this rule. The per-page coverage table records them alongside passing bindings for later review.
+
+## 2026-12-03 — Check opening figures against the claim and its data
+
+This supersedes the counts requirement above. A numeral in a page’s headline or standfirst cannot be added or changed unless a claim on that page prints the same figure in its text and checks its value in its assertion, and that assertion passes against the page’s data. Years count outside time elements.
+
+Count body figures in the coverage table. Only opening figures require a claim. The check cannot read meaning. A changed unit or two figures swapped between roles can pass unless a declared noun binding catches the change. Figures written as words fall outside the check. The controller first uses it on the next page pull request.
