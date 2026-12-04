@@ -243,7 +243,7 @@
   "timeline": {
    "screens": 11.8,
    "words_shown": 1226,
-   "words_total": 5163,
+   "words_total": 5162,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -545,7 +545,7 @@
    "page": "timeline",
    "measure": "words_total",
    "from": 5155,
-   "to": 5163,
+   "to": 5162,
    "decision": "2026-12-03"
   },
   {

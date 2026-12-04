@@ -403,3 +403,9 @@ The Open Data Commons Attribution License requires credit for the Urban Institut
 | programs | words_total | 4439 | 4475 |
 | programs | words_shown | 1262 | 1287 |
 | programs | screens | 12.2 | 12.3 |
+
+Dating the scheduled events lowers the Timeline’s measured total to 5,162 words.
+
+| Page | Previous ceiling | New ceiling |
+|---|---:|---:|
+| timeline | 5155 | 5162 |
