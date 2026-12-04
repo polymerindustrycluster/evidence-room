@@ -356,3 +356,99 @@ The 2012 value-added label includes synthetic rubber. Table A3 counts it within 
 Use the recipient’s recorded state and all SBIR and STTR awards for 2020–23. Check the Ohio–US gap by dollars, by year and after removing the five Ohio firms with the most awards. Rank states only. The polymer screen supports two observed shares and no claim about a difference beyond these awards. The first reader is the owner. Record non-use here on 31 January 2027 if the owner has not used the story.
 
 The Defense story adds 28 words to the hub card list and 44 to Key figures. The hub’s total word ceiling rises from 546 to 574 and the Key figures ceiling for words shown rises from 834 to 878.
+
+## 2026-12-03 — Credit each named script for its role
+
+Source rows declare one role per script in list order. Both source displays use those roles.
+A fetch credit requires a network call in the script or a called helper. A local read or
+document check can share a source with a fetch and keeps its own credit.
+
+The check follows a helper’s default arguments. It does not follow a callback the caller
+passes in or test that a script labelled local or check makes no request. A follow-up is
+tracked.
+
+## 2026-12-03 — State which records describe companies and people (John Swanson)
+
+John chose “Name the exception.” The method statement says that Chain uses the cluster’s own company records for its company descriptions. It says that the site describes the people it names from public records and that none was offered a right of reply. The words add to the folded methods text. The table gives the measured total-word ceilings for pages the statement put over budget.
+
+| Page | Previous ceiling | New ceiling |
+|---|---:|---:|
+| chain | 3831 | 3839 |
+| churn | 5163 | 5171 |
+| cluster-health | 8298 | 8310 |
+| collaboration | 2120 | 2128 |
+| cost-scissors | 3281 | 3292 |
+| defense-awards | 1096 | 1117 |
+| federal-money | 7791 | 7802 |
+| forty-billion | 1146 | 1167 |
+| freight | 1710 | 1718 |
+| funding-map | 3184 | 3192 |
+| laborshed | 3434 | 3442 |
+| location-quotient | 3650 | 3659 |
+| occupations | 5847 | 5856 |
+| patents | 2154 | 2162 |
+| peers | 4899 | 4908 |
+| reach | 2497 | 2505 |
+| realwage | 4073 | 4082 |
+| revisions | 4530 | 4538 |
+| timeline | 5155 | 5163 |
+| value-per-worker | 1418 | 1426 |
+| wages | 4552 | 4561 |
+
+The Open Data Commons Attribution License requires credit for the Urban Institute portal sources. Atlas and Programs show that credit in the existing attribution block. Each page prints the shared IPEDS completions credit once. The measured ceilings for this required text are below.
+
+| Page | Measure | Previous ceiling | New ceiling |
+|---|---|---:|---:|
+| atlas | words_total | 5921 | 5976 |
+| programs | words_total | 4439 | 4475 |
+| programs | words_shown | 1262 | 1287 |
+| programs | screens | 12.2 | 12.3 |
+
+Dating the scheduled events lowers the Timeline’s measured total to 5,162 words.
+
+| Page | Previous ceiling | New ceiling |
+|---|---:|---:|
+| timeline | 5155 | 5162 |
+
+Review found three errors in the source description. The Timeline names at least 33 people, seven pages use records the cluster holds, and the Timeline’s staff rows have no public link of their own. On 3 December John chose “Short and general,” superseding “Name the exception.” The new wording reads: “Organisations and the people named here are described from public records and from records the cluster holds. Each page’s source list says which. None has been offered a right of reply.”
+
+The folded method statement and separate portal credits set the final measured ceilings below. Programs prints a separate citation for each census. The reference page Unanswered gains three length ceilings.
+
+| Page | Measure | Previous ceiling | Measured ceiling |
+|---|---|---:|---:|
+| atlas | screens | 10 | 7.5 |
+| atlas | words_shown | 900 | 890 |
+| atlas | words_total | 5921 | 5976 |
+| chain | words_total | 3831 | 3824 |
+| churn | words_total | 5163 | 5156 |
+| cluster-health | words_total | 8298 | 8295 |
+| collaboration | words_total | 2120 | 2113 |
+| cost-scissors | words_total | 3281 | 3277 |
+| defense-awards | words_total | 1096 | 1102 |
+| federal-money | words_total | 7791 | 7787 |
+| forty-billion | words_total | 1146 | 1152 |
+| freight | words_total | 1710 | 1703 |
+| funding-map | words_total | 3184 | 3177 |
+| laborshed | words_total | 3434 | 3427 |
+| location-quotient | words_total | 3650 | 3644 |
+| occupations | words_total | 5847 | 5841 |
+| patents | words_total | 2154 | 2147 |
+| peers | words_total | 4899 | 4893 |
+| programs | screens | 12.2 | 12.5 |
+| programs | words_shown | 1262 | 1330 |
+| programs | words_total | 4439 | 4503 |
+| reach | words_total | 2497 | 2490 |
+| realwage | words_total | 4073 | 4067 |
+| revisions | words_total | 4530 | 4523 |
+| timeline | words_total | 5155 | 5147 |
+| unanswered | screens | — | 4.4 |
+| unanswered | words_shown | — | 525 |
+| unanswered | words_total | — | 2276 |
+| value-per-worker | words_total | 1418 | 1411 |
+| wages | words_total | 4552 | 4546 |
+
+Naming the holder of the company records brings Chain to 3,832 total words.
+
+| Page | Measure | Previous ceiling | Measured ceiling |
+|---|---|---:|---:|
+| chain | words_total | 3831 | 3832 |

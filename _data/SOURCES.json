@@ -22,6 +22,7 @@
  ],
  "sources": {
   "economic_census_manufacturing": {
+   "script_roles": ["fetch"],
    "name": "Economic Census manufacturing tables",
    "agency": "US Census Bureau",
    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2022/sector31/EC2231BASIC.zip",
@@ -36,6 +37,7 @@
    "terms": "US federal statistical data. Credit the US Census Bureau."
   },
   "freight_cfs": {
+   "script_roles": ["fetch"],
    "name": "Commodity Flow Survey",
    "agency": "US Census Bureau and Bureau of Transportation Statistics",
    "url": "https://www2.census.gov/programs-surveys/cfs/data/2022/CF2200A17.zip",
@@ -48,6 +50,7 @@
    "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html"
   },
   "commuting_flows": {
+   "script_roles": [],
    "name": "County-to-county Commuting Flows",
    "agency": "US Census Bureau",
    "url": "https://www.census.gov/topics/employment/commuting/guidance/flows.html",
@@ -59,6 +62,7 @@
    "key_required": false
   },
   "county_adjacency": {
+   "script_roles": [],
    "name": "County Adjacency File",
    "agency": "US Census Bureau",
    "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
@@ -70,6 +74,7 @@
    "key_required": false
   },
   "asm": {
+   "script_roles": [],
    "name": "Annual Survey of Manufactures",
    "agency": "US Census Bureau",
    "url": "https://www.census.gov/programs-surveys/asm.html",
@@ -81,6 +86,7 @@
    "key_required": false
   },
   "patent_support": {
+   "script_roles": [],
    "name": "Patent government-interest statements",
    "agency": "US Patent and Trademark Office",
    "url": "https://www.uspto.gov/ip-policy/economic-research/patentsview-data",
@@ -92,6 +98,7 @@
    "key_required": false
   },
   "bds": {
+   "script_roles": [],
    "name": "Business Dynamics Statistics",
    "agency": "US Census Bureau",
    "url": "https://www.census.gov/programs-surveys/bds/data.html",
@@ -103,6 +110,7 @@
    "key_required": false
   },
   "cip_soc": {
+   "script_roles": [],
    "name": "Program-to-occupation crosswalk",
    "agency": "National Center for Education Statistics",
    "url": "https://nces.ed.gov/ipeds/cipcode/post3.aspx?y=56",
@@ -114,6 +122,7 @@
    "key_required": false
   },
   "techcred": {
+   "script_roles": [],
    "name": "TechCred round announcements",
    "agency": "State of Ohio",
    "url": "https://development.ohio.gov/business/workforce-development/tech-cred/apply",
@@ -125,6 +134,7 @@
    "key_required": false
   },
   "perm": {
+   "script_roles": ["local"],
    "name": "Permanent labor certification disclosures",
    "agency": "US Department of Labor",
    "url": "https://www.dol.gov/agencies/eta/foreign-labor/performance",
@@ -135,6 +145,7 @@
    "key_required": false
   },
   "sbir_directory": {
+   "script_roles": ["local"],
    "name": "Small business research award directory",
    "agency": "US Small Business Administration",
    "url": "https://www.sbir.gov/awards",
@@ -145,6 +156,7 @@
    "key_required": false
   },
   "sbir": {
+   "script_roles": ["local"],
    "name": "Small business research awards",
    "agency": "US Small Business Administration",
    "url": "https://www.sbir.gov/data-resources",
@@ -155,6 +167,7 @@
    "key_required": false
   },
   "freight_faf": {
+   "script_roles": ["fetch"],
    "name": "Freight Analysis Framework",
    "agency": "Bureau of Transportation Statistics and Federal Highway Administration",
    "url": "https://faf.ornl.gov/faf6/data/Download_Files/ZIP/FAF6.0.zip",
@@ -168,6 +181,7 @@
    "terms": "The federal dataset catalog lists US government works terms: https://catalog.data.gov/dataset/freight-analysis-framework"
   },
   "freight_cbp": {
+   "script_roles": ["fetch"],
    "name": "County Business Patterns, 2022 county file",
    "agency": "US Census Bureau",
    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2022/cbp22co.zip",
@@ -180,6 +194,7 @@
    "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html"
   },
   "qcew": {
+   "script_roles": ["fetch", "fetch", "fetch", "fetch"],
    "name": "BLS Quarterly Census of Employment and Wages",
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
@@ -195,7 +210,7 @@
     "provenance_page": "fetch_provenance.py re-uses this source for one pull: 2016 annual, area 39000 which is the STATE of Ohio and not a county, own_code 5, industry 326+32521+325991 at agglvl 55/57/58, which are the state 3-, 5- and 6-digit levels. Those three agglvl codes belong to that state pull alone and return nothing from a county file.",
     "state_universe": "The held 2024 private NAICS 326 state slice contains all 50 states plus Puerto Rico (72000); DC (11000) is absent. Membership is asserted by FIPS identities, not inferred from a count of 51.",
     "metro_vintage": "The current real-wage comparison uses private NAICS 326 annual-average wages and employment for 2024, with metro rows at agglvl 45. QCEW adopted OMB bulletin 23-01 (2023-07-21) in 2024. Cleveland changes from C1746 through 2023 to C1741 in 2024 and adds Ashtabula; continuing a code does not establish constant boundaries. Detailed-industry metro publication ended beginning Q3 2025. Source notices: https://www.bls.gov/cew/notices/2024/new-metropolitan-statistical-area-delineations-for-2024.htm and https://www.bls.gov/cew/notices/2025/change-in-the-presentation-of-metropolitan-statistical-area-data-in-qcew.htm",
-    "wage_comparison": "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The complete non-overlapping group comparison weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark.",
+    "wage_comparison": "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark.",
     "cluster_health_workplaces": "own_code 5; annual qtr a; NAICS 326; years 2015-2025. Fixed PIC-12 county set, Ohio 39000, US000 and all five Ohio-bordering states 18000/21000/26000/42000/54000. annual_avg_emplvl and annual_avg_estabs are annual averages, not same-establishment panel records. Manufacturing 31-33 is separately labelled PIC-12 context. cluster-health/derive_health.py --workplaces-only transforms held by-area/by-industry extracts; source hashes and overlap checks are in cluster-health/data/workplaces.json. This is a held-snapshot comparison, not a new bulk upstream revision audit.",
     "reproducibility": "County and by-industry extracts are acquired separately. The published geography/workplace changes were rederived from held QCEW inputs; a current API request can return a different revision. Public derived files record the input hashes and dated scope."
    },
@@ -204,6 +219,7 @@
    "key_required": false
   },
   "qwi": {
+   "script_roles": ["fetch", "fetch", "fetch"],
    "name": "Census Quarterly Workforce Indicators, not seasonally adjusted",
    "agency": "US Census Bureau / LEHD",
    "url": "https://api.census.gov/data/timeseries/qwi/sa",
@@ -222,6 +238,7 @@
    "key_required": true
   },
   "lodes": {
+   "script_roles": ["fetch", "fetch", "fetch"],
    "name": "LEHD Origin-Destination Employment Statistics, LODES8",
    "agency": "US Census Bureau / LEHD",
    "url": "https://lehd.ces.census.gov/data/lodes/LODES8/{st}/od/{st}_od_{main|aux}_JT00_{year}.csv.gz",
@@ -238,6 +255,7 @@
    "key_required": false
   },
   "ipeds": {
+   "script_roles": ["fetch", "fetch", "fetch", "fetch", "fetch"],
    "name": "IPEDS Completions, via the Urban Institute Education Data API, with one year read from NCES directly",
    "agency": "National Center for Education Statistics, served by the Urban Institute",
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6/{year}/",
@@ -260,6 +278,7 @@
    "key_required": false
   },
   "bea_rpp": {
+   "script_roles": ["fetch"],
    "name": "BEA Regional Price Parities, metropolitan archive (MARPP)",
    "agency": "Bureau of Economic Analysis",
    "url": "https://apps.bea.gov/regional/zip/MARPP.zip",
@@ -279,6 +298,7 @@
    "key_required": false
   },
   "fred": {
+   "script_roles": ["fetch", "fetch"],
    "name": "FRED producer price and commodity series",
    "agency": "Federal Reserve Bank of St. Louis",
    "url": "https://api.stlouisfed.org/fred/series/observations?series_id={id}",
@@ -292,6 +312,7 @@
    "key_required": true
   },
   "oews": {
+   "script_roles": ["fetch"],
    "name": "BLS Occupational Employment and Wage Statistics, metropolitan file",
    "agency": "Bureau of Labor Statistics",
    "url": "https://www.bls.gov/oes/special-requests/oesm24ma.zip",
@@ -307,6 +328,7 @@
    "key_required": false
   },
   "usaspending": {
+   "script_roles": ["fetch", "fetch", "fetch"],
    "name": "USAspending federal contract and grant obligations",
    "agency": "US Treasury",
    "url": "https://api.usaspending.gov/api/v2/search/spending_by_category/{category}/",
@@ -327,6 +349,7 @@
    "key_required": false
   },
   "usaspending_awards": {
+   "script_roles": ["fetch"],
    "name": "USAspending award-level contract search",
    "agency": "US Treasury",
    "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
@@ -344,6 +367,7 @@
    "key_required": false
   },
   "eda_notices_of_award": {
+   "script_roles": [],
    "name": "Signed EDA Notices of Award, Tech Hub and Good Jobs Challenge",
    "agency": "U.S. Economic Development Administration",
    "url": null,
@@ -359,6 +383,7 @@
    "key_required": false
   },
   "ohio_hub_grant_agreement": {
+   "script_roles": [],
    "name": "Executed Ohio Innovation Hub grant agreement, SBIG20251005",
    "agency": "Ohio Department of Development",
    "url": null,
@@ -373,6 +398,7 @@
    "key_required": false
   },
   "pic_subgrant_agreements": {
+   "script_roles": [],
    "name": "Executed sub-grant agreements under SBIG20251005",
    "agency": "Polymer Industry Cluster",
    "url": null,
@@ -387,6 +413,7 @@
    "key_required": false
   },
   "usaspending_award_lookup": {
+   "script_roles": ["fetch"],
    "name": "USAspending award records, read by award ID",
    "agency": "US Treasury",
    "role": "Corroboration only on the funding map, where no figure is computed from this source: it checks the signed federal notices above, and it cannot reproduce the state grant or its sub-grants, which are not federal. The accountability page and the scorecard print the federal outlays it records.",
@@ -402,20 +429,22 @@
    "key_required": false
   },
   "public_record": {
+   "script_roles": [],
    "name": "PIC public record, dated milestones",
    "agency": "Polymer Industry Cluster",
    "url": null,
    "docs": null,
    "filters": {
-    "compiled": "Merged from eight internal and public record sets: operational status reports, funding and award files, verified deck facts, and primary-press dates from the quote bank. 487 raw rows reduced to 104 dated events.",
+    "compiled": "Merged from eight internal and public record sets: operational status reports, funding and award files, verified deck facts, and primary-press dates from the quote bank. 487 raw rows reduced to 103 dated events.",
     "publicOnly": "Only events recorded as PUBLIC appear. Internal operational milestones, and the record of which dates slipped, are deliberately excluded; this is the public record, not the project’s whole history.",
-    "forward_are_hollow": "18 of the 104 are future milestones and are drawn hollow, so a plan never reads as a fact.",
+    "forward_are_hollow": "At the 13 August 2026 cutoff, 18 of the 103 milestones were scheduled. Hollow marks denote those plans.",
     "not_reproducible": "Hand-compiled from documents rather than fetched from an API. Every event carries its own date and organisation; there is no script that regenerates this file, and pretending otherwise would be the opposite of what this registry is for."
    },
    "script": null,
    "key_required": false
   },
   "heritage_register": {
+   "script_roles": [],
    "name": "NEO Polymer Wins register, heritage and discoveries collections",
    "agency": "Polymer Industry Cluster (internal register; only PROVEN rows and public sources travel)",
    "url": null,
@@ -432,6 +461,7 @@
    "key_required": false
   },
   "oews_national": {
+   "script_roles": ["fetch"],
    "name": "BLS Occupational Employment and Wage Statistics, national file",
    "agency": "Bureau of Labor Statistics",
    "url": "https://www.bls.gov/oes/special-requests/oesm24nat.zip",
@@ -448,6 +478,7 @@
    "key_required": false
   },
   "onet_education": {
+   "script_roles": ["fetch"],
    "name": "O*NET 30.3 database: Occupation Data, Job Zones, Job Zone Reference, Education, Education Categories",
    "agency": "U.S. Department of Labor / Employment and Training Administration (CC BY 4.0; attribution printed on the page)",
    "url": "https://www.onetcenter.org/dl_files/database/db_30_3_text.zip",
@@ -468,6 +499,7 @@
    "key_required": false
   },
   "nem": {
+   "script_roles": ["fetch"],
    "name": "BLS Employment Projections, National Employment Matrix, industry to occupation",
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/projections/nationalMatrix?queryParams=326000&ioType=i",
@@ -483,6 +515,7 @@
    "key_required": false
   },
   "odjfs": {
+   "script_roles": ["fetch"],
    "name": "Ohio LMI long-term employment projections, 2022–2032",
    "agency": "Ohio Department of Job and Family Services, Bureau of Labor Market Information",
    "url": "https://ohiolmi.com/_docs/PROJ/",
@@ -498,6 +531,7 @@
    "key_required": false
   },
   "uspto": {
+   "script_roles": ["fetch"],
    "name": "USPTO Open Data Portal, patent applications search",
    "agency": "United States Patent and Trademark Office",
    "url": "https://api.uspto.gov/api/v1/patent/applications/search",
@@ -516,6 +550,10 @@
    "key_required": true
   },
   "ipeds_programs_census": {
+   "script_roles": ["local"],
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "attribution": "IPEDS completions by program, held polymer-program census, via Education Data Portal v. 0.26.1, Urban Institute, accessed 21 August 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License.",
    "name": "IPEDS completions by 6-digit CIP, held polymer-program census, 1991-2023",
    "agency": "National Center for Education Statistics, via the Urban Institute Education Data API",
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6",
@@ -534,6 +572,10 @@
    "script": "derive_programs.py"
   },
   "ipeds_directory": {
+   "script_roles": ["fetch"],
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "attribution": "IPEDS institution directory, via Education Data Portal v. 0.26.1, Urban Institute, accessed 21 August 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License.",
    "name": "IPEDS institutional directory (coordinates and identity)",
    "agency": "National Center for Education Statistics, via the Urban Institute Education Data API",
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/{year}/",
@@ -547,6 +589,10 @@
    "script": "derive_atlas.py"
   },
   "ipeds_control_cips": {
+   "script_roles": ["local", "fetch"],
+   "licence": "ODC (Open Data Commons)-By 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
+   "attribution": "IPEDS completions by program, peer-trade snapshots, via Education Data Portal v. 0.26.1, Urban Institute, accessed 26 August and 1 September 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License.",
    "name": "IPEDS snapshots for six peer technician trades",
    "agency": "National Center for Education Statistics, via the Urban Institute Education Data API",
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6",
@@ -560,6 +606,7 @@
    "script": "derive_programs.py, fetch_ipeds_control_baserate.py"
   },
   "scorecard_fos_polymer": {
+   "script_roles": ["local"],
    "name": "College Scorecard field-of-study earnings and debt, polymer engineering",
    "agency": "U.S. Department of Education",
    "url": "https://api.data.gov/ed/collegescorecard/v1/schools",
@@ -575,6 +622,7 @@
    "script": "derive_programs.py"
   },
   "openalex": {
+   "script_roles": ["fetch", "fetch"],
    "name": "OpenAlex works and institutions",
    "agency": "OurResearch (open, non-profit)",
    "url": "https://api.openalex.org/works",
@@ -592,6 +640,7 @@
    "key_required": false
   },
   "nsf_awards": {
+   "script_roles": ["fetch", "fetch", "fetch"],
    "name": "NSF Awards API",
    "agency": "National Science Foundation",
    "url": "https://api.nsf.gov/services/v1/awards.json",
@@ -606,19 +655,21 @@
    "key_required": false
   },
   "vault": {
+   "script_roles": ["local"],
    "name": "GAC-PIC vault company records (catalogue)",
    "agency": "Internal: Polymer Industry Cluster",
    "url": null,
    "docs": null,
    "filters": {
     "footprint": "The company-register 14-county boundary: 39007 Ashtabula, 39029 Columbiana, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39157 Tuscarawas, 39169 Wayne. This is PIC-12+2: PIC-12 plus Columbiana and Tuscarawas. NEO-14, the vault’s fourteen-county set in footprints.py, is a different list.",
-    "note": "NOT public and NOT reproducible by a reader. Company self-descriptions are quoted as written and are never rewritten: a company that writes ‘injection moulding’ said that. Any public release of these records is gated on member consent (Linear POL-1011).",
+    "note": "Held by PIC; not published in this repository. NOT public and NOT reproducible by a reader. Company self-descriptions are quoted as written and are never rewritten: a company that writes ‘injection moulding’ said that. Any public release of these records is gated on member consent (Linear POL-1011).",
     "rebuild": "The scoped offline repair reads the held SQLite extract and the previously published company fields. It is not a full catalogue rebuild or verification of current company capabilities."
    },
    "script": "_data/build/repair_chain.py",
    "key_required": false
   },
   "cbp": {
+   "script_roles": ["local"],
    "name": "Census County Business Patterns",
    "agency": "US Census Bureau",
    "url": "https://api.census.gov/data/{year}/cbp",
@@ -635,6 +686,7 @@
    "key_required": true
   },
   "bls_cpi": {
+   "script_roles": ["fetch", "local"],
    "name": "BLS CPI-U, all items, U.S. city average",
    "agency": "Bureau of Labor Statistics",
    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2019&endyear=2025&annualaverage=true",
@@ -651,6 +703,7 @@
    "key_required": false
   },
   "programs_eda_announcement": {
+   "script_roles": [],
    "name": "EDA Sustainable Polymers Tech Hub planned implementation-funding announcement",
    "agency": "U.S. Economic Development Administration",
    "url": "https://content.govdelivery.com/accounts/USEDA/bulletins/3a61a13",
@@ -665,6 +718,7 @@
    "key_required": false
   },
   "programs_ohio_announcement": {
+   "script_roles": [],
    "name": "Ohio Development Annual Report 2025, Innovation Hub announcement chronology",
    "agency": "Ohio Department of Development",
    "url": "https://dam.assets.ohio.gov/image/upload/development.ohio.gov/annualreports/Development-Annual-Report-2025.pdf",
@@ -679,6 +733,7 @@
    "key_required": false
   },
   "cluster_framework": {
+   "script_roles": ["check"],
    "name": "Cluster strategic framework editions",
    "agency": "Greater Akron Chamber",
    "url": "https://greaterakronchamber.org/wp-content/uploads/2022/03/Polymer-Industry-Cluster-Strategic-Framework.pdf",
@@ -691,6 +746,7 @@
    "terms": "No open licence stated. Figures and page references only."
   },
   "ohio_polymers": {
+   "script_roles": ["check"],
    "name": "Ohio’s Polymers Industry, June 2019",
    "agency": "Ohio Development Services Agency",
    "url": "https://web.archive.org/web/20210512140721id_/https://development.ohio.gov/files/research/B1003.pdf",
@@ -703,6 +759,7 @@
    "terms": "No open licence stated. Figures and page references only."
   },
   "bea_sagdp2": {
+   "script_roles": ["check"],
    "name": "State GDP by industry",
    "agency": "BEA (regional accounts)",
    "url": "https://apps.bea.gov/api/data/",
