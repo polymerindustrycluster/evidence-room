@@ -455,4 +455,4 @@ Naming the holder of the company records brings Chain to 3,832 total words.
 
 ## 2026-12-04 — Give the Programs year correction room
 
-The Programs page explains which annual counts came from the mirror and which came from the federal file. It also states which per-program figures still lack 2022. The measured ceilings rise from 1,330 to 1,366 words shown and from 4,503 to 4,528 words total.
+The Programs page explains which annual counts came from the mirror and which came from the federal file. It also states which per-program figures still lack 2022. The measured ceilings rise from 1,330 to 1,363 words shown and from 4,503 to 4,525 words total.

@@ -427,7 +427,7 @@ figures([
   document.getElementById("statestable").innerHTML = tableView("states",
     `Substantive polymer programs by state, ${D.states.filter(r => r.state !== "DC" && r.state !== "PR").length} states, D.C. and Puerto Rico`,
     ["State", "Ever", "Still conferring 2023"],
-    D.states.map(r => [r.state, r.ever, r.still]));
+    D.states.map(r => [r.state, r.ever, r.still]), {label: "Substantive polymer programs by state"});
   document.getElementById("statessrc").innerHTML =
     `<p class="src">Ohio leads the table (${D.states[0].ever} substantive programs ever,
      ${D.states[0].still} still conferring). <b>Low numbers are filing behaviour, not

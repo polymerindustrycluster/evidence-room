@@ -198,8 +198,8 @@
   },
   "programs": {
    "screens": 12.5,
-   "words_shown": 1366,
-   "words_total": 4528,
+   "words_shown": 1363,
+   "words_total": 4525,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -597,14 +597,14 @@
    "page": "programs",
    "measure": "words_shown",
    "from": 1330,
-   "to": 1366,
+   "to": 1363,
    "decision": "2026-12-04"
   },
   {
    "page": "programs",
    "measure": "words_total",
    "from": 4503,
-   "to": 4528,
+   "to": 4525,
    "decision": "2026-12-04"
   }
  ]
