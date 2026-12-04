@@ -52,6 +52,9 @@ LEVEL = {"5": "bachelor", "7": "master", "17": "doctorate", "18": "doctorate", "
 # Read from per-programme columns (the census's program.* table, and control_cips.json and
 # fetch_ipeds_control_baserate.py for the peer trades), none of which carries C2023_A.
 NOT_RECOMPUTED = ["layers", "base", "states", "ohio", "top_tech"]
+# shortcut: the retrieval date of the held C2022_A/C2023_A (shared raw store,
+# ipeds/2026-11-23-complete-data-files/RECORD.json); a fresh download must update it.
+NCES_RETRIEVED = "2026-11-23"
 
 
 def nces_polymer(collection_year):
@@ -160,6 +163,7 @@ def patch(D, c2022, c2023):
         "applied": "2026-12-04", "by": "_data/build/programs_mirror_patch.py",
         "why": CAPTION,
         "source": "NCES IPEDS completions C2023_A (2022) and C2022_A (population check)",
+        "fetched": NCES_RETRIEVED,
         "years_refiled": {str(k): v for k, v in MF.LAG.items()},
         "year_backfilled": MF.BACKFILL_YEAR,
         "national_2022": c2023["national"], "akron_2022": c2023["akron"],
@@ -167,6 +171,8 @@ def patch(D, c2022, c2023):
         "not_recomputed_why": "per-programme columns from the census's build_db.py, "
                               "still on the mirror's labels and without C2023_A",
     }
+    # The byline prints meta.fetched as the newest retrieval among the inputs (DECISIONS.md, 5 October 2026).
+    D["meta"]["fetched"] = max(D["meta"]["fetched"], NCES_RETRIEVED)
     D["meta"]["source"] = D["meta"]["source"].replace(
         "via the Urban Institute Education Data API",
         "via the Urban Institute Education Data API, with its 2021 and 2022 re-filed a year "

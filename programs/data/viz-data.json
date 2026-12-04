@@ -6,7 +6,7 @@
   "source": "IPEDS completions by six-digit CIP, 1991–2023, via the Urban Institute Education Data API, with its 2021 and 2022 re-filed a year back and 2022 taken from the NCES completions files; the polymer-programs-db census build of 2026-08-21",
   "sources": "College Scorecard field-of-study files (earnings and debt by institution × program); the same IPEDS pull re-run for six peer technician CIPs as a control",
   "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6",
-  "fetched": "2026-08-21",
+  "fetched": "2026-11-23",
   "span": "1991–2023",
   "cip": "Polymer group: 14.3201 Polymer/Plastics Engineering, 40.0507 Polymer Chemistry, 15.0607 Plastics and Polymer Engineering Technology. Control: 48.0508, 48.0501, 15.0613, 47.0303, 15.0303, 15.0805.",
   "row": "One row is one (institution, program CIP, award level) with a completions count for every year it conferred, 1991–2023. Programs are enumerated from the union of all years: a single year undercounts, because a program with no completions that year is invisible in it.",
@@ -931,6 +931,7 @@
   "by": "_data/build/programs_mirror_patch.py",
   "why": "2020 and 2021 are the federal mirror’s counts, which it filed a year late; 2022, which it never served, comes from the National Center for Education Statistics (NCES) completions files",
   "source": "NCES IPEDS completions C2023_A (2022) and C2022_A (population check)",
+  "fetched": "2026-11-23",
   "years_refiled": {
    "2020": null,
    "2021": 2020,
