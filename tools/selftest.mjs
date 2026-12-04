@@ -87,6 +87,31 @@ const CASES = [
      registry.by_artifact["forty-billion"] = registry.by_artifact["forty-billion"].filter(key => key !== "ohio_polymers");
      return JSON.stringify(registry);
    }},
+  {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],
+   expect: /^value-per-worker\s+UNCHECKED\b/m, defect: "the Census source has no fingerprint set",
+   file: "tools/provenance.mjs",
+   inject: s => s.replace(/^  economic_census_manufacturing: \[.*\],\n/m, "")},
+  {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],
+   expect: /SUSPECT.*economic_census_manufacturing/, defect: "the Census set points to an absent table",
+   file: "tools/provenance.mjs",
+   inject: s => s.replace(/^(  economic_census_manufacturing: )\[.*\],$/m, '$1["absent-census-table"],')},
+  {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],
+   expect: /^value-per-worker\s+UNKNOWN\b/m, defect: "the requested registry row was renamed",
+   file: "_data/SOURCES.json",
+   inject: s => {
+     const registry = JSON.parse(s);
+     registry.by_artifact["renamed-value-per-worker"] = registry.by_artifact["value-per-worker"];
+     delete registry.by_artifact["value-per-worker"];
+     return JSON.stringify(registry);
+   }},
+  {gate: "provenance", page: "trace-with-no-data", args: [],
+   expect: /^trace-with-no-data\s+UNCHECKED\b/m, defect: "a crediting page ships no data or claims",
+   file: "_data/SOURCES.json",
+   inject: s => {
+     const registry = JSON.parse(s);
+     registry.by_artifact["trace-with-no-data"] = ["economic_census_manufacturing"];
+     return JSON.stringify(registry);
+   }},
   {gate: "nouns", page: "value-per-worker", prepare: ["tools/pagetext.mjs", "value-per-worker"],
    command: "python3", args: ["_data/build/verify_nouns.py", "value-per-worker"],
    expect: /figure '\$11,913'[\s\S]*cannot inspect: figure not on page/,
