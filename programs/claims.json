@@ -157,10 +157,7 @@
    "source": "_data/build/programs_mirror_patch.py over the committed series, applying _data/build/ipeds_mirror_fix.py LAG {2020: drop, 2021: 2020, 2022: 2021} and NCES C2023_A for 2022, after checking NCES C2022_A reproduces the mirror's 2022 national total (673); derive_programs.py applies the same patch",
    "assert": "[D['ua']['series'][str(y)] for y in range(2019, 2024)] == [77, 87, 32, 37, 44] and [r['awards'] for r in D['series'] if r['year'] >= 2019] == [807, 763, 673, 690, 617] and sorted(D['ua']['series']) == [str(y) for y in range(1991, 2024)] and D['source_correction']['years_refiled'] == {'2020': None, '2021': 2020, '2022': 2021} and D['source_correction']['year_backfilled'] == 2022 and 'quarantined' not in D",
    "actual": "([D['ua']['series'].get(str(y)) for y in range(2019, 2024)], [(r['year'], r['awards']) for r in D['series'] if r['year'] >= 2019], D.get('source_correction', {}).get('years_refiled'))",
-   "falsified_if": "derive_programs.py or the patch stops re-filing (Akron's 87 returns to 2021, 32 to 2022, and 2020 goes missing), NCES revises C2023_A, or the mirror reloads and ipeds_mirror_fix.py --check reports drift. Akron's 37 counts every award level, including two postbaccalaureate certificates the degree-only pages leave out (ipeds_mirror_fix.EXCLUDED).",
-   "counts": [
-    {"figure": "690", "noun": "completion"}
-   ]
+   "falsified_if": "derive_programs.py or the patch stops re-filing (Akron's 87 returns to 2021, 32 to 2022, and 2020 goes missing), NCES revises C2023_A, or the mirror reloads and ipeds_mirror_fix.py --check reports drift. Akron's 37 counts every award level, including two postbaccalaureate certificates the degree-only pages leave out (ipeds_mirror_fix.EXCLUDED)."
   },
   {
    "id": "prog-not-recomputed",
