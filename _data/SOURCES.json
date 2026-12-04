@@ -560,11 +560,11 @@
    "docs": "https://educationdata.urban.org/documentation/colleges.html",
    "filters": {
     "polymer CIP codes": "14.3201 Polymer/Plastics Engineering; 40.0507 Polymer Chemistry; 15.0607 Plastics and Polymer Engineering Technology",
-    "years": "Held 1991-2023 record from the 2026-08-21 census build. Quarantine mirror year 2020, which repeats 2019. The mirror year/collection mismatch and missing collection limit continuity; a derivation does not probe current API availability.",
+    "years": "The mirror repeated 2019 under 2020. The Programs series move the next two rows back one year and add 2022 from federal file C2023_A. Per-program figures still lack 2022.",
     "majors": "first majors only from 2000; the distinction does not exist before 2000 and filtering earlier years on it silently returns zero rows",
     "award levels": "certificate levels canonicalised across the 2020 IPEDS renumbering (1->31, 2/3->32, 5/6->33) before any counting",
     "demographics": "race=99, sex=99 (totals only)",
-    "census build": "derive_programs.py transforms a held SQLite program census and companion extracts; it does not reacquire the national record. Configure PROGRAMS_DB to the held database. The public derived file is shipped; the full source database is not included in this repository.",
+    "census build": "derive_programs.py reads the held SQLite census (PROGRAMS_DB). programs_mirror_patch.py checks C2022_A and reads C2023_A for 2022. Set NCES_ZIP_DIR to use held files. The derived file ships with the page.",
     "definitions": "One program record is institution identifier x CIP x award level. Substantive: more than 10 recorded lifetime completions. Active: positive completion in the final reported year 2023. Small: at most 10. Brief: inclusive first-to-last reported calendar-year span at most 5, not the number of positive years. Small-and-brief means both.",
     "interpretation": "Selected-code reporting is not institutional survival, teaching closure, a failed start or a historical first. Missing years can change both threshold membership and denominators; the snapshot shares are not failure probabilities or guaranteed bounds on a complete census.",
     "reproducibility": "Snapshot reconciliation against held inputs is distinct from live acquisition. The completed update rechecked public program aggregates against the held census without a new national API pull."
