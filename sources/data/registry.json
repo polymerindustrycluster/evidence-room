@@ -7,7 +7,7 @@
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
-  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Nineteen entries record terms alone. Two record both terms and a licence.",
+  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Twenty entries record terms alone. Two record both terms and a licence.",
   "caution": "Six of the 49 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [

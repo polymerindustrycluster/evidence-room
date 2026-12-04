@@ -559,6 +559,8 @@ def build():
         routes[r["route"]] = routes.get(r["route"], 0) + 1
 
     SMALL = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+    WORDS = SMALL + ["eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+                     "eighteen", "nineteen", "twenty"] + [str(n) for n in range(21, 100)]
     n_no_script = sum(1 for r in sources if r["route"] == "internal" and r["script"] is None)
     totals = {
         "n_sources": len(sources),
@@ -927,8 +929,12 @@ def build():
                  "same numbers for your own region, which is the point.",
         "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses "
                "CC BY 4.0. Both licences require attribution. The footer gives the credits "
-               "and licence links. Nineteen entries record terms alone. Two record both terms "
-               "and a licence.",
+               "and licence links. "
+               # Counted from the rows: this said "Nineteen" after a twentieth terms-only source joined.
+               + f"{WORDS[sum(1 for r in sources if r['terms'] and not r['licence'])].capitalize()} entries "
+                 f"record terms alone. "
+                 f"{WORDS[sum(1 for r in sources if r['terms'] and r['licence'])].capitalize()} record both "
+                 f"terms and a licence.",
         # Counted from the rows: this said "two of the fourteen" after the registry grew to 27
         # and after a third internal record (no endpoint) joined the two with no script.
         "caution": f"{SMALL[totals['n_no_endpoint']].capitalize()} of the {totals['n_sources']} "
