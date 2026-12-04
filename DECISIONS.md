@@ -480,3 +480,11 @@ The measured total-word ceiling rises from 1,411 to 1,662 to cover the section a
 The owner chose a section on Cost Scissors. The section compares the share of industrial gas deliveries Ohio’s published price covers with the U.S. share. Stop publication if the latest annual year is other than 2025 or the Ohio share rounds to 2% or more. The owner is the first reader. Check for non-use on 31 January 2027.
 
 The section adds 69 words shown on a phone. The page’s measured ceilings rise from 1,037 to 1,106 words shown and from 3,277 to 3,503 words total. The phone screen ceiling falls from 10 to 9.9.
+
+## 2026-12-04 — Fail a source-trace check that inspects nothing
+
+The owner requires at least one inspected source on every page with credits. The Questions page is a reading list. Its entries name sources even where no lookup ran, so its own test checks its credits. The source-trace gate requires that test file and still checks for uncredited inputs.
+
+Named runs check registry keys, report the two registry waivers and fail unknown names or flags. Pages with credits fail if they have no searchable data or claims or no fingerprint sets. Pages without credits say so. The gate reports inspected and credited pairs, reading-list credits and sources without sets. An unnamed run fails when no page credits a source.
+
+Seven new sets cover nine pairs. Eight sources still lack sets across eleven pairs outside the reading list. Those are a follow-up. The first user is the controller of the next page lane. Check for non-use on 31 January 2027.
