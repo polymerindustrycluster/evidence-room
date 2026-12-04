@@ -48,7 +48,7 @@ TRAPS.
     two suppressed 325991 cells (Medina flag B = 20-99, Portage flag A = 0-19; combined range
     20-118 contains 46) but is not proven by it. Say "consistent with", never "because".
   - QCEW is the other instrument. 2016 annual-average PRIVATE employment at the same three
-    codes is 61,950 across 982 establishments — 14.6% below CBP's 72,581. CBP counts paid
+    codes is 63,730 across 1,019 establishments — 12.2% below CBP's 72,581. CBP counts paid
     employees in the pay period including March 12 at all ownerships from the Business Register;
     QCEW counts UI-covered jobs averaged over the year. "More than 72,000" survives ONLY under
     CBP's definition. The page must say which instrument it means.

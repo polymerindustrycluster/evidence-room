@@ -456,3 +456,7 @@ Naming the holder of the company records brings Chain to 3,832 total words.
 ## 2026-12-04 — Give the Programs year correction room
 
 The Programs page explains which annual counts came from the mirror and which came from the federal file. It also states which per-program figures still lack 2022. The measured ceilings rise from 1,330 to 1,363 words shown and from 4,503 to 4,525 words total.
+
+## 2026-12-04 — Date the PIC-12 glossary definition
+
+The definition gives the end date of the twelve-county footprint. Seven story pages need nine more words each in their total-word ceilings for the closed glossary. Sources has room within its existing limits.
