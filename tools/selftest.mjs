@@ -89,7 +89,7 @@ const CASES = [
    }},
   {gate: "nouns", page: "value-per-worker", prepare: ["tools/pagetext.mjs", "value-per-worker"],
    command: "python3", args: ["_data/build/verify_nouns.py", "value-per-worker"],
-   expect: /figure '\\$11,913'[\s\S]*cannot inspect: figure not on page/,
+   expect: /figure '\$11,913'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed 2017 Ohio capital spending figure in the table",
    inject: s => s.replace('id="capex-ohio-2017">$11,913', 'id="capex-ohio-2017">$91,913')},
   {gate: "nouns", page: "defense-awards", prepare: ["tools/pagetext.mjs", "defense-awards"],
