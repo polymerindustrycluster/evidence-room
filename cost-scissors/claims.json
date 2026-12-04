@@ -287,7 +287,7 @@
       "source": "derive_rest.py indexes each series to its base month before any chart sees it",
       "assert": "all(s['base'] == '2019-01-01' for s in D['scissors']['series']) and 'rebasing' in D['scissors']['meta']",
       "actual": "sorted({s['unit'] for s in D['scissors']['series']})",
-      "falsified_if": "Any raw level reaches a shared axis. Dollars per mcf, cents per kWh and index points are not comparable quantities, and indexing is the only thing that makes one axis honest here."
+      "falsified_if": "Any raw level reaches a shared axis. Dollars per million British thermal units, cents per kWh and index points are not comparable quantities, and indexing is the only thing that makes one axis honest here."
     },
     {
       "id": "cs-byline-span",
@@ -340,6 +340,14 @@
       "assert": "(lambda c: c['peak']['date']=='2026-05-01' and 130.45 <= c['peak']['index'] <= 130.549 and c['now']['date']=='2026-07-01' and 127.95 <= c['now']['index'] <= 128.049 and len([p for p in c['points'] if p['date'].endswith('-01-01')]) >= 11)(one(s for s in D['scissors']['series'] if s['label']=='PPI: chemicals and allied products'))",
       "actual": "[(s['label'], s['peak'], s['now']) for s in D['scissors']['series'] if s['label']=='PPI: chemicals and allied products']",
       "falsified_if": "The chemicals peak or current level stops rounding to the 130.5 and 128.0 the spread key prints, its peak month moves off May 2026, or the series stops carrying a January value for every year the level table prints. If the comparator ever leaves the shipped data, the gray line comes off the chart rather than staying as an uncheckable stroke."
+    },
+    {
+      "id": "cs-henry-hub-unit",
+      "text": "The Henry Hub natural gas spot price is measured in dollars per million British thermal units of gas ($/MMBtu).",
+      "source": "EIA Henry Hub Natural Gas Spot Price, monthly, series RNGWHHD",
+      "assert": "(lambda s: [r['unit'] for r in s['series'] if r['label'] == 'Henry Hub natural gas spot'] == ['usd_per_mmbtu'] and 'dollars per million British thermal units of gas ($/MMBtu)' in s['meta']['rebasing'] and 'cubic feet' not in s['meta']['rebasing'].lower())(D['scissors'])",
+      "actual": "([r['unit'] for r in D['scissors']['series'] if r['label'] == 'Henry Hub natural gas spot'], D['scissors']['meta']['rebasing'])",
+      "falsified_if": "The Henry Hub row or the method fold gives another unit."
     },
     {
       "id": "cs-gas-coverage-latest",

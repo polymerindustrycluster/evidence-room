@@ -336,6 +336,10 @@ PLAIN = {
   "good": "Measuring how much of the gas delivered to industrial users the reported price covers.",
   "cannot": "The price series gives no price for gas bought from another seller and only delivered "
             "by the reporting company."},
+ "eia_prices": {
+  "is": "Monthly Henry Hub natural gas spot and Ohio industrial electricity prices.",
+  "good": "Following the two energy price series over time.",
+  "cannot": "Neither series gives the price a particular plant pays."},
  "fred": {
   "is": "The St Louis Fed’s distribution of federal price series: producer price indexes "
         "and commodity spot prices, served from one API under one key.",
@@ -475,6 +479,7 @@ SHORT = {
     "ipeds": "IPEDS degree completions",
     "fred": "FRED price series",
     "eia_gas_coverage": "Industrial gas price coverage",
+    "eia_prices": "EIA energy prices",
     "odjfs": "Ohio LMI projections",
     "public_record": "PIC public record",
     "bea_rpp": "BEA regional price parities",
@@ -560,7 +565,7 @@ def build():
 
     SMALL = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
     WORDS = SMALL + ["eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
-                     "eighteen", "nineteen", "twenty"] + [str(n) for n in range(21, 100)]
+                     "eighteen", "nineteen", "twenty", "twenty-one"] + [str(n) for n in range(22, 100)]
     n_no_script = sum(1 for r in sources if r["route"] == "internal" and r["script"] is None)
     totals = {
         "n_sources": len(sources),
@@ -940,7 +945,10 @@ def build():
         "caution": f"{SMALL[totals['n_no_endpoint']].capitalize()} of the {totals['n_sources']} "
                    f"sources have no endpoint, and {SMALL[n_no_script]} of those "
                    "also have no script. They are internal records, the published file is "
-                   "the artifact, and nothing on this site can make them fetchable.",
+                   "the artifact, and nothing on this site can make them fetchable. "
+                   f"{WORDS[totals['n_key_required']].capitalize()} of the {totals['n_sources']} "
+                   "sources need a free API key: "
+                   + ", ".join(SHORT[key] for key in totals["key_sources"]) + ".",
     }
 
     # ------------------------------------------------------ the sets, actually listed

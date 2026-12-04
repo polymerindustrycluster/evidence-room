@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-04 — Henry Hub unit and EIA price series, *cost-scissors, sources*
+
+Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf). The series measures dollars per million British thermal units of gas ($/MMBtu). The Sources register omitted the two EIA price series used on Cost Scissors. One entry now credits both, bringing the register from 49 to 50 sources.
+
 ## 2026-12-04 — County codes and the former footprint, *chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages*
 
 The geography row said the repository supplied none of the county codes readers might need. It now asks readers to choose their counties and look up any missing codes. The PIC-12 definition gave the twelve counties as the current footprint. It now gives the date that footprint ended, 3 November 2026.

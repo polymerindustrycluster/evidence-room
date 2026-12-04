@@ -315,6 +315,22 @@
    "script": "_data/build/derive_gas_coverage.py, test_gas_coverage.py",
    "key_required": false
   },
+  "eia_prices": {
+   "script_roles": [
+    "fetch"
+   ],
+   "name": "EIA Henry Hub and Ohio industrial electricity prices",
+   "agency": "U.S. Energy Information Administration",
+   "url": "https://api.eia.gov/v2/",
+   "docs": "https://www.eia.gov/opendata/",
+   "filters": {
+    "Henry Hub natural gas spot": "natural-gas/pri/fut/data, facets[series][]=RNGWHHD, data[0]=value. Monthly from 2005-01. Dollars per million British thermal units ($/MMBtu).",
+    "Ohio industrial electricity price": "electricity/retail-sales/data, facets[stateid][]=OH, facets[sectorid][]=IND (industrial), data[0]=price. Monthly from 2005-01. Cents per kilowatt-hour (¢/kWh). Both series retrieved 15 August 2026 using EIA_API_KEY."
+   },
+   "terms": "Public domain. Credit the U.S. Energy Information Administration and include the release date: https://www.eia.gov/about/copyrights_reuse.php",
+   "script": "_data/build/fetch_rest.py",
+   "key_required": true
+  },
   "fred": {
    "script_roles": ["fetch", "fetch"],
    "name": "FRED producer price and commodity series",
@@ -893,11 +909,7 @@
   "revisions": [
    "fred"
   ],
-  "cost-scissors": [
-   "fred",
-   "bls_cpi",
-   "eia_gas_coverage"
-  ],
+  "cost-scissors": ["fred", "bls_cpi", "eia_gas_coverage", "eia_prices"],
   "federal-money": [
    "usaspending",
    "usaspending_awards",

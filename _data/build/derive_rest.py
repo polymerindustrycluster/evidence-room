@@ -146,7 +146,7 @@ out("cost-scissors", "scissors.json", {
              "sources": "U.S. EIA (energy prices) and FRED/BLS (producer price indexes)",
              "row": "one (series, month) observation",
              "rebasing": f"Every series is indexed to 100 at {BASE}. Levels are in different "
-                         "units ($/mcf, ¢/kWh, index points) and are NEVER drawn on a shared "
+                         "units ($/MMBtu, ¢/kWh, index points) and are NEVER drawn on a shared "
                          "value axis. Indexing is what makes one axis honest.",
              "caution": "An index shows relative movement from the base month only. A series "
                         "that starts high and stays flat looks identical to one that is cheap "

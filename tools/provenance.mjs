@@ -38,6 +38,7 @@ const PRINTS = {
   lodes:           ["lodes", "jt00", "home", "work", "commut", "resident"],
   ipeds:           ["ipeds", "cip", "completion", "unitid", "degree"],
   bea_rpp:         ["rpp", "parit", "price_level", "adjusted"],
+  eia_prices: ["henry hub natural gas spot", "ohio industrial electricity price"],
   eia_gas_coverage: ["n3035oh4", "n3035us4", "n3035oh2", "na1562_soh_2"],
   fred:            ["fred", "alfred", "wpu", "pcu", "series", "vintage", "index"],
   oews:            ["oews", "soc", "occ", "wage", "metro"],
@@ -69,6 +70,7 @@ const PRINTS = {
    leaves marks no other source can: its award IDs, its grant number, its totals to the
    dollar. A page whose own data or claims carry one must list that input. */
 const USES = {
+  eia_prices: [/henry hub natural gas spot/, /ohio industrial electricity price/],
   bea_sagdp2: [/sagdp2_ohio\.csv/],
   ohio_polymers: [/odsa_b403_ohio-polymers-industry_2019-06/],
   cluster_framework: [/2022-03_gac_polymer-industry/],

@@ -626,6 +626,11 @@ const CASES = [
      return JSON.stringify(data, null, 2) + "\n";
    }},
 
+  {gate: "provenance", page: "cost-scissors", args: ["cost-scissors"], expect: /UNCREDITED.*eia_prices/,
+   defect: "Cost Scissors loses its EIA price series credit",
+   file: "_data/SOURCES.json",
+   inject: s => s.replace('"cost-scissors": ["fred", "bls_cpi", "eia_gas_coverage", "eia_prices"]',
+                          '"cost-scissors": ["fred", "bls_cpi", "eia_gas_coverage"]')},
   {gate: "provenance", page: "cost-scissors", args: ["cost-scissors"],
    defect: "a page crediting a federal source it has never read",
    /* Injected into SOURCES.json rather than the artifact, so this case names its own file.
