@@ -38,7 +38,7 @@ TRAPS.
     This file reproduces the page's published survival control - 48% - to the point, on
     6,685 substantive programs ever against the page's 6,648, and 3,178 still conferring
     against 3,185 (0.6% and 0.2%). The rule is identical; the pull is not the same pull.
-    The shipped figure came from the sibling census's `fetch_control_cips.py` on 2026-08-21
+    The shipped figure came from the sibling census's `fetch_control_cips.py` on 2026-08-26
     and this one from the live API in 2026-09-01, and the Urban mirror restates back years.
     Matching the rounded rate checks one statistic; it does not establish identical
     source coverage or validate the base-rate ratio. The page keeps the census figure
@@ -192,7 +192,7 @@ control["reproduces"] = {
     "published_survive_pct": PUB["survive_pct"], "refetched_survive_pct": repro["survive_pct"],
     "published_ever": PUB["ever"], "refetched_ever": repro["substantive_ever"],
     "published_still": PUB["still"], "refetched_still": repro["substantive_still"],
-    "note": "same rule, different pull dates (census 2026-08-21, this file live); the rate "
+    "note": "same rule, different pull dates (census 2026-08-26, this file live); the rate "
             "reproduces to the point, the counts to within 0.6%. The page keeps the census "
             "figure for the 2023 active-share comparison so one number has one producer."}
 

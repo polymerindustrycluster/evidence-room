@@ -457,6 +457,10 @@ Naming the holder of the company records brings Chain to 3,832 total words.
 
 The Programs page explains which annual counts came from the mirror and which came from the federal file. It also states which per-program figures still lack 2022. The measured ceilings rise from 1,330 to 1,363 words shown and from 4,503 to 4,525 words total.
 
+## 2026-12-04 — Date the PIC-12 glossary definition
+
+The definition gives the end date of the twelve-county footprint. Seven story pages need nine more words each in their total-word ceilings for the closed glossary. Sources has room within its existing limits.
+
 ## 2026-12-04 — Add capital spending to Value per Worker
 
 Use a section on Value per Worker, as the owner chose. Ohio spent less per employee than its US benchmark in 2022 at Ohio’s six-digit employment mix. The section gives both census years since the 2017 result points the other way at six digits. The owner is the first reader. Record non-use on 31 January 2027.
