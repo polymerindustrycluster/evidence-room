@@ -13,7 +13,8 @@
 (async () => {
 "use strict";
 const {el, txt, ticks, frame, hoverable, tableView, CAT, GRAY, INK} = PV;
-const [D, coverage] = await Promise.all([PV.data("scissors.json"), PV.data("gas-coverage.json")]);
+const D = await PV.data("scissors.json");
+const coverage = await PV.data("gas-coverage.json");
 const S = D.series;
 
 const STAGE = {feedstock: {c: "#A32A78", n: "Feedstock"},
