@@ -21,8 +21,11 @@
  * "odjfs". A gate that cries wolf twice for every real catch will be switched off. So a
  * miss here is reported as SUSPECT and fails, but every fingerprint set below was checked
  * against a page known to use that source.
+ *
+ * 2026-12-04: Each page with credits must have at least one inspected pair. The
+ * Questions page is a reading list. Its own test checks the sources its entries name.
  */
-import {readFileSync, readdirSync, existsSync} from "fs";
+import {readFileSync, readdirSync, existsSync, statSync} from "fs";
 
 const REG = JSON.parse(readFileSync("_data/SOURCES.json", "utf8"));
 
@@ -59,6 +62,13 @@ const PRINTS = {
   pic_subgrant_agreements:  ["sub-grant agreement", "subgrant agreement"],
   usaspending_award_lookup: ["no_record", "outlay"],
   heritage_register: ["heritage", "proven", "claimed", "discover", "era"],
+  economic_census_manufacturing: ["ec1731basic", "ec2231basic"],
+  ipeds_programs_census: ["polymer-programs-db census build"],
+  openalex: ['"subfield_polymers_plastics"', '"coauthored_polymer"'],
+  freight_faf: ["faf6.0.zip"],
+  freight_cfs: ["cf2200a17", "e330000us3918400000"],
+  vault: ['"raw_processes"', '"homonym_county_join"'],
+  cbp: ['"cbp_estab"', '"cbp_emp"'],
 };
 
 /* THE REVERSE DIRECTION: AN INPUT THE PAGE USES AND DOES NOT CREDIT. Added 5 October 2026.
@@ -80,18 +90,34 @@ const USES = {
   usaspending_award_lookup: [/\bno_record\b/, /\b48,?114,?979\b/],
 };
 
-const names = process.argv.slice(2).filter(a => !a.startsWith("--"));
-const pages = names.length ? names : Object.keys(REG.by_artifact || {});
+// Registry waivers in _data/build/masthead.py:45.
+const NO_REGISTRY_ROW = new Set(["corrections", "key-figures"]);
+// Entries name sources even where no lookup ran.
+const READING_LISTS = {unanswered: "_data/build/test_unanswered.py"};
 
-let bad = 0, checked = 0, skipped = 0;
+const names = [...new Set(process.argv.slice(2))];
+const byArtifact = REG.by_artifact || {};
+const pages = names.length ? names : Object.keys(byArtifact);
+
+let bad = 0, checked = 0, credited = 0, readingListCredits = 0;
+const noSet = new Set();
 for (const page of pages.sort()) {
-  const srcs = REG.by_artifact?.[page];
-  if (!srcs) continue;
-  let hay = "";
+  const label = page.padEnd(18);
+  if (page.startsWith("--") || !Object.hasOwn(byArtifact, page)) {
+    if (NO_REGISTRY_ROW.has(page)) {
+      console.log(`${label} no registry row`);
+    } else {
+      bad++;
+      console.log(`${label} UNKNOWN  no such page`);
+    }
+    continue;
+  }
+  const srcs = [...new Set(byArtifact[page])];
+  const test = Object.hasOwn(READING_LISTS, page) ? READING_LISTS[page] : null;
   const dir = `${page}/data`;
-  if (existsSync(dir))
-    for (const f of readdirSync(dir).filter(f => f.endsWith(".json")))
-      hay += readFileSync(`${dir}/${f}`, "utf8");
+  const dataFiles = existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(".json")) : [];
+  let data = "", claims = "", hasClaims = false;
+  for (const f of dataFiles) data += readFileSync(`${dir}/${f}`, "utf8");
   /* Reader-facing furniture in claims.json (W4, October 2026: kicker, quote, glossary, plant
      notes, scope chips) says what the page means, not which data it read. A glossary entry
      for "NAICS 326" on a price page is not a trace of the employment census, so it must not
@@ -100,38 +126,67 @@ for (const page of pages.sort()) {
     const spec = JSON.parse(readFileSync(`${page}/claims.json`, "utf8"));
     for (const k of ["kicker", "quote", "glossary", "plant"]) delete spec[k];
     for (const c of spec.claims || []) delete c.scope;
-    hay += JSON.stringify(spec);
+    hasClaims = Boolean(spec.claims?.length);
+    claims = JSON.stringify(spec);
   }
-  if (!hay) { skipped++; continue; }
-  hay = hay.toLowerCase();
+  const hay = (data + claims).toLowerCase();
+  const evidence = hasClaims ? hay : data.toLowerCase();
+  const canInspect = dataFiles.length > 0 || hasClaims;
 
-  const missing = [];
-  for (const s of srcs) {
-    const prints = PRINTS[s];
-    if (!prints) { console.log(`${page.padEnd(18)} NOTE  no fingerprint set for ${s}`); continue; }
-    checked++;
-    if (!prints.some(p => hay.includes(p))) missing.push(s);
-  }
   /* The sources page is the registry rendered: its data describes every input, so it
      carries every mark and credits none. It is the one page the reverse check skips. */
-  const uncredited = page === "sources" ? [] : Object.entries(USES)
+  const uncredited = !hay || page === "sources" ? [] : Object.entries(USES)
     .filter(([s, res]) => !srcs.includes(s) && res.some(re => re.test(hay)))
     .map(([s, res]) => `${s} (${hay.match(res.find(re => re.test(hay)))[0]})`);
+  let inspected = 0;
+  const missing = [], noPrints = [];
+  for (const s of test ? [] : srcs) {
+    if (!Object.hasOwn(PRINTS, s)) {
+      noSet.add(s);
+      noPrints.push(s);
+    } else if (canInspect) {
+      inspected++;
+      if (!PRINTS[s].some(p => evidence.includes(p))) missing.push(s);
+    }
+  }
+  const coverage = srcs.length ? `${inspected} of ${srcs.length} credited source(s) inspected` : "credits nothing";
   if (uncredited.length) {
     bad++;
-    console.log(`${page.padEnd(18)} UNCREDITED  its data or claims use ${uncredited.join(", ")} ` +
-      `and its source list does not name it`);
+    console.log(`${label} UNCREDITED  its data or claims use ${uncredited.join(", ")} ` +
+      `and its source list does not name it; ${coverage}`);
   }
-  if (missing.length) {
+  if (test) {
+    readingListCredits += srcs.length;
+    if (statSync(test, {throwIfNoEntry: false})?.isFile()) {
+      console.log(`${label} reading list  ${srcs.length} credit(s) named by its entries; checked by ${test}; not inspected here`);
+    } else {
+      bad++;
+      console.log(`${label} UNCHECKED  missing reading list test ${test}`);
+    }
+    continue;
+  }
+
+  credited += srcs.length;
+  checked += inspected;
+  const withoutSets = noPrints.length ? `; no fingerprint set: ${noPrints.join(", ")}` : "";
+  if (srcs.length && !inspected) {
     bad++;
-    console.log(`${page.padEnd(18)} SUSPECT  claims ${missing.join(", ")} and carries no ` +
-      `trace of it in its own data or claims`);
+    const reason = canInspect ? "no credited source has a fingerprint set" : "no shipped data or claims";
+    console.log(`${label} UNCHECKED  ${coverage}; ${reason}`);
+  } else if (missing.length) {
+    bad++;
+    console.log(`${label} SUSPECT  claims ${missing.join(", ")} and carries no ` +
+      `trace of it in its own data or claims; ${coverage}`);
   } else if (!uncredited.length) {
-    console.log(`${page.padEnd(18)} ok    ${srcs.length} source(s) leave fingerprints here`);
+    console.log(srcs.length
+      ? `${label} ok  ${coverage}, each leaves a trace${withoutSets}`
+      : `${label} ok  ${coverage}`);
   }
 }
-console.log(`\n${checked} page-source pair(s) checked, ${skipped} page(s) had no shipped data`);
-console.log(bad ? `${bad} finding(s): a credited source that left no trace (the page stopped using\n` +
-                  `it, or never did), or a documentary input used and not credited.`
-                : `every credited source leaves a trace on the page that credits it`);
+if (!names.length && !credited && !readingListCredits) {
+  bad++;
+  console.log("UNCHECKED  no page credits a source");
+}
+console.log(`\n${checked} of ${credited} credited page-source pair(s) inspected; ` +
+  `${readingListCredits} reading-list credit(s); ${noSet.size} source(s) with no fingerprint set; ${bad} finding(s)`);
 process.exit(bad ? 1 : 0);
