@@ -70,7 +70,7 @@
   "atlas": {
    "screens": 7.5,
    "words_shown": 890,
-   "words_total": 5976,
+   "words_total": 5962,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -198,8 +198,8 @@
   },
   "programs": {
    "screens": 12.5,
-   "words_shown": 1330,
-   "words_total": 4503,
+   "words_shown": 1366,
+   "words_total": 4528,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -592,6 +592,20 @@
    "from": 12.2,
    "to": 12.5,
    "decision": "2026-12-03"
+  },
+  {
+   "page": "programs",
+   "measure": "words_shown",
+   "from": 1330,
+   "to": 1366,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "programs",
+   "measure": "words_total",
+   "from": 4503,
+   "to": 4528,
+   "decision": "2026-12-04"
   }
  ]
 }
