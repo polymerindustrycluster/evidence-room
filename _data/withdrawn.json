@@ -1,6 +1,8 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["sources"], "pattern": "Not in this repository, and not derivable from anything on this page", "correction": "2026-12-04 County codes and the former footprint"},
+    {"pages": ["chain", "churn", "cluster-health", "federal-money", "laborshed", "location-quotient", "sources", "wages"], "pattern": "PIC-12 is the Polymer Industry Cluster[’']s twelve Northeast Ohio counties", "correction": "2026-12-04 County codes and the former footprint"},
     {"pages": ["atlas", "programs", "sources"], "pattern": "Quarantine mirror year 2020, which repeats 2019|The mirror year/collection mismatch and missing collection limit continuity", "correction": "2026-12-04 IPEDS mirror years and state appendix"},
     {"pages": ["sources"], "pattern": "580 article claims|587 across all 30 site pages", "correction": "2026-12-04 IPEDS mirror years and state appendix"},
     {"pages": ["programs"], "pattern": "completions have fallen in four of the five years that can be compared with the year before them", "correction": "2026-12-04 IPEDS mirror years and state appendix"},
