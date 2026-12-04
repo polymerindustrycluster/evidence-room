@@ -124,13 +124,16 @@ const CASES = [
    defect: "the page and claim print a figure absent from the passing assertion",
    inject: s => s.replace("ships <em>$16.4", "ships <em>$96.4")},
   {gate: "nouns", page: "sources", file: "sources/claims.json",
+   prepare: ["tools/pagetext.mjs", "sources"],
    command: "python3", args: ["_data/build/verify_nouns.py", "sources"],
    expect: /no claims.json/, defect: "the Sources census expects a missing file", inject: () => null},
   {gate: "nouns", page: "freight", file: "freight/claims.json",
+   prepare: ["tools/pagetext.mjs", "freight"],
    command: "python3", args: ["_data/build/verify_nouns.py", "freight"],
    expect: /unbound numeral '\$16\.4 billion'/, defect: "a claim lacks its assertion",
    inject: s => s.replace('"assert":', '"removed":')},
   {gate: "nouns", page: "freight", command: "python3", args: ["_data/build/verify_nouns.py", "freight"],
+   prepare: ["tools/pagetext.mjs", "freight"], keepCleanDump: true,
    expect: /rendered text is stale/, defect: "bundle changed since the dump", inject: s => s + " "},
   {gate: "nouns", page: "unanswered", prepare: ["tools/pagetext.mjs", "unanswered"],
    command: "python3", args: ["_data/build/verify_nouns.py", "unanswered"],
@@ -1188,7 +1191,7 @@ for (const c of selected) {
         if (edit === paired.toString("utf8")) throw new Error("paired injection changed nothing");
         writeFileSync(c.pairedFile, edit);
       }
-      prepare(c);
+      if (!c.keepCleanDump) prepare(c);
       after = run(c);
     } finally {
       if (paired) writeFileSync(c.pairedFile, paired);
