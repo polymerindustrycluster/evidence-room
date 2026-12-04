@@ -1234,12 +1234,9 @@ addEventListener("resize", () => {
 /* This page is national throughout — no county footprint applies. */
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
-const meta = {
-  ...D.meta,
-  as_of: [D.meta.as_of || D.meta.fetched, coverage.meta.fetched].sort().at(-1),
-  limitations: coverage.meta.limitations,
-};
-const meth = await PV.methodology({page: "cost-scissors", meta});
+D.meta.as_of = [D.meta.as_of || D.meta.fetched, coverage.meta.fetched].sort().at(-1);
+D.meta.limitations = coverage.meta.limitations;
+const meth = await PV.methodology({page: "cost-scissors", meta: D.meta});
 const years = Object.keys(coverage.series.N3035OH4);
 const volume = n => (n / 1000).toFixed(3);
 const share = n => n.toFixed(1) + "%";
