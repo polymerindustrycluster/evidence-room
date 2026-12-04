@@ -662,7 +662,7 @@
    "docs": null,
    "filters": {
     "footprint": "The company-register 14-county boundary: 39007 Ashtabula, 39029 Columbiana, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39157 Tuscarawas, 39169 Wayne. This is PIC-12+2: PIC-12 plus Columbiana and Tuscarawas. NEO-14, the vault’s fourteen-county set in footprints.py, is a different list.",
-    "note": "NOT public and NOT reproducible by a reader. Company self-descriptions are quoted as written and are never rewritten: a company that writes ‘injection moulding’ said that. Any public release of these records is gated on member consent (Linear POL-1011).",
+    "note": "Held by PIC; not published in this repository. NOT public and NOT reproducible by a reader. Company self-descriptions are quoted as written and are never rewritten: a company that writes ‘injection moulding’ said that. Any public release of these records is gated on member consent (Linear POL-1011).",
     "rebuild": "The scoped offline repair reads the held SQLite extract and the previously published company fields. It is not a full catalogue rebuild or verification of current company capabilities."
    },
    "script": "_data/build/repair_chain.py",

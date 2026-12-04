@@ -23,7 +23,7 @@ The source note called the wage comparison complete. It uses 23 of 24 possible c
 
 The shared method statement attributed its descriptions of people and organisations to public records alone. The company descriptions on the Chain page come from the cluster’s own company records. The statement also directed readers above it to report an error. The email and issue links appear below it.
 
-The replacement statement says that descriptions of organisations and people draw on public records and records the cluster holds. Each page’s source list identifies its records.
+The replacement statement says that descriptions of organisations and people draw on public records and records the cluster holds. Each page’s source list identifies its records, and the vault entry identifies its company records as held by the cluster.
 
 Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, corrections, cost-scissors, defense-awards, federal-money, forty-billion, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
 

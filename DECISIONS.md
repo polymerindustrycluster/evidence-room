@@ -446,3 +446,9 @@ The folded method statement and separate portal credits set the final measured c
 | unanswered | words_total | — | 2276 |
 | value-per-worker | words_total | 1418 | 1411 |
 | wages | words_total | 4552 | 4546 |
+
+Naming the holder of the company records brings Chain to 3,832 total words.
+
+| Page | Measure | Previous ceiling | Measured ceiling |
+|---|---|---:|---:|
+| chain | words_total | 3831 | 3832 |

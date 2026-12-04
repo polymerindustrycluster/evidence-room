@@ -79,7 +79,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3824,
+   "words_total": 3832,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -422,7 +422,7 @@
    "page": "chain",
    "measure": "words_total",
    "from": 3831,
-   "to": 3824,
+   "to": 3832,
    "decision": "2026-12-03"
   },
   {
