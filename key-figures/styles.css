@@ -20,6 +20,8 @@ body { background: var(--bg); color: var(--text); }
 .numbers-foot { margin-top: 20px; border-top: 1px solid var(--line); padding: 10px 0 16px; }
 .numbers-foot p { max-width: var(--measure); color: var(--muted); font-size: var(--fs-4); }
 .numbers-foot a { color: var(--teal); }
+/* The shared rule centres the note; this footer has no left-rail override, so pin it to the byline's edge. */
+.numbers-foot #footcorr.foot-note { margin: 0 0 24px; }
 @media (max-width: 760px) {
   .numbers-table, .numbers-table tbody, .numbers-group { display: block; }
   .numbers-table thead { position: absolute; clip-path: inset(50%); }
