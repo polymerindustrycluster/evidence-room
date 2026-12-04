@@ -107,6 +107,56 @@
       },
       "falsified_if": "The cluster footprint changes, either county file lacks a plastics and rubber total, or either includes a finer industry.",
       "assert": "D['meta']['cluster_county_count']==18 and all(y['county_rows']['naics_326']>0 and y['county_rows']['finer']==0 for y in D['years'].values())"
+    },
+    {
+      "id": "ohio-capital-spending",
+      "source": "Ohio, NAICS 326, 2017 and 2022, Economic Census manufacturing summary statistics (EC1731BASIC and EC2231BASIC)",
+      "scope": {
+        "industry": "NAICS 326",
+        "place": "Ohio",
+        "period": "2017 and 2022",
+        "source": "Economic Census manufacturing summary statistics (EC1731BASIC and EC2231BASIC)",
+        "unchipped": "The chart names the place, industry, years and source."
+      },
+      "text": "In 2022 Ohio spent $10,182 per employee on capital, against $12,818 at US spending rates for Ohio’s mix of employees across 16 six-digit industries. In 2017 the rates were $11,913 and $11,462. Ohio was 3.9% above the six-digit benchmark and 4.1% below the four-digit benchmark in 2017. In 2022 it was 20.80% below its six-digit hourly benchmark and 33.29% below its four-digit hourly benchmark. Census withheld spending for 5 Ohio industries in 2017 and 8 in 2022 and imputed 20% to under 30% of Ohio employment in both years.",
+      "falsified_if": "Either year’s per-employee figures, the 2017 gaps or 2022 hourly gaps change at the precision shown, or the industry count, withheld spending counts or Ohio employment imputation range change.",
+      "assert": "sorted(D['capital_spending'])==['2017','2022'] and [[round(y['6']['EMP'][k]) for k in ['ohio','us_at_ohio_mix']] for y in D['capital_spending'].values()]==[[11913,11462],[10182,12818]] and [tofixed(D['capital_spending']['2017'][k]['EMP']['gap_pct'],1) for k in ['6','4']]==['3.9','-4.1'] and [tofixed(D['capital_spending']['2022'][k]['HOURS']['gap_pct'],2) for k in ['6','4']]==['-20.80','-33.29'] and [y['ohio_withheld_six_digit'] for y in D['capital_spending'].values()]==[5,8] and all(y['six_digit_industries']==16 and y['ohio_employment_imputation']=={'low_pct':20,'high_pct_exclusive':30} for y in D['capital_spending'].values())",
+      "counts": [
+        {
+          "figure": "$10,182",
+          "noun": [
+            "per employee",
+            "Ohio spending"
+          ]
+        },
+        {
+          "figure": "$12,818",
+          "noun": [
+            "per employee",
+            "US at Ohio’s mix"
+          ]
+        },
+        {
+          "figure": "$11,913",
+          "noun": "Ohio spending"
+        },
+        {
+          "figure": "$11,462",
+          "noun": "US at Ohio’s mix"
+        },
+        {
+          "figure": "16 six-digit",
+          "noun": "industries"
+        },
+        {
+          "figure": "3.9%",
+          "noun": "six-digit benchmark"
+        },
+        {
+          "figure": "4.1%",
+          "noun": "four-digit benchmark"
+        }
+      ]
     }
   ]
 }

@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-04 — County codes and the former footprint, *chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages*
+
+The geography row said the repository supplied none of the county codes readers might need. It now asks readers to choose their counties and look up any missing codes. The PIC-12 definition gave the twelve counties as the current footprint. It now gives the date that footprint ended, 3 November 2026.
+
 ## 2026-12-04 — IPEDS mirror years and state appendix, *atlas, programs, sources*
 
 The Programs charts and tables skipped 2020. The national series gave 763 for 2021 and 673 for 2022. At Akron those years showed 87 and 32. The mirror filed 2020 and 2021 a year late and skipped 2022. The earlier fix dropped the duplicate but kept the late labels.

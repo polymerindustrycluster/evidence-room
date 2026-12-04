@@ -43,13 +43,13 @@
  },
  "ceilings": {
   "value-per-worker": {
-   "screens": 10,
-   "words_shown": 900,
-   "standfirst_words": 50,
-   "type_sizes": 5,
+   "screens": 5.5,
+   "words_shown": 703,
+   "standfirst_words": 32,
+   "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true,
-   "words_total": 1411
+   "words_total": 1662
   },
   "key-figures": {
    "words_shown": 878
@@ -79,7 +79,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3832,
+   "words_total": 3841,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -88,7 +88,7 @@
   "churn": {
    "screens": 10.5,
    "words_shown": 942,
-   "words_total": 5156,
+   "words_total": 5165,
    "standfirst_words": 23,
    "type_sizes": 5,
    "text_colours": 4,
@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8295,
+   "words_total": 8304,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10.5,
    "words_shown": 900,
-   "words_total": 7787,
+   "words_total": 7796,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -154,7 +154,7 @@
   "laborshed": {
    "screens": 10.9,
    "words_shown": 900,
-   "words_total": 3427,
+   "words_total": 3436,
    "standfirst_words": 42,
    "type_sizes": 5,
    "text_colours": 4,
@@ -163,7 +163,7 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3644,
+   "words_total": 3653,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -252,7 +252,7 @@
   "wages": {
    "screens": 11,
    "words_shown": 985,
-   "words_total": 4546,
+   "words_total": 4555,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
@@ -605,6 +605,62 @@
    "measure": "words_total",
    "from": 4503,
    "to": 4525,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "chain",
+   "measure": "words_total",
+   "from": 3832,
+   "to": 3841,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "churn",
+   "measure": "words_total",
+   "from": 5156,
+   "to": 5165,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "words_total",
+   "from": 8295,
+   "to": 8304,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "federal-money",
+   "measure": "words_total",
+   "from": 7787,
+   "to": 7796,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "laborshed",
+   "measure": "words_total",
+   "from": 3427,
+   "to": 3436,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "location-quotient",
+   "measure": "words_total",
+   "from": 3644,
+   "to": 3653,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "wages",
+   "measure": "words_total",
+   "from": 4546,
+   "to": 4555,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "value-per-worker",
+   "measure": "words_total",
+   "from": 1411,
+   "to": 1662,
    "decision": "2026-12-04"
   },
   {

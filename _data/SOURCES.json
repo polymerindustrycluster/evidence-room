@@ -30,7 +30,7 @@
     "2017 archive": "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector31/EC1731BASIC.zip",
     "industries": "NAICS 326, 3261, 3262 and their sixteen six-digit descendants",
     "geography": "US and states, including Ohio (39); county rows (GEOTYPE 03) counted to check they stop at three digits",
-    "measures": "VALADD, EMP and HOURS and their disclosure flags"
+    "measures": "VALADD, EMP and HOURS and their disclosure flags. CEXTOT (total capital expenditures) and its disclosure flag."
    },
    "script": "_data/build/fetch_value_added.py",
    "key_required": false,

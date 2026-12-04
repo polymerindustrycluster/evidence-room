@@ -596,5 +596,75 @@
         "finer": 0
       }
     }
+  },
+  "capital_spending": {
+    "2017": {
+      "ohio_spending_dollars": 769154000,
+      "ohio_employees": 64563,
+      "ohio_withheld_six_digit": 5,
+      "six_digit_industries": 16,
+      "4": {
+        "EMP": {
+          "ohio": 11913.232036925174,
+          "us_at_ohio_mix": 12424.061350197964,
+          "gap_pct": -4.1116129329532844
+        },
+        "HOURS": {
+          "ohio": 7.841069189442671,
+          "us_at_ohio_mix": 8.092153051177563,
+          "gap_pct": -3.1028066343648
+        }
+      },
+      "6": {
+        "EMP": {
+          "ohio": 11913.232036925174,
+          "us_at_ohio_mix": 11461.661635901213,
+          "gap_pct": 3.9398336416555257
+        },
+        "HOURS": {
+          "ohio": 7.841069189442671,
+          "us_at_ohio_mix": 7.604516840042007,
+          "gap_pct": 3.110682169248221
+        }
+      },
+      "ohio_employment_imputation": {
+        "low_pct": 20,
+        "high_pct_exclusive": 30
+      }
+    },
+    "2022": {
+      "ohio_spending_dollars": 692966000,
+      "ohio_employees": 68057,
+      "ohio_withheld_six_digit": 8,
+      "six_digit_industries": 16,
+      "4": {
+        "EMP": {
+          "ohio": 10182.141440263309,
+          "us_at_ohio_mix": 15648.56914327411,
+          "gap_pct": -34.932444321021634
+        },
+        "HOURS": {
+          "ohio": 6.692672467911263,
+          "us_at_ohio_mix": 10.032956904575537,
+          "gap_pct": -33.293120546953965
+        }
+      },
+      "6": {
+        "EMP": {
+          "ohio": 10182.141440263309,
+          "us_at_ohio_mix": 12817.65737579994,
+          "gap_pct": -20.561603873985202
+        },
+        "HOURS": {
+          "ohio": 6.692672467911263,
+          "us_at_ohio_mix": 8.450741692271675,
+          "gap_pct": -20.80372691982992
+        }
+      },
+      "ohio_employment_imputation": {
+        "low_pct": 20,
+        "high_pct_exclusive": 30
+      }
+    }
   }
 }

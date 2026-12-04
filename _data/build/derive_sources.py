@@ -1318,7 +1318,7 @@ def build():
          f"{len(footprint['counties']) - 3} more",
          "yours": "your own county FIPS codes",
          "where": "regional comparisons", "supply": True,
-         "note": "Not in this repository, and not derivable from anything on this page. "
+         "note": "Choose your counties and look up any county FIPS codes the repository does not supply. "
                  "Census publishes a national county gazetteer; LEHD ships a geography "
                  "crosswalk beside the LODES files."},
         {"what": "The industry code set",

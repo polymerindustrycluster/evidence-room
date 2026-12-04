@@ -2,7 +2,8 @@
 
 WHAT IT ADDS. Ohio's four- and six-digit mix-adjusted value-added gaps and the
 state ranks, with source receipts and the 2022 Ohio residual check. Also the
-cluster's county count and each year's count of county rows for NAICS 326.
+cluster's county count, each year's count of county rows for NAICS 326, and
+Ohio's capital spending against US rates at Ohio's industry mix.
 
 WHAT ONE ROW IS. One year, industry depth and labour denominator for the Ohio
 comparison, or one state in that year's top-ten cohort.
@@ -11,19 +12,21 @@ TRAPS. Use published NAICS 326 value added and industry labour weights.
 Six-digit rank bounds use only published hours and the NAICS 326 hours total.
 """
 import argparse
+import csv
 from fractions import Fraction
+import io
 import json
 from pathlib import Path
 import sys
 
 if sys.flags.isolated:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fetch_value_added import CODES, PINS, extract, print_yield, write_json
+from fetch_value_added import CODES, PINS, extract, print_yield, read_archive, write_json
 from footprints import PIC18
 
 OUT = Path(__file__).resolve().parents[2] / "value-per-worker/data/value-added.json"
 WEIGHTS = ("EMP", "HOURS")
-UNITS = {"VALADD": 1000, "EMP": 1, "HOURS": 1000}
+UNITS = {"VALADD": 1000, "CEXTOT": 1000, "EMP": 1, "HOURS": 1000}
 PAIR = ("326191", "326199")
 OHIO = "39"
 US = "00"
@@ -66,16 +69,16 @@ def value(rows, state, code, field):
     return int(rows[state, code][field]) * UNITS[field]
 
 
-def measures(rows, state, codes, field):
+def measures(rows, state, codes, field, *, numerator="VALADD"):
     weights = {code: value(rows, state, code, field) for code in codes}
     total = sum(weights.values())
     published = value(rows, state, "326", field)
     if total != published:
         raise ValueError(f"{state} {len(codes[0])}-digit {field} weights: {total} vs published {published}")
-    dollars = value(rows, state, "326", "VALADD")
+    dollars = value(rows, state, "326", numerator)
     own = Fraction(dollars, published)
     benchmark = sum(Fraction(weights[code], total) *
-                    Fraction(value(rows, US, code, "VALADD"), value(rows, US, code, field))
+                    Fraction(value(rows, US, code, numerator), value(rows, US, code, field))
                     for code in codes)
     return own, benchmark, own / benchmark - 1
 
@@ -262,18 +265,69 @@ def derive_year(year, rows, receipt):
                            "ohio_above_us": above_us, "ohio_value_added_published": len(released)}}
 
 
+CAPITAL_EXPECTED = {
+    2017: (769_154_000, 64_563, 5, (11_913, 12_424, -4.11), (11_913, 11_462, 3.94)),
+    2022: (692_966_000, 68_057, 8, (10_182, 15_649, -34.93), (10_182, 12_818, -20.56)),
+}
+
+
+def ohio_employment_imputation(year, raw_dir):
+    # The existing projection keeps disclosure flags. Read the separate imputation flag here.
+    raw, _ = read_archive(year, raw_dir)
+    reader = csv.DictReader(io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8-sig", newline=""),
+                            delimiter="|")
+    flags = [r["EMP_IMP_F"] for r in reader
+             if r.get("GEOTYPE", r.get("#GEOTYPE")) == "02" and r["GEOCOMP"] == "00"
+             and r["ST"] == OHIO and r[f"NAICS{year}"] == "326"]
+    if flags != ["2"]:
+        raise ValueError(f"{year} expected Ohio employment imputation flag 2, got {flags}")
+    return {"low_pct": 20, "high_pct_exclusive": 30}
+
+
+def capital_spending(year, rows):
+    spending = value(rows, OHIO, "326", "CEXTOT")
+    employees = value(rows, OHIO, "326", "EMP")
+    for field in ("CEXTOT", "EMP"):
+        value(rows, US, "326", field)
+    withheld = sum(rows[OHIO, code]["CEXTOT_F"] == "D" for code in CODES if len(code) == 6)
+    result = {"ohio_spending_dollars": spending, "ohio_employees": employees,
+              "ohio_withheld_six_digit": withheld, "six_digit_industries": sum(len(c) == 6 for c in CODES)}
+    displayed = [spending, employees, withheld]
+    for depth in (4, 6):
+        codes = sorted(c for c in CODES if len(c) == depth)
+        rates = {}
+        for field in WEIGHTS:
+            own, us, gap = measures(rows, OHIO, codes, field, numerator="CEXTOT")
+            if year == 2022 and depth == 6 and field == "HOURS" and gap > Fraction(-5, 100):
+                raise ValueError("2022 six-digit hourly capital spending gap is less than 5% below the benchmark")
+            rates[field] = {"ohio": float(own), "us_at_ohio_mix": float(us), "gap_pct": float(gap * 100)}
+            print(f"{year} {depth}-digit capital spending {field}: Ohio ${float(own):,.2f}, "
+                  f"US at Ohio's mix ${float(us):,.2f}, gap {float(gap * 100):+.2f}%")
+            if field == "EMP":
+                displayed.append((round(own), round(us), round(float(gap * 100), 2)))
+        result[str(depth)] = rates
+    if tuple(displayed) != CAPITAL_EXPECTED[year]:
+        raise ValueError(f"{year} capital spending spec figures differ: expected {CAPITAL_EXPECTED[year]}, got {displayed}")
+    print(f"{year} Ohio total ${spending:,} / {employees:,} employees; "
+          f"{withheld} withheld six-digit spending cells")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=Path, required=True, help="Atlas raw store root (contains econ-census/)")
     parser.add_argument("--check", action="store_true", help="Compare the rebuild with the committed JSON")
     args = parser.parse_args()
     years = {}
+    capital = {}
     for year in PINS:
         try:
             rows, receipt = extract(year, args.raw_dir)
             print_yield(receipt)
             county_rows = receipt.pop("county_rows")
             years[str(year)] = derive_year(year, rows, receipt) | {"county_rows": county_rows}
+            capital[str(year)] = capital_spending(year, rows) | {
+                "ohio_employment_imputation": ohio_employment_imputation(year, args.raw_dir)}
         except (OSError, ValueError, KeyError, ZeroDivisionError) as error:
             raise SystemExit(f"{year}: {error}") from error
     result = {"meta": {"source": "U.S. Census Bureau Economic Census",
@@ -288,7 +342,7 @@ def main():
                                        "value added and hours from each US industry. Only for that benchmark in 2022, "
                                        "326191 and 326199 are pooled because Ohio's value added is withheld for both. "
                                        "Their combined Ohio value added comes from the published 326 total less released cells."},
-              "years": years}
+              "years": years, "capital_spending": capital}
     if args.check:
         if result != json.loads(OUT.read_text(encoding="utf-8")):
             raise SystemExit(f"{OUT} differs from the Census rebuild")
