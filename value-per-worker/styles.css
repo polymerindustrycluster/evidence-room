@@ -18,3 +18,8 @@
 .foot-more{font-size:var(--fs-3);font-weight:700;color:var(--teal)}
 .foot-note{font-size:var(--fs-4);color:var(--muted)}
 .foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
+.capex-table { border-collapse: collapse; width: 100%; max-width: var(--measure); font-size: var(--fs-4); }
+.capex-table caption { text-align: left; padding-bottom: 4px; font-weight: bold; }
+.capex-table th, .capex-table td { padding: 4px 0 4px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.capex-table th[scope=row] { padding-left: 0; text-align: left; }
+.capex-table td { font-variant-numeric: tabular-nums; }

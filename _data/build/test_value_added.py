@@ -18,7 +18,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 HERE = Path(__file__).resolve().parent
 if sys.flags.isolated:
     sys.path.insert(0, str(HERE))
-from derive_value_added import OUT, WEIGHTS, available, check_hourly_rank, derive_year, measures
+from derive_value_added import OUT, WEIGHTS, available, capital_spending, check_hourly_rank, derive_year, measures
 from fetch_value_added import (CODES, COUNTY_ROWS, FILE_COUNTS, PINS, check_coverage, check_county_rows,
                                extract, read_archive)
 
@@ -129,6 +129,25 @@ class ValueAddedTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "six-digit hourly bounds differ") as failure:
                 derive_year(2017, changed, {})
         print(f"2017 mutation rejected after filling Texas 326211 HOURS with zero: {str(failure.exception).split(':')[0]}")
+
+    def test_capital_spending_rejects_mutations(self):
+        rows = self.rows[2022]
+        for key, flag, message in (
+            (("39", "326"), "CEXTOT_F", "39 NAICS 326 CEXTOT unavailable"),
+            (("00", "326199"), "CEXTOT_F", "00 NAICS 326199 CEXTOT unavailable"),
+            (("00", "326199"), "EMP_F", "00 NAICS 326199 EMP unavailable"),
+            (("39", "326199"), "EMP_F", "39 NAICS 326199 EMP unavailable"),
+        ):
+            with self.subTest(key=key, flag=flag), redirect_stdout(io.StringIO()):
+                changed = rows | {key: {**rows[key], flag: "D"}}
+                with self.assertRaisesRegex(ValueError, message):
+                    capital_spending(2022, changed)
+        key = ("39", "326")
+        changed = rows | {key: {**rows[key], "CEXTOT": "900000"}}
+        with redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, "six-digit hourly capital spending gap"):
+                capital_spending(2022, changed)
+        print("PASS: withheld required cells and a spending increase past the hourly stop are rejected")
 
     def test_changed_zip_rejected_by_hash_and_figure_check(self):
         with TemporaryDirectory(dir=HERE.parents[1]) as tmp:

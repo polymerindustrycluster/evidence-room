@@ -701,7 +701,7 @@
     ],
     [
      "measures",
-     "VALADD, EMP and HOURS and their disclosure flags"
+     "VALADD, EMP and HOURS and their disclosure flags. CEXTOT (total capital expenditures) and its disclosure flag."
     ]
    ],
    "pages": [
@@ -3978,12 +3978,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 582,
+  "n_claims": 583,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 560,
+  "n_auto": 561,
   "n_hub_claims": 7,
-  "n_site_claims": 589,
+  "n_site_claims": 590,
   "n_site_pages": 30
  },
  "vintage": {
