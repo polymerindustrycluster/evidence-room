@@ -343,7 +343,7 @@
     },
     {
       "id": "cs-gas-coverage-latest",
-      "text": "In 2025, the U.S. Energy Information Administration (EIA) price covered 1.0% of Ohio’s industrial gas deliveries and 13.0% of U.S. industrial gas deliveries.",
+      "text": "In 2025, prices from the U.S. Energy Information Administration (EIA) covered 1.0% of Ohio’s industrial gas deliveries and 13.0% of U.S. industrial gas deliveries.",
       "source": "EIA annual series N3035OH4 and N3035US4, cost-scissors/data/gas-coverage.json",
       "assert": "(lambda S: sorted(S['N3035OH4']) == sorted(S['N3035US4']) == ['2024', '2025'] and S['N3035OH4']['2025'] == 1.0 and S['N3035US4']['2025'] == 13.0)(D['coverage']['series'])",
       "falsified_if": "The latest annual year changes or either published 2025 share changes.",
