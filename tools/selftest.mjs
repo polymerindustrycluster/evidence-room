@@ -87,12 +87,12 @@ const CASES = [
      registry.by_artifact["forty-billion"] = registry.by_artifact["forty-billion"].filter(key => key !== "ohio_polymers");
      return JSON.stringify(registry);
    }},
-  {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],
-   expect: /^value-per-worker\s+UNCHECKED\b/m, defect: "the Census source has no fingerprint set",
+  {gate: "provenance", page: "value-per-worker", args: ["churn", "value-per-worker", "wages"],
+   expect: /^churn +ok  1 of 1[^\n]*\n[\s\S]*^value-per-worker +UNCHECKED\b/m, defect: "the Census source has no fingerprint set",
    file: "tools/provenance.mjs",
    inject: s => s.replace(/^  economic_census_manufacturing: \[.*\],\n/m, "")},
   {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],
-   expect: /SUSPECT.*economic_census_manufacturing/, defect: "the Census set points to an absent table",
+   expect: /^value-per-worker +SUSPECT\b[^\n]*economic_census_manufacturing/m, defect: "the Census set points to an absent table",
    file: "tools/provenance.mjs",
    inject: s => s.replace(/^(  economic_census_manufacturing: )\[.*\],$/m, '$1["absent-census-table"],')},
   {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],

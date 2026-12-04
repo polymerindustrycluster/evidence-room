@@ -16,8 +16,8 @@ in our methods policy, not a courtesy.
    `_shared/picviz.js` — an unclassified key fails the build, on purpose.
 3. **Sources go in the registry**, `_data/SOURCES.json`, with exact filter values and the
    fetch script. Never in prose alone.
-4. **Run the gate suite** before a PR (see README). The Pages deploy runs checks again and a
-   failure blocks the deploy.
+4. **Run the gate suite** before a PR (see README). Pages deploys only a tree that has passed
+   verification.
 5. **No member, applicant, or personal data.** This repository is public and its history is
    permanent. If a contribution needs data that cannot be public, the contribution is a
    fetch script, not a dataset.

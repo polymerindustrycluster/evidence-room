@@ -25,7 +25,7 @@
  * 2026-12-04: Each page with credits must have at least one inspected pair. The
  * Questions page is a reading list. Its own test checks the sources its entries name.
  */
-import {readFileSync, readdirSync, existsSync} from "fs";
+import {readFileSync, readdirSync, existsSync, statSync} from "fs";
 
 const REG = JSON.parse(readFileSync("_data/SOURCES.json", "utf8"));
 
@@ -95,7 +95,7 @@ const NO_REGISTRY_ROW = new Set(["corrections", "key-figures"]);
 // Entries name sources even where no lookup ran.
 const READING_LISTS = {unanswered: "_data/build/test_unanswered.py"};
 
-const names = process.argv.slice(2);
+const names = [...new Set(process.argv.slice(2))];
 const byArtifact = REG.by_artifact || {};
 const pages = names.length ? names : Object.keys(byArtifact);
 
@@ -112,12 +112,12 @@ for (const page of pages.sort()) {
     }
     continue;
   }
-  const srcs = byArtifact[page];
-  let hay = "";
+  const srcs = [...new Set(byArtifact[page])];
+  const test = Object.hasOwn(READING_LISTS, page) ? READING_LISTS[page] : null;
   const dir = `${page}/data`;
-  if (existsSync(dir))
-    for (const f of readdirSync(dir).filter(f => f.endsWith(".json")))
-      hay += readFileSync(`${dir}/${f}`, "utf8");
+  const dataFiles = existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith(".json")) : [];
+  let data = "", claims = "", hasClaims = false;
+  for (const f of dataFiles) data += readFileSync(`${dir}/${f}`, "utf8");
   /* Reader-facing furniture in claims.json (W4, October 2026: kicker, quote, glossary, plant
      notes, scope chips) says what the page means, not which data it read. A glossary entry
      for "NAICS 326" on a price page is not a trace of the employment census, so it must not
@@ -126,24 +126,38 @@ for (const page of pages.sort()) {
     const spec = JSON.parse(readFileSync(`${page}/claims.json`, "utf8"));
     for (const k of ["kicker", "quote", "glossary", "plant"]) delete spec[k];
     for (const c of spec.claims || []) delete c.scope;
-    hay += JSON.stringify(spec);
+    hasClaims = Boolean(spec.claims?.length);
+    claims = JSON.stringify(spec);
   }
-  hay = hay.toLowerCase();
+  const hay = (data + claims).toLowerCase();
+  const evidence = hasClaims ? hay : data.toLowerCase();
+  const canInspect = dataFiles.length > 0 || hasClaims;
 
   /* The sources page is the registry rendered: its data describes every input, so it
      carries every mark and credits none. It is the one page the reverse check skips. */
   const uncredited = !hay || page === "sources" ? [] : Object.entries(USES)
     .filter(([s, res]) => !srcs.includes(s) && res.some(re => re.test(hay)))
     .map(([s, res]) => `${s} (${hay.match(res.find(re => re.test(hay)))[0]})`);
+  let inspected = 0;
+  const missing = [], noPrints = [];
+  for (const s of test ? [] : srcs) {
+    if (!Object.hasOwn(PRINTS, s)) {
+      noSet.add(s);
+      noPrints.push(s);
+    } else if (canInspect) {
+      inspected++;
+      if (!PRINTS[s].some(p => evidence.includes(p))) missing.push(s);
+    }
+  }
+  const coverage = srcs.length ? `${inspected} of ${srcs.length} credited source(s) inspected` : "credits nothing";
   if (uncredited.length) {
     bad++;
     console.log(`${label} UNCREDITED  its data or claims use ${uncredited.join(", ")} ` +
-      `and its source list does not name it`);
+      `and its source list does not name it; ${coverage}`);
   }
-  if (Object.hasOwn(READING_LISTS, page)) {
-    const test = READING_LISTS[page];
+  if (test) {
     readingListCredits += srcs.length;
-    if (existsSync(test)) {
+    if (statSync(test, {throwIfNoEntry: false})?.isFile()) {
       console.log(`${label} reading list  ${srcs.length} credit(s) named by its entries; checked by ${test}; not inspected here`);
     } else {
       bad++;
@@ -153,31 +167,20 @@ for (const page of pages.sort()) {
   }
 
   credited += srcs.length;
-  let inspected = 0;
-  const missing = [], noPrints = [];
-  for (const s of srcs) {
-    if (!Object.hasOwn(PRINTS, s)) {
-      noSet.add(s);
-      noPrints.push(s);
-    } else if (hay) {
-      inspected++;
-      if (!PRINTS[s].some(p => hay.includes(p))) missing.push(s);
-    }
-  }
   checked += inspected;
   const withoutSets = noPrints.length ? `; no fingerprint set: ${noPrints.join(", ")}` : "";
   if (srcs.length && !inspected) {
     bad++;
-    const reason = hay ? "no credited source has a fingerprint set" : "no shipped data or claims";
-    console.log(`${label} UNCHECKED  0 of ${srcs.length} credited source(s) inspected; ${reason}`);
+    const reason = canInspect ? "no credited source has a fingerprint set" : "no shipped data or claims";
+    console.log(`${label} UNCHECKED  ${coverage}; ${reason}`);
   } else if (missing.length) {
     bad++;
     console.log(`${label} SUSPECT  claims ${missing.join(", ")} and carries no ` +
-      `trace of it in its own data or claims`);
+      `trace of it in its own data or claims; ${coverage}`);
   } else if (!uncredited.length) {
     console.log(srcs.length
-      ? `${label} ok  ${inspected} of ${srcs.length} credited source(s) inspected, each leaves a trace${withoutSets}`
-      : `${label} ok  credits nothing`);
+      ? `${label} ok  ${coverage}, each leaves a trace${withoutSets}`
+      : `${label} ok  ${coverage}`);
   }
 }
 if (!names.length && !credited && !readingListCredits) {
