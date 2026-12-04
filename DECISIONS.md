@@ -456,3 +456,9 @@ Naming the holder of the company records brings Chain to 3,832 total words.
 ## 2026-12-04 — Give the Programs year correction room
 
 The Programs page explains which annual counts came from the mirror and which came from the federal file. It also states which per-program figures still lack 2022. The measured ceilings rise from 1,330 to 1,363 words shown and from 4,503 to 4,525 words total.
+
+## 2026-12-04 — Add capital spending to Value per Worker
+
+Use a section on Value per Worker, as the owner chose. Ohio spent less per employee than its US benchmark in 2022 at Ohio’s six-digit employment mix. The section gives both census years since the 2017 result points the other way at six digits. The owner is the first reader. Record non-use on 31 January 2027.
+
+The measured total-word ceiling rises from 1,411 to 1,662 to cover the section and its method. The other measured ceilings are 703 words shown, 32 standfirst words, 5.5 phone screens and four type sizes.
