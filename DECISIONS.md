@@ -363,6 +363,10 @@ Source rows declare one role per script in list order. Both source displays use 
 A fetch credit requires a network call in the script or a called helper. A local read or
 document check can share a source with a fetch and keeps its own credit.
 
+The check follows a helper’s default arguments. It does not follow a callback the caller
+passes in or test that a script labelled local or check makes no request. A follow-up is
+tracked.
+
 ## 2026-12-03 — State which records describe companies and people (John Swanson)
 
 John chose “Name the exception.” The method statement says that Chain uses the cluster’s own company records for its company descriptions. It says that the site describes the people it names from public records and that none was offered a right of reply. The words add to the folded methods text. The table gives the measured total-word ceilings for pages the statement put over budget.

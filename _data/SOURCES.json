@@ -437,7 +437,7 @@
    "filters": {
     "compiled": "Merged from eight internal and public record sets: operational status reports, funding and award files, verified deck facts, and primary-press dates from the quote bank. 487 raw rows reduced to 103 dated events.",
     "publicOnly": "Only events recorded as PUBLIC appear. Internal operational milestones, and the record of which dates slipped, are deliberately excluded; this is the public record, not the project’s whole history.",
-    "forward_are_hollow": "18 of the 103 are future milestones and are drawn hollow, so a plan never reads as a fact.",
+    "forward_are_hollow": "At the 13 August 2026 cutoff, 18 of the 103 milestones were scheduled. Hollow marks denote those plans.",
     "not_reproducible": "Hand-compiled from documents rather than fetched from an API. Every event carries its own date and organisation; there is no script that regenerates this file, and pretending otherwise would be the opposite of what this registry is for."
    },
    "script": null,

@@ -444,7 +444,7 @@
   },
   {
    "id": "src-swaps-complete",
-   "text": "The localisation section lists eight inputs to adapt for another region, and marks the two that cannot be supplied from here: their own counties' FIPS codes and their own industry's code set. The list is generated from the recipes' own values rather than typed.",
+   "text": "The localisation section lists eight inputs from the recipes. Choose your counties and industries, then look up any county FIPS or industry codes the repository does not supply.",
    "source": "derived in derive_sources.py from the footprint, register, worked cell, labour shed and deflator that the recipes above already publish",
    "assert": "(lambda S, F, W: len(S) == 8 and len([x for x in S if x['supply']]) == 2 and all(x['what'] and x['ours'] and x['yours'] and x['where'] and x['note'] for x in S) and any(F['label'] in x['ours'] for x in S) and any(','.join(W['register_naics']).replace(',', ', ') == x['ours'] for x in S))(D['swaps'], D['footprint'], D['wage'])",
    "actual": "[(x['what'], x['supply']) for x in D['swaps']]",

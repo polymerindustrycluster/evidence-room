@@ -13,7 +13,7 @@ page, the figure, and what you think it should be.
 
 ## 2026-12-03 — Timeline event count, *accountability, sources, timeline*
 
-The source note counted 104 public events. The timeline file holds 103, including the same 18 forward milestones.
+The source note counted 104 public events. The file holds 103 events. At the 13 August 2026 cutoff, 18 were scheduled. Hollow marks denote those plans.
 
 ## 2026-12-03 — Disclosed county wage groups, *accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages*
 
@@ -31,7 +31,11 @@ Script credits said that the local repair for the county business counts and com
 
 ## 2026-12-03 — Figures and instructions in the replication guide, *sources*
 
-The disclosed job counts differ by 9,497. The guide called all 15,759 chemical-manufacturing jobs outside its register, including 6,262 in its two selected chemical subcodes. The comparison uses disclosed rows. The 51 plotted concentration cells come from the county pay table. The 22.7 reading is the highest in that set. The 1.41% revision compares first and last values. One page lists two rebuild scripts in another checkout. Three portal entries lacked their licence fields. The funding schedule rounds its first tranche. The guide now identifies the two files and the step used in its concentration calculation, the classification section that shows duplicate jobs, the geographic fields in the labour-shed files, the examples that use counties and years, the state files needed, and the inputs a reader can substitute. It distinguishes contract purchase codes from recipient industries and research grants. A reviewer found the bad aggregation filter while its check passed. The program-code error occurred on an unpublished page. The byline dates the newest input. The register includes documentary sources, and its access rule recognises API hostnames as well as paths.
+The disclosed job counts differ by 9,497. The guide called all 15,759 chemical-manufacturing jobs outside its register, including 6,262 in its two selected chemical subcodes. The comparison uses disclosed rows. The 51 plotted concentration cells come from the county pay table. The 22.7 reading is the highest in that set. The 1.41% revision compares first and last values. One page lists two rebuild scripts in another checkout. The funding schedule rounds its first tranche. The guide now identifies the two files, shared industry codes and step used in its concentration calculation, the geographic fields in the origin–destination files, the examples that use counties and years, and the state files needed. The award lookup now says the preceding recipes combine records, and the swap note directs readers to the classification section below, which shows duplicate jobs. Readers choose their counties and industries and look up any codes the repository does not supply. It distinguishes contract purchase codes from recipient industries and research grants. A reviewer found the bad aggregation filter while its check passed. The program-code error occurred on an unpublished page. The byline dates the newest input. The register includes documentary sources, and its access rule recognises API hostnames as well as paths.
+
+## 2026-12-03 — Urban Institute portal credits, *atlas, programs, sources, unanswered*
+
+Three portal entries lacked their licence fields. Atlas, Programs, Sources and Unanswered gained Required attribution text for the portal records they use.
 
 ## 2026-12-03 — Script credit for the SBA award file, *unanswered, sources*
 

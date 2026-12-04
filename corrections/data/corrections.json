@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 99
+  "n_entries": 100
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-03-13",
+   "id": "2026-12-03-14",
    "date": "2026-12-03",
    "heading": "2026-12-03 — Timeline event count, *accountability, sources, timeline*",
    "label": "",
@@ -20,7 +20,7 @@
     "sources",
     "timeline"
    ],
-   "html": "<p>The source note counted 104 public events. The timeline file holds 103, including the same 18 forward milestones.</p>",
+   "html": "<p>The source note counted 104 public events. The file holds 103 events. At the 13 August 2026 cutoff, 18 were scheduled. Hollow marks denote those plans.</p>",
    "flags": {
     "accountability": {},
     "sources": {},
@@ -29,7 +29,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-03-12",
+   "id": "2026-12-03-13",
    "date": "2026-12-03",
    "heading": "2026-12-03 — Disclosed county wage groups, *accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages*",
    "label": "",
@@ -60,7 +60,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-03-11",
+   "id": "2026-12-03-12",
    "date": "2026-12-03",
    "heading": "2026-12-03 — Records and error reports",
    "label": "",
@@ -127,7 +127,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-03-10",
+   "id": "2026-12-03-11",
    "date": "2026-12-03",
    "heading": "2026-12-03 — Scripts that read local records, *atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources*",
    "label": "",
@@ -154,19 +154,38 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-03-9",
+   "id": "2026-12-03-10",
    "date": "2026-12-03",
    "heading": "2026-12-03 — Figures and instructions in the replication guide, *sources*",
    "label": "",
    "title_html": "Figures and instructions in the replication guide, <em>sources</em>",
    "pages": [
-    "sources",
-    "laborshed"
+    "sources"
    ],
-   "html": "<p>The disclosed job counts differ by 9,497. The guide called all 15,759 chemical-manufacturing jobs outside its register, including 6,262 in its two selected chemical subcodes. The comparison uses disclosed rows. The 51 plotted concentration cells come from the county pay table. The 22.7 reading is the highest in that set. The 1.41% revision compares first and last values. One page lists two rebuild scripts in another checkout. Three portal entries lacked their licence fields. The funding schedule rounds its first tranche. The guide now identifies the two files and the step used in its concentration calculation, the classification section that shows duplicate jobs, the geographic fields in the labour-shed files, the examples that use counties and years, the state files needed, and the inputs a reader can substitute. It distinguishes contract purchase codes from recipient industries and research grants. A reviewer found the bad aggregation filter while its check passed. The program-code error occurred on an unpublished page. The byline dates the newest input. The register includes documentary sources, and its access rule recognises API hostnames as well as paths.</p>",
+   "html": "<p>The disclosed job counts differ by 9,497. The guide called all 15,759 chemical-manufacturing jobs outside its register, including 6,262 in its two selected chemical subcodes. The comparison uses disclosed rows. The 51 plotted concentration cells come from the county pay table. The 22.7 reading is the highest in that set. The 1.41% revision compares first and last values. One page lists two rebuild scripts in another checkout. The funding schedule rounds its first tranche. The guide now identifies the two files, shared industry codes and step used in its concentration calculation, the geographic fields in the origin–destination files, the examples that use counties and years, and the state files needed. The award lookup now says the preceding recipes combine records, and the swap note directs readers to the classification section below, which shows duplicate jobs. Readers choose their counties and industries and look up any codes the repository does not supply. It distinguishes contract purchase codes from recipient industries and research grants. A reviewer found the bad aggregation filter while its check passed. The program-code error occurred on an unpublished page. The byline dates the newest input. The register includes documentary sources, and its access rule recognises API hostnames as well as paths.</p>",
    "flags": {
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-03-9",
+   "date": "2026-12-03",
+   "heading": "2026-12-03 — Urban Institute portal credits, *atlas, programs, sources, unanswered*",
+   "label": "",
+   "title_html": "Urban Institute portal credits, <em>atlas, programs, sources, unanswered</em>",
+   "pages": [
+    "atlas",
+    "programs",
+    "sources",
+    "unanswered"
+   ],
+   "html": "<p>Three portal entries lacked their licence fields. Atlas, Programs, Sources and Unanswered gained Required attribution text for the portal records they use.</p>",
+   "flags": {
+    "atlas": {},
+    "programs": {},
     "sources": {},
-    "laborshed": {}
+    "unanswered": {}
    },
    "after_html": ""
   },

@@ -150,6 +150,12 @@ def script_makes_request(path: Path, function: str = "", seen: tuple = ()) -> bo
 
 
 def check_script_credits(reg: dict, published: dict, build: Path) -> None:
+    """Check credit roles and look for a request in scripts labelled fetch.
+
+    The check follows helper defaults. It does not follow a callback passed by the
+    caller or test that scripts labelled local or check make no request. A follow-up
+    is tracked.
+    """
     rows = {s["key"]: s for s in published["sources"]}
     for key, src in reg["sources"].items():
         names = [n.strip() for n in (src.get("script") or "").split(",") if n.strip()]
