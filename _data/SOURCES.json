@@ -297,6 +297,24 @@
    "script": "_data/build/fetch_rpp.py",
    "key_required": false
   },
+  "eia_gas_coverage": {
+   "script_roles": [
+    "local",
+    "check"
+   ],
+   "name": "Industrial natural gas price coverage",
+   "agency": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/dnav/ng/hist/n3035oh4a.htm",
+   "docs": "https://www.eia.gov/dnav/ng/TblDefs/ng_pri_sum_tbldef2.asp",
+   "filters": {
+    "price coverage": "Annual Ohio and U.S. industrial shares, series N3035OH4 and N3035US4, 2024 and 2025.",
+    "delivery check": "Annual Ohio industrial deliveries and industrial deliveries for the account of others, series N3035OH2 and NA1562_SOH_2, 2024 and 2025.",
+    "release": "Released 30 November 2026. Annual tables and their linked workbooks retrieved 4 December 2026."
+   },
+   "terms": "Public domain. Credit the U.S. Energy Information Administration and include the release date: https://www.eia.gov/about/copyrights_reuse.php",
+   "script": "_data/build/derive_gas_coverage.py, test_gas_coverage.py",
+   "key_required": false
+  },
   "fred": {
    "script_roles": ["fetch", "fetch"],
    "name": "FRED producer price and commodity series",
@@ -877,7 +895,8 @@
   ],
   "cost-scissors": [
    "fred",
-   "bls_cpi"
+   "bls_cpi",
+   "eia_gas_coverage"
   ],
   "federal-money": [
    "usaspending",

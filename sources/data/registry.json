@@ -3,12 +3,12 @@
   "status": "PUBLISHED",
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Nineteen entries record terms alone. Two record both terms and a licence.",
-  "caution": "Six of the 48 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "caution": "Six of the 49 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
  },
  "sources": [
   {
@@ -1592,6 +1592,47 @@
    "n_pages": 1
   },
   {
+   "key": "eia_gas_coverage",
+   "name": "Industrial natural gas price coverage",
+   "short": "Industrial gas price coverage",
+   "agency": "U.S. Energy Information Administration",
+   "url": "https://www.eia.gov/dnav/ng/hist/n3035oh4a.htm",
+   "docs": "https://www.eia.gov/dnav/ng/TblDefs/ng_pri_sum_tbldef2.asp",
+   "script": "_data/build/derive_gas_coverage.py, test_gas_coverage.py",
+   "script_roles": [
+    "local",
+    "check"
+   ],
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "Public domain. Credit the U.S. Energy Information Administration and include the release date: https://www.eia.gov/about/copyrights_reuse.php",
+   "is": "Annual industrial gas deliveries and the shares used to calculate published prices.",
+   "good": "Measuring how much of the gas delivered to industrial users the reported price covers.",
+   "cannot": "The price series gives no price for gas bought from another seller and only delivered by the reporting company.",
+   "filters": [
+    [
+     "price coverage",
+     "Annual Ohio and U.S. industrial shares, series N3035OH4 and N3035US4, 2024 and 2025."
+    ],
+    [
+     "delivery check",
+     "Annual Ohio industrial deliveries and industrial deliveries for the account of others, series N3035OH2 and NA1562_SOH_2, 2024 and 2025."
+    ],
+    [
+     "release",
+     "Released 30 November 2026. Annual tables and their linked workbooks retrieved 4 December 2026."
+    ]
+   ],
+   "pages": [
+    "cost-scissors"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "freight_cbp",
    "name": "County Business Patterns, 2022 county file",
    "short": "County Business Patterns, 2022 county file",
@@ -2335,6 +2376,15 @@
    "n_sources": 4
   },
   {
+   "slug": "cost-scissors",
+   "sources": [
+    "bls_cpi",
+    "eia_gas_coverage",
+    "fred"
+   ],
+   "n_sources": 3
+  },
+  {
    "slug": "forty-billion",
    "sources": [
     "bea_sagdp2",
@@ -2373,14 +2423,6 @@
    "sources": [
     "nsf_awards",
     "openalex"
-   ],
-   "n_sources": 2
-  },
-  {
-   "slug": "cost-scissors",
-   "sources": [
-    "bls_cpi",
-    "fred"
    ],
    "n_sources": 2
   },
@@ -2483,7 +2525,7 @@
   }
  ],
  "totals": {
-  "n_sources": 48,
+  "n_sources": 49,
   "n_pages": 28,
   "n_key_required": 6,
   "key_sources": [
@@ -2503,12 +2545,12 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 206,
+  "n_filter_lines": 209,
   "routes": {
    "bulk": 14,
    "internal": 6,
    "api": 16,
-   "portal": 12
+   "portal": 13
   },
   "n_licensed": 5,
   "licensed_sources": [
@@ -2518,8 +2560,8 @@
    "ipeds_programs_census",
    "onet_education"
   ],
-  "n_terms": 21,
-  "n_public": 42,
+  "n_terms": 22,
+  "n_public": 43,
   "most_used": "qcew",
   "most_used_pages": 8,
   "n_single_source_pages": 9,
@@ -2534,7 +2576,7 @@
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 66,
+  "n_build_scripts": 67,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -3978,12 +4020,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 582,
+  "n_claims": 584,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 560,
+  "n_auto": 562,
   "n_hub_claims": 7,
-  "n_site_claims": 589,
+  "n_site_claims": 591,
   "n_site_pages": 30
  },
  "vintage": {

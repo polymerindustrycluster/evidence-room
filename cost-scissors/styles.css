@@ -110,3 +110,5 @@
    both locally. */
 .hero-row{gap:32px}
 .figv .d{max-width:198px}
+
+[data-pv-for="gas-coverage-method"] table{min-width:0}

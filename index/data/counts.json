@@ -1,8 +1,8 @@
 {
  "status": "PUBLISHED",
  "n_pieces": 26,
- "as_of": "2026-12-03",
- "total_claims": 582,
+ "as_of": "2026-12-04",
+ "total_claims": 584,
  "total_manual": 22,
  "pages": {
   "accountability": {
@@ -36,7 +36,7 @@
    "status": "PROTOTYPE"
   },
   "cost-scissors": {
-   "claims": 34,
+   "claims": 36,
    "manual": 2,
    "status": "PUBLISHED"
   },

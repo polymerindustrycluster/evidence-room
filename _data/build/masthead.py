@@ -21,7 +21,7 @@ import re
 MASTHEAD_FILE = {
     "accountability": "accountability.json", "atlas": "viz-data.json",
     "chain": "chain-data.json", "churn": "churn.json", "cluster-health": "health.json",
-    "collaboration": "collaboration.json", "cost-scissors": "scissors.json",
+    "collaboration": "collaboration.json", "cost-scissors": ["scissors.json", "gas-coverage.json"],
     "federal-money": "federal.json", "funding-map": "funding.json",
     "laborshed": "laborshed.json", "location-quotient": "lq.json",
     "forty-billion": "forty-billion.json",

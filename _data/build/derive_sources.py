@@ -331,6 +331,11 @@ PLAIN = {
             "footprint. Metros overlapping PIC-12 cannot be added into its total: "
             "Canton-Massillon includes Carroll outside PIC-12, while Wayne belongs to "
             "the Wooster micropolitan area."},
+ "eia_gas_coverage": {
+  "is": "Annual industrial gas deliveries and the shares used to calculate published prices.",
+  "good": "Measuring how much of the gas delivered to industrial users the reported price covers.",
+  "cannot": "The price series gives no price for gas bought from another seller and only delivered "
+            "by the reporting company."},
  "fred": {
   "is": "The St Louis Fed’s distribution of federal price series: producer price indexes "
         "and commodity spot prices, served from one API under one key.",
@@ -469,6 +474,7 @@ SHORT = {
     "usaspending": "USAspending awards",
     "ipeds": "IPEDS degree completions",
     "fred": "FRED price series",
+    "eia_gas_coverage": "Industrial gas price coverage",
     "odjfs": "Ohio LMI projections",
     "public_record": "PIC public record",
     "bea_rpp": "BEA regional price parities",
