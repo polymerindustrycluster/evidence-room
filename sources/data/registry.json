@@ -804,7 +804,7 @@
    "route_label": "API request",
    "licence": "ODC (Open Data Commons)-By 1.0",
    "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
-   "attribution": "IPEDS institution directory, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License.",
+   "attribution": "IPEDS institution directory, via Education Data Portal v. 0.26.1, Urban Institute, accessed 21 August 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License.",
    "terms": null,
    "is": "The federal directory of institutions: who they are, and since 2009 where they are.",
    "good": "Placing a college on a map and confirming its identity across years.",
@@ -849,7 +849,7 @@
    "route_label": "API request",
    "licence": "ODC (Open Data Commons)-By 1.0",
    "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
-   "attribution": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License.",
+   "attribution": "IPEDS completions by program, held polymer-program census, via Education Data Portal v. 0.26.1, Urban Institute, accessed 21 August 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License.",
    "terms": null,
    "is": "Degree and certificate completions by six-digit programme code, 1991 to 2023, for the three polymer codes.",
    "good": "Counting what American colleges actually conferred under a polymer heading, year by year, on one consistent national definition.",
@@ -1694,7 +1694,7 @@
    "route_label": "API request",
    "licence": "ODC (Open Data Commons)-By 1.0",
    "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
-   "attribution": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License.",
+   "attribution": "IPEDS completions by program, peer-trade snapshots, via Education Data Portal v. 0.26.1, Urban Institute, accessed 26 August and 1 September 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License.",
    "terms": null,
    "is": "The identical pull run against six neighbouring technician programme codes, as a control.",
    "good": "Telling whether something that happened to polymer programmes happened to comparable technical programmes too.",
@@ -2746,7 +2746,7 @@
    "short": "IPEDS institution directory",
    "licence": "ODC (Open Data Commons)-By 1.0",
    "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
-   "text": "IPEDS institution directory, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License."
+   "text": "IPEDS institution directory, via Education Data Portal v. 0.26.1, Urban Institute, accessed 21 August 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License."
   },
   {
    "key": "ipeds_programs_census",
@@ -2754,7 +2754,7 @@
    "short": "IPEDS polymer completions",
    "licence": "ODC (Open Data Commons)-By 1.0",
    "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
-   "text": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License."
+   "text": "IPEDS completions by program, held polymer-program census, via Education Data Portal v. 0.26.1, Urban Institute, accessed 21 August 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License."
   },
   {
    "key": "ipeds_control_cips",
@@ -2762,7 +2762,7 @@
    "short": "IPEDS control programmes",
    "licence": "ODC (Open Data Commons)-By 1.0",
    "licence_url": "https://opendatacommons.org/licenses/by/1-0/",
-   "text": "IPEDS completions by program, via the Urban Institute Education Data Portal (https://educationdata.urban.org/documentation/), made available under the Open Data Commons Attribution License."
+   "text": "IPEDS completions by program, peer-trade snapshots, via Education Data Portal v. 0.26.1, Urban Institute, accessed 26 August and 1 September 2026, https://educationdata.urban.org/documentation/, made available under the ODC (Open Data Commons) Attribution License."
   },
   {
    "key": "onet_education",

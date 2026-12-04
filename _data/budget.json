@@ -49,7 +49,7 @@
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true,
-   "words_total": 1426
+   "words_total": 1411
   },
   "key-figures": {
    "words_shown": 878
@@ -57,7 +57,7 @@
   "freight": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 1718,
+   "words_total": 1703,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -68,8 +68,8 @@
    "text_colours": 4
   },
   "atlas": {
-   "screens": 10,
-   "words_shown": 900,
+   "screens": 7.5,
+   "words_shown": 890,
    "words_total": 5976,
    "standfirst_words": 50,
    "type_sizes": 5,
@@ -79,7 +79,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3839,
+   "words_total": 3824,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -88,7 +88,7 @@
   "churn": {
    "screens": 10.5,
    "words_shown": 942,
-   "words_total": 5171,
+   "words_total": 5156,
    "standfirst_words": 23,
    "type_sizes": 5,
    "text_colours": 4,
@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8310,
+   "words_total": 8295,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -106,7 +106,7 @@
   "collaboration": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2128,
+   "words_total": 2113,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -119,7 +119,7 @@
   "cost-scissors": {
    "screens": 10,
    "words_shown": 1037,
-   "words_total": 3292,
+   "words_total": 3277,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10.5,
    "words_shown": 900,
-   "words_total": 7802,
+   "words_total": 7787,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -137,7 +137,7 @@
   "funding-map": {
    "screens": 13.8,
    "words_shown": 1010,
-   "words_total": 3192,
+   "words_total": 3177,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4,
@@ -154,7 +154,7 @@
   "laborshed": {
    "screens": 10.9,
    "words_shown": 900,
-   "words_total": 3442,
+   "words_total": 3427,
    "standfirst_words": 42,
    "type_sizes": 5,
    "text_colours": 4,
@@ -163,7 +163,7 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3659,
+   "words_total": 3644,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -172,7 +172,7 @@
   "occupations": {
    "screens": 12.2,
    "words_shown": 900,
-   "words_total": 5856,
+   "words_total": 5841,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -181,7 +181,7 @@
   "patents": {
    "screens": 9,
    "words_shown": 900,
-   "words_total": 2162,
+   "words_total": 2147,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -190,16 +190,16 @@
   "peers": {
    "screens": 9,
    "words_shown": 900,
-   "words_total": 4908,
+   "words_total": 4893,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "programs": {
-   "screens": 12.3,
-   "words_shown": 1287,
-   "words_total": 4475,
+   "screens": 12.5,
+   "words_shown": 1330,
+   "words_total": 4503,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -208,7 +208,7 @@
   "reach": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2505,
+   "words_total": 2490,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4082,
+   "words_total": 4067,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -226,7 +226,7 @@
   "revisions": {
    "screens": 9.1,
    "words_shown": 900,
-   "words_total": 4538,
+   "words_total": 4523,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -243,7 +243,7 @@
   "timeline": {
    "screens": 11.8,
    "words_shown": 1226,
-   "words_total": 5162,
+   "words_total": 5147,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -252,7 +252,7 @@
   "wages": {
    "screens": 11,
    "words_shown": 985,
-   "words_total": 4561,
+   "words_total": 4546,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
@@ -260,12 +260,15 @@
   },
   "unanswered": {
    "type_sizes": 5,
-   "text_colours": 4
+   "text_colours": 4,
+   "words_total": 2276,
+   "words_shown": 525,
+   "screens": 4.4
   },
   "forty-billion": {
    "screens": 3.7,
    "words_shown": 492,
-   "words_total": 1167,
+   "words_total": 1152,
    "standfirst_words": 50,
    "type_sizes": 4,
    "text_colours": 4,
@@ -274,7 +277,7 @@
   "defense-awards": {
    "screens": 4.3,
    "words_shown": 441,
-   "words_total": 1117,
+   "words_total": 1102,
    "standfirst_words": 35,
    "type_sizes": 4,
    "text_colours": 4,
@@ -419,147 +422,147 @@
    "page": "chain",
    "measure": "words_total",
    "from": 3831,
-   "to": 3839,
+   "to": 3824,
    "decision": "2026-12-03"
   },
   {
    "page": "churn",
    "measure": "words_total",
    "from": 5163,
-   "to": 5171,
+   "to": 5156,
    "decision": "2026-12-03"
   },
   {
    "page": "cluster-health",
    "measure": "words_total",
    "from": 8298,
-   "to": 8310,
+   "to": 8295,
    "decision": "2026-12-03"
   },
   {
    "page": "collaboration",
    "measure": "words_total",
    "from": 2120,
-   "to": 2128,
+   "to": 2113,
    "decision": "2026-12-03"
   },
   {
    "page": "cost-scissors",
    "measure": "words_total",
    "from": 3281,
-   "to": 3292,
+   "to": 3277,
    "decision": "2026-12-03"
   },
   {
    "page": "defense-awards",
    "measure": "words_total",
    "from": 1096,
-   "to": 1117,
+   "to": 1102,
    "decision": "2026-12-03"
   },
   {
    "page": "federal-money",
    "measure": "words_total",
    "from": 7791,
-   "to": 7802,
+   "to": 7787,
    "decision": "2026-12-03"
   },
   {
    "page": "forty-billion",
    "measure": "words_total",
    "from": 1146,
-   "to": 1167,
+   "to": 1152,
    "decision": "2026-12-03"
   },
   {
    "page": "freight",
    "measure": "words_total",
    "from": 1710,
-   "to": 1718,
+   "to": 1703,
    "decision": "2026-12-03"
   },
   {
    "page": "funding-map",
    "measure": "words_total",
    "from": 3184,
-   "to": 3192,
+   "to": 3177,
    "decision": "2026-12-03"
   },
   {
    "page": "laborshed",
    "measure": "words_total",
    "from": 3434,
-   "to": 3442,
+   "to": 3427,
    "decision": "2026-12-03"
   },
   {
    "page": "location-quotient",
    "measure": "words_total",
    "from": 3650,
-   "to": 3659,
+   "to": 3644,
    "decision": "2026-12-03"
   },
   {
    "page": "occupations",
    "measure": "words_total",
    "from": 5847,
-   "to": 5856,
+   "to": 5841,
    "decision": "2026-12-03"
   },
   {
    "page": "patents",
    "measure": "words_total",
    "from": 2154,
-   "to": 2162,
+   "to": 2147,
    "decision": "2026-12-03"
   },
   {
    "page": "peers",
    "measure": "words_total",
    "from": 4899,
-   "to": 4908,
+   "to": 4893,
    "decision": "2026-12-03"
   },
   {
    "page": "reach",
    "measure": "words_total",
    "from": 2497,
-   "to": 2505,
+   "to": 2490,
    "decision": "2026-12-03"
   },
   {
    "page": "realwage",
    "measure": "words_total",
    "from": 4073,
-   "to": 4082,
+   "to": 4067,
    "decision": "2026-12-03"
   },
   {
    "page": "revisions",
    "measure": "words_total",
    "from": 4530,
-   "to": 4538,
+   "to": 4523,
    "decision": "2026-12-03"
   },
   {
    "page": "timeline",
    "measure": "words_total",
    "from": 5155,
-   "to": 5162,
+   "to": 5147,
    "decision": "2026-12-03"
   },
   {
    "page": "value-per-worker",
    "measure": "words_total",
    "from": 1418,
-   "to": 1426,
+   "to": 1411,
    "decision": "2026-12-03"
   },
   {
    "page": "wages",
    "measure": "words_total",
    "from": 4552,
-   "to": 4561,
+   "to": 4546,
    "decision": "2026-12-03"
   },
   {
@@ -573,21 +576,21 @@
    "page": "programs",
    "measure": "words_total",
    "from": 4439,
-   "to": 4475,
+   "to": 4503,
    "decision": "2026-12-03"
   },
   {
    "page": "programs",
    "measure": "words_shown",
    "from": 1262,
-   "to": 1287,
+   "to": 1330,
    "decision": "2026-12-03"
   },
   {
    "page": "programs",
    "measure": "screens",
    "from": 12.2,
-   "to": 12.3,
+   "to": 12.5,
    "decision": "2026-12-03"
   }
  ]

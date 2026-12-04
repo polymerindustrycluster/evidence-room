@@ -409,3 +409,40 @@ Dating the scheduled events lowers the Timeline’s measured total to 5,162 word
 | Page | Previous ceiling | New ceiling |
 |---|---:|---:|
 | timeline | 5155 | 5162 |
+
+Review found three errors in the source description. The Timeline names at least 33 people, seven pages use records the cluster holds, and the Timeline’s staff rows have no public link of their own. On 3 December John chose “Short and general,” superseding “Name the exception.” The new wording reads: “Organisations and the people named here are described from public records and from records the cluster holds. Each page’s source list says which. None has been offered a right of reply.”
+
+The folded method statement and separate portal credits set the final measured ceilings below. Programs prints a separate citation for each census. The reference page Unanswered gains three length ceilings.
+
+| Page | Measure | Previous ceiling | Measured ceiling |
+|---|---|---:|---:|
+| atlas | screens | 10 | 7.5 |
+| atlas | words_shown | 900 | 890 |
+| atlas | words_total | 5921 | 5976 |
+| chain | words_total | 3831 | 3824 |
+| churn | words_total | 5163 | 5156 |
+| cluster-health | words_total | 8298 | 8295 |
+| collaboration | words_total | 2120 | 2113 |
+| cost-scissors | words_total | 3281 | 3277 |
+| defense-awards | words_total | 1096 | 1102 |
+| federal-money | words_total | 7791 | 7787 |
+| forty-billion | words_total | 1146 | 1152 |
+| freight | words_total | 1710 | 1703 |
+| funding-map | words_total | 3184 | 3177 |
+| laborshed | words_total | 3434 | 3427 |
+| location-quotient | words_total | 3650 | 3644 |
+| occupations | words_total | 5847 | 5841 |
+| patents | words_total | 2154 | 2147 |
+| peers | words_total | 4899 | 4893 |
+| programs | screens | 12.2 | 12.5 |
+| programs | words_shown | 1262 | 1330 |
+| programs | words_total | 4439 | 4503 |
+| reach | words_total | 2497 | 2490 |
+| realwage | words_total | 4073 | 4067 |
+| revisions | words_total | 4530 | 4523 |
+| timeline | words_total | 5155 | 5147 |
+| unanswered | screens | — | 4.4 |
+| unanswered | words_shown | — | 525 |
+| unanswered | words_total | — | 2276 |
+| value-per-worker | words_total | 1418 | 1411 |
+| wages | words_total | 4552 | 4546 |

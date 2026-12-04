@@ -1210,9 +1210,7 @@ const PV = (() => {
           <p>The most useful error report names the sentence and what you think it fails
             against.</p>
           <p><b>Nobody named on this site was contacted before it was published.</b>
-            Companies, colleges and institutions here are described from public records and, on the Chain page, from the cluster’s own
-            company records. The twenty or so people named in the record and the timeline are described from public records. None has been
-            offered a right of reply. That is a real
+            Organisations and the people named here are described from public records and from records the cluster holds. Each page’s source list says which. None has been offered a right of reply. That is a real
             limitation of this work rather than an oversight of wording: a filing describes
             what an organisation reported, never what it knows about itself. If a page names
             yours and has it wrong, use either link below to reach the desk. We date and publish corrections.</p>

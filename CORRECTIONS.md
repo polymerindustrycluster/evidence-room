@@ -23,6 +23,8 @@ The source note called the wage comparison complete. It uses 23 of 24 possible c
 
 The shared method statement attributed its descriptions of people and organisations to public records alone. The company descriptions on the Chain page come from the cluster’s own company records. The statement also directed readers above it to report an error. The email and issue links appear below it.
 
+The replacement statement says that descriptions of organisations and people draw on public records and records the cluster holds. Each page’s source list identifies its records.
+
 Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, corrections, cost-scissors, defense-awards, federal-money, forty-billion, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
 
 ## 2026-12-03 — Scripts that read local records, *atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources*
@@ -35,7 +37,7 @@ The disclosed job counts differ by 9,497. The guide called all 15,759 chemical-m
 
 ## 2026-12-03 — Urban Institute portal credits, *atlas, programs, sources, unanswered*
 
-Three portal entries lacked their licence fields. Atlas, Programs, Sources and Unanswered gained Required attribution text for the portal records they use.
+Three portal entries lacked their licence fields. Atlas, Programs, Sources and Unanswered gained Required attribution text for the portal records they use. The citations now name the portal release and access date. The pulls did not record the release. The portal’s version history dates 0.26.1 from 5 August to 30 September 2026.
 
 ## 2026-12-03 — Script credit for the SBA award file, *unanswered, sources*
 
