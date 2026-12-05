@@ -16,6 +16,19 @@ Record non-use on 31 January 2027.
 The closed entry raises the Questions ceiling from 525 to 541 words shown and from 2,276 to
 2,532 words total. The measured phone length goes from 4.4 to 4.5 screens.
 
+The source register repeats the Questions filter and local script credit in the folded methods
+of other pages that use QCEW. Six pages need 76 more total words each. Their visible word
+counts hold.
+
+| Page | Previous total-word ceiling | New total-word ceiling |
+|---|---:|---:|
+| cluster-health | 8,318 | 8,394 |
+| location-quotient | 3,653 | 3,729 |
+| occupations | 5,841 | 5,917 |
+| peers | 4,893 | 4,969 |
+| realwage | 4,067 | 4,143 |
+| wages | 4,555 | 4,631 |
+
 ## 2026-12-04 — Henry Hub unit and EIA price series
 
 The Henry Hub series reports dollars per million British thermal units of gas ($/MMBtu).
