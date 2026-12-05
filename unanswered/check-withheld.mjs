@@ -1,12 +1,46 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
 import {launch} from "../tools/_browser.mjs";
 import {gotoReady} from "../tools/_ready.mjs";
+import {serveFolder} from "../tools/_serve-folder.mjs";
 
 const data = JSON.parse(readFileSync(new URL("data/questions.json", import.meta.url)));
 const q = data.questions.find(row => row.id === "U16");
 const browser = await launch();
 try {
+  const root = fileURLToPath(new URL("../", import.meta.url)).replace(/\/$/, "");
+  const server = await serveFolder(root);
+  const landing = [];
+  try {
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    for (const [width, height] of [[390, 844], [1280, 900]]) {
+      const served = await browser.newPage({viewport: {width, height}});
+      // Keep the entry out of the DOM until the browser has tried to follow the fragment.
+      await served.route("**/questions.json", async route => {
+        await served.waitForLoadState("load");
+        await route.continue();
+      });
+      await gotoReady(served, origin + "/unanswered/#withheld-cells");
+      const {top, open, scroll} = await served.locator("#withheld-cells > summary").evaluate(summary => ({
+        top: summary.getBoundingClientRect().top,
+        open: summary.parentElement.open,
+        scroll: window.scrollY,
+      }));
+      landing.push({width, height, top, open, scroll});
+      await served.close();
+    }
+  } finally {
+    server.close();
+  }
+  for (const {width, height, top, open, scroll} of landing) {
+    console.log(`Served U16 ${width}×${height}: summary top=${top}px, scrollY=${scroll}px, open=${open}`);
+  }
+  for (const {width, height, top, open} of landing) {
+    assert.ok(top >= 0 && top < height, `U16 summary starts outside the ${width}×${height} viewport`);
+    assert.equal(open, false);
+  }
+
   const page = await browser.newPage();
   await gotoReady(page, new URL("../dist/unanswered.html#withheld-cells", import.meta.url).href);
   const entry = page.locator("#withheld-cells");

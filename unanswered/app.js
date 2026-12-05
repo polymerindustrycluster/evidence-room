@@ -90,4 +90,7 @@
   add(withheldLinks, "a", "Annual data slices").href = "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm";
   withheldLinks.append(" · ");
   add(withheldLinks, "a", "Recount the withheld cells").href = "https://github.com/polymerindustrycluster/evidence-room/blob/main/_data/build/derive_unanswered_withheld_cells.py";
+  let fragment = location.hash.slice(1);
+  try { fragment = decodeURIComponent(fragment); } catch { /* Use the literal ID. */ }
+  if (fragment) document.getElementById(fragment)?.scrollIntoView();
 })();
