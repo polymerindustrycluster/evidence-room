@@ -13,7 +13,7 @@ page, the figure, and what you think it should be.
 
 ## 2026-12-04 — WTI crude oil unit and source credit, *cost-scissors, revisions, cluster-health, sources*
 
-The source note for the Federal Reserve Bank of St. Louis price series said all six were index levels, not dollars. Five are producer price indexes. The sixth, the WTI crude oil spot price, is in dollars per barrel. The Cost Scissors data file also coded the crude oil row's unit as an index; no page printed that code and no value changes. On Cost Scissors, the source line under both charts credited the energy prices to the U.S. Energy Information Administration. The crude oil price comes from the Federal Reserve Bank of St. Louis, and the line now says so.
+The source note for the Federal Reserve Bank of St. Louis price series said all six were index levels, not dollars. Five are producer price indexes. The sixth, the WTI crude oil spot price, is in dollars per barrel. The Cost Scissors data file also coded the crude oil row's unit as an index; no page printed that code and no value changes. On Cost Scissors, the source line under both charts credited the energy prices to the U.S. Energy Information Administration. The page reads the crude oil price from a Federal Reserve Bank of St. Louis series, and the line now says so. That series has carried the Energy Information Administration's price since August 2013.
 
 ## 2026-12-04 — Henry Hub unit and EIA price series, *cost-scissors, sources, key-figures*
 
