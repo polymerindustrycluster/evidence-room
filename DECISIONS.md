@@ -15,7 +15,9 @@ Cluster Health’s total-word ceiling falls from 8,318 to 8,309 after its Scale
 tile and glossary name the two kinds of gap. Peers’ total-word ceiling rises
 from 4,893 to 4,904 to name the state geographies. The 51 disclosed areas are
 the 50 states and Puerto Rico. The two corrected JavaScript notices name
-the charts that need scripting.
+the charts that need scripting. The figure check on the GDP claim page skips
+the footer’s corrections block: a dated note is hand-written, and its date is
+not a figure.
 
 ## 2026-12-04 — Henry Hub unit and EIA price series
 
