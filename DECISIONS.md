@@ -17,7 +17,10 @@ from 4,893 to 4,904 to name the state geographies. The 51 disclosed areas are
 the 50 states and Puerto Rico. The two corrected JavaScript notices name
 the charts that need scripting. The figure check on the GDP claim page skips
 the footer’s corrections block: a dated note is hand-written, and its date is
-not a figure.
+not a figure. A chart tip that opens to the left of the pointer now stops at
+the left edge of the screen, so the tips on the two cells with no row can be
+read on a phone. The change is in the shared chart code and refreshes every
+story’s thumbnail record; no picture changes.
 
 ## 2026-12-04 — Henry Hub unit and EIA price series
 

@@ -69,7 +69,8 @@ const PV = (() => {
     let x = ev.clientX + 14, y = ev.clientY - r.height - 12;
     if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
     if (y < 8) y = ev.clientY + 18;
-    t.style.left = x + "px"; t.style.top = y + "px";
+    /* Flipping to the left of the pointer can pass the left edge on a phone. */
+    t.style.left = Math.max(8, x) + "px"; t.style.top = y + "px";
   }
   const hideTip = () => tip && tip.classList.remove("on");
 
