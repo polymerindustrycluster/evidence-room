@@ -181,7 +181,7 @@
   "patents": {
    "screens": 7.2,
    "words_shown": 930,
-   "words_total": 2671,
+   "words_total": 2735,
    "standfirst_words": 32,
    "type_sizes": 4,
    "text_colours": 3,
@@ -731,7 +731,7 @@
    "page": "patents",
    "measure": "words_total",
    "from": 2147,
-   "to": 2671,
+   "to": 2735,
    "decision": "2026-12-05"
   }
  ]
