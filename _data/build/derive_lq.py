@@ -19,12 +19,68 @@ SUPPRESSION
   disclosure_code 'N' means BLS will not release the cell. It is carried through as
   suppressed=true with value null — never zero, never interpolated.
 """
-import json, os, collections
+import argparse
+import json
+import os
+from collections import defaultdict
+from pathlib import Path
 from footprints import PIC12, META
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "qcew.json")
 OUT = os.path.join(HERE, "..", "..", "location-quotient", "data", "lq.json")
+
+
+def coverage(counties, rows):
+    if len(counties) != 12 or set(counties) != set(PIC12):
+        raise ValueError(f"expected the twelve distinct PIC-12 counties, got {counties}")
+    counted = suppressed = no_row = 0
+    for county, (present, withheld, emp) in zip(counties, rows, strict=True):
+        if not present:
+            no_row += 1
+        elif withheld:
+            suppressed += 1
+        elif emp is not None:
+            counted += 1
+        else:
+            raise ValueError(f"{county}: present private row has no employment or N flag")
+    return {"counties_counted": counted, "counties_suppressed": suppressed,
+            "counties_no_row": no_row}
+
+
+def coverage_only():
+    path = Path(OUT)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data["meta"]["fetched"] != "2026-09-11" or data["meta"]["years"] != [2015, 2025]:
+        raise ValueError("coverage-only requires the shipped September 2026 vintage")
+    groups = defaultdict(list)
+    for c in data["cells"]:
+        if c["area"] not in ("39000", "US000"):
+            groups[c["year"], c["naics"]].append(c)
+    keys = [(c["year"], c["naics"]) for c in data["composite"]]
+    if len(keys) != 66 or len(set(keys)) != 66 or set(keys) != set(groups):
+        raise ValueError("expected the same 66 year and industry keys in cells and composites")
+    changed = 0
+    for c in data["composite"]:
+        key = c["year"], c["naics"]
+        cells = groups[key]
+        counts = coverage([r["area"] for r in cells],
+                          [(r["suppressed"] or r["emp"] is not None, r["suppressed"], r["emp"])
+                           for r in cells])
+        if counts["counties_counted"] != c["counties_counted"]:
+            raise ValueError(f"{key}: counted counties changed")
+        changed += counts["counties_suppressed"] != c["counties_suppressed"]
+        c.update(counties_suppressed=counts["counties_suppressed"],
+                 counties_no_row=counts["counties_no_row"])
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"coverage-only: {len(keys)} composites, {changed} withheld counts changed")
+
+
+parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+parser.add_argument("--coverage-only", action="store_true")
+if parser.parse_args().coverage_only:
+    coverage_only()
+    raise SystemExit(0)
 
 rows = json.load(open(SRC, encoding="utf-8"))
 idx = {(r["year"], r["area"], r["own"], r["naics"]): r for r in rows}
@@ -95,14 +151,15 @@ for y in YEARS:
     tot = sum(c["emp"] for a in COUNTIES if (c := cell(y, a, "0", "10")))
     for naics, label, register in NAICS:
         un = cell(y, "US000", "5", naics)
-        parts = [cell(y, a, "5", naics) for a in COUNTIES]
-        known = [p for p in parts if p]
+        parts = [idx.get((y, a, "5", naics)) for a in COUNTIES]
+        counts = coverage(COUNTIES, [(p is not None, p["disclosure"] == "N", p["emp"])
+                                     if p is not None else (False, False, None) for p in parts])
+        known = [p for p in parts if p is not None and p["disclosure"] != "N"]
         emp = sum(p["emp"] for p in known)
-        missing = len(parts) - len(known)
         composite.append({
             "year": y, "naics": naics, "label": label, "register": register, "emp": emp,
             "estabs": sum(p["estabs"] for p in known if p["estabs"]),
-            "counties_counted": len(known), "counties_suppressed": missing,
+            **counts,
             "lq": round((emp / tot) / (un["emp"] / ut["emp"]), 4)
                   if (tot and un and ut and emp) else None,
         })

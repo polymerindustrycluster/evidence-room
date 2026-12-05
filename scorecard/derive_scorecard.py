@@ -445,9 +445,8 @@ row(id="d-federal", group="D", status="context",
     href="../federal-money/")
 row(id="d-rank", group="D", status="context",
     metric="Ohio’s national rank in plastics and rubber jobs",
-    definition="Ohio’s position among the fifty states and the District of "
-               "Columbia on NAICS 326 covered employment, counting only states the "
-               "federal census discloses.",
+    definition="Ohio’s rank in NAICS 326 covered employment among the 50 states and Puerto Rico, "
+               "counting only areas the federal census discloses.",
     owner="outside PIC",
     cadence="Annual, on the QCEW release",
     current="1st",

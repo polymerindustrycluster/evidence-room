@@ -6,6 +6,19 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-05 — Separate absent county records from withheld figures and name the state geographies
+
+Concentration distinguishes county records marked N from counties with no row.
+Its total-word ceiling rises from 3,653 to 3,676 and its phone-screen ceiling
+rises from 10 to 10.3 for the corrected table, chart key and dated note.
+Cluster Health’s total-word ceiling falls from 8,318 to 8,309 after its Scale
+tile and glossary name the two kinds of gap. Peers’ total-word ceiling rises
+from 4,893 to 4,904 to name the state geographies. The 51 disclosed areas are
+the 50 states and Puerto Rico. The two corrected JavaScript notices name
+the charts that need scripting. The figure check on the GDP claim page skips
+the footer’s corrections block: a dated note is hand-written, and its date is
+not a figure.
+
 ## 2026-12-05 — Count withheld rows on Questions
 
 The owner chose the eighteen-county comparison for Questions. Count flagged and absent cells
@@ -22,10 +35,10 @@ counts hold.
 
 | Page | Previous total-word ceiling | New total-word ceiling |
 |---|---:|---:|
-| cluster-health | 8,318 | 8,394 |
-| location-quotient | 3,653 | 3,729 |
+| cluster-health | 8,309 | 8,385 |
+| location-quotient | 3,676 | 3,752 |
 | occupations | 5,841 | 5,917 |
-| peers | 4,893 | 4,969 |
+| peers | 4,904 | 4,980 |
 | realwage | 4,067 | 4,143 |
 | wages | 4,555 | 4,631 |
 
