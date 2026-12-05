@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-04 — WTI crude oil unit and source credit, *cost-scissors, revisions, cluster-health, sources*
+
+The source note for the Federal Reserve Bank of St. Louis price series said all six were index levels, not dollars. Five are producer price indexes. The sixth, the WTI crude oil spot price, is in dollars per barrel. The Cost Scissors data file also coded the crude oil row's unit as an index; no page printed that code and no value changes. On Cost Scissors, the source line under both charts credited the energy prices to the U.S. Energy Information Administration. The page reads the crude oil price from a Federal Reserve Bank of St. Louis series, and the line now says so. That series has carried the Energy Information Administration's price since August 2013.
+
 ## 2026-12-04 — Henry Hub unit and EIA price series, *cost-scissors, sources, key-figures*
 
 Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf). The series measures dollars per million British thermal units of gas ($/MMBtu). The same list of units left out crude oil, which is priced in dollars per barrel. The Sources register omitted the two EIA price series used on Cost Scissors. One entry now credits both, bringing the register from 49 to 50 sources. Key figures showed the old count.

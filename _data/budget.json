@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8304,
+   "words_total": 8320,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -117,9 +117,9 @@
    "text_colours": 4
   },
   "cost-scissors": {
-   "screens": 9.9,
-   "words_shown": 1106,
-   "words_total": 3580,
+   "screens": 10.2,
+   "words_shown": 1116,
+   "words_total": 3611,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -226,7 +226,7 @@
   "revisions": {
    "screens": 9.1,
    "words_shown": 900,
-   "words_total": 4523,
+   "words_total": 4539,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -285,6 +285,41 @@
   }
  },
  "raises": [
+  {
+   "page": "revisions",
+   "measure": "words_total",
+   "from": 4523,
+   "to": 4539,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "cost-scissors",
+   "measure": "words_total",
+   "from": 3580,
+   "to": 3611,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "cost-scissors",
+   "measure": "words_shown",
+   "from": 1106,
+   "to": 1116,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "cost-scissors",
+   "measure": "screens",
+   "from": 9.9,
+   "to": 10.2,
+   "decision": "2026-12-04"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "words_total",
+   "from": 8304,
+   "to": 8320,
+   "decision": "2026-12-04"
+  },
   {
    "page": "cost-scissors",
    "measure": "words_total",

@@ -488,3 +488,13 @@ The owner requires at least one inspected source on every page with credits. The
 Named runs check registry keys, report the two registry waivers and fail unknown names or flags. Pages with credits fail if they have no searchable data or claims or no fingerprint sets. Pages without credits say so. The gate reports inspected and credited pairs, reading-list credits and sources without sets. An unnamed run fails when no page credits a source.
 
 Seven new sets cover nine pairs. Eight sources still lack sets across eleven pairs outside the reading list. Those are a follow-up. The first user is the controller of the next page lane. Check for non-use on 31 January 2027.
+
+## 2026-12-04 — Hub cards link to the source credits
+
+On 4 December 2026 the owner exempted story cards on the hub from naming the data agency. A card links to its story, where every source is credited. It shows a picture, the headline, and a place and period.
+
+## 2026-12-04 — Correct the WTI crude oil unit and source credit
+
+FRED gives the WTI crude oil spot price in dollars per barrel. The source note distinguishes that price from the five producer price indexes, and Cost Scissors credits FRED for crude oil. FRED builds that series (WTISPLC) from two others; since August 2013 it carries the U.S. Energy Information Administration's price (FRED's notes for WTISPLC and MCOILWTICO, read 4 December 2026), and the page plots 2015 onward. So the dated note says where the page reads the price and does not call the earlier credit to that agency false. The owner is the first reader. Check for non-use on 31 January 2027.
+
+The measured ceilings rise on Cost Scissors from 9.9 to 10.2 phone screens, from 1,106 to 1,116 words shown, and from 3,580 to 3,611 words total. Cluster health goes from 8,304 to 8,320 words total, and Revisions from 4,523 to 4,539.

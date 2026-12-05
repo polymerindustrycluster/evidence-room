@@ -350,6 +350,14 @@
       "falsified_if": "The Henry Hub row or the method fold gives another gas unit, or the fold leaves out the unit for crude oil."
     },
     {
+      "id": "cs-crude-oil-unit",
+      "text": "The Cost Scissors data give the WTI crude oil spot price in dollars per barrel and the other FRED series in index levels.",
+      "source": "FRED Spot Crude Oil Price: West Texas Intermediate (WTI) (WTISPLC) and BLS producer price indexes via FRED",
+      "assert": "(lambda R: [r['unit'] for r in R if r['source'] == 'FRED' and r['label'] == 'Crude oil, WTI spot'] == ['usd_per_barrel'] and all(r['unit'] == 'index' for r in R if r['source'] == 'FRED' and r['label'] != 'Crude oil, WTI spot'))(D['scissors']['series'])",
+      "actual": "[(r['label'], r['unit']) for r in D['scissors']['series'] if r['source'] == 'FRED']",
+      "falsified_if": "The WTI row is missing, duplicated or carries a different unit, or another FRED row uses a unit other than index."
+    },
+    {
       "id": "cs-gas-coverage-latest",
       "text": "In 2025, prices from the U.S. Energy Information Administration (EIA) covered 1.0% of Ohio’s industrial gas deliveries and 13.0% of industrial gas deliveries nationwide.",
       "source": "EIA annual series N3035OH4 and N3035US4, cost-scissors/data/gas-coverage.json",
