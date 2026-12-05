@@ -82,6 +82,7 @@ const PRINTS = {
    dollar. A page whose own data or claims carry one must list that input. */
 const USES = {
   census_state_hs_exports: [/intltrade\/exports\/statehs/],
+  qcew: [/data\.bls\.gov\/cew\/data\/api\/\d{4}\/a\/industry\/(3252|3255|326)\.csv/],
   eia_prices: [/henry hub natural gas spot/, /ohio industrial electricity price/],
   bea_sagdp2: [/sagdp2_ohio\.csv/],
   ohio_polymers: [/odsa_b403_ohio-polymers-industry_2019-06/],

@@ -90,7 +90,7 @@ const CASES = [
   {gate: "provenance", page: "value-per-worker", args: ["churn", "value-per-worker"],
    expect: /^churn +ok  1 of 1[^\n]*\n[\s\S]*^value-per-worker +UNCHECKED\b/m, defect: "none of the page’s three credits has a fingerprint set",
    file: "tools/provenance.mjs",
-   inject: s => s.replace(/^  (?:economic_census_manufacturing|census_state_hs_exports|qcew): \[.*\],\n/gm, "")},
+   inject: s => s.replace(/^  (?:economic_census_manufacturing|census_state_hs_exports|qcew): +\[".*\],\n/gm, "")},
   {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],
    expect: /^value-per-worker +SUSPECT\b[^\n]*economic_census_manufacturing/m, defect: "the Census set points to an absent table",
    file: "tools/provenance.mjs",
@@ -117,6 +117,16 @@ const CASES = [
      const registry = JSON.parse(s);
      registry.by_artifact["value-per-worker"] =
        registry.by_artifact["value-per-worker"].filter(key => key !== "census_state_hs_exports");
+     return JSON.stringify(registry);
+   }},
+  {gate: "provenance", page: "value-per-worker", args: ["value-per-worker"],
+   expect: /UNCREDITED.*qcew/,
+   defect: "the export employment data lose their BLS credit",
+   file: "_data/SOURCES.json",
+   inject: s => {
+     const registry = JSON.parse(s);
+     registry.by_artifact["value-per-worker"] =
+       registry.by_artifact["value-per-worker"].filter(key => key !== "qcew");
      return JSON.stringify(registry);
    }},
   {gate: "verify", page: "value-per-worker", args: ["value-per-worker"],

@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8318,
+   "words_total": 8377,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -163,7 +163,7 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3653,
+   "words_total": 3712,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -172,7 +172,7 @@
   "occupations": {
    "screens": 12.2,
    "words_shown": 900,
-   "words_total": 5841,
+   "words_total": 5900,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -190,7 +190,7 @@
   "peers": {
    "screens": 9,
    "words_shown": 900,
-   "words_total": 4893,
+   "words_total": 4952,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4067,
+   "words_total": 4126,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -252,7 +252,7 @@
   "wages": {
    "screens": 11,
    "words_shown": 985,
-   "words_total": 4555,
+   "words_total": 4614,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
@@ -738,6 +738,48 @@
    "measure": "words_total",
    "from": 1662,
    "to": 2880,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "words_total",
+   "from": 8318,
+   "to": 8377,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "location-quotient",
+   "measure": "words_total",
+   "from": 3653,
+   "to": 3712,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "occupations",
+   "measure": "words_total",
+   "from": 5841,
+   "to": 5900,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "peers",
+   "measure": "words_total",
+   "from": 4893,
+   "to": 4952,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "realwage",
+   "measure": "words_total",
+   "from": 4067,
+   "to": 4126,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "wages",
+   "measure": "words_total",
+   "from": 4555,
+   "to": 4614,
    "decision": "2026-12-05"
   }
  ]

@@ -504,3 +504,5 @@ The measured ceilings rise on Cost Scissors from 9.9 to 10.2 phone screens, from
 Use the ten states with the most polymer jobs in 2024 for every year from 2021 through 2025. The jobs come from the Bureau of Labor Statistics. The section reports the Census Bureau’s state of origin of movement and keeps the export comparison beside the two Economic Census measures. The owner is the first reader. Check for non-use on 31 January 2027.
 
 The measured ceilings rise from 5.5 to 6.1 phone screens, from 703 to 803 words shown, and from 1,662 to 2,880 words total. The total includes the state figures and the two new source credits.
+
+The shared employment source note adds 59 folded words to six pages with total-word ceilings. Cluster health rises from 8,318 to 8,377, Location quotient from 3,653 to 3,712, Occupations from 5,841 to 5,900, Peers from 4,893 to 4,952, Real wage from 4,067 to 4,126, and Wages from 4,555 to 4,614.
