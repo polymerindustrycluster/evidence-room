@@ -19,6 +19,29 @@ the charts that need scripting. The figure check on the GDP claim page skips
 the footer’s corrections block: a dated note is hand-written, and its date is
 not a figure.
 
+## 2026-12-05 — Count withheld rows on Questions
+
+The owner chose the eighteen-county comparison for Questions. Count flagged and absent cells
+separately in the 2024 and 2025 private-sector annual files. Count each code as a cell, including
+the two nested metalworking codes. Keep the job counts open. The first reader is the owner.
+Record non-use on 31 January 2027.
+
+The closed entry raises the Questions ceiling from 525 to 541 words shown and from 2,276 to
+2,532 words total. The measured phone length goes from 4.4 to 4.5 screens.
+
+The source register repeats the Questions filter and local script credit in the folded methods
+of other pages that use QCEW. Six pages need 76 more total words each. Their visible word
+counts hold.
+
+| Page | Previous total-word ceiling | New total-word ceiling |
+|---|---:|---:|
+| cluster-health | 8,309 | 8,385 |
+| location-quotient | 3,676 | 3,752 |
+| occupations | 5,841 | 5,917 |
+| peers | 4,904 | 4,980 |
+| realwage | 4,067 | 4,143 |
+| wages | 4,555 | 4,631 |
+
 ## 2026-12-04 — Henry Hub unit and EIA price series
 
 The Henry Hub series reports dollars per million British thermal units of gas ($/MMBtu).

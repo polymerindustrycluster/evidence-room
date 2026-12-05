@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8309,
+   "words_total": 8385,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -163,7 +163,7 @@
   "location-quotient": {
    "screens": 10.3,
    "words_shown": 900,
-   "words_total": 3676,
+   "words_total": 3752,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -172,7 +172,7 @@
   "occupations": {
    "screens": 12.2,
    "words_shown": 900,
-   "words_total": 5841,
+   "words_total": 5917,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -190,7 +190,7 @@
   "peers": {
    "screens": 9,
    "words_shown": 900,
-   "words_total": 4904,
+   "words_total": 4980,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4067,
+   "words_total": 4143,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -252,7 +252,7 @@
   "wages": {
    "screens": 11,
    "words_shown": 985,
-   "words_total": 4555,
+   "words_total": 4631,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
@@ -261,9 +261,9 @@
   "unanswered": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 2276,
-   "words_shown": 525,
-   "screens": 4.4
+   "words_total": 2532,
+   "words_shown": 541,
+   "screens": 4.5
   },
   "forty-billion": {
    "screens": 3.7,
@@ -738,6 +738,69 @@
    "measure": "words_total",
    "from": 4893,
    "to": 4904,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "words_total",
+   "from": 8309,
+   "to": 8385,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "location-quotient",
+   "measure": "words_total",
+   "from": 3676,
+   "to": 3752,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "occupations",
+   "measure": "words_total",
+   "from": 5841,
+   "to": 5917,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "peers",
+   "measure": "words_total",
+   "from": 4904,
+   "to": 4980,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "realwage",
+   "measure": "words_total",
+   "from": 4067,
+   "to": 4143,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "wages",
+   "measure": "words_total",
+   "from": 4555,
+   "to": 4631,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "unanswered",
+   "measure": "words_total",
+   "from": 2276,
+   "to": 2532,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "unanswered",
+   "measure": "words_shown",
+   "from": 525,
+   "to": 541,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "unanswered",
+   "measure": "screens",
+   "from": 4.4,
+   "to": 4.5,
    "decision": "2026-12-05"
   }
  ]
