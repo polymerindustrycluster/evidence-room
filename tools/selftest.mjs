@@ -907,6 +907,12 @@ const CASES = [
    inject: s => s.replace('class="pv-mark" viewBox="-30 -30 289.182 294.048" aria-hidden="true"',
                           'class="pv-mark" viewBox="-30 -30 289.182 294.048" role="img" aria-label="Polymer Industry Cluster"')},
 
+  ...["value-per-worker", "forty-billion"].map(page => ({
+    gate: "verify", page, args: [page], expect: /nojs:notice says charts and tables need JavaScript/,
+    defect: "the JavaScript-off notice says tables need scripting",
+    inject: s => s.replace(/To see this page’s charts? you need JavaScript;/,
+                          "This page’s charts and tables need JavaScript;"),
+  })),
   {gate: "verify", page: "atlas", args: ["atlas"], expect: /nojs:1 of 1 text-version block\(s\) shown with scripting off/,
    defect: "a story that, with scripting off, loses its revision date, breaks-if line and citation",
    inject: s => s.replace(/<noscript><div class="pv-nojs">[\s\S]*?<\/noscript>/, "")},

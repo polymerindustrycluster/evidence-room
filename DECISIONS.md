@@ -6,6 +6,42 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-05 — Separate absent county records from withheld figures and name the state geographies
+
+Concentration distinguishes county records marked N from counties with no row.
+Its total-word ceiling rises from 3,653 to 3,676 and its phone-screen ceiling
+rises from 10 to 10.3 for the corrected table, chart key and dated note.
+Cluster Health’s total-word ceiling falls from 8,318 to 8,309 after its Scale
+tile and glossary name the two kinds of gap. Peers’ total-word ceiling rises
+from 4,893 to 4,904 to name the state geographies. The 51 disclosed areas are
+the 50 states and Puerto Rico. The two corrected JavaScript notices name
+the charts that need scripting. The figure check on the GDP claim page skips
+the footer’s corrections block: a dated note is hand-written, and its date is
+not a figure.
+
+## 2026-12-05 — Count withheld rows on Questions
+
+The owner chose the eighteen-county comparison for Questions. Count flagged and absent cells
+separately in the 2024 and 2025 private-sector annual files. Count each code as a cell, including
+the two nested metalworking codes. Keep the job counts open. The first reader is the owner.
+Record non-use on 31 January 2027.
+
+The closed entry raises the Questions ceiling from 525 to 541 words shown and from 2,276 to
+2,532 words total. The measured phone length goes from 4.4 to 4.5 screens.
+
+The source register repeats the Questions filter and local script credit in the folded methods
+of other pages that use QCEW. Six pages need 76 more total words each. Their visible word
+counts hold.
+
+| Page | Previous total-word ceiling | New total-word ceiling |
+|---|---:|---:|
+| cluster-health | 8,309 | 8,385 |
+| location-quotient | 3,676 | 3,752 |
+| occupations | 5,841 | 5,917 |
+| peers | 4,904 | 4,980 |
+| realwage | 4,067 | 4,143 |
+| wages | 4,555 | 4,631 |
+
 ## 2026-12-04 — Henry Hub unit and EIA price series
 
 The Henry Hub series reports dollars per million British thermal units of gas ($/MMBtu).
@@ -503,6 +539,6 @@ The measured ceilings rise on Cost Scissors from 9.9 to 10.2 phone screens, from
 
 Use the ten states with the most polymer jobs in 2024 for every year from 2021 through 2025. The jobs come from the Bureau of Labor Statistics. The section reports the Census Bureau’s state of origin of movement and keeps the export comparison beside the two Economic Census measures. The owner is the first reader. Check for non-use on 31 January 2027.
 
-The measured ceilings rise from 5.5 to 6.1 phone screens, from 703 to 803 words shown, and from 1,662 to 2,880 words total. The total includes the state figures and the two new source credits.
+The measured ceilings rise from 5.5 to 6.2 phone screens, from 703 to 803 words shown, and from 1,662 to 2,953 words total. The total includes the state figures and the two new source credits.
 
-The shared employment source note adds 59 folded words to six pages with total-word ceilings. Cluster health rises from 8,318 to 8,377, Location quotient from 3,653 to 3,712, Occupations from 5,841 to 5,900, Peers from 4,893 to 4,952, Real wage from 4,067 to 4,126, and Wages from 4,555 to 4,614.
+The shared employment source note adds 56 folded words to six pages with total-word ceilings. Cluster health rises from 8,385 to 8,441, Location quotient from 3,752 to 3,808, Occupations from 5,917 to 5,973, Peers from 4,980 to 5,036, Real wage from 4,143 to 4,199, and Wages from 4,631 to 4,687.

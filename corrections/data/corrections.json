@@ -5,10 +5,115 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 105
+  "n_entries": 112
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-05-8",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — Absent county rows counted as withheld, *location-quotient*",
+   "label": "",
+   "title_html": "Absent county rows counted as withheld, <em>location-quotient</em>",
+   "pages": [
+    "location-quotient"
+   ],
+   "html": "<p><b>Correction, 5 December 2026:</b> The 2025 grid showed two resin cells as withheld. Mahoning and Trumbull have no resin row in the bureau’s file for 2025. The scatter note grouped 21 missing combinations as withheld. The bureau flagged 19 and has no row for 2. The trend counted absent rows as withheld. For resin the withheld counts change from 6 to 4 in 2015, 7 to 5 in 2016 and 2017, 7 to 6 in 2018 through 2020, 6 to 5 in 2021, 6 to 4 in 2022, 8 to 6 in 2023 and 2024, and 7 to 5 in 2025. For paint they change from 6 to 4 in 2015, 6 to 5 in 2016 and 2017, 4 to 3 in 2018 and 3 to 2 in 2019. Job counts and location quotients stay the same.</p>",
+   "flags": {
+    "location-quotient": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-05-7",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — Withheld count in the jobs tile, *cluster-health*",
+   "label": "",
+   "title_html": "Withheld count in the jobs tile, <em>cluster-health</em>",
+   "pages": [
+    "cluster-health"
+   ],
+   "html": "<p><b>Correction, 5 December 2026:</b> The Scale tile and glossary counted 12 of the 36 industry-county figures as withheld in 2025. The bureau withheld 10. For the other 2 there is no row in the bureau’s file. The 24,032 jobs counted in the 24 disclosed figures stay the same.</p>",
+   "flags": {
+    "cluster-health": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-05-6",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — State-level ranking and disclosure labels, *peers*",
+   "label": "",
+   "title_html": "State-level ranking and disclosure labels, <em>peers</em>",
+   "pages": [
+    "peers"
+   ],
+   "html": "<p><b>Correction, 5 December 2026:</b> The rankings caption and disclosure chart described 51 areas as states. The areas are the 50 states and Puerto Rico. The sentence about metro jobs attributed the 721,430 jobs to the states alone. That sum includes Puerto Rico’s 1,712 jobs. No figure changes.</p>",
+   "flags": {
+    "peers": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-05-5",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — State geography in the front-page chart description, *index*",
+   "label": "",
+   "title_html": "State geography in the front-page chart description, <em>index</em>",
+   "pages": [
+    "index"
+   ],
+   "html": "<p>The lead chart’s image description said the ranking was by state. The 51 areas in the ranking are the 50 states and Puerto Rico. No figure changes.</p>",
+   "flags": {
+    "index": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-05-4",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — Geography in the national rank definition, *scorecard*",
+   "label": "",
+   "title_html": "Geography in the national rank definition, <em>scorecard</em>",
+   "pages": [
+    "scorecard"
+   ],
+   "html": "<p><b>Correction, 5 December 2026:</b> The national rank row defined the comparison as the 50 states and the District of Columbia. The 51 disclosed areas are the 50 states and Puerto Rico. No figure changes.</p>",
+   "flags": {
+    "scorecard": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-05-3",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — JavaScript notice for the capital spending table, *value-per-worker*",
+   "label": "",
+   "title_html": "JavaScript notice for the capital spending table, <em>value-per-worker</em>",
+   "pages": [
+    "value-per-worker"
+   ],
+   "html": "<p><b>Correction, 5 December 2026:</b> The notice for readers without JavaScript said the tables needed it. The capital spending table already worked without JavaScript. No figure changes.</p>",
+   "flags": {
+    "value-per-worker": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-05-2",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — JavaScript notice on a page without tables, *forty-billion*",
+   "label": "",
+   "title_html": "JavaScript notice on a page without tables, <em>forty-billion</em>",
+   "pages": [
+    "forty-billion"
+   ],
+   "html": "<p><b>Correction, 5 December 2026:</b> The notice for readers without JavaScript said the tables needed it. The page had no table. No figure changes.</p>",
+   "flags": {
+    "forty-billion": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-05-1",
    "date": "2026-12-05",

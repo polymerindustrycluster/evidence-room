@@ -1206,6 +1206,46 @@
    ]
   },
   {
+   "script": "derive_unanswered_withheld_cells.py",
+   "kind": "derive",
+   "what_it_adds": "Recounts released, flagged and absent cells and the establishment counts on flagged rows.",
+   "what_one_row_is": "One private-sector county and industry code in one year.",
+   "traps": "Absent rows have no disclosure flag. Code 332 includes 3327.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 318
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "qcew"
+   ],
+   "consuming_pages": [
+    "unanswered"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "derive_value_added.py",
    "kind": "derive",
    "what_it_adds": "Ohio's four- and six-digit mix-adjusted value-added gaps and the state ranks, with source receipts and the 2022 Ohio residual check. Also the cluster's county count, each year's count of county rows for NAICS 326, and Ohio's capital spending against US rates at Ohio's industry mix.",
