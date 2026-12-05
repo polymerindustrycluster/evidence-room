@@ -6,6 +6,17 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-05 — Separate absent county records from withheld figures and name the state geographies
+
+Concentration distinguishes county records marked N from counties with no row.
+Its total-word ceiling rises from 3,653 to 3,676 and its phone-screen ceiling
+rises from 10 to 10.3 for the corrected table, chart key and dated note.
+Cluster Health’s total-word ceiling falls from 8,318 to 8,309 after its Scale
+tile and glossary name the two kinds of gap. Peers’ total-word ceiling rises
+from 4,893 to 4,904 to name the state geographies. The 51 disclosed areas are
+the 50 states and Puerto Rico. The two corrected JavaScript notices name
+the charts that need scripting.
+
 ## 2026-12-04 — Henry Hub unit and EIA price series
 
 The Henry Hub series reports dollars per million British thermal units of gas ($/MMBtu).
