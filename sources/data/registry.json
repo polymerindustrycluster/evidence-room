@@ -3,12 +3,12 @@
   "status": "PUBLISHED",
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
   "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Twenty-one entries record terms alone. Two record both terms and a licence.",
-  "caution": "Six of the 50 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable. Seven of the 50 sources need a free API key: State GDP by industry, Census business patterns, EIA energy prices, FRED price series, Census QWI workforce indicators, College Scorecard earnings, USPTO patent applications."
+  "caution": "Six of the 54 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable. Eight of the 54 sources need a free API key: State GDP by industry, Census business patterns, EIA energy prices, FRED price series, PatentsView inventor links, Census QWI workforce indicators, College Scorecard earnings, USPTO patent applications."
  },
  "sources": [
   {
@@ -1974,6 +1974,154 @@
    "n_pages": 1
   },
   {
+   "key": "patentsview_current_cpc",
+   "name": "PatentsView current classes",
+   "short": "PatentsView current classes",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_cpc_current.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Classes in the PatentsView release.",
+   "good": "Find grants with a C08 class.",
+   "cannot": "A grant can carry several classes.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-11-23"
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "patentsview_grants",
+   "name": "PatentsView grants",
+   "short": "PatentsView grants",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_patent.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "US grant dates and types.",
+   "good": "Count grants by year and type.",
+   "cannot": "Addresses come from linked tables.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-11-23"
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "patentsview_inventor_links",
+   "name": "PatentsView inventor links",
+   "short": "PatentsView inventor links",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://api.uspto.gov/api/v1/datasets/products/files/PVGPATDIS/g_inventor_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": true,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Links from grants to inventor locations.",
+   "good": "Find the listed inventor addresses for each grant.",
+   "cannot": "A link can lack a usable location.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-12-05"
+    ],
+    [
+     "access",
+     "The file API used USPTO_API_KEY. The builder reads the held archive."
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "patentsview_locations",
+   "name": "PatentsView locations",
+   "short": "PatentsView locations",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_location_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Location records and country codes.",
+   "good": "Read the country linked to an inventor address.",
+   "cannot": "Some country codes are missing.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-11-23"
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "perm",
    "name": "Permanent labor certification disclosures",
    "short": "Permanent labor certification disclosures",
@@ -2391,6 +2539,17 @@
    "n_sources": 5
   },
   {
+   "slug": "patents",
+   "sources": [
+    "patentsview_current_cpc",
+    "patentsview_grants",
+    "patentsview_inventor_links",
+    "patentsview_locations",
+    "uspto"
+   ],
+   "n_sources": 5
+  },
+  {
    "slug": "programs",
    "sources": [
     "ipeds_control_cips",
@@ -2509,13 +2668,6 @@
    "n_sources": 1
   },
   {
-   "slug": "patents",
-   "sources": [
-    "uspto"
-   ],
-   "n_sources": 1
-  },
-  {
    "slug": "peers",
    "sources": [
     "qcew"
@@ -2562,14 +2714,15 @@
   }
  ],
  "totals": {
-  "n_sources": 50,
+  "n_sources": 54,
   "n_pages": 28,
-  "n_key_required": 7,
+  "n_key_required": 8,
   "key_sources": [
    "bea_sagdp2",
    "cbp",
    "eia_prices",
    "fred",
+   "patentsview_inventor_links",
    "qwi",
    "scorecard_fos_polymer",
    "uspto"
@@ -2583,9 +2736,9 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 211,
+  "n_filter_lines": 220,
   "routes": {
-   "bulk": 14,
+   "bulk": 18,
    "internal": 6,
    "api": 17,
    "portal": 13
@@ -2599,22 +2752,21 @@
    "onet_education"
   ],
   "n_terms": 23,
-  "n_public": 44,
+  "n_public": 48,
   "most_used": "qcew",
   "most_used_pages": 8,
-  "n_single_source_pages": 9,
+  "n_single_source_pages": 8,
   "single_source_pages": [
    "churn",
    "laborshed",
    "location-quotient",
-   "patents",
    "peers",
    "reach",
    "revisions",
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 67,
+  "n_build_scripts": 68,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -4058,12 +4210,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 587,
+  "n_claims": 591,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 565,
+  "n_auto": 569,
   "n_hub_claims": 7,
-  "n_site_claims": 594,
+  "n_site_claims": 598,
   "n_site_pages": 30
  },
  "vintage": {

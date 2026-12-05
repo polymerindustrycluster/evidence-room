@@ -79,6 +79,7 @@ revisions and release-year changes can legitimately move results.
 | Page data file | Producer | Result |
 |-|-|-|
 | `patents/data/patents.json` | `fetch_patents.py` | **Producer corrected 2026-11-02; result not re-verified.** This row credited `derive_patents.py`, which writes `_data/build/patents.json` in a different shape (no `rows` or `bases`). `fetch_patents.py` writes the page's file, and a copy at `_data/patents.json`. The "Exact" recorded here on 2026-08-31 does not say which script's output was compared, so it is not carried forward. |
+| `patents/data/patents-no-us-inventor.json` | `derive_patents_no_us_inventor.py` | Offline recount from the held PatentsView archives. The builder verifies source hashes and archive CRCs before comparing the snapshot. See `patents/README.md`. |
 | `location-quotient/data/lq.json` | `derive_lq.py` | Data exact (`naics`, `areas`, `cells`, `composite` all identical). `meta` prose is older than the page. |
 | `churn/data/churn.json` | `derive_rest.py` | Data exact; `meta` prose older. |
 | `federal-money/data/federal.json` | `derive_rest.py` | Data exact; `meta` prose older. |

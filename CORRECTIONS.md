@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-05 — Address filters in the application counts, *patents*
+
+The address section said every count used the inventor’s correspondence address. The same paragraph also gives a count by applicant address. One comparison counts filings without naming a country. The address sentence now names the application series that use inventor correspondence addresses.
+
 ## 2026-12-05 — Two producer price series carried the wrong names, *cost-scissors, revisions, cluster-health, sources*
 
 The source entry for the Federal Reserve Bank of St. Louis price series named series WPU072 “PPI rubber and plastic products”. That is the title of its parent group, series WPU07. WPU072 is “Plastic Products”, a series within that group. The same entry named series WPU066 “PPI plastics resins and materials”. Its title is “Plastic Resins and Materials”. Cost Scissors also gave both old names in two tables and in one chart's hover text and its labels for screen readers, and its data file carried them as row labels. The Revisions and Cluster Health data files carried the old WPU072 label; the Revisions chart already said “Plastic products”. The series codes were always right, and no value changes. This log's entry of 1 September 2026 also used the group's name for WPU072; it stands as written.

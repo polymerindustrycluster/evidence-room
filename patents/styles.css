@@ -27,6 +27,10 @@
 .foot-k{margin:0;font-size:var(--fs-4);
   font-weight:900;color:var(--muted)}
 .foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
+#grant-year-table table{min-width:0}
+@media (max-width: 640px){
+  #grant-year-table :is(th,td){padding-inline:3px}
+}
 @media (max-width: 760px){
   .foot-links{grid-template-columns:1fr}
 }

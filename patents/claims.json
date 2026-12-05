@@ -15,6 +15,7 @@
  "_note": "Every complete-year figure re-runs against data/patents.json, which is the same file the charts render from. The degree echo re-runs against the talent page's own shipped data, so the two pages cannot drift apart silently.",
  "data": {
   "p": "patents.json",
+  "grants": "patents-no-us-inventor.json",
   "occ": "../../occupations/data/viz-data.json"
  },
  "claims": [
@@ -131,6 +132,108 @@
     {"figure": "56 percent", "noun": "degrees"},
     {"figure": "25 percent", "noun": "Ohio’s polymer filings"}
    ]
+  },
+  {
+   "id": "pat-grant-threshold",
+   "text": "More than half of US polymer patent grants now list no US inventor.",
+   "source": "patents/data/patents-no-us-inventor.json; C08; US; 2025 grant year; PatentsView Q4 2025",
+   "assert": "(lambda r: 2 * r['all_abroad'] > r['grants'])(one(r for r in D['grants']['rows'] if r['year'] == 2025 and r['cohort'] == 'C08'))",
+   "falsified_if": "A recount puts the confirmed share at half or less for 2025.",
+   "counts": [
+    {
+     "figure": "More than half of",
+     "noun": "US polymer patent grants"
+    }
+   ],
+   "scope": {
+    "industry": "C08",
+    "place": "US",
+    "period": "2025 grant year",
+    "source": "PatentsView",
+    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
+   },
+   "guards": "More than half of US polymer patent grants now list no US inventor.",
+   "breaks_if": "A recount puts the confirmed share at half or less for 2025."
+  },
+  {
+   "id": "pat-grant-years",
+   "text": "In 2025, every listed inventor address was outside the US on 4,348 of 6,492 polymer grants, or 66.97 percent. Another 2,118 grants had a US inventor address. On 26 grants, no inventor had a known US address and at least one inventor’s country was missing. If all 26 counted, the share would be 67.38 percent.",
+   "source": "patents/data/patents-no-us-inventor.json; C08; US; 2015–2025 grant years; PatentsView Q4 2025",
+   "assert": "[(r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) for r in D['grants']['rows']] == [(2015, 6869, 2812, 3958, 99, '57.62', '59.06'), (2016, 7247, 2961, 4195, 91, '57.89', '59.14'), (2017, 7513, 3047, 4392, 74, '58.46', '59.44'), (2018, 7207, 2837, 4302, 68, '59.69', '60.64'), (2019, 7939, 3088, 4810, 41, '60.59', '61.10'), (2020, 8216, 3160, 5006, 50, '60.93', '61.54'), (2021, 7390, 2929, 4426, 35, '59.89', '60.37'), (2022, 6734, 2447, 4254, 33, '63.17', '63.66'), (2023, 6798, 2686, 4087, 25, '60.12', '60.49'), (2024, 6993, 2540, 4423, 30, '63.25', '63.68'), (2025, 6492, 2118, 4348, 26, '66.97', '67.38')] and all(r['cohort'] == 'C08' and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'] for r in D['grants']['rows']) and [(r['file'], r['sha256'], r['fetched']) for r in D['grants']['receipts']] == [('g_patent.tsv.zip', '66fa35c7a035ae72ca8af6fa38594510239f8b52aae06418170dbcdad6fcc9a4', '2026-11-23'), ('g_cpc_current.tsv.zip', '3e117660a3446c5f9efd4fb7e8bcc39200660a9dd057ea9afa3925dbf6ee851b', '2026-11-23'), ('g_location_disambiguated.tsv.zip', '526023908343f28491ebe6ea9d0568dfae219418f9c128d8a0c4f49e0ce9d6d9', '2026-11-23'), ('g_inventor_disambiguated.tsv.zip', 'f1148d8c57e2c7d28062b4f572d9a9060eb537c4c62f54d69c63a047b7944385', '2026-12-05'), ('PatentsView-granted-data-dictionary-2024.pdf', 'e4c59d7a366eff724b792e17ced1451cd73b1d58f26e0624cc20bada9f0d537d', '2026-11-23')] and D['grants']['meta']['fetched'] == '2026-12-05' and D['grants']['meta']['source'] == 'PatentsView, Q4 2025 grant release through 31 December 2025'",
+   "falsified_if": "Any grant-year count, share or source receipt differs.",
+   "counts": [
+    {
+     "figure": "4,348 of 6,492",
+     "noun": "polymer grants"
+    },
+    {
+     "figure": "66.97 percent",
+     "noun": "polymer grants"
+    },
+    {
+     "figure": "Another 2,118",
+     "noun": "grants"
+    },
+    {
+     "figure": "On 26",
+     "noun": "grants"
+    },
+    {
+     "figure": "all 26 counted",
+     "noun": "share"
+    },
+    {
+     "figure": "67.38 percent",
+     "noun": "share"
+    }
+   ],
+   "scope": {
+    "industry": "C08",
+    "place": "US",
+    "period": "2015–2025 grant years",
+    "source": "PatentsView",
+    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
+   }
+  },
+  {
+   "id": "pat-grant-all",
+   "text": "The confirmed share was 56.76 percent across all US grants in the 2025 grant year.",
+   "source": "patents/data/patents-no-us-inventor.json; All grant types; US; 2025 grant year; PatentsView Q4 2025",
+   "assert": "(lambda r: (r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) == (2025, 378741, 162536, 214971, 1234, '56.76', '57.09') and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'])(one(r for r in D['grants']['baselines'] if r['cohort'] == 'all')) and [r['cohort'] for r in D['grants']['baselines']] == ['all', 'utility-outside-C08']",
+   "falsified_if": "The baseline grant count, address partition or share differs.",
+   "counts": [
+    {
+     "figure": "56.76 percent across",
+     "noun": "all US grants"
+    }
+   ],
+   "scope": {
+    "industry": "All grant types",
+    "place": "US",
+    "period": "2025 grant year",
+    "source": "PatentsView",
+    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
+   }
+  },
+  {
+   "id": "pat-grant-utility-outside-C08",
+   "text": "The confirmed share was 55.24 percent among US utility grants in the 2025 grant year.",
+   "source": "patents/data/patents-no-us-inventor.json; Utility grants outside C08; US; 2025 grant year; PatentsView Q4 2025",
+   "assert": "(lambda r: (r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) == (2025, 319330, 141905, 176402, 1023, '55.24', '55.56') and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'])(one(r for r in D['grants']['baselines'] if r['cohort'] == 'utility-outside-C08')) and [r['cohort'] for r in D['grants']['baselines']] == ['all', 'utility-outside-C08']",
+   "falsified_if": "The baseline grant count, address partition or share differs.",
+   "counts": [
+    {
+     "figure": "55.24 percent among",
+     "noun": "US utility grants"
+    }
+   ],
+   "scope": {
+    "industry": "Utility grants outside C08",
+    "place": "US",
+    "period": "2025 grant year",
+    "source": "PatentsView",
+    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
+   }
   }
  ]
 }

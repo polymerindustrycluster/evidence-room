@@ -31,6 +31,10 @@ const REG = JSON.parse(readFileSync("_data/SOURCES.json", "utf8"));
 
 /* What each source leaves behind. Verified against a page known to use it. */
 const PRINTS = {
+  patentsview_grants: ["g_patent.tsv.zip"],
+  patentsview_current_cpc: ["g_cpc_current.tsv.zip"],
+  patentsview_locations: ["g_location_disambiguated.tsv.zip"],
+  patentsview_inventor_links: ["g_inventor_disambiguated.tsv.zip"],
   bea_sagdp2: ["sagdp2_ohio.csv"],
   ohio_polymers: ["odsa_b403_ohio-polymers-industry_2019-06"],
   cluster_framework: ["2022-03_gac_polymer-industry"],
@@ -80,6 +84,10 @@ const PRINTS = {
    leaves marks no other source can: its award IDs, its grant number, its totals to the
    dollar. A page whose own data or claims carry one must list that input. */
 const USES = {
+  patentsview_grants: [/g_patent\.tsv\.zip/],
+  patentsview_current_cpc: [/g_cpc_current\.tsv\.zip/],
+  patentsview_locations: [/g_location_disambiguated\.tsv\.zip/],
+  patentsview_inventor_links: [/g_inventor_disambiguated\.tsv\.zip/],
   eia_prices: [/henry hub natural gas spot/, /ohio industrial electricity price/],
   bea_sagdp2: [/sagdp2_ohio\.csv/],
   ohio_polymers: [/odsa_b403_ohio-polymers-industry_2019-06/],

@@ -564,6 +564,67 @@
    "script": "_data/build/fetch_odjfs_projections.py",
    "key_required": false
   },
+  "patentsview_grants": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView grants",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_patent.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-11-23"
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": false
+  },
+  "patentsview_current_cpc": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView current classes",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_cpc_current.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-11-23"
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": false
+  },
+  "patentsview_locations": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView locations",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_location_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-11-23"
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": false
+  },
+  "patentsview_inventor_links": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView inventor links",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://api.uspto.gov/api/v1/datasets/products/files/PVGPATDIS/g_inventor_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-12-05",
+    "access": "The file API used USPTO_API_KEY. The builder reads the held archive."
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": true
+  },
   "uspto": {
    "script_roles": ["fetch"],
    "name": "USPTO Open Data Portal, patent applications search",
@@ -968,7 +1029,11 @@
    "ipeds"
   ],
   "patents": [
-   "uspto"
+   "uspto",
+   "patentsview_grants",
+   "patentsview_current_cpc",
+   "patentsview_locations",
+   "patentsview_inventor_links"
   ],
   "atlas": [
    "ipeds_programs_census",

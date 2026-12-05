@@ -1,6 +1,7 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["patents"], "pattern": "every count on this page keys on the inventor['’]s correspondence address", "correction": "2026-12-05 Address filters in the application counts"},
     {"pages": ["cost-scissors", "revisions", "cluster-health", "sources"], "pattern": "PPI:? rubber and plastic products",
      "correction": "2026-12-05 Two producer price series carried the wrong names"},
     {"pages": ["cost-scissors", "revisions", "cluster-health", "sources"], "pattern": "PPI:? plastics resins and materials",

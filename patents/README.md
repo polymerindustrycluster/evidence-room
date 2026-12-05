@@ -13,12 +13,13 @@ inventor correspondence address in Ohio, in the US, and in each of four anchor c
 ```
 index.html          page shell
 styles.css          page-local CSS
-app.js              charts and table views, drawn from data/patents.json
-data/patents.json   THE DATA (4 KB). Edit the builder, not this.
-claims.json         8 assertions, re-run by _data/build/verify_claims.py
+app.js              charts and tables from the application and grant snapshots
+data/patents.json                   Application counts
+data/patents-no-us-inventor.json    Grant counts and source receipts
+claims.json                         Checks run by _data/build/verify_claims.py
 ```
 
-`claims.json` reads two files: this page’s `patents.json` and the occupations page’s
+`claims.json` reads this page’s two snapshots and the occupations page’s
 `viz-data.json`, which the pipeline note uses to restate the talent page’s degree decline.
 There is no `shots/` folder.
 
@@ -31,21 +32,27 @@ python fetch_patents.py     # NEEDS USPTO_API_KEY (free, account.uspto.gov), rea
                             # patents/data/patents.json in one run.
 ```
 
-`fetch_patents.py` is the only script that writes this page’s file. Its docstring records that
-PatentsView shut down on 2026-03-20 and that Patent Public Search returned HTTP 500 on every
-query, so the Open Data Portal is the one working route. A refetch needs the network and
-a key, and will move the recent years as the publication lag closes.
+`fetch_patents.py` produces the application file. A refetch uses the network and
+`USPTO_API_KEY`. Recent filing years can grow as applications publish.
 
-Do not confuse it with `derive_patents.py`. That script reads a private `_patents_raw.jsonl`
-(gitignored) and writes `_data/build/patents.json`, a different analysis of applications
-credited to firms elsewhere. Its output has `series`, `exporters` and `local`; the page’s file has
-`rows`, `bases` and `trend_complete_years`. `_data/REBUILDING.md` lists `derive_patents.py` as this
-page’s producer. That attribution does not match the shipped file; it is logged on the readmes
-board.
+The grant builder reads four held PatentsView archives and verifies the data
+dictionary receipt. From the repository root, set `STORE` to the held store and run:
+
+```sh
+python3 -I _data/build/derive_patents_no_us_inventor.py --self-test
+python3 -I _data/build/derive_patents_no_us_inventor.py --check --store "$STORE"
+```
+
+The check verifies hashes and ZIP CRCs, then compares the recounted snapshot
+byte for byte. Use `--write` in place of `--check` to rebuild the snapshot from
+those same files. The builder needs Python 3.11 or later and makes no requests.
+The public checks read the committed counts and receipts. The raw join needs
+the held files. The only grant data shipped here are counts.
 
 ## Read before quoting anything from this page
 
-- **Applications are not grants.** Every count is something somebody filed.
+- **Applications and grants use separate year series.** The application charts use filing years.
+  The PatentsView table uses grant years.
 - **Recent years are undercounted by construction.** An application publishes about eighteen
   months after filing. 2023 is the last complete year (`meta.last_complete_year`); 2024 onward
   is fetched and drawn hollow rather than dropped. The 2023 figure is 342 for Ohio. Do not

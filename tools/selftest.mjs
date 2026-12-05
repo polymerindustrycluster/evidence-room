@@ -685,6 +685,18 @@ const CASES = [
    inject: s => s.replace(/Census LEHD LODES \(Longitudinal Employer-Household Dynamics Origin-Destination Employment Statistics\)/,
                           "Census LEHD LODES")},
 
+  {gate: "claims", page: "patents", file: "patents/data/patents-no-us-inventor.json",
+   command: "python3", args: ["_data/build/verify_claims.py", "patents"],
+   expect: /FAIL[^\n]*pat-grant-years/,
+   defect: "one additional confirmed grant in the 2025 polymer row",
+   inject: s => {
+     const snapshot = JSON.parse(s);
+     const row = snapshot.rows.find(row => row.year === 2025);
+     row.all_abroad++;
+     row.with_us--;
+     return JSON.stringify(snapshot, null, 2) + "\n";
+   }},
+
   {gate: "style", page: "patents", args: ["patents"], expect: /stale-debt:HTTP/,
    defect: "an acronym debt entry the page no longer needs, which would excuse the next bare " +
            "reference without anyone seeing it",
