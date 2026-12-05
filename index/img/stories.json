@@ -200,7 +200,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "bc3a215bad5be6590adee2431d6d801a13397d9240c16f4278a9fdc1b8e355da",
+    "inputs": "4b0c89bba5927a56c3885b05258755576a2e1724f71094db168cb3b3d652d7a4",
     "image": "9742cacf75a8af8c233e6eba45df3afb5414fa68c9a4bd0708d5a4e6ac3e744e",
     "alt": "Three prices along the polymer chain, each against its own January 2019 cost set to 100, drawn from its highest month to its latest, July 2026. By then natural gas had come all the way back and cost less than it did in 2019, resin had come part of the way, and finished polymer products had not come back at all.",
     "figure": {
@@ -220,7 +220,7 @@
     }
   },
   "sources": {
-    "inputs": "a0fbea9a3cd8828eec9122b95728fd5f90d33430e136cb79a53e59747e8a069a",
+    "inputs": "931a757de86a73149791ffef29f01e028d1bd88e388340cf71a54351f029af9f",
     "image": "6e50f2ba3ed15af98dd924306b6652311620b8ff438bfad1936c8dc93904ae73",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {

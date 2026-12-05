@@ -119,7 +119,7 @@ series = collections.defaultdict(list)
 for r in eia:
     series[(r["label"], r["unit"], "EIA", "feedstock")].append((r["date"], r["value"]))
 for r in fred:
-    series[(r["label"], "index", "FRED", r.get("stage", "context"))].append(
+    series[(r["label"], "usd_per_barrel" if r["series"] == "WTISPLC" else "index", "FRED", r.get("stage", "context"))].append(
         (r["date"], r["value"]))
 BASE = "2019-01-01"
 scissors = []
@@ -143,7 +143,7 @@ for (label, unit, src, stage), pts in series.items():
                      "points": idx})
 out("cost-scissors", "scissors.json", {
     "meta": {"status": "PUBLISHED",
-             "sources": "U.S. EIA (energy prices) and FRED/BLS (producer price indexes)",
+             "sources": "U.S. EIA (gas and electricity) and FRED (WTI crude oil; BLS producer price indexes)",
              "row": "one (series, month) observation",
              "rebasing": f"Every series is indexed to 100 at {BASE}. Levels are in different "
                          "units ($/MMBtu, dollars per barrel of crude oil, ¢/kWh, index points) and are NEVER drawn on a shared "
