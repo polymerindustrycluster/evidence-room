@@ -145,13 +145,6 @@
      "noun": "US polymer patent grants"
     }
    ],
-   "scope": {
-    "industry": "C08",
-    "place": "US",
-    "period": "2025 grant year",
-    "source": "PatentsView",
-    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
-   },
    "guards": "More than half of US polymer patent grants now list no US inventor.",
    "breaks_if": "A recount puts the confirmed share at half or less for 2025."
   },
@@ -186,14 +179,7 @@
      "figure": "67.38 percent",
      "noun": "share"
     }
-   ],
-   "scope": {
-    "industry": "C08",
-    "place": "US",
-    "period": "2015–2025 grant years",
-    "source": "PatentsView",
-    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
-   }
+   ]
   },
   {
    "id": "pat-grant-all",
@@ -206,18 +192,11 @@
      "figure": "56.76 percent across",
      "noun": "all US grants"
     }
-   ],
-   "scope": {
-    "industry": "All grant types",
-    "place": "US",
-    "period": "2025 grant year",
-    "source": "PatentsView",
-    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
-   }
+   ]
   },
   {
    "id": "pat-grant-utility-outside-C08",
-   "text": "The confirmed share was 55.24 percent among US utility grants in the 2025 grant year.",
+   "text": "The confirmed share was 55.24 percent among US utility grants outside C08 in the 2025 grant year.",
    "source": "patents/data/patents-no-us-inventor.json; Utility grants outside C08; US; 2025 grant year; PatentsView Q4 2025",
    "assert": "(lambda r: (r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) == (2025, 319330, 141905, 176402, 1023, '55.24', '55.56') and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'])(one(r for r in D['grants']['baselines'] if r['cohort'] == 'utility-outside-C08')) and [r['cohort'] for r in D['grants']['baselines']] == ['all', 'utility-outside-C08']",
    "falsified_if": "The baseline grant count, address partition or share differs.",
@@ -226,14 +205,7 @@
      "figure": "55.24 percent among",
      "noun": "US utility grants"
     }
-   ],
-   "scope": {
-    "industry": "Utility grants outside C08",
-    "place": "US",
-    "period": "2025 grant year",
-    "source": "PatentsView",
-    "unchipped": "This grant figure appears in the body or method fold, below the headline figures."
-   }
+   ]
   }
  ]
 }

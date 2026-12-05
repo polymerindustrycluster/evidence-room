@@ -400,7 +400,7 @@ PLAIN = {
  'patentsview_locations': {
   "is": "Location records and country codes.",
   "good": "Read the country linked to an inventor address.",
-  "cannot": "Some country codes are missing."},
+  "cannot": "This table gives no country for an inventor without a linked location."},
  'patentsview_inventor_links': {
   "is": "Links from grants to inventor locations.",
   "good": "Find the listed inventor addresses for each grant.",

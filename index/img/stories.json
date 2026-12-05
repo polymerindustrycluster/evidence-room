@@ -220,7 +220,7 @@
     }
   },
   "sources": {
-    "inputs": "8d302fb4b40b22c536e41df7d04569ddaf61bb9ca98ee8e2d1472418a47fae72",
+    "inputs": "0d7b986da1dc843ccb9567e7802f76e7ea70529ae2c8753dfd5f6d6163686217",
     "image": "6e50f2ba3ed15af98dd924306b6652311620b8ff438bfad1936c8dc93904ae73",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
