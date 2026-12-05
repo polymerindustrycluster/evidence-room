@@ -534,3 +534,11 @@ On 4 December 2026 the owner exempted story cards on the hub from naming the dat
 FRED gives the WTI crude oil spot price in dollars per barrel. The source note distinguishes that price from the five producer price indexes, and Cost Scissors credits FRED for crude oil. FRED builds that series (WTISPLC) from two others; since August 2013 it carries the U.S. Energy Information Administration's price (FRED's notes for WTISPLC and MCOILWTICO, read 4 December 2026), and the page plots 2015 onward. So the dated note says where the page reads the price and does not call the earlier credit to that agency false. The owner is the first reader. Check for non-use on 31 January 2027.
 
 The measured ceilings rise on Cost Scissors from 9.9 to 10.2 phone screens, from 1,106 to 1,116 words shown, and from 3,580 to 3,611 words total. Cluster health goes from 8,304 to 8,320 words total, and Revisions from 4,523 to 4,539.
+
+## 2026-12-05 — Add exports per polymer job to Value per Worker
+
+Use the ten states with the most polymer jobs in 2024 for every year from 2021 through 2025. The jobs come from the Bureau of Labor Statistics. The section reports the Census Bureau’s state of origin of movement and keeps the export comparison beside the two Economic Census measures. The owner is the first reader. Check for non-use on 31 January 2027.
+
+The measured ceilings rise from 5.5 to 6.2 phone screens, from 703 to 803 words shown, and from 1,662 to 2,953 words total. The total includes the state figures and the two new source credits.
+
+The shared employment source note adds 56 folded words to six pages with total-word ceilings. Cluster health rises from 8,385 to 8,441, Location quotient from 3,752 to 3,808, Occupations from 5,917 to 5,973, Peers from 4,980 to 5,036, Real wage from 4,143 to 4,199, and Wages from 4,631 to 4,687.

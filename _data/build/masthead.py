@@ -26,7 +26,7 @@ MASTHEAD_FILE = {
     "laborshed": "laborshed.json", "location-quotient": "lq.json",
     "forty-billion": "forty-billion.json",
     "defense-awards": "defense-awards.json",
-    "value-per-worker": "edition.json",
+    "value-per-worker": ["edition.json", "exports-per-job.json"],
     "freight": "edition.json",
     "key-figures": "edition.json",
     "occupations": "viz-data.json", "patents": "patents.json", "peers": "peers.json",

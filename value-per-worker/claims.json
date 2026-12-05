@@ -1,6 +1,9 @@
 {
   "hero": "ohio-gap",
-  "data": "value-added.json",
+  "data": {
+    "value_added": "value-added.json",
+    "exports": "exports-per-job.json"
+  },
   "kicker": true,
   "quote": {
     "text": "Ohio’s plastics and rubber manufacturing (NAICS 326) had about 6% lower value added per production-worker hour than the same mix of industries nationally in the 2017 and 2022 Economic Censuses.",
@@ -28,7 +31,7 @@
       },
       "text": "In 2022, Ohio plastics and rubber manufacturing added $110 of value for each production-worker hour. The same mix of industries nationally added $118. Ohio was about 6% lower in both censuses and in the lower half of the ten largest states.",
       "falsified_if": "Either rounded headline rate changes, either six-digit shortfall falls below 5%, or Ohio reaches the upper half in either census.",
-      "assert": "sorted(D['years'])==['2017','2022'] and [round(D['years']['2022']['ohio']['6']['HOURS'][k]) for k in ['ohio','us_at_ohio_mix']]==[110,118] and [round(y['ohio']['6']['HOURS']['gap_pct'],2) for y in D['years'].values()]==[-5.68,-6.21] and all(y['hourly_rank']['6']['ohio']['rank_low']>5 for y in D['years'].values())",
+      "assert": "sorted(D['value_added']['years'])==['2017','2022'] and [round(D['value_added']['years']['2022']['ohio']['6']['HOURS'][k]) for k in ['ohio','us_at_ohio_mix']]==[110,118] and [round(y['ohio']['6']['HOURS']['gap_pct'],2) for y in D['value_added']['years'].values()]==[-5.68,-6.21] and all(y['hourly_rank']['6']['ohio']['rank_low']>5 for y in D['value_added']['years'].values())",
       "guards": "Ohio’s value added per production-worker hour was about 6% lower in both the 2017 and 2022 Economic Censuses, and Ohio sat in the lower half of the ten largest states both times.",
       "breaks_if": "Ohio falls less than 5% below its benchmark in either census, or reaches the top half of the ten largest states on the six-digit comparison in either year."
     },
@@ -44,7 +47,7 @@
       },
       "text": "The benchmark includes Ohio. Excluding Ohio puts the state further below it in both years.",
       "falsified_if": "A rest-of-US shortfall is smaller than the headline shortfall.",
-      "assert": "all(y['rest_of_us_hourly_gap_pct'] < y['ohio']['6']['HOURS']['gap_pct'] < 0 for y in D['years'].values())"
+      "assert": "all(y['rest_of_us_hourly_gap_pct'] < y['ohio']['6']['HOURS']['gap_pct'] < 0 for y in D['value_added']['years'].values())"
     },
     {
       "id": "ohio-peers",
@@ -58,7 +61,7 @@
       },
       "text": "Ohio was in the lower half of the ten largest states in both censuses. North Carolina and Wisconsin sat close to Ohio in 2017.",
       "falsified_if": "A state's bounds cross Ohio’s rate, the cohort changes size, or the spread among the three states in 2017 exceeds 0.3 percentage points.",
-      "assert": "[y['hourly_rank']['6']['ohio'] for y in D['years'].values()]==[{'rank_low':6,'rank_high':6,'of':10},{'rank_low':7,'rank_high':7,'of':10}] and all(len(y['hourly_rank']['6']['included'])==10 for y in D['years'].values()) and (lambda r: len(r)==3 and max(r)-min(r)<0.3)([r['gap_low_pct'] for r in D['years']['2017']['hourly_rank']['6']['included'] if r['state'] in ['Ohio','Wisconsin','North Carolina']])"
+      "assert": "[y['hourly_rank']['6']['ohio'] for y in D['value_added']['years'].values()]==[{'rank_low':6,'rank_high':6,'of':10},{'rank_low':7,'rank_high':7,'of':10}] and all(len(y['hourly_rank']['6']['included'])==10 for y in D['value_added']['years'].values()) and (lambda r: len(r)==3 and max(r)-min(r)<0.3)([r['gap_low_pct'] for r in D['value_added']['years']['2017']['hourly_rank']['6']['included'] if r['state'] in ['Ohio','Wisconsin','North Carolina']])"
     },
     {
       "id": "ohio-industries",
@@ -72,7 +75,7 @@
       },
       "text": "All other plastics products accounted for about half of Ohio’s plastics and rubber production hours in each census. Ohio was ahead in 8 of 16 industries in 2017 and 7 of 14 published in 2022.",
       "falsified_if": "The share no longer rounds to 52%, the published count changes, or the disclosed rates change at the precision shown.",
-      "assert": "[(round(y['industries']['326199']['ohio_hours_share_pct']),y['industries']['ohio_above_us'],y['industries']['ohio_value_added_published']) for y in D['years'].values()]==[(52,8,16),(52,7,14)] and [round(D['years']['2017']['industries']['326199'][k],2) for k in ['ohio_value_added_per_hour','us_value_added_per_hour']]==[82.26,91.11] and D['years']['2022']['industries']['326199']['ohio_value_added_per_hour'] is None",
+      "assert": "[(round(y['industries']['326199']['ohio_hours_share_pct']),y['industries']['ohio_above_us'],y['industries']['ohio_value_added_published']) for y in D['value_added']['years'].values()]==[(52,8,16),(52,7,14)] and [round(D['value_added']['years']['2017']['industries']['326199'][k],2) for k in ['ohio_value_added_per_hour','us_value_added_per_hour']]==[82.26,91.11] and D['value_added']['years']['2022']['industries']['326199']['ohio_value_added_per_hour'] is None",
       "counts": [
         {
           "figure": "8 of 16 industries",
@@ -92,7 +95,7 @@
       },
       "text": "Withheld value added in two Ohio industries makes one residual. Any split gives the same statewide gap.",
       "falsified_if": "The pair or the gap changes across splits.",
-      "assert": "(lambda p: p['codes']==['326191','326199'] and len(p['split_gaps_pct'])==3 and all(g['HOURS']==D['years']['2022']['ohio']['6']['HOURS']['gap_pct'] for g in p['split_gaps_pct'].values()))(D['years']['2022']['ohio_withheld_pair'])"
+      "assert": "(lambda p: p['codes']==['326191','326199'] and len(p['split_gaps_pct'])==3 and all(g['HOURS']==D['value_added']['years']['2022']['ohio']['6']['HOURS']['gap_pct'] for g in p['split_gaps_pct'].values()))(D['value_added']['years']['2022']['ohio_withheld_pair'])"
     },
     {
       "id": "ohio-county-detail",
@@ -106,7 +109,7 @@
         "unchipped": "The chart names the place, industry, years and source."
       },
       "falsified_if": "The cluster footprint changes, either county file lacks a plastics and rubber total, or either includes a finer industry.",
-      "assert": "D['meta']['cluster_county_count']==18 and all(y['county_rows']['naics_326']>0 and y['county_rows']['finer']==0 for y in D['years'].values())"
+      "assert": "D['value_added']['meta']['cluster_county_count']==18 and all(y['county_rows']['naics_326']>0 and y['county_rows']['finer']==0 for y in D['value_added']['years'].values())"
     },
     {
       "id": "ohio-capital-spending",
@@ -120,7 +123,7 @@
       },
       "text": "In 2022 Ohio spent $10,182 per employee on capital, against $12,818 at US spending rates for Ohio’s mix of employees across 16 six-digit industries. In 2017 the rates were $11,913 and $11,462. Ohio was 3.9% above the six-digit benchmark and 4.1% below the four-digit benchmark in 2017. In 2022 it was 20.80% below its six-digit hourly benchmark and 33.29% below its four-digit hourly benchmark. Census withheld spending for 5 Ohio industries in 2017 and 8 in 2022 and imputed 20% to under 30% of Ohio employment in both years.",
       "falsified_if": "Either year’s per-employee figures, the 2017 gaps or 2022 hourly gaps change at the precision shown, or the industry count, withheld spending counts or Ohio employment imputation range change.",
-      "assert": "sorted(D['capital_spending'])==['2017','2022'] and [[round(y['6']['EMP'][k]) for k in ['ohio','us_at_ohio_mix']] for y in D['capital_spending'].values()]==[[11913,11462],[10182,12818]] and [tofixed(D['capital_spending']['2017'][k]['EMP']['gap_pct'],1) for k in ['6','4']]==['3.9','-4.1'] and [tofixed(D['capital_spending']['2022'][k]['HOURS']['gap_pct'],2) for k in ['6','4']]==['-20.80','-33.29'] and [y['ohio_withheld_six_digit'] for y in D['capital_spending'].values()]==[5,8] and all(y['six_digit_industries']==16 and y['ohio_employment_imputation']=={'low_pct':20,'high_pct_exclusive':30} for y in D['capital_spending'].values())",
+      "assert": "sorted(D['value_added']['capital_spending'])==['2017','2022'] and [[round(y['6']['EMP'][k]) for k in ['ohio','us_at_ohio_mix']] for y in D['value_added']['capital_spending'].values()]==[[11913,11462],[10182,12818]] and [tofixed(D['value_added']['capital_spending']['2017'][k]['EMP']['gap_pct'],1) for k in ['6','4']]==['3.9','-4.1'] and [tofixed(D['value_added']['capital_spending']['2022'][k]['HOURS']['gap_pct'],2) for k in ['6','4']]==['-20.80','-33.29'] and [y['ohio_withheld_six_digit'] for y in D['value_added']['capital_spending'].values()]==[5,8] and all(y['six_digit_industries']==16 and y['ohio_employment_imputation']=={'low_pct':20,'high_pct_exclusive':30} for y in D['value_added']['capital_spending'].values())",
       "counts": [
         {
           "figure": "$10,182",
@@ -157,6 +160,38 @@
           "noun": "four-digit benchmark"
         }
       ]
+    },
+    {
+      "id": "exports-per-job-ohio",
+      "text": "In 2024, Ohio ranked seventh in exports per job among the ten states with the most polymer jobs. Its $4,421,961,470 in plastics and rubber exports came to $63,781 per job across 69,330 jobs. We divide the value of exports in Harmonized System chapters 39 and 40 by the sum of private annual average jobs in the three industries. We use the same ten states in every column, chosen by their 2024 job counts. Ohio ranked seventh in exports per job within this group in all five years. The 2017 and 2022 Economic Census peer groups include Georgia. The 2024 export group includes Tennessee in its place. The Bureau of Labor Statistics withheld one of Wisconsin’s three job counts in 2024. Its job count lies between 34,897 and 36,153. We bound withheld or absent counts using the jobs left after subtracting published counts from the national total, with room for rounding.",
+      "source": "Census state exports by product and Bureau of Labor Statistics annual employment",
+      "falsified_if": "The export, job, rank or cohort figures change, or Wisconsin’s bounds change.",
+      "assert": "D['exports']['years']['2024']['states']['OH'] == {'exports': 4421961470, 'jobs': [69330, 69330], 'per_job': [63781, 63781]} and D['exports']['cohort_year'] == 2024 and D['exports']['cohort'] == ['TX', 'CA', 'IL', 'TN', 'MI', 'PA', 'OH', 'IN', 'WI', 'NC'] and D['exports']['cohort_floor'] == 34897 and D['exports']['outsider_cap'] == 33813 and list(D['exports']['years']) == ['2021', '2022', '2023', '2024', '2025'] and all(row['ohio_rank'] == [7, 7] for row in D['exports']['years'].values()) and D['exports']['years']['2024']['states']['WI']['jobs'] == D['exports']['state_jobs_2024']['WI'] == [34897, 36153]",
+      "counts": [
+        {
+          "figure": "$4,421,961,470",
+          "noun": "export"
+        },
+        {
+          "figure": "69,330",
+          "noun": "job"
+        },
+        {
+          "figure": "34,897",
+          "noun": "job count"
+        },
+        {
+          "figure": "36,153",
+          "noun": "job count"
+        }
+      ]
+    },
+    {
+      "id": "exports-per-job-table",
+      "text": "Plastics and rubber export dollars per job at each year’s prices",
+      "source": "Census state exports by product and Bureau of Labor Statistics annual employment",
+      "falsified_if": "Any of the published state and year values or Wisconsin’s range changes.",
+      "assert": "[[row['states'][state]['per_job'] for row in D['exports']['years'].values()] for state in D['exports']['cohort']] == [[[416398, 416398], [460513, 460513], [411766, 411766], [395220, 395220], [389343, 389343]], [[113484, 113484], [117211, 117211], [114985, 114985], [119106, 119106], [114297, 114297]], [[73691, 73691], [82027, 82027], [78637, 78637], [86993, 86993], [93061, 93061]], [[75885, 75885], [80119, 80119], [70352, 70352], [85897, 85897], [72799, 72799]], [[66338, 66338], [72504, 72504], [73929, 73929], [78022, 78022], [82056, 82056]], [[71542, 71542], [76413, 76413], [75877, 75877], [75217, 75217], [76577, 76577]], [[59479, 59479], [62262, 62262], [61654, 61654], [63781, 63781], [60498, 60498]], [[48185, 48185], [52274, 52274], [50063, 50063], [54635, 54635], [48166, 48166]], [[43726, 43726], [46720, 46720], [47010, 47010], [49235, 51007], [47578, 47578]], [[45804, 45804], [49648, 49648], [48062, 48062], [46906, 46906], [46699, 46699]]]"
     }
   ]
 }
