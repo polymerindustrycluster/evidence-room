@@ -42,9 +42,9 @@ const gas = S.find(s => /natural gas/i.test(s.label));
 const crude = S.find(s => /crude oil/i.test(s.label));
 const elec = S.find(s => /electricity/i.test(s.label));
 const resinMfg = S.find(s => s.label === "PPI: plastics material and resin manufacturing");
-const resinsMat = S.find(s => s.label === "PPI: plastics resins and materials");
+const resinsMat = S.find(s => s.label === "PPI: plastic resins and materials");
 const prodMfg = S.find(s => s.label === "PPI: plastics and rubber products manufacturing");
-const prodRP = S.find(s => s.label === "PPI: rubber and plastic products");
+const prodRP = S.find(s => s.label === "PPI: plastic products");
 const chem = S.find(s => /chemicals and allied products/i.test(s.label));
 
 /* Label strings are editorial text: hand-shortened, never machine-truncated.
@@ -61,9 +61,9 @@ const SHORT = {
   "Henry Hub natural gas spot": "Henry Hub natural gas",
   "Crude oil, WTI spot": "Crude oil (WTI)",
   "Ohio industrial electricity price": "Ohio industrial electricity",
-  "PPI: plastics resins and materials": "Resin, as a commodity",
+  "PPI: plastic resins and materials": "Resin, as a commodity",
   "PPI: plastics material and resin manufacturing": "Resin, from its makers",
-  "PPI: rubber and plastic products": "Products, as a commodity",
+  "PPI: plastic products": "Products, as a commodity",
   "PPI: plastics and rubber products manufacturing": "Products, from their makers",
   /* The comparator. It is never drawn as a level, only subtracted from resin, but it now
      has to name itself in the level table, the spread key and the spread table.
@@ -74,9 +74,9 @@ const TINY = {
   "Henry Hub natural gas spot": "Henry Hub gas",
   "Crude oil, WTI spot": "Crude oil (WTI)",
   "Ohio industrial electricity price": "Ohio industrial power",
-  "PPI: plastics resins and materials": "Resin, as a commodity",
+  "PPI: plastic resins and materials": "Resin, as a commodity",
   "PPI: plastics material and resin manufacturing": "Resin, from its makers",
-  "PPI: rubber and plastic products": "Products, as a commodity",
+  "PPI: plastic products": "Products, as a commodity",
   "PPI: plastics and rubber products manufacturing": "Products, from their makers",
   "PPI: chemicals and allied products": "Chemicals and allied products"};
 /* The two series every subtraction on this page is built from. */

@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8320,
+   "words_total": 8318,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -119,7 +119,7 @@
   "cost-scissors": {
    "screens": 10.2,
    "words_shown": 1116,
-   "words_total": 3611,
+   "words_total": 3605,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -226,7 +226,7 @@
   "revisions": {
    "screens": 9.1,
    "words_shown": 900,
-   "words_total": 4539,
+   "words_total": 4537,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,

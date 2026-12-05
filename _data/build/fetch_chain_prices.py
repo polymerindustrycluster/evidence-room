@@ -29,7 +29,7 @@ for l in open(os.path.expanduser("~/.env"), encoding="utf-8", errors="ignore"):
 # stage is the link in the chain, and it is what the page groups and colors by
 ADD = {"WTISPLC":         ("Crude oil, WTI spot", "feedstock"),
        "PCU325211325211": ("PPI: plastics material and resin manufacturing", "resin"),
-       "WPU066":          ("PPI: plastics resins and materials", "resin")}
+       "WPU066":          ("PPI: plastic resins and materials", "resin")}
 # series fetch_rest.py already pulls, tagged here so the whole file carries a stage
 STAGE = {"WPU072": "product", "PCU326326": "product", "WPU06": "context"}
 START = "1997-01-01"

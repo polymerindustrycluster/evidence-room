@@ -1,14 +1,35 @@
 {
  "meta": {
   "status": "PUBLISHED",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 104
+  "n_entries": 105
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-05-1",
+   "date": "2026-12-05",
+   "heading": "2026-12-05 — Two producer price series carried the wrong names, *cost-scissors, revisions, cluster-health, sources*",
+   "label": "",
+   "title_html": "Two producer price series carried the wrong names, <em>cost-scissors, revisions, cluster-health, sources</em>",
+   "pages": [
+    "cost-scissors",
+    "revisions",
+    "cluster-health",
+    "sources"
+   ],
+   "html": "<p>The source entry for the Federal Reserve Bank of St. Louis price series named series WPU072 “PPI rubber and plastic products”. That is the title of its parent group, series WPU07. WPU072 is “Plastic Products”, a series within that group. The same entry named series WPU066 “PPI plastics resins and materials”. Its title is “Plastic Resins and Materials”. Cost Scissors also gave both old names in two tables and in one chart's hover text and its labels for screen readers, and its data file carried them as row labels. The Revisions and Cluster Health data files carried the old WPU072 label; the Revisions chart already said “Plastic products”. The series codes were always right, and no value changes. This log's entry of 1 September 2026 also used the group's name for WPU072; it stands as written.</p>",
+   "flags": {
+    "cost-scissors": {},
+    "revisions": {},
+    "cluster-health": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-04-4",
    "date": "2026-12-04",
