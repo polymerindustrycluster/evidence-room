@@ -188,9 +188,9 @@
    "method_closed": true
   },
   "peers": {
-   "screens": 9,
+   "screens": 9.3,
    "words_shown": 906,
-   "words_total": 5057,
+   "words_total": 5066,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -730,7 +730,14 @@
   "page": "peers",
   "measure": "words_total",
   "from": 4893,
-  "to": 5057,
+  "to": 5066,
+  "decision": "2026-12-05"
+ },
+ {
+  "page": "peers",
+  "measure": "screens",
+  "from": 9,
+  "to": 9.3,
   "decision": "2026-12-05"
  },
  {

@@ -506,12 +506,12 @@ across the 50 states. Use the national total to bound the jobs in the six withhe
 counts. The owner is the first reader. Check for non-use on 31 January 2027.
 
 A sentence that is true until a new section ships changes with that section as a plain revision; a correction note is for a statement that was false as published.
-This applies to the glossary sentence and the two statements about disclosed areas
-in the method fold.
+This applies to the two statements about disclosed areas in the method fold. The old NAICS 326 entry was false as published, because the page also prints a paint reading, so its change carries a dated note. The source fold dates the chart files and the plastics-only file apart.
 
 Peers gains 22 shown words and reaches 906, against a ceiling of 900. The owner
 will decide that raise at merge. The section, method and source credit raise
-its total-word ceiling from 4,893 to 5,057. The shared source credit adds 47
+its total-word ceiling from 4,893 to 5,066. The dated note takes
+its phone-screen ceiling from 9 to 9.3, which the owner will also decide at merge. The shared source credit adds 47
 folded words on the other QCEW stories with total-word ceilings.
 
 | Page | Old total ceiling | Measured total ceiling |
