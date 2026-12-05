@@ -141,7 +141,7 @@
     },
     {
       "id": "rev-panel-extremes",
-      "text": "The month annotated on each panel is that series' largest move: chemicals and allied products September 2021, rubber and plastic products February 2023, plastics and rubber plants May 2021.",
+      "text": "The month annotated on each panel is that series' largest move: chemicals and allied products September 2021, plastic products February 2023, plastics and rubber plants May 2021.",
       "source": "argmax of the absolute percentage change within each series",
       "assert": "sorted([(s, max([p for p in D['periods'] if p['series'] == s], key=lambda p: abs(p['pct']))['date']) for s in set(p['series'] for p in D['periods'])]) == [('PCU326326', '2021-05-01'), ('WPU06', '2021-09-01'), ('WPU072', '2023-02-01')]",
       "actual": "sorted([(s, max([p for p in D['periods'] if p['series'] == s], key=lambda p: abs(p['pct']))['date'], max([p for p in D['periods'] if p['series'] == s], key=lambda p: abs(p['pct']))['pct']) for s in set(p['series'] for p in D['periods'])])",
@@ -149,7 +149,7 @@
     },
     {
       "id": "rev-series-months",
-      "text": "Each series contributes 91 published months, of which 89 (chemicals and allied products), 86 (rubber and plastic products) and 84 (plastics and rubber plants) were revised (panel subtitles).",
+      "text": "Each series contributes 91 published months, of which 89 (chemicals and allied products), 86 (plastic products) and 84 (plastics and rubber plants) were revised (panel subtitles).",
       "source": "months present in the vintage record, and months carrying a later value, per series",
       "assert": "sorted([(s, len(set(r['date'] for r in D['all'] if r['series'] == s)), len([p for p in D['periods'] if p['series'] == s])) for s in set(r['series'] for r in D['all'])]) == [('PCU326326', 91, 84), ('WPU06', 91, 89), ('WPU072', 91, 86)]",
       "actual": "sorted([(s, len(set(r['date'] for r in D['all'] if r['series'] == s)), len([p for p in D['periods'] if p['series'] == s])) for s in set(r['series'] for r in D['all'])])",

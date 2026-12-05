@@ -408,7 +408,7 @@
    "filters": [
     [
      "series",
-     "WPU072 (PPI rubber and plastic products), WPU066 (PPI plastics resins and materials), WPU06 (PPI chemicals and allied products), PCU326326 (PPI plastics and rubber products manufacturing), PCU325211325211 (PPI plastics material and resin manufacturing), WTISPLC (WTI crude oil spot)"
+     "WPU072 (PPI plastic products), WPU066 (PPI plastic resins and materials), WPU06 (PPI chemicals and allied products), PCU326326 (PPI plastics and rubber products manufacturing), PCU325211325211 (PPI plastics material and resin manufacturing), WTISPLC (WTI crude oil spot)"
     ],
     [
      "note",

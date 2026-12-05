@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-05 — Two producer price series carried the wrong names, *cost-scissors, revisions, cluster-health, sources*
+
+The source entry for the Federal Reserve Bank of St. Louis price series named series WPU072 “PPI rubber and plastic products”. That is the title of its parent group, series WPU07. WPU072 is “Plastic Products”, a series within that group. The same entry named series WPU066 “PPI plastics resins and materials”. Its title is “Plastic Resins and Materials”. Cost Scissors also gave both old names in two tables and in one chart's hover text and its labels for screen readers, and its data file carried them as row labels. The Revisions and Cluster Health data files carried the old WPU072 label; the Revisions chart already said “Plastic products”. The series codes were always right, and no value changes. This log's entry of 1 September 2026 also used the group's name for WPU072; it stands as written.
+
 ## 2026-12-04 — WTI crude oil unit and source credit, *cost-scissors, revisions, cluster-health, sources*
 
 The source note for the Federal Reserve Bank of St. Louis price series said all six were index levels, not dollars. Five are producer price indexes. The sixth, the WTI crude oil spot price, is in dollars per barrel. The Cost Scissors data file also coded the crude oil row's unit as an index; no page printed that code and no value changes. On Cost Scissors, the source line under both charts credited the energy prices to the U.S. Energy Information Administration. The page reads the crude oil price from a Federal Reserve Bank of St. Louis series, and the line now says so. That series has carried the Energy Information Administration's price since August 2013.

@@ -13,7 +13,7 @@ Three series, all named in the headline and all drawn:
 | code | panel name | index |
 | --- | --- | --- |
 | WPU06 | Chemicals and allied products | PPI commodity |
-| WPU072 | Rubber and plastic products | PPI commodity |
+| WPU072 | Plastic products | PPI commodity |
 | PCU326326 | Plastics and rubber plants | PPI industry |
 
 ```

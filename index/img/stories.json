@@ -40,7 +40,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "774d989c3775ba361c33d76da0345ea3545a755cdadf0d4a455876de28b71742",
+    "inputs": "7126fa43d89b5ed8622c3e69bc50c147e54d06352299adc1c7955b6a4f32c2ad",
     "image": "73df6a8ff4421eeed1e2b3113afbb20272ef3a5792705f79cd2838290788c8c6",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
@@ -200,7 +200,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "4b0c89bba5927a56c3885b05258755576a2e1724f71094db168cb3b3d652d7a4",
+    "inputs": "051f353fd6cbbe9e42edb1facff5e78fd7a83e960ce8955495250a43dc5e2728",
     "image": "9742cacf75a8af8c233e6eba45df3afb5414fa68c9a4bd0708d5a4e6ac3e744e",
     "alt": "Three prices along the polymer chain, each against its own January 2019 cost set to 100, drawn from its highest month to its latest, July 2026. By then natural gas had come all the way back and cost less than it did in 2019, resin had come part of the way, and finished polymer products had not come back at all.",
     "figure": {
@@ -210,7 +210,7 @@
     }
   },
   "revisions": {
-    "inputs": "a5d705da87ed659e1920fee62fca873d84cd32e1b36d5394a5291873496242aa",
+    "inputs": "55971152045488c4a25844493f2272546458be858c3fe6cd98cada7ae18767b5",
     "image": "00cd36c09bae2903a0e31ded8e2e2651d7e0168793d2c64c5120d93241f030f1",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {
@@ -220,7 +220,7 @@
     }
   },
   "sources": {
-    "inputs": "931a757de86a73149791ffef29f01e028d1bd88e388340cf71a54351f029af9f",
+    "inputs": "aa23a09a1ca9e3c8cf15b0b91552026fc53ae1f91293278d2c0645087e35b996",
     "image": "6e50f2ba3ed15af98dd924306b6652311620b8ff438bfad1936c8dc93904ae73",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {

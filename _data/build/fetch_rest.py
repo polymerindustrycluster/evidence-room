@@ -37,7 +37,7 @@ def save(name, obj, note=""):
 def fred():
     key = KEYS["FRED_API_KEY"]
     series = {
-        "WPU072": "PPI: rubber and plastic products",
+        "WPU072": "PPI: plastic products",
         "WPU06": "PPI: chemicals and allied products",
         "PCU326326": "PPI: plastics and rubber products manufacturing",
     }

@@ -43,8 +43,8 @@
  "measured_revisions": {
   "series": [
    "PPI: chemicals and allied products",
-   "PPI: plastics and rubber products manufacturing",
-   "PPI: rubber and plastic products"
+   "PPI: plastic products",
+   "PPI: plastics and rubber products manufacturing"
   ],
   "n_periods": 259,
   "median_pct": 0.147717,
