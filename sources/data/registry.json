@@ -3,7 +3,7 @@
   "status": "PUBLISHED",
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
@@ -18,12 +18,13 @@
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
    "docs": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
-   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py",
+   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_plastics_rank.py",
    "script_roles": [
     "fetch",
     "fetch",
     "fetch",
-    "fetch"
+    "fetch",
+    "local"
    ],
    "key_required": false,
    "route": "bulk",
@@ -67,6 +68,10 @@
     [
      "provenance_page",
      "fetch_provenance.py re-uses this source for one pull: 2016 annual, area 39000 which is the STATE of Ohio and not a county, own_code 5, industry 326+32521+325991 at agglvl 55/57/58, which are the state 3-, 5- and 6-digit levels. Those three agglvl codes belong to that state pull alone and return nothing from a county file."
+    ],
+    [
+     "plastics_rank",
+     "Peers uses https://data.bls.gov/cew/data/api/2024/a/industry/3261.csv, retrieved 5 December 2026. Annual 2024 NAICS 3261, own_code 5, size_code 0, levels 56 (states) and 16 (U.S.). Ranks use the 50 state FIPS only. D.C. has no row. The withheld-state bound uses the national total and excludes territories."
     ],
     [
      "state_universe",
@@ -2583,7 +2588,7 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 211,
+  "n_filter_lines": 212,
   "routes": {
    "bulk": 14,
    "internal": 6,
@@ -2614,7 +2619,7 @@
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 67,
+  "n_build_scripts": 68,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -4058,12 +4063,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 587,
+  "n_claims": 589,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 565,
+  "n_auto": 567,
   "n_hub_claims": 7,
-  "n_site_claims": 594,
+  "n_site_claims": 596,
   "n_site_pages": 30
  },
  "vintage": {

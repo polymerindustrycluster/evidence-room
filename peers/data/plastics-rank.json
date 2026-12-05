@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "status": "PUBLISHED",
+    "source": "BLS QCEW annual averages, private ownership",
+    "url": "https://data.bls.gov/cew/data/api/2024/a/industry/3261.csv",
+    "fetched": "2026-12-05",
+    "year": 2024,
+    "limitations": "The rank covers the 50 states. The bureau withheld six state counts. The national total leaves room for fewer than 4,976 jobs across all six combined, even after allowing for rounding.",
+    "method": "The Bureau of Labor Statistics counts jobs covered by unemployment insurance. It averages monthly job counts across the year and uses private employers for this comparison. The industry code for plastics product manufacturing is 3261. The separate code for rubber product manufacturing is 3262."
+  },
+  "sha256": "b4fd92626c2812ade3bf3500c47ea91649783791a49e76b331c6d0154b90b105",
+  "industry_code": "3261",
+  "own_code": "5",
+  "state_count": 50,
+  "published_states": 44,
+  "withheld_states": 6,
+  "dc_published": false,
+  "ohio_jobs": 43343,
+  "ohio_rank": 1,
+  "national_total": 588084,
+  "disclosed_sum": 583131,
+  "rounding_allowance": 22.5,
+  "upper_bound": 4975.5
+}

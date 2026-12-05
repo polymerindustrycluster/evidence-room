@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8318,
+   "words_total": 8365,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -163,7 +163,7 @@
   "location-quotient": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3653,
+   "words_total": 3700,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -172,7 +172,7 @@
   "occupations": {
    "screens": 12.2,
    "words_shown": 900,
-   "words_total": 5841,
+   "words_total": 5888,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -189,8 +189,8 @@
   },
   "peers": {
    "screens": 9,
-   "words_shown": 900,
-   "words_total": 4893,
+   "words_shown": 906,
+   "words_total": 5051,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4067,
+   "words_total": 4114,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -252,7 +252,7 @@
   "wages": {
    "screens": 11,
    "words_shown": 985,
-   "words_total": 4555,
+   "words_total": 4602,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
@@ -718,6 +718,55 @@
    "from": 3277,
    "to": 3503,
    "decision": "2026-12-04"
-  }
+  },
+ {
+  "page": "peers",
+  "measure": "words_shown",
+  "from": 900,
+  "to": 906,
+  "decision": "2026-12-05"
+ },
+ {
+  "page": "peers",
+  "measure": "words_total",
+  "from": 4893,
+  "to": 5051,
+  "decision": "2026-12-05"
+ },
+ {
+  "page": "cluster-health",
+  "measure": "words_total",
+  "from": 8318,
+  "to": 8365,
+  "decision": "2026-12-05"
+ },
+ {
+  "page": "location-quotient",
+  "measure": "words_total",
+  "from": 3653,
+  "to": 3700,
+  "decision": "2026-12-05"
+ },
+ {
+  "page": "occupations",
+  "measure": "words_total",
+  "from": 5841,
+  "to": 5888,
+  "decision": "2026-12-05"
+ },
+ {
+  "page": "realwage",
+  "measure": "words_total",
+  "from": 4067,
+  "to": 4114,
+  "decision": "2026-12-05"
+ },
+ {
+  "page": "wages",
+  "measure": "words_total",
+  "from": 4555,
+  "to": 4602,
+  "decision": "2026-12-05"
+ }
  ]
 }

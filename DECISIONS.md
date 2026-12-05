@@ -498,3 +498,26 @@ On 4 December 2026 the owner exempted story cards on the hub from naming the dat
 FRED gives the WTI crude oil spot price in dollars per barrel. The source note distinguishes that price from the five producer price indexes, and Cost Scissors credits FRED for crude oil. FRED builds that series (WTISPLC) from two others; since August 2013 it carries the U.S. Energy Information Administration's price (FRED's notes for WTISPLC and MCOILWTICO, read 4 December 2026), and the page plots 2015 onward. So the dated note says where the page reads the price and does not call the earlier credit to that agency false. The owner is the first reader. Check for non-use on 31 January 2027.
 
 The measured ceilings rise on Cost Scissors from 9.9 to 10.2 phone screens, from 1,106 to 1,116 words shown, and from 3,580 to 3,611 words total. Cluster health goes from 8,304 to 8,320 words total, and Revisions from 4,523 to 4,539.
+
+## 2026-12-05 — Rank Ohio in plastics products on Peers
+
+Use 2024, as the owner chose. The section compares private plastics product jobs
+across the 50 states. Use the national total to bound the jobs in the six withheld
+counts. The owner is the first reader. Check for non-use on 31 January 2027.
+
+A sentence that is true until a new section ships changes with that section as a plain revision; a correction note is for a statement that was false as published.
+This applies to the glossary sentence and the two statements about disclosed areas
+in the method fold.
+
+Peers gains 22 shown words and reaches 906, against a ceiling of 900. The owner
+will decide that raise at merge. The section, method and source credit raise
+its total-word ceiling from 4,893 to 5,051. The shared source credit adds 47
+folded words on the other QCEW stories with total-word ceilings.
+
+| Page | Old total ceiling | Measured total ceiling |
+|---|---:|---:|
+| cluster-health | 8,318 | 8,365 |
+| location-quotient | 3,653 | 3,700 |
+| occupations | 5,841 | 5,888 |
+| realwage | 4,067 | 4,114 |
+| wages | 4,555 | 4,602 |

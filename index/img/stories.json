@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "fd0ae6dc3bc029f05527035643022241ced12dd65805e9976681a050e4411d4e",
+    "inputs": "147442ca55d4c118bfa4e897f4604c52241de85a43b8ad917d1e27f3a671e02d",
     "image": "aa17dd9fc320963607f6496223e47da8115a922ad521abcbcff62f2ef0afc5f6",
     "alt": "Plastics and rubber products employment by state, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
@@ -220,7 +220,7 @@
     }
   },
   "sources": {
-    "inputs": "aa23a09a1ca9e3c8cf15b0b91552026fc53ae1f91293278d2c0645087e35b996",
+    "inputs": "82546cc299281ffdfbf8852bf7254fe79286b16f03ae3587a3beb25ff7a61c22",
     "image": "6e50f2ba3ed15af98dd924306b6652311620b8ff438bfad1936c8dc93904ae73",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {

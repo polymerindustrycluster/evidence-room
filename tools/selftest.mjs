@@ -71,6 +71,11 @@ const creditFixture = (defect, expect, change) => ({
 });
 
 const CASES = [
+  {gate: "nouns", page: "peers", command: "python3", args: ["_data/build/verify_nouns.py", "peers"],
+   prepare: ["tools/pagetext.mjs", "peers"], expect: /plastics-rank-2024.*43,343/,
+   defect: "the plastics-only jobs paragraph prints a different count",
+   inject: s => s.replace("Ohio had 43,343 private plastics product jobs in 2024.",
+                          "Ohio had 43,344 private plastics product jobs in 2024.")},
   creditFixture("CBP credits the offline repair with a fetch", /Fetched by .*repair_chain.*no network call/,
     src => { src.script_roles = ["fetch"]; }),
   creditFixture("CBP names a missing script", /missing named script: missing_credit_fixture.py/,
