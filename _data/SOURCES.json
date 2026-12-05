@@ -193,8 +193,24 @@
    "key_required": false,
    "terms": "Federal statistical data. Census requests source credit: https://www.census.gov/about/policies/citation.html"
   },
+  "census_state_hs_exports": {
+   "script_roles": ["local", "check"],
+   "name": "Census state exports by product",
+   "agency": "US Census Bureau",
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs",
+   "docs": "https://api.census.gov/data/timeseries/intltrade/exports/statehs/variables.html",
+   "filters": {
+    "value and period": "ALL_VAL_YR (year-to-date export value), December 2021 through December 2025. Retrieved 5 December 2026.",
+    "products and destinations": "Harmonized System chapter level (COMM_LVL=HS2), chapters 39 and 40 (E_COMMODITY). CTY_CODE=- selects all destinations.",
+    "geography": "STATE=* returns all origins of movement. The cohort uses only the 50 states. The 2024 chapter 39 request also names STATE in get; its two state columns must agree.",
+    "definition": "Origin of movement may be a warehouse or a port. Totals include re-exports. See https://www.census.gov/manufacturing/exports/how_the_data_are_collected/index.html and https://www2.census.gov/programs-surveys/trade/guide/sec2.html."
+   },
+   "script": "_data/build/derive_exports_per_job.py, test_exports_per_job.py",
+   "key_required": true,
+   "terms": "US federal statistical data. Credit the US Census Bureau."
+  },
   "qcew": {
-   "script_roles": ["fetch", "fetch", "fetch", "fetch", "local"],
+   "script_roles": ["fetch", "fetch", "fetch", "fetch", "local", "local", "local", "check"],
    "name": "BLS Quarterly Census of Employment and Wages",
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
@@ -204,6 +220,7 @@
     "ownership": "own_code 5 (private) carries every industry row; own_code 0 (total, all ownerships) exists only on industry 10. Those are not two interchangeable choices: an industry row at own_code 0 does not exist to be picked.",
     "aggregation": "county area file: agglvl_code 70 is the all-ownership county total, 71 the county total by ownership, 74 NAICS sector, 75 NAICS 3-digit, 76 NAICS 4-digit, 77 5-digit, 78 6-digit. The US000 file uses 10, 11, 15, 16 and 18 for the same rungs. agglvl 50 to 58 are STATE levels and appear in no county file: 55 is three-digit, 56 four-digit, 57 five-digit and 58 six-digit.",
     "geography": "county FIPS (the federal numeric code that identifies each county). The page’s own footprint, PIC-12, is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary.",
+    "exports per job": "Annual industry files for 2021 to 2025 at https://data.bls.gov/cew/data/api/{year}/a/industry/{code}.csv. The national, state and District of Columbia rows use private ownership, all size classes and annual_avg_emplvl (annual average jobs) for codes 3252, 3255 and 326. Retrieved 2 December 2026 for 2024 and 5 December 2026 for the other years.",
     "by_industry": "the same census sliced the other way, one file per NAICS across every area, at https://data.bls.gov/cew/data/api/{year}/a/industry/{naics}.csv. The disclosure rates published on the sources page are the 2024 annual file for 326, own_code 5: county rows are agglvl 75, metropolitan rows agglvl 45, state rows agglvl 55.",
     "user_agent": "This source is on data.bls.gov, which serves a scripted request with any User-Agent or none. The 403 is on www.bls.gov, which the two OEWS (the Occupational Employment and Wage Statistics survey) files use, and the warning is filed on those rather than here.",
     "note": "PIC’s own measurement register is 3252 + 3255 + 326. NAICS 325 is context, not cluster: it contains pharmaceuticals and agricultural chemicals.",
@@ -213,10 +230,11 @@
     "metro_vintage": "The current real-wage comparison uses private NAICS 326 annual-average wages and employment for 2024, with metro rows at agglvl 45. QCEW adopted OMB bulletin 23-01 (2023-07-21) in 2024. Cleveland changes from C1746 through 2023 to C1741 in 2024 and adds Ashtabula; continuing a code does not establish constant boundaries. Detailed-industry metro publication ended beginning Q3 2025. Source notices: https://www.bls.gov/cew/notices/2024/new-metropolitan-statistical-area-delineations-for-2024.htm and https://www.bls.gov/cew/notices/2025/change-in-the-presentation-of-metropolitan-statistical-area-data-in-qcew.htm",
     "wage_comparison": "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark.",
     "cluster_health_workplaces": "own_code 5; annual qtr a; NAICS 326; years 2015-2025. Fixed PIC-12 county set, Ohio 39000, US000 and all five Ohio-bordering states 18000/21000/26000/42000/54000. annual_avg_emplvl and annual_avg_estabs are annual averages, not same-establishment panel records. Manufacturing 31-33 is separately labelled PIC-12 context. cluster-health/derive_health.py --workplaces-only transforms held by-area/by-industry extracts; source hashes and overlap checks are in cluster-health/data/workplaces.json. This is a held-snapshot comparison, not a new bulk upstream revision audit.",
+    "questions_withheld_cells": "Questions: PIC-18 county FIPS 39005 39007 39029 39035 39043 39055 39077 39085 39093 39099 39103 39133 39139 39151 39153 39155 39157 39169. Annual 2024–25, own_code=5, size_code=0, county agglvl_code 75 (332, 326) or 76 (3252, 3255, 3327, 3335). Slices: https://data.bls.gov/cew/data/api/{year}/a/industry/{naics}.csv. The desk retrieved the 2024 polymer files on 2 December 2026 and the other files on 5 December 2026. N marks a withheld row. A missing row has no flag. Rule: https://www.bls.gov/cew/overview.htm#confidentiality.",
     "reproducibility": "County and by-industry extracts are acquired separately. The published geography/workplace changes were rederived from held QCEW inputs; a current API request can return a different revision. Public derived files record the input hashes and dated scope."
    },
    "terms": "Public domain. BLS asks to be cited as the source: https://www.bls.gov/bls/linksite.htm",
-   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_plastics_rank.py",
+   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_unanswered_withheld_cells.py, derive_exports_per_job.py, derive_plastics_rank.py, test_exports_per_job.py",
    "key_required": false
   },
   "qwi": {
@@ -565,6 +583,67 @@
    "script": "_data/build/fetch_odjfs_projections.py",
    "key_required": false
   },
+  "patentsview_grants": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView grants",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_patent.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-11-23"
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": false
+  },
+  "patentsview_current_cpc": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView current classes",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_cpc_current.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-11-23"
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": false
+  },
+  "patentsview_locations": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView locations",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_location_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-11-23"
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": false
+  },
+  "patentsview_inventor_links": {
+   "script_roles": [
+    "local"
+   ],
+   "name": "PatentsView inventor links",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://api.uspto.gov/api/v1/datasets/products/files/PVGPATDIS/g_inventor_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "filters": {
+    "release": "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update",
+    "receipt": "2026-12-05",
+    "access": "The file API used USPTO_API_KEY. The builder reads the held archive."
+   },
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "key_required": true
+  },
   "uspto": {
    "script_roles": ["fetch"],
    "name": "USPTO Open Data Portal, patent applications search",
@@ -874,6 +953,7 @@
    "oews",
    "patent_support",
    "perm",
+   "qcew",
    "qwi",
    "sbir",
    "techcred",
@@ -881,7 +961,9 @@
   ],
   "defense-awards": ["sbir", "sbir_directory"],
   "value-per-worker": [
-   "economic_census_manufacturing"
+   "economic_census_manufacturing",
+   "census_state_hs_exports",
+   "qcew"
   ],
   "freight": [
    "freight_cfs",
@@ -969,7 +1051,11 @@
    "ipeds"
   ],
   "patents": [
-   "uspto"
+   "uspto",
+   "patentsview_grants",
+   "patentsview_current_cpc",
+   "patentsview_locations",
+   "patentsview_inventor_links"
   ],
   "atlas": [
    "ipeds_programs_census",

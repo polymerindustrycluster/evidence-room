@@ -150,6 +150,7 @@ PLAIN = {
     'asm': {'is': 'Survey of manufacturing plants.', 'good': 'State spending by industry.', 'cannot': 'Cannot link spending to local changes in plant size.'},
     'county_adjacency': {'is': 'Counties that share a boundary.', 'good': 'Identifying neighboring counties.', 'cannot': 'Cannot locate a classroom.'},
     'commuting_flows': {'is': 'Surveyed workers by home and workplace county.', 'good': 'Comparing home and workplace counties.', 'cannot': 'Cannot identify polymer commuters.'},
+    'census_state_hs_exports': {'is': 'Census export values by product and state of origin of movement.', 'good': 'Comparing exports by product and state.', 'cannot': 'It cannot locate the factory that made the goods.'},
     'economic_census_manufacturing': {'is': 'A census of manufacturers.', 'good': 'Comparing state value added per production-worker hour at the same industry mix.', 'cannot': 'County tables lack the detailed industries this comparison needs.'},
     'freight_cbp': {'is': 'A county employment count.', 'good': 'Bounding the share of zone jobs in cluster counties.', 'cannot': 'Employment cannot allocate freight to counties.'},
     'freight_faf': {'is': 'A national freight model built on the survey.', 'good': 'Comparing boundary crossings with true shipment ends.', 'cannot': 'No published local sampling errors.'},
@@ -389,6 +390,22 @@ PLAIN = {
   "cannot": "There is no endpoint and no script: it can be re-read but not re-fetched. "
             "Only events recorded as public appear, so the record of which dates slipped "
             "is deliberately absent from it."},
+ 'patentsview_grants': {
+  "is": "US grant dates and types.",
+  "good": "Count grants by year and type.",
+  "cannot": "Addresses come from linked tables."},
+ 'patentsview_current_cpc': {
+  "is": "Classes in the PatentsView release.",
+  "good": "Find grants with a C08 class.",
+  "cannot": "A grant can carry several classes."},
+ 'patentsview_locations': {
+  "is": "Location records and country codes.",
+  "good": "Read the country linked to an inventor address.",
+  "cannot": "This table gives no country for an inventor without a linked location."},
+ 'patentsview_inventor_links': {
+  "is": "Links from grants to inventor locations.",
+  "good": "Find the listed inventor addresses for each grant.",
+  "cannot": "A link can lack a usable location."},
  "uspto": {
   "is": "The Patent Office’s live record of patent applications, searchable by "
         "classification code and by the addresses on the filing, roughly eighteen months "
@@ -453,6 +470,7 @@ SHORT = {
     'asm': 'Annual Survey of Manufactures',
     'county_adjacency': 'County Adjacency File',
     'commuting_flows': 'County-to-county Commuting Flows',
+    'census_state_hs_exports': 'Census state exports by product',
     'economic_census_manufacturing': 'Economic Census manufacturing tables',
     'freight_cbp': 'County Business Patterns, 2022 county file',
     'freight_faf': 'Freight Analysis Framework',
@@ -475,6 +493,10 @@ SHORT = {
     "vault": "PIC company catalogue",
     "qcew": "QCEW employment and wages",
     "uspto": "USPTO patent applications",
+    "patentsview_grants": "PatentsView grants",
+    "patentsview_current_cpc": "PatentsView current classes",
+    "patentsview_locations": "PatentsView locations",
+    "patentsview_inventor_links": "PatentsView inventor links",
     "usaspending": "USAspending awards",
     "ipeds": "IPEDS degree completions",
     "fred": "FRED price series",

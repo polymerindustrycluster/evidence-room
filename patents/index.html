@@ -46,13 +46,13 @@
       were down 22 percent nationwide.</p>
     <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot;
       Analysis and graphics by Claude (Anthropic) &middot; Data USPTO Open Data Portal,
-      applications by filing year</p>
+      applications by filing year, and PatentsView, grants by grant year</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-03">3 December 2026</time>. <span data-pv-corr-sum>10 corrections since publication. Headline unchanged. See them in the <a href="../corrections/?page=patents">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-05">5 December 2026</time>. <span data-pv-corr-sum>11 corrections since publication. Headline unchanged. See them in the <a href="../corrections/?page=patents">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>CPC C08 · Ohio · 2023 filing year · USPTO</li><li>CPC C08 · US · 2015–2023 · USPTO</li><li>CPC C08 · Ohio · 2015–2023 · USPTO</li></ul>
 <p><b>This finding breaks if:</b> Late-published applications lift 2023 until the fall is far short of a fifth, nationally or in Ohio.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Ohio’s Polymer Patents Fell With the Nation’s</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-03">3 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/patents/">https://polymerindustrycluster.github.io/evidence-room/patents/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Ohio’s Polymer Patents Fell With the Nation’s</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-05">5 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/patents/">https://polymerindustrycluster.github.io/evidence-room/patents/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
     <div class="hero-viz"><svg id="spark" role="img" aria-labelledby="spark-t">
@@ -147,13 +147,28 @@
 <section class="band tint">
   <div class="wrap">
     <h2>An address is not a laboratory</h2>
-    <p class="lede">Every count on this page keys on the inventor&rsquo;s correspondence address. Key on
+    <p class="lede">The application series for Ohio, the US and the four cities use inventor correspondence addresses. Key on
       the applicant&rsquo;s instead, the company rather than the person, and Ohio&rsquo;s all-time
       polymer count drops from 8,854 to 3,948.</p>
     <p class="body">One tire-technology application was assigned to The Goodyear Tire &amp; Rubber
       Company of Akron, Ohio, with the inventor resident in Colmar-Berg, Luxembourg. Counted by
       applicant, that is an Akron invention. Counted by inventor, it is a Luxembourg one. Switching to the applicant basis adds
       filings like this one, but removes many more where the inventor is in Ohio and the company is not.</p>
+  </div>
+</section>
+
+<section class="band" id="patents-no-us-inventor">
+  <div class="wrap">
+    <h2>More than half of US polymer patent grants now list no US inventor.</h2>
+    <p class="lede">In 2025, every listed inventor address was outside the US on 4,348 of 6,492 polymer grants, or 66.97 percent. Another 2,118 grants had a US inventor address. On 26 grants, no inventor had a known US address and at least one inventor’s country was missing. If all 26 counted, the share would be 67.38 percent.</p>
+    <p class="body">By the same address rule, the confirmed shares were 56.76 percent across all US grants in 2025 and 55.23 percent among US utility grants outside C08. The US Patent and Trademark Office’s application search supplies the application counts by filing year above. This section uses PatentsView to count grants by grant year.</p>
+    <details class="pv-table">
+      <summary>How we counted the grants</summary>
+      <p class="body">The <a href="https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update">PatentsView release</a> covers grants through 31 December 2025. The count includes each grant once if its current Cooperative Patent Classification includes class C08, organic macromolecular compounds. Every grant count in this section leaves out rows that PatentsView marks as withdrawn. The US Patent and Trademark Office says <a href="https://www.uspto.gov/patents/search/withdrawn-patent-numbers">withdrawn patent numbers</a> “do not correspond to issued patents”. PatentsView’s mark is not the office’s list. The two disagree on five patent numbers that affect these counts. By the office’s list dated 1 December 2026, the 2024 row would hold one more grant, with a US inventor address, and each share in that row would be one hundredth of a point lower. The 2025 row and both 2025 comparison shares would not change.</p>
+      <p class="body"><a href="https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1">PatentsView defines</a> the inventor’s location ID as “unique location id generated by the disambiguation algorithm” and the country it links to as “disambiguated country associated with a location_id”. PatentsView calls this classification table “Current CPC classification of the patent”. Here, current means the classification in this release.</p>
+      <p class="body">One listed US address puts a grant in the US-address group. If we found no US address, a missing country or inventor record makes the grant unresolved. The lower share counts only grants with all inventor addresses abroad. The upper share adds unresolved grants. The all-grants comparison includes every grant type.</p>
+      <div class="pv-tablewrap" id="grant-year-table"></div>
+    </details>
   </div>
 </section>
 
@@ -187,6 +202,7 @@
   <div class="wrap">
     <div id="footcorr" class="foot-note">
       <h2>Corrections</h2>
+      <p><b>Correction, 5 December 2026:</b> This page said every count used the inventor’s correspondence address. The address section also gives a count by applicant address. One comparison counts filings without naming a country.</p>
       <p>Correction, 1 November 2026.</p>
       <details class="pv-more"><summary>What changed</summary>
       <p class="body">Was: the note above defined a complete

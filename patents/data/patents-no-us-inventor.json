@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "status": "PUBLISHED",
+    "source": "PatentsView, Q4 2025 grant release through 31 December 2025",
+    "fetched": "2026-12-05",
+    "row": "One grant year and cohort.",
+    "definition": "US grants with a current Cooperative Patent Classification of C08 form the polymer cohort.",
+    "limitations": "A grant without a known US inventor country is unresolved if any country or inventor link is missing."
+  },
+  "receipts": [
+    {
+      "file": "g_patent.tsv.zip",
+      "sha256": "66fa35c7a035ae72ca8af6fa38594510239f8b52aae06418170dbcdad6fcc9a4",
+      "fetched": "2026-11-23"
+    },
+    {
+      "file": "g_cpc_current.tsv.zip",
+      "sha256": "3e117660a3446c5f9efd4fb7e8bcc39200660a9dd057ea9afa3925dbf6ee851b",
+      "fetched": "2026-11-23"
+    },
+    {
+      "file": "g_location_disambiguated.tsv.zip",
+      "sha256": "526023908343f28491ebe6ea9d0568dfae219418f9c128d8a0c4f49e0ce9d6d9",
+      "fetched": "2026-11-23"
+    },
+    {
+      "file": "g_inventor_disambiguated.tsv.zip",
+      "sha256": "f1148d8c57e2c7d28062b4f572d9a9060eb537c4c62f54d69c63a047b7944385",
+      "fetched": "2026-12-05"
+    },
+    {
+      "file": "PatentsView-granted-data-dictionary-2024.pdf",
+      "sha256": "e4c59d7a366eff724b792e17ced1451cd73b1d58f26e0624cc20bada9f0d537d",
+      "fetched": "2026-11-23"
+    }
+  ],
+  "rows": [
+    {
+      "year": 2015,
+      "cohort": "C08",
+      "grants": 6869,
+      "with_us": 2812,
+      "all_abroad": 3958,
+      "unresolved": 99,
+      "missing_links": 0
+    },
+    {
+      "year": 2016,
+      "cohort": "C08",
+      "grants": 7247,
+      "with_us": 2961,
+      "all_abroad": 4195,
+      "unresolved": 91,
+      "missing_links": 0
+    },
+    {
+      "year": 2017,
+      "cohort": "C08",
+      "grants": 7513,
+      "with_us": 3047,
+      "all_abroad": 4392,
+      "unresolved": 74,
+      "missing_links": 0
+    },
+    {
+      "year": 2018,
+      "cohort": "C08",
+      "grants": 7207,
+      "with_us": 2837,
+      "all_abroad": 4302,
+      "unresolved": 68,
+      "missing_links": 0
+    },
+    {
+      "year": 2019,
+      "cohort": "C08",
+      "grants": 7939,
+      "with_us": 3088,
+      "all_abroad": 4810,
+      "unresolved": 41,
+      "missing_links": 0
+    },
+    {
+      "year": 2020,
+      "cohort": "C08",
+      "grants": 8216,
+      "with_us": 3160,
+      "all_abroad": 5006,
+      "unresolved": 50,
+      "missing_links": 0
+    },
+    {
+      "year": 2021,
+      "cohort": "C08",
+      "grants": 7390,
+      "with_us": 2929,
+      "all_abroad": 4426,
+      "unresolved": 35,
+      "missing_links": 0
+    },
+    {
+      "year": 2022,
+      "cohort": "C08",
+      "grants": 6734,
+      "with_us": 2447,
+      "all_abroad": 4254,
+      "unresolved": 33,
+      "missing_links": 0
+    },
+    {
+      "year": 2023,
+      "cohort": "C08",
+      "grants": 6798,
+      "with_us": 2686,
+      "all_abroad": 4087,
+      "unresolved": 25,
+      "missing_links": 0
+    },
+    {
+      "year": 2024,
+      "cohort": "C08",
+      "grants": 6992,
+      "with_us": 2539,
+      "all_abroad": 4423,
+      "unresolved": 30,
+      "missing_links": 0
+    },
+    {
+      "year": 2025,
+      "cohort": "C08",
+      "grants": 6492,
+      "with_us": 2118,
+      "all_abroad": 4348,
+      "unresolved": 26,
+      "missing_links": 0
+    }
+  ],
+  "baselines": [
+    {
+      "year": 2025,
+      "cohort": "all",
+      "grants": 377953,
+      "with_us": 162207,
+      "all_abroad": 214514,
+      "unresolved": 1232,
+      "missing_links": 0
+    },
+    {
+      "year": 2025,
+      "cohort": "utility-outside-C08",
+      "grants": 318549,
+      "with_us": 141581,
+      "all_abroad": 175947,
+      "unresolved": 1021,
+      "missing_links": 0
+    }
+  ]
+}

@@ -554,7 +554,7 @@ verdict();
 /* ---------------------------------------------------------- 3. visibility */
 function drawVis() { MOBILE.matches ? visMobile() : visDesktop(); }
 const VKEYS = ["state", "metro", "county"];
-const VLAB = {state: "States", metro: "Metro areas", county: "County areas"};
+const VLAB = {state: "State geographies", metro: "Metro areas", county: "County areas"};
 
 function hatchDefs(svg) {
   const defs = el("defs", {}, svg);
@@ -811,7 +811,7 @@ document.getElementById("statesrc").innerHTML =
    geographies are disclosed and none are suppressed, so this is the only complete ranking
    on the page. The chart draws the top 20; the table below lists the top ${S.top.length}.</p></details>`;
 document.getElementById("statestable").innerHTML = withNote(tableView("s",
-  `Plastics and rubber products employment, top ${S.top.length} of ${S.of_disclosed} disclosed states, ${D.cross_year}`,
+  `Plastics and rubber products employment, top ${S.top.length} of ${S.of_disclosed} disclosed state geographies, ${D.cross_year}`,
   /* The column head carries the anchor, so a reader scanning the table alone still knows
      which side of 1.0× is which. */
   ["Rank", "State", "Jobs", "Establishments", "Concentration (1.0× = US average)"],
@@ -866,7 +866,7 @@ document.getElementById("bound").innerHTML =
   `${M.suppressed} metros withhold their employment, including ${M.could_displace.slice(0, 4).map(x => shortName(x.name)).join(", ")}. Establishment counts cannot stand in: a withheld metro with forty large plants beats Akron on jobs while running fewer sites.`;
 
 document.getElementById("vislede").innerHTML =
-  `The ${V.metro.disclosed} disclosed metros hold ${N(V.metro.disclosed_emp)} jobs, ${pctf(metroShare, 1)} of the ${N(V.state.disclosed_emp)} the states add up to. The rest sits in withheld cells and outside metro areas altogether.`;
+  `The ${V.metro.disclosed} disclosed metros hold ${N(V.metro.disclosed_emp)} jobs, ${pctf(metroShare, 1)} of the ${N(V.state.disclosed_emp)} the 50 states and Puerto Rico add up to. The rest sits in withheld cells and outside metro areas altogether.`;
 document.getElementById("visfigsub").textContent =
   `Each bar counts areas. Solid is disclosed; hatching is withheld.`;
 document.getElementById("vissrc").innerHTML =

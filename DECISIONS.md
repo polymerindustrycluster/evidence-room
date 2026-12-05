@@ -6,6 +6,42 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-05 — Separate absent county records from withheld figures and name the state geographies
+
+Concentration distinguishes county records marked N from counties with no row.
+Its total-word ceiling rises from 3,653 to 3,676 and its phone-screen ceiling
+rises from 10 to 10.3 for the corrected table, chart key and dated note.
+Cluster Health’s total-word ceiling falls from 8,318 to 8,309 after its Scale
+tile and glossary name the two kinds of gap. Peers’ total-word ceiling rises
+from 4,893 to 4,904 to name the state geographies. The 51 disclosed areas are
+the 50 states and Puerto Rico. The two corrected JavaScript notices name
+the charts that need scripting. The figure check on the GDP claim page skips
+the footer’s corrections block: a dated note is hand-written, and its date is
+not a figure.
+
+## 2026-12-05 — Count withheld rows on Questions
+
+The owner chose the eighteen-county comparison for Questions. Count flagged and absent cells
+separately in the 2024 and 2025 private-sector annual files. Count each code as a cell, including
+the two nested metalworking codes. Keep the job counts open. The first reader is the owner.
+Record non-use on 31 January 2027.
+
+The closed entry raises the Questions ceiling from 525 to 541 words shown and from 2,276 to
+2,532 words total. The measured phone length goes from 4.4 to 4.5 screens.
+
+The source register repeats the Questions filter and local script credit in the folded methods
+of other pages that use QCEW. Six pages need 76 more total words each. Their visible word
+counts hold.
+
+| Page | Previous total-word ceiling | New total-word ceiling |
+|---|---:|---:|
+| cluster-health | 8,309 | 8,385 |
+| location-quotient | 3,676 | 3,752 |
+| occupations | 5,841 | 5,917 |
+| peers | 4,904 | 4,980 |
+| realwage | 4,067 | 4,143 |
+| wages | 4,555 | 4,631 |
+
 ## 2026-12-04 — Henry Hub unit and EIA price series
 
 The Henry Hub series reports dollars per million British thermal units of gas ($/MMBtu).
@@ -499,6 +535,20 @@ FRED gives the WTI crude oil spot price in dollars per barrel. The source note d
 
 The measured ceilings rise on Cost Scissors from 9.9 to 10.2 phone screens, from 1,106 to 1,116 words shown, and from 3,580 to 3,611 words total. Cluster health goes from 8,304 to 8,320 words total, and Revisions from 4,523 to 4,539.
 
+## 2026-12-05 — Add exports per polymer job to Value per Worker
+
+Use the ten states with the most polymer jobs in 2024 for every year from 2021 through 2025. The jobs come from the Bureau of Labor Statistics. The section reports the Census Bureau’s state of origin of movement and keeps the export comparison beside the two Economic Census measures. The owner is the first reader. Check for non-use on 31 January 2027.
+
+The measured ceilings rise from 5.5 to 6.2 phone screens, from 703 to 803 words shown, and from 1,662 to 2,953 words total. The total includes the state figures and the two new source credits.
+
+The shared employment source note adds 56 folded words to six pages with total-word ceilings. Cluster health rises from 8,385 to 8,441, Location quotient from 3,752 to 3,808, Occupations from 5,917 to 5,973, Peers from 4,980 to 5,036, Real wage from 4,143 to 4,199, and Wages from 4,631 to 4,687.
+
+## 2026-12-05 — Count polymer grants by inventor address
+
+The owner chose a section on US grants with a current C08 class in the Q4 2025 PatentsView release. The lower share counts grants with all inventor addresses abroad. The upper share adds grants that have no known US inventor address and lack a country or inventor link. Use all US grants and US utility grants outside C08 as the 2025 comparisons. The application address correction names the series that use inventor correspondence addresses. Every grant count leaves out rows that PatentsView marks as withdrawn. That mark and the patent office’s own list of withdrawn numbers disagree on five patent numbers that affect the counts. The counts keep PatentsView’s mark, and the method fold says what the office’s list dated 1 December 2026 would change. The owner is the first reader. Check for non-use on 31 January 2027.
+
+The Patents ceilings for words shown and words total rise from 900 to 930 and from 2,147 to 2,735. The page measures 7.2 phone screens, 32 standfirst words, four type sizes and three text colours. The Sources total-word ceiling is 25,882.
+
 ## 2026-12-05 — Rank Ohio in plastics products on Peers
 
 Use 2024, as the owner chose. The section compares private plastics product jobs
@@ -508,16 +558,18 @@ counts. The owner is the first reader. Check for non-use on 31 January 2027.
 A sentence that is true until a new section ships changes with that section as a plain revision; a correction note is for a statement that was false as published.
 This applies to the two statements about disclosed areas in the method fold. The old NAICS 326 entry was false as published, because the page also prints a paint reading, so its change carries a dated note. The source fold dates the chart files and the plastics-only file apart.
 
-Peers gains 22 shown words and reaches 906, against a ceiling of 900. The owner
+Peers gains 22 shown words and reaches 915, against a ceiling of 900. The owner
 will decide that raise at merge. The section, method and source credit raise
-its total-word ceiling from 4,893 to 5,066. The dated note takes
-its phone-screen ceiling from 9 to 9.3, which the owner will also decide at merge. The shared source credit adds 47
-folded words on the other QCEW stories with total-word ceilings.
+its total-word ceiling from 5,036 to 5,206. The dated note takes
+its phone-screen ceiling from 9 to 9.4, which the owner will also decide at merge. The shared source credit adds 44
+folded words on the other QCEW stories with total-word ceilings, and on the source guide.
 
 | Page | Old total ceiling | Measured total ceiling |
 |---|---:|---:|
-| cluster-health | 8,318 | 8,365 |
-| location-quotient | 3,653 | 3,700 |
-| occupations | 5,841 | 5,888 |
-| realwage | 4,067 | 4,114 |
-| wages | 4,555 | 4,602 |
+| cluster-health | 8,441 | 8,485 |
+| location-quotient | 3,808 | 3,852 |
+| occupations | 5,973 | 6,017 |
+| realwage | 4,199 | 4,243 |
+| value-per-worker | 2,953 | 2,997 |
+| wages | 4,687 | 4,731 |
+| sources | 25,882 | 25,926 |

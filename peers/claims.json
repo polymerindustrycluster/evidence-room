@@ -37,13 +37,13 @@
     },
     {
       "id": "oh-complete",
-      "text": "All 51 state figures are published, so the Ohio ranking has no asterisk.",
+      "text": "All 51 state geographies are disclosed, so the Ohio ranking has no asterisk.",
       "source": "BLS QCEW disclosure_code, NAICS 326, 2024",
       "assert": "D['peers']['states']['326']['suppressed'] == 0 and D['peers']['states']['326']['of_disclosed'] == 51",
       "actual": "(D['peers']['states']['326']['suppressed'], D['peers']['states']['326']['of_disclosed'])",
       "falsified_if": "BLS begins suppressing a state cell for NAICS 326.",
       "counts": [
-        {"figure": "51 disclosed, 2024", "noun": "state"}
+        {"figure": "51 disclosed, 2024", "noun": "state geography"}
       ]
     },
     {
@@ -85,7 +85,7 @@
     {
       "id": "states-top20-share",
       "text": "The 20 states drawn hold 80% of all state-level plastics and rubber jobs.",
-      "source": "BLS QCEW 2024, NAICS 326, private. Top-20 sum over the 51-state total.",
+      "source": "BLS QCEW 2024, NAICS 326, private. Top-20 sum over the total of the 51 state-level records.",
       "assert": "tofixed(sum(r['emp'] for r in D['peers']['states']['326']['top'][:20]) / D['peers']['visibility']['state']['disclosed_emp'] * 100, 0) == '80'",
       "actual": "sum(r['emp'] for r in D['peers']['states']['326']['top'][:20]) / D['peers']['visibility']['state']['disclosed_emp']",
       "falsified_if": "Revisions move the top-20 share off 80% when rounded to a whole percent. Guards the honesty fix on the state chart: the H2 and the source line both say the chart draws 20 of 51, and this is the number that makes that disclosure meaningful."
@@ -210,8 +210,8 @@
     },
     {
       "id": "metro-jobs-share",
-      "text": "The 155 disclosed metros hold 216,109 jobs, 30% of the 721,430 counted across the states.",
-      "source": "BLS QCEW 2024, NAICS 326, private. Sum of disclosed metro cells over the sum of all 51 state cells.",
+      "text": "The 155 disclosed metros hold 216,109 jobs, 30% of the 721,430 the 50 states and Puerto Rico add up to.",
+      "source": "BLS QCEW 2024, NAICS 326, private. Sum of disclosed metro cells over the sum of all 51 state-level cells.",
       "assert": "D['peers']['visibility']['metro']['disclosed_emp'] == 216109 and D['peers']['visibility']['state']['disclosed_emp'] == 721430 and tofixed(D['peers']['visibility']['metro']['disclosed_emp'] / D['peers']['visibility']['state']['disclosed_emp'] * 100, 0) == '30'",
       "actual": "(D['peers']['visibility']['metro']['disclosed_emp'], D['peers']['visibility']['state']['disclosed_emp'])",
       "falsified_if": "Either total moves, or the ratio rounds off 30%. The remainder is NOT all suppression: it also holds jobs in counties outside any metro area, and the page says so rather than implying the missing 70% is all withheld."

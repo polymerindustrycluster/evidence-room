@@ -405,6 +405,49 @@
    ]
   },
   {
+   "script": "derive_exports_per_job.py",
+   "kind": "derive",
+   "what_it_adds": "Rebuild state plastics and rubber exports per polymer job from held Census and BLS files.",
+   "what_one_row_is": "",
+   "traps": "",
+   "docstring": {
+    "has_house_docstring": false,
+    "has_traps": false,
+    "length": 89
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "census_state_hs_exports",
+    "qcew"
+   ],
+   "consuming_pages": [
+    "value-per-worker"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_house_docstring",
+    "no_output_detected",
+    "no_traps_section",
+    "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "derive_federal.py",
    "kind": "derive",
    "what_it_adds": "Build only federal-money from complete private raw pulls, without touching other pages.",
@@ -892,6 +935,51 @@
    ]
   },
   {
+   "script": "derive_patents_no_us_inventor.py",
+   "kind": "derive",
+   "what_it_adds": "Count US grants by inventor address from the held PatentsView release.",
+   "what_one_row_is": "",
+   "traps": "",
+   "docstring": {
+    "has_house_docstring": false,
+    "has_traps": false,
+    "length": 70
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "patentsview_current_cpc",
+    "patentsview_grants",
+    "patentsview_inventor_links",
+    "patentsview_locations"
+   ],
+   "consuming_pages": [
+    "patents"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_house_docstring",
+    "no_output_detected",
+    "no_traps_section",
+    "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "derive_plastics_rank.py",
    "kind": "derive",
    "what_it_adds": "Rebuild the Peers plastics rank from the held 2024 QCEW industry file.",
@@ -1192,6 +1280,46 @@
    "registry_sources": [
     "perm",
     "sbir"
+   ],
+   "consuming_pages": [
+    "unanswered"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_output_detected",
+    "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
+   "script": "derive_unanswered_withheld_cells.py",
+   "kind": "derive",
+   "what_it_adds": "Recounts released, flagged and absent cells and the establishment counts on flagged rows.",
+   "what_one_row_is": "One private-sector county and industry code in one year.",
+   "traps": "Absent rows have no disclosure flag. Code 332 includes 3327.",
+   "docstring": {
+    "has_house_docstring": true,
+    "has_traps": true,
+    "length": 318
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "qcew"
    ],
    "consuming_pages": [
     "unanswered"

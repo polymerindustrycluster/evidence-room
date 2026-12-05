@@ -7,8 +7,8 @@
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
-  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Twenty-one entries record terms alone. Two record both terms and a licence.",
-  "caution": "Six of the 50 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable. Seven of the 50 sources need a free API key: State GDP by industry, Census business patterns, EIA energy prices, FRED price series, Census QWI workforce indicators, College Scorecard earnings, USPTO patent applications."
+  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. 22 entries record terms alone. Two record both terms and a licence.",
+  "caution": "Six of the 55 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable. Nine of the 55 sources need a free API key: State GDP by industry, Census business patterns, Census state exports by product, EIA energy prices, FRED price series, PatentsView inventor links, Census QWI workforce indicators, College Scorecard earnings, USPTO patent applications."
  },
  "sources": [
   {
@@ -18,13 +18,16 @@
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
    "docs": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
-   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_plastics_rank.py",
+   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_unanswered_withheld_cells.py, derive_exports_per_job.py, derive_plastics_rank.py, test_exports_per_job.py",
    "script_roles": [
     "fetch",
     "fetch",
     "fetch",
     "fetch",
-    "local"
+    "local",
+    "local",
+    "local",
+    "check"
    ],
    "key_required": false,
    "route": "bulk",
@@ -52,6 +55,10 @@
     [
      "geography",
      "county FIPS (the federal numeric code that identifies each county). The page\u2019s own footprint, PIC-12, is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
+    ],
+    [
+     "exports per job",
+     "Annual industry files for 2021 to 2025 at https://data.bls.gov/cew/data/api/{year}/a/industry/{code}.csv. The national, state and District of Columbia rows use private ownership, all size classes and annual_avg_emplvl (annual average jobs) for codes 3252, 3255 and 326. Retrieved 2 December 2026 for 2024 and 5 December 2026 for the other years."
     ],
     [
      "by_industry",
@@ -90,6 +97,10 @@
      "own_code 5; annual qtr a; NAICS 326; years 2015-2025. Fixed PIC-12 county set, Ohio 39000, US000 and all five Ohio-bordering states 18000/21000/26000/42000/54000. annual_avg_emplvl and annual_avg_estabs are annual averages, not same-establishment panel records. Manufacturing 31-33 is separately labelled PIC-12 context. cluster-health/derive_health.py --workplaces-only transforms held by-area/by-industry extracts; source hashes and overlap checks are in cluster-health/data/workplaces.json. This is a held-snapshot comparison, not a new bulk upstream revision audit."
     ],
     [
+     "questions_withheld_cells",
+     "Questions: PIC-18 county FIPS 39005 39007 39029 39035 39043 39055 39077 39085 39093 39099 39103 39133 39139 39151 39153 39155 39157 39169. Annual 2024\u201325, own_code=5, size_code=0, county agglvl_code 75 (332, 326) or 76 (3252, 3255, 3327, 3335). Slices: https://data.bls.gov/cew/data/api/{year}/a/industry/{naics}.csv. The desk retrieved the 2024 polymer files on 2 December 2026 and the other files on 5 December 2026. N marks a withheld row. A missing row has no flag. Rule: https://www.bls.gov/cew/overview.htm#confidentiality."
+    ],
+    [
      "reproducibility",
      "County and by-industry extracts are acquired separately. The published geography/workplace changes were rederived from held QCEW inputs; a current API request can return a different revision. Public derived files record the input hashes and dated scope."
     ]
@@ -102,9 +113,11 @@
     "peers",
     "realwage",
     "scorecard",
+    "unanswered",
+    "value-per-worker",
     "wages"
    ],
-   "n_pages": 8
+   "n_pages": 10
   },
   {
    "key": "eda_notices_of_award",
@@ -1459,6 +1472,51 @@
    "n_pages": 1
   },
   {
+   "key": "census_state_hs_exports",
+   "name": "Census state exports by product",
+   "short": "Census state exports by product",
+   "agency": "US Census Bureau",
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs",
+   "docs": "https://api.census.gov/data/timeseries/intltrade/exports/statehs/variables.html",
+   "script": "_data/build/derive_exports_per_job.py, test_exports_per_job.py",
+   "script_roles": [
+    "local",
+    "check"
+   ],
+   "key_required": true,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "US federal statistical data. Credit the US Census Bureau.",
+   "is": "Census export values by product and state of origin of movement.",
+   "good": "Comparing exports by product and state.",
+   "cannot": "It cannot locate the factory that made the goods.",
+   "filters": [
+    [
+     "value and period",
+     "ALL_VAL_YR (year-to-date export value), December 2021 through December 2025. Retrieved 5 December 2026."
+    ],
+    [
+     "products and destinations",
+     "Harmonized System chapter level (COMM_LVL=HS2), chapters 39 and 40 (E_COMMODITY). CTY_CODE=- selects all destinations."
+    ],
+    [
+     "geography",
+     "STATE=* returns all origins of movement. The cohort uses only the 50 states. The 2024 chapter 39 request also names STATE in get; its two state columns must agree."
+    ],
+    [
+     "definition",
+     "Origin of movement may be a warehouse or a port. Totals include re-exports. See https://www.census.gov/manufacturing/exports/how_the_data_are_collected/index.html and https://www2.census.gov/programs-surveys/trade/guide/sec2.html."
+    ]
+   ],
+   "pages": [
+    "value-per-worker"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "cip_soc",
    "name": "Program-to-occupation crosswalk",
    "short": "Program-to-occupation crosswalk",
@@ -1979,6 +2037,154 @@
    "n_pages": 1
   },
   {
+   "key": "patentsview_current_cpc",
+   "name": "PatentsView current classes",
+   "short": "PatentsView current classes",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_cpc_current.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Classes in the PatentsView release.",
+   "good": "Find grants with a C08 class.",
+   "cannot": "A grant can carry several classes.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-11-23"
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "patentsview_grants",
+   "name": "PatentsView grants",
+   "short": "PatentsView grants",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_patent.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "US grant dates and types.",
+   "good": "Count grants by year and type.",
+   "cannot": "Addresses come from linked tables.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-11-23"
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "patentsview_inventor_links",
+   "name": "PatentsView inventor links",
+   "short": "PatentsView inventor links",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://api.uspto.gov/api/v1/datasets/products/files/PVGPATDIS/g_inventor_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": true,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Links from grants to inventor locations.",
+   "good": "Find the listed inventor addresses for each grant.",
+   "cannot": "A link can lack a usable location.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-12-05"
+    ],
+    [
+     "access",
+     "The file API used USPTO_API_KEY. The builder reads the held archive."
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
+   "key": "patentsview_locations",
+   "name": "PatentsView locations",
+   "short": "PatentsView locations",
+   "agency": "United States Patent and Trademark Office",
+   "url": "https://data.uspto.gov/ui/datasets/products/files/PVGPATDIS/g_location_disambiguated.tsv.zip",
+   "docs": "https://zenodo.org/records/15783125/files/Granted%20Data%20Dictionary%20_%20PatentsView.pdf?download=1",
+   "script": "_data/build/derive_patents_no_us_inventor.py",
+   "script_roles": [
+    "local"
+   ],
+   "key_required": false,
+   "route": "bulk",
+   "route_label": "bulk file download",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Location records and country codes.",
+   "good": "Read the country linked to an inventor address.",
+   "cannot": "This table gives no country for an inventor without a linked location.",
+   "filters": [
+    [
+     "release",
+     "Q4 2025, grants through 31 December 2025. https://www.uspto.gov/subscription-center/2026/patentsview-releases-q4-2025-data-update"
+    ],
+    [
+     "receipt",
+     "2026-11-23"
+    ]
+   ],
+   "pages": [
+    "patents"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "perm",
    "name": "Permanent labor certification disclosures",
    "short": "Permanent labor certification disclosures",
@@ -2323,12 +2529,13 @@
     "oews",
     "patent_support",
     "perm",
+    "qcew",
     "qwi",
     "sbir",
     "techcred",
     "uspto"
    ],
-   "n_sources": 22
+   "n_sources": 23
   },
   {
    "slug": "accountability",
@@ -2396,6 +2603,17 @@
    "n_sources": 5
   },
   {
+   "slug": "patents",
+   "sources": [
+    "patentsview_current_cpc",
+    "patentsview_grants",
+    "patentsview_inventor_links",
+    "patentsview_locations",
+    "uspto"
+   ],
+   "n_sources": 5
+  },
+  {
    "slug": "programs",
    "sources": [
     "ipeds_control_cips",
@@ -2441,6 +2659,15 @@
     "freight_cbp",
     "freight_cfs",
     "freight_faf"
+   ],
+   "n_sources": 3
+  },
+  {
+   "slug": "value-per-worker",
+   "sources": [
+    "census_state_hs_exports",
+    "economic_census_manufacturing",
+    "qcew"
    ],
    "n_sources": 3
   },
@@ -2514,13 +2741,6 @@
    "n_sources": 1
   },
   {
-   "slug": "patents",
-   "sources": [
-    "uspto"
-   ],
-   "n_sources": 1
-  },
-  {
    "slug": "peers",
    "sources": [
     "qcew"
@@ -2538,13 +2758,6 @@
    "slug": "revisions",
    "sources": [
     "fred"
-   ],
-   "n_sources": 1
-  },
-  {
-   "slug": "value-per-worker",
-   "sources": [
-    "economic_census_manufacturing"
    ],
    "n_sources": 1
   },
@@ -2567,14 +2780,16 @@
   }
  ],
  "totals": {
-  "n_sources": 50,
+  "n_sources": 55,
   "n_pages": 28,
-  "n_key_required": 7,
+  "n_key_required": 9,
   "key_sources": [
    "bea_sagdp2",
    "cbp",
+   "census_state_hs_exports",
    "eia_prices",
    "fred",
+   "patentsview_inventor_links",
    "qwi",
    "scorecard_fos_polymer",
    "uspto"
@@ -2588,11 +2803,11 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 212,
+  "n_filter_lines": 227,
   "routes": {
-   "bulk": 14,
+   "bulk": 18,
    "internal": 6,
-   "api": 17,
+   "api": 18,
    "portal": 13
   },
   "n_licensed": 5,
@@ -2603,23 +2818,21 @@
    "ipeds_programs_census",
    "onet_education"
   ],
-  "n_terms": 23,
-  "n_public": 44,
+  "n_terms": 24,
+  "n_public": 49,
   "most_used": "qcew",
-  "most_used_pages": 8,
-  "n_single_source_pages": 9,
+  "most_used_pages": 10,
+  "n_single_source_pages": 7,
   "single_source_pages": [
    "churn",
    "laborshed",
    "location-quotient",
-   "patents",
    "peers",
    "reach",
    "revisions",
-   "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 68,
+  "n_build_scripts": 71,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -4063,12 +4276,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 589,
+  "n_claims": 597,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 567,
+  "n_auto": 575,
   "n_hub_claims": 7,
-  "n_site_claims": 596,
+  "n_site_claims": 604,
   "n_site_pages": 30
  },
  "vintage": {

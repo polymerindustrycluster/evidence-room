@@ -26,10 +26,10 @@ MASTHEAD_FILE = {
     "laborshed": "laborshed.json", "location-quotient": "lq.json",
     "forty-billion": "forty-billion.json",
     "defense-awards": "defense-awards.json",
-    "value-per-worker": "edition.json",
+    "value-per-worker": ["edition.json", "exports-per-job.json"],
     "freight": "edition.json",
     "key-figures": "edition.json",
-    "occupations": "viz-data.json", "patents": "patents.json", "peers": ["peers.json", "plastics-rank.json"],
+    "occupations": "viz-data.json", "patents": ["patents.json", "patents-no-us-inventor.json"], "peers": ["peers.json", "plastics-rank.json"],
     "programs": "viz-data.json", "reach": "reach.json", "realwage": "realwage.json",
     "revisions": "revisions.json", "scorecard": "scorecard.json",
     "sources": "registry.json", "wages": ["wages.json", "mfg.json"],
@@ -58,7 +58,8 @@ EXTRA_READS = {
                 "revisions/data/revisions.json", "peers/data/peers.json",
                 "occupations/data/viz-data.json", "location-quotient/data/lq.json",
                 "federal-money/data/techhub.json", "federal-money/data/federal.json",
-                "cost-scissors/data/scissors.json", "chain/data/chain-data.json"],
+                "cost-scissors/data/scissors.json", "chain/data/chain-data.json",
+                "unanswered/data/questions.json"],
 }
 
 DATE_KEYS = ("as_of", "fetched", "asOf")     # in the order picviz.js prefers them

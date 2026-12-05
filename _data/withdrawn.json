@@ -1,6 +1,17 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["location-quotient"], "pattern": "the withheld ones are not on this plane at all", "correction": "2026-12-05 Absent county rows counted as withheld"},
+    {"pages": ["cluster-health"], "pattern": "withheld 12 of the 36", "correction": "2026-12-05 Withheld count in the jobs tile"},
+    {"pages": ["cluster-health"], "pattern": "12 of the 36 county-by-industry figures are withheld", "correction": "2026-12-05 Withheld count in the jobs tile"},
+    {"pages": ["cluster-health"], "pattern": "12 of the 36 industry-county cells are withheld", "correction": "2026-12-05 Withheld count in the jobs tile"},
+    {"pages": ["peers"], "pattern": "of 51 disclosed states", "correction": "2026-12-05 State-level ranking and disclosure labels"},
+    {"pages": ["peers"], "pattern": "the states add up to", "correction": "2026-12-05 State-level ranking and disclosure labels"},
+    {"pages": ["peers"], "pattern": "by state, top 20 of 51 disclosed", "correction": "2026-12-05 State-level ranking and disclosure labels"},
+    {"pages": ["peers"], "pattern": "States are visible, metros mostly are not", "correction": "2026-12-05 State-level ranking and disclosure labels"},
+    {"pages": ["peers"], "pattern": "States are fully disclosed", "correction": "2026-12-05 State-level ranking and disclosure labels"},
+    {"pages": ["scorecard"], "pattern": "among the fifty states and the District of Columbia", "correction": "2026-12-05 Geography in the national rank definition"},
+    {"pages": ["patents"], "pattern": "every count on this page keys on the inventor['’]s correspondence address", "correction": "2026-12-05 Address filters in the application counts"},
     {"pages": ["peers"], "pattern": "It is what every number on this page counts",
      "correction": "2026-12-05 Scope of the NAICS 326 entry"},
     {"pages": ["cost-scissors", "revisions", "cluster-health", "sources"], "pattern": "PPI:? rubber and plastic products",

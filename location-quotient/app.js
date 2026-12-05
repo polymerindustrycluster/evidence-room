@@ -92,7 +92,9 @@ const prSeries = D.composite.filter(c => c.naics === "326" && c.lq).sort((a, b) 
 const CNTY = D.areas.filter(a => !["39000", "US000"].includes(a.code));
 const isCnty = code => CNTY.some(a => a.code === code);
 const cell = (name, n, y) => D.cells.find(c => c.year === y && c.name === name && c.naics === n);
-const pts = D.cells.filter(c => c.year === LATEST && c.lq && c.emp && isCnty(c.area));
+const latestCountyCells = D.cells.filter(c => c.year === LATEST && isCnty(c.area));
+const pts = latestCountyCells.filter(c => c.lq && c.emp);
+const noCountyRow = c => !c || (c.emp == null && !c.suppressed);
 const POSSIBLE = CNTY.length * NAICS.length;          // computed, never typed
 const ohioPaint = D.cells.find(c => c.year === LATEST && c.area === "39000" && c.naics === "3255");
 const cuyPaint = cell("Cuyahoga", "3255", LATEST);
@@ -125,6 +127,7 @@ const below1Cuy = below1.filter(p => p.name === "Cuyahoga");
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight",
                "nine", "ten", "eleven", "twelve"];
 const word = n => WORDS[n] || N(n);
+const countyCount = n => `${n} ${n === 1 ? "county" : "counties"}`;
 const Cap = s => s[0].toUpperCase() + s.slice(1);
 
 /* THE FIXED-BASE PAINT SERIES, derived here from the shipped cells rather than a new
@@ -477,7 +480,8 @@ function drawTrendDesktop() {
         stroke: "var(--paper)", "stroke-width": 2}, svg),
       `<b>${c.label}, ${c.year}</b><br><span class="v">${fx(c.lq)}</span> the national share
        <br><span class="v">${N(c.emp)}</span> jobs across ${N(c.estabs)} separate sites
-       ${c.counties_suppressed ? `<br>${c.counties_suppressed} of ${FP.n} counties withheld` : ""}`,
+       ${c.counties_suppressed ? `<br>${c.counties_suppressed} of ${FP.n} counties withheld` : ""}
+       ${c.counties_no_row ? `<br>${countyCount(c.counties_no_row)} with no row in the bureau’s file` : ""}`,
       `${c.label} ${c.year}: ${fx(c.lq)}`));
   });
 
@@ -583,7 +587,7 @@ function drawTrendMobile() {
 function trendCopy() {
   const sel = seriesOf(picked);
   const last = sel.at(-1);
-  const supp = last.counties_suppressed;
+  const {counties_suppressed: supp, counties_no_row: absent} = last;
   const reg = D.naics.find(n => n.code === picked).register;
   /* Register status is stated only where it changes how the line should be READ — a
      context or detail code. For a core code the chip on the button and the key above the
@@ -616,17 +620,17 @@ function trendCopy() {
      having lost the row definition and the ownership note to the methodology box. */
   document.getElementById("trendsrc").innerHTML =
     `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}.</p><details class="pv-more"><summary>More</summary><p>` + regLine +
-    (supp
-      ? `${Cap(word(supp))} of ${FP.words} counties are withheld for
-         ${last.label.toLowerCase()} in ${LATEST}, meaning the bureau will not publish a
-         county with too few employers in it to keep them anonymous, so this line reads the
-         counties that report and not the whole region.`
+    (supp || absent
+      ? `For ${last.label.toLowerCase()} in ${LATEST}, the bureau withheld ${supp} of the ${FP.n} county figures.` +
+        (absent ? ` For ${countyCount(absent)}, there is no row in the bureau’s file.` : "") +
+        " The ratio divides by jobs in all twelve counties."
       : `All ${FP.words} counties are disclosed for this industry in ${LATEST}.`) + `</p></details>`;
 
   document.getElementById("trendtable").innerHTML = tableView("t",
     `Concentration against the national share, by year · ${sel[0].label}`,
-    ["Year", "× the national share", "Jobs", "Separate sites", "Counties withheld"],
-    sel.map(c => [c.year, fx(c.lq), N(c.emp), N(c.estabs), c.counties_suppressed]));
+    ["Year", "× the national share", "Jobs", "Separate sites", "Counties withheld",
+      "Counties with no row in the bureau’s file"],
+    sel.map(c => [c.year, fx(c.lq), N(c.emp), N(c.estabs), c.counties_suppressed, c.counties_no_row]));
 }
 
 /* ------------------------------------------------ 2. the disclosure twist */
@@ -812,6 +816,10 @@ function heatLegend(svg, items, x, y, step) {
   });
 }
 
+const noRowLabel = "no row in the bureau’s file";
+const noLQ = "location quotient unavailable";
+const heatMissing = c => noCountyRow(c) ? noRowLabel : c.suppressed ? "withheld" : noLQ;
+
 function drawHeat() { MOBILE.matches ? drawHeatMobile() : drawHeatDesktop(); }
 
 function drawHeatDesktop() {
@@ -852,22 +860,24 @@ function drawHeatDesktop() {
       const cl = cell(a.name, n, LATEST);
       const x = m.l + c * cw + 1, y = m.t + r * ch + 1;
       const ok = cl && cl.lq != null;
-      el("rect", {x, y, width: cw - 2, height: ch - 2,
+      if (ok || cl?.suppressed) el("rect", {x, y, width: cw - 2, height: ch - 2,
         fill: ok ? shade(cl.lq) : "url(#supp)"}, svg);
       // White is legible on the darkest step only. PIC brand law: never white on #1A8A9E.
       /* The × goes IN the cell. Every other number on the page carries it, and a reader
          who lands on the grid first has no way to tell whether a bare 22.7 is a multiple,
          a percentage or a job count in hundreds. */
-      if (ok) txt(svg, cl.lq.toFixed(1) + "×", {x: x + cw / 2 - 1, y: y + ch / 2 + 5,
-        "text-anchor": "middle", class: "pv-lab",
-        fill: cl.lq >= 11 ? "#fff" : "var(--pv-ink)"});
+      if (ok || heatMissing(cl) === noLQ) txt(svg, ok ? cl.lq.toFixed(1) + "×" : "—",
+        {x: x + cw / 2 - 1, y: y + ch / 2 + 5, "text-anchor": "middle", class: "pv-lab",
+         fill: cl.lq >= 11 ? "#fff" : "var(--pv-ink)"});
       hoverable(el("rect", {x, y, width: cw - 2, height: ch - 2, fill: "transparent"}, svg),
         ok ? `<b>${a.name} County · ${cl.label}</b><br><span class="v">${fx(cl.lq)}</span>
               on <span class="v">${N(cl.emp)}</span> jobs across
               <span class="v">${N(cl.estabs)}</span> separate sites`
-           : `<b>${a.name} County · ${D.naics[c].label}</b><br>withheld by BLS for disclosure,
-              which is not a zero`,
-        ok ? `${a.name}, ${cl.label}: ${fx(cl.lq)}` : `${a.name}: withheld`);
+           : `<b>${a.name} County · ${D.naics[c].label}</b><br>${cl?.suppressed
+             ? "withheld by BLS for disclosure, which is not a zero"
+             : noCountyRow(cl) ? `No row in the bureau’s file for ${LATEST}` : noLQ}`,
+        ok ? `${a.name}, ${cl.label}: ${fx(cl.lq)}` : cl?.suppressed
+          ? `${a.name}: withheld` : `${a.name}, ${D.naics[c].label}: ${heatMissing(cl)}`);
     });
   });
 
@@ -1003,19 +1013,22 @@ function drawHeatMobile() {
       const cl = cell(a.name, n, LATEST);
       const x = m.l + c * cw + 1, y = m.t + r * ch + 1;
       const ok = cl && cl.lq != null;
-      el("rect", {x, y, width: cw - 2, height: ch - 2,
+      if (ok || cl?.suppressed) el("rect", {x, y, width: cw - 2, height: ch - 2,
         fill: ok ? shade(cl.lq) : "url(#supp)"}, svg);
       /* The × goes IN the cell. Every other number on the page carries it, and a reader
          who lands on the grid first has no way to tell whether a bare 22.7 is a multiple,
          a percentage or a job count in hundreds. */
-      if (ok) txt(svg, cl.lq.toFixed(1) + "×", {x: x + cw / 2 - 1, y: midline(y - 1),
-        "text-anchor": "middle", class: "pv-lab",
-        fill: cl.lq >= 11 ? "#fff" : "var(--pv-ink)"});
+      if (ok || heatMissing(cl) === noLQ) txt(svg, ok ? cl.lq.toFixed(1) + "×" : "—",
+        {x: x + cw / 2 - 1, y: midline(y - 1), "text-anchor": "middle", class: "pv-lab",
+         fill: cl.lq >= 11 ? "#fff" : "var(--pv-ink)"});
       hoverable(el("rect", {x, y, width: cw - 2, height: ch - 2, fill: "transparent"}, svg),
         ok ? `<b>${a.name} County · ${cl.label}</b><br><span class="v">${fx(cl.lq)}</span>
               on <span class="v">${N(cl.emp)}</span> jobs`
-           : `<b>${a.name} County · ${D.naics[c].label}</b><br>withheld by BLS, not a zero`,
-        ok ? `${a.name}, ${cl.label}: ${fx(cl.lq)}` : `${a.name}: withheld`);
+           : `<b>${a.name} County · ${D.naics[c].label}</b><br>${cl?.suppressed
+             ? "withheld by BLS, not a zero"
+             : noCountyRow(cl) ? `No row in the bureau’s file for ${LATEST}` : noLQ}`,
+        ok ? `${a.name}, ${cl.label}: ${fx(cl.lq)}` : cl?.suppressed
+          ? `${a.name}: withheld` : `${a.name}, ${D.naics[c].label}: ${heatMissing(cl)}`);
     });
   });
   const cr = rows.findIndex(a => a.name === "Cuyahoga");
@@ -1059,7 +1072,7 @@ function heatCopy(rows) {
     ["County", ...D.naics.map(n => n.label)],
     rows.map(a => [a.name, ...NAICS.map(n => {
       const c = cell(a.name, n, LATEST);
-      return c && c.lq != null ? c.lq.toFixed(2) : "withheld";
+      return c && c.lq != null ? c.lq.toFixed(2) : heatMissing(c);
     })]));
 }
 
@@ -1186,10 +1199,11 @@ function scatterCopy() {
      reading aid rather than a disclosure. A transform announced in grey type below the
      plot is announced after the reader has already measured horizontal distance and been
      wrong. One statement per reading context, so it is not repeated here. */
+  const disclosed = latestCountyCells.filter(c => c.emp != null).length;
+  const withheld = latestCountyCells.filter(c => c.suppressed).length;
+  const absent = latestCountyCells.filter(noCountyRow).length;
   document.getElementById("scattersrc").innerHTML =
-    `<p class="src">Source: BLS QCEW annual averages, ${LATEST} county cells.</p><details class="pv-more"><summary>More</summary><p>${pts.length} of ${POSSIBLE}
-     possible county and industry combinations are disclosed; the withheld ones are not on
-     this plane at all.</p><p>${Cap(word(below1.length))} county-industry pairs fall below the national share, ${word(below1Cuy.length)} in Cuyahoga.</p></details>`;
+    `<p class="src">Source: BLS QCEW annual averages, ${LATEST} county cells.</p><details class="pv-more"><summary>More</summary><p>The bureau disclosed ${disclosed} of ${POSSIBLE} possible county and industry combinations and withheld ${withheld}. For ${absent} combinations, there is no row in the bureau’s file. The chart shows the ${pts.length} disclosed combinations.</p><p>${Cap(word(below1.length))} county-industry pairs fall below the national share, ${word(below1Cuy.length)} in Cuyahoga.</p></details>`;
   document.getElementById("scattertable").innerHTML = tableView("s",
     `Concentration against employment, ${LATEST}`,
     ["County", "Industry", "× the national share", "Jobs", "Separate sites"],

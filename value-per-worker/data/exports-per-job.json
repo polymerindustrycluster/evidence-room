@@ -1,0 +1,1005 @@
+{
+  "meta": {
+    "status": "PUBLISHED",
+    "fetched": "2026-12-05",
+    "definition": "Plastics and rubber exports in Harmonized System chapters 39 and 40 per private annual average job.",
+    "method": "Rank a fixed cohort of ten states by exports per job at each year’s prices.",
+    "limitations": "Exports use the state where the shipment began its export journey. The figures include re-exports."
+  },
+  "qcew_fields": {
+    "own_code": 5,
+    "size_code": 0,
+    "measure": "annual_avg_emplvl"
+  },
+  "receipts": [
+    {
+      "url": "https://data.bls.gov/cew/data/api/2021/a/industry/3252.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2021-industry-3252.csv",
+      "sha256": "d225338a01fd01aed79705efe443576218e722947e548eb559bb4c0ff4b6d4dd"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2021/a/industry/3255.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2021-industry-3255.csv",
+      "sha256": "7df3b9675a1f6bafe29085c10030f46a8e54da0498559cc41ae24a10485a0825"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2021/a/industry/326.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2021-industry-326.csv",
+      "sha256": "952382d7ed68863ef3c7bcf4bc9174e240c54077095f9c3c6c933b896afd3a1c"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2021&MONTH=12&COMM_LVL=HS2&E_COMMODITY=39&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2021-39.json",
+      "sha256": "dfa94ba78a4d3be8dcc0ea390aef83652670f61947341cee7712b91a0d58f5b4"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2021&MONTH=12&COMM_LVL=HS2&E_COMMODITY=40&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2021-40.json",
+      "sha256": "15663ac31db4cd85ef1f51414362e96b245865aeed4a48dc88a838d637d3b7f6"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2022/a/industry/3252.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2022-industry-3252.csv",
+      "sha256": "cd9b90accbf7c2b0a1503b125574736a4575535e5d039ad93752daf9cad8716d"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2022/a/industry/3255.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2022-industry-3255.csv",
+      "sha256": "6a4f19c1d8cde639d79ff76982a3d3d6ed60d407855952a4ad1e5248b0059c0c"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2022/a/industry/326.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2022-industry-326.csv",
+      "sha256": "28afb74587f2a7d7f7c58f2fc480b64be9bee4bf7751c2bdbebe11691017d46d"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2022&MONTH=12&COMM_LVL=HS2&E_COMMODITY=39&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2022-39.json",
+      "sha256": "0a709d669580e3a50a725fc8446c50a0d465c698ee19c7706d3c94227ff4dcd9"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2022&MONTH=12&COMM_LVL=HS2&E_COMMODITY=40&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2022-40.json",
+      "sha256": "6fcba6502f55e94eacdb250945221b17146960898c1696f6c051c445ad425437"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2023/a/industry/3252.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2023-industry-3252.csv",
+      "sha256": "7398ae97e5169fdac90156f200147bd9d03c96b2f5ed99eb9403ecab854e83a2"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2023/a/industry/3255.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2023-industry-3255.csv",
+      "sha256": "aa786b752e1b4b85ad7e847a2bcd065fb5b18e509a5c53fb2ae0ed57175cc42f"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2023/a/industry/326.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2023-industry-326.csv",
+      "sha256": "5dc58c60c67b065cb3a79ce047ba381ae49838dea5743b6cf603b474b581b0c7"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2023&MONTH=12&COMM_LVL=HS2&E_COMMODITY=39&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2023-39.json",
+      "sha256": "63b861f7fc01ed6679d34ab0901b1249c10c03ce444b0c0074f0eb7503f0d72d"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2023&MONTH=12&COMM_LVL=HS2&E_COMMODITY=40&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2023-40.json",
+      "sha256": "cfe12c3fa40ee8c4e646ecd6bef70a7c0ae1b8b548163e035826f7495db9ba7f"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2024/a/industry/3252.csv",
+      "retrieved": "2026-12-02",
+      "file": "bls-qcew/2026-12-02-er/2024-industry-3252.csv",
+      "sha256": "2eeb7691b621baf07b101d86be09ac47727a7b2a80e607ffe5beebc4f4c49eef"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2024/a/industry/3255.csv",
+      "retrieved": "2026-12-02",
+      "file": "bls-qcew/2026-12-02-er/2024-industry-3255.csv",
+      "sha256": "84cc8e9b68859605a88365437ef8c3d823b0493674df0aa82cc37d9b60ff3456"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2024/a/industry/326.csv",
+      "retrieved": "2026-12-02",
+      "file": "bls-qcew/2026-12-02-er/2024-industry-326.csv",
+      "sha256": "3fe57abd3e94279729c25a1872b149359696487b1d0e891ad7f9ce08c97cfa05"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=STATE,ALL_VAL_YR&YEAR=2024&MONTH=12&COMM_LVL=HS2&E_COMMODITY=39&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2024-39.json",
+      "sha256": "f91dc6538d9e4a210f45244c46fbefcfd0b7dd54ae521c391f49c63627568306"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2024&MONTH=12&COMM_LVL=HS2&E_COMMODITY=40&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2024-40.json",
+      "sha256": "a19c8da50377e2335288fbeba0eec87db698bdd8c521804ce764ec3172ee4de4"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2025/a/industry/3252.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2025-industry-3252.csv",
+      "sha256": "58a505287bb30f810df01359f806fee86371192d04c1717b5b405513bfa97cd0"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2025/a/industry/3255.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2025-industry-3255.csv",
+      "sha256": "accecdb894110eac3d723772c868910e43ef497f58d2f70bfb8e3bd78479cb44"
+    },
+    {
+      "url": "https://data.bls.gov/cew/data/api/2025/a/industry/326.csv",
+      "retrieved": "2026-12-05",
+      "file": "bls-qcew/2026-12-05-er/2025-industry-326.csv",
+      "sha256": "c71a79af10f4ca18dbe0d7990fa8be4fe76822e3bd2c84d054da41f6075c445b"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2025&MONTH=12&COMM_LVL=HS2&E_COMMODITY=39&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2025-39.json",
+      "sha256": "e5b06da4d81e1c88e082bc1e74fd5e7ba5b4a79125e2142a441246ad16bb687c"
+    },
+    {
+      "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs?get=ALL_VAL_YR&YEAR=2025&MONTH=12&COMM_LVL=HS2&E_COMMODITY=40&CTY_CODE=-&STATE=*",
+      "retrieved": "2026-12-05",
+      "file": "census-trade-api/2026-12-05-er/all-2025-40.json",
+      "sha256": "58ee62e4e461a3107a06436edd835fd29af85c26e93a626583f0d14a65173279"
+    }
+  ],
+  "coverage": {
+    "export_cells": 500,
+    "job_cells": {
+      "2021": {
+        "published": 130,
+        "withheld": 10,
+        "absent": 10
+      },
+      "2022": {
+        "published": 128,
+        "withheld": 15,
+        "absent": 7
+      },
+      "2023": {
+        "published": 132,
+        "withheld": 11,
+        "absent": 7
+      },
+      "2024": {
+        "published": 131,
+        "withheld": 11,
+        "absent": 8
+      },
+      "2025": {
+        "published": 132,
+        "withheld": 11,
+        "absent": 7
+      }
+    }
+  },
+  "cohort_year": 2024,
+  "cohort": [
+    "TX",
+    "CA",
+    "IL",
+    "TN",
+    "MI",
+    "PA",
+    "OH",
+    "IN",
+    "WI",
+    "NC"
+  ],
+  "cohort_floor": 34897,
+  "outsider_cap": 33813,
+  "state_jobs_2024": {
+    "AL": [
+      22963,
+      22963
+    ],
+    "AK": [
+      53,
+      1470
+    ],
+    "AZ": [
+      7172,
+      7172
+    ],
+    "AR": [
+      11219,
+      11219
+    ],
+    "CA": [
+      47724,
+      47724
+    ],
+    "CO": [
+      5597,
+      5597
+    ],
+    "CT": [
+      6748,
+      6748
+    ],
+    "DE": [
+      1599,
+      1760
+    ],
+    "FL": [
+      18246,
+      18246
+    ],
+    "GA": [
+      33239,
+      33239
+    ],
+    "HI": [
+      242,
+      1659
+    ],
+    "ID": [
+      2173,
+      2173
+    ],
+    "IL": [
+      50999,
+      50999
+    ],
+    "IN": [
+      42079,
+      42079
+    ],
+    "IA": [
+      12818,
+      12818
+    ],
+    "KS": [
+      10945,
+      10945
+    ],
+    "KY": [
+      20674,
+      20674
+    ],
+    "LA": [
+      10855,
+      10855
+    ],
+    "ME": [
+      1946,
+      3363
+    ],
+    "MD": [
+      7559,
+      7559
+    ],
+    "MA": [
+      15484,
+      15484
+    ],
+    "MI": [
+      49389,
+      49389
+    ],
+    "MN": [
+      18316,
+      18316
+    ],
+    "MS": [
+      9763,
+      9763
+    ],
+    "MO": [
+      19030,
+      19030
+    ],
+    "MT": [
+      437,
+      1693
+    ],
+    "NE": [
+      6329,
+      6329
+    ],
+    "NV": [
+      4280,
+      5536
+    ],
+    "NH": [
+      5618,
+      5618
+    ],
+    "NJ": [
+      17139,
+      17139
+    ],
+    "NM": [
+      960,
+      2216
+    ],
+    "NY": [
+      22732,
+      22732
+    ],
+    "NC": [
+      42764,
+      42764
+    ],
+    "ND": [
+      1568,
+      2985
+    ],
+    "OH": [
+      69330,
+      69330
+    ],
+    "OK": [
+      10910,
+      10910
+    ],
+    "OR": [
+      5520,
+      5520
+    ],
+    "PA": [
+      45146,
+      45146
+    ],
+    "RI": [
+      2661,
+      2822
+    ],
+    "SC": [
+      33813,
+      33813
+    ],
+    "SD": [
+      1800,
+      3217
+    ],
+    "TN": [
+      36727,
+      36727
+    ],
+    "TX": [
+      64143,
+      64143
+    ],
+    "UT": [
+      8025,
+      8025
+    ],
+    "VT": [
+      1153,
+      1314
+    ],
+    "VA": [
+      20813,
+      20813
+    ],
+    "WA": [
+      7748,
+      7748
+    ],
+    "WV": [
+      6868,
+      6868
+    ],
+    "WI": [
+      34897,
+      36153
+    ],
+    "WY": [
+      355,
+      1772
+    ]
+  },
+  "years": {
+    "2021": {
+      "ohio_rank": [
+        7,
+        7
+      ],
+      "states": {
+        "TX": {
+          "exports": 24426737058,
+          "jobs": [
+            58662,
+            58662
+          ],
+          "per_job": [
+            416398,
+            416398
+          ]
+        },
+        "CA": {
+          "exports": 5721972200,
+          "jobs": [
+            50421,
+            50421
+          ],
+          "per_job": [
+            113484,
+            113484
+          ]
+        },
+        "IL": {
+          "exports": 3776437127,
+          "jobs": [
+            51247,
+            51247
+          ],
+          "per_job": [
+            73691,
+            73691
+          ]
+        },
+        "TN": {
+          "exports": 2762433502,
+          "jobs": [
+            36403,
+            36403
+          ],
+          "per_job": [
+            75885,
+            75885
+          ]
+        },
+        "MI": {
+          "exports": 3256513823,
+          "jobs": [
+            49090,
+            49090
+          ],
+          "per_job": [
+            66338,
+            66338
+          ]
+        },
+        "PA": {
+          "exports": 3211874162,
+          "jobs": [
+            44895,
+            44895
+          ],
+          "per_job": [
+            71542,
+            71542
+          ]
+        },
+        "OH": {
+          "exports": 4170813349,
+          "jobs": [
+            70123,
+            70123
+          ],
+          "per_job": [
+            59479,
+            59479
+          ]
+        },
+        "IN": {
+          "exports": 2095795996,
+          "jobs": [
+            43495,
+            43495
+          ],
+          "per_job": [
+            48185,
+            48185
+          ]
+        },
+        "WI": {
+          "exports": 1590024277,
+          "jobs": [
+            36363,
+            36363
+          ],
+          "per_job": [
+            43726,
+            43726
+          ]
+        },
+        "NC": {
+          "exports": 1895056342,
+          "jobs": [
+            41373,
+            41373
+          ],
+          "per_job": [
+            45804,
+            45804
+          ]
+        }
+      }
+    },
+    "2022": {
+      "ohio_rank": [
+        7,
+        7
+      ],
+      "states": {
+        "TX": {
+          "exports": 28598800457,
+          "jobs": [
+            62102,
+            62102
+          ],
+          "per_job": [
+            460513,
+            460513
+          ]
+        },
+        "CA": {
+          "exports": 6086205818,
+          "jobs": [
+            51925,
+            51925
+          ],
+          "per_job": [
+            117211,
+            117211
+          ]
+        },
+        "IL": {
+          "exports": 4342157903,
+          "jobs": [
+            52936,
+            52936
+          ],
+          "per_job": [
+            82027,
+            82027
+          ]
+        },
+        "TN": {
+          "exports": 3036013955,
+          "jobs": [
+            37894,
+            37894
+          ],
+          "per_job": [
+            80119,
+            80119
+          ]
+        },
+        "MI": {
+          "exports": 3620476297,
+          "jobs": [
+            49935,
+            49935
+          ],
+          "per_job": [
+            72504,
+            72504
+          ]
+        },
+        "PA": {
+          "exports": 3559338780,
+          "jobs": [
+            46580,
+            46580
+          ],
+          "per_job": [
+            76413,
+            76413
+          ]
+        },
+        "OH": {
+          "exports": 4483405893,
+          "jobs": [
+            72009,
+            72009
+          ],
+          "per_job": [
+            62262,
+            62262
+          ]
+        },
+        "IN": {
+          "exports": 2310291445,
+          "jobs": [
+            44196,
+            44196
+          ],
+          "per_job": [
+            52274,
+            52274
+          ]
+        },
+        "WI": {
+          "exports": 1749436875,
+          "jobs": [
+            37445,
+            37445
+          ],
+          "per_job": [
+            46720,
+            46720
+          ]
+        },
+        "NC": {
+          "exports": 2191135684,
+          "jobs": [
+            44133,
+            44133
+          ],
+          "per_job": [
+            49648,
+            49648
+          ]
+        }
+      }
+    },
+    "2023": {
+      "ohio_rank": [
+        7,
+        7
+      ],
+      "states": {
+        "TX": {
+          "exports": 25914901095,
+          "jobs": [
+            62936,
+            62936
+          ],
+          "per_job": [
+            411766,
+            411766
+          ]
+        },
+        "CA": {
+          "exports": 5793632580,
+          "jobs": [
+            50386,
+            50386
+          ],
+          "per_job": [
+            114985,
+            114985
+          ]
+        },
+        "IL": {
+          "exports": 4102037226,
+          "jobs": [
+            52164,
+            52164
+          ],
+          "per_job": [
+            78637,
+            78637
+          ]
+        },
+        "TN": {
+          "exports": 2633287699,
+          "jobs": [
+            37430,
+            37430
+          ],
+          "per_job": [
+            70352,
+            70352
+          ]
+        },
+        "MI": {
+          "exports": 3681433887,
+          "jobs": [
+            49797,
+            49797
+          ],
+          "per_job": [
+            73929,
+            73929
+          ]
+        },
+        "PA": {
+          "exports": 3439587150,
+          "jobs": [
+            45331,
+            45331
+          ],
+          "per_job": [
+            75877,
+            75877
+          ]
+        },
+        "OH": {
+          "exports": 4364687825,
+          "jobs": [
+            70793,
+            70793
+          ],
+          "per_job": [
+            61654,
+            61654
+          ]
+        },
+        "IN": {
+          "exports": 2137633522,
+          "jobs": [
+            42699,
+            42699
+          ],
+          "per_job": [
+            50063,
+            50063
+          ]
+        },
+        "WI": {
+          "exports": 1740598996,
+          "jobs": [
+            37026,
+            37026
+          ],
+          "per_job": [
+            47010,
+            47010
+          ]
+        },
+        "NC": {
+          "exports": 2099020558,
+          "jobs": [
+            43673,
+            43673
+          ],
+          "per_job": [
+            48062,
+            48062
+          ]
+        }
+      }
+    },
+    "2024": {
+      "ohio_rank": [
+        7,
+        7
+      ],
+      "states": {
+        "TX": {
+          "exports": 25350582351,
+          "jobs": [
+            64143,
+            64143
+          ],
+          "per_job": [
+            395220,
+            395220
+          ]
+        },
+        "CA": {
+          "exports": 5684229548,
+          "jobs": [
+            47724,
+            47724
+          ],
+          "per_job": [
+            119106,
+            119106
+          ]
+        },
+        "IL": {
+          "exports": 4436537312,
+          "jobs": [
+            50999,
+            50999
+          ],
+          "per_job": [
+            86993,
+            86993
+          ]
+        },
+        "TN": {
+          "exports": 3154740684,
+          "jobs": [
+            36727,
+            36727
+          ],
+          "per_job": [
+            85897,
+            85897
+          ]
+        },
+        "MI": {
+          "exports": 3853408730,
+          "jobs": [
+            49389,
+            49389
+          ],
+          "per_job": [
+            78022,
+            78022
+          ]
+        },
+        "PA": {
+          "exports": 3395763067,
+          "jobs": [
+            45146,
+            45146
+          ],
+          "per_job": [
+            75217,
+            75217
+          ]
+        },
+        "OH": {
+          "exports": 4421961470,
+          "jobs": [
+            69330,
+            69330
+          ],
+          "per_job": [
+            63781,
+            63781
+          ]
+        },
+        "IN": {
+          "exports": 2298986204,
+          "jobs": [
+            42079,
+            42079
+          ],
+          "per_job": [
+            54635,
+            54635
+          ]
+        },
+        "WI": {
+          "exports": 1779976772,
+          "jobs": [
+            34897,
+            36153
+          ],
+          "per_job": [
+            49235,
+            51007
+          ]
+        },
+        "NC": {
+          "exports": 2005867549,
+          "jobs": [
+            42764,
+            42764
+          ],
+          "per_job": [
+            46906,
+            46906
+          ]
+        }
+      }
+    },
+    "2025": {
+      "ohio_rank": [
+        7,
+        7
+      ],
+      "states": {
+        "TX": {
+          "exports": 25083001592,
+          "jobs": [
+            64424,
+            64424
+          ],
+          "per_job": [
+            389343,
+            389343
+          ]
+        },
+        "CA": {
+          "exports": 5346720501,
+          "jobs": [
+            46779,
+            46779
+          ],
+          "per_job": [
+            114297,
+            114297
+          ]
+        },
+        "IL": {
+          "exports": 4191291802,
+          "jobs": [
+            45038,
+            45038
+          ],
+          "per_job": [
+            93061,
+            93061
+          ]
+        },
+        "TN": {
+          "exports": 2621202461,
+          "jobs": [
+            36006,
+            36006
+          ],
+          "per_job": [
+            72799,
+            72799
+          ]
+        },
+        "MI": {
+          "exports": 3884352854,
+          "jobs": [
+            47338,
+            47338
+          ],
+          "per_job": [
+            82056,
+            82056
+          ]
+        },
+        "PA": {
+          "exports": 3420006431,
+          "jobs": [
+            44661,
+            44661
+          ],
+          "per_job": [
+            76577,
+            76577
+          ]
+        },
+        "OH": {
+          "exports": 4100982729,
+          "jobs": [
+            67787,
+            67787
+          ],
+          "per_job": [
+            60498,
+            60498
+          ]
+        },
+        "IN": {
+          "exports": 2046810240,
+          "jobs": [
+            42495,
+            42495
+          ],
+          "per_job": [
+            48166,
+            48166
+          ]
+        },
+        "WI": {
+          "exports": 1681754533,
+          "jobs": [
+            35347,
+            35347
+          ],
+          "per_job": [
+            47578,
+            47578
+          ]
+        },
+        "NC": {
+          "exports": 1968717301,
+          "jobs": [
+            42158,
+            42158
+          ],
+          "per_job": [
+            46699,
+            46699
+          ]
+        }
+      }
+    }
+  }
+}
