@@ -209,6 +209,13 @@ balanced = {y: sum(r["emp"] for r in county_rows
             for y in YEARS}
 n_counties = len({r["area"] for r in county_rows})
 possible = n_counties * len(REGISTER)
+scale_composites = [c for c in lq["composite"] if c["year"] == LATEST and c["naics"] in REGISTER]
+scale_withheld = sum(c["counties_suppressed"] for c in scale_composites)
+scale_absent = sum(c["counties_no_row"] for c in scale_composites)
+if (len(scale_composites) != len(REGISTER)
+        or sum(c["counties_counted"] for c in scale_composites) != cells[LATEST]
+        or cells[LATEST] + scale_withheld + scale_absent != possible):
+    raise ValueError("Scale coverage does not match the wage rows")
 
 scale_band = band([(y, balanced[y]) for y in YEARS])
 by_industry = {}
@@ -542,10 +549,8 @@ tiles = [
         "reading": (f"{fmt_n(disclosed[LATEST])} jobs in the three industries the cluster "
                     f"measures itself by, counted across the twelve counties in "
                     f"{LATEST}, on every county figure the bureau published for the year. "
-                    f"It is a floor rather than a total: the Bureau of Labor "
-                    f"Statistics publishes one figure per county per industry, and it "
-                    f"withheld {possible - cells[LATEST]} of the {possible} to keep single "
-                    f"employers unidentifiable."),
+                    f"The count is a floor. The bureau withheld {scale_withheld} of the {possible} "
+                    f"county-industry figures. For {scale_absent} combinations, there is no row in the bureau’s file."),
         "means": (f"That count cannot carry a trend, because the set of counties in it "
                   f"changes from year to year. On the {len(balanced_keys)} county figures "
                   f"published in every year since {YEARS[0]}, the only run that holds the "
@@ -583,10 +588,9 @@ tiles = [
             "streak": falling,
         },
         "band": scale_band,
-        "blind": (f"{possible - cells[LATEST]} of the {possible} county-by-industry "
-                  f"figures are withheld so no employer can be identified from them. A "
-                  f"withheld figure is not a zero, and the jobs behind it are not in the "
-                  f"{fmt_n(disclosed[LATEST])}."),
+        "blind": (f"Of the {possible} county-industry figures, {scale_withheld} are withheld. "
+                  f"For {scale_absent} combinations, there is no row in the bureau’s file. "
+                  f"The {fmt_n(disclosed[LATEST])} counts jobs in the {cells[LATEST]} disclosed figures."),
         "vintage": {
             "as_of": f"{LATEST} annual averages",
             "changes_it": ("The Bureau of Labor Statistics revises these county figures, "

@@ -206,7 +206,7 @@
     },
     {
       "id": "sc-context-rank",
-      "text": "Row d-rank: Ohio is first among the fifty-one disclosed states on plastics and rubber employment, with 54,846 jobs.",
+      "text": "Row d-rank: Ohio is first among the 51 disclosed state geographies on plastics and rubber employment, with 54,846 jobs.",
       "source": "BLS QCEW by-industry 2024, NAICS 326, private ownership, via peers/data/peers.json",
       "assert": "D['peers']['states']['326']['rank_emp'] == 1 and tofixed(D['peers']['states']['326']['subject_emp'], 0) == '54846' and D['peers']['states']['326']['of_disclosed'] == 51",
       "actual": "(D['peers']['states']['326']['rank_emp'], tofixed(D['peers']['states']['326']['subject_emp'], 0), D['peers']['states']['326']['of_disclosed'])",
