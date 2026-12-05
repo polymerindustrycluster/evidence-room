@@ -892,6 +892,51 @@
    ]
   },
   {
+   "script": "derive_patents_no_us_inventor.py",
+   "kind": "derive",
+   "what_it_adds": "Count US grants by inventor address from the held PatentsView release.",
+   "what_one_row_is": "",
+   "traps": "",
+   "docstring": {
+    "has_house_docstring": false,
+    "has_traps": false,
+    "length": 70
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "patentsview_current_cpc",
+    "patentsview_grants",
+    "patentsview_inventor_links",
+    "patentsview_locations"
+   ],
+   "consuming_pages": [
+    "patents"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_house_docstring",
+    "no_output_detected",
+    "no_traps_section",
+    "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "derive_programs.py",
    "kind": "derive",
    "what_it_adds": "The hollowing: polymer education 1991-2023, derived for the programs page.",
