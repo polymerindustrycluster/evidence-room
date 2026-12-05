@@ -32,6 +32,10 @@ const REG = JSON.parse(readFileSync("_data/SOURCES.json", "utf8"));
 /* What each source leaves behind. Verified against a page known to use it. */
 const PRINTS = {
   census_state_hs_exports: ["intltrade/exports/statehs"],
+  patentsview_grants: ["g_patent.tsv.zip"],
+  patentsview_current_cpc: ["g_cpc_current.tsv.zip"],
+  patentsview_locations: ["g_location_disambiguated.tsv.zip"],
+  patentsview_inventor_links: ["g_inventor_disambiguated.tsv.zip"],
   bea_sagdp2: ["sagdp2_ohio.csv"],
   ohio_polymers: ["odsa_b403_ohio-polymers-industry_2019-06"],
   cluster_framework: ["2022-03_gac_polymer-industry"],
@@ -83,6 +87,10 @@ const PRINTS = {
 const USES = {
   census_state_hs_exports: [/intltrade\/exports\/statehs/],
   qcew: [/data\.bls\.gov\/cew\/data\/api\/\d{4}\/a\/industry\/(3252|3255|326)\.csv/],
+  patentsview_grants: [/g_patent\.tsv\.zip/],
+  patentsview_current_cpc: [/g_cpc_current\.tsv\.zip/],
+  patentsview_locations: [/g_location_disambiguated\.tsv\.zip/],
+  patentsview_inventor_links: [/g_inventor_disambiguated\.tsv\.zip/],
   eia_prices: [/henry hub natural gas spot/, /ohio industrial electricity price/],
   bea_sagdp2: [/sagdp2_ohio\.csv/],
   ohio_polymers: [/odsa_b403_ohio-polymers-industry_2019-06/],

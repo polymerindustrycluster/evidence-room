@@ -390,6 +390,22 @@ PLAIN = {
   "cannot": "There is no endpoint and no script: it can be re-read but not re-fetched. "
             "Only events recorded as public appear, so the record of which dates slipped "
             "is deliberately absent from it."},
+ 'patentsview_grants': {
+  "is": "US grant dates and types.",
+  "good": "Count grants by year and type.",
+  "cannot": "Addresses come from linked tables."},
+ 'patentsview_current_cpc': {
+  "is": "Classes in the PatentsView release.",
+  "good": "Find grants with a C08 class.",
+  "cannot": "A grant can carry several classes."},
+ 'patentsview_locations': {
+  "is": "Location records and country codes.",
+  "good": "Read the country linked to an inventor address.",
+  "cannot": "This table gives no country for an inventor without a linked location."},
+ 'patentsview_inventor_links': {
+  "is": "Links from grants to inventor locations.",
+  "good": "Find the listed inventor addresses for each grant.",
+  "cannot": "A link can lack a usable location."},
  "uspto": {
   "is": "The Patent Office’s live record of patent applications, searchable by "
         "classification code and by the addresses on the filing, roughly eighteen months "
@@ -477,6 +493,10 @@ SHORT = {
     "vault": "PIC company catalogue",
     "qcew": "QCEW employment and wages",
     "uspto": "USPTO patent applications",
+    "patentsview_grants": "PatentsView grants",
+    "patentsview_current_cpc": "PatentsView current classes",
+    "patentsview_locations": "PatentsView locations",
+    "patentsview_inventor_links": "PatentsView inventor links",
     "usaspending": "USAspending awards",
     "ipeds": "IPEDS degree completions",
     "fred": "FRED price series",

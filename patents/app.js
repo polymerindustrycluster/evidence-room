@@ -10,6 +10,7 @@
 const {el, txt, ticks, frame, chart, figures, tableView, hoverable, N, GRAY, INK} = PV;
 
 const D = await PV.data("patents.json");
+const G = await PV.data("patents-no-us-inventor.json");
 const ROWS = D.rows;
 const C = ROWS.filter(r => r.complete);
 const BASE = C[0], LAST = C.at(-1);
@@ -211,7 +212,20 @@ addEventListener("resize", () => {
   requestAnimationFrame(() => { pending = false; drawAll(); });
 }, {passive: true});
 
+const share = (count, total) => (100 * count / total).toFixed(2);
+const grantHead = ["Grant year", "Grants", "With a US inventor address", "All inventor addresses abroad",
+  "Unresolved", "Share with no US inventor address"];
+document.getElementById("grant-year-table").innerHTML = `<table>
+  <caption>US polymer patent grants by grant year</caption>
+  <thead><tr>${grantHead.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
+  <tbody>${G.rows.map(r => `<tr><th scope="row">${r.year}</th>
+    <td>${N(r.grants)}</td><td>${N(r.with_us)}</td><td>${N(r.all_abroad)}</td><td>${N(r.unresolved)}</td>
+    <td>${share(r.all_abroad, r.grants)}–${share(r.all_abroad + r.unresolved, r.grants)}%</td></tr>`).join("")}
+  </tbody>
+</table>`;
+
 /* ---------------------------------------------------------- methodology box */
+D.meta.as_of = [D.meta.as_of || D.meta.fetched, G.meta.fetched].sort().at(-1);
 await PV.methodology({
   page: "patents",
   meta: D.meta,

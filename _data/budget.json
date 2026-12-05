@@ -179,12 +179,12 @@
    "method_closed": true
   },
   "patents": {
-   "screens": 9,
-   "words_shown": 900,
-   "words_total": 2147,
-   "standfirst_words": 50,
-   "type_sizes": 5,
-   "text_colours": 4,
+   "screens": 7.2,
+   "words_shown": 930,
+   "words_total": 2735,
+   "standfirst_words": 32,
+   "type_sizes": 4,
+   "text_colours": 3,
    "method_closed": true
   },
   "peers": {
@@ -238,7 +238,8 @@
   },
   "sources": {
    "type_sizes": 5,
-   "text_colours": 4
+   "text_colours": 4,
+   "words_total": 25882
   },
   "timeline": {
    "screens": 11.8,
@@ -864,6 +865,27 @@
    "measure": "words_total",
    "from": 4631,
    "to": 4687,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "patents",
+   "measure": "words_shown",
+   "from": 900,
+   "to": 930,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "patents",
+   "measure": "words_total",
+   "from": 2147,
+   "to": 2735,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "patents",
+   "measure": "screens",
+   "from": 9,
+   "to": 7.2,
    "decision": "2026-12-05"
   }
  ]

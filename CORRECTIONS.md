@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-05 — Address filters in the application counts, *patents*
+
+The address section said every count used the inventor’s correspondence address. The same paragraph also gives a count by applicant address. One comparison counts filings without naming a country. The address sentence now names the application series that use inventor correspondence addresses.
+
 ## 2026-12-05 — Absent county rows counted as withheld, *location-quotient*
 
 **Correction, 5 December 2026:** The 2025 grid showed two resin cells as withheld. Mahoning and Trumbull have no resin row in the bureau’s file for 2025. The scatter note grouped 21 missing combinations as withheld. The bureau flagged 19 and has no row for 2. The trend counted absent rows as withheld. For resin the withheld counts change from 6 to 4 in 2015, 7 to 5 in 2016 and 2017, 7 to 6 in 2018 through 2020, 6 to 5 in 2021, 6 to 4 in 2022, 8 to 6 in 2023 and 2024, and 7 to 5 in 2025. For paint they change from 6 to 4 in 2015, 6 to 5 in 2016 and 2017, 4 to 3 in 2018 and 3 to 2 in 2019. Job counts and location quotients stay the same.

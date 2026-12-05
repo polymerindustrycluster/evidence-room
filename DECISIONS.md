@@ -542,3 +542,9 @@ Use the ten states with the most polymer jobs in 2024 for every year from 2021 t
 The measured ceilings rise from 5.5 to 6.2 phone screens, from 703 to 803 words shown, and from 1,662 to 2,953 words total. The total includes the state figures and the two new source credits.
 
 The shared employment source note adds 56 folded words to six pages with total-word ceilings. Cluster health rises from 8,385 to 8,441, Location quotient from 3,752 to 3,808, Occupations from 5,917 to 5,973, Peers from 4,980 to 5,036, Real wage from 4,143 to 4,199, and Wages from 4,631 to 4,687.
+
+## 2026-12-05 — Count polymer grants by inventor address
+
+The owner chose a section on US grants with a current C08 class in the Q4 2025 PatentsView release. The lower share counts grants with all inventor addresses abroad. The upper share adds grants that have no known US inventor address and lack a country or inventor link. Use all US grants and US utility grants outside C08 as the 2025 comparisons. The application address correction names the series that use inventor correspondence addresses. Every grant count leaves out rows that PatentsView marks as withdrawn. That mark and the patent office’s own list of withdrawn numbers disagree on five patent numbers that affect the counts. The counts keep PatentsView’s mark, and the method fold says what the office’s list dated 1 December 2026 would change. The owner is the first reader. Check for non-use on 31 January 2027.
+
+The Patents ceilings for words shown and words total rise from 900 to 930 and from 2,147 to 2,735. The page measures 7.2 phone screens, 32 standfirst words, four type sizes and three text colours. The Sources total-word ceiling is 25,882.

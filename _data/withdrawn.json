@@ -11,6 +11,7 @@
     {"pages": ["peers"], "pattern": "States are visible, metros mostly are not", "correction": "2026-12-05 State-level ranking and disclosure labels"},
     {"pages": ["peers"], "pattern": "States are fully disclosed", "correction": "2026-12-05 State-level ranking and disclosure labels"},
     {"pages": ["scorecard"], "pattern": "among the fifty states and the District of Columbia", "correction": "2026-12-05 Geography in the national rank definition"},
+    {"pages": ["patents"], "pattern": "every count on this page keys on the inventor['’]s correspondence address", "correction": "2026-12-05 Address filters in the application counts"},
     {"pages": ["cost-scissors", "revisions", "cluster-health", "sources"], "pattern": "PPI:? rubber and plastic products",
      "correction": "2026-12-05 Two producer price series carried the wrong names"},
     {"pages": ["cost-scissors", "revisions", "cluster-health", "sources"], "pattern": "PPI:? plastics resins and materials",

@@ -80,7 +80,7 @@
     }
   },
   "patents": {
-    "inputs": "272a47f6726db65d6ce425f8ccc4e11b3bfe3d4578cb318280a9411a3d2a1db0",
+    "inputs": "bd252803aa923388e7e56bf32623a088cd51af07ab20fbe92bdbb81289993776",
     "image": "53af305aa5165b6f79cc05e6633b16eb18ebc5ad43055af37f20a2a0513353ce",
     "alt": "Four indexed lines, 2015 equals 100 through 2023: American patenting in all technology classes ends at 98 and Ohio’s at 88, while American polymer filings end at 78 and Ohio’s at 75. The two polymer lines fall together, far below the two all-technology lines.",
     "figure": {
@@ -220,11 +220,11 @@
     }
   },
   "sources": {
-    "inputs": "05c2a761e6af040d60259918ec590b60661db63089354065a28646b6e6d592d0",
+    "inputs": "e047a10ac1205cd1552b4f75b4dadb15c1c761825c2585b7279cafbe2d6caecd",
     "image": "6e50f2ba3ed15af98dd924306b6652311620b8ff438bfad1936c8dc93904ae73",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
-      "value": "51",
+      "value": "55",
       "label": "sources behind every page here",
       "claim": "src-register-size"
     }

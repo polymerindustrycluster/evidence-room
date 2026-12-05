@@ -29,7 +29,7 @@ MASTHEAD_FILE = {
     "value-per-worker": ["edition.json", "exports-per-job.json"],
     "freight": "edition.json",
     "key-figures": "edition.json",
-    "occupations": "viz-data.json", "patents": "patents.json", "peers": "peers.json",
+    "occupations": "viz-data.json", "patents": ["patents.json", "patents-no-us-inventor.json"], "peers": "peers.json",
     "programs": "viz-data.json", "reach": "reach.json", "realwage": "realwage.json",
     "revisions": "revisions.json", "scorecard": "scorecard.json",
     "sources": "registry.json", "wages": ["wages.json", "mfg.json"],
