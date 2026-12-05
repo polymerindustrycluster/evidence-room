@@ -503,4 +503,4 @@ The measured ceilings rise on Cost Scissors from 9.9 to 10.2 phone screens, from
 
 The owner chose a section on US grants with a current C08 class in the Q4 2025 PatentsView release. The lower share counts grants with all inventor addresses abroad. The upper share adds grants that have no known US inventor address and lack a country or inventor link. Use all US grants and US utility grants outside C08 as the 2025 comparisons. The application address correction names the series that use inventor correspondence addresses. The owner is the first reader. Check for non-use on 31 January 2027.
 
-The Patents ceilings for words shown and words total rise from 900 to 930 and from 2,147 to 2,641. The page measures 7.2 phone screens, 32 standfirst words, four type sizes and three text colours.
+The Patents ceilings for words shown and words total rise from 900 to 930 and from 2,147 to 2,671. The page measures 7.2 phone screens, 32 standfirst words, four type sizes and three text colours. The Sources total-word ceiling is 25,549.

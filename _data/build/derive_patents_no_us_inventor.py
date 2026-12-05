@@ -56,9 +56,12 @@ def selected_grants(register, polymer):
     selected = {}
     months = set()
     latest = 0
-    for grant, kind, day in register:
+    for grant, kind, day, withdrawn in register:
         require(grant and grant not in seen, "Missing or duplicate grant key")
         seen.add(grant)
+        require(withdrawn in ("0", "1"), "Invalid withdrawn flag")
+        if withdrawn == "1":
+            continue
         issued = date.fromisoformat(day)
         year = issued.year
         latest = max(latest, year)
@@ -136,7 +139,9 @@ def counts(store):
         print(f"{name}: SHA-256 verified", flush=True)
     paths = [store / "raw" / folder / name for folder, name, _ in FILES]
     polymer = polymer_ids(projection(paths[1], "patent_id", "cpc_class"))
-    selected, latest, months = selected_grants(projection(paths[0], "patent_id", "patent_type", "patent_date"), polymer)
+    selected, latest, months = selected_grants(
+        projection(paths[0], "patent_id", "patent_type", "patent_date", "withdrawn"), polymer
+    )
     require(latest == YEARS[-1] and months == set(range(1, 13)), "Grant register lacks the expected full latest year")
     countries = location_countries(projection(paths[2], "location_id", "disambig_country"))
     flags = address_flags(projection(paths[3], "patent_id", "inventor_sequence", "location_id"), selected, countries)
@@ -168,7 +173,9 @@ def counts(store):
 
 def self_test():
     polymer = polymer_ids([("a", "C08"), ("a", "C08"), ("b", "C08"), ("c", "C08"), ("e", "C08")])
-    selected, _, _ = selected_grants([(g, "utility", "2025-01-01") for g in "abcde"], polymer)
+    register = [(g, "utility", "2025-01-01", "0") for g in "abcde"]
+    selected, _, _ = selected_grants(register, polymer)
+    assert selected_grants(register + [("f", "utility", "2025-01-01", "1")], polymer | {"f"})[0] == selected
     countries = location_countries([("x", " us "), ("y", " ca "), ("z", "ZZ")])
     links = [("a", "0", "z"), ("a", "1", "x"), ("b", "0", ""), ("d", "0", "y"), ("e", "0", "y")]
     totals = count_grants(selected, address_flags(links, selected, countries))
@@ -178,7 +185,7 @@ def self_test():
     }
     outside = count_row(totals, 2025, "utility-outside-C08")
     assert outside["grants"] == outside["all_abroad"] == 1
-    print("patents-no-us-inventor self-test PASS: repeated class, two missing-country cases, missing link, utility without a class")
+    print("patents-no-us-inventor self-test PASS: repeated class, two missing-country cases, missing link, utility without a class, withdrawn row excluded")
 
 
 def main():

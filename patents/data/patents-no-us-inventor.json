@@ -119,8 +119,8 @@
     {
       "year": 2024,
       "cohort": "C08",
-      "grants": 6993,
-      "with_us": 2540,
+      "grants": 6992,
+      "with_us": 2539,
       "all_abroad": 4423,
       "unresolved": 30,
       "missing_links": 0
@@ -139,19 +139,19 @@
     {
       "year": 2025,
       "cohort": "all",
-      "grants": 378741,
-      "with_us": 162536,
-      "all_abroad": 214971,
-      "unresolved": 1234,
+      "grants": 377953,
+      "with_us": 162207,
+      "all_abroad": 214514,
+      "unresolved": 1232,
       "missing_links": 0
     },
     {
       "year": 2025,
       "cohort": "utility-outside-C08",
-      "grants": 319330,
-      "with_us": 141905,
-      "all_abroad": 176402,
-      "unresolved": 1023,
+      "grants": 318549,
+      "with_us": 141581,
+      "all_abroad": 175947,
+      "unresolved": 1021,
       "missing_links": 0
     }
   ]

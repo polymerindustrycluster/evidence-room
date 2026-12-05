@@ -36,7 +36,8 @@ python fetch_patents.py     # NEEDS USPTO_API_KEY (free, account.uspto.gov), rea
 `USPTO_API_KEY`. Recent filing years can grow as applications publish.
 
 The grant builder reads four held PatentsView archives and verifies the data
-dictionary receipt. From the repository root, set `STORE` to the held store and run:
+dictionary receipt. The builder leaves out rows that PatentsView marks as withdrawn.
+From the repository root, set `STORE` to the held store and run:
 
 ```sh
 python3 -I _data/build/derive_patents_no_us_inventor.py --self-test
