@@ -405,6 +405,49 @@
    ]
   },
   {
+   "script": "derive_exports_per_job.py",
+   "kind": "derive",
+   "what_it_adds": "Rebuild state plastics and rubber exports per polymer job from held Census and BLS files.",
+   "what_one_row_is": "",
+   "traps": "",
+   "docstring": {
+    "has_house_docstring": false,
+    "has_traps": false,
+    "length": 89
+   },
+   "hosts": [],
+   "outputs": [],
+   "page_outputs": [],
+   "page_outputs_exist": {},
+   "outputs_exist": {},
+   "writes_outside_build": [],
+   "witnesses": {
+    "static": [],
+    "observed": []
+   },
+   "output_learned_by": {},
+   "observed_stop": "not_run_static_only",
+   "observed_network": [],
+   "observed_reads": [],
+   "import_error": null,
+   "registry_sources": [
+    "census_state_hs_exports",
+    "qcew"
+   ],
+   "consuming_pages": [
+    "value-per-worker"
+   ],
+   "in_pipelines_md": false,
+   "freshness": [],
+   "flags": [
+    "no_house_docstring",
+    "no_output_detected",
+    "no_traps_section",
+    "not_in_PIPELINES.md",
+    "observation_not_run"
+   ]
+  },
+  {
    "script": "derive_federal.py",
    "kind": "derive",
    "what_it_adds": "Build only federal-money from complete private raw pulls, without touching other pages.",

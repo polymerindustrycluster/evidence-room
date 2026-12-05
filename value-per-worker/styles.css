@@ -23,3 +23,8 @@
 .capex-table th, .capex-table td { padding: 4px 0 4px 8px; border-bottom: 1px solid var(--line); text-align: right; }
 .capex-table th[scope=row] { padding-left: 0; text-align: left; }
 .capex-table td { font-variant-numeric: tabular-nums; }
+.export-table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: var(--fs-4); }
+.export-table caption { text-align: left; padding: 8px 0 4px; font-weight: bold; }
+.export-table th, .export-table td { padding: 4px 2px; border-bottom: 1px solid var(--line); text-align: right; }
+.export-table th:first-child { width: 12%; padding-left: 0; text-align: left; }
+.export-table td { font-variant-numeric: tabular-nums; }

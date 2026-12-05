@@ -3,12 +3,12 @@
   "status": "PUBLISHED",
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
-  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Twenty-one entries record terms alone. Two record both terms and a licence.",
-  "caution": "Six of the 50 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable. Seven of the 50 sources need a free API key: State GDP by industry, Census business patterns, EIA energy prices, FRED price series, Census QWI workforce indicators, College Scorecard earnings, USPTO patent applications."
+  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. 22 entries record terms alone. Two record both terms and a licence.",
+  "caution": "Six of the 51 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable. Eight of the 51 sources need a free API key: State GDP by industry, Census business patterns, Census state exports by product, EIA energy prices, FRED price series, Census QWI workforce indicators, College Scorecard earnings, USPTO patent applications."
  },
  "sources": [
   {
@@ -18,12 +18,14 @@
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
    "docs": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
-   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py",
+   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_exports_per_job.py, test_exports_per_job.py",
    "script_roles": [
     "fetch",
     "fetch",
     "fetch",
-    "fetch"
+    "fetch",
+    "local",
+    "check"
    ],
    "key_required": false,
    "route": "bulk",
@@ -51,6 +53,10 @@
     [
      "geography",
      "county FIPS (the federal numeric code that identifies each county). The page\u2019s own footprint, PIC-12, is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
+    ],
+    [
+     "exports per job",
+     "Annual industry files for 2021 to 2025 at https://data.bls.gov/cew/data/api/{year}/a/industry/{code}.csv. The national, state and District of Columbia rows use private ownership, all size classes and annual_avg_emplvl (annual average jobs) for codes 3252, 3255 and 326. Retrieved 2 December 2026 for 2024 and 5 December 2026 for the other years."
     ],
     [
      "by_industry",
@@ -97,9 +103,10 @@
     "peers",
     "realwage",
     "scorecard",
+    "value-per-worker",
     "wages"
    ],
-   "n_pages": 8
+   "n_pages": 9
   },
   {
    "key": "eda_notices_of_award",
@@ -1454,6 +1461,51 @@
    "n_pages": 1
   },
   {
+   "key": "census_state_hs_exports",
+   "name": "Census state exports by product",
+   "short": "Census state exports by product",
+   "agency": "US Census Bureau",
+   "url": "https://api.census.gov/data/timeseries/intltrade/exports/statehs",
+   "docs": "https://api.census.gov/data/timeseries/intltrade/exports/statehs/variables.html",
+   "script": "_data/build/derive_exports_per_job.py, test_exports_per_job.py",
+   "script_roles": [
+    "local",
+    "check"
+   ],
+   "key_required": true,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "US federal statistical data. Credit the US Census Bureau.",
+   "is": "Census export values by product and state of origin of movement.",
+   "good": "Comparing exports by product and state.",
+   "cannot": "It cannot locate the factory that made the goods.",
+   "filters": [
+    [
+     "value and period",
+     "ALL_VAL_YR (year-to-date export value), December 2021 through December 2025. Retrieved 5 December 2026."
+    ],
+    [
+     "products and destinations",
+     "Harmonized System chapter level (COMM_LVL=HS2), chapters 39 and 40 (E_COMMODITY). CTY_CODE=- selects all destinations."
+    ],
+    [
+     "geography",
+     "STATE=* returns all origins of movement. The cohort uses only the 50 states. The 2024 chapter 39 request also names STATE in get; its two state columns must agree."
+    ],
+    [
+     "definition",
+     "Origin of movement may be a warehouse or a port. Totals include re-exports. See https://www.census.gov/manufacturing/exports/how_the_data_are_collected/index.html and https://www2.census.gov/programs-surveys/trade/guide/sec2.html."
+    ]
+   ],
+   "pages": [
+    "value-per-worker"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "cip_soc",
    "name": "Program-to-occupation crosswalk",
    "short": "Program-to-occupation crosswalk",
@@ -2440,6 +2492,15 @@
    "n_sources": 3
   },
   {
+   "slug": "value-per-worker",
+   "sources": [
+    "census_state_hs_exports",
+    "economic_census_manufacturing",
+    "qcew"
+   ],
+   "n_sources": 3
+  },
+  {
    "slug": "atlas",
    "sources": [
     "ipeds_directory",
@@ -2537,13 +2598,6 @@
    "n_sources": 1
   },
   {
-   "slug": "value-per-worker",
-   "sources": [
-    "economic_census_manufacturing"
-   ],
-   "n_sources": 1
-  },
-  {
    "slug": "wages",
    "sources": [
     "qcew"
@@ -2562,12 +2616,13 @@
   }
  ],
  "totals": {
-  "n_sources": 50,
+  "n_sources": 51,
   "n_pages": 28,
-  "n_key_required": 7,
+  "n_key_required": 8,
   "key_sources": [
    "bea_sagdp2",
    "cbp",
+   "census_state_hs_exports",
    "eia_prices",
    "fred",
    "qwi",
@@ -2583,11 +2638,11 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 211,
+  "n_filter_lines": 216,
   "routes": {
    "bulk": 14,
    "internal": 6,
-   "api": 17,
+   "api": 18,
    "portal": 13
   },
   "n_licensed": 5,
@@ -2598,11 +2653,11 @@
    "ipeds_programs_census",
    "onet_education"
   ],
-  "n_terms": 23,
-  "n_public": 44,
+  "n_terms": 24,
+  "n_public": 45,
   "most_used": "qcew",
-  "most_used_pages": 8,
-  "n_single_source_pages": 9,
+  "most_used_pages": 9,
+  "n_single_source_pages": 8,
   "single_source_pages": [
    "churn",
    "laborshed",
@@ -2611,10 +2666,9 @@
    "peers",
    "reach",
    "revisions",
-   "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 67,
+  "n_build_scripts": 68,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -4058,12 +4112,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 587,
+  "n_claims": 589,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 565,
+  "n_auto": 567,
   "n_hub_claims": 7,
-  "n_site_claims": 594,
+  "n_site_claims": 596,
   "n_site_pages": 30
  },
  "vintage": {

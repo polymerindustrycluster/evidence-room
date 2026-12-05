@@ -1,8 +1,8 @@
 {
  "status": "PUBLISHED",
  "n_pieces": 26,
- "as_of": "2026-12-04",
- "total_claims": 587,
+ "as_of": "2026-12-05",
+ "total_claims": 589,
  "total_manual": 22,
  "pages": {
   "accountability": {
@@ -134,7 +134,7 @@
    "manual": 0
   },
   "value-per-worker": {
-   "claims": 7,
+   "claims": 9,
    "manual": 0,
    "status": "PUBLISHED"
   },

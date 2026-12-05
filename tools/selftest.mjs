@@ -87,10 +87,10 @@ const CASES = [
      registry.by_artifact["forty-billion"] = registry.by_artifact["forty-billion"].filter(key => key !== "ohio_polymers");
      return JSON.stringify(registry);
    }},
-  {gate: "provenance", page: "value-per-worker", args: ["churn", "value-per-worker", "wages"],
-   expect: /^churn +ok  1 of 1[^\n]*\n[\s\S]*^value-per-worker +UNCHECKED\b/m, defect: "the Census source has no fingerprint set",
+  {gate: "provenance", page: "value-per-worker", args: ["churn", "value-per-worker"],
+   expect: /^churn +ok  1 of 1[^\n]*\n[\s\S]*^value-per-worker +UNCHECKED\b/m, defect: "none of the page’s three credits has a fingerprint set",
    file: "tools/provenance.mjs",
-   inject: s => s.replace(/^  economic_census_manufacturing: \[.*\],\n/m, "")},
+   inject: s => s.replace(/^  (?:economic_census_manufacturing|census_state_hs_exports|qcew): \[.*\],\n/gm, "")},
   {gate: "provenance", page: "value-per-worker", args: ["value-per-worker", "wages"],
    expect: /^value-per-worker +SUSPECT\b[^\n]*economic_census_manufacturing/m, defect: "the Census set points to an absent table",
    file: "tools/provenance.mjs",
@@ -104,6 +104,25 @@ const CASES = [
      delete registry.by_artifact["value-per-worker"];
      return JSON.stringify(registry);
    }},
+  {gate: "provenance", page: "value-per-worker", args: ["value-per-worker"],
+   expect: /SUSPECT.*census_state_hs_exports/,
+   defect: "the state export data lose their Census endpoint",
+   file: "value-per-worker/data/exports-per-job.json",
+   inject: s => s.replaceAll("intltrade/exports/statehs", "absent-state-exports")},
+  {gate: "provenance", page: "value-per-worker", args: ["value-per-worker"],
+   expect: /UNCREDITED.*census_state_hs_exports/,
+   defect: "the state export data lose their Census credit",
+   file: "_data/SOURCES.json",
+   inject: s => {
+     const registry = JSON.parse(s);
+     registry.by_artifact["value-per-worker"] =
+       registry.by_artifact["value-per-worker"].filter(key => key !== "census_state_hs_exports");
+     return JSON.stringify(registry);
+   }},
+  {gate: "verify", page: "value-per-worker", args: ["value-per-worker"],
+   expect: /Exports per job table differs from data/,
+   defect: "the 2025 Ohio export dollars per job change in the static table",
+   inject: s => s.replace("<td>$60,498</td>", "<td>$61,498</td>")},
   {gate: "provenance", page: "trace-with-no-data", args: [],
    expect: /^trace-with-no-data\s+UNCHECKED\b/m, defect: "a crediting page ships no data or claims",
    file: "_data/SOURCES.json",

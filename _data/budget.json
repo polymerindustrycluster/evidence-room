@@ -43,13 +43,13 @@
  },
  "ceilings": {
   "value-per-worker": {
-   "screens": 5.5,
-   "words_shown": 703,
+   "screens": 6.1,
+   "words_shown": 803,
    "standfirst_words": 32,
    "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true,
-   "words_total": 1662
+   "words_total": 2880
   },
   "key-figures": {
    "words_shown": 878
@@ -718,6 +718,27 @@
    "from": 3277,
    "to": 3503,
    "decision": "2026-12-04"
+  },
+  {
+   "page": "value-per-worker",
+   "measure": "screens",
+   "from": 5.5,
+   "to": 6.1,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "value-per-worker",
+   "measure": "words_shown",
+   "from": 703,
+   "to": 803,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "value-per-worker",
+   "measure": "words_total",
+   "from": 1662,
+   "to": 2880,
+   "decision": "2026-12-05"
   }
  ]
 }
