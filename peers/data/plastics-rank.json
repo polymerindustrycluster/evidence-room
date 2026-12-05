@@ -5,7 +5,7 @@
     "url": "https://data.bls.gov/cew/data/api/2024/a/industry/3261.csv",
     "fetched": "2026-12-05",
     "year": 2024,
-    "limitations": "The rank covers the 50 states. The bureau withheld six state counts. The national total leaves room for fewer than 4,976 jobs across all six combined, even after allowing for rounding.",
+    "limitations": "In the plastics-only section, the rank covers the 50 states. The bureau withheld six of those state counts. The national total leaves room for fewer than 4,976 jobs across all six combined, even after allowing for rounding.",
     "method": "The Bureau of Labor Statistics counts jobs covered by unemployment insurance. It averages monthly job counts across the year and uses private employers for this comparison. The industry code for plastics product manufacturing is 3261. The separate code for rubber product manufacturing is 3262."
   },
   "sha256": "b4fd92626c2812ade3bf3500c47ea91649783791a49e76b331c6d0154b90b105",
