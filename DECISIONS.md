@@ -511,7 +511,7 @@ in the method fold.
 
 Peers gains 22 shown words and reaches 906, against a ceiling of 900. The owner
 will decide that raise at merge. The section, method and source credit raise
-its total-word ceiling from 4,893 to 5,051. The shared source credit adds 47
+its total-word ceiling from 4,893 to 5,057. The shared source credit adds 47
 folded words on the other QCEW stories with total-word ceilings.
 
 | Page | Old total ceiling | Measured total ceiling |

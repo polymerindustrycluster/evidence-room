@@ -190,7 +190,7 @@
   "peers": {
    "screens": 9,
    "words_shown": 906,
-   "words_total": 5051,
+   "words_total": 5057,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -730,7 +730,7 @@
   "page": "peers",
   "measure": "words_total",
   "from": 4893,
-  "to": 5051,
+  "to": 5057,
   "decision": "2026-12-05"
  },
  {
