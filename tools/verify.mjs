@@ -339,7 +339,7 @@ for (const name of names) {
       const notice = box.find(e => e.innerText.includes("need JavaScript"));
       const link = [...(notice?.querySelectorAll("a[href]") || [])].find(a =>
         a.checkVisibility({visibilityProperty: true, opacityProperty: true}) && /\btext version\b/i.test(a.innerText));
-      return {textLink: link?.getAttribute("href")?.trim(), n: box.length, shown: box.filter(e => e.getClientRects().length).length,
+      return {notice: notice?.innerText, textLink: link?.getAttribute("href")?.trim(), n: box.length, shown: box.filter(e => e.getClientRects().length).length,
         has: ["need JavaScript; the figures below are the text version", "Revised ", "Cite as:",
               "This finding breaks if:", "Prototype:", "Internal working view:"].filter(t => text.includes(t))};
     });
@@ -375,6 +375,8 @@ for (const name of names) {
       if (owed && (r.n !== 2 || r.shown !== 2)) out.push(`nojs:${r.shown} of ${r.n} text-version block(s) shown with scripting off, not 2 of 2`);
       else if (owed && !want.every(t => r.has.some(h => h.startsWith(t))))
         out.push(`nojs:text version lacks ${want.filter(t => !r.has.some(h => h.startsWith(t))).join(", ")}`);
+      if (["value-per-worker", "forty-billion"].includes(name) && /charts\s+and\s+tables/i.test(r.notice || ""))
+        out.push("nojs:notice says charts and tables need JavaScript");
       if (owed) out.push(`nojs=${r.has.map(h => h.split(/[ :;]/)[0]).join("+")}`);
     }
     await page.close();

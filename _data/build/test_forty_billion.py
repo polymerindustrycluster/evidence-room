@@ -15,6 +15,11 @@ class Shipped(unittest.TestCase):
         wrong = page.replace('996</span> workplaces', '966</span> workplaces', 1)
         self.assertNotEqual(page, wrong)
         self.assertNotEqual(wrong, bind_figures(wrong, data))
+        # Only the corrections mount may hold a hand-written number.
+        for before in ('</main>', '<p class="foot-more">'):
+            self.assertEqual(page.count(before), 1)
+            with self.assertRaisesRegex(ValueError, 'number outside'):
+                bind_figures(page.replace(before, '<p>7</p>' + before), data)
 
     def test_figures(self):
         data = json.loads(OUT.read_text())
