@@ -927,7 +927,8 @@ const plasticsRank = await PV.data("plastics-rank.json");
 await PV.methodology({
   page: "peers",
   meta: {limitations: plasticsRank.meta.limitations, ...D.meta,
-    fetched: [D.meta.fetched, plasticsRank.meta.fetched].sort().at(-1),
+    as_of: [D.meta.as_of || D.meta.fetched, plasticsRank.meta.fetched].sort().at(-1),
+    fetched: `${D.meta.fetched} for the charts and ${plasticsRank.meta.fetched} for the plastics-only section`,
     method: plasticsRank.meta.method,
     suppression: "BLS withholds a figure when publishing it could identify an employer. " +
       "Employment is withheld far more often than establishment counts, so a ranking built " +
