@@ -178,7 +178,7 @@ def self_test():
     }
     outside = count_row(totals, 2025, "utility-outside-C08")
     assert outside["grants"] == outside["all_abroad"] == 1
-    print("STORY-22 self-test PASS: repeated class, two missing-country cases, missing link, utility without a class")
+    print("patents-no-us-inventor self-test PASS: repeated class, two missing-country cases, missing link, utility without a class")
 
 
 def main():
@@ -198,13 +198,13 @@ def main():
         snapshot = (json.dumps(counts(args.store), indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         if args.check:
             require(TARGET.read_bytes() == snapshot, "Snapshot differs from the raw recount")
-            print("STORY-22 PASS: snapshot byte-identical")
+            print("patents-no-us-inventor PASS: snapshot byte-identical")
         else:
             TARGET.write_bytes(snapshot)
     except (ValueError, BadZipFile, OSError, csv.Error) as exc:
         # Parser and OS errors may carry input text or a local path.
         reason = str(exc) if type(exc) is ValueError and not str(exc).startswith("Invalid isoformat") else type(exc).__name__
-        raise SystemExit(f"STORY-22 FAIL: {reason}") from None
+        raise SystemExit(f"patents-no-us-inventor FAIL: {reason}") from None
 
 
 if __name__ == "__main__":
