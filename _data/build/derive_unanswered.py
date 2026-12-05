@@ -33,7 +33,8 @@ QUESTIONS = [
     "Do trucks carry a larger share of the value and weight of plastics and rubber leaving the Cleveland–Akron–Canton zone than entering it?",
     "Do employer-sponsored graduates of local polymer programs work in the cluster’s 18 counties?",
     "How many plastics and rubber plants open in Ohio?",
-    "How often do early Ohio polymer research awards reach the next phase compared with awards nationwide?"
+    "How often do early Ohio polymer research awards reach the next phase compared with awards nationwide?",
+    "How many polymer and metalworking jobs does the bureau withhold in the 18 counties?"
 ]
 REASONS = [
     "The source does not hold the field or the place",
@@ -47,6 +48,49 @@ REASONS = [
     "The test is unfinished"
 ]
 BANNED = re.compile(r'\b(no difference|no effect|no evidence of|not significant|too small|too uncertain to call)\b', re.I)
+
+
+WITHHELD_ENTRY = {
+    'id': 'U16',
+    'anchor': 'withheld-cells',
+    'month': 'December 2026',
+    'lookup': True,
+    'reason': 'Withheld data leave the direction of the gap open',
+    'sources': {'qcew': 'Quarterly Census of Employment and Wages'},
+    'checked': (
+        'In 2025, the Bureau of Labor Statistics withheld a larger share of polymer cells than of '
+        'comparable metalworking cells in the 18 counties. It flagged 18 of 54 polymer cells and '
+        'four of 54 metalworking cells. Seven polymer cells had no row. All 54 metalworking cells '
+        'had rows. In 2024, it flagged 19 of 54 polymer cells and four of 54 metalworking cells. '
+        'Seven polymer cells had no row that year, and all 54 metalworking cells had rows. The '
+        'published annual average establishment counts for the withheld polymer rows ranged from '
+        'zero to six in 2025.'
+    ),
+    'limits': (
+        'A cell pairs one county with one industry code for one year. We used private-sector rows '
+        'for polymer codes 3252, 3255 and 326 and metalworking codes 3327, 3335 and 332. Code 332 '
+        'includes 3327. Each code counts as its own cell. An N flag marks a withheld row. A missing '
+        'row has no flag to read. The bureau publishes annual averages of quarterly establishment '
+        'counts on flagged rows. It withholds jobs and wages when necessary to protect employers’ '
+        'identities. These cell counts leave the number of withheld jobs open.'
+    ),
+    'reopen': 'Public employment figures covering the same county and industry cells in both years.',
+    'claims': ['withheld-cell-counts'],
+}
+WITHHELD_COUNTS = {
+    '2024': {
+        'polymer': {'expected': 54, 'released': 28, 'flagged': 19, 'absent': 7,
+            "establishments": {'1': 9, '2': 5, '3': 3, '6': 1, '8': 1}},
+        'metalworking': {'expected': 54, 'released': 50, 'flagged': 4, 'absent': 0,
+            "establishments": {'1': 1, '2': 3}},
+    },
+    '2025': {
+        'polymer': {'expected': 54, 'released': 29, 'flagged': 18, 'absent': 7,
+            "establishments": {'0': 1, '1': 7, '2': 5, '3': 3, '4': 1, '6': 1}},
+        'metalworking': {'expected': 54, 'released': 50, 'flagged': 4, 'absent': 0,
+            "establishments": {'1': 1, '2': 3}},
+    },
+}
 
 
 def pinned(path, digest):
@@ -115,6 +159,18 @@ def validate(questions, claims, values):
         keys = {'U13':['old-form-narrow','old-form-wide'], 'U15':['award-narrow','award-wide']}.get(q['id'], [])
         if [f['claim'] for f in q.get('figures', [])] != keys:
             raise ValueError('Figure attached to the wrong claim')
+        if q['id'] == 'U16':
+            if any(q.get(k) != v for k, v in WITHHELD_ENTRY.items()):
+                raise ValueError('Withheld-cell entry differs from the approved copy')
+            if q.get('counts') != WITHHELD_COUNTS:
+                raise ValueError('Withheld-cell counts differ from the approved recount')
+            claim = guards.get('withheld-cell-counts', {})
+            credit = q['sources']['qcew'] + ' (qcew), private annual PIC-18 cells, 2024–2025'
+            if (claim.get('text') != q['checked'] or claim.get('source') != credit
+                    or json.dumps(q['counts'], separators=(',', ':')) not in claim.get('assert', '')):
+                raise ValueError('Withheld-cell claim differs from its source or counts')
+        elif q.get('anchor') == WITHHELD_ENTRY['anchor']:
+            raise ValueError('Withheld-cell anchor is reused')
         for f in q.get('figures', []):
             key = f['claim']
             if f['value'] < 10 or f['value'] != values[key] or json.dumps(f, separators=(',', ':'), ensure_ascii=False) not in guards[key]['assert']:

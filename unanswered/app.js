@@ -49,17 +49,20 @@
     add(wrap, "h2", reason);
     for (const q of rows) {
       const entry = add(wrap, "details");
-      entry.id = q.id;
+      entry.id = q.anchor || q.id;
       add(entry, "summary", q.id + " · " + q.question);
       add(entry, "p", q.month + " · " + (q.lookup ? "Lookup ran." : "Set aside before running the proposed lookup.")).className = "src";
-      add(entry, "p", q.checked);
+      const checked = add(entry, "p", q.checked);
+      if (q.claims) checked.dataset.claims = q.claims.join(" ");
       if (q.figures) {
         const p = add(entry, "p");
         for (const f of q.figures) {
           add(p, "span", f.scope + ": " + f.value + " " + f.unit + ". ").dataset.claim = f.claim;
         }
-        p.append(q.id === "U13" ? "These national counts depend on how the old form recorded degrees and majors. They cannot locate graduates at work." : "Both averages count all phases. Neither counts projects that moved from one phase to the next.");
+        if (q.id === "U13") p.append("These national counts depend on how the old form recorded degrees and majors. They cannot locate graduates at work.");
+        if (q.id === "U15") p.append("Both averages count all phases. Neither counts projects that moved from one phase to the next.");
       }
+      if (q.limits) add(entry, "p", q.limits);
       const source = add(entry, "p");
       for (const [key, label] of Object.entries(q.sources)) {
         if (source.childNodes.length) source.append(" · ");
@@ -82,4 +85,9 @@
   links.append(" or ");
   add(links, "a", "browse the source register").href = "../sources/#sec-register";
   links.append(".");
+  add(repro, "p", "Count annual private-sector county and industry rows flagged N. Count missing rows separately.");
+  const withheldLinks = add(repro, "p");
+  add(withheldLinks, "a", "Annual data slices").href = "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm";
+  withheldLinks.append(" · ");
+  add(withheldLinks, "a", "Recount the withheld cells").href = "https://github.com/polymerindustrycluster/evidence-room/blob/main/_data/build/derive_unanswered_withheld_cells.py";
 })();

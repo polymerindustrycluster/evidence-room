@@ -28,6 +28,20 @@
    "source": "Small business research awards, 2020–2023",
    "assert": "one(f for q in D['questions'] for f in q.get('figures', []) if f['claim'] == 'award-wide') == {\"claim\":\"award-wide\",\"value\":40.25,\"unit\":\"award rows per year\",\"scope\":\"Ohio all phases 2020–2023 · wide screen\"}",
    "falsified_if": "The pinned release yields a different number of award rows per year under this screen or the printed unit or scope changes."
+  },
+  {
+   "id": "withheld-cell-counts",
+   "text": "In 2025, the Bureau of Labor Statistics withheld a larger share of polymer cells than of comparable metalworking cells in the 18 counties. It flagged 18 of 54 polymer cells and four of 54 metalworking cells. Seven polymer cells had no row. All 54 metalworking cells had rows. In 2024, it flagged 19 of 54 polymer cells and four of 54 metalworking cells. Seven polymer cells had no row that year, and all 54 metalworking cells had rows. The published annual average establishment counts for the withheld polymer rows ranged from zero to six in 2025.",
+   "source": "Quarterly Census of Employment and Wages (qcew), private annual PIC-18 cells, 2024–2025",
+   "assert": "(lambda C: C == {\"2024\":{\"polymer\":{\"expected\":54,\"released\":28,\"flagged\":19,\"absent\":7,\"establishments\":{\"1\":9,\"2\":5,\"3\":3,\"6\":1,\"8\":1}},\"metalworking\":{\"expected\":54,\"released\":50,\"flagged\":4,\"absent\":0,\"establishments\":{\"1\":1,\"2\":3}}},\"2025\":{\"polymer\":{\"expected\":54,\"released\":29,\"flagged\":18,\"absent\":7,\"establishments\":{\"0\":1,\"1\":7,\"2\":5,\"3\":3,\"4\":1,\"6\":1}},\"metalworking\":{\"expected\":54,\"released\":50,\"flagged\":4,\"absent\":0,\"establishments\":{\"1\":1,\"2\":3}}}} and C['2025']['polymer']['expected'] == 18 * 3 and C['2025']['polymer']['flagged'] / C['2025']['polymer']['expected'] > C['2025']['metalworking']['flagged'] / C['2025']['metalworking']['expected'] and (min(int(k) for k in C['2025']['polymer']['establishments']), max(int(k) for k in C['2025']['polymer']['establishments'])) == (0, 6))(one(q for q in D['questions'] if q['id'] == 'U16')['counts'])",
+   "falsified_if": "The held annual slices yield different counts, disclosure flags, missing rows or ranges of annual average establishment counts."
+  },
+  {
+   "id": "question-census",
+   "text": "Sixteen questions grouped by why the desk stopped. The list below gives the questions in each group.",
+   "source": "questions.json, the Questions reading list",
+   "assert": "len(D['questions']) == 16 and len({q['id'] for q in D['questions']}) == 16",
+   "falsified_if": "The question list gains, loses or repeats an entry."
   }
  ]
 }

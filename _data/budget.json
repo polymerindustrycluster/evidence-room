@@ -261,9 +261,9 @@
   "unanswered": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 2276,
-   "words_shown": 525,
-   "screens": 4.4
+   "words_total": 2532,
+   "words_shown": 541,
+   "screens": 4.5
   },
   "forty-billion": {
    "screens": 3.7,
@@ -285,6 +285,27 @@
   }
  },
  "raises": [
+  {
+   "page": "unanswered",
+   "measure": "words_total",
+   "from": 2276,
+   "to": 2532,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "unanswered",
+   "measure": "words_shown",
+   "from": 525,
+   "to": 541,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "unanswered",
+   "measure": "screens",
+   "from": 4.4,
+   "to": 4.5,
+   "decision": "2026-12-05"
+  },
   {
    "page": "revisions",
    "measure": "words_total",

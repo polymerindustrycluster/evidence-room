@@ -18,12 +18,13 @@
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
    "docs": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
-   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py",
+   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_unanswered_withheld_cells.py",
    "script_roles": [
     "fetch",
     "fetch",
     "fetch",
-    "fetch"
+    "fetch",
+    "local"
    ],
    "key_required": false,
    "route": "bulk",
@@ -85,6 +86,10 @@
      "own_code 5; annual qtr a; NAICS 326; years 2015-2025. Fixed PIC-12 county set, Ohio 39000, US000 and all five Ohio-bordering states 18000/21000/26000/42000/54000. annual_avg_emplvl and annual_avg_estabs are annual averages, not same-establishment panel records. Manufacturing 31-33 is separately labelled PIC-12 context. cluster-health/derive_health.py --workplaces-only transforms held by-area/by-industry extracts; source hashes and overlap checks are in cluster-health/data/workplaces.json. This is a held-snapshot comparison, not a new bulk upstream revision audit."
     ],
     [
+     "questions_withheld_cells",
+     "Questions: PIC-18 county FIPS 39005 39007 39029 39035 39043 39055 39077 39085 39093 39099 39103 39133 39139 39151 39153 39155 39157 39169. Annual 2024\u201325, own_code=5, size_code=0, county agglvl_code 75 (332, 326) or 76 (3252, 3255, 3327, 3335). Slices: https://data.bls.gov/cew/data/api/{year}/a/industry/{naics}.csv. The desk retrieved the 2024 polymer files on 2 December 2026 and the other files on 5 December 2026. N marks a withheld row. A missing row has no flag. Rule: https://www.bls.gov/cew/overview.htm#confidentiality."
+    ],
+    [
      "reproducibility",
      "County and by-industry extracts are acquired separately. The published geography/workplace changes were rederived from held QCEW inputs; a current API request can return a different revision. Public derived files record the input hashes and dated scope."
     ]
@@ -97,9 +102,10 @@
     "peers",
     "realwage",
     "scorecard",
+    "unanswered",
     "wages"
    ],
-   "n_pages": 8
+   "n_pages": 9
   },
   {
    "key": "eda_notices_of_award",
@@ -2318,12 +2324,13 @@
     "oews",
     "patent_support",
     "perm",
+    "qcew",
     "qwi",
     "sbir",
     "techcred",
     "uspto"
    ],
-   "n_sources": 22
+   "n_sources": 23
   },
   {
    "slug": "accountability",
@@ -2583,7 +2590,7 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 211,
+  "n_filter_lines": 212,
   "routes": {
    "bulk": 14,
    "internal": 6,
@@ -2601,7 +2608,7 @@
   "n_terms": 23,
   "n_public": 44,
   "most_used": "qcew",
-  "most_used_pages": 8,
+  "most_used_pages": 9,
   "n_single_source_pages": 9,
   "single_source_pages": [
    "churn",
@@ -2614,7 +2621,7 @@
    "value-per-worker",
    "wages"
   ],
-  "n_build_scripts": 67,
+  "n_build_scripts": 68,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -4058,12 +4065,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 587,
+  "n_claims": 589,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 565,
+  "n_auto": 567,
   "n_hub_claims": 7,
-  "n_site_claims": 594,
+  "n_site_claims": 596,
   "n_site_pages": 30
  },
  "vintage": {
