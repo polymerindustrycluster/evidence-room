@@ -7,8 +7,8 @@
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
-  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Twenty entries record terms alone. Two record both terms and a licence.",
-  "caution": "Six of the 49 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable."
+  "not": "Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0. Both licences require attribution. The footer gives the credits and licence links. Twenty-one entries record terms alone. Two record both terms and a licence.",
+  "caution": "Six of the 50 sources have no endpoint, and five of those also have no script. They are internal records, the published file is the artifact, and nothing on this site can make them fetchable. Seven of the 50 sources need a free API key: State GDP by industry, Census business patterns, EIA energy prices, FRED price series, Census QWI workforce indicators, College Scorecard earnings, USPTO patent applications."
  },
  "sources": [
   {
@@ -1633,6 +1633,42 @@
    "n_pages": 1
   },
   {
+   "key": "eia_prices",
+   "name": "EIA Henry Hub and Ohio industrial electricity prices",
+   "short": "EIA energy prices",
+   "agency": "U.S. Energy Information Administration",
+   "url": "https://api.eia.gov/v2/",
+   "docs": "https://www.eia.gov/opendata/",
+   "script": "_data/build/fetch_rest.py",
+   "script_roles": [
+    "fetch"
+   ],
+   "key_required": true,
+   "route": "api",
+   "route_label": "API request",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": "EIA\u2019s own data are public domain. Credit the U.S. Energy Information Administration. EIA\u2019s series notes name the commercial supplier of the Henry Hub spot price, whose rights may apply. EIA\u2019s reuse policy is at https://www.eia.gov/about/copyrights_reuse.php.",
+   "is": "Monthly Henry Hub natural gas spot and Ohio industrial electricity prices.",
+   "good": "Following the two energy price series over time.",
+   "cannot": "Neither series gives the price a particular plant pays.",
+   "filters": [
+    [
+     "Henry Hub natural gas spot",
+     "natural-gas/pri/fut/data, facets[series][]=RNGWHHD, data[0]=value. Monthly from 2005-01. Dollars per million British thermal units ($/MMBtu)."
+    ],
+    [
+     "Ohio industrial electricity price",
+     "electricity/retail-sales/data, facets[stateid][]=OH, facets[sectorid][]=IND (industrial), data[0]=price. Monthly from 2005-01. Cents per kilowatt-hour (\u00a2/kWh). The 15 August 2026 pull used EIA_API_KEY and did not record EIA\u2019s release dates."
+    ]
+   ],
+   "pages": [
+    "cost-scissors"
+   ],
+   "n_pages": 1
+  },
+  {
    "key": "freight_cbp",
    "name": "County Business Patterns, 2022 county file",
    "short": "County Business Patterns, 2022 county file",
@@ -2366,6 +2402,16 @@
    "n_sources": 5
   },
   {
+   "slug": "cost-scissors",
+   "sources": [
+    "bls_cpi",
+    "eia_gas_coverage",
+    "eia_prices",
+    "fred"
+   ],
+   "n_sources": 4
+  },
+  {
    "slug": "funding-map",
    "sources": [
     "eda_notices_of_award",
@@ -2374,15 +2420,6 @@
     "usaspending_award_lookup"
    ],
    "n_sources": 4
-  },
-  {
-   "slug": "cost-scissors",
-   "sources": [
-    "bls_cpi",
-    "eia_gas_coverage",
-    "fred"
-   ],
-   "n_sources": 3
   },
   {
    "slug": "forty-billion",
@@ -2525,12 +2562,13 @@
   }
  ],
  "totals": {
-  "n_sources": 49,
+  "n_sources": 50,
   "n_pages": 28,
-  "n_key_required": 6,
+  "n_key_required": 7,
   "key_sources": [
    "bea_sagdp2",
    "cbp",
+   "eia_prices",
    "fred",
    "qwi",
    "scorecard_fos_polymer",
@@ -2545,11 +2583,11 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 209,
+  "n_filter_lines": 211,
   "routes": {
    "bulk": 14,
    "internal": 6,
-   "api": 16,
+   "api": 17,
    "portal": 13
   },
   "n_licensed": 5,
@@ -2560,8 +2598,8 @@
    "ipeds_programs_census",
    "onet_education"
   ],
-  "n_terms": 22,
-  "n_public": 43,
+  "n_terms": 23,
+  "n_public": 44,
   "most_used": "qcew",
   "most_used_pages": 8,
   "n_single_source_pages": 9,
@@ -4020,12 +4058,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 585,
+  "n_claims": 586,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 563,
+  "n_auto": 564,
   "n_hub_claims": 7,
-  "n_site_claims": 592,
+  "n_site_claims": 593,
   "n_site_pages": 30
  },
  "vintage": {

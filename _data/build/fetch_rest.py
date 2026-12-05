@@ -76,7 +76,7 @@ def eia():
     key = KEYS["EIA_API_KEY"]
     targets = [
         ("natural-gas/pri/fut/data", {"facets[series][]": "RNGWHHD"},
-         "Henry Hub natural gas spot", "usd_per_mcf"),
+         "Henry Hub natural gas spot", "usd_per_mmbtu"),
         ("electricity/retail-sales/data", {"facets[stateid][]": "OH",
          "facets[sectorid][]": "IND", "data[0]": "price"},
          "Ohio industrial electricity price", "cents_per_kwh"),

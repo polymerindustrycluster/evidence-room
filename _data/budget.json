@@ -119,7 +119,7 @@
   "cost-scissors": {
    "screens": 9.9,
    "words_shown": 1106,
-   "words_total": 3503,
+   "words_total": 3580,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -285,6 +285,13 @@
   }
  },
  "raises": [
+  {
+   "page": "cost-scissors",
+   "measure": "words_total",
+   "from": 3503,
+   "to": 3580,
+   "decision": "2026-12-04"
+  },
   {
    "page": "index",
    "measure": "words_total",

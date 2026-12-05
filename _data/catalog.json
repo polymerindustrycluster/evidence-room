@@ -3326,6 +3326,7 @@
    "observed_reads": [],
    "import_error": null,
    "registry_sources": [
+    "eia_prices",
     "fred",
     "usaspending"
    ],

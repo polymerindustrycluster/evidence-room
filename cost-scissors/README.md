@@ -44,7 +44,7 @@ The sync changes only `deflator` and `meta.nominal`; it preserves the nominal se
 
 - **Every plotted price series is NOMINAL.** A separate real-terms paragraph uses an annual-CPI approximation. The 2025 eleven-month CPI-U mean is 25.9% above the 2019 annual average, so "+40%" is a cash figure and about +11% in real terms, and "a record high" is a cash record whose real-terms equivalent was set back in August 2022. Quote a LEVEL from here and you are quoting cash. What is safe to quote across the inflation is the ORDERING between links and the SIGN and SHAPE of the gap, both of which were rechecked on deflated series (`cs-nominal-ordering-holds`). The hero says all of this above the stat cards; do not strip it.
 - **The published gap is one decimal (+14.3), and it is NOT the difference of the rounded indexes.** 140 − 125 = 15; the gap is 139.76 − 125.44 = 14.32. If you quote it, quote the tenth, and if you show the legs, show them at two decimals — the reconciliation block does both. Same at the trough: 114 and 136 give −22, the gap is −22.50.
-- Series are in $/mcf, ¢/kWh and index points. They are rebased to 100 at 2019-01 so that ONE axis is honest. This page exists partly to avoid the dual-axis anti-pattern.
+- The series use dollars per million British thermal units of gas ($/MMBtu), dollars per barrel of crude oil, cents per kilowatt-hour of electricity (¢/kWh), and index points. They are rebased to 100 at 2019-01 so that ONE axis is honest. This page exists partly to avoid the dual-axis anti-pattern.
 - Two constructed units carry the page, and both are stated as a READING on the figure rather than as arithmetic. (1) Share of a run-up given back, on the ladder: 0% still holds the whole run-up, 100% is back to the January 2019 price, past 100% is cheaper than before the run-up started. (2) The gap between two same-based indexes, on the spread chart: one point is one percentage point of price growth since January 2019, above zero means product prices grew more, below zero means resin did. The formulas live in the source lines and `meta.definition`, not on the axes.
 - An index shows movement from the base month only — a series that starts high and stays flat looks like one that is cheap and flat.
 - The spread chart is a difference of two same-based selling-price indexes, not a margin. It does not separately measure labor, freight, energy, packaging or a producer's full costs. Selling prices may reflect those costs; the indexes do not separate their contributions. See the [BLS PPI overview](https://www.bls.gov/ppi/overview.htm).
@@ -134,7 +134,7 @@ The sync changes only `deflator` and `meta.nominal`; it preserves the nominal se
   named two; the third is now named by date. The gas retracement is worked through in the ladder's
   how-to-read line using figures a reader can read off the page (`cs-ladder-worked-example`), the
   formula returned to that figure's source line, and *converter*, *feedstock*, *Henry Hub*, *WTI*, *PPI*,
-  *EIA*, *BLS*, *FRED*, *$/mcf* and *¢/kWh* are all glossed at first contact. On mobile: the ladder
+  *EIA*, *BLS*, *FRED*, *$/MMBtu*, *dollars per barrel* and *¢/kWh* are all glossed at first contact. On mobile: the ladder
   re-laid out to three lines a row (the longest series name collided with its own reading), the gap
   chart regained the direction cue and the full "resin vs chemicals" name, and crude oil — a named
   character in the prose — regained an end label instead of being one of four anonymous gray lines.

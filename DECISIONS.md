@@ -6,6 +6,14 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-04 — Henry Hub unit and EIA price series
+
+The Henry Hub series reports dollars per million British thermal units of gas ($/MMBtu).
+The Cost Scissors method fold gave the wrong unit. We corrected the two labels in the
+shipped data file in place to preserve the published observations and hand-written
+method sentence. The source register now credits both EIA price series on the page.
+The Cost Scissors total-word ceiling rises from 3,503 to 3,580 for the credit, units and retrieval note.
+
 ## 2026-12-02 — A false statement gets a dated note, with or without a number (John Swanson)
 
 Rule 6 of `CONTRIBUTING.md` and the head of `CORRECTIONS.md` speak of a published number that
