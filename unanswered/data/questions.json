@@ -1,7 +1,7 @@
 {
  "meta": {
   "status": "PUBLISHED",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-05",
   "method": "Each entry records the question, the limits of its sources and the evidence needed to reopen it.",
   "limitations": "These records show why the desk set a question aside. A source with a different geographic or industry scope can suggest an answer without settling it."
  },
@@ -233,6 +233,76 @@
      "scope": "Ohio all phases 2020–2023 · wide screen"
     }
    ]
+  },
+  {
+   "id": "U16",
+   "anchor": "withheld-cells",
+   "question": "How many polymer and metalworking jobs does the bureau withhold in the 18 counties?",
+   "month": "December 2026",
+   "lookup": true,
+   "reason": "Withheld data leave the direction of the gap open",
+   "sources": {
+    "qcew": "Quarterly Census of Employment and Wages"
+   },
+   "checked": "In 2025, the Bureau of Labor Statistics withheld a larger share of polymer cells than of comparable metalworking cells in the 18 counties. It flagged 18 of 54 polymer cells and four of 54 metalworking cells. Seven polymer cells had no row. All 54 metalworking cells had rows. In 2024, it flagged 19 of 54 polymer cells and four of 54 metalworking cells. Seven polymer cells had no row that year, and all 54 metalworking cells had rows. The published annual average establishment counts for the withheld polymer rows ranged from zero to six in 2025.",
+   "limits": "A cell pairs one county with one industry code for one year. We used private-sector rows for polymer codes 3252, 3255 and 326 and metalworking codes 3327, 3335 and 332. Code 332 includes 3327. Each code counts as its own cell. An N flag marks a withheld row. A missing row has no flag to read. The bureau publishes annual averages of quarterly establishment counts on flagged rows. It withholds jobs and wages when necessary to protect employers’ identities. These cell counts leave the number of withheld jobs open.",
+   "reopen": "Public employment figures covering the same county and industry cells in both years.",
+   "claims": [
+    "withheld-cell-counts"
+   ],
+   "counts": {
+    "2024": {
+     "polymer": {
+      "expected": 54,
+      "released": 28,
+      "flagged": 19,
+      "absent": 7,
+      "establishments": {
+       "1": 9,
+       "2": 5,
+       "3": 3,
+       "6": 1,
+       "8": 1
+      }
+     },
+     "metalworking": {
+      "expected": 54,
+      "released": 50,
+      "flagged": 4,
+      "absent": 0,
+      "establishments": {
+       "1": 1,
+       "2": 3
+      }
+     }
+    },
+    "2025": {
+     "polymer": {
+      "expected": 54,
+      "released": 29,
+      "flagged": 18,
+      "absent": 7,
+      "establishments": {
+       "0": 1,
+       "1": 7,
+       "2": 5,
+       "3": 3,
+       "4": 1,
+       "6": 1
+      }
+     },
+     "metalworking": {
+      "expected": 54,
+      "released": 50,
+      "flagged": 4,
+      "absent": 0,
+      "establishments": {
+       "1": 1,
+       "2": 3
+      }
+     }
+    }
+   }
   }
  ]
 }

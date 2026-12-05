@@ -10,7 +10,8 @@
   "fm": "../../funding-map/data/funding.json",
   "rev": "../../revisions/data/revisions.json",
   "tide": "tide.json",
-  "workplaces": "workplaces.json"
+  "workplaces": "workplaces.json",
+  "copy": "../claims.json"
  },
  "kicker": true,
  "glossary": {
@@ -29,7 +30,7 @@
   ],
   "notes": {
    "NAICS 326": "The opening jobs and workplaces figures count NAICS 326 alone; the tiles further down use the three-industry register, NAICS 3252, 3255 and 326.",
-   "withheld": "On this page, 12 of the 36 industry-county cells are withheld, so the 24,032 total is a floor rather than a count of every job."
+   "withheld": "The bureau withheld 10 of the 36 industry-county figures on this page. For 2 combinations, there is no row in the bureau’s file. The 24,032 is a floor."
   }
  },
  "plant": [
@@ -112,11 +113,11 @@
   },
   {
    "id": "scale-withheld-is-not-zero",
-   "text": "Scale tile and the callout: 12 of the 36 industry-county cells are withheld, and the total is a floor rather than a count of every job.",
+   "text": "Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.",
    "source": "BLS QCEW disclosure behaviour, via wages/data/wages.json and location-quotient/data/lq.json",
-   "assert": "36 - len([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326') and r['year'] == max(x['year'] for x in D['wg']['trend'])]) == 12 and sum(c['counties_suppressed'] for c in D['lq']['composite'] if c['register'] == 'core' and c['year'] == max(x['year'] for x in D['lq']['composite'])) == 12",
-   "actual": "(36 - len([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326') and r['year'] == 2025]), sum(c['counties_suppressed'] for c in D['lq']['composite'] if c['register'] == 'core' and c['year'] == 2025))",
-   "falsified_if": "The two source files stop agreeing on how many register cells BLS withheld, which would mean one of them is counting a withheld cell as an observation. The word 'floor' on the tile is not survivable if the withheld count reaches zero."
+   "assert": "(lambda w, cs, comp: len(w) == 24 and len(cs) == 36 and len(set((r['area'],r['naics']) for r in cs)) == 36 and sorted((r['area'],r['naics']) for r in w) == sorted((r['area'],r['naics']) for r in cs if r['emp'] is not None) and sum(r['suppressed'] for r in cs) == sum(r['counties_suppressed'] for r in comp) == 10 and sum(r['emp'] is None and not r['suppressed'] for r in cs) == sum(r['counties_no_row'] for r in comp) == 2 and max(r['year'] for r in D['wg']['trend']) == max(r['year'] for r in D['lq']['composite']) == 2025 and D['h']['tiles'][0]['reading'].endswith('The count is a floor. The bureau withheld 10 of the 36 county-industry figures. For 2 combinations, there is no row in the bureau’s file.') and D['h']['tiles'][0]['blind'] == 'Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.' and D['copy']['glossary']['notes']['withheld'] == 'The bureau withheld 10 of the 36 industry-county figures on this page. For 2 combinations, there is no row in the bureau’s file. The 24,032 is a floor.')([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['composite'] if r['register'] == 'core' and r['year'] == 2025])",
+   "actual": "(lambda w, cs: (len(w), sum(r['suppressed'] for r in cs), sum(r['emp'] is None and not r['suppressed'] for r in cs)))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025])",
+   "falsified_if": "The wage and concentration files disagree on the published rows, the disclosure split changes, or the reading, limit or glossary prints a stale split."
   },
   {
    "id": "scale-direction",

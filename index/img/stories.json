@@ -1,8 +1,8 @@
 {
   "peers": {
-    "inputs": "fd0ae6dc3bc029f05527035643022241ced12dd65805e9976681a050e4411d4e",
+    "inputs": "ec9049eb714c928d96950e8f3d3d6030d202ee7091554682daa7004fccbf5d65",
     "image": "aa17dd9fc320963607f6496223e47da8115a922ad521abcbcff62f2ef0afc5f6",
-    "alt": "Plastics and rubber products employment by state, top 20 of 51 disclosed, 2024. Ohio leads.",
+    "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
       "label": "Ohio, nationally",
@@ -40,7 +40,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "7126fa43d89b5ed8622c3e69bc50c147e54d06352299adc1c7955b6a4f32c2ad",
+    "inputs": "58d26aa6d523474a6af942a0fb9be4e93d0456e0862c19cbae2dfe53ebade433",
     "image": "73df6a8ff4421eeed1e2b3113afbb20272ef3a5792705f79cd2838290788c8c6",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
@@ -50,7 +50,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "9514f910f2d8c5e39c6418b3a2b88a6f26a0b10ac65f8299e6f771f26235f309",
+    "inputs": "521373be47cacc44c82493bbc70b0ca5e3b9ee387c9981f5eff2c568647ff23e",
     "image": "5e37c2d6dfca657d4be0e15cd1fb67f7dc128c94dad1019fcbd51e2337843be4",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
@@ -70,7 +70,7 @@
     }
   },
   "value-per-worker": {
-    "inputs": "9d7977c1d17b53e195630712e15aa542d5c930af4ef2910c86df85551dd8a0f5",
+    "inputs": "2d98f4185ab35b93888a8d20c1fe573b425736fdbe153bda34ead734302e2a30",
     "image": "6081a081944b9603ebed8bceee1312f672bbae3e2be67b99e942475f916c0dbd",
     "alt": "Ohio trails the national benchmark for its industry mix in both 2017 and 2022.",
     "figure": {
@@ -220,11 +220,11 @@
     }
   },
   "sources": {
-    "inputs": "0d7b986da1dc843ccb9567e7802f76e7ea70529ae2c8753dfd5f6d6163686217",
+    "inputs": "e047a10ac1205cd1552b4f75b4dadb15c1c761825c2585b7279cafbe2d6caecd",
     "image": "6e50f2ba3ed15af98dd924306b6652311620b8ff438bfad1936c8dc93904ae73",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
-      "value": "54",
+      "value": "55",
       "label": "sources behind every page here",
       "claim": "src-register-size"
     }

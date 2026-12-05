@@ -15,6 +15,34 @@ page, the figure, and what you think it should be.
 
 The address section said every count used the inventor’s correspondence address. The same paragraph also gives a count by applicant address. One comparison counts filings without naming a country. The address sentence now names the application series that use inventor correspondence addresses.
 
+## 2026-12-05 — Absent county rows counted as withheld, *location-quotient*
+
+**Correction, 5 December 2026:** The 2025 grid showed two resin cells as withheld. Mahoning and Trumbull have no resin row in the bureau’s file for 2025. The scatter note grouped 21 missing combinations as withheld. The bureau flagged 19 and has no row for 2. The trend counted absent rows as withheld. For resin the withheld counts change from 6 to 4 in 2015, 7 to 5 in 2016 and 2017, 7 to 6 in 2018 through 2020, 6 to 5 in 2021, 6 to 4 in 2022, 8 to 6 in 2023 and 2024, and 7 to 5 in 2025. For paint they change from 6 to 4 in 2015, 6 to 5 in 2016 and 2017, 4 to 3 in 2018 and 3 to 2 in 2019. Job counts and location quotients stay the same.
+
+## 2026-12-05 — Withheld count in the jobs tile, *cluster-health*
+
+**Correction, 5 December 2026:** The Scale tile and glossary counted 12 of the 36 industry-county figures as withheld in 2025. The bureau withheld 10. For the other 2 there is no row in the bureau’s file. The 24,032 jobs counted in the 24 disclosed figures stay the same.
+
+## 2026-12-05 — State-level ranking and disclosure labels, *peers*
+
+**Correction, 5 December 2026:** The rankings caption and disclosure chart described 51 areas as states. The areas are the 50 states and Puerto Rico. The sentence about metro jobs attributed the 721,430 jobs to the states alone. That sum includes Puerto Rico’s 1,712 jobs. No figure changes.
+
+## 2026-12-05 — State geography in the front-page chart description, *index*
+
+The lead chart’s image description said the ranking was by state. The 51 areas in the ranking are the 50 states and Puerto Rico. No figure changes.
+
+## 2026-12-05 — Geography in the national rank definition, *scorecard*
+
+**Correction, 5 December 2026:** The national rank row defined the comparison as the 50 states and the District of Columbia. The 51 disclosed areas are the 50 states and Puerto Rico. No figure changes.
+
+## 2026-12-05 — JavaScript notice for the capital spending table, *value-per-worker*
+
+**Correction, 5 December 2026:** The notice for readers without JavaScript said the tables needed it. The capital spending table already worked without JavaScript. No figure changes.
+
+## 2026-12-05 — JavaScript notice on a page without tables, *forty-billion*
+
+**Correction, 5 December 2026:** The notice for readers without JavaScript said the tables needed it. The page had no table. No figure changes.
+
 ## 2026-12-05 — Two producer price series carried the wrong names, *cost-scissors, revisions, cluster-health, sources*
 
 The source entry for the Federal Reserve Bank of St. Louis price series named series WPU072 “PPI rubber and plastic products”. That is the title of its parent group, series WPU07. WPU072 is “Plastic Products”, a series within that group. The same entry named series WPU066 “PPI plastics resins and materials”. Its title is “Plastic Resins and Materials”. Cost Scissors also gave both old names in two tables and in one chart's hover text and its labels for screen readers, and its data file carried them as row labels. The Revisions and Cluster Health data files carried the old WPU072 label; the Revisions chart already said “Plastic products”. The series codes were always right, and no value changes. This log's entry of 1 September 2026 also used the group's name for WPU072; it stands as written.

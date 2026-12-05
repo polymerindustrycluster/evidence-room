@@ -31,6 +31,7 @@ const REG = JSON.parse(readFileSync("_data/SOURCES.json", "utf8"));
 
 /* What each source leaves behind. Verified against a page known to use it. */
 const PRINTS = {
+  census_state_hs_exports: ["intltrade/exports/statehs"],
   patentsview_grants: ["g_patent.tsv.zip"],
   patentsview_current_cpc: ["g_cpc_current.tsv.zip"],
   patentsview_locations: ["g_location_disambiguated.tsv.zip"],
@@ -84,6 +85,8 @@ const PRINTS = {
    leaves marks no other source can: its award IDs, its grant number, its totals to the
    dollar. A page whose own data or claims carry one must list that input. */
 const USES = {
+  census_state_hs_exports: [/intltrade\/exports\/statehs/],
+  qcew: [/data\.bls\.gov\/cew\/data\/api\/\d{4}\/a\/industry\/(3252|3255|326)\.csv/],
   patentsview_grants: [/g_patent\.tsv\.zip/],
   patentsview_current_cpc: [/g_cpc_current\.tsv\.zip/],
   patentsview_locations: [/g_location_disambiguated\.tsv\.zip/],

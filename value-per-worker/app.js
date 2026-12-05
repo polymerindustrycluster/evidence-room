@@ -115,7 +115,57 @@ const capitalLimits = "Capital spending uses each year’s prices and covers two
   "In each census, Census imputed " + imputation.low_pct + "% to under " + imputation.high_pct_exclusive +
   "% of Ohio employment. That uncertainty carries into the per-employee comparison and its industry weights. " +
   "The lack of a Census margin of error applies to spending too.";
+const exportData = await PV.data("exports-per-job.json");
+const exportYears = Object.keys(exportData.years);
+const exportOhio = exportData.years[exportData.cohort_year].states.OH;
+const exportRank = exportData.years[exportData.cohort_year].ohio_rank;
+const [wisconsinLow, wisconsinHigh] = exportData.years[exportData.cohort_year].states.WI.jobs;
+const count = n => n.toLocaleString("en-US");
+const exportSection = document.getElementById("exports-per-job");
+const exportTable = exportSection.querySelector("table");
+const exportText = {
+  h2: "Ohio exports less plastics and rubber per polymer job than most big polymer states.",
+  "#exports-per-job-result": "In " + exportData.cohort_year +
+    ", Ohio ranked seventh in exports per job among the ten states with the most polymer jobs. Its " +
+    money(exportOhio.exports) + " in plastics and rubber exports came to " + money(exportOhio.per_job[0]) +
+    " per job across " + count(exportOhio.jobs[0]) + " jobs.",
+  "#exports-per-job-cohort": "We divide the value of exports in Harmonized System chapters 39 and 40 by the sum of private annual average jobs in the three industries. " +
+    "We use the same ten states in every column, chosen by their " + exportData.cohort_year +
+    " job counts. Ohio ranked seventh in exports per job within this group in all five years. " +
+    "The 2017 and 2022 Economic Census peer groups include Georgia. The 2024 export group includes Tennessee in its place.",
+  "#exports-per-job-bounds": "The Bureau of Labor Statistics withheld one of Wisconsin’s three job counts in " +
+    exportData.cohort_year + ". Its job count lies between " + count(wisconsinLow) + " and " + count(wisconsinHigh) +
+    ". We bound withheld or absent counts using the jobs left after subtracting published counts from the national total, with room for rounding.",
+};
+for (const [selector, expected] of Object.entries(exportText)) {
+  if (exportSection.querySelector(selector)?.textContent !== expected) {
+    throw new Error("Exports per job text differs from data for " + selector);
+  }
+}
+const exportStates = {CA: "California", GA: "Georgia", IL: "Illinois", IN: "Indiana", MI: "Michigan",
+  NC: "North Carolina", OH: "Ohio", PA: "Pennsylvania", TN: "Tennessee", TX: "Texas", WI: "Wisconsin"};
+const exportGroup = new Set(exportData.cohort.map(state => exportStates[state]));
+for (const [, row] of years) {
+  const censusGroup = new Set(row.hourly_rank["6"].included.map(state => state.state));
+  if (censusGroup.size !== 10 ||
+      [...censusGroup].filter(state => !exportGroup.has(state)).join() !== "Georgia" ||
+      [...exportGroup].filter(state => !censusGroup.has(state)).join() !== "Tennessee") {
+    throw new Error("Exports per job cohort differs from the published comparison");
+  }
+}
+if (exportRank.join() !== "7,7" || exportGroup.size !== 10 || exportYears.length !== 5 ||
+    !exportYears.every(year => exportData.years[year].ohio_rank.join() === "7,7")) {
+  throw new Error("Exports per job rank, cohort size or year count changed");
+}
+const expectedTable = [["State", ...exportYears], ...exportData.cohort.map(state => [
+  state, ...exportYears.map(year => [...new Set(exportData.years[year].states[state].per_job)].map(money).join("–"))
+])];
+const printedTable = [...exportTable.rows].map(row => [...row.cells].map(cell => cell.textContent));
+if (JSON.stringify(printedTable) !== JSON.stringify(expectedTable)) {
+  throw new Error("Exports per job table differs from data");
+}
 await PV.methodology({page: "value-per-worker", meta: {...edition.meta,
+  as_of: exportData.meta.fetched,
   source: "US Census Bureau, 2017 and 2022 Economic Census manufacturing tables. Dollar amounts use each census year’s prices.",
   definition: "Value added is shipments less materials, supplies, fuel, electricity and contract work, plus resale margin and the change in finished-goods and work-in-process inventories. Employment counts everyone on payroll in the pay period that includes March 12, full- and part-time. Hours count time worked by production workers only.",
   bases: [...comparisons, capitalMethod].join("<br><br>"),

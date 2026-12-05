@@ -187,6 +187,8 @@ def bind_figures(html, data):
         return f'<span data-figure="{key}">{values[key]}</span>'
     # The shared renderer owns its marked regions, including dates in the byline.
     authored = re.sub(r'<!-- pv:static .*?<!-- /pv:static -->', '', html, flags=re.S)
+    # A dated correction note is hand-written history: its date is not a figure.
+    authored = re.sub(r'<div id="footcorr"[^>]*>.*?</div>', '', authored, count=1, flags=re.S)
     unbound = re.sub(r'<[^>]*>', '', span.sub('', authored))
     require(not re.search(r'\d', unbound), 'number outside a data-figure span')
     return span.sub(render, html)

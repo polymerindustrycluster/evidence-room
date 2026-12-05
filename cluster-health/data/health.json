@@ -397,7 +397,7 @@
     },
     "note": "Two totals for 2025, on two bases, both correct. 24,032 is every published figure; 23,459 is the fixed set. They differ by 573 jobs, which is the counties that report in some years and not others."
    },
-   "reading": "24,032 jobs in the three industries the cluster measures itself by, counted across the twelve counties in 2025, on every county figure the bureau published for the year. It is a floor rather than a total: the Bureau of Labor Statistics publishes one figure per county per industry, and it withheld 12 of the 36 to keep single employers unidentifiable.",
+   "reading": "24,032 jobs in the three industries the cluster measures itself by, counted across the twelve counties in 2025, on every county figure the bureau published for the year. The count is a floor. The bureau withheld 10 of the 36 county-industry figures. For 2 combinations, there is no row in the bureau’s file.",
    "means": "That count cannot carry a trend, because the set of counties in it changes from year to year. On the 21 county figures published in every year since 2015, the only run that holds the same set of counties still, the total went 25,281 in 2023, then 24,259, then 23,459. That is the third straight fall, and fewer jobs is the bad direction here. The two totals for 2025 differ by 573 jobs and each is labelled wherever it appears.",
    "standing": {
     "value": 23459.0,
@@ -548,7 +548,7 @@
      }
     ]
    },
-   "blind": "12 of the 36 county-by-industry figures are withheld so no employer can be identified from them. A withheld figure is not a zero, and the jobs behind it are not in the 24,032.",
+   "blind": "Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.",
    "vintage": {
     "as_of": "2025 annual averages",
     "changes_it": "The Bureau of Labor Statistics revises these county figures, which come from its Quarterly Census of Employment and Wages, when employers refile. A new annual release replaces this figure outright."

@@ -46,7 +46,7 @@ python derive_peers.py
 - **Suppression is not random.** BLS withholds cells that could identify an employer,
   which systematically removes large diversified metros. A ranking built on disclosed data
   alone leans toward mid-size specialized regions, which is exactly what Akron is. The
-  155 disclosed metros hold 216,109 jobs, 30% of the 721,430 the states add up to.
+  155 disclosed metros hold 216,109 jobs, 30% of the 721,430 the 50 states and Puerto Rico add up to.
 - **One passage on the page has no dataset behind it.** What Elkhart, Hickory, Erie and
   Greenville make is carried in `claims.json` as `quadrant-towns` with `verify: "manual"`,
   and the page says so in its own text. It needs one editor pass that opens each source
