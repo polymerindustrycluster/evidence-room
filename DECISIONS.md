@@ -548,3 +548,28 @@ The shared employment source note adds 56 folded words to six pages with total-w
 The owner chose a section on US grants with a current C08 class in the Q4 2025 PatentsView release. The lower share counts grants with all inventor addresses abroad. The upper share adds grants that have no known US inventor address and lack a country or inventor link. Use all US grants and US utility grants outside C08 as the 2025 comparisons. The application address correction names the series that use inventor correspondence addresses. Every grant count leaves out rows that PatentsView marks as withdrawn. That mark and the patent office’s own list of withdrawn numbers disagree on five patent numbers that affect the counts. The counts keep PatentsView’s mark, and the method fold says what the office’s list dated 1 December 2026 would change. The owner is the first reader. Check for non-use on 31 January 2027.
 
 The Patents ceilings for words shown and words total rise from 900 to 930 and from 2,147 to 2,735. The page measures 7.2 phone screens, 32 standfirst words, four type sizes and three text colours. The Sources total-word ceiling is 25,882.
+
+## 2026-12-05 — Rank Ohio in plastics products on Peers
+
+Use 2024, as the owner chose. The section compares private plastics product jobs
+across the 50 states. Use the national total to bound the jobs in the six withheld
+counts. The owner is the first reader. Check for non-use on 31 January 2027.
+
+A sentence that is true until a new section ships changes with that section as a plain revision; a correction note is for a statement that was false as published.
+This applies to the two statements about disclosed areas in the method fold. The old NAICS 326 entry was false as published, because the page also prints a paint reading, so its change carries a dated note. The source fold dates the chart files and the plastics-only file apart.
+
+Peers gains 22 shown words and reaches 915, against a ceiling of 900. The owner
+will decide that raise at merge. The section, method and source credit raise
+its total-word ceiling from 5,036 to 5,206. The dated note takes
+its phone-screen ceiling from 9 to 9.4, which the owner will also decide at merge. The shared source credit adds 44
+folded words on the other QCEW stories with total-word ceilings, and on the source guide.
+
+| Page | Old total ceiling | Measured total ceiling |
+|---|---:|---:|
+| cluster-health | 8,441 | 8,485 |
+| location-quotient | 3,808 | 3,852 |
+| occupations | 5,973 | 6,017 |
+| realwage | 4,199 | 4,243 |
+| value-per-worker | 2,953 | 2,997 |
+| wages | 4,687 | 4,731 |
+| sources | 25,882 | 25,926 |

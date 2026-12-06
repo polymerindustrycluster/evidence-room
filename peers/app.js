@@ -923,13 +923,17 @@ PV.footprintBanner(
    The meta strings are re-set in reader words on the way in: the committed file writes
    them as a data dictionary, with column names in backticks, and backticks rendered as
    literal characters in the published methods. */
+const plasticsRank = await PV.data("plastics-rank.json");
 await PV.methodology({
   page: "peers",
-  meta: {...D.meta,
+  meta: {limitations: plasticsRank.meta.limitations, ...D.meta,
+    as_of: [D.meta.as_of || D.meta.fetched, plasticsRank.meta.fetched].sort().at(-1),
+    fetched: `${D.meta.fetched} for the charts and ${plasticsRank.meta.fetched} for the plastics-only section`,
+    method: plasticsRank.meta.method,
     suppression: "BLS withholds a figure when publishing it could identify an employer. " +
       "Employment is withheld far more often than establishment counts, so a ranking built " +
-      "on employment alone systematically omits the largest metros. Any rank stated from " +
-      "this file is a rank among disclosed areas and has to say so.",
+      "on employment alone systematically omits the largest metros. " +
+      "Outside the plastics-only section, any rank stated from this file is a rank among disclosed areas and has to say so.",
     geography: "Counties and metro areas are separate geographies in this file and their " +
       "figures do not sum into one another, so the twelve-county total is never added to " +
       "the metro counts and no figure on this page mixes the two levels.",
@@ -937,7 +941,8 @@ await PV.methodology({
       "only: the annual average of the twelve monthly counts. The employment column counts " +
       "jobs covered by unemployment insurance, so a row counts jobs rather than people or " +
       "companies.",
-    derived_note: D.meta.derived_note},
+    derived_note: D.meta.derived_note.replace("Every rank is among disclosed areas.",
+      "Every rank outside the plastics-only section is among disclosed areas.")},
   definitions:
     `Concentration is the location quotient BLS publishes in QCEW: the industry&rsquo;s
      private jobs as a share of every job in the area, public and private, divided by the

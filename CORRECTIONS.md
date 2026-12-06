@@ -11,6 +11,10 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-05 — Scope of the NAICS 326 entry, *peers*
+
+**Correction, 5 December 2026:** Under “Words on this page”, the NAICS 326 entry said the code is what every number on this page counts. The page also prints a paint reading from another story, and paint has a different industry code. No figure changes.
+
 ## 2026-12-05 — Address filters in the application counts, *patents*
 
 The address section said every count used the inventor’s correspondence address. The same paragraph also gives a count by applicant address. One comparison counts filings without naming a country. The address sentence now names the application series that use inventor correspondence addresses.

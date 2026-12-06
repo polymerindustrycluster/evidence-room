@@ -18,12 +18,13 @@
    "agency": "Bureau of Labor Statistics",
    "url": "https://data.bls.gov/cew/data/api/{year}/{qtr}/area/{fips}.csv",
    "docs": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
-   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_unanswered_withheld_cells.py, derive_exports_per_job.py, test_exports_per_job.py",
+   "script": "_data/build/fetch_qcew.py, fetch_footprint.py, fetch_provenance.py, fetch_peers.py, derive_unanswered_withheld_cells.py, derive_exports_per_job.py, derive_plastics_rank.py, test_exports_per_job.py",
    "script_roles": [
     "fetch",
     "fetch",
     "fetch",
     "fetch",
+    "local",
     "local",
     "local",
     "check"
@@ -74,6 +75,10 @@
     [
      "provenance_page",
      "fetch_provenance.py re-uses this source for one pull: 2016 annual, area 39000 which is the STATE of Ohio and not a county, own_code 5, industry 326+32521+325991 at agglvl 55/57/58, which are the state 3-, 5- and 6-digit levels. Those three agglvl codes belong to that state pull alone and return nothing from a county file."
+    ],
+    [
+     "plastics_rank",
+     "Peers uses https://data.bls.gov/cew/data/api/2024/a/industry/3261.csv, retrieved 5 December 2026. Annual 2024 NAICS 3261, own_code 5, size_code 0, levels 56 (states) and 16 (U.S.). Ranks use the 50 state FIPS only. D.C. has no row. The withheld-state bound uses the national total and excludes territories."
     ],
     [
      "state_universe",
@@ -2798,7 +2803,7 @@
    "public_record",
    "vault"
   ],
-  "n_filter_lines": 226,
+  "n_filter_lines": 227,
   "routes": {
    "bulk": 18,
    "internal": 6,
@@ -2827,7 +2832,7 @@
    "revisions",
    "wages"
   ],
-  "n_build_scripts": 70,
+  "n_build_scripts": 71,
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
@@ -4271,12 +4276,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 595,
+  "n_claims": 597,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 573,
+  "n_auto": 575,
   "n_hub_claims": 7,
-  "n_site_claims": 602,
+  "n_site_claims": 604,
   "n_site_pages": 30
  },
  "vintage": {

@@ -49,7 +49,7 @@
    "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true,
-   "words_total": 2953
+   "words_total": 2997
   },
   "key-figures": {
    "words_shown": 878
@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8441,
+   "words_total": 8485,
    "standfirst_words": 34,
    "type_sizes": 5,
    "text_colours": 4,
@@ -163,7 +163,7 @@
   "location-quotient": {
    "screens": 10.3,
    "words_shown": 900,
-   "words_total": 3808,
+   "words_total": 3852,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -172,7 +172,7 @@
   "occupations": {
    "screens": 12.2,
    "words_shown": 900,
-   "words_total": 5973,
+   "words_total": 6017,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -188,9 +188,9 @@
    "method_closed": true
   },
   "peers": {
-   "screens": 9,
-   "words_shown": 900,
-   "words_total": 5036,
+   "screens": 9.4,
+   "words_shown": 915,
+   "words_total": 5206,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4199,
+   "words_total": 4243,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25882
+   "words_total": 25926
   },
   "timeline": {
    "screens": 11.8,
@@ -253,7 +253,7 @@
   "wages": {
    "screens": 11,
    "words_shown": 985,
-   "words_total": 4687,
+   "words_total": 4731,
    "standfirst_words": 31,
    "type_sizes": 5,
    "text_colours": 4,
@@ -886,6 +886,76 @@
    "measure": "screens",
    "from": 9,
    "to": 7.2,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "peers",
+   "measure": "words_shown",
+   "from": 900,
+   "to": 915,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "peers",
+   "measure": "words_total",
+   "from": 5036,
+   "to": 5206,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "peers",
+   "measure": "screens",
+   "from": 9,
+   "to": 9.4,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "words_total",
+   "from": 8441,
+   "to": 8485,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "location-quotient",
+   "measure": "words_total",
+   "from": 3808,
+   "to": 3852,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "occupations",
+   "measure": "words_total",
+   "from": 5973,
+   "to": 6017,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "realwage",
+   "measure": "words_total",
+   "from": 4199,
+   "to": 4243,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "wages",
+   "measure": "words_total",
+   "from": 4687,
+   "to": 4731,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "sources",
+   "measure": "words_total",
+   "from": 25882,
+   "to": 25926,
+   "decision": "2026-12-05"
+  },
+  {
+   "page": "value-per-worker",
+   "measure": "words_total",
+   "from": 2953,
+   "to": 2997,
    "decision": "2026-12-05"
   }
  ]
