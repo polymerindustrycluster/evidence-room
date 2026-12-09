@@ -4,12 +4,20 @@ import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
+import {CONVERTED, OPENING, lacks, missingLine} from "./_mode.mjs";
+
+/* what a converted page must have for the column to be measured at all */
+const LAYOUT_NEEDS = [OPENING.hero, OPENING.h1, OPENING.stand, OPENING.chart];
 
 export const standalone = ["index", "key-figures", "corrections"];
-export function geometry() {
+/* cls: the converted-page class (tools/_mode.mjs). A converted page centres its column, so
+   each row also carries its own centre, the masthead's centre, and whether it is in the masthead. */
+export function geometry(cls) {
   const mast = document.querySelector(".mast .wrap");
   if (!mast) throw new Error("Missing masthead wrap");
   const edge = mast.getBoundingClientRect().left + parseFloat(getComputedStyle(mast).paddingLeft);
+  const mb = mast.getBoundingClientRect(), mid = mb.left + mb.width / 2;
+  const converted = !!cls && document.body.classList.contains(cls);
   const selectors = [".mast .wrap > :first-child", ".mast .pv-status", "main .wrap > *", "main.wrap > *",
     ".hero .wrap > *", "footer .wrap > *", ".closer .wrap", ".chainwrap > svg", ".mapgrid svg[role=img]", ".chart svg[role=img]", ".pv-plant > *", ".pv-table > summary", ".hero-viz > *",
     ".wrap .fig-title", ".wrap .fig-sub", ".wrap .legend", ".wrap .chart", ".wrap .src"];
@@ -22,7 +30,9 @@ export function geometry() {
     const inset = panel ? 18 : 0;
     const measure = panel ? Math.min(678,panel.getBoundingClientRect().width - 2*inset) : 678;
     rows.push({block:e.localName + (e.id ? "#" + e.id : "") + [...e.classList].map(c => "."+c).join(""),
-      left:r.left, width:r.width, edge:edge+inset, measure, chart:e.matches(".chart:not(.narrow), .chart:not(.narrow) svg, .chainwrap, .chainwrap > svg"), narrow:e.matches(".chart.narrow"),
+      left:r.left, width:r.width, edge:edge+inset, measure, centre:r.left + r.width / 2, mid, converted,
+      inMast:!!e.closest(".mast"),
+      panned:(() => { const c = e.matches("svg") && e.parentElement?.closest(".chart"); return !!c && c.scrollWidth > c.clientWidth + 1; })(), chart:e.matches(".chart:not(.narrow), .chart:not(.narrow) svg, .chainwrap, .chainwrap > svg"), narrow:e.matches(".chart.narrow"),
       wideTable:e.matches(".wide-table:is(.board,.table-scroll,.tablewrap)"),
       text:e.matches("h1,h2,p.stand,p.lede,.pv-plant,.legend,.pv-table > summary")});
   }
@@ -134,8 +144,12 @@ export async function audit(root, names, widths, check, inspect) {
           faults+=result.faults.length;
           for (const fault of result.faults) console.log(slug,width,fault);
         }
+        if (width === widths[0]) for (const sel of await page.evaluate(lacks, [LAYOUT_NEEDS, CONVERTED])) {
+          console.log(missingLine(slug, sel));
+          faults++;
+        }
         if (width <= 760) continue;
-        const rows=await page.evaluate(geometry);
+        const rows=await page.evaluate(geometry, CONVERTED);
         const bad=rows.filter(row=>check(row,width));
         for (const r of bad) console.log(`${slug} ${width} ${r.block}: left ${r.left.toFixed(1)}, width ${r.width.toFixed(1)}, masthead ${r.edge.toFixed(1)}`);
         faults+=bad.length;

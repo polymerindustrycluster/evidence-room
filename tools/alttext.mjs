@@ -28,6 +28,7 @@
  * first run against a known-good site is the cheapest test it will ever get.
  */
 import {standalone, isMain} from "./_page-runner.mjs";
+import {CONVERTED, OPENING, lacks} from "./_mode.mjs";
 
 const WORDS = {one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
   nine: 9, ten: 10, eleven: 11, twelve: 12};
@@ -77,6 +78,8 @@ return {async check(n, p) {
   }, WORDS);
 
   const probs = [], warns = [];
+  /* a converted page whose charts are not in .chart would read "0 described" and pass */
+  for (const sel of await p.evaluate(lacks, [[OPENING.chart], CONVERTED])) probs.push(`converted page has no ${sel}`);
   for (const f of found) {
     if (f.kind === "missing") { probs.push(`${f.id}: ${f.detail}`); continue; }
     if (f.kind === "thin") { warns.push(`${f.id}: description is only a label ("${f.detail}")`); continue; }
