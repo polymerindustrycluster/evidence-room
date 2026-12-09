@@ -1,0 +1,130 @@
+{
+ "commit": "4f1f2133274c3fdd315152f46f2d088d873aca20",
+ "widths": [
+  "390x844",
+  "1440x900"
+ ],
+ "reads": "main and footer text with folds and the how-we-checked box open; SVG text, title and desc; page title; aria-label; alt",
+ "pages": {
+  "accountability": {
+   "numbers": 207,
+   "sha256": "ca5cfb190d8621ae65a5f9a74eebdf4cc9e19b65ee95af12423afc0adb964a49"
+  },
+  "atlas": {
+   "numbers": 143,
+   "sha256": "58f8e889a0f876f919aecfe7ed45f0447b490c6455ac9f384f0865653a7e0ae5"
+  },
+  "chain": {
+   "numbers": 117,
+   "sha256": "498c03c279f5e353ee218e0450f5620d9ae9467158d10533c87821c550cab2b8"
+  },
+  "churn": {
+   "numbers": 556,
+   "sha256": "5a48b28fe74c781fa7935486a5569446b03c66a1c68c8482fa7a8ef0ea36ee13"
+  },
+  "cluster-health": {
+   "numbers": 305,
+   "sha256": "41f74764b54c03fa46121c5bc931bc91e1ad1a4b64b1ac5a34fbc8fef44d568e"
+  },
+  "collaboration": {
+   "numbers": 121,
+   "sha256": "0db8493876cef732f5b0e57101ffe5792addc4a01296d281f107e371faa5bae6"
+  },
+  "corrections": {
+   "numbers": 580,
+   "sha256": "216c10d8a3575acbf29ee993e93ef24cf4e6c8ed5a59c2b2815d51b785917148"
+  },
+  "cost-scissors": {
+   "numbers": 304,
+   "sha256": "297243a92dbd27c196472343554e6f6ab71bc5523a30c636b89be2e43c3d1d82"
+  },
+  "defense-awards": {
+   "numbers": 75,
+   "sha256": "1e18193be93e0763a31fc3cdd7e43e8e72719476341efac6c7a801a2873978d1"
+  },
+  "federal-money": {
+   "numbers": 680,
+   "sha256": "7a8310feca9987492006c1fe3217a2be0ffa4c8478757851bf9c1e8b2f55780a"
+  },
+  "forty-billion": {
+   "numbers": 61,
+   "sha256": "7453f703f24602dca0dc5a370dd17baf26859ff788215e11154c20e14091d400"
+  },
+  "freight": {
+   "numbers": 70,
+   "sha256": "3f73586ceac882d528fb261c67d2241636acb562ad4863b4639f38d19782a76c"
+  },
+  "funding-map": {
+   "numbers": 131,
+   "sha256": "16db89cb819404eb59a086a0f86227ca33da4900205fb19d67881ea7fe74af07"
+  },
+  "index": {
+   "numbers": 102,
+   "sha256": "eca49ebc212f1c7575b04af853b8610e232c404a1c0b852fc3aef87bc37766cb"
+  },
+  "key-figures": {
+   "numbers": 60,
+   "sha256": "37746afc3b28c0bbc2724d254ddae31ae3e70158b640f4d18f162649be692ee6"
+  },
+  "laborshed": {
+   "numbers": 493,
+   "sha256": "45020ef8857c19f351e606d20fcdba32110ae86e0c2c40b97457acd4acd6653d"
+  },
+  "location-quotient": {
+   "numbers": 392,
+   "sha256": "e59c0406fc5b5407469619c4ef1d68d42ee1cd8d8f69547c1667ebb183e99e0f"
+  },
+  "occupations": {
+   "numbers": 459,
+   "sha256": "c732e4c5ee9b01a2bdcc04a7b4682bfabdeb240fcdbf785c0a00f0bf3cd00bc1"
+  },
+  "patents": {
+   "numbers": 186,
+   "sha256": "4a91d7a887ddb63dfb627094a6ab508c8f610e83ab60d4b12b51f5668cfffb68"
+  },
+  "peers": {
+   "numbers": 752,
+   "sha256": "8301c93b7dbc68769cad473c31a6a4e8e89ecb15999fb8736e3906228b6c96d8"
+  },
+  "programs": {
+   "numbers": 232,
+   "sha256": "9175b0a9ea4d62ea516d74df742f6a1982e14bc477daae000b9ef3cfdaca5b42"
+  },
+  "reach": {
+   "numbers": 75,
+   "sha256": "fe4f90b57841da1c315df27b90d5f2d9d2f21216f98b9dbd525d08ae428b13dc"
+  },
+  "realwage": {
+   "numbers": 436,
+   "sha256": "28016634e24669c2e254512b5a00be699e2ba8cf43d3a94409ed5c75dd0f8efa"
+  },
+  "revisions": {
+   "numbers": 926,
+   "sha256": "d02842a286e0e37f1f112e70c8deef1890040a08a9c62925775441edb1384011"
+  },
+  "scorecard": {
+   "numbers": 180,
+   "sha256": "a7c12641b6c448e6d688fa361be5ec7a4025e05d97770a535a16e97ecc9e2e18"
+  },
+  "sources": {
+   "numbers": 373,
+   "sha256": "5cb9525951b7fbe4cc4aed0130009bf1a7cfe1cdb7a946015584ca257f78ecf8"
+  },
+  "timeline": {
+   "numbers": 156,
+   "sha256": "3fa91df42a459267300694e09bc6dca879f4dcbc259862abf39b502752436588"
+  },
+  "unanswered": {
+   "numbers": 31,
+   "sha256": "53846ab7c4b3242db4112711f41438d514258889d614bf8a73770ae36ec174a8"
+  },
+  "value-per-worker": {
+   "numbers": 206,
+   "sha256": "122bd28f96802a81d0da6a5bfeb238bf549174edcb7ab993e3b45839d6943edb"
+  },
+  "wages": {
+   "numbers": 339,
+   "sha256": "3bd6072dca645df372a65961c30f56ae4e89f095404faf12fd929cc95cd8c097"
+  }
+ }
+}
