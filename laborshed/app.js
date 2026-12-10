@@ -1406,6 +1406,8 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
     note: "", differs: ""});
   const hero = document.querySelector(".hero");
   if (hero && fb) hero.after(fb);
+  // A paragraph, so the line sits on the centred column like every other block of a converted page.
+  fb.firstElementChild.innerHTML = `<p>${fb.firstElementChild.innerHTML}</p>`;
 }
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */

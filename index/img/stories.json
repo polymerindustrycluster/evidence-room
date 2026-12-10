@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "a1b225e0845f6f24379fdff180a1a438413beca8d0df30dfc6c6278cea3098e0",
+    "inputs": "f821586a8f676746ea62064af14919916198ac9a543e1bb4fae2d8137d622209",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "03149ac046c2733592751fcc0d04d4f60c8f8b929efeb08df9ee3feb52c7e373",
+    "inputs": "b5c806b3f91a734db2c8b26615f014d0feebb79498f116d77ed34df33ba78460",
     "alt": "Ranked bars of each county’s jobs held by its own residents. Four counties, including Summit, fall below half.",
     "figure": {
       "value": "87.8%",
