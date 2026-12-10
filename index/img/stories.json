@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "3c19bc789c9046114d0b396aefc56afdaf3eff22ed6d4ae22aa0f5c02dfbc789",
+    "inputs": "d8e5c2d7604aa0fd6cde058c3f9522582dfae3c55d8dcf4d383a4c9a91380a0c",
     "alt": "Federal chemical, plastics and rubber manufacturing obligations by fiscal year in 2025 dollars, with the EDA Tech Hub award drawn as a horizontal line across the bars and a dashed line at the $41.4 million average of the seven finished years, FY2019 to FY2025. Two years, 2019 and 2021, exceed the award. FY2019 reaches $59.9 million and FY2021 $55.7 million.",
     "figure": {
       "value": "$41.4M",
@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "3a2d62077fb7e208b346864a203ecbe37020d1759792fe3d9aa13c5d2c1e8d06",
+    "inputs": "cc71a7147a05c6b3c035ff5af5b79a0f589ed371f36c0b79d4dd07672ac17e02",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "−10.3%",
@@ -108,7 +108,7 @@
     }
   },
   "programs": {
-    "inputs": "a5551e6bcaeeb58b56a1db1813872c8cfea120b20e05e675f866b3e506753c7f",
+    "inputs": "f0e6d85f6b4f00b741e38bbec674e024bfcc96761d006694d47f9164ff885974",
     "alt": "Share of programs still conferring in 2023: polymer technician, the peer-trades control, and polymer degrees.",
     "figure": {
       "value": "27%",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "a37c57b3d3502cceb51734643276592e9592c71ad1eb2aa926138df4fac60c12",
+    "inputs": "ecaeada748391f58f081e7e34c6f9c3a13b4548d018b44dca1efdc736fa4b7a6",
     "alt": "Every institution record drawn as one tick, placed by the size of its lifetime polymer record. Most are small and recorded no polymer-coded award in 2023; three records, at Lowell, Big Rapids and Akron, are far larger than everything else.",
     "figure": {
       "value": "147",
@@ -189,7 +189,7 @@
     }
   },
   "revisions": {
-    "inputs": "ae71ed86419758d0ead48fc4435458005c5430a175b9e1f61f5c3f213f4a411f",
+    "inputs": "cc98e01367594d662b035fec231fe8c3635d6ccc90b594ee74eb11f216b166cb",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {
       "value": "95%",

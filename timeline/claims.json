@@ -113,8 +113,6 @@
    "guards": "The record holds at least 4 events in the 34 months before and 66 delivered in the 34 months after",
    "counts": [
     {"figure": "16.5", "noun": ["ratio", "times"]},
-    {"figure": "at least 4 events in the 34 months before that", "noun": "The public record holds"},
-    {"figure": "66 delivered in the 34 months since", "noun": "34 months before that"},
     {"figure": "At least 4 delivered events", "noun": "34 months before the designation"}, {"figure": "4 in the 34 months before", "noun": "a floor"},
     {"figure": "66 ÷ 4", "noun": "true jump"},
     {"figure": "at least 4", "noun": "events"}

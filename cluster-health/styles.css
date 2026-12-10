@@ -175,3 +175,5 @@
   .hero .figv .d{font-size:var(--fs-4)}
   .d-lab{min-height:0}
 }
+
+body.pv-v2 .pv-method .wrap > .pv-attrib{margin-inline:auto}

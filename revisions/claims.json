@@ -34,7 +34,7 @@
       "breaks_if": "Many months prove unrevised, or typical revisions grow well past a fraction of a percent.",
       "guards": "Three price series were revised often, by little",
       "counts": [
-        {"figure": "259 of their 273 monthly figures", "noun": "were later changed"}
+        {"figure": "259 of 273 months", "noun": ["were later changed", "moved"]}
       ]
     },
     {

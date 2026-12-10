@@ -540,7 +540,7 @@ document.getElementById("smsrc").innerHTML =
   `${D.meta.source}, for the months priced from ${mon(ALLM[0])} to
    ${mon(ALLM[ALLM.length - 1])}. ${N(P.length)} of ${N(totalPeriods)} published months
    carry a later value; the other ${totalPeriods - P.length} have only one version on
-   record, which is not evidence they never moved. Newest version on record: ${ASOFTXT}.`;
+   record, not evidence they never moved. Newest version on record: ${ASOFTXT}.`;
 
 document.getElementById("disttable").innerHTML = tableView("d",
   "Revision size distribution", ["Measure", "Value"],

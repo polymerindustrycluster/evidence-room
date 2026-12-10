@@ -23,3 +23,5 @@
 @media (max-width: 760px){
   .foot-links{grid-template-columns:1fr}
 }
+
+body.pv-v2 .pv-method .wrap > .pv-attrib{margin-inline:auto}

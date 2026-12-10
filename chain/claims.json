@@ -18,7 +18,7 @@
    "actual": "D['chain']['meta']['neo_total']",
    "falsified_if": "The vault extract is re-run and companies are added, reclassified, or an address is filled in. NOTE: this page uses PIC-12+2, not PIC-12. That fourteen-county set contains all twelve plus Columbiana and Tuscarawas and will not reconcile with cluster-health. [2026-10-04: this set was called NEO-14 here, the name of the vault's different fourteen-county set; renamed PIC-12+2.] [2026-09-11: was pinned at 785, which counted 64 Wayne County MICHIGAN rows joined on the county name, one Missouri headquarters and ten records with no address at all. The 75 are held out by name in meta.holdout, not deleted; see chain-holdout. The earlier note said the pin would 'fail loudly when the builder is re-keyed on state' — it did.]",
    "counts": [
-    {"figure": "710 company records", "noun": "with qualifying addresses"}
+    {"figure": "710 records", "noun": "company register"}
    ]
   },
   {
@@ -39,7 +39,7 @@
    "counts": [
     {"figure": "566", "noun": "classified role"},
     {"figure": "490", "noun": ["stage roles", "regional records"]},
-    {"figure": "76", "noun": "carry only distribution"}
+    {"figure": "76", "noun": ["carry only distribution", "with only supporting roles"]}
    ]
   },
   {
@@ -73,7 +73,7 @@
    "guards": "The register lists few feedstock firms, many converters",
    "counts": [
     {"figure": "235", "noun": "converters and fabricators"},
-    {"figure": "12 raw-material", "noun": "feedstock companies"},
+    {"figure": "12 feedstock", "noun": "companies"},
     {"figure": "20", "noun": "applications naming conversion"},
     {"figure": "26", "noun": "naming raw materials and feedstock"}
    ]

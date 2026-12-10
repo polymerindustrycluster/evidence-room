@@ -739,7 +739,11 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
    hero. The shared helper drops it under the mast, which made a county-reconciliation
    notice the first ink on the page: apparatus ahead of the question, and a sixth of the
    first screen on a phone. It belongs where the twelve counties are first argued about. */
-document.querySelector(".hero").after(PV.footprintBanner(FP));
+{ // one block child, so the centres gate sees a block rather than loose inline runs
+  const fp = PV.footprintBanner(FP), w = fp.querySelector(".wrap"), p = document.createElement("p");
+  p.style.margin = "0"; p.append(...w.childNodes); w.append(p);
+  document.querySelector(".hero").after(fp);
+}
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. The
    award register's basis warning joins the published Limitations as a classified meta
