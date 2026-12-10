@@ -34,6 +34,8 @@ const ROOMS = new Set(["index", "key-figures"]);
 function pageText() {
   document.querySelectorAll("details").forEach(d => { d.open = true; });
   document.querySelectorAll(".pv-made[hidden]").forEach(e => { e.hidden = false; });
+  /* a revision date is not a figure: its day changes with every revision */
+  document.querySelectorAll("main time, footer time").forEach(t => { t.textContent = ""; });
   const parts = [document.title];
   for (const root of document.querySelectorAll("main, footer")) parts.push(root.innerText);
   for (const e of document.querySelectorAll("main svg text, main svg title, main svg desc, footer svg text"))

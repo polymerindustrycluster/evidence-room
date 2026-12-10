@@ -1251,6 +1251,13 @@ const CASES = [
       ["14.3%", /not on the page at 4f1f213: .*14\.3%/, "a unit changed (14.3 points read as 14.3%)"]].map(([n, expect, defect]) =>
     ({gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect, defect,
       inject: s => s.replace("</main>", `<p>Planted: ${n}.</p></main>`)})),
+  /* a date inside <time> is the revision date, not a figure; a number beside it still counts */
+  {gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect: /cost-scissors\s+PASS/, exempt: true,
+   defect: "a day number inside a <time> element",
+   inject: s => s.replace("</main>", "<p>Revised <time>31 December 2031</time>.</p></main>")},
+  {gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect: /not on the page at 4f1f213: 77\.7(?!.*31)/, 
+   defect: "a number in body text beside a <time> date",
+   inject: s => s.replace("</main>", "<p>Revised <time>31 December 2031</time> and 77.7.</p></main>")},
 
 ];
 
