@@ -854,9 +854,8 @@ document.getElementById("laddermath").innerHTML =
         return p ? p.index.toFixed(0) : "—";
       })]), {label: "Index level by series"});
 }
-/* The source line sits in the table's container, so "This finding breaks if" lands after both. */
-document.getElementById("linestable").insertAdjacentHTML("beforeend",
-  `<p class="src">${D.meta.sources}, monthly, January 2015 to July 2026.</p>`);
+document.getElementById("linessrc").innerHTML =
+  `<p class="src">${D.meta.sources}, monthly, January 2015 to July 2026.</p>`;
 
 /* Every January, plus the three months the prose and the chart both name: the peak, the
    near-closure and now. A reader checking "+0.7 in May 2026" should not have to
