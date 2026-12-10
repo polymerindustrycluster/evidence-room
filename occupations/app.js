@@ -37,7 +37,10 @@
  */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, chart, face, figures, N, SEQ, CAT, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, chart, face, figures, N, CAT, INK} = PV;
+/* Colour tokens only (onestyle): ink for the group the page is about, the axis grey for the
+   rest, and a three-step ladder of tokens for the four ordinal education levels. */
+const GRAY = "#BDB7AC", MUTED = "#6A716D";
 const D = await PV.data("viz-data.json");
 const M = D.meta;
 const money = v => v == null ? "—" : "$" + Math.round(v).toLocaleString("en-US");
@@ -121,6 +124,8 @@ const paySoc = Object.fromEntries(payRows.map(r => [r.soc, r]));
  * those roundings run 0.2 points net downward. The share is computed here from the counts
  * and the table note prints both numbers with the reason they differ, so a reader who does
  * the arithmetic lands where the page does. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+                "September", "October", "November", "December"];
 const MIX = [...D.mix].sort((a, b) => b.emp_2024_k - a.emp_2024_k);
 const MIX_EMP_K = MIX.reduce((s, r) => s + r.emp_2024_k, 0);
 const topShare = MIX_EMP_K / D.mix_totals.industry_emp_2024_k * 100;
@@ -131,7 +136,6 @@ const eduSoc = Object.fromEntries(eduAll.map(r => [r.soc, r]));
 const eduRows = payRows.map(r => eduSoc[r.soc]).filter(Boolean);
 const nDeg = eduRows.filter(r => grp(r.soc) === "deg").length;   // the shaded band, both charts
 /* How far the "fourteen largest" and the "fourteen high-school-majority" sets diverge. */
-const MIX_NOT_HS = MIX.filter(r => !HS.has(r.soc)).length;
 const RB = D.pay_totals.ratio_by_metro;
 /* THE BAND SUMMARY IS A MEDIAN OF RATIOS, AND THE MIDDLE BAND HAD NONE. The data file
    carries degree_median_ratio and hs_median_ratio but no "in between" figure, so the one
@@ -160,93 +164,20 @@ const setters = MIX.find(m => m.soc === "51-4072");
 /* Card 1 carries the headline's other half. The hero used to open with a two-clause
    sentence that towered to six lines of display type; the "one job in nine" clause reads
    better as the number it is than as the back half of a headline. */
-/* DIRECTION OF MERIT, NOT ONLY DIRECTION OF MAGNITUDE. A naive reader could say which way
-   each of these numbers ran and not one of them whether a bigger one was good news for the
-   region. The sub-line is the page's first contact with every one of these measures, so it
-   is where the reading goes (writing.md, constructed units); card two also carries the
-   denominator flip, since 51% is cut from the OCCUPATION and 10.9% from the INDUSTRY. */
-/* Card 4 used to read "the jobs the region CLAIMS DISTINCTION IN" under a national share,
-   which is the page's whole scope problem in one sub-line: a regional referent hung on a
-   number cut from the country. The distinction claim belongs where the regional numbers
-   are, and this card now says what 4.2% is a share OF. */
+/* The one key figure. Under the 9 December template the page opens on the mix chart, with
+   this one number below it; the other two cards (one job in nine, half of US setters) now
+   live in the standfirst and the mix paragraph. */
 figures([
   ["key", pct(D.mix_totals.production_share_pct), "jobs in itemized production occupations", `Of ${N(D.mix_totals.industry_emp_2024_k * 1000)} US plastics and rubber manufacturing jobs`, {scope: "occ-fourteen-share"}],
-  ["", pct(setters.pct_of_industry), "of the industry’s jobs", `Molding-machine setters, one job in ${WORDS[Math.round(100 / setters.pct_of_industry)]}`, {scope: "occ-hero-figures"}],
-  ["", pct(setters.pct_of_occupation, 0), "of US molding-machine setters", "Work in plastics and rubber manufacturing"],
 ]);
 
-/* The byline's month is read from the data vintage rather than typed, so it cannot drift
-   from the figures it dates. The static copy in index.html is the no-script fallback and
-   says the same thing; claim occ-byline holds them to it. */
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
-                "September", "October", "November", "December"];
-{
-  const [fy, fm] = M.fetched.split("-");
-  document.getElementById("byline").innerHTML =
-    `By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic) &middot; Data BLS, O*NET and IPEDS,
-     retrieved ${MONTHS[+fm - 1]}&nbsp;${fy}`;
-}
-
-/* ------------------------------------------------- occupation selector + verdict */
-let SEL = null;                                  // selected SOC, or null = all
+/* The one-occupation picker is cut (9 December template), so nothing is ever dimmed. */
+const SEL = null;
 const dim = soc => SEL && soc !== SEL;
 /* On the mix chart, a selection outside the top fourteen dims nothing — the verdict
    sentence says the occupation is outside the list; ghosting all fourteen rows would
    read as a broken chart. */
 const dimMix = soc => SEL && mixSoc[SEL] && soc !== SEL;
-function verdict() {
-  const v = document.getElementById("overdict");
-  if (!SEL) {
-    /* THE TWO FOURTEENS, DISENTANGLED. The industry's fourteen LARGEST occupations and its
-       fourteen HIGH-SCHOOL-MAJORITY ones are different sets that happen to share a count,
-       and a reader who fuses them carries away "the industry is 59% high-school work",
-       which is false. The overlap is counted from the data, never typed. */
-    v.innerHTML = `<b>All ${D.pay_totals.occupations} occupations:</b> ${Cap(WORDS[MIX_NOT_HS] || String(MIX_NOT_HS))} of the industry’s
-      ${WORDS[MIX.length] || MIX.length} largest occupations fall outside the high-school-majority group.`;
-    return;
-  }
-  const p = paySoc[SEL], m = mixSoc[SEL], e = eduSoc[SEL];
-  const shareClause = m
-    ? `<b>${pct(m.pct_of_industry)}</b> of the industry’s jobs nationally`
-    : `outside the industry’s ${WORDS[MIX.length] || MIX.length} largest occupations`;
-  const area = AREAS.find(a => !p.metros[a].absent);
-  const payClause = area
-    ? `${M.metros[area].short} median <b>${money(p.metros[area].median)}</b> against
-       ${money(p.national && p.national.median)} nationally, ${gap(p.metros[area].median_vs_us)}`
-    : `wages withheld in all four metros (national median ${money(p.national && p.national.median)})`;
-  const g = grp(SEL);
-  const eduClause = !e ? "" : g === "deg"
-    ? "; most surveyed workers report a bachelor’s degree or more"
-    : g === "hs" ? "; most surveyed workers report high school or less"
-    : "; schooling reports split between high school and college";
-  /* Reader words, not the agency's initials: the acronym belongs in the methodology box
-     and the table note, where a reader who wants to re-run this can find it. */
-  const openClause = p.projection
-    ? `; the state projects ${N(p.projection.openings_annual)} openings a year in northeast Ohio through 2032`
-    : "";
-  v.innerHTML = `<b>${SHORT[SEL] || p.occupation}:</b> ${shareClause}; ${payClause}${eduClause}${openClause}.`;
-}
-{
-  const sel = document.getElementById("osel");
-  const all = document.createElement("option");
-  all.value = ""; all.textContent = `All ${D.pay_totals.occupations} occupations`;
-  sel.appendChild(all);
-  GROUPS.forEach(G => {
-    const og = document.createElement("optgroup");
-    og.label = `${G.label} · ${G.rows.length}`;
-    G.rows.forEach(r => {
-      const o = document.createElement("option");
-      o.value = r.soc; o.textContent = SHORT[r.soc] || r.occupation;
-      og.appendChild(o);
-    });
-    sel.appendChild(og);
-  });
-  sel.addEventListener("change", () => {
-    SEL = sel.value || null;
-    verdict(); drawMix(); drawPay(); drawEdu();
-  });
-}
-verdict();
 
 /* --------------------------------------------------------- 1. staffing mix */
 function drawMix() { MOBILE.matches ? drawMixMobile() : drawMixDesktop(); }
@@ -275,7 +206,7 @@ function drawMixDesktop() {
     const y = m.t + i * 30 + 6, bh = 18;
     const distinctive = r.pct_of_occupation >= 40;
     el("rect", {x: m.l, y, width: Math.max(2, xs(r.pct_of_industry) - m.l), height: bh,
-      fill: distinctive ? SEQ[5] : SEQ[3], rx: 3}, g);
+      fill: distinctive ? INK : GRAY, rx: 3}, g);
     txt(g, name(r), {x: m.l - 12, y: y + bh - 4, "text-anchor": "end", class: "pv-lab"});
     txt(g, pct(r.pct_of_industry), {x: xs(r.pct_of_industry) + 8, y: y + bh - 4, class: "pv-lab"});
     txt(g, `${Math.round(r.pct_of_occupation)}%`,
@@ -336,7 +267,7 @@ function drawMixMobile() {
     txt(g, `${Math.round(r.pct_of_occupation)}%`, {x: W - m.r, y: y + 12,
       "text-anchor": "end", class: distinctive ? "pv-lab" : "pv-labq"});
     el("rect", {x: m.l, y: y + 18, width: Math.max(2, xs(r.pct_of_industry) - m.l),
-      height: 14, fill: distinctive ? SEQ[5] : SEQ[3], rx: 3}, g);
+      height: 14, fill: distinctive ? INK : GRAY, rx: 3}, g);
     txt(g, pct(r.pct_of_industry), {x: xs(r.pct_of_industry) + 6, y: y + 30, class: "pv-lab"});
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, g),
       `<b>${r.bls_title}</b><br><span class="v">${pct(r.pct_of_industry)}</span> of the industry
@@ -359,7 +290,7 @@ function drawMixMobile() {
   /* "The fourteen LARGEST", never a bare "fourteen": the schooling section has its own
      fourteen and the two sets differ by four members. */
   document.getElementById("mixtitle").textContent =
-    `The ${WORDS[rows.length] || rows.length} largest occupations are ${Math.round(topShare)}% of the industry, and most of them are on the floor`;
+    `The ${WORDS[rows.length] || rows.length} largest occupations are ${Math.round(topShare)}% of the industry, and most of them are on the floor.`;
   document.getElementById("mixtable").innerHTML = withNote(tableView("mix",
     "The industry’s largest occupations, US, 2024",
     ["Occupation", "Share of the industry",
@@ -377,7 +308,7 @@ function drawMixMobile() {
      ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. The job counts give ${pct(topShare)}. Production occupations BLS itemizes account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
      together are ${pct(D.mix_totals.eng_sci_share_pct)}. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
   document.getElementById("mixsrc").innerHTML =
-    `<p class="src">National Employment Matrix, 2024 base.</p><details class="pv-more"><summary>More</summary><p>Bureau of Labor Statistics Employment Projections. The staffing shares are national, not regional: this is the shape of the
+    `<p class="src">Source: BLS National Employment Matrix, 2024 base, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p><details class="pv-more"><summary>National shares</summary><p>Bureau of Labor Statistics Employment Projections. The staffing shares are national, not regional: this is the shape of the
      industry across the country, not inside Ohio.</p></details>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
@@ -663,10 +594,10 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
 }
 
 /* -------------------------------------------------------- 3. what schooling */
-const BINS = [["hs_or_less", "High school or less", SEQ[0]],
-              ["some_college", "Some college or associate", SEQ[2]],
-              ["bachelors", "Bachelor’s degree", SEQ[4]],
-              ["graduate", "Graduate degree", SEQ[5]]];
+const BINS = [["hs_or_less", "High school or less", GRAY],
+              ["some_college", "Some college or associate", "#188295"],
+              ["bachelors", "Bachelor’s degree", INK],
+              ["graduate", "Graduate degree", "#073F49"]];
 /* THE FOUR COLUMNS ARE TWELVE LEVELS BINNED, AND THE TABLE WAS PRINTING THE TWELVE.
    "Most-reported level" read "Post-Secondary Certificate" and "Some College Courses",
    labels that appear nowhere among the four headings above them, and a reader gave up
@@ -827,7 +758,7 @@ function drawEduMobile() {
      high-school-or-less majority. None of it is regional. The licence for this database is
      in the page footer.`);
   document.getElementById("edusrc").innerHTML =
-    `<p class="src">O*NET 30.3.</p><details class="pv-more"><summary>More</summary><p>United States Department of Labor. One row is one occupation&rsquo;s
+    `<p class="src">Source: Labor Department occupation database O*NET (version 30.3).</p><details class="pv-more"><summary>How O*NET counts</summary><p>United States Department of Labor. One row is one occupation&rsquo;s
      distribution of reported required education, twelve federal levels binned to four.
      Neither that distribution nor the Job Zone is a hiring requirement, and none of it is
      regional. Job Zone rates overall preparation from 1 to 5. The federal release combines the lowest two Zones.</p></details>`;
@@ -869,7 +800,7 @@ function drawTrendAt(W, phone) {
       : `Degrees conferred a year, ${progYears[0]} to ${progYears[progYears.length - 1]}`});
   progYears.forEach((y, i) => {
     const cx = m.l + bandW * (i + 0.5);
-    [[polyByYear[y], SEQ[5], -colW - 1], [matByYear[y], SEQ[2], 1]].forEach(([v, col, dx]) => {
+    [[polyByYear[y], INK, -colW - 1], [matByYear[y], GRAY, 1]].forEach(([v, col, dx]) => {
       el("rect", {x: cx + dx, y: ys(v), width: colW, height: Math.max(1, m.t + h - ys(v)),
         fill: col}, svg);
     });
@@ -916,8 +847,8 @@ function drawTrendAt(W, phone) {
     el("rect", {x: m.l, y: y - 10, width: 11, height: 11, fill: col, rx: 2}, svg);
     txt(svg, label, {x: m.l + 16, y, class: "pv-lab"});
   };
-  key("Polymer programs", SEQ[5], m.t - (phone ? 54 : 30));
-  key("Materials programs", SEQ[2], m.t - (phone ? 36 : 12));
+  key("Polymer programs", INK, m.t - (phone ? 54 : 30));
+  key("Materials programs", GRAY, m.t - (phone ? 36 : 12));
   txt(svg, `${Math.round(earlyMean)} a year through ${EARLY[EARLY.length - 1]}, then ${LATE.map(y => polyByYear[y]).join(" and ")}`,
     phone ? {x: m.l, y: m.t - 12, class: "pv-labq"}
           : {x: m.l + w, y: m.t - 12, "text-anchor": "end", class: "pv-labq"});
@@ -941,7 +872,7 @@ function drawProgDesktop() {
   rows.forEach((r, i) => {
     const y = m.t + i * 30 + 6, bh = 18;
     el("rect", {x: m.l, y, width: Math.max(2, xs(r.window_avg) - m.l), height: bh,
-      fill: r.group === "polymer" ? SEQ[5] : SEQ[2], rx: 3}, svg);
+      fill: r.group === "polymer" ? INK : GRAY, rx: 3}, svg);
     txt(svg, `${instShort(r.institution)} · ${progName(r.program)} · ${r.award.toLowerCase()}`,
       {x: m.l - 12, y: y + bh - 4, "text-anchor": "end", class: "pv-lab"});
     txt(svg, r.window_avg.toFixed(1), {x: xs(r.window_avg) + 8, y: y + bh - 4, class: "pv-lab"});
@@ -965,11 +896,11 @@ function drawProgDesktop() {
   });
   /* The brackets now name the two groups and nothing else. The decline they used to carry
      in four lines of side text is the chart above, where a time claim belongs. */
-  bracket(0, nPoly - 1, SEQ[5]);
-  lines(["Polymer programs", `${nPoly} of ${rows.length} rows`], m.t + 22, SEQ[5]);
-  bracket(nPoly, rows.length - 1, SEQ[2]);
+  bracket(0, nPoly - 1, INK);
+  lines(["Polymer programs", `${nPoly} of ${rows.length} rows`], m.t + 22, INK);
+  bracket(nPoly, rows.length - 1, GRAY);
   lines(["Materials programs", `${rows.length - nPoly} rows`],
-    m.t + nPoly * 30 + 22, SEQ[3]);
+    m.t + nPoly * 30 + 22, MUTED);
 }
 
 function drawProgMobile() {
@@ -992,7 +923,7 @@ function drawProgMobile() {
     txt(svg, `${instShort(r.institution)} · ${progName(r.program)} · ${r.award.toLowerCase()}`,
       {x: m.l, y: y + 12, class: "pv-labq"});
     el("rect", {x: m.l, y: y + 18, width: Math.max(2, xs(r.window_avg) - m.l), height: 14,
-      fill: r.group === "polymer" ? SEQ[5] : SEQ[2], rx: 3}, svg);
+      fill: r.group === "polymer" ? INK : GRAY, rx: 3}, svg);
     txt(svg, r.window_avg.toFixed(1), {x: xs(r.window_avg) + 6, y: y + 30, class: "pv-lab"});
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
       `<b>${r.institution}</b><br>${r.program}, ${r.award}<br>${WIN[0]}–${WIN[WIN.length - 1]}
@@ -1033,9 +964,9 @@ function drawProgMobile() {
      ${EARLY[0]}&ndash;${EARLY[EARLY.length - 1]} is ${earlyMean.toFixed(2)} degrees a year
      and the rule on the chart is half of it, ${halfEarly.toFixed(2)}, which the label
      rounds to ${Math.round(halfEarly)}. A program recoded to a different federal
-     program code would leave these counts without leaving the region.`);
+     program code would leave these counts without leaving the region. The record shows polymer programs conferring between 118 and 179 degrees annually through 2020, then 54 in 2021, 62 in 2022 and 63 in 2023. Each later year fell below half the 142-a-year polymer average. A program recode could change the count. Youngstown State, in Mahoning County, confers one to four doctorates in most years under code 40.1001, against 20 to 34 materials degrees in the three-institution file. Its 2022 count is missing.`);
   document.getElementById("trendsrc").innerHTML =
-    `<p class="src">Integrated Postsecondary Education Data System completions.</p><details class="pv-more"><summary>More</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
+    `<p class="src">Integrated Postsecondary Education Data System completions.</p><details class="pv-more"><summary>Counts and gaps</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
      available when this page was built, so the fall rests on ${WORDS[LATE.length] || LATE.length}
      observed years. The 2020 and 2021 counts are the mirror&rsquo;s, filed a year late;
      2022, which the mirror never served, is read from the NCES completions files.</p></details>`;
@@ -1048,7 +979,7 @@ function drawProgMobile() {
      the years it mis-dated and 2022, which it never served, taken from NCES. Programs with no completions in
      the window are omitted, which is why the list has ${PT.institutions.length} names.`);
   document.getElementById("progsrc").innerHTML =
-    `<p class="src">Integrated Postsecondary Education Data System completions</p><details class="pv-more"><summary>More</summary><p>By six-digit program code, via the Urban Institute, corrected against NCES. These are conferrals, not unique
+    `<p class="src">Integrated Postsecondary Education Data System completions</p><details class="pv-more"><summary>Program codes</summary><p>By six-digit program code, via the Urban Institute, corrected against NCES. These are conferrals, not unique
      graduates, hires or people staying in the region.</p></details>`;
 }
 
