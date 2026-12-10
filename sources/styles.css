@@ -10,9 +10,13 @@
    .hero-row is a two-column grid, so three cards render as a 2+1 block. */
 .hero .hero-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 24px}
 
-/* The cold-open strip. Sits on the text rail, not the figure rail: it is the first thing
-   a reader meets and its left edge has to be the headline's left edge. */
-.hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
+/* The opening chart is drawn to the width its box has, at every width, so the shared
+   sideways-scroll fallback (min-width 980 or 900, plus its "scroll" caption) is off for it. */
+@media (max-width:1099px){
+  .hero .chart{overflow-x:visible;padding-bottom:0}
+  .hero .chart svg{min-width:0}
+  .hero .chart::after{content:none}
+}
 
 /* Figure chrome: every chart carries its own claim-title and how-to-read line, so the H2
    does section work instead of doubling as the chart title (chart-craft.md). */

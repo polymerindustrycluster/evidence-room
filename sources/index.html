@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pv-v2">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="mast">
@@ -25,25 +25,16 @@
 <section class="hero" id="sec-top" data-nav="Top">
   <div class="wrap">
     <p class="eyebrow" data-kicker>How would another region rebuild this?</p>
-    <h1>You can rebuild this for your own region. <em>The codes are the hard part</em>,
-      and they are all on this page.</h1>
-    <p class="stand"><b id="nrecipes">Five worked questions</b> run the whole way here, from
-      the endpoint, the web address the data comes from, to the reading, the number you
-      end up printing. They use the public sources behind these analyses.
-      The first one needs a browser, a spreadsheet and two file downloads: no key, no
-      registration, and nothing from this repository. What costs you time is not the data,
-      it is deciding which codes count as your industry, so that decision is worked
-      through rather than assumed. Also here: all fifty-five of the site&rsquo;s sources, what each one cannot
-      tell you, and the traps that give a confidently wrong answer rather than an
-      obviously wrong one.</p>
+    <h1>You can rebuild this for your region</h1>
+    <p class="stand"><span id="nrecipes">Five worked questions</span> run from the web address the data comes from to the number you print, using the public sources behind these analyses. The first needs a browser, a spreadsheet and two downloads, with no key. The hard part is choosing which industry codes count.</p>
     <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot;
       Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-05">5 December 2026</time>. <span data-pv-corr-sum>45 corrections since publication. Headline unchanged. See them in the <a href="../corrections/?page=sources">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-10">10 December 2026</time>. <span data-pv-corr-sum>45 corrections since publication. Headline wording last changed 10 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/sources/index.html">repository history</a>). See them in the <a href="../corrections/?page=sources">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>sources · PIC Evidence Room · 5 Dec 2026 · SOURCES.json</li><li>NAICS 325 and 326 · PIC-12 · 2025 annual avg · BLS QCEW</li></ul>
 <p><b>This finding breaks if:</b> Following this recipe no longer gives the 3.27 the bureau publishes for Summit County.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>How To Rebuild This</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-05">5 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/sources/">https://polymerindustrycluster.github.io/evidence-room/sources/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>How To Rebuild This</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-10">10 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/sources/">https://polymerindustrycluster.github.io/evidence-room/sources/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
     <!-- THE COLD OPEN. The page leads on the concentration recipe, so the first mark a
@@ -52,7 +43,7 @@
          measure. It carries its own reading and its own scale note in its labels because
          a reader meets it before the standfirst has explained anything. The recipe that
          produces it is the band directly below. Guarded by tools/coldopen.mjs. -->
-    <div class="hero-viz"><svg id="lqstrip" role="img" aria-labelledby="lqstrip-t"><title
+    <div class="chart"><svg id="lqstrip" role="img" aria-labelledby="lqstrip-t"><title
       id="lqstrip-t">County concentration readings for the six industry codes in the 2025 pay table, drawn on a
       logarithmic scale against 1.0, the point at which an industry fills the same share of
       local jobs as it does of the country&rsquo;s. Forty-five of the fifty-one published
@@ -61,9 +52,11 @@
       and never a total. The largest, Geauga County resin at 22.7 times, rests on
       fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed
       county-by-four-digit cells in these twelve counties.</title></svg></div>
-    <div class="hero-row" id="figs"></div>
+    <p class="src">Source: BLS QCEW, 2025 annual averages.</p>
   </div>
 </section>
+
+<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
 
 <!-- THE DATA ESTATE, IN ONE TABLE. Added 2026-09-01 because the question a visitor
      actually brings to this page, "what data is this built on?", was answered only by

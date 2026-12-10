@@ -52,7 +52,7 @@
       "assert": "(lambda s: s['pct_of_industry'] == 10.9 and tofixed(s['pct_of_occupation'], 0) == '51' and tofixed(100 / s['pct_of_industry'], 0) == '9')(one(m for m in D['mix'] if m['soc'] == '51-4072')) and D['mix_totals']['industry_emp_2024_k'] == 725.1 and D['mix_totals']['eng_sci_share_pct'] == 4.2",
       "actual": "(one(m for m in D['mix'] if m['soc'] == '51-4072')['pct_of_industry'], one(m for m in D['mix'] if m['soc'] == '51-4072')['pct_of_occupation'], D['mix_totals']['industry_emp_2024_k'], D['mix_totals']['eng_sci_share_pct'])",
       "falsified_if": "Any of the four hero figures changes in the next matrix release, or the setters' share stops rounding to one job in nine (the card computes the denominator from the share and prints the word for it, so a share of 11.9% would print 'one job in eight' without anyone editing the page). The engineer/scientist/technician share is the sum of detailed occupations with codes 17-2, 19-2, 19-4 and 17-3; a code added to or dropped from the matrix changes it.",
-      "scope": {"industry": "NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix"}
+      "scope": {"industry": "NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "occ-fourteen-share",
@@ -144,7 +144,7 @@
       "actual": "(D['pay_totals']['occupations'], D['mix_totals']['top_n'], pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']), {a: (v['degree_median_ratio'], v['hs_median_ratio']) for a, v in D['pay_totals']['ratio_by_metro'].items()})",
       "falsified_if": "The occupation set changes, or the top-fourteen share stops computing to 59.6% from the job counts (the verdict prints the share the table note derives, never the sum of the rounded bar shares), or any metro's degree ratio reaches its high-school ratio. The count of largest-but-not-high-school-majority occupations is printed as a word and read from the data, so it cannot go stale silently. Per the house pattern for interactive verdicts, this guards the DEFAULT sentence; per-occupation variants recompose from the same data fields and are unguarded by design.",
       "counts": [
-        {"figure": "All 26", "noun": "occupation"}
+        {"figure": "Four of the industry’s fourteen largest", "noun": "occupations"}
       ]
     },
     {
@@ -214,8 +214,7 @@
       "actual": "{y: (sum(p['by_year'].get(str(y), 0) for p in D['programs'] if p['group'] == 'polymer'), sum(p['by_year'].get(str(y), 0) for p in D['programs'] if p['group'] != 'polymer')) for y in range(2014, 2024)}",
       "falsified_if": "A revised or extended IPEDS pull moves any yearly polymer sum, the highest of the three later years reaches half the 2014-2020 average ('fallen below half its old pace' fails), the last two years stop rising off the 2021 low, the printed 142 stops being the rounded 2014-2020 average, or a materials-program year leaves the 2014-2020 range. The last clause is deliberate and records why the heading was weakened: 63 against the 124 of 2020 is a 49% fall, so the old heading 'fallen by more than half' did not follow from the annotation printed beside it. It is more than half below the 2014-2020 AVERAGE, which is the basis the heading, the figure title and the rule now share. The years moved on 2026-08-31: the federal mirror filed 2020 to 2022 a year late and never served one collection year at all, so what shipped as 54 in 2022 and 63 in 2023 was 54 in 2021 and 63 in 2023 with 62 missing between them. See _data/build/ipeds_mirror_fix.py. A CIP recoding that moved a program between codes would falsify the interpretation without falsifying the arithmetic; the lede says so.",
       "counts": [
-        {"figure": "an annual average of 142 in 2014–2020", "noun": "63 degrees in 2023"},
-        {"figure": "conferring between 118 and 179", "noun": "degree"}
+        {"figure": "an annual average of 142 in 2014–2020", "noun": "63 degrees in 2023"}
       ]
     },
     {
@@ -271,7 +270,7 @@
       "falsified_if": "Any of the three later years rises to or above half the 2014-2020 mean, at which point a column crosses the rule the figure title reads off; or the two numbers the page prints beside each other stop reconciling. That last is the guard that matters: a reader who halves the printed 142 must land on the printed 71, so the assert fails if the rounded average and the rounded rule ever differ by more than half a degree. The count of later years is pinned at three because it was two until 2026-08-31, when a year the federal mirror had skipped was recovered from NCES. Before an earlier pass the figure printed only 'between 118 and 179 a year' next to a rule at 71, and neither endpoint halves to it.",
       "counts": [
         {"figure": "71 a year", "noun": "half that average"},
-        {"figure": "142-a-year", "noun": "polymer average"}
+        {"figure": "annual average of 142", "noun": "2014–2020"}
       ]
     },
     {
@@ -306,7 +305,7 @@
       "actual": "(sorted(r['metros']['10420']['median_vs_us'] for r in D['pay'] if r['soc'] in D['education_totals']['ba_plus_majority'] and not r['metros']['10420']['absent']), D['pay_totals']['ratio_by_metro']['10420']['degree_median_ratio'], one(p for p in D['pay'] if p['soc'] == '17-2041')['metros']['10420']['median_vs_us'])",
       "falsified_if": "The band figure stops being the median of the six per-occupation ratios (the first clause recomputes it from the six and compares to the stored field, so the reconciling sentence cannot drift from the number it reconciles), chemical engineers stop reading as 13% under, or they stop being the second-widest of the six. This is the guard for an arithmetic gap a reader found by dividing the stat card's own two numbers: $105,660 over $121,860 is 13% under, against a 7% printed seven hundred pixels away, with nothing on the page connecting them. If a new vintage makes chemical engineers the widest or the third-widest, the sentence is wrong and this fails.",
       "counts": [
-        {"figure": "is 13%", "noun": "national figure"}
+        {"figure": "13%", "noun": "national figure"}
       ]
     },
     {
