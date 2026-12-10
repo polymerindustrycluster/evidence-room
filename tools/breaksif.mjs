@@ -43,6 +43,13 @@ if (!listed) {
   console.log("cannot inspect: dist/index.html missing, so the hub's story list is unknown (run tools/bundle.mjs)");
   process.exit(1);
 }
+/* A hub that lists fewer stories than story-order.json would skip the rest silently. */
+const ordered = Object.values(JSON.parse(readFileSync("index/story-order.json", "utf8"))).flatMap(Object.keys);
+const missing = ordered.filter(slug => !listed.includes(slug));
+if (missing.length) {
+  console.log(`FAIL  the hub has ${listed.length} story cards; story-order.json lists ${ordered.length}. Missing: ${missing.join(", ")}`);
+  process.exit(1);
+}
 const list = names.length ? names : listed;
 
 /* Where the line must be, evaluated in the page: directly under the first chart (coldopen's

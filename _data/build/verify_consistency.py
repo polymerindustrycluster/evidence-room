@@ -938,6 +938,11 @@ def check_hub(arts: list[str]) -> None:
         if len(leads) != 1 or re.findall(story_links, leads[0]) != ["peers"]:
             err("hub", "index lead", "expected exactly one lead linking to peers")
         entries = Counter(re.findall(story_links, markup))
+        if "<svg" not in leads[0] or "<title" not in leads[0]:
+            err("hub", "index lead", "the lead has no chart with a description")
+        seconds = re.findall(r'<section class="hub-seconds"[^>]*>(.*?)</section>', markup, re.S)
+        if len(seconds) != 1 or len(re.findall(r'<img class="hub-picture"', seconds[0])) != 3:
+            err("hub", "index seconds", "expected three second stories, each with a drawn picture")
         table = read(WEB, "key-figures", "index.html")
         rows = Counter(re.findall(r'<tr class="numbers-row" data-story="([^"]+)"', table))
         for name, got in (("index lead plus cards", entries), ("key-figure rows", rows)):

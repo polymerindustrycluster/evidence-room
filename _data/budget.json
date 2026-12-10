@@ -52,7 +52,7 @@
    "words_total": 2997
   },
   "key-figures": {
-   "words_shown": 878
+   "words_shown": 910
   },
   "freight": {
    "screens": 10,
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 574,
+   "words_total": 643,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -957,6 +957,20 @@
    "from": 2953,
    "to": 2997,
    "decision": "2026-12-05"
+  },
+  {
+   "page": "index",
+   "measure": "words_total",
+   "from": 574,
+   "to": 643,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "key-figures",
+   "measure": "words_shown",
+   "from": 878,
+   "to": 910,
+   "decision": "2026-12-09"
   }
  ]
 }
