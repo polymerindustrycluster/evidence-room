@@ -70,8 +70,8 @@
     }
   },
   "value-per-worker": {
-    "inputs": "2eebbb9f8796aa7c028545789972466b2651179f0e9c76289052cff4ca63db23",
-    "image": "6081a081944b9603ebed8bceee1312f672bbae3e2be67b99e942475f916c0dbd",
+    "inputs": "ed96766492375d977184d27e83ec8ddf3228deb04300f393ee1518839b1fc50f",
+    "image": "c986e7b0c835da8cb44cf4ee441ab61fedc7d2691b2af94cfc4212c50e5a5596",
     "alt": "Ohio trails the national benchmark for its industry mix in both 2017 and 2022.",
     "figure": {
       "value": "About 6%",
