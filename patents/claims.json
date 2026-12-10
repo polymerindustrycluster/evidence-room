@@ -1,211 +1,325 @@
 {
- "kicker": true,
- "quote": {
-  "text": "Ohio filed 342 polymer patent applications (CPC C08) in 2023, the last complete filing year, down a quarter from Ohio’s polymer filings of 455 in 2015 and in step with the fall in American polymer filings (USPTO, by inventor address).",
-  "claims": ["pat-hero-fall"]
- },
- "glossary": {
-  "terms": ["CPC"]
- },
- "plant": [
-  {"text": "When you check whether a polymer patent is from Ohio, check both addresses: Ohio’s polymer count is 8,854 applications all-time by inventor address, and its polymer count by applicant address is 3,948.", "claims": ["pat-two-bases"]},
-  {"text": "If you look to Ohio inventors for polymer technology, expect fewer new filings than in 2015: Ohio’s polymer filings were 342 in 2023, against 455.", "claims": ["pat-hero-fall"]}
- ],
- "hero": "pat-two-by-two",
- "_note": "Every complete-year figure re-runs against data/patents.json, which is the same file the charts render from. The degree echo re-runs against the talent page's own shipped data, so the two pages cannot drift apart silently.",
- "data": {
-  "p": "patents.json",
-  "grants": "patents-no-us-inventor.json",
-  "occ": "../../occupations/data/viz-data.json"
- },
- "claims": [
-  {
-   "id": "pat-hero-fall",
-   "text": "Ohio filed 342 polymer patent applications in 2023, the last complete filing year, down a quarter from Ohio’s polymer filings of 455 in 2015 and in step with the American field's fall (second hero card; bars chart; closer). 'Complete' is the fetch script's hand-set LAST_COMPLETE = 2023, a margin past the eighteen-month lag, not a computed rule: 2024's lag ran out on 30 June 2026, two months before the read, and it is still flagged as filling. The page states the cutoff as a hand-set margin (fig-sub, bars subtitle, table label 'still filling (after cutoff)'); until 2026-11-01 it implied the lag alone defined completeness.",
-   "source": "patents/data/patents.json rows, complete years; CPC C08; USPTO",
-   "assert": "(lambda C: C[0]['year'] == 2015 and C[-1]['year'] == 2023 and C[0]['ohio'] == 455 and C[-1]['ohio'] == 342 and 0.24 <= 1 - C[-1]['ohio'] / C[0]['ohio'] <= 0.26)([r for r in D['p']['rows'] if r['complete']]) and D['p']['meta']['last_complete_year'] == 2023 and [r['year'] for r in D['p']['rows'] if not r['complete']][0] == 2024",
-   "actual": "[(r['year'], r['ohio']) for r in D['p']['rows'] if r['complete']]",
-   "falsified_if": "A refetch moves either endpoint, which late-publishing applications genuinely can do for recent years: the USPTO record itself back-fills. The fetch stamps its read date for exactly this reason.",
-   "breaks_if": "Late-published applications raise Ohio’s 2023 count above 342, which the patent office record can do for recent years.",
-   "guards": "filed 342 polymer patent applications in 2023, down a quarter from 2015.",
-   "counts": [
-    {"figure": "filed 342 polymer patent applications in 2023", "noun": "home of Akron"},
-    {"figure": "down a quarter from 2015", "noun": "342 polymer patent applications"},
-    {"figure": "455", "noun": ["Ohio polymer patent applications", "Ohio’s polymer filings"]},
-    {"figure": "2015 through 2023", "noun": "cutoff set by hand"}
-   ],
-   "scope": {"industry": "CPC C08", "place": "Ohio", "period": "2023 filing year", "source": "USPTO"}
+  "kicker": true,
+  "quote": {
+    "text": "Ohio filed 342 polymer patent applications (CPC C08) in 2023, the last complete filing year, down a quarter from Ohio’s polymer filings of 455 in 2015 and in step with the fall in American polymer filings (USPTO, by inventor address).",
+    "claims": [
+      "pat-hero-fall"
+    ]
   },
-  {
-   "id": "pat-two-by-two",
-   "text": "The 2x2 that carries the page, indexed to 2015 = 100 at 2023, all on US inventor addresses: American polymer filings 78.2 against American all-class filings 98.4; Ohio polymer 75.2 against Ohio all-class 87.5. The polymer pair falls together far below the all-class pair (H1, standfirst, hero spark, the four-line chart and its end labels, the closer).",
-   "source": "patents/data/patents.json rows, complete years, indexed in the page from the same file; CPC C08; USPTO",
-   "assert": "(lambda B, L: abs(L['us_inv']/B['us_inv']*100 - 78.2) < 0.15 and abs(L['us_inv_all']/B['us_inv_all']*100 - 98.4) < 0.15 and abs(L['ohio']/B['ohio']*100 - 75.2) < 0.15 and abs(L['ohio_all']/B['ohio_all']*100 - 87.5) < 0.15 and L['ohio']/B['ohio'] < L['us_inv']/B['us_inv'] and 0.19 <= 1 - L['us_inv']/B['us_inv'] <= 0.24)([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
-   "actual": "[(k, round([r for r in D['p']['rows'] if r['complete']][-1][k] / [r for r in D['p']['rows'] if r['complete']][0][k] * 100, 1)) for k in ('ohio', 'ohio_all', 'us_inv', 'us_inv_all')]",
-   "falsified_if": "Any endpoint moves past a tenth of a point, or Ohio's polymer line stops sitting at or below the American one, or the American fall leaves the band that makes 'by a fifth' honest. This claim replaced pat-three-baselines the day the page shipped: the first version's national line carried no address filter, was worldwide filings at the USPTO, and read flat at 99 only because foreign-origin filings filled the hole. A replication reviewer reproduced the 99 and could not reproduce the label on it. The unfiltered number is now printed as a trap with its own claim below.",
-   "breaks_if": "Late-published applications lift 2023 until the fall is far short of a fifth, nationally or in Ohio.",
-   "guards": "American polymer patenting fell by a fifth. Ohio fell with it.",
-   "counts": [
-    {"figure": "fell by a fifth", "noun": "American polymer patenting"},
-    {"figure": "down 22 percent nationwide", "noun": "applications with an American inventor"},
-    {"figure": "fell 12.5 percent", "noun": "its patenting across all technologies"},
-    {"figure": "the nation’s fell 1.6", "noun": "fell 12.5 percent"},
-    {"figure": "78.2", "noun": "American polymer filings"},
-    {"figure": "98.4", "noun": ["all technologies", "nation’s", "all-technology"]},
-    {"figure": "75.2", "noun": "Ohio’s"},
-    {"figure": "87.5", "noun": "Ohio’s"},
-    {"figure": "fell 22 percent", "noun": "American polymer filings"}
-   ],
-   "scope": {"industry": "CPC C08", "place": "US", "period": "2015–2023", "source": "USPTO"}
+  "glossary": {
+    "terms": [
+      "CPC"
+    ]
   },
-  {
-   "id": "pat-ohio-polymer-worst-and-best",
-   "text": "Standfirst, the two-sided Ohio sentence, split so each baseline gets its own sentence and names its comparison first: measured inside Ohio, polymer is the worse half, falling 24.8 percent against 12.1 for everything else the state patents; measured against the nation, polymer is the better half, its filings falling 3 percentage points faster than America's polymer filings where the rest of its patenting fell 11 points faster than the rest of America's.",
-   "source": "patents/data/patents.json rows, complete years; non-polymer is each row's all-class count less its polymer count, the same subtraction on both geographies",
-   "assert": "(lambda B, L: (lambda op, onp, up, unp: abs(op + 24.8) < 0.1 and abs(onp + 12.1) < 0.1 and abs((op - up) + 3.0) < 0.15 and abs((onp - unp) + 10.8) < 0.15 and op < onp and (op - up) > (onp - unp) and (L['ohio'] / L['us_inv']) > (L['ohio_all'] - L['ohio']) / (L['us_inv_all'] - L['us_inv']))(pct(L['ohio'], B['ohio']) - 100, pct(L['ohio_all'] - L['ohio'], B['ohio_all'] - B['ohio']) - 100, pct(L['us_inv'], B['us_inv']) - 100, pct(L['us_inv_all'] - L['us_inv'], B['us_inv_all'] - B['us_inv']) - 100))([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
-   "actual": "(lambda B, L: {'ohio_polymer_pct': pct(L['ohio'], B['ohio']) - 100, 'ohio_nonpolymer_pct': pct(L['ohio_all'] - L['ohio'], B['ohio_all'] - B['ohio']) - 100, 'us_polymer_pct': pct(L['us_inv'], B['us_inv']) - 100, 'us_nonpolymer_pct': pct(L['us_inv_all'] - L['us_inv'], B['us_inv_all'] - B['us_inv']) - 100, 'ohio_share_of_us_polymer': (B['ohio'] / B['us_inv'], L['ohio'] / L['us_inv'])})([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
-   "falsified_if": "Either Ohio fall moves off its printed figure, either gap against the nation moves by more than 0.15 of a point, Ohio's polymer fall stops being the steeper of the two inside Ohio, or polymer stops being the segment Ohio held best against the country. This claim exists because the sentence it guards said the opposite until 2026-08-31: 'that milder slide runs through polymer and everything else alike', on a page whose own file has Ohio's non-polymer filings down 12.1 percent and its polymer filings down 24.8. The two halves are guarded together on purpose, because either one alone is the misleading half: the fall is worse in polymer, and the fall is less Ohio's fault in polymer than anywhere else in Ohio.",
-   "counts": [
-    {"figure": "falling 24.8 percent against 12.1", "noun": "polymer is the worse half"},
-    {"figure": "fell 3 percentage points faster", "noun": "Ohio’s polymer filings"},
-    {"figure": "fell 11 points faster", "noun": "the rest of its patenting"}
-   ]
-  },
-  {
-   "id": "pat-share-held",
-   "text": "Ohio's share of AMERICAN polymer filings held near one in ten across the window, 10.1 percent in 2015 to 9.7 in 2023 (third hero card). The share of the WORLDWIDE count fell from 4.1 to 3.1, and that fall is the foreign-filing trap, not an Ohio story (the trap note under the four-line chart).",
-   "source": "patents/data/patents.json rows; CPC C08; USPTO",
-   "assert": "(lambda B, L: abs(B['ohio']/B['us_inv']*100 - 10.1) < 0.1 and abs(L['ohio']/L['us_inv']*100 - 9.7) < 0.1 and abs(B['ohio']/B['world']*100 - 4.1) < 0.1 and abs(L['ohio']/L['world']*100 - 3.1) < 0.1 and abs(L['world']/B['world']*100 - 99.0) < 0.15)([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
-   "actual": "[(r['year'], round(r['ohio']/r['us_inv']*100, 1), round(r['ohio']/r['world']*100, 1)) for r in D['p']['rows'] if r['complete']]",
-   "falsified_if": "Either share moves past a tenth of a point. The two shares are printed together deliberately: the same numerator over two denominators tells opposite stories, which is the basis lesson of this whole site on one card.",
-   "counts": [
-    {"figure": "about a tenth", "noun": "Ohio kept"},
-    {"figure": "ends at 99", "noun": "series"}
-   ],
-   "scope": {"industry": "CPC C08", "place": "Ohio", "period": "2015–2023", "source": "USPTO"}
-  },
-  {
-   "id": "pat-lag-flagged",
-   "text": "Every filing year after 2023 is flagged incomplete and drawn hollow, and the lede names the current counts: 2025 holds 266 and 2026 holds 20 as of the fetch date. Neither is a finding about Ohio (the bars chart, its subtitle, its on-chart annotation, the lede).",
-   "source": "patents/data/patents.json rows and meta.lag",
-   "assert": "(lambda R: all((r['year'] <= 2023) == r['complete'] for r in R) and [r for r in R if r['year'] == 2025][0]['ohio'] == 266 and [r for r in R if r['year'] == 2026][0]['ohio'] == 20)(D['p']['rows'])",
-   "actual": "[(r['year'], r['ohio'], r['complete']) for r in D['p']['rows'] if not r['complete']]",
-   "falsified_if": "The lag catches up and an incomplete year's count converges on a complete level, at which point LAST_COMPLETE in the fetch should advance and this page's hollow bars shrink by one, or a refetch moves the two named counts, which it will: these two numbers are snapshots of a moving record and say so in the prose.",
-   "counts": [
-    {"figure": "stood at 266", "noun": "count for 2025"},
-    {"figure": "2026 at 20", "noun": "count for"}
-   ]
-  },
-  {
-   "id": "pat-cities-no-claim",
-   "text": "The metro-city section makes no ranking claim and says why: across complete years Akron's count ranges from 46 to 87 and Youngstown's touches zero (the section lede and the city table).",
-   "source": "patents/data/patents.json rows, complete years, city fields",
-   "assert": "(lambda C: min(r['akron'] for r in C) == 46 and max(r['akron'] for r in C) == 87 and min(r['youngstown'] for r in C) == 0)([r for r in D['p']['rows'] if r['complete']])",
-   "actual": "[(r['year'], r['akron'], r['youngstown']) for r in D['p']['rows'] if r['complete']]",
-   "falsified_if": "A refetch moves the stated range. The deeper commitment this claim pins: if a future edit adds a city-level trend claim, the smallness documented here is the evidence a reviewer should raise against it.",
-   "counts": [
-    {"figure": "46 to 87", "noun": "Akron’s count"}
-   ]
-  },
-  {
-   "id": "pat-two-bases",
-   "text": "Counted by inventor address Ohio has 8,854 polymer applications all-time; counted by applicant address, 3,948. The page counts inventors and prints both (the address band, the methodology box).",
-   "source": "patents/data/patents.json bases",
-   "assert": "D['p']['bases']['by_inventor'] == 8854 and D['p']['bases']['by_applicant'] == 3948",
-   "actual": "D['p']['bases']",
-   "falsified_if": "Either total moves on a refetch; both are cumulative and only grow, so a DECREASE would indicate a query change rather than new data and should stop the build for inspection, not be re-blessed.",
-   "counts": [
-    {"figure": "8,854", "noun": "polymer count"},
-    {"figure": "3,948", "noun": "polymer count"}
-   ]
-  },
-  {
-   "id": "pat-degree-echo",
-   "text": "The pipeline note restates the talent page's finding from that page's own shipped data and states the two declines separately, as independent facts rather than an input/output pair: Akron and Case Western's polymer-program degrees fell from an average of 142 a year through 2020 to 63 in 2023, down 56 percent, while Ohio's polymer filings went from 455 in 2015 to 342 in 2023, down 25 percent (the note in the city band).",
-   "source": "occupations/data/viz-data.json programs, group polymer, re-run here so the two pages cannot drift apart, against patents/data/patents.json rows for the filing side of the same sentence",
-   "assert": "(lambda tot, E, C, inst: (lambda avg: tot('2023') == 63 and 140 <= avg <= 144 and 0.54 <= 1 - tot('2023') / avg <= 0.58 and C[0]['year'] == 2015 and C[-1]['year'] == 2023 and 0.24 <= 1 - C[-1]['ohio'] / C[0]['ohio'] <= 0.26)(sum(E) / len(E)))(lambda y: sum(p['by_year'].get(y, 0) for p in D['occ']['programs'] if p['group'] == 'polymer'), series(D['occ']['programs'], 'polymer', 2014, 2020), [r for r in D['p']['rows'] if r['complete']], set(p['institution'] for p in D['occ']['programs'] if p['group'] == 'polymer')) and set(p['institution'] for p in D['occ']['programs'] if p['group'] == 'polymer') == {'Case Western Reserve University', 'University of Akron'}",
-   "actual": "({y: sum(p['by_year'].get(str(y), 0) for p in D['occ']['programs'] if p['group'] == 'polymer') for y in range(2014, 2024)}, [(r['year'], r['ohio']) for r in D['p']['rows'] if r['complete']], sorted(set(p['institution'] for p in D['occ']['programs'] if p['group'] == 'polymer')))",
-   "falsified_if": "The talent page's data is refetched and the degree counts move, in which case this page's note is stale and fails here rather than waiting for a reader to put the two pages side by side, which is how this site's worst error was found. It also fails if a third institution's polymer program appears in the source data, since the note now names exactly Akron and Case Western. The baseline span moved from 2014-2021 to 2014-2020 on 2026-08-31: the federal mirror behind the completions series filed three years late and skipped one, so the last year of the old pace was 2020 and not 2021. The average, 142, did not move. See _data/build/ipeds_mirror_fix.py. Corrected 2026-09-28: the prior guard required the two declines to differ by at least 25 points, a check meant to keep them from being collapsed into one verb ('roughly halved'); it is dropped now that the page states both declines as separate, uncorrelated facts rather than an input/output claim, and a verified difference in magnitude is no longer load-bearing for the sentence's accuracy.",
-   "counts": [
-    {"figure": "63", "noun": "degrees"},
-    {"figure": "142", "noun": "average"},
-    {"figure": "56 percent", "noun": "degrees"},
-    {"figure": "25 percent", "noun": "Ohio’s polymer filings"}
-   ]
-  },
-  {
-   "id": "pat-grant-threshold",
-   "text": "More than half of US polymer patent grants now list no US inventor.",
-   "source": "patents/data/patents-no-us-inventor.json; C08; US; 2025 grant year; PatentsView Q4 2025",
-   "assert": "(lambda r: 2 * r['all_abroad'] > r['grants'])(one(r for r in D['grants']['rows'] if r['year'] == 2025 and r['cohort'] == 'C08'))",
-   "falsified_if": "A recount puts the confirmed share at half or less for 2025.",
-   "counts": [
+  "plant": [
     {
-     "figure": "More than half of",
-     "noun": "US polymer patent grants"
+      "text": "When you check whether a polymer patent is from Ohio, check both addresses: Ohio’s polymer count is 8,854 applications all-time by inventor address, and its polymer count by applicant address is 3,948.",
+      "claims": [
+        "pat-two-bases"
+      ]
+    },
+    {
+      "text": "If you look to Ohio inventors for polymer technology, expect fewer new filings than in 2015: Ohio’s polymer filings were 342 in 2023, against 455.",
+      "claims": [
+        "pat-hero-fall"
+      ]
     }
-   ],
-   "guards": "More than half of US polymer patent grants now list no US inventor.",
-   "breaks_if": "A recount puts the confirmed share at half or less for 2025."
+  ],
+  "hero": "pat-two-by-two",
+  "_note": "Every complete-year figure re-runs against data/patents.json, which is the same file the charts render from. The degree echo re-runs against the talent page's own shipped data, so the two pages cannot drift apart silently.",
+  "data": {
+    "p": "patents.json",
+    "grants": "patents-no-us-inventor.json",
+    "occ": "../../occupations/data/viz-data.json"
   },
-  {
-   "id": "pat-grant-years",
-   "text": "In 2025, every listed inventor address was outside the US on 4,348 of 6,492 polymer grants, or 66.97 percent. Another 2,118 grants had a US inventor address. On 26 grants, no inventor had a known US address and at least one inventor’s country was missing. If all 26 counted, the share would be 67.38 percent.",
-   "source": "patents/data/patents-no-us-inventor.json; C08; US; 2015–2025 grant years; PatentsView Q4 2025",
-   "assert": "[(r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) for r in D['grants']['rows']] == [(2015, 6869, 2812, 3958, 99, '57.62', '59.06'), (2016, 7247, 2961, 4195, 91, '57.89', '59.14'), (2017, 7513, 3047, 4392, 74, '58.46', '59.44'), (2018, 7207, 2837, 4302, 68, '59.69', '60.64'), (2019, 7939, 3088, 4810, 41, '60.59', '61.10'), (2020, 8216, 3160, 5006, 50, '60.93', '61.54'), (2021, 7390, 2929, 4426, 35, '59.89', '60.37'), (2022, 6734, 2447, 4254, 33, '63.17', '63.66'), (2023, 6798, 2686, 4087, 25, '60.12', '60.49'), (2024, 6992, 2539, 4423, 30, '63.26', '63.69'), (2025, 6492, 2118, 4348, 26, '66.97', '67.38')] and all(r['cohort'] == 'C08' and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'] for r in D['grants']['rows']) and [(r['file'], r['sha256'], r['fetched']) for r in D['grants']['receipts']] == [('g_patent.tsv.zip', '66fa35c7a035ae72ca8af6fa38594510239f8b52aae06418170dbcdad6fcc9a4', '2026-11-23'), ('g_cpc_current.tsv.zip', '3e117660a3446c5f9efd4fb7e8bcc39200660a9dd057ea9afa3925dbf6ee851b', '2026-11-23'), ('g_location_disambiguated.tsv.zip', '526023908343f28491ebe6ea9d0568dfae219418f9c128d8a0c4f49e0ce9d6d9', '2026-11-23'), ('g_inventor_disambiguated.tsv.zip', 'f1148d8c57e2c7d28062b4f572d9a9060eb537c4c62f54d69c63a047b7944385', '2026-12-05'), ('PatentsView-granted-data-dictionary-2024.pdf', 'e4c59d7a366eff724b792e17ced1451cd73b1d58f26e0624cc20bada9f0d537d', '2026-11-23')] and D['grants']['meta']['fetched'] == '2026-12-05' and D['grants']['meta']['source'] == 'PatentsView, Q4 2025 grant release through 31 December 2025'",
-   "falsified_if": "Any grant-year count, share or source receipt differs.",
-   "counts": [
+  "claims": [
     {
-     "figure": "4,348 of 6,492",
-     "noun": "polymer grants"
+      "id": "pat-hero-fall",
+      "text": "Ohio filed 342 polymer patent applications in 2023, the last complete filing year, down a quarter from Ohio’s polymer filings of 455 in 2015 and in step with the American field's fall (second hero card; bars chart; closer). 'Complete' is the fetch script's hand-set LAST_COMPLETE = 2023, a margin past the eighteen-month lag, not a computed rule: 2024's lag ran out on 30 June 2026, two months before the read, and it is still flagged as filling. The page states the cutoff as a hand-set margin (fig-sub, bars subtitle, table label 'still filling (after cutoff)'); until 2026-11-01 it implied the lag alone defined completeness.",
+      "source": "patents/data/patents.json rows, complete years; CPC C08; USPTO",
+      "assert": "(lambda C: C[0]['year'] == 2015 and C[-1]['year'] == 2023 and C[0]['ohio'] == 455 and C[-1]['ohio'] == 342 and 0.24 <= 1 - C[-1]['ohio'] / C[0]['ohio'] <= 0.26)([r for r in D['p']['rows'] if r['complete']]) and D['p']['meta']['last_complete_year'] == 2023 and [r['year'] for r in D['p']['rows'] if not r['complete']][0] == 2024",
+      "actual": "[(r['year'], r['ohio']) for r in D['p']['rows'] if r['complete']]",
+      "falsified_if": "A refetch moves either endpoint, which late-publishing applications genuinely can do for recent years: the USPTO record itself back-fills. The fetch stamps its read date for exactly this reason.",
+      "breaks_if": "Late-published applications raise Ohio’s 2023 count above 342, which the patent office record can do for recent years.",
+      "guards": "Ohio filed 342 polymer patent applications in 2023, the last complete filing year, down a quarter from 455 in 2015.",
+      "counts": [
+        {
+          "figure": "filed 342 polymer patent applications",
+          "noun": "in 2023"
+        },
+        {
+          "figure": "455",
+          "noun": [
+            "Ohio polymer patent applications",
+            "Ohio’s polymer filings",
+            "patent applications",
+            "down a quarter"
+          ]
+        },
+        {
+          "figure": "2015 through 2023",
+          "noun": "cutoff set by hand"
+        }
+      ],
+      "scope": {
+        "industry": "CPC C08",
+        "place": "Ohio",
+        "period": "2023 filing year",
+        "source": "USPTO"
+      }
     },
     {
-     "figure": "66.97 percent",
-     "noun": "polymer grants"
+      "id": "pat-two-by-two",
+      "text": "The 2x2 that carries the page, indexed to 2015 = 100 at 2023, all on US inventor addresses: American polymer filings 78.2 against American all-class filings 98.4; Ohio polymer 75.2 against Ohio all-class 87.5. The polymer pair falls together far below the all-class pair (H1, standfirst, hero spark, the four-line chart and its end labels, the closer).",
+      "source": "patents/data/patents.json rows, complete years, indexed in the page from the same file; CPC C08; USPTO",
+      "assert": "(lambda B, L: abs(L['us_inv']/B['us_inv']*100 - 78.2) < 0.15 and abs(L['us_inv_all']/B['us_inv_all']*100 - 98.4) < 0.15 and abs(L['ohio']/B['ohio']*100 - 75.2) < 0.15 and abs(L['ohio_all']/B['ohio_all']*100 - 87.5) < 0.15 and L['ohio']/B['ohio'] < L['us_inv']/B['us_inv'] and 0.19 <= 1 - L['us_inv']/B['us_inv'] <= 0.24)([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
+      "actual": "[(k, round([r for r in D['p']['rows'] if r['complete']][-1][k] / [r for r in D['p']['rows'] if r['complete']][0][k] * 100, 1)) for k in ('ohio', 'ohio_all', 'us_inv', 'us_inv_all')]",
+      "falsified_if": "Any endpoint moves past a tenth of a point, or Ohio's polymer line stops sitting at or below the American one, or the American fall leaves the band that makes 'by a fifth' honest. This claim replaced pat-three-baselines the day the page shipped: the first version's national line carried no address filter, was worldwide filings at the USPTO, and read flat at 99 only because foreign-origin filings filled the hole. A replication reviewer reproduced the 99 and could not reproduce the label on it. The unfiltered number is now printed as a trap with its own claim below.",
+      "breaks_if": "Late-published applications lift 2023 until the fall is far short of a fifth, nationally or in Ohio.",
+      "guards": "Ohio’s polymer patent filings fell with the nation’s",
+      "counts": [
+        {
+          "figure": "fell 22 percent nationwide",
+          "noun": "American inventor"
+        },
+        {
+          "figure": "fell 12.5 percent",
+          "noun": "its patenting across all technologies"
+        },
+        {
+          "figure": "the nation’s fell 1.6",
+          "noun": "fell 12.5 percent"
+        },
+        {
+          "figure": "78.2",
+          "noun": "American polymer filings"
+        },
+        {
+          "figure": "98.4",
+          "noun": [
+            "all technologies",
+            "nation’s",
+            "all-technology"
+          ]
+        },
+        {
+          "figure": "75.2",
+          "noun": "Ohio’s"
+        },
+        {
+          "figure": "87.5",
+          "noun": "Ohio’s"
+        },
+        {
+          "figure": "fell 22 percent",
+          "noun": [
+            "American polymer filings",
+            "American inventor"
+          ]
+        }
+      ],
+      "scope": {
+        "industry": "CPC C08",
+        "place": "US",
+        "period": "2015–2023",
+        "source": "USPTO"
+      }
     },
     {
-     "figure": "Another 2,118",
-     "noun": "grants"
+      "id": "pat-ohio-polymer-worst-and-best",
+      "text": "Standfirst, the two-sided Ohio sentence, split so each baseline gets its own sentence and names its comparison first: measured inside Ohio, polymer is the worse half, falling 24.8 percent against 12.1 for everything else the state patents; measured against the nation, polymer is the better half, its filings falling 3 percentage points faster than America's polymer filings where the rest of its patenting fell 11 points faster than the rest of America's.",
+      "source": "patents/data/patents.json rows, complete years; non-polymer is each row's all-class count less its polymer count, the same subtraction on both geographies",
+      "assert": "(lambda B, L: (lambda op, onp, up, unp: abs(op + 24.8) < 0.1 and abs(onp + 12.1) < 0.1 and abs((op - up) + 3.0) < 0.15 and abs((onp - unp) + 10.8) < 0.15 and op < onp and (op - up) > (onp - unp) and (L['ohio'] / L['us_inv']) > (L['ohio_all'] - L['ohio']) / (L['us_inv_all'] - L['us_inv']))(pct(L['ohio'], B['ohio']) - 100, pct(L['ohio_all'] - L['ohio'], B['ohio_all'] - B['ohio']) - 100, pct(L['us_inv'], B['us_inv']) - 100, pct(L['us_inv_all'] - L['us_inv'], B['us_inv_all'] - B['us_inv']) - 100))([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
+      "actual": "(lambda B, L: {'ohio_polymer_pct': pct(L['ohio'], B['ohio']) - 100, 'ohio_nonpolymer_pct': pct(L['ohio_all'] - L['ohio'], B['ohio_all'] - B['ohio']) - 100, 'us_polymer_pct': pct(L['us_inv'], B['us_inv']) - 100, 'us_nonpolymer_pct': pct(L['us_inv_all'] - L['us_inv'], B['us_inv_all'] - B['us_inv']) - 100, 'ohio_share_of_us_polymer': (B['ohio'] / B['us_inv'], L['ohio'] / L['us_inv'])})([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
+      "falsified_if": "Either Ohio fall moves off its printed figure, either gap against the nation moves by more than 0.15 of a point, Ohio's polymer fall stops being the steeper of the two inside Ohio, or polymer stops being the segment Ohio held best against the country. This claim exists because the sentence it guards said the opposite until 2026-08-31: 'that milder slide runs through polymer and everything else alike', on a page whose own file has Ohio's non-polymer filings down 12.1 percent and its polymer filings down 24.8. The two halves are guarded together on purpose, because either one alone is the misleading half: the fall is worse in polymer, and the fall is less Ohio's fault in polymer than anywhere else in Ohio.",
+      "counts": [
+        {
+          "figure": "falling 24.8 percent against 12.1",
+          "noun": "polymer is the worse half"
+        },
+        {
+          "figure": "fell 3 percentage points faster",
+          "noun": "Ohio’s polymer filings"
+        },
+        {
+          "figure": "fell 11 points faster",
+          "noun": "the rest of its patenting"
+        }
+      ]
     },
     {
-     "figure": "On 26",
-     "noun": "grants"
+      "id": "pat-share-held",
+      "text": "Ohio's share of AMERICAN polymer filings held near one in ten across the window, 10.1 percent in 2015 to 9.7 in 2023 (third hero card). The share of the WORLDWIDE count fell from 4.1 to 3.1, and that fall is the foreign-filing trap, not an Ohio story (the trap note under the four-line chart).",
+      "source": "patents/data/patents.json rows; CPC C08; USPTO",
+      "assert": "(lambda B, L: abs(B['ohio']/B['us_inv']*100 - 10.1) < 0.1 and abs(L['ohio']/L['us_inv']*100 - 9.7) < 0.1 and abs(B['ohio']/B['world']*100 - 4.1) < 0.1 and abs(L['ohio']/L['world']*100 - 3.1) < 0.1 and abs(L['world']/B['world']*100 - 99.0) < 0.15)([r for r in D['p']['rows'] if r['complete']][0], [r for r in D['p']['rows'] if r['complete']][-1])",
+      "actual": "[(r['year'], round(r['ohio']/r['us_inv']*100, 1), round(r['ohio']/r['world']*100, 1)) for r in D['p']['rows'] if r['complete']]",
+      "falsified_if": "Either share moves past a tenth of a point. The two shares are printed together deliberately: the same numerator over two denominators tells opposite stories, which is the basis lesson of this whole site on one card.",
+      "counts": [
+        {
+          "figure": "about a tenth",
+          "noun": "Ohio kept"
+        },
+        {
+          "figure": "ends at 99",
+          "noun": "series"
+        }
+      ],
+      "scope": {
+        "industry": "CPC C08",
+        "place": "Ohio",
+        "period": "2015–2023",
+        "source": "USPTO"
+      }
     },
     {
-     "figure": "all 26 counted",
-     "noun": "share"
+      "id": "pat-lag-flagged",
+      "text": "Every filing year after 2023 is flagged incomplete and drawn hollow, and the lede names the current counts: 2025 holds 266 and 2026 holds 20 as of the fetch date. Neither is a finding about Ohio (the bars chart, its subtitle, its on-chart annotation, the lede).",
+      "source": "patents/data/patents.json rows and meta.lag",
+      "assert": "(lambda R: all((r['year'] <= 2023) == r['complete'] for r in R) and [r for r in R if r['year'] == 2025][0]['ohio'] == 266 and [r for r in R if r['year'] == 2026][0]['ohio'] == 20)(D['p']['rows'])",
+      "actual": "[(r['year'], r['ohio'], r['complete']) for r in D['p']['rows'] if not r['complete']]",
+      "falsified_if": "The lag catches up and an incomplete year's count converges on a complete level, at which point LAST_COMPLETE in the fetch should advance and this page's hollow bars shrink by one, or a refetch moves the two named counts, which it will: these two numbers are snapshots of a moving record and say so in the prose.",
+      "counts": [
+        {
+          "figure": "stood at 266",
+          "noun": "count for 2025"
+        },
+        {
+          "figure": "2026 at 20",
+          "noun": "count for"
+        }
+      ]
     },
     {
-     "figure": "67.38 percent",
-     "noun": "share"
+      "id": "pat-cities-no-claim",
+      "text": "The metro-city section makes no ranking claim and says why: across complete years Akron's count ranges from 46 to 87 and Youngstown's touches zero (the section lede and the city table).",
+      "source": "patents/data/patents.json rows, complete years, city fields",
+      "assert": "(lambda C: min(r['akron'] for r in C) == 46 and max(r['akron'] for r in C) == 87 and min(r['youngstown'] for r in C) == 0)([r for r in D['p']['rows'] if r['complete']])",
+      "actual": "[(r['year'], r['akron'], r['youngstown']) for r in D['p']['rows'] if r['complete']]",
+      "falsified_if": "A refetch moves the stated range. The deeper commitment this claim pins: if a future edit adds a city-level trend claim, the smallness documented here is the evidence a reviewer should raise against it.",
+      "counts": [
+        {
+          "figure": "46 to 87",
+          "noun": "Akron’s count"
+        }
+      ]
+    },
+    {
+      "id": "pat-two-bases",
+      "text": "Counted by inventor address Ohio has 8,854 polymer applications all-time; counted by applicant address, 3,948. The page counts inventors and prints both (the address band, the methodology box).",
+      "source": "patents/data/patents.json bases",
+      "assert": "D['p']['bases']['by_inventor'] == 8854 and D['p']['bases']['by_applicant'] == 3948",
+      "actual": "D['p']['bases']",
+      "falsified_if": "Either total moves on a refetch; both are cumulative and only grow, so a DECREASE would indicate a query change rather than new data and should stop the build for inspection, not be re-blessed.",
+      "counts": [
+        {
+          "figure": "8,854",
+          "noun": "polymer count"
+        },
+        {
+          "figure": "3,948",
+          "noun": "polymer count"
+        }
+      ]
+    },
+    {
+      "id": "pat-degree-echo",
+      "text": "The pipeline note restates the talent page's finding from that page's own shipped data and states the two declines separately, as independent facts rather than an input/output pair: Akron and Case Western's polymer-program degrees fell from an average of 142 a year through 2020 to 63 in 2023, down 56 percent, while Ohio's polymer filings went from 455 in 2015 to 342 in 2023, down 25 percent (the note in the city band).",
+      "source": "occupations/data/viz-data.json programs, group polymer, re-run here so the two pages cannot drift apart, against patents/data/patents.json rows for the filing side of the same sentence",
+      "assert": "(lambda tot, E, C, inst: (lambda avg: tot('2023') == 63 and 140 <= avg <= 144 and 0.54 <= 1 - tot('2023') / avg <= 0.58 and C[0]['year'] == 2015 and C[-1]['year'] == 2023 and 0.24 <= 1 - C[-1]['ohio'] / C[0]['ohio'] <= 0.26)(sum(E) / len(E)))(lambda y: sum(p['by_year'].get(y, 0) for p in D['occ']['programs'] if p['group'] == 'polymer'), series(D['occ']['programs'], 'polymer', 2014, 2020), [r for r in D['p']['rows'] if r['complete']], set(p['institution'] for p in D['occ']['programs'] if p['group'] == 'polymer')) and set(p['institution'] for p in D['occ']['programs'] if p['group'] == 'polymer') == {'Case Western Reserve University', 'University of Akron'}",
+      "actual": "({y: sum(p['by_year'].get(str(y), 0) for p in D['occ']['programs'] if p['group'] == 'polymer') for y in range(2014, 2024)}, [(r['year'], r['ohio']) for r in D['p']['rows'] if r['complete']], sorted(set(p['institution'] for p in D['occ']['programs'] if p['group'] == 'polymer')))",
+      "falsified_if": "The talent page's data is refetched and the degree counts move, in which case this page's note is stale and fails here rather than waiting for a reader to put the two pages side by side, which is how this site's worst error was found. It also fails if a third institution's polymer program appears in the source data, since the note now names exactly Akron and Case Western. The baseline span moved from 2014-2021 to 2014-2020 on 2026-08-31: the federal mirror behind the completions series filed three years late and skipped one, so the last year of the old pace was 2020 and not 2021. The average, 142, did not move. See _data/build/ipeds_mirror_fix.py. Corrected 2026-09-28: the prior guard required the two declines to differ by at least 25 points, a check meant to keep them from being collapsed into one verb ('roughly halved'); it is dropped now that the page states both declines as separate, uncorrelated facts rather than an input/output claim, and a verified difference in magnitude is no longer load-bearing for the sentence's accuracy.",
+      "counts": [
+        {
+          "figure": "63",
+          "noun": "degrees"
+        },
+        {
+          "figure": "142",
+          "noun": "average"
+        },
+        {
+          "figure": "56 percent",
+          "noun": "degrees"
+        },
+        {
+          "figure": "25 percent",
+          "noun": "Ohio’s polymer filings"
+        }
+      ]
+    },
+    {
+      "id": "pat-grant-threshold",
+      "text": "More than half of US polymer patent grants now list no US inventor.",
+      "source": "patents/data/patents-no-us-inventor.json; C08; US; 2025 grant year; PatentsView Q4 2025",
+      "assert": "(lambda r: 2 * r['all_abroad'] > r['grants'])(one(r for r in D['grants']['rows'] if r['year'] == 2025 and r['cohort'] == 'C08'))",
+      "falsified_if": "A recount puts the confirmed share at half or less for 2025.",
+      "counts": [
+        {
+          "figure": "More than half of",
+          "noun": "US polymer patent grants"
+        }
+      ],
+      "guards": "More than half of US polymer patent grants now list no US inventor.",
+      "breaks_if": "A recount puts the confirmed share at half or less for 2025."
+    },
+    {
+      "id": "pat-grant-years",
+      "text": "In 2025, every listed inventor address was outside the US on 4,348 of 6,492 polymer grants, or 66.97 percent. Another 2,118 grants had a US inventor address. On 26 grants, no inventor had a known US address and at least one inventor’s country was missing. If all 26 counted, the share would be 67.38 percent.",
+      "source": "patents/data/patents-no-us-inventor.json; C08; US; 2015–2025 grant years; PatentsView Q4 2025",
+      "assert": "[(r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) for r in D['grants']['rows']] == [(2015, 6869, 2812, 3958, 99, '57.62', '59.06'), (2016, 7247, 2961, 4195, 91, '57.89', '59.14'), (2017, 7513, 3047, 4392, 74, '58.46', '59.44'), (2018, 7207, 2837, 4302, 68, '59.69', '60.64'), (2019, 7939, 3088, 4810, 41, '60.59', '61.10'), (2020, 8216, 3160, 5006, 50, '60.93', '61.54'), (2021, 7390, 2929, 4426, 35, '59.89', '60.37'), (2022, 6734, 2447, 4254, 33, '63.17', '63.66'), (2023, 6798, 2686, 4087, 25, '60.12', '60.49'), (2024, 6992, 2539, 4423, 30, '63.26', '63.69'), (2025, 6492, 2118, 4348, 26, '66.97', '67.38')] and all(r['cohort'] == 'C08' and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'] for r in D['grants']['rows']) and [(r['file'], r['sha256'], r['fetched']) for r in D['grants']['receipts']] == [('g_patent.tsv.zip', '66fa35c7a035ae72ca8af6fa38594510239f8b52aae06418170dbcdad6fcc9a4', '2026-11-23'), ('g_cpc_current.tsv.zip', '3e117660a3446c5f9efd4fb7e8bcc39200660a9dd057ea9afa3925dbf6ee851b', '2026-11-23'), ('g_location_disambiguated.tsv.zip', '526023908343f28491ebe6ea9d0568dfae219418f9c128d8a0c4f49e0ce9d6d9', '2026-11-23'), ('g_inventor_disambiguated.tsv.zip', 'f1148d8c57e2c7d28062b4f572d9a9060eb537c4c62f54d69c63a047b7944385', '2026-12-05'), ('PatentsView-granted-data-dictionary-2024.pdf', 'e4c59d7a366eff724b792e17ced1451cd73b1d58f26e0624cc20bada9f0d537d', '2026-11-23')] and D['grants']['meta']['fetched'] == '2026-12-05' and D['grants']['meta']['source'] == 'PatentsView, Q4 2025 grant release through 31 December 2025'",
+      "falsified_if": "Any grant-year count, share or source receipt differs.",
+      "counts": [
+        {
+          "figure": "4,348 of 6,492",
+          "noun": "polymer grants"
+        },
+        {
+          "figure": "66.97 percent",
+          "noun": "polymer grants"
+        },
+        {
+          "figure": "Another 2,118",
+          "noun": "grants"
+        },
+        {
+          "figure": "On 26",
+          "noun": "grants"
+        },
+        {
+          "figure": "all 26 counted",
+          "noun": "share"
+        },
+        {
+          "figure": "67.38 percent",
+          "noun": "share"
+        }
+      ]
+    },
+    {
+      "id": "pat-grant-all",
+      "text": "The confirmed share was 56.76 percent across all US grants in the 2025 grant year.",
+      "source": "patents/data/patents-no-us-inventor.json; All grant types; US; 2025 grant year; PatentsView Q4 2025",
+      "assert": "(lambda r: (r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) == (2025, 377953, 162207, 214514, 1232, '56.76', '57.08') and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'])(one(r for r in D['grants']['baselines'] if r['cohort'] == 'all')) and [r['cohort'] for r in D['grants']['baselines']] == ['all', 'utility-outside-C08']",
+      "falsified_if": "The baseline grant count, address partition or share differs.",
+      "counts": [
+        {
+          "figure": "56.76 percent across",
+          "noun": "all US grants"
+        }
+      ]
+    },
+    {
+      "id": "pat-grant-utility-outside-C08",
+      "text": "The confirmed share was 55.23 percent among US utility grants outside C08 in the 2025 grant year.",
+      "source": "patents/data/patents-no-us-inventor.json; Utility grants outside C08; US; 2025 grant year; PatentsView Q4 2025",
+      "assert": "(lambda r: (r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) == (2025, 318549, 141581, 175947, 1021, '55.23', '55.55') and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'])(one(r for r in D['grants']['baselines'] if r['cohort'] == 'utility-outside-C08')) and [r['cohort'] for r in D['grants']['baselines']] == ['all', 'utility-outside-C08']",
+      "falsified_if": "The baseline grant count, address partition or share differs.",
+      "counts": [
+        {
+          "figure": "55.23 percent among",
+          "noun": "US utility grants"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "pat-grant-all",
-   "text": "The confirmed share was 56.76 percent across all US grants in the 2025 grant year.",
-   "source": "patents/data/patents-no-us-inventor.json; All grant types; US; 2025 grant year; PatentsView Q4 2025",
-   "assert": "(lambda r: (r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) == (2025, 377953, 162207, 214514, 1232, '56.76', '57.08') and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'])(one(r for r in D['grants']['baselines'] if r['cohort'] == 'all')) and [r['cohort'] for r in D['grants']['baselines']] == ['all', 'utility-outside-C08']",
-   "falsified_if": "The baseline grant count, address partition or share differs.",
-   "counts": [
-    {
-     "figure": "56.76 percent across",
-     "noun": "all US grants"
-    }
-   ]
-  },
-  {
-   "id": "pat-grant-utility-outside-C08",
-   "text": "The confirmed share was 55.23 percent among US utility grants outside C08 in the 2025 grant year.",
-   "source": "patents/data/patents-no-us-inventor.json; Utility grants outside C08; US; 2025 grant year; PatentsView Q4 2025",
-   "assert": "(lambda r: (r['year'], r['grants'], r['with_us'], r['all_abroad'], r['unresolved'], tofixed(pct(r['all_abroad'], r['grants']), 2), tofixed(pct(r['all_abroad'] + r['unresolved'], r['grants']), 2)) == (2025, 318549, 141581, 175947, 1021, '55.23', '55.55') and r['missing_links'] == 0 and r['grants'] == r['with_us'] + r['all_abroad'] + r['unresolved'])(one(r for r in D['grants']['baselines'] if r['cohort'] == 'utility-outside-C08')) and [r['cohort'] for r in D['grants']['baselines']] == ['all', 'utility-outside-C08']",
-   "falsified_if": "The baseline grant count, address partition or share differs.",
-   "counts": [
-    {
-     "figure": "55.23 percent among",
-     "noun": "US utility grants"
-    }
-   ]
-  }
- ]
+  ]
 }

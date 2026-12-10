@@ -29,7 +29,7 @@
       "text": "The zone ships $16.4 billion of plastics and rubber and receives $10.6 billion. The survey counts commodity Group 24.",
       "falsified_if": "A revision changes either rounded total or the ranges overlap.",
       "assert": "D['meta']['year']==2022 and D['meta']['commodity']['sctg']=='24' and D['meta']['zone']['faf']=='392' and [tofixed(D['survey'][side]['value_millions']/1000,1) for side in ['from_zone','to_zone']]==['16.4','10.6'] and D['survey']['from_zone']['value_range_90_millions'][0]>D['survey']['to_zone']['value_range_90_millions'][1] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions']",
-      "guards": "The zone ships $16.4 billion of plastics and rubber and receives $10.6 billion.",
+      "guards": "More plastics and rubber value leaves than arrives",
       "breaks_if": "Revised survey ranges overlap, the gap falls within its largest possible margin, or either model count reverses the dollar gap. Too few random groups could make a survey range too narrow. Different shipper coverage at each end could also erase the gap."
     },
     {

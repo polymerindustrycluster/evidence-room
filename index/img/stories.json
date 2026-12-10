@@ -54,7 +54,7 @@
     }
   },
   "forty-billion": {
-    "inputs": "4f71c4a14be558493560769e99ada50db39fd50e08fe3195cbc3c2fbf3c41722",
+    "inputs": "9c940526a77cfc5922f471c5b4d1d78f4b53777adb734f1a3373150fb55c63a3",
     "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Undated · Claimed GDP · $40+B. 2017 · GDP, products · $6.03B. 2012 · Manufacturing value added · $10.29B. Products, resins, synthetic rubber and custom compounding. 2016 · Manufacturing value added · $11.911B. Products, broader resins and synthetics. 2020 · Separate revenue estimate · $42.3B",
     "figure": {
       "value": "$6.03B",
@@ -63,7 +63,7 @@
     }
   },
   "value-per-worker": {
-    "inputs": "c94eb110c5f25b38eb3df3ba20d8c38a74d352b06747443f1d9639852f0c6c93",
+    "inputs": "75e6908f354bb06666785e4487cd7f85a7b8483b264763071e89389948cca2fc",
     "alt": "Ohio trails the national benchmark for its industry mix in both 2017 and 2022.",
     "figure": {
       "value": "About 6%",
@@ -72,8 +72,8 @@
     }
   },
   "patents": {
-    "inputs": "b9e0792ec2b35f54bea9152583d4aa6fd6e77e8dc50aceec823ddd8d4c602260",
-    "alt": "Four indexed lines, 2015 equals 100 through 2023: American patenting in all technology classes ends at 98 and Ohio’s at 88, while American polymer filings end at 78 and Ohio’s at 75. The two polymer lines fall together, far below the two all-technology lines.",
+    "inputs": "c3683c63405b98e8f213bb99f6fa01770c5c45c87aeedcb999bdba0cd8a31b1e",
+    "alt": "Line chart of patent applications indexed to 2015, on a vertical scale cropped to the lines and not starting at zero, with a dashed rule at the 2015 level of 100. American all-technology filings end 2023 at 98.4 and Ohio’s at 87.5; American polymer filings end at 78.2 and Ohio’s at 75.2, the two polymer lines falling together far below the other pair.",
     "figure": {
       "value": "22%",
       "label": "fall in American polymer filings since 2015",
@@ -126,7 +126,7 @@
     }
   },
   "defense-awards": {
-    "inputs": "b738029b257d5347de7da41ceeb3bd17af1eb447832796e95a73193ee60a823f",
+    "inputs": "cc4b91db861988c47bc427b9b35e5803df7ce0085cc68bfd61e6c62257a13068",
     "alt": "Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
@@ -153,7 +153,7 @@
     }
   },
   "freight": {
-    "inputs": "3941834b240e308755338c1f3c85765342b41708478ba9c97bba24c3e777bbb8",
+    "inputs": "fc0db4e27c7787550abff9cf3ee480f1dedd914fecbf4cb6057f433ad98dee7e",
     "alt": "The entire range for plastics and rubber shipped from the zone lies above the range for shipments to it.",
     "figure": {
       "value": "$16.4 billion",
@@ -171,7 +171,7 @@
     }
   },
   "reach": {
-    "inputs": "5299ef1012a2bcf3bf720225d46ff25bf7a63c94558ed6cd6d2e738fbc9ee5d0",
+    "inputs": "7f05858fd1276a5767525d38ac33e04413b32ff3289cbeacb5c080d9c1f59862",
     "alt": "All 1,448 works drawn as one bar split three ways: 985 with a corresponding author here, 237 with one elsewhere, 226 naming no corresponding author.",
     "figure": {
       "value": "81%",
@@ -180,7 +180,7 @@
     }
   },
   "collaboration": {
-    "inputs": "5cf55ca10abbf04e974c8cb439994756151f06b2ffaa3bd495d0c4d4c555b0ed",
+    "inputs": "ae51d5a359d04753f96343a451ca583a702beb2cf0f9afffe4b91acc8b60fea0",
     "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
     "figure": {
       "value": "8 of 208",

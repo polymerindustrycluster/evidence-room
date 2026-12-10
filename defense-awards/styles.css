@@ -1,7 +1,6 @@
-.hero-viz svg, .band svg { display: block; width: 100%; }
-.hero .wrap > .hero-viz svg { height: 156px; }
+.chart svg { display: block; width: 100%; }
+#lead { height: 156px; }
 svg text { fill: var(--text); font: 13px Lato, sans-serif; }
-.hero-viz svg text { fill: white; }
 .hero-row { grid-template-columns: minmax(0,1fr); }
 #annual { height: 116px; }
 #states { height: 624px; }
@@ -13,3 +12,8 @@ svg text { fill: var(--text); font: 13px Lato, sans-serif; }
 .foot-more{font-size:var(--fs-3);font-weight:700;color:var(--teal)}
 .foot-note{font-size:var(--fs-4);color:var(--muted)}
 .foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
+@media (max-width:760px){
+  .chart{overflow-x:visible;padding-bottom:0}
+  .chart svg{min-width:0}
+  .chart::after{content:none}
+}

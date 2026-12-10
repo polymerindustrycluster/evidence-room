@@ -40,7 +40,7 @@
         }
       }
       PV.el("rect", {x: 1, y: y + 6, width: (width - 2) * row.value / 45,
-        height: 9, fill: row === f.revenue ? "#ffffff" : "#70d5dd"}, marks);
+        height: 9, fill: row === f.revenue || row === f.claim ? "#5f6663" : "#0c6473"}, marks);
       y += 41;
     });
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);

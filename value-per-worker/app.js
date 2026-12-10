@@ -26,7 +26,7 @@ plot(document.getElementById("rates"), 166, (g, w) => {
     for (const [j, [label, value]] of [["Ohio", rate.ohio], ["US at Ohio’s mix", rate.us_at_ohio_mix]].entries()) {
       const top = y + j * 27 + 17;
       PV.txt(g, label + " · " + dollars(value), {x: 2, y: top});
-      PV.el("rect", {x: 2, y: top + 4, width: (w - 4) * value / 125, height: 5, fill: j ? "#ffffff" : "#70d5dd"}, g);
+      PV.el("rect", {x: 2, y: top + 4, width: (w - 4) * value / 125, height: 5, fill: j ? "#5f6663" : teal}, g);
     }
   });
 });
@@ -49,7 +49,7 @@ for (const [year, row] of years) {
   plot(svg, 250, (g, w) => {
     const left = 90, right = w - 127;
     const x = n => left + (n + 25) / 50 * (right - left);
-    PV.el("line", {x1: x(0), x2: x(0), y1: 15, y2: 248, stroke: "#929b99"}, g);
+    PV.el("line", {x1: x(0), x2: x(0), y1: 15, y2: 248, stroke: "#bdb7ac"}, g);
     PV.txt(g, "0%", {x: x(0), y: 12, "text-anchor": "middle"});
     ranking.included.forEach((r, i) => {
       const y = 31 + i * 23;
@@ -68,11 +68,13 @@ for (const [year, row] of years) {
       PV.txt(line, range, {x: w-1, y, "text-anchor": "end"});
     });
   });
-  const share = row.industries["326199"].ohio_hours_share_pct;
-  const item = document.createElement("p");
-  item.innerHTML = year + " · about <b>" + Math.round(share) + "%</b><span><i style='width:" + share + "%'></i></span>";
-  hours.append(item);
 }
+plot(hours, years.length * 44 + 4, (g, w) => years.forEach(([year, row], i) => {
+  const share = row.industries["326199"].ohio_hours_share_pct, y = 16 + i * 44;
+  PV.txt(g, year + " · about " + Math.round(share) + "%", {x: 1, y, "font-weight": "bold"});
+  PV.el("rect", {x: 1, y: y + 8, width: (w - 2) * share / 100, height: 9, fill: teal}, g);
+}));
+hours.querySelector("title").textContent += ". " + years.map(([y, r]) => y + " about " + Math.round(r.industries["326199"].ohio_hours_share_pct) + "%").join(". ");
 const comparisons = years.map(([year, row]) => {
   const rates = Object.entries(row.ohio).map(([depth, measures]) => {
     const rate = measures.HOURS, emp = measures.EMP;
