@@ -207,7 +207,7 @@ const plated = (svg, s, a, fs = 7.4) => {
                  : a["text-anchor"] === "middle" ? a.x - s.length * fs / 2 - 3
                  : a.x - 3),
               y: a.y - 12, width: s.length * fs + 6, height: 15,
-              fill: "var(--paper)", opacity: .93, rx: 2}, svg);
+              fill: "var(--bg)", opacity: .93, rx: 2}, svg);
   return txt(svg, s, Object.assign({"data-pv-plated": "1"}, a));
 };
 
@@ -846,7 +846,7 @@ document.getElementById("laddermath").innerHTML =
   const jans = dates.filter(d => d.endsWith("-01-01"));
   document.getElementById("linestable").innerHTML = tableView("ln",
     "Index level by series, January of each year (January 2019 = 100), including " +
-    "chemicals and allied products, the comparator subtracted on the next chart",
+    "chemicals and allied products, the comparator subtracted on the gap chart",
     ["Series", "Stage", ...jans.map(d => d.slice(0, 4))],
     tabled.map(s => [both(s), STAGE[s.stage].n,
       ...jans.map(d => {
@@ -854,8 +854,9 @@ document.getElementById("laddermath").innerHTML =
         return p ? p.index.toFixed(0) : "—";
       })]), {label: "Index level by series"});
 }
-document.getElementById("linessrc").innerHTML =
-  `<p class="src">${D.meta.sources}, monthly, January 2015 to July 2026.</p>`;
+/* The source line sits in the table's container, so "This finding breaks if" lands after both. */
+document.getElementById("linestable").insertAdjacentHTML("beforeend",
+  `<p class="src">${D.meta.sources}, monthly, January 2015 to July 2026.</p>`);
 
 /* Every January, plus the three months the prose and the chart both name: the peak, the
    near-closure and now. A reader checking "+0.7 in May 2026" should not have to
@@ -900,7 +901,7 @@ document.getElementById("linessrc").innerHTML =
       ${sp(comp.at(-1).v)}. The chemicals index (BLS PPI, WPU06) peaked at
       ${chem.peak.index.toFixed(1)} in ${monF(chem.peak.date)} and stands at
       ${chem.now.index.toFixed(1)}; its level year by year is in the table under the
-      previous chart, month by month in the table below`]
+      opening chart, month by month in the table below`]
   ].map(([c, hgt, s]) =>
     `<span><i class="ln" style="background:${c};height:${hgt}px"></i> ${s}</span>`)
    .join("");
