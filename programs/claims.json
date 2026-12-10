@@ -27,10 +27,10 @@
    "breaks_if": "Revised filings put technician programs level with, or above, degrees or peer trades.",
    "guards": "Polymer technician programs less often reported 2023 completions",
    "counts": [
-    {"figure": "Of 73 polymer technician programs", "noun": "more than ten recorded lifetime completions"},
+    {"figure": "Of 73 US polymer technician programs", "noun": "more than ten recorded lifetime completions"},
     {"figure": "20 reported a completion", "noun": "lifetime completions"},
     {"figure": "in 2023: 27%", "noun": "20 reported a completion"},
-    {"figure": "each reached 48%", "noun": "six peer technician trades"}
+    {"figure": "reached 48%", "noun": "Polymer degree programs"}
    ],
    "scope": {"industry": "polymer CIP codes", "place": "US", "period": "2023", "source": "IPEDS"}
   },
