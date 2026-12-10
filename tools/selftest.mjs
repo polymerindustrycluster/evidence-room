@@ -402,8 +402,8 @@ const CASES = [
    inject: s => s.replace("</head>", "<style>.hero-viz .src{margin-left:95px}</style></head>")},
 
   {gate: "centres", page: "chain", args: [".","chain"], expect: /panel-overflow/,
-   defect: "the ribbon extends past its dark panel",
-   inject: s => s.replace("</head>", "<style>.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
+   defect: "the ribbon extends past its panel",
+   inject: s => s.replace("</head>", "<style>.hero .wrap > .chainwrap{background:#073F49;padding:18px}.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
 
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
    defect: "a narrow lede centred by its own auto margins",
@@ -767,7 +767,7 @@ const CASES = [
    /* Anchored on <body> rather than a page-specific class: the first draft keyed on
       `<p class="stand">` and the fixture went stale the moment that page was restructured,
       which the harness caught and reported as stale rather than as a passing gate. */
-   inject: s => s.replace("<body>", '<body><p>The award is signed, none of it spent.</p>')},
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>The award is signed, none of it spent.</p>')},
 
   {gate: "nouns", page: "churn", prepare: ["tools/pagetext.mjs", "churn"],
    command: "python3", args: ["_data/build/verify_nouns.py", "churn"],
@@ -789,7 +789,7 @@ const CASES = [
    /* Global since 2026-10-05: the page now quotes this sentence again in its "What would
       prove this page wrong" list, and a first-match edit hit that copy, leaving the
       headline intact and the fixture passing. */
-   inject: s => s.replace(/41 of them recorded\s+a polymer award/g, "41 recorded polymer awards")},
+   inject: s => s.replace(/41 of those institutions recorded\s+one in 2023/g, "41 recorded polymer awards in 2023")},
 
   {gate: "consistency", page: "sources", file: "index/data/counts.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
