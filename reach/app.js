@@ -89,9 +89,9 @@ function gutter(id, W, labels, gap = GUT) {
     const W = Math.round(svg.getBoundingClientRect().width) || 720, H = 118;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const T = D.totals, lo = 10, hi = W - 10, y = 58;
-    const parts = [["corresponding author here", T.led, "#B8D637"],
-                   ["corresponding author elsewhere", T.joined, "rgba(255,255,255,.42)"],
-                   ["no corresponding author", T.no_corresponding, "rgba(255,255,255,.18)"]];
+    const parts = [["corresponding author here", T.led, "#0c6473"],
+                   ["corresponding author elsewhere", T.joined, "#5f6663"],
+                   ["no corresponding author", T.no_corresponding, "#bdb7ac"]];
     let x = lo;
     const total = parts.reduce((s, p) => s + p[1], 0);
     for (const [name, n, col] of parts) {
@@ -101,19 +101,16 @@ function gutter(id, W, labels, gap = GUT) {
       x += w;
     }
     PV.txt(svg, "corresponding author here: " + N(T.led) + " of " + N(total) + " works",
-      {x: lo, y: 26, "font-size": 13.5, fill: "#B8D637", "font-weight": 700});
+      {x: lo, y: 26, "font-size": 13.5, fill: "#0c6473", "font-weight": 700});
     PV.txt(svg, "elsewhere " + N(T.joined) + " · no corresponding author " + N(T.no_corresponding),
-      {x: lo, y: H - 8, "font-size": 12.5, fill: "#C6E2E6"});
+      {x: lo, y: H - 8, "font-size": 12.5, fill: "#5f6663"});
   }
 }
 const T = D.totals;
 const pctf = v => (v * 100).toFixed(0) + "%";
 
 PV.figures([
-  ["", N(T.works), "polymer papers", `${D.meta.home.length} universities, 2015–2024`],
-  ["", N(T.partners_shown), "partner institutions", `across ${T.countries} countries; ${N(T.partners)} before ${N(T.quarantined)} flagged affiliation matches are set aside`, {scope: "rch-partner-bases"}],
-  ["key", pctf(T.led_share), "corresponding author here", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author list one at Akron or Case Western`, {scope: "rch-region-leads"}],
-  ["", pctf(T.top10_share), "in their field’s top tenth", `field- and age-weighted citations, on the ${N(T.pct_n)} of ${N(T.works)} papers OpenAlex scores`, {scope: "rch-impact-top-decile"}]
+  ["key", pctf(T.led_share), "corresponding author here", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author list one at Akron or Case Western`, {scope: "rch-region-leads"}]
 ]);
 
 /* --------------------------------------------------------------------- 1. the map */
@@ -148,7 +145,7 @@ PV.figures([
     if (Math.min(...ring.map(c => c[1])) > LAT0) return;
     el("path", {d: "M" + ring.map(([lo, la]) =>
       `${px(lo).toFixed(1)},${py(clamp(la)).toFixed(1)}`).join("L") + "Z",
-      fill: "#EAE6DE", stroke: "#DAD5CB", "stroke-width": 0.5}, land);
+      fill: "#e4e0d8", stroke: "#ddd9d2", "stroke-width": 0.5}, land);
   }));
 
   const max = Math.max(...D.map.map(p => p.t));
@@ -217,7 +214,7 @@ PV.figures([
   const qCN = Q.filter(x => x.country === "CN");
   document.getElementById("mapsrc").innerHTML =
     `<p class="src">${D.meta.source}</p>
-     <details class="pv-more"><summary>More</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
+     <details class="pv-more"><summary>How the partners are bounded</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
      An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. <b>The map has no benchmark and does not claim the network
      is unusually large</b>: no comparable region was measured the same way, so read
      it as a description of where the work goes, not as a ranking.
@@ -296,7 +293,7 @@ PV.figures([
      with ${leads.length} of them, including ${namelist(leads.slice(0, 3).map(nm))}; it is
      level with ${namelist(level.map(nm))}; and it joins more often than it leads with
      ${namelist(joins.map(nm))}.</p>
-     <details class="pv-more"><summary>More</summary><p>${D.meta.led_joined}</p></details>`;
+     <details class="pv-more"><summary>What led and joined mean</summary><p>${D.meta.led_joined}</p></details>`;
 }
 
 /* ------------------------------------------------------------------- 3. impact */
@@ -325,7 +322,7 @@ PV.figures([
   dec.forEach((v, i) => {
     const x = m.l + i * bw + bw * 0.18;
     el("rect", {x, y: ys(v), width: bw * 0.64, height: m.t + h - ys(v),
-      fill: v >= 1 ? SEQ[4] : GRAY}, svg);
+      fill: v >= 1 ? INK : "#bdb7ac"}, svg);
     txt(svg, v.toFixed(2) + "×", {x: x + bw * 0.32, y: ys(v) - 8,
       "text-anchor": "middle", class: "pv-lab"});
   });
@@ -337,7 +334,7 @@ PV.figures([
     `<p class="src">${D.meta.source}</p>
      <p class="body">On field-weighted citation impact (FWCI), 1.0 is the world average for a paper of that field and age. The median is <b>${T.fwci_median.toFixed(2)}×</b> the world average.
      A few high scores pull the mean (${T.fwci_mean}×) to ${(T.fwci_mean / T.fwci_median).toFixed(1)} times the typical paper. At least a tenth of scored papers had zero impact on this measure (the ${dec[0].toFixed(1)}× bar).</p>
-     <details class="pv-more"><summary>More</summary><p>Of the ${N(T.pct_n)} papers scored for citation percentile,
+     <details class="pv-more"><summary>Papers in the top hundredth</summary><p>Of the ${N(T.pct_n)} papers scored for citation percentile,
      ${(T.top1_share * 100).toFixed(1)} percent reach the top hundredth.</p></details>`;
 }
 

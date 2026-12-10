@@ -170,8 +170,8 @@
     }
   },
   "reach": {
-    "inputs": "fcf398ae76a5335eacbff2390897f436930862303bac70647c8c456411f78c65",
-    "image": "d755ff253833b718e81d0a5f844846d65a676d13650409d40c3bae0529bd91ba",
+    "inputs": "f12e8137045ad76a76e727af793bff18a897c0a65e3e9bd2818315f4eeb63b5f",
+    "image": "749076cb9d4d1e645d90d2a3e2ea1cfd0d71939a544ecf5714d341dc311833ea",
     "alt": "All 1,448 works drawn as one bar split three ways: 985 with a corresponding author here, 237 with one elsewhere, 226 naming no corresponding author.",
     "figure": {
       "value": "81%",
@@ -180,8 +180,8 @@
     }
   },
   "collaboration": {
-    "inputs": "cc5ac724a8fc054d2ac25158354e863be84caeb7b8f2a237ea32934bee4a82c0",
-    "image": "333b3613016950f99b919538d379d811cda884698d3cdc49498b1872b19c8fd1",
+    "inputs": "49d3cd8b4f240b2504a241d36c1c74a82fa6c444a2fdef96e0e98e07bca4624a",
+    "image": "18b8550e13f3cb849d25d0e67cab960f265898883281b1378f95313e91892a70",
     "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
     "figure": {
       "value": "8 of 208",
