@@ -156,18 +156,18 @@ document.getElementById("workplacescounties").innerHTML = tableView(
 /* Direct-labelled bars from the numbers the two tables beneath print. */
 function drawBars(id, rows, fmt) {
   const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth)), small = W < 600;
-  const bh = 20, gap = 10, lw = small ? 132 : 250, pad = small ? 40 : 56;
-  const {svg} = PV.chart(id, {W, H: 20 + rows.length * (bh + gap), m: {t: 4, r: 4, b: 4, l: 4}});
+  const bh = 20, gap = small ? 12 : 10, lh = small ? 20 : 0, lw = small ? 0 : 250, pad = small ? 56 : 56, rh = bh + lh + gap;
+  const {svg} = PV.chart(id, {W, H: 20 + rows.length * rh, m: {t: 4, r: 4, b: 4, l: 4}});
   const lo = Math.min(0, ...rows.map(r => r[1])), hi = Math.max(0, ...rows.map(r => r[1]));
   const x = v => lw + pad + (v - lo) / ((hi - lo) || 1) * (W - lw - pad * 2);
   rows.forEach(([lab, v, c], i) => {
-    const y = 4 + i * (bh + gap);
-    PV.txt ? PV.txt(svg, small ? lab.split(" / ")[0] : lab, {x: lw - 6, y: y + bh - 5, "text-anchor": "end", class: "pv-lab"}) : 0;
+    const y = 4 + i * rh + lh;
+    PV.txt(svg, lab, small ? {x: 0, y: y - 5, class: "pv-lab"} : {x: lw - 6, y: y + bh - 5, "text-anchor": "end", class: "pv-lab"});
     PV.el("rect", {x: Math.min(x(0), x(v)), y, width: Math.max(Math.abs(x(v) - x(0)), 2), height: bh, fill: c}, svg);
     PV.txt(svg, fmt(v), {x: v < 0 ? x(v) - 6 : x(v) + 6, y: y + bh - 5, "text-anchor": v < 0 ? "end" : "start", class: "pv-lab"}, svg);
   });
-  PV.el("line", {x1: x(0), x2: x(0), y1: 0, y2: rows.length * (bh + gap), stroke: PV.INK, "stroke-width": 1}, svg);
-  svg.setAttribute("viewBox", `0 0 ${W} ${rows.length * (bh + gap) + 8}`);
+  PV.el("line", {x1: x(0), x2: x(0), y1: 0, y2: rows.length * rh, stroke: PV.INK, "stroke-width": 1}, svg);
+  svg.setAttribute("viewBox", `0 0 ${W} ${rows.length * rh + 8}`);
 }
 const DOWNC = "#C85F0C", UPC = "#0C6473";
 function drawCompare() {

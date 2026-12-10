@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "cc71a7147a05c6b3c035ff5af5b79a0f589ed371f36c0b79d4dd07672ac17e02",
+    "inputs": "1faf9f892bc20e92b446af996c0031a67ea16ef48f98488b8dd873b79ff19503",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "−10.3%",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "e132de5b77eb99276995922e7462062584e6551e1e448c754ffd2613222f5458",
+    "inputs": "d50891fe7c435fcede8e2f5a1242d8d49953a6558ffbdf5c5e865381183dc4e5",
     "alt": "Every organization named so far as receiving this money, one row each, ordered by size. Nine of the twenty-one clear a million dollars and hold ninety-six percent of the $79.2 million named; twelve get under a million each, $2.9 million between them. The longest single row is the polymer pilot facility at $18.5 million.",
     "figure": {
       "value": "$85.3M",
@@ -189,7 +189,7 @@
     }
   },
   "revisions": {
-    "inputs": "cc98e01367594d662b035fec231fe8c3635d6ccc90b594ee74eb11f216b166cb",
+    "inputs": "fc6969dfb495cd00f2254aa422a45fdc3b5dc3c430b55667de2204099f9bb00f",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {
       "value": "95%",
@@ -207,7 +207,7 @@
     }
   },
   "timeline": {
-    "inputs": "3b8f4fbe76f4a5cf9bdf652b2c60ed831e3efb03255eb3e3b0f29f207cafe199",
+    "inputs": "381b1fee9dc790163a0d9b36aacaab156966c4e2af67228fa23fe8c0cd642d70",
     "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
     "figure": {
       "value": "66",

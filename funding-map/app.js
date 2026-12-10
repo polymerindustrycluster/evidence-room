@@ -1046,7 +1046,7 @@ function loadData(file) {
   /* Two small bar charts of figures the page already prints. */
   function barRows(id, rows, key, mob) {
     const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth));
-    const stack = W < 640, bh = mob ? 20 : 24, gap = stack ? 14 : 10, lw = stack ? 0 : 250, lh = stack ? 20 : 0;
+    const stack = W < 800, bh = mob ? 20 : 24, gap = stack ? 14 : 10, lw = stack ? 0 : 250, lh = stack ? 20 : 0;
     const H = 12 + rows.length * (bh + lh + gap);
     const { svg } = PV.chart(id, { W, H, m: { t: 12, r: 8, b: 8, l: 8 } });
     const mx = Math.max(...rows.map((r) => r[1]));

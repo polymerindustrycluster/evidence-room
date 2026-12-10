@@ -1277,21 +1277,23 @@ function loadData(file) {
       const rows = [['Due by the end of 2026', sch.filter((e) => e.date < '2027').length, '#188295'],
         ['Due 2027 to 2029', sch.filter((e) => e.date >= '2027').length, '#C85F0C']];
       const draw = () => {
-        const mob = matchMedia('(max-width:640px)').matches, W = mob ? 375 : 1100, bh = mob ? 22 : 28, gap = 16;
-        const { svg } = PV.chart('sched', { W, H: 12 + rows.length * (bh + gap), m: { t: 12, r: 8, b: 8, l: 8 } });
-        const lw = mob ? 150 : 230, mx = Math.max(...rows.map((r) => r[1]));
+        const W = Math.max(300, Math.round(document.getElementById('sched').parentElement.clientWidth));
+        const stack = W < 800, bh = stack ? 22 : 28, gap = 16, lh = stack ? 20 : 0, lw = stack ? 0 : 230, rh = bh + lh + gap;
+        const H = 12 + rows.length * rh;
+        const { svg } = PV.chart('sched', { W, H, m: { t: 12, r: 8, b: 8, l: 8 } });
+        const mx = Math.max(...rows.map((r) => r[1]));
         rows.forEach(([lab, v, c], i) => {
-          const y = 12 + i * (bh + gap);
-          PV.txt(svg, lab, { x: 0, y: y + bh / 2 + 5, class: 'pv-lab' });
-          PV.el('rect', { x: lw, y, width: v / mx * (W - lw - 60), height: bh, fill: c }, svg);
-          PV.txt(svg, String(v), { x: lw + v / mx * (W - lw - 60) + 8, y: y + bh / 2 + 5, class: 'pv-lab' }, svg);
+          const y = 12 + i * rh + lh, w = v / mx * (W - lw - 60);
+          PV.txt(svg, lab, { x: 0, y: stack ? y - 6 : y + bh / 2 + 5, class: 'pv-lab' });
+          PV.el('rect', { x: lw, y, width: w, height: bh, fill: c }, svg);
+          PV.txt(svg, String(v), { x: lw + w + 8, y: y + bh / 2 + 5, class: 'pv-lab' }, svg);
         });
-        svg.setAttribute('viewBox', `0 0 ${W} ${12 + rows.length * (bh + gap)}`);
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       };
       document.getElementById('schedtable').innerHTML = PV.tableView('sc', 'Scheduled dates by year',
         ['When due', 'Dates'], rows.map(([l, v]) => [l, String(v)]));
       draw();
-      matchMedia('(max-width:640px)').addEventListener('change', draw);
+      addEventListener('resize', draw);
     }
 
     // The next three scheduled dates, straight from the record.
