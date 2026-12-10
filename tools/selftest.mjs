@@ -387,13 +387,13 @@ const CASES = [
    defect: "a negative number printed with the ASCII hyphen instead of the true minus " +
            "(23 table cells shipped this way, found 2026-08-31)",
    inject: s => s.replace("</head>", "<style></style></head>")
-                 .replace("<body>", "<body><p>The gap widened by -14% this year.</p>")},
+                 .replace(/<body[^>]*>/, m => m + "<p>The gap widened by -14% this year.</p>")},
 
   {gate: "classes", page: "sources", file: "sources/index.html", args: ["sources"], expect: /unseen-footer-class/,
    defect: "an undefined footer class on a page styled through :has(footer.foot)",
    inject: s => s.replace('<footer class="foot">', '<footer class="foot unseen-footer-class">')},
 
-  {gate: "centres", page: "wages", args: [".","wages"], expect: /panel-text-inset/,
+  {gate: "centres", page: "funding-map", args: [".","funding-map"], expect: /panel-text-inset/,
    defect: "opening chart labels drawn flush with the panel edge",
    inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
 
@@ -402,8 +402,8 @@ const CASES = [
    inject: s => s.replace("</head>", "<style>.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
 
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
-   defect: "a narrow lede centred by its own auto margins",
-   inject: s => s.replace("</head>", "<style>.band .lede{width:488px;margin-inline:auto!important}</style></head>")},
+   defect: "a narrow lede pinned off the column centre",
+   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{width:488px;margin-inline:0!important}</style></head>")},
 
   {gate: "columns", page: "scorecard", args: ["scorecard"], expect: /sc cell spills:/,
    defect: "scorecard cells spill into their neighbours in a fixed 678px table",
@@ -419,7 +419,7 @@ const CASES = [
 
   {gate: "columns", page: "wages", args: ["wages"], expect: /div.legend: .*width 980/,
    defect: "a legend at chart width",
-   inject: s => s.replace("</head>", "<style>.band .legend{width:980px;max-width:none}</style></head>")},
+   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .legend{width:980px;max-width:none}</style></head>")},
 
   {gate: "measure", page: "wages", args: ["wages"], expect: /plant box at 488px/,
    defect: "a plant box narrowed to 488 pixels inside the text column",
