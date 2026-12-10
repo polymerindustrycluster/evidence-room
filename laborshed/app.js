@@ -1332,7 +1332,7 @@ document.getElementById("fold-ext-pull").innerHTML =
    <p><b>And a small residual under both.</b> Both totals count
    every home-county-to-work-county pair in the
    file. The charts are drawn from its largest 4,000 pairs, so adding up the twelve
-   county totals, or the three bars in the next chart, lands ${N(TAIL)} jobs short of
+   county totals, or the three bars in the chart above, lands ${N(TAIL)} jobs short of
    these figures either way: one job in every
    ${N(Math.round(JOBS_ALL / TAIL))}, in home counties that send a
    handful of people each.</p>`;

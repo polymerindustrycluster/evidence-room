@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "04d9aa8f946a18c7d0875aa0a7d8a1432c9871c3a336b7bc1f18c5c9122a982b",
+    "inputs": "03149ac046c2733592751fcc0d04d4f60c8f8b929efeb08df9ee3feb52c7e373",
     "alt": "Ranked bars of each county’s jobs held by its own residents. Four counties, including Summit, fall below half.",
     "figure": {
       "value": "87.8%",

@@ -1,4 +1,4 @@
-# No County Is A Labor Market
+# No County Holds This Labor Market Alone
 
 **Where do the people who work in each county actually live — and is the answer a
 Northeast Ohio problem or a definition of what a metro is?**
