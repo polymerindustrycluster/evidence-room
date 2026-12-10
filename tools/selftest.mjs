@@ -1185,10 +1185,10 @@ const CASES = [
    inject: s => s.replace('"period": "2024 annual avg"', '"period": "2023 annual avg"')},
 
   /* Re-anchored December 2026: cluster-health's claim became the key figure and has a chip. */
-  {gate: "disclosure", page: "federal-money", file: "federal-money/claims.json", args: ["federal-money"],
+  {gate: "disclosure", page: "federal-money", args: ["federal-money"],
    expect: /claim fed-closed-average carries a scope and no scope chip renders it/,
-   defect: "a scope with no chip and no stated reason, the unchipped waiver dropped",
-   inject: s => s.replace(/, "unchipped": "[^"]*"/, "")},
+   defect: "a scoped key figure whose chip is no longer drawn and which has no stated reason",
+   inject: s => s.replace(', {scope: "fed-closed-average"}', "")},
 
   {gate: "consistency", page: "peers", file: "peers/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
