@@ -9,7 +9,7 @@
  *               prove this page wrong", "Words on this page", the method box, a chart's
  *               table twin, and anything folded inside one of those
  *   more        a fold named "More"
- *   sections    other than two to four section.beat, or one without a chart (SVG over 200 by 80)
+ *   sections    other than two to four section.beat (forty-billion and patents are exempt from the count, by name), or one without a chart (SVG over 200 by 80)
  *   tiles       a number tile in the opening, or other than one marked key figure (.figv.key)
  *               outside the opening and after the first chart
  *   dark        a chart with an ancestor whose background has relative luminance under 0.4
@@ -32,11 +32,17 @@ if (TOKENS.length < 10) throw new Error(`onestyle: read only ${TOKENS.length} co
 
 /* A chart drawn without SVG, kept on purpose: {page: {selector: reason}}. Empty today. */
 const UNSEEN_OK = {};
+/* Pages the owner exempted by name (10 December 2026) from the two-to-four chart sections count, each with its reason.
+   A page not named here that has fewer or more still fails. */
+const NO_SECTION_COUNT = {
+  "forty-billion": "text-led: it weighs one claim against its source in prose, and the opening chart carries the figures",
+  patents: "table-led: its sections are tables of counts that a chart would only repeat",
+};
 
 const names = process.argv.slice(2).filter(a => !a.startsWith("--"));
 const pages = names.length ? names : readdirSync("dist").filter(f => f.endsWith(".html")).map(f => f.slice(0, -5));
 
-function inspect([tokens, cls, unseenOk]) {
+function inspect([tokens, cls, unseenOk, noCount]) {
   if (!document.body.classList.contains(cls)) return null;
   const out = [], main = document.querySelector("main");
   if (!main) return ["structure: no <main>"];
@@ -59,7 +65,7 @@ function inspect([tokens, cls, unseenOk]) {
     if (/^more\W*$/i.test(s.textContent.trim())) out.push(`more: a fold named "${s.textContent.trim()}" in ${name(s.closest("section") || s.parentElement)}`);
 
   const beats = [...main.querySelectorAll("section.beat")];
-  if (beats.length < 2 || beats.length > 4) out.push(`sections: ${beats.length} section.beat, not 2 to 4`);
+  if (!noCount && (beats.length < 2 || beats.length > 4)) out.push(`sections: ${beats.length} section.beat, not 2 to 4`);
   beats.forEach((b, i) => { if (![...b.querySelectorAll("svg")].some(big))
     out.push(`sections: section.beat ${i + 1} ("${(b.querySelector("h2")?.textContent || "").trim().slice(0, 40)}") has no chart`); });
 
@@ -115,7 +121,7 @@ try {
   for (const page of pages) {
     const tab = await browser.newPage({viewport: {width: 1440, height: 900}});
     await gotoReady(tab, pathToFileURL(resolve("dist", `${page}.html`)).href);
-    const r = await tab.evaluate(inspect, [TOKENS, CONVERTED, UNSEEN_OK[page] || {}]);
+    const r = await tab.evaluate(inspect, [TOKENS, CONVERTED, UNSEEN_OK[page] || {}, page in NO_SECTION_COUNT]);
     await tab.close();
     if (r === null) { old.push(page); continue; }
     checked++;
