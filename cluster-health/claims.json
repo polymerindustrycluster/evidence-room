@@ -81,7 +81,7 @@
    "actual": "D['workplaces']['groups'][0]['windows'][0]",
    "falsified_if": "One source cell is missing, duplicated, or revised, or the headline endpoints change. The source-specific completeness tests reject withheld zeros and absent annual endpoints.",
    "breaks_if": "Revised records show no 2022 to 2025 job loss, or workplaces moving over 5 percent.",
-   "guards": "The region has fewer plastics-and-rubber jobs at roughly as many workplaces.",
+   "guards": "Jobs fell after 2022; workplace counts held steady",
    "counts": [
     {"figure": "fell 10.3 percent", "noun": "jobs"},
     {"figure": "rose 1.1 percent", "noun": "establishments"}

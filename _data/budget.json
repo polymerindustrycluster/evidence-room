@@ -97,8 +97,8 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8485,
-   "standfirst_words": 34,
+   "words_total": 8444,
+   "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -957,6 +957,13 @@
    "from": 2953,
    "to": 2997,
    "decision": "2026-12-05"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "standfirst_words",
+   "from": 34,
+   "to": 40,
+   "decision": "2026-12-09"
   }
  ]
 }

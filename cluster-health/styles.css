@@ -121,7 +121,7 @@
 .t-link:hover,.t-link:focus-visible{color:var(--teal);border-bottom-color:var(--hover)}
 
 /* The record mark is an upright, so its swatch is one too. */
-.legend i.tick{width:3px;height:16px;background:#9A948A;margin:0 5px}
+.legend i.tick{width:3px;height:16px;background:#BDB7AC;margin:0 5px}
 
 /* ------------------------------------------------------------------ register changes */
 .band.tint{}
