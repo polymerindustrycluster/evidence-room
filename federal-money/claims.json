@@ -95,9 +95,7 @@
       "breaks_if": "Late or revised contract records move the 2019 to 2025 average off about $41 million.",
       "guards": "Two industries’ local federal contracts averaged $41.4M annually",
       "counts": [
-        {"figure": "about $41 million a year", "noun": "region"},
-        {"figure": "averaged $41.4 million a year", "noun": "seven finished fiscal years"},
-        {"figure": "about 1.2 average years", "noun": "the award is"},
+        {"figure": "averaged $41.4 million a year", "noun": "fiscal 2019 to 2025"},
         {"figure": "runs about $41.4 million a year", "noun": "routine flow"},
         {"figure": "about 1.2 years of what already arrives", "noun": "Tech Hub money"}
       ]
@@ -121,7 +119,6 @@
       "actual": "(sorted(set(r['code'][:4] for r in D['f']['naics'])), sum(r['real'] for r in D['f']['naics'] if r['code'][:4] not in ('3252','3255') and r['code'][:3] != '326'))",
       "falsified_if": "The rows stop including codes outside the register (the label could then narrow), or any printed site of a 325*/326* total loses the chemical, plastics and rubber manufacturing label. The 4 October 2026 correction retired 'polymer industry', 'Federal polymer obligations', 'polymer-coded work' and 'polymer flow' on these totals; reintroducing any of them at a bound site fails here because the label noun leaves the figure's window.",
       "counts": [
-        {"figure": "about $41 million a year", "noun": "chemical plastics and rubber manufacturing"},
         {"figure": "obligations by fiscal year", "noun": "chemical plastics and rubber manufacturing"},
         {"figure": "obligations by six-digit industry code", "noun": "chemical plastics and rubber manufacturing"},
         {"figure": "one dollar in every 29", "noun": "chemical plastics and rubber manufacturing"},
@@ -285,7 +282,7 @@
         {"figure": "The $51.0 million Tech Hub award", "noun": "competitive grant"},
         {"figure": "seven named polymer projects", "noun": "Economic Development Administration"},
         {"figure": "$11.1 million", "noun": "BioVerde"},
-        {"figure": "$2.7 million", "noun": "smallest"},
+        {"figure": "$2.7 million", "noun": ["smallest", "Greater Akron Chamber"]},
         {"figure": "$51.0M line", "noun": "Seven named awards"}
       ]
     },
