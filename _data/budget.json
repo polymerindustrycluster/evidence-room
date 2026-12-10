@@ -57,7 +57,7 @@
   "freight": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 1579,
+   "words_total": 1578,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -181,7 +181,7 @@
   "patents": {
    "screens": 7.2,
    "words_shown": 904,
-   "words_total": 2721,
+   "words_total": 2720,
    "standfirst_words": 38,
    "type_sizes": 4,
    "text_colours": 3,
@@ -269,7 +269,7 @@
   "forty-billion": {
    "screens": 3.7,
    "words_shown": 492,
-   "words_total": 1128,
+   "words_total": 1123,
    "standfirst_words": 50,
    "type_sizes": 4,
    "text_colours": 4,
@@ -278,7 +278,7 @@
   "defense-awards": {
    "screens": 4.3,
    "words_shown": 441,
-   "words_total": 1080,
+   "words_total": 1079,
    "standfirst_words": 47,
    "type_sizes": 4,
    "text_colours": 4,
