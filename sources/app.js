@@ -342,7 +342,7 @@ function drawTree() {
      which pages rest on it. What each one is, and what it cannot tell you, is in the full
      register further down. ${N(pub.length)} of the ${N(S.length)} are public;
      ${N(keyed.length)} need a free key; ${N(internal.length)} are PIC&rsquo;s own records and
-     cannot be fetched by anybody. Sort any column; filter by name, agency or page.`;
+     cannot be fetched by anybody.`;
   const route = s => s.route === "internal" ? "internal record, no endpoint" : (s.route_label || s.route);
   /* The name links to the agency's documentation, or to the endpoint itself when that is
      a plain address. An endpoint with a {year} or {fips} slot is a pattern, not a page, and
