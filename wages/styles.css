@@ -37,20 +37,6 @@
 .band.tint{}
 .pv-method{}
 
-/* The stat band — the page's one register change: the key split at display size. */
-.statgrid{display:flex;gap:56px;flex-wrap:wrap;margin:28px 0 0;max-width:var(--figure)}
-.statv{border-top:4px solid #008BA8;padding:16px 0 0;min-width:220px;flex:1}
-/* Products side is a DARKENED burnt orange, not the shared #C85F0C. Measured: #008BA8 and
-   #C85F0C are near-isoluminant (L* 53.3 vs 52.2), so printed or seen by a colourblind
-   reader the two families were one gray and the legend became two identical swatches.
-   #8F4008 sits at L* 37, a 16-point separation that survives desaturation. Same hue, same
-   semantic job; only the luminance moved. */
-.statv.prod{border-top-color:#8F4008}
-.statv .n{font-size:var(--fs-2);font-weight:900;line-height:1;font-variant-numeric:proportional-nums;color:var(--text)}
-.statv .k{margin:9px 0 0;font-size:var(--fs-4);
-  font-weight:900;color:var(--muted)}
-.statv .d{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:320px}
-
 /* Footer. The closer is the last story beat; the page still needs a place to end — identity
    and a way back to the rest of the room — on a ground that is neither the closer's dark
    nor another band. */
@@ -73,15 +59,4 @@
   .chart{overflow-x:visible;padding-bottom:0}
   .chart svg{min-width:0}
   .chart::after{content:none}
-  .statgrid{gap:28px}
-  .statv .n{font-size:var(--fs-2)}
 }
-
-/* THE COLD-OPEN STRIP. Sits on the figure rail like every other chart, with the `auto`
-   side margins load-bearing for the same reason the byline's are: this sheet loads after
-   the core, so a `margin:26px 0 0` shorthand would beat the core's centring rule and drop
-   the block 151px outboard of the rail. */
-.hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
-
-.hero-viz .chem-key,.hero-viz .plast-key{color:#fff}
-.hero-viz .pv-tablewrap{color:var(--text);background:var(--paper)}

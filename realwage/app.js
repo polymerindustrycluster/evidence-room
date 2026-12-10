@@ -9,7 +9,10 @@
    each, on every chart. */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, SEQ, CAT, GRAY, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, CAT, INK} = PV;
+/* Greys and the teal come from the colour tokens in _shared/pic-viz.css, not from PV.GRAY and PV.SEQ. */
+const GRAY = "#BDB7AC";
+const SEQ = [null, null, null, "#008BA8"];
 const D = await PV.data("realwage.json");
 const M = D.metros, B = D.big;
 const N = n => Math.round(n).toLocaleString("en-US");
@@ -118,11 +121,7 @@ const gutter = (id, W, labels, gap) => {
    the claim, not more good news. */
 PV.figures([
   ["key", `#${AK.big_rank_real}`, `of ${B.length} polymer metros, on what the pay buys`,
-   `up ${AK.big_climb} places from #${AK.big_rank_nominal} on the paycheck itself; #1 is the best paid of the ${B.length} metros with 2,000+ polymer jobs`, {scope: "rw-flip"}],
-  ["", usd(AK.real), "a week: what Akron’s wage buys",
-   `${usd(AK.nominal)} on the paycheck, at a price level of ${AK.rpp.toFixed(1)}: prices here run about ${Math.round(100 - AK.rpp)} percent below the US average, so the same dollars go further`, {scope: "rw-wage"}],
-  ["", `${cheaper}`, `of ${M.length} priced US metros are cheaper`,
-   "this comparison covers disclosed industry data, not all US metros", {scope: "rw-prices"}]
+   `up ${AK.big_climb} places from #${AK.big_rank_nominal} on the paycheck itself; #1 is the best paid of the ${B.length} disclosed metros with 2,000+ polymer jobs`, {scope: "rw-flip"}]
 ]);
 
 /* ------------------------------------------------ comparator: picker + verdict */
@@ -420,7 +419,7 @@ document.getElementById("slopetable").innerHTML = withNotes(tableView("sl",
    the Wooster micropolitan area, outside this metropolitan price comparison.`);
 document.getElementById("slopesrc").innerHTML =
   `<p class="src">Source: BLS QCEW and BEA Regional Price Parities, ${D.meta.year}; matched OMB 23-01
-   boundaries.</p><details class="pv-more"><summary>More</summary><p>Shown: ${B.length} disclosed metros with ${N(D.meta.big_floor)}+ jobs.
+   boundaries.</p><details class="pv-more"><summary>Which metros are shown</summary><p>Shown: ${B.length} disclosed metros with ${N(D.meta.big_floor)}+ jobs.
    Ties share rank. Changes from the withdrawn 2023 edition are not trends.</p></details>`;
 
 /* -------------------------------------------------------- 2. price strip */
@@ -700,7 +699,7 @@ document.getElementById("scattertable").innerHTML = withNotes(tableView("sc",
 /* This figure carries its own attribution: screenshotted alone it must still name where
    the two axes come from, which the subtitle above it does not do. */
 document.getElementById("scattersrc").innerHTML =
-  `<p class="src">Source: BLS QCEW and BEA Regional Price Parities, ${D.meta.year}.</p><details class="pv-more"><summary>More</summary><p>${D.meta.not}</p></details>`;
+  `<p class="src">Source: BLS QCEW and BEA Regional Price Parities, ${D.meta.year}.</p><details class="pv-more"><summary>What the scatter leaves out</summary><p>${D.meta.not}</p></details>`;
 
 /* Closer ≤90 words: one display statement of ≤2 lines, then one qualifying paragraph.
    The New York / Los Angeles / Seattle clause moved down here out of the display line,
@@ -752,7 +751,7 @@ function drawOpen() {
     svg.removeChild(n);
   }
 
-  const WHITE = "#fff", KEY = "#C6E2E6", FIELD = "#A3C9CF", MARK = "#FFD09A";
+  const WHITE = "#141A1C", KEY = "#3A4448", FIELD = "#6A716D", MARK = CAT[1], MARKTXT = "#141A1C";
   const F = {"font-size": 15, "font-weight": 700};
   const put = (s, a) => txt(svg, s, {...F, ...a});
   /* getComputedTextLength reports USER units, and the viewBox is set to the pixel width
@@ -784,7 +783,7 @@ function drawOpen() {
   /* The takeaway, with a verb, and the reading under it. A ratio, an index or a rank would
      need its direction spelled out; dollars a week still need to be told which way is good,
      because nothing about a tick strip says so. */
-  wrapTo(`Akron: ${ord(AK.big_rank_nominal)} on paper, ${ord(AK.big_rank_real)} once local prices count, among ${B.length} matched metros.`, w)
+  wrapTo(`Akron: ${ord(AK.big_rank_nominal)} on paper, ${ord(AK.big_rank_real)} once local prices count, among ${B.length} disclosed, matched metros.`, w)
     .forEach(s => { put(s, {x: m.l, y, fill: WHITE}); y += 19; });
   y += 3;
   wrapTo(`One tick per metro. Further right is more money a week: better for a worker.`, w)
@@ -847,12 +846,12 @@ function drawOpen() {
     else if (ax + sw / 2 > W - m.r) { cx = W - m.r; ca = "end"; }
     y = foot + 17;
     el("line", {x1: ax, y1: foot, x2: ax, y2: y - 11, stroke: MARK, "stroke-width": 1.2}, svg);
-    put(s, {x: cx, y, fill: MARK, "text-anchor": ca});
+    put(s, {x: cx, y, fill: MARKTXT, "text-anchor": ca});
     y += 8;
   });
 
   y += 6;
-  el("line", {x1: m.l, y1: y, x2: m.l + w, y2: y, stroke: "rgba(255,255,255,.32)",
+  el("line", {x1: m.l, y1: y, x2: m.l + w, y2: y, stroke: "#BDB7AC",
     "stroke-width": 1}, svg);
   y += 17;
   /* Ticks thin out by MEASUREMENT, not by breakpoint: a label is kept only if its box

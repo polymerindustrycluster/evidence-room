@@ -74,8 +74,7 @@ const CASES = [
   {gate: "nouns", page: "peers", command: "python3", args: ["_data/build/verify_nouns.py", "peers"],
    prepare: ["tools/pagetext.mjs", "peers"], expect: /plastics-rank-2024.*43,343/,
    defect: "the plastics-only jobs paragraph prints a different count",
-   inject: s => s.replace('<p class="body">Ohio had 43,343 private plastics product jobs in 2024.</p>',
-                          '<p class="body">Ohio had 43,344 private plastics product jobs in 2024.</p>')},
+   inject: s => s.replaceAll("43,343", "43,344")},
   creditFixture("CBP credits the offline repair with a fetch", /Fetched by .*repair_chain.*no network call/,
     src => { src.script_roles = ["fetch"]; }),
   creditFixture("CBP names a missing script", /missing named script: missing_credit_fixture.py/,
@@ -380,20 +379,20 @@ const CASES = [
    defect: "a bare acronym on first reference: AP's define-on-first-reference law, the " +
            "machine-checkable slice (a cold reader met EDA, APEX and an unexpanded PIC " +
            "with nothing, 2026-09-01)",
-   inject: s => s.replace("<body>", "<body><p>The XQZV filter excludes those counties " +
+   inject: s => inBody(s, "<p>The XQZV filter excludes those counties " +
      "from every series on this page.</p>")},
 
   {gate: "style", page: "realwage", args: ["realwage"],
    defect: "a negative number printed with the ASCII hyphen instead of the true minus " +
            "(23 table cells shipped this way, found 2026-08-31)",
    inject: s => s.replace("</head>", "<style></style></head>")
-                 .replace("<body>", "<body><p>The gap widened by -14% this year.</p>")},
+                 .replace(/<body[^>]*>/, m => m + "<p>The gap widened by -14% this year.</p>")},
 
   {gate: "classes", page: "sources", file: "sources/index.html", args: ["sources"], expect: /unseen-footer-class/,
    defect: "an undefined footer class on a page styled through :has(footer.foot)",
    inject: s => s.replace('<footer class="foot">', '<footer class="foot unseen-footer-class">')},
 
-  {gate: "centres", page: "wages", args: [".","wages"], expect: /panel-text-inset/,
+  {gate: "centres", page: "scorecard", args: [".","scorecard"], expect: /panel-text-inset/,
    defect: "opening chart labels drawn flush with the panel edge",
    inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
 
@@ -402,8 +401,8 @@ const CASES = [
    inject: s => s.replace("</head>", "<style>.hero .wrap > .chainwrap{background:#073F49;padding:18px}.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
 
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
-   defect: "a narrow lede centred by its own auto margins",
-   inject: s => s.replace("</head>", "<style>.band .lede{width:488px;margin-inline:auto!important}</style></head>")},
+   defect: "a narrow lede pinned off the column centre",
+   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{width:488px;margin-inline:0!important}</style></head>")},
 
   {gate: "columns", page: "scorecard", args: ["scorecard"], expect: /sc cell spills:/,
    defect: "scorecard cells spill into their neighbours in a fixed 678px table",
@@ -419,7 +418,7 @@ const CASES = [
 
   {gate: "columns", page: "wages", args: ["wages"], expect: /div.legend: .*width 980/,
    defect: "a legend at chart width",
-   inject: s => s.replace("</head>", "<style>.band .legend{width:980px;max-width:none}</style></head>")},
+   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .legend{width:980px;max-width:none}</style></head>")},
 
   {gate: "measure", page: "wages", args: ["wages"], expect: /plant box at 488px/,
    defect: "a plant box narrowed to 488 pixels inside the text column",
@@ -716,11 +715,10 @@ const CASES = [
       return JSON.stringify(registry, null, 1) + "\n";
     }},
 
-  {gate: "style", page: "laborshed", args: ["laborshed"], expect: /bare-first-reference:LEHD/,
-   defect: "an acronym left unexpanded in a byline, passed for weeks by a silent debt entry " +
-           "(laborshed's LEHD LODES, F§15, 2026-10-04)",
-   inject: s => s.replace(/Census LEHD LODES \(Longitudinal Employer-Household Dynamics Origin-Destination Employment Statistics\)/,
-                          "Census LEHD LODES")},
+  {gate: "style", page: "laborshed", args: ["laborshed"], expect: /bare-first-reference:LODES/,
+   defect: "an acronym left unexpanded in a source line, passed for weeks by a silent debt entry " +
+           "(laborshed's LODES, F§15, 2026-10-04)",
+   inject: s => s.replace("Census Origin-Destination Employment Statistics (LODES) pairs", "Census LODES pairs")},
 
   {gate: "claims", page: "patents", file: "patents/data/patents-no-us-inventor.json",
    command: "python3", args: ["_data/build/verify_claims.py", "patents"],
@@ -861,7 +859,7 @@ const CASES = [
 
   {gate: "access", page: "peers", args: ["peers"], expect: /no accessible name/,
    defect: "a rendered link whose only content is an unlabelled graphic",
-   inject: s => s.replace("<body>", '<body><p><a href="../wages/"><svg width="12" height="12"></svg></a></p>')},
+   inject: s => inBody(s, '<p><a href="../wages/"><svg width="12" height="12"></svg></a></p>')},
 
   {gate: "access", page: "404", file: "404.html", args: ["404"], expect: /no element with id "stories"/,
    defect: "a 404 page whose story-list link points at nothing",
@@ -1025,7 +1023,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[quote\] peers\s+the quote prints 54,864/,
    defect: "a Quote this sentence whose figure was retyped wrong, with every claim still passing",
-   inject: s => s.replace("2024: 54,846, which is", "2024: 54,864, which is")},
+   inject: s => s.replace("2024: 54,846 jobs, which is", "2024: 54,864 jobs, which is")},
 
   {gate: "consistency", page: "peers", file: "peers/claims.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -1060,7 +1058,7 @@ const CASES = [
   {gate: "disclosure", page: "peers", args: ["peers"],
    expect: /its total 18,594 is in the job-count table and the page has no link to it/,
    defect: "a story whose total is in the hub's job-count table with no link to it",
-   inject: s => s.replace("A county total, not a sum of metros.`, {differs: true}]", "A county total, not a sum of metros.`]")},
+   inject: s => s.replace("` + PV.differsLink();", "`;")},
 
   /* 1 November 2026: the check holds the hub's table to every row of the file, not to a count. */
   {gate: "consistency", page: "index", file: "index/index.html",
@@ -1152,7 +1150,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static seconds region is stale/,
    defect: "a hand-edited second-story headline differs from the story",
-   inject: s => s.replace("<h3>No county holds this labor market alone.", "<h3>One county holds this labor market alone.")},
+   inject: s => s.replace("<h3>No county holds this labor market alone", "<h3>One county holds this labor market alone")},
 
   {gate: "consistency", page: "chain", file: "chain/app.js",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -1258,7 +1256,7 @@ const CASES = [
 
   /* the same gates on a real page: the old layout keeps the old rules, and the missing-element
      checks fire only once the class is on */
-  {gate: "onestyle", page: "wages", args: ["wages"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
+  {gate: "onestyle", page: "scorecard", args: ["scorecard"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
    defect: "an unconverted page with a long headline and a More fold, which onestyle must leave alone",
    inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")},
   /* the REFERENCE exemption (sources): no fold cap and no beat count, every other rule held */
@@ -1280,7 +1278,7 @@ const CASES = [
    inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<section class="hero">', '<section class="opening">')},
   {gate: "measure", page: "wages", args: ["wages"], expect: /OFF-CENTRE.* wages  <p class="lede"> centred at/,
    defect: "a converted lede pushed off the column's centre",
-   inject: s => s.replace("<body>", '<body class="pv-v2">').replace("</head>", "<style>body.pv-v2 .band .wrap > .lede{margin-inline:0!important}</style></head>")},
+   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{margin-inline:0!important}</style></head>")},
 
   /* numbers.mjs: a number the frozen page never printed, a sign flipped, a unit changed */
   ...[["41.7%", /not on the page at 4f1f213: .*41\.7%/, "a new number"],

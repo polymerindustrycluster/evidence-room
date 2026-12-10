@@ -17,7 +17,7 @@
       "actual": "(round(max(r['in_county'] for r in D['ls']['matrix']), 4), sorted(((r['name'], round(r['own_share_work'], 4)) for r in D['b']['benchmark']['pic12_counties']), key=lambda t: -t[1])[:2])",
       "falsified_if": "Any county reaches 70 percent on the every-job basis, at which point the H2 is false on BOTH bases and the finding is gone. Or the in-state basis stops putting exactly Ashtabula above the line, at which point the H2's scope clause and the benchmark reading line both describe an exception that no longer exists. THE TWO HALVES MUST FAIL SEPARATELY AND LOUDLY: guarding only the first half is what let an unscoped headline ship beside a chart that contradicted it.",
       "breaks_if": "Any of the twelve counties fills 70 percent or more of all its jobs with its own residents.",
-      "guards": "No county holds this labor market alone.",
+      "guards": "No county holds this labor market alone",
       "counts": [
        {"figure": "70 percent", "noun": ["No county", "counties"]}
       ]
@@ -51,7 +51,7 @@
       "id": "ls-extremes",
       "text": "Ashtabula is the highest at 68.5 percent and Geauga the lowest at 30.8 percent, out of exactly twelve counties (hero cards, matrix callout, default verdict sentence).",
       "source": "LODES 2022, per-county in_county share; all industries; LEHD LODES8",
-      "scope": {"industry": "all industries", "place": "PIC-12", "period": "2022", "source": "LEHD LODES8"},
+      "scope": {"industry": "all industries", "place": "PIC-12", "period": "2022", "source": "LEHD LODES8", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."},
       "assert": "(lambda rows: len(rows) == 12 and max(rows, key=lambda r: r['in_county'])['work_name'] == 'Ashtabula' and abs(max(r['in_county'] for r in rows) - 0.6848) < 0.003 and min(rows, key=lambda r: r['in_county'])['work_name'] == 'Geauga' and abs(min(r['in_county'] for r in rows) - 0.3083) < 0.003)(D['ls']['matrix'])",
       "actual": "(max(((r['work_name'], r['in_county']) for r in D['ls']['matrix']), key=lambda x: x[1]), min(((r['work_name'], r['in_county']) for r in D['ls']['matrix']), key=lambda x: x[1]))",
       "falsified_if": "A revision changes which county is the extreme, or moves either share off the value the cards and callouts print."

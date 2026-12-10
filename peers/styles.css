@@ -69,7 +69,6 @@
   border:1px solid var(--line)}
 
 /* Pacing: one tinted band so the scroll reads as a wave rather than a loop. */
-.band.tint{}
 
 /* Mobile: every chart on this page re-lays itself out per form (stacked state rows, a
    re-scaled scatter that opens on Akron and the parity line, compact visibility rows, a

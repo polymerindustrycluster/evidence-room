@@ -7,7 +7,9 @@
    no sideways-scroll hint, evidence in the first paint. */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, CAT, GRAY, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, CAT, INK} = PV;
+/* PV.GRAY (#B9B3A9) is not a colour token; this page draws its greys from the axis token. */
+const GRAY = "#BDB7AC";
 const D = await PV.data("wages.json");
 const FP = PV.footprint(D.meta);
 const N = n => n.toLocaleString("en-US");
@@ -23,14 +25,11 @@ const quart = (a, p) => { const s = [...a].sort((x, y) => x - y), n = s.length;
 /* ---------------------------------------------------------------- derived facts */
 const CHEM = new Set(["325", "3252", "3255"]);
 const FAM = r => CHEM.has(r.naics) ? "chem" : "prod";
-/* The products family is a DARKENED burnt orange rather than the shared CAT[1] (#C85F0C).
-   Measured relative luminance puts CAT[0] at L* 53.3 and CAT[1] at 52.2 — near-isoluminant,
-   so on a grayscale print or to a colourblind reader the two families collapsed into one
-   gray and the legend showed two identical swatches. #8F4008 is the same hue doing the same
-   semantic job at L* 37, a 16-point separation that survives desaturation. Mirrored in
-   styles.css (.statv.prod) and the legend swatch in index.html. */
-const PROD = "#8F4008";
-const FAMC = r => CHEM.has(r.naics) ? CAT[0] : PROD;
+/* One colour per family on every chart: chemistry is the ink teal (L* 38.6), products the
+   token orange c2 (L* 52.4). That is a 14-point lightness gap, so the two stay apart in
+   greyscale; the opening chart also tells them apart by shape (circle, diamond). */
+const PROD = CAT[1];
+const FAMC = r => CHEM.has(r.naics) ? INK : PROD;
 const SHORT = {"325": "Chemicals (group)", "3252": "Resin & synthetic rubber",
   "3255": "Paint & coatings", "326": "Plastics & rubber (group)",
   "3261": "Plastics products", "3262": "Rubber products"};
@@ -153,24 +152,11 @@ document.getElementById("cover-count").insertAdjacentHTML("afterend", PV.differs
 
 PV.figures([
   ["key", "10 of 11", "counties: chemicals outpaid other factories",
-   "", {scope: "wage-other-factories"}],
-  ["", medPrem.toFixed(2) + "×", "median premium, over pairings",
-   "against the county’s average job", {scope: "headline-median-premium"}],
-  ["", `${above} of ${rows.length}`, "pairings out-pay their county",
-   `At the finest industry detail, ${dAbove} of ${dedup.length}.
-    <details class="pv-more"><summary>More</summary><span>${usBelow} of ${rows.length} pairings pay under their own industry nationally.
-    ${qBeatTrail} pairings are in both counts.</span><p class="pv-scope" data-claim="vs-us-counterweight"></p></details>`,
-   {scope: "wage-premium-count"}],
-  ["", money(medWage), "the middle pairing’s weekly wage",
-   `about $${Math.round(medWage * 52 / 1000)},000 a year`, {scope: "median-weekly-wage"}]
+   "", {scope: "wage-other-factories"}]
 ]);
 
-document.getElementById("sv1").textContent = chemMed.toFixed(2) + "×";
-document.getElementById("sv1d").textContent =
-  `all ${chem.length} above the county average`;
-document.getElementById("sv2").textContent = prodMed.toFixed(2) + "×";
-document.getElementById("sv2d").textContent =
-  `${prodAbove} of ${prod.length} above the county average; all ${belowN} below-average pairings make plastics or rubber`;
+document.getElementById("famnote").textContent =
+  `Chemistry side: all ${chem.length} pairings are above the county average. Plastics and rubber: ${prodAbove} of ${prod.length} are above; all ${belowN} below-average pairings make plastics or rubber. The middle pairing’s weekly wage was ${money(medWage)}, about $${Math.round(medWage * 52 / 1000)},000 a year.`;
 
 /* ------------------------------------------------------- county selector + verdict */
 let SEL = null;
@@ -323,11 +309,11 @@ function drawPremiumDesktop() {
      more than double the county average down to about three-quarters of it; the top end
      was printed three ways and the bottom end only as $853/wk, so half the claim was
      checkable and half had to be eyeballed off the axis. */
-  bracket(0, 10, CAT[0]);
+  bracket(0, 10, INK);
   lines(["All chemistry up here:", "chemicals, resin and paint",
          "hold the 11 largest", "premiums. Lake chemicals",
          `tops the page at ${top.vs_local_all.toFixed(2)}×,`,
-         `${money(top.weekly_wage)}/wk.`], m.t + 18, CAT[0]);
+         `${money(top.weekly_wage)}/wk.`], m.t + 18, INK);
   bracket(rows.length - 11, rows.length - 1, CAT[1]);
   lines(["All 11 that pay under", "their own county make",
          "plastics or rubber. The", "lowest, Stark rubber, is",
@@ -354,7 +340,7 @@ function drawPremiumMobile() {
   {
     const s = `Top 11 all chemistry. Lake: ${top.vs_local_all.toFixed(2)}×, ` +
       money(top.weekly_wage) + "/wk";
-    plated(svg, s, {x: m.l, y: m.t + 28, class: "pv-labq", fill: CAT[0]});
+    plated(svg, s, {x: m.l, y: m.t + 28, class: "pv-labq", fill: INK});
   }
   rows.forEach((r, i) => {
     const g = el("g", SEL && dim(r) ? {opacity: .16} : {}, svg);
@@ -508,7 +494,7 @@ function drawScatterMobile() {
      that has to be read where it sits carries its own. */
   {
     const ky = 24;
-    el("circle", {cx: m.l + 5, cy: ky - 5, r: 5, fill: CAT[0]}, svg);
+    el("circle", {cx: m.l + 5, cy: ky - 5, r: 5, fill: INK}, svg);
     txt(svg, "chemistry", {x: m.l + 15, y: ky, class: "pv-labq"});
     el("circle", {cx: m.l + 105, cy: ky - 5, r: 5, fill: PROD}, svg);
     txt(svg, "plastics & rubber", {x: m.l + 115, y: ky, class: "pv-labq"});
@@ -565,7 +551,7 @@ function drawTrendVariant(W, H, mobile) {
   /* The spread first, so the line reads against it. */
   el("path", {d: "M" + pts.map(p => `${xs(p.year)},${ys(p.q3)}`).join("L") +
     "L" + [...pts].reverse().map(p => `${xs(p.year)},${ys(p.q1)}`).join("L") + "Z",
-    fill: "rgba(0,139,168,.13)"}, svg);
+    fill: INK, "fill-opacity": .12}, svg);
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.5, "stroke-dasharray": "4 3"}, svg);
   txt(svg, mobile ? "1.0×: same as the county"
@@ -582,7 +568,7 @@ function drawTrendVariant(W, H, mobile) {
     `${p.year}: median ${p.med.toFixed(2)}`));
   const band0 = pts[1];
   txt(svg, mobile ? "middle half of pairings" : "the middle half of pairings sits in this band",
-    {x: xs(band0.year) + 4, y: ys(band0.q3) - 8, class: "pv-labq", fill: "#3D9CAC"});
+    {x: xs(band0.year) + 4, y: ys(band0.q3) - 8, class: "pv-labq", fill: INK});
   txt(svg, pts.at(-1).med.toFixed(2) + "×", {x: xs(years.at(-1)) + 8,
     y: ys(pts.at(-1).med) + 4, class: "pv-lab"});
   txt(svg, pts[0].med.toFixed(2) + "×", {x: xs(years[0]) + 2,
@@ -622,8 +608,9 @@ document.getElementById("premtable").innerHTML = tableView("p",
    work out that two of the six contain the other four. It is stated first now, so the
    72 arrives already explained. */
 document.getElementById("premsrc").innerHTML =
-  `<p class="src">${D.meta.source}, ${D.meta.latest}; ${FP.words} Northeast Ohio counties. Pairings too small to publish are absent, not zero.</p>
-   <details class="pv-more"><summary>More</summary><p>Ratio =
+  `<p class="src">${D.meta.source}, ${D.meta.latest}; ${FP.words} Northeast Ohio counties. Pairings too small to publish are absent, not zero.</p>`;
+document.getElementById("ratio-note").innerHTML =
+  `Ratio =
    average weekly wage &divide; the county&rsquo;s all-industry average. Two of the six
    industries, 325 chemical manufacturing and 326 plastics and rubber products, are
    groups holding the other four, so a county can appear twice: once for a group and
@@ -633,7 +620,7 @@ document.getElementById("premsrc").innerHTML =
    The ${[...new Set(D.latest_rows.map(r => r.naics))].length} tracked industries across
    ${counties.length} counties make
    ${[...new Set(D.latest_rows.map(r => r.naics))].length * counties.length} possible
-   pairings, and ${rows.length} of them are published.</p></details>`;
+   pairings, and ${rows.length} of them are published.`;
 document.getElementById("scattable").innerHTML = tableView("s",
   `Pay against the county and against the same industry nationally, ${D.meta.latest}. ` +
   `Above 1.00 means the work out-pays that comparison. Same ${rows.length} rows as the ` +
@@ -646,7 +633,7 @@ document.getElementById("scattable").innerHTML = tableView("s",
     r.vs_local_all.toFixed(2), r.vs_us.toFixed(2), N(r.emp)]));
 document.getElementById("scatsrc").innerHTML =
   `<p class="src">${D.meta.source}, ${D.meta.latest}; ${FP.words} Northeast Ohio counties.</p>
-   <details class="pv-more"><summary>More</summary><p>National
+   <details class="pv-more"><summary>How the national comparison is read</summary><p>National
    comparison: county weekly wage ÷ the same industry&rsquo;s U.S. average weekly wage. Lake County
    chemicals is the far-right dot, 2.09&times; its county and 1.04&times; its industry.</p></details>`;
 document.getElementById("trendtable").innerHTML = tableView("t",
@@ -663,7 +650,6 @@ document.getElementById("closersub").innerHTML =
 
 /* --------------------------------------------------------------------- assemble */
 const manufacturing = await PV.data("mfg.json");
-PV.scopeChip(document.querySelector(".hero-viz"), "wage-other-factories");
 const factoryRows = [];
 for (const [name, county] of Object.entries(manufacturing.counties)) {
   const cells = county.payroll_and_jobs;
@@ -686,15 +672,15 @@ function drawOpen() {
   const high = Math.max(1.75, ...factoryRows.map(r => Math.max(r.products, r.chemicals)));
   const x = ratio => 88 + (ratio - low) / (high - low) * (width - 102);
   for (const tick of [0.75, 1, 1.25, 1.5]) {
-    el("line", {x1:x(tick), x2:x(tick), y1:24, y2:height-7, stroke:tick === 1 ? "#fff" : "#586970"}, svg);
-    txt(svg, tick + "×", {x:x(tick), y:17, "text-anchor":"middle", fill:"#fff", "font-size":14});
+    el("line", {x1:x(tick), x2:x(tick), y1:24, y2:height-7, stroke:tick === 1 ? "#BDB7AC" : "#E4E0D8"}, svg);
+    txt(svg, tick + "×", {x:x(tick), y:17, "text-anchor":"middle", fill:"#3A4448", "font-size":14});
   }
   factoryRows.forEach((r,i) => {
     const y = 42 + i * 25;
-    txt(svg, r.name, {x:0, y:y+5, fill:"#fff", "font-size":15});
-    el("line", {x1:x(r.products), x2:x(r.chemicals), y1:y, y2:y, stroke:"#b7c4c6"}, svg);
-    const circle = el("circle", {cx:x(r.chemicals), cy:y, r:5, fill:"#6fd9ec"}, svg);
-    const diamond = el("path", {d:`M ${x(r.products)} ${y-6} l 6 6 -6 6 -6 -6 z`, fill:"#f4a45e"}, svg);
+    txt(svg, r.name, {x:0, y:y+5, fill:"#3A4448", "font-size":15});
+    el("line", {x1:x(r.products), x2:x(r.chemicals), y1:y, y2:y, stroke:"#BDB7AC"}, svg);
+    const circle = el("circle", {cx:x(r.chemicals), cy:y, r:5, fill:INK}, svg);
+    const diamond = el("path", {d:`M ${x(r.products)} ${y-6} l 6 6 -6 6 -6 -6 z`, fill:PROD}, svg);
     const chemicalLabel = r.name + " chemicals: " + r.chemicals.toFixed(2) + "× other factory pay";
     hoverable(circle, chemicalLabel, chemicalLabel);
     const productLabel = r.name + " plastics and rubber: " + r.products.toFixed(2) + "× other factory pay";

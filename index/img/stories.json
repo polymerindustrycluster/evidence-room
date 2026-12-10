@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "03baa4e02158f53685731a4e7b9d7deecf7fb551cfcc43d78c8e9c9d3cf38604",
+    "inputs": "55840e25619cbff5817dd5550ea699e3157dadcab2ef941ef805dd6694cb14a8",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -9,8 +9,8 @@
     }
   },
   "laborshed": {
-    "inputs": "37095bd712a8fae9a5918fbe8f998dfec3e51bdea88b139bfa852dad11c62383",
-    "alt": "Twelve by twelve matrix of jobs by work county and home county. No county fills 70 percent of the work inside it from its own residents, and four fill under half. Whether that is low is what the benchmark below settles.",
+    "inputs": "2fe34bd13a5564382c75fb04eb918c2b271b798da337c6b7df5fa309fb95c455",
+    "alt": "Ranked bars of each county’s jobs held by its own residents. Four counties, including Summit, fall below half.",
     "figure": {
       "value": "87.8%",
       "label": "jobs held by PIC-12 residents",
@@ -18,7 +18,7 @@
     }
   },
   "wages": {
-    "inputs": "40feed4fc1f7b3a853f96662c188450c3ed419b4b181ed0933119e30236b01e0",
+    "inputs": "299138b6ac7af1b47d7992439fc06d23fbefb66335afd0d585ff38c90465708c",
     "alt": "County average pay ratios. One times means the same pay as manufacturing outside both industries. Both exceed it in Ashtabula, Geauga and Portage.",
     "figure": {
       "value": "10 of 11",
@@ -99,7 +99,7 @@
     }
   },
   "realwage": {
-    "inputs": "f05a3726d83a1c5c61a8ce6571bbfea80a7f4c30af188a7662bfd2a73b458752",
+    "inputs": "a0f16818fc6f900f69104daf3c42cd78d3e61e710319fcaafe3ad637dcfb075c",
     "alt": "Each of 29 matched metros drawn twice, by average weekly wage and its purchasing power. Akron ranks 13th and 8th, above both medians.",
     "figure": {
       "value": "#8",
