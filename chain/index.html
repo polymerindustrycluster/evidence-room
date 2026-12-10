@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>What the Chain Register Holds</title>
+<title>The Register Lists Few Feedstock Firms, Many Converters</title>
 
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pv-v2">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="mast">
   <div class="wrap">
     <a class="mast-home" href="../index/"><strong>Polymer Industry Cluster</strong></a>
-    <span class="proto">Prototype</span>
   </div>
 </header>
 
@@ -27,32 +26,19 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>Which chain links are in the register?</p>
-    <h1 id="takeaway">In this register, the middle of the polymer chain is crowded and <em>the molecule end is nearly empty</em>.</h1>
-    <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic) &middot; Data GAC-PIC vault company records, Census County Business Patterns</p>
+    <h1 id="takeaway">The register lists few feedstock firms, many converters</h1>
+    <p class="stand" id="standfirst">Of <b>710 records</b> in the cluster’s company register with addresses in fourteen Northeast Ohio counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators; 144 carry no value-chain role. The register is a record inventory as of August 2026, not a count of the region’s companies.</p>
+    <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-04">4 December 2026</time>. <span data-pv-corr-sum>17 corrections since publication. Headline wording last changed 11 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-10">10 December 2026</time>. <span data-pv-corr-sum>17 corrections since publication. Headline wording last changed 11 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>register records · PIC-12+2 · Aug 2026 · GAC-PIC vault</li><li>value-chain stage · PIC-12+2 · Aug 2026 · GAC-PIC vault</li></ul>
 <p><b>This finding breaks if:</b> A fresh extract finds many more raw-material firms, or far fewer converters.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>What the Chain Register Holds</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-04">4 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The Register Lists Few Feedstock Firms, Many Converters</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-10">10 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
-    <p class="stand" id="standfirst">
-      Of the register’s <b>710 company records</b> with qualifying addresses in fourteen Northeast Ohio
-      counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators. Another 144 records carry no value-chain role.
-    </p>
     <div data-hero-figure id="chainfig"></div>
 
-    <div class="query">
-      <label class="qbox" for="q">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8FBEC6" stroke-width="2.2"
-             aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="ressub"
-               placeholder="a process, a material, a product, or a company name">
-        <button class="qclear" id="qclear" type="button" aria-label="Clear the query" hidden>&times;</button>
-      </label>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Example queries" aria-describedby="ressub"></div>
 
     <div class="chainwrap">
       <svg id="chain" viewBox="0 0 1240 516" role="img" aria-labelledby="chain-title">
@@ -61,33 +47,88 @@
       </svg>
       <div id="chainbars" role="group" aria-label="Companies at each stage of the chain" aria-describedby="ressub"></div>
 
-      <div class="legend">
-        <span class="key"><i style="background:linear-gradient(90deg,#2E93A6,var(--t4),#3FA7B6)"></i>
-          <b>Classified companies.</b> Ribbon width counts the companies at that stage.</span>
-        <span class="key">
-          <svg width="28" height="11" aria-hidden="true"><line x1="0" y1="6" x2="28" y2="6"
-            stroke="#EAF4F5" stroke-width="1.6" stroke-dasharray="5 4" opacity=".62"/></svg>
-          <b>Expected shape.</b> Where the ribbon would run if these fourteen counties matched
-          the stage mix of the other 1,124 records in the same register.</span>
-        <span class="key" id="scalenote"></span>
-      </div>
     </div>
 
-    <div class="hero-row" id="figs"></div>
+    <div class="legend">
+      <span class="key"><i style="background:#188295"></i>
+        <b>Classified companies.</b> Ribbon width counts the companies at that stage.</span>
+      <span class="key">
+        <svg width="28" height="11" aria-hidden="true"><line x1="0" y1="6" x2="28" y2="6"
+          stroke="#585955" stroke-width="1.6" stroke-dasharray="5 4"/></svg>
+        <b>Expected shape.</b> Where the ribbon would run if these fourteen counties matched
+        the stage mix of the other 1,124 records in the same register.</span>
+      <span class="key" id="scalenote"></span>
+    </div>
+
+
+    <div class="query">
+      <label class="qbox" for="q">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#656661" stroke-width="2.2"
+             aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="ressub"
+               placeholder="a process, a material, a product, or a company name">
+        <button class="qclear" id="qclear" type="button" aria-label="Clear the query" hidden>&times;</button>
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Example queries" aria-describedby="ressub"></div>
   </div>
 </section>
 
-<section class="band paper">
+<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
+
+
+<section class="beat" id="sdband">
+  <div class="wrap">
+    <h2>Applications and register records concentrate at different stages</h2>
+    <p class="lede">PIC’s 2026 funding round received
+      <b>20 applications naming conversion</b> and <b>26 naming raw materials and feedstock</b>.
+      The round counted all 59 applications wherever the applicant sits; 38 are in Ohio.
+      These counts do not measure capacity, competition or market demand.</p>
+    <div class="legend">
+      <span><i style="background:#188295"></i> Register records carrying a value-chain role, fourteen Northeast Ohio counties</span>
+      <span><i style="background:#C85F0C"></i> 2026 applications naming that stage, all 59, unfiltered by geography</span>
+    </div>
+    <div class="chart"><svg id="sd" role="img" aria-labelledby="sd-t">
+      <title id="sd-t">Register records carrying a value-chain role in the fourteen
+        Northeast Ohio counties, and all 59 applications to the 2026 round wherever the
+        applicant sits, at each value-chain stage, on separate scales.</title>
+    </svg></div>
+    <div id="sdtable"></div>
+    <p class="src">Companies and applications are different units, so each side of the shared
+      center line carries its own scale. A company can sit at more than one stage, and so can an
+      application, so the stage counts on each side add up to more than the companies and
+      applications themselves. Companies: GAC-PIC vault, the 490 of 710 regional records that
+      carry one of the stage roles drawn here. Applications:
+      PIC’s 2026 intake export (pic-innovation-intake-export-2026-07-07.csv), all 59 rows. Six
+      named a position outside the taxonomy and one named none.</p>
+    <details class="pv-more"><summary>What the two counts leave out</summary>
+      <p>Of the 710 regional
+      records, 566 carry a classified role and 490 carry one of the stage roles drawn here;
+      the other 76 carry only distribution, logistics, construction, engineering or energy
+      roles, which no stage on this chart covers.</p>
+      <p>Applications reflect one funding round, including its eligibility rules and applicants’ awareness of it.</p></details>
+  </div>
+</section>
+
+<section class="beat" id="rolesband">
+  <div class="wrap">
+    <h2>490 of 710 records carry a stage role</h2>
+    <div class="chart"><svg id="roles" role="img" aria-labelledby="roles-t"><title id="roles-t">Bar chart of the 710 regional records: 490 with a stage role, 76 with only supporting roles, 144 with no value-chain role.</title></svg></div>
+    <div id="rolestable"></div>
+  </div>
+</section>
+
+<section class="beat">
   <div class="wrap">
     <h2 id="maptitle">Where the register has classified companies</h2>
     <p class="lede">Darker counties contain more classified company records in this register.</p>
     <div class="legend" aria-label="Company records per county">
-      <span><i style="background:#F2EFEA"></i> 0</span>
-      <span><i style="background:#E4EFF0"></i> 1–24</span>
-      <span><i style="background:#9FD2DA"></i> 25–49</span>
-      <span><i style="background:#3D9CAC"></i> 50–99</span>
-      <span><i style="background:#1A8A9E"></i> 100–199</span>
-      <span><i style="background:#0C6473"></i> 200+</span>
+      <span><i style="background:#E4E0D8"></i> 0</span>
+      <span><i style="background:#188295;opacity:.18"></i> 1–24</span>
+      <span><i style="background:#188295;opacity:.35"></i> 25–49</span>
+      <span><i style="background:#188295;opacity:.55"></i> 50–99</span>
+      <span><i style="background:#0C6473"></i> 100–199</span>
+      <span><i style="background:#073F49"></i> 200+</span>
     </div>
     <div class="mapgrid">
       <div>
@@ -104,41 +145,6 @@
       </div>
     </div>
     <p class="src" id="mapsrc"></p>
-  </div>
-</section>
-
-
-<section class="band paper" id="sdband" style="border-top:1px solid var(--line)">
-  <div class="wrap">
-    <h2>Applications and register records concentrate at different stages</h2>
-    <p class="lede">The register includes <b>235 converters and fabricators</b>, compared with
-      <b>12 raw-material and feedstock companies</b>. PIC’s 2026 funding round received
-      <b>20 applications naming conversion</b> and <b>26 naming raw materials and feedstock</b>.
-      The round counted all 59 applications wherever the applicant sits; 38 are in Ohio.
-      These counts do not measure capacity, competition or market demand.</p>
-    <div class="legend">
-      <span><i style="background:#1A8A9E"></i> Register records carrying a value-chain role, fourteen Northeast Ohio counties</span>
-      <span><i style="background:#C85F0C"></i> 2026 applications naming that stage, all 59, unfiltered by geography</span>
-    </div>
-    <div class="chart"><svg id="sd" role="img" aria-labelledby="sd-t">
-      <title id="sd-t">Register records carrying a value-chain role in the fourteen
-        Northeast Ohio counties, and all 59 applications to the 2026 round wherever the
-        applicant sits, at each value-chain stage, on separate scales.</title>
-    </svg></div>
-    <div id="sdtable"></div>
-    <p class="src">Companies and applications are different units, so each side of the shared
-      center line carries its own scale. A company can sit at more than one stage, and so can an
-      application, so the stage counts on each side add up to more than the companies and
-      applications themselves. Companies: GAC-PIC vault, the 490 of 710 regional records that
-      carry one of the stage roles drawn here. Applications:
-      PIC’s 2026 intake export (pic-innovation-intake-export-2026-07-07.csv), all 59 rows. Six
-      named a position outside the taxonomy and one named none.</p>
-    <details class="pv-more"><summary>More</summary>
-      <p>Of the 710 regional
-      records, 566 carry a classified role and 490 carry one of the stage roles drawn here;
-      the other 76 carry only distribution, logistics, construction, engineering or energy
-      roles, which no stage on this chart covers.</p>
-      <p>Applications reflect one funding round, including its eligibility rules and applicants’ awareness of it.</p></details>
   </div>
 </section>
 

@@ -69,12 +69,11 @@ a{color:var(--teal)}
 .chip[aria-pressed=true]{background:var(--lime);border-color:var(--text);color:var(--text)}
 
 /* ------------------------------------------------------------------- chain */
-.hero .wrap > .chainwrap{max-width:none;margin:18px -18px 0;padding:18px;
-  background:var(--panel);color:#fff}
+.hero .wrap > .chainwrap{max-width:none;margin:18px auto 0;padding:0;
+  background:none;color:var(--text)}
 #chain{display:block;width:100%;height:auto}
 @media (min-width:761px){
   .hero .wrap > .chainwrap{width:var(--figure)}
-  .chainwrap .legend{max-width:var(--measure)}
 }
 @media (min-width:901px) and (max-width:1015px){
   #chain{display:none}
@@ -85,37 +84,37 @@ a{color:var(--teal)}
    ribbon down makes its labels illegible, so the phone gets a different form. */
 #chainbars{display:none}
 .cbar{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;
-  border-bottom:1px solid rgba(255,255,255,.13);cursor:pointer}
-.cbar:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+  border-bottom:1px solid #E4E0D8;cursor:pointer}
+.cbar:focus-visible{outline:2px solid #188295;outline-offset:3px}
 .cbar .cb-lab{font-size:var(--fs-4);font-weight:700;
   align-self:center}
 .cbar .cb-num{font-size:var(--fs-2);font-weight:900;line-height:1}
-.cbar .cb-track{grid-column:1/-1;height:11px;outline:1px solid var(--t4);position:relative;
+.cbar .cb-track{grid-column:1/-1;height:11px;outline:1px solid #188295;position:relative;
   margin:5px 0 0}
-.cbar .cb-fill{position:absolute;inset:0 auto 0 0;background:var(--t4)}
-.cbar .cb-exp{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+.cbar .cb-fill{position:absolute;inset:0 auto 0 0;background:#188295}
+.cbar .cb-exp{position:absolute;top:-3px;bottom:-3px;width:2px;background:#141A1C}
 .cbar .cb-sub{grid-column:1/-1;font-size:var(--fs-4);margin:5px 0 0}
-.cbar[aria-pressed=true] .cb-lab{text-decoration:underline var(--lime) 2px;text-underline-offset:3px}
+.cbar[aria-pressed=true] .cb-lab{text-decoration:underline #188295 2px;text-underline-offset:3px}
 .tierlab{font-size:15.7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  fill:#9FCBD2}
-.tiernum{font-size:44px;font-weight:900;fill:#fff;letter-spacing:-.03em}
-.tiernum.thin{fill:var(--lime)}
+  fill:#585955}
+.tiernum{font-size:44px;font-weight:900;fill:#141A1C;letter-spacing:-.03em}
+.tiernum.thin{fill:#C85F0C}
 /* This label sits on the INK ground, not on paper: #7FB3BC read 2.94:1 there and
    --pv-muted (a paper colour) read 1.36:1, which was my own wrong fix. #C6E2E6 is
    the house muted FOR THE DARK GROUND and clears 5:1. */
-.tiersub{font-size:15.7px;fill:#C6E2E6}
+.tiersub{font-size:15.7px;fill:#656661}
 .tierhit{cursor:pointer}
-.tierhit:hover .tiernum{fill:var(--lime)}
+.tierhit:hover .tiernum{fill:#188295}
 .tierhit:focus{outline:none}
-.tierhit:focus-visible rect.hit{stroke:var(--lime);stroke-width:2}
-.tier-on .tiernum{fill:var(--lime);text-decoration:underline}
-.expected{fill:none;stroke:#EAF4F5;stroke-width:1.5;stroke-dasharray:5 4;opacity:.62}
+.tierhit:focus-visible rect.hit{stroke:#188295;stroke-width:2}
+.tier-on .tiernum{fill:#188295;text-decoration:underline}
+.expected{fill:none;stroke:#585955;stroke-width:1.5;stroke-dasharray:5 4}
 .breakmark{font-size:15.7px;font-weight:800;text-transform:uppercase;
-  fill:var(--lime)}
+  fill:#C85F0C}
 /* On the ink ground: #7FB3BC reads 2.94:1 there. Same fix as .tiersub. */
-.axisnote{font-size:15.7px;fill:#C6E2E6}
+.axisnote{font-size:15.7px;fill:#656661}
 .legend{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin:6px 0 0;
-  padding:14px 0 34px;border-top:1px solid rgba(255,255,255,.14);font-size:var(--fs-4);color:var(--muted)}
+  padding:14px 0 34px;border-top:1px solid #E4E0D8;font-size:var(--fs-4);color:var(--muted)}
 .hero .legend,.hero .legend b{color:inherit}
 .hero .legend{padding-bottom:0}
 .legend b{color:var(--text);font-weight:700}

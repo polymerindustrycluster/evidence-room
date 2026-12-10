@@ -6,7 +6,7 @@ const N = n => n.toLocaleString("en-US");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Keep the initial HTML headline and the unfiltered interactive headline aligned. */
-const DEK = "In this register, the middle of the polymer chain is crowded and <em>the molecule end is nearly empty</em>.";
+const DEK = "The register lists few feedstock firms, many converters";
 
 /* ------------------------------------------------------------ vocabulary */
 const ALIAS = {
@@ -128,15 +128,9 @@ function drawChain(hits) {
 
   const defs = el("defs");
   const grad = el("linearGradient", {id:"ribbon", x1:"0", y1:"0", x2:"1", y2:"0"});
-  [["0%","#2E93A6"],["42%","var(--t4)"],["100%","#3FA7B6"]].forEach(([o,c]) =>
+  [["0%","#188295"],["100%","#188295"]].forEach(([o,c]) =>
     grad.appendChild(el("stop", {offset:o, "stop-color":c})));
   defs.appendChild(grad);
-  const hatch = el("pattern", {id:"hatch", width:"7", height:"7",
-    patternUnits:"userSpaceOnUse", patternTransform:"rotate(45)"});
-  hatch.appendChild(el("rect", {width:"7", height:"7", fill:"#0C6473"}));
-  hatch.appendChild(el("line", {x1:"0", y1:"0", x2:"0", y2:"7",
-    stroke:"#2C7A88", "stroke-width":"3.5"}));
-  defs.appendChild(hatch);
   chainSvg.appendChild(defs);
 
   // The expected-shape guide compares the whole classified base against the
@@ -170,7 +164,7 @@ function drawChain(hits) {
     g.appendChild(el("rect", {class:"hit", x:x-58, y:CH.top-92, width:116,
       height:CH.h-CH.top+62, fill:"transparent"}));
     g.appendChild(el("line", {x1:x, y1:CH.top-30, x2:x, y2:CH.h-CH.botPad+42,
-      stroke:"rgba(255,255,255,.16)", "stroke-width":"1"}));
+      stroke:"#E4E0D8", "stroke-width":"1"}));
 
     const num = el("text", {class:"tiernum" + (thin ? " thin" : ""), x, y:CH.top-42,
       "text-anchor":"middle"});
@@ -288,9 +282,12 @@ function drawMap(hits) {
   hits.forEach(c => liveCount[c.c] = (liveCount[c.c]||0) + 1);
   const filtered = state.q.trim() !== "" || state.tier !== null;
 
-  const ramp = ["#E4EFF0", "#9FD2DA", "#3D9CAC", "#1A8A9E", "#0C6473"];
-  const shade = count => count === 0 ? "#F2EFEA"
-    : ramp[[25, 50, 100, 200].filter(boundary => count >= boundary).length];
+  /* Six classes from the colour tokens: grey for none, the action teal at three strengths, then ink and deep. */
+  const KS = [["#E4E0D8", 1], ["#188295", .18], ["#188295", .35], ["#188295", .55], ["#0C6473", 1], ["#073F49", 1]];
+  const cls = count => count === 0 ? 0 : 1 + [25, 50, 100, 200].filter(boundary => count >= boundary).length;
+  const shade = count => KS[cls(count)][0];
+  const alpha = count => KS[cls(count)][1];
+  const ink = count => cls(count) >= 4 ? "#FAF9F7" : "#141A1C";
 
   [...mapSvg.childNodes].forEach(n => {
     if (!(n.nodeType === 1 && n.tagName.toLowerCase() === "title")) mapSvg.removeChild(n); });
@@ -305,7 +302,7 @@ function drawMap(hits) {
       }).join("") + "Z").join("")).join("");
     const on = state.county === r.name;
     const path = el("path", {class:"county" + (on ? " on" : ""), d,
-      fill: shade(val), tabindex:"0", role:"button", "aria-pressed":String(on),
+      fill: shade(val), "fill-opacity": alpha(val), tabindex:"0", role:"button", "aria-pressed":String(on),
       "data-focuskey":"county:" + r.name,
       "aria-label":`${r.name} County: ${val} ${filtered ? "matching" : "classified"} company records, ` +
                    `${rec.cbp_estab} Census establishments.`});
@@ -316,12 +313,12 @@ function drawMap(hits) {
     });
     mapSvg.appendChild(path);
     const t = el("text", {class:"clab", x:(cx/n).toFixed(0), y:(cy/n).toFixed(0),
-      "text-anchor":"middle", fill: PV.onFill(shade(val))});
+      "text-anchor":"middle", fill: ink(val)});
     t.textContent = r.name;
     mapSvg.appendChild(t);
     const v = el("text", {class:"clab", x:(cx/n).toFixed(0),
       y:(cy/n + 14).toFixed(0), "text-anchor":"middle",
-      fill: PV.onFill(shade(val))});
+      fill: ink(val)});
     v.textContent = val;
     mapSvg.appendChild(v);
   });
@@ -452,8 +449,7 @@ function headline(hits) {
        the static one was not, so a reader without JavaScript met the old universal
        ("Every company ... classified in the fourteen counties") while a reader with it met
        a bug report. Two deks, two findings, one page. */
-    sf.innerHTML = `Of the register’s <b>${N(meta.neo_total)} company records</b> with qualifying addresses in fourteen Northeast Ohio
-      counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators. Another ${N(meta.unclassified)} records carry no value-chain role.`;
+    sf.innerHTML = `Of <b>${N(meta.neo_total)} records</b> in the cluster’s company register with addresses in fourteen Northeast Ohio counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators; ${N(meta.unclassified)} carry no value-chain role. The register is a record inventory as of August 2026, not a count of the region’s companies.`;
     return;
   }
   const cties = new Set(hits.map(h => h.c).filter(Boolean));
@@ -548,8 +544,8 @@ if (hash.get("county")) state.county = hash.get("county");
 
 
 /* --------------------------------------- supply vs demand, one spine ------ */
+const VIZ = await PV.data("viz-data.json");
 {
-  const VIZ = await PV.data("viz-data.json");
   const {el, txt, ticks, frame, hoverable, tableView, SEQ, CAT} = PV;
   const rows = VIZ.spine;
   const W = 1100, H = 60 + rows.length*46 + 70, m = {t:44, b:66};
@@ -568,9 +564,9 @@ if (hash.get("county")) state.county = hash.get("county");
     const y = m.t + i*46, bh = 22;
     txt(svg,r.label,{x:mid,y:y+bh-4,"text-anchor":"middle",class:"pv-lab"});
     el("rect",{x:xL(r.supply),y:y+bh+4,width:mid-gap/2-xL(r.supply),height:14,
-      fill:SEQ[4],rx:4},svg);
+      fill:"#188295",rx:4},svg);
     el("rect",{x:mid+gap/2,y:y+bh+4,width:(r.demand/maxD)*half,height:14,
-      fill:CAT[1],rx:4},svg);
+      fill:"#C85F0C",rx:4},svg);
     txt(svg,r.supply,{x:xL(r.supply)-9,y:y+bh+16,"text-anchor":"end",class:"pv-lab"});
     txt(svg,r.demand,{x:xR(r.demand)+9,y:y+bh+16,class:"pv-lab"});
     const ratio = r.demand ? (r.supply/r.demand) : null;
@@ -587,6 +583,32 @@ if (hash.get("county")) state.county = hash.get("county");
     rows.map(r=>[r.label, r.supply, r.demand,
       r.demand ? (r.supply/r.demand).toFixed(1) : "—",
       "$" + r.demand_usd.toLocaleString("en-US")]));
+}
+
+/* Beat: what the 710 records carry. Three counts the page already prints. */
+{
+  const stageN = VIZ.supply_meta.spine_classified, cls = meta.neo_total - meta.unclassified;
+  const rows = [["Stage role", stageN, "#188295"],
+    ["Supporting roles only", cls - stageN, "#BDB7AC"],
+    ["No value-chain role", meta.unclassified, "#E4E0D8"]];
+  const MOB = matchMedia("(max-width:640px)");
+  const drawRoles = () => {
+    const W = MOB.matches ? 375 : 1100, bh = MOB.matches ? 22 : 28, gap = 16;
+    const {svg} = PV.chart("roles", {W, H: 12 + rows.length * (bh + gap), m: {t: 12, r: 8, b: 8, l: 8}});
+    const lw = MOB.matches ? 150 : 230, pad = MOB.matches ? 50 : 80, mx = Math.max(...rows.map(r => r[1]));
+    const x = v => lw + v / mx * (W - lw - pad);
+    rows.forEach(([lab, v, c], i) => {
+      const y = 12 + i * (bh + gap);
+      PV.txt(svg, lab, {x: 0, y: y + bh / 2 + 5, class: "pv-lab"});
+      PV.el("rect", {x: lw, y, width: x(v) - lw, height: bh, fill: c}, svg);
+      PV.txt(svg, N(v), {x: x(v) + 8, y: y + bh / 2 + 5, class: "pv-lab"}, svg);
+    });
+    svg.setAttribute("viewBox", `0 0 ${W} ${12 + rows.length * (bh + gap)}`);
+  };
+  document.getElementById("rolestable").innerHTML = PV.tableView("rl", "Records by role",
+    ["Records", "Count"], rows.map(([l, v]) => [l, N(v)]));
+  drawRoles();
+  MOB.addEventListener("change", drawRoles);
 }
 
 drawCoverage();
