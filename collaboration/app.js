@@ -21,7 +21,14 @@
  */
 /* THE COLUMN, 1:1. LAYOUT-SPEC rule 2 — a 1100-unit viewBox scaled into a 728px column
    renders 12px type at 9px. Recipe: _data/LAYOUT-CONVERSION-RECIPE.md */
-const COL = 728;
+const colW = id => Math.max(320, Math.round(document.getElementById(id).parentElement.getBoundingClientRect().width));
+const redraws = [];
+let pending = false;
+addEventListener("resize", () => {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; redraws.forEach(f => f()); });
+}, {passive: true});
 
 (async () => {
 "use strict";
@@ -89,7 +96,8 @@ PV.figures([
 ]);
 
 /* ------------------------------------------------------------- 1. the record */
-{
+const drawJoint = () => {
+  const COL = colW("joint");
   /* BARS, not a line. These are counts of discrete things in a year, small enough that the
      eye should read each year as a quantity rather than as a point on a trajectory — and a
      line through counts this small implies an interpolation between years that does not
@@ -99,8 +107,8 @@ PV.figures([
   const xs = i => m.l + (i + 0.5) * (w / S.length);
   const ys = v => m.t + h - (v / max) * h;
   frame(svg, {x: m.l, y: m.t, w, h, xs: i => xs(i), ys, yt: ticks(0, max, 5),
-    xt: S.map((_, i) => i).filter(i => i % 2 === 0),
-    xfmt: i => S[i].year, xlab: "Year", ylab: "Works listing both universities"});
+    xt: S.map((_, i) => i).filter(i => i % (COL < 500 ? 4 : 2) === 0),
+    xfmt: i => S[i].year, xlab: "Year", ylab: COL < 500 ? "Works naming both" : "Works listing both universities"});
   const bw = Math.min(46, (w / S.length) * 0.68);
   S.forEach((r, i) => {
     const x = xs(i) - bw / 2;
@@ -140,10 +148,12 @@ PV.figures([
      Matching the word “polymer” in the text returned 24 of these papers; the subject classification returns
      ${T.polymer_total}, and ${T.bio_total} in biomaterials, at most ${T.subject_total} between them.
      A paper naming both universities proves neither a two-person collaboration nor an institutional relationship.</p></details>`;
-}
+};
+drawJoint(); redraws.push(drawJoint);
 
 /* ------------------------------------------------------------ 2. the control */
-{
+const drawControl = () => {
+  const COL = colW("control");
   /* TWO STACKED PANELS sharing one year axis. The first draft drew the rate band below the
      plot frame using the chart’s bottom margin, which put its label on top of the x-axis
      ticks and its numbers outside the box entirely. Two quantities on two scales get two
@@ -163,10 +173,10 @@ PV.figures([
   const xs = y => m.l + ((y - S[0].year) / (last.year - S[0].year)) * w;
   const yo = v => m.t + P1 - (v / maxOwn) * P1;
   const yr = v => top2 + P2 - (v / maxRate) * P2;
-  const XT = S.map(r => r.year).filter((_, i) => i % 2 === 0);
+  const XT = S.map(r => r.year).filter((_, i) => i % (COL < 500 ? 4 : 2) === 0);
 
   frame(svg, {x: m.l, y: m.t, w, h: P1, xs, ys: yo, yt: ticks(0, maxOwn, 4), yfmt: N,
-    xt: XT, ylab: "Each university’s own works per year"});
+    xt: XT, ylab: COL < 500 ? "Works per year" : "Each university’s own works per year"});
   const line = (key, dash) =>
     el("path", {d: "M" + S.map(r => `${xs(r.year)},${yo(r[key])}`).join("L"), fill: "none",
       stroke: "#bdb7ac", "stroke-width": 1.5, ...(dash ? {"stroke-dasharray": dash} : {})}, svg);
@@ -181,7 +191,7 @@ PV.figures([
     "text-anchor": "end", class: "pv-labq"});
 
   frame(svg, {x: m.l, y: top2, w, h: P2, xs, ys: yr, yt: ticks(0, maxRate, 3),
-    xt: XT, xlab: "Year", ylab: "Works naming both per 1,000 of Akron’s own output"});
+    xt: XT, xlab: "Year", ylab: COL < 500 ? "Per 1,000 of Akron’s works" : "Works naming both per 1,000 of Akron’s own output"});
   S.forEach(r => {
     el("rect", {x: xs(r.year) - 9, y: yr(r.per_1k_akron), width: 18,
       height: Math.max(1, top2 + P2 - yr(r.per_1k_akron)), fill: CAT[0]}, svg);
@@ -213,13 +223,15 @@ PV.figures([
      ${S[FALL_FROM].per_1k_akron} works naming both per thousand of Akron’s output in
      ${S[FALL_FROM].year} to ${TROUGH.per_1k_akron} in ${TROUGH.year}, and came back to
      ${last.per_1k_akron} in ${last.year} on ${last.joint} papers.</p></details>`;
-}
+};
+drawControl(); redraws.push(drawControl);
 
 /* ------------------------------------------------------------- 3. the awards */
-{
+const drawAwards = () => {
+  const COL = colW("awards");
   const A = D.joint_awards;
   const {svg, m, w} = chart("awards", {W: COL, rows: A.length, rowH: 48,
-    m: {t: 40, r: 24, b: 54, l: 52}});
+    m: {t: 40, r: 84, b: 54, l: 52}});
   /* l was 48: the end-anchored start-year labels at l-12 ran 1.4px past the left edge
      below 760px. Same ship-route as the control chart's clip: CI's fast suite skips
      the width sweeps. 2026-09-01. */
@@ -236,7 +248,8 @@ PV.figures([
       fill: INK}, svg);
     txt(svg, usd(r.amount), {x: xs(r.amount) + 8, y: y + 16, class: "pv-lab"});
     const t = r.title.replace(/\s+/g, " ").replace(/^Collaborative Research:\s*/i, "");
-    txt(svg, t.length > 74 ? t.slice(0, 73) + "…" : t,
+    const maxCh = Math.min(74, Math.floor(w / 7.4));
+    txt(svg, t.length > maxCh ? t.slice(0, maxCh - 1) + "…" : t,
       {x: m.l + 2, y: y + 38, class: "pv-labq"});
     hoverable(el("rect", {x: m.l, y: y - 6, width: w, height: 44, fill: "transparent"}, svg),
       `<b>${r.title}</b><br>started ${r.start}<br><span class="v">${usd(r.amount)}</span><br>
@@ -258,7 +271,8 @@ PV.figures([
      principal investigator: that is one researcher moving between the universities. <b>This measure queries the NSF Awards API and
      nothing else:</b> no other federal agency, no industry contract, no state award, no
      subaward, and no unfunded collaboration.</p></details>`;
-}
+};
+drawAwards(); redraws.push(drawAwards);
 
 document.getElementById("closersub").innerHTML =
   `At least ${Math.floor((1 - T.subject_total / T.coauthored) * 100)} percent of the papers naming both universities are classified in neither polymers and plastics nor biomaterials. Publication databases and grant records do not systematically capture industry contracts, consortium membership, joint teaching or conversations.`;

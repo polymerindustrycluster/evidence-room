@@ -20,7 +20,14 @@
  */
 /* THE COLUMN, 1:1. LAYOUT-SPEC rule 2 — a 1100-unit viewBox scaled into a 728px column
    renders 12px type at 9px. Recipe: _data/LAYOUT-CONVERSION-RECIPE.md */
-const COL = 728;
+const colW = id => Math.max(320, Math.round(document.getElementById(id).parentElement.getBoundingClientRect().width));
+const redraws = [];
+let pending = false;
+addEventListener("resize", () => {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; redraws.forEach(f => f()); });
+}, {passive: true});
 
 (async () => {
 "use strict";
@@ -114,7 +121,8 @@ PV.figures([
 ]);
 
 /* --------------------------------------------------------------------- 1. the map */
-{
+const drawMap = () => {
+  const COL = colW("map");
   /* EQUIRECTANGULAR, deliberately. It is the projection that distorts area worst at the
      poles, and it is still the right one here: nothing is being compared BY AREA, the
      marks are points, and a reader locating Sichuan or Oak Ridge is helped by a grid they
@@ -169,7 +177,7 @@ PV.figures([
   pts.forEach(p => {
     if (placed.length >= 3) return;
     const x = px(p.lon), y = py(p.lat);
-    if (placed.some(q => Math.abs(q.x - x) < 260 && Math.abs(q.y - y) < 34)) return;
+    if (placed.some(q => Math.abs(q.x - x) < 340 && Math.abs(q.y - y) < 34)) return;
     placed.push({x, y, p});
   });
   /* Cut at a WORD boundary. Slicing at a fixed character count produced "Chinese Academy
@@ -231,7 +239,8 @@ PV.figures([
      dropped.` : ""}
      ${N(T.no_corresponding)} of the ${N(T.works)} papers name no corresponding author at
      all; they are in the total and in neither direction.</p></details>`;
-}
+};
+drawMap(); redraws.push(drawMap);
 
 /* ------------------------------------------------------------ 2. which direction */
 {
@@ -244,12 +253,13 @@ PV.figures([
      6px at 360. Measured from what this browser paints, it fits on either. The labels
      grow from 14.2 to 16 units at 760px, so a resize across that line measures again. */
   const drawDir = () => {
+    const COL = colW("dir");
     const {svg, m, w} = chart("dir", {W: COL, rows: R.length, rowH: 26,
       m: {t: 40, r: 8, b: 54, l: gutter("dir", COL, R.map(p => [label(p), "pv-lab"]))}});
     const max = Math.max(...R.map(p => p.total)) * 1.06;
     const xs = v => m.l + (v / max) * w;
     frame(svg, {x: m.l, y: m.t, w, h: R.length * 26, xs, ys: () => 0,
-      xt: ticks(0, max, 5), xlab: "Shared papers", ylab: "Institution"});
+      xt: ticks(0, max, COL < 500 ? 2 : 5), xlab: "Shared papers", ylab: "Institution"});
     R.forEach((p, i) => {
       const y = m.t + i * 26 + 4;
       txt(svg, label(p), {x: m.l - GUT, y: y + 15, "text-anchor": "end", class: "pv-lab"});
@@ -266,6 +276,7 @@ PV.figures([
     });
   };
   drawDir();
+  redraws.push(drawDir);
   matchMedia("(max-width: 760px)").addEventListener("change", drawDir);
   onFonts(drawDir);
   document.getElementById("dirtable").innerHTML = tableView("dr",
@@ -297,7 +308,8 @@ PV.figures([
 }
 
 /* ------------------------------------------------------------------- 3. impact */
-{
+const drawImpact = () => {
+  const COL = colW("impact");
   /* A DISTRIBUTION, not an average. The mean FWCI here is 2.02 and the median is 1.10:
      a long right tail pulls the mean to nearly twice the typical paper, so quoting the
      mean would describe a handful of papers and imply it described all of them. The two
@@ -312,13 +324,12 @@ PV.figures([
   frame(svg, {x: m.l, y: m.t, w, h, xs: i => m.l + (i + 0.5) * bw, ys,
     yt: ticks(0, max, 5), yfmt: v => v.toFixed(1) + "×",
     xt: dec.map((_, i) => i), xfmt: i => LAB[i],
-    xlab: "Where a paper sits in the region’s own distribution",
-    ylab: "Citations against the world average for its field and year"});
+    xlab: COL < 500 ? "Place among the region’s papers" : "Where a paper sits in the region’s own distribution",
+    ylab: COL < 500 ? "Line: world average, 1.0×" : "Citations against the world average, the line, 1.0×"});
   /* The world average is the whole point of a normalised measure, so it is drawn. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1),
     stroke: "var(--pv-axis)", "stroke-width": 1.5}, svg);
-  txt(svg, "1.0×, the world average", {x: m.l + 8, y: ys(1) - 8,
-    class: "pv-labq"});
+  
   dec.forEach((v, i) => {
     const x = m.l + i * bw + bw * 0.18;
     el("rect", {x, y: ys(v), width: bw * 0.64, height: m.t + h - ys(v),
@@ -336,7 +347,8 @@ PV.figures([
      A few high scores pull the mean (${T.fwci_mean}×) to ${(T.fwci_mean / T.fwci_median).toFixed(1)} times the typical paper. At least a tenth of scored papers had zero impact on this measure (the ${dec[0].toFixed(1)}× bar).</p>
      <details class="pv-more"><summary>Papers in the top hundredth</summary><p>Of the ${N(T.pct_n)} papers scored for citation percentile,
      ${(T.top1_share * 100).toFixed(1)} percent reach the top hundredth.</p></details>`;
-}
+};
+drawImpact(); redraws.push(drawImpact);
 
 document.getElementById("closersub").innerHTML =
   `Counted by partner country, ${pctf(T.us_share)} of the collaboration is domestic and

@@ -171,7 +171,7 @@
     }
   },
   "reach": {
-    "inputs": "f218cf73fc755b3bec0eb7324ed93c7c0db1d1b706062324644e46777c7dbe9c",
+    "inputs": "7f05858fd1276a5767525d38ac33e04413b32ff3289cbeacb5c080d9c1f59862",
     "alt": "All 1,448 works drawn as one bar split three ways: 985 with a corresponding author here, 237 with one elsewhere, 226 naming no corresponding author.",
     "figure": {
       "value": "81%",
@@ -180,7 +180,7 @@
     }
   },
   "collaboration": {
-    "inputs": "04d305b1c8d9548de740726efb45d3d930a06800ef1fd5a56203bd97de59e41d",
+    "inputs": "ae51d5a359d04753f96343a451ca583a702beb2cf0f9afffe4b91acc8b60fea0",
     "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
     "figure": {
       "value": "8 of 208",
