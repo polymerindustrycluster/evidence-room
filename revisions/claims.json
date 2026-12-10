@@ -19,7 +19,7 @@
       "id": "rev-share",
       "text": "About 95 percent of published months were revised at least once (hero card).",
       "source": "ALFRED archival vintages for three PPI series; reference months January 2019 to July 2026",
-      "scope": {"industry": "three PPI series", "place": "US", "period": "Jan 2019–Jul 2026", "source": "ALFRED", "unchipped": "The revision tiles share the scope printed under the direction tile."},
+      "scope": {"industry": "three PPI series", "place": "US", "period": "Jan 2019–Jul 2026", "source": "ALFRED"},
       "assert": "0.92 <= len(D['periods']) / len(set((r['series'], r['date']) for r in D['all'])) <= 0.98",
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])))",
       "falsified_if": "A refetch adds recent months not yet revised, pulling the share down over time."
@@ -32,7 +32,7 @@
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])), len(set((r['series'], r['date']) for r in D['all'])) - len(D['periods']))",
       "falsified_if": "Any refetch: a new reference month, or a first revision landing on one of the 14 unrevised months, moves either count. Both numbers are printed as exact counts in the standfirst, so either change makes the sentence wrong.",
       "breaks_if": "Many months prove unrevised, or typical revisions grow well past a fraction of a percent.",
-      "guards": "Almost every month of these three price series moved after publication, by almost nothing.",
+      "guards": "Three price series were revised often, by little",
       "counts": [
         {"figure": "259 of their 273 monthly figures", "noun": "were later changed"}
       ]
@@ -94,7 +94,7 @@
       "assert": "(lambda dn, up: (dn, up) == (121, 137) and (lambda n, k: sum(math.comb(n, i) for i in range(n + 1) if abs(i - n / 2) >= abs(k - n / 2)) / 2 ** n)(dn + up, up) > 0.05)(len([p for p in D['periods'] if p['pct'] is not None and p['pct'] < 0]), len([p for p in D['periods'] if p['pct'] is not None and p['pct'] > 0]))",
       "actual": "(lambda dn, up: (dn, up, (lambda n, k: sum(math.comb(n, i) for i in range(n + 1) if abs(i - n / 2) >= abs(k - n / 2)) / 2 ** n)(dn + up, up)))(len([p for p in D['periods'] if p['pct'] is not None and p['pct'] < 0]), len([p for p in D['periods'] if p['pct'] is not None and p['pct'] > 0]))",
       "falsified_if": "Either count changes, or the split becomes lopsided enough that a fair coin would produce it less than one time in twenty, at which point 'close to an even split' is the wrong reading and the card, the chart annotation and the section lede all have to say so instead. Until 2026-08-28 those three surfaces asserted the opposite, that first estimates run slightly low: 137 of 258 is 53.1 percent, eight months from even against a standard deviation of 8.0, and a two-sided binomial test puts it at p = 0.35.",
-      "scope": {"industry": "three PPI series", "place": "US", "period": "2019–2026", "source": "ALFRED"}
+      "scope": {"industry": "three PPI series", "place": "US", "period": "2019–2026", "source": "ALFRED", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "rev-net-zero",

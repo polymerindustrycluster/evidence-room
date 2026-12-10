@@ -210,13 +210,13 @@
     }
   },
   "revisions": {
-    "inputs": "552a72f49b0ec8d6bcb37eba8e0fd2b9847a99e8e550fab332e9110c5147c675",
-    "image": "00cd36c09bae2903a0e31ded8e2e2651d7e0168793d2c64c5120d93241f030f1",
+    "inputs": "080d1e6044036bdb81703daf05885e3909c7f7f5d2954e83bada85c6f9560764",
+    "image": "d754fddbca881cc73583363a973500cd727671cb76c6d6de1448bfaa6e8fb1ec",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {
       "value": "95%",
       "label": "were revised",
-      "claim": null
+      "claim": "rev-share"
     }
   },
   "sources": {

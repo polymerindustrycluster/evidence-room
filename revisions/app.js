@@ -191,8 +191,7 @@ const REVTOT = P.reduce((a, p) => a + p.revisions, 0);
 const MONFULL = ["January", "February", "March", "April", "May", "June", "July",
                  "August", "September", "October", "November", "December"];
 const ASOF = D.all.reduce((a, r) => r.vintage > a ? r.vintage : a, "");
-document.getElementById("asof").textContent =
-  MONFULL[+ASOF.slice(5, 7) - 1] + " " + ASOF.slice(0, 4);
+const ASOFTXT = MONFULL[+ASOF.slice(5, 7) - 1] + " " + ASOF.slice(0, 4);
 
 /* ------------------------------------------------------------------- hero stats */
 /* The fourth card used to read "121 / 137" over the key "down / up". A slash between two
@@ -210,16 +209,13 @@ document.getElementById("asof").textContent =
    page, and the pair is read against 121 rather than asserted to lean. */
 PV.figures([
   ["key", Math.round(P.length / totalPeriods * 100) + "%", "were revised",
-   `${N(P.length)} of ${N(totalPeriods)} published months, so a revision here is routine`],
-  ["", (REVTOT / P.length).toFixed(1), "corrections each",
-   `${N(REVTOT)} corrections over ${N(P.length)} revised months, up to ` +
-   `${Math.max(...P.map(p => p.revisions))} on one month`],
-  ["", MEDABS.toFixed(2) + "%", "typical move",
-   `half of revised months moved less; these prices move ` +
-   `${STEPMED.toFixed(2)}% in an ordinary month`],
-  ["", up + " · " + down, "up · down",
-   "a near-even split, with no sign that first estimates run high or low", {scope: "rev-lean"}]
+   `${N(P.length)} of ${N(totalPeriods)} published months, so a revision here is routine`, {scope: "rev-share"}]
 ]);
+/* The three cut tiles: the typical move and the 137 and 121 are in the standfirst; the
+   corrections count sits in a fold under the distribution. */
+document.getElementById("corrmore").textContent =
+  `${(REVTOT / P.length).toFixed(1)} corrections each: ${N(REVTOT)} over ${N(P.length)} revised months, up to ` +
+  `${Math.max(...P.map(p => p.revisions))} on one month.`;
 
 /* =============================================== 1. the revision, three small multiples
 
@@ -544,7 +540,7 @@ document.getElementById("smsrc").innerHTML =
   `${D.meta.source}, for the months priced from ${mon(ALLM[0])} to
    ${mon(ALLM[ALLM.length - 1])}. ${N(P.length)} of ${N(totalPeriods)} published months
    carry a later value; the other ${totalPeriods - P.length} have only one version on
-   record, which is not evidence they never moved.`;
+   record, which is not evidence they never moved. Newest version on record: ${ASOFTXT}.`;
 
 document.getElementById("disttable").innerHTML = tableView("d",
   "Revision size distribution", ["Measure", "Value"],
@@ -576,6 +572,7 @@ function distNote() {
 }
 
 /* ------------------------------------------------------- 3. one month, up close */
+let VG = [];
 {
   const s = BIGS, d = BIG.date, p = prevM(d);
   const prev = rec[s + "|" + p];
@@ -588,15 +585,12 @@ function distNote() {
      which is not what it is. The plain reading leads in both detail lines and the two
      index readings follow it, because the sign between them is the beat and the levels
      are the evidence for it. */
-  document.getElementById("vg1").textContent = sgn(momThen, 1);
-  /* The direction words are derived from the numbers, never typed: a refetch that flips
-     either sign would otherwise leave the arithmetic right and the sentence backwards. */
+  VG = [["As first reported", momThen], [`As of ${+ASOF.slice(8, 10)} ${MONFULL[+ASOF.slice(5, 7) - 1]} ${ASOF.slice(0, 4)}`, momNow]];
   const way = v => v > 0 ? "higher" : "lower";
   document.getElementById("vg1d").textContent =
     `Prices looked ${Math.abs(momThen).toFixed(1)}% ${way(momThen)} in ${nice(d)} than ` +
     `in ${nice(p)}: index ${BIG.first} against ${wasThen}, as published in ` +
     `${nice(BIG.firstVintage)}.`;
-  document.getElementById("vg2").textContent = sgn(momNow, 1);
   document.getElementById("vg2d").textContent =
     `As of ${+ASOF.slice(8, 10)} ${MONFULL[+ASOF.slice(5, 7) - 1]} ${ASOF.slice(0, 4)} they read ${Math.abs(momNow).toFixed(1)}% ${way(momNow)}: index ${BIG.latest} ` +
     `against ${prev[prev.length - 1].value}, after ${BIG.revisions} corrections.`;
@@ -622,7 +616,32 @@ document.getElementById("closersub").innerHTML =
    of the first print. The longest any month kept moving was ${LAGMAX} months.`;
 
 /* ------------------------------------------------------------------------ assemble */
-function drawAll() { drawSmall(); drawDist(); distNote(); }
+/* Two bars each, direct-labelled: the figures are the ones the prose prints. */
+function drawBars(id, rows, fmt) {
+  const mob = MOBILE.matches, W = mob ? 375 : 1100, bh = mob ? 22 : 28, gap = 16;
+  const {svg} = PV.chart(id, {W, H: 60 + rows.length * (bh + gap), m: {t: 12, r: 8, b: 8, l: 8}});
+  const lo = Math.min(0, ...rows.map(r => r[1])), hi = Math.max(0, ...rows.map(r => r[1]));
+  const lw = mob ? 140 : 220, pad = mob ? 60 : 80;
+  const x = v => lw + (v - lo) / (hi - lo) * (W - lw - pad * 2) + (lo < 0 ? pad : 0);
+  rows.forEach(([lab, v, c], i) => {
+    const y = 12 + i * (bh + gap);
+    txt(svg, lab, {x: 0, y: y + bh / 2 + 5, class: "pv-lab"});
+    el("rect", {x: Math.min(x(0), x(v)), y, width: Math.max(Math.abs(x(v) - x(0)), 2), height: bh, fill: c}, svg);
+    txt(svg, fmt(v), {x: v < 0 ? x(v) - 8 : x(v) + 8, y: y + bh / 2 + 5, class: "pv-lab",
+      "text-anchor": v < 0 ? "end" : "start"}, svg);
+  });
+  el("line", {x1: x(0), x2: x(0), y1: 6, y2: 18 + rows.length * (bh + gap) - gap, stroke: PV.INK, "stroke-width": 1}, svg);
+  svg.setAttribute("viewBox", `0 0 ${W} ${12 + rows.length * (bh + gap)}`);
+}
+function drawStep() { drawBars("step", [["Typical revision", MEDABS, PV.INK], ["Ordinary month’s move", STEPMED, "#BDB7AC"]],
+  v => v.toFixed(2) + "%"); }
+function drawVg() { drawBars("vg", VG.map(([l, v]) => [l, v, v < 0 ? DOWN : UP]), v => sgn(v, 1)); }
+document.getElementById("steptable").innerHTML = tableView("st", "Typical size",
+  ["Measure", "Median"], [["Revision", MEDABS.toFixed(2) + "%"],
+   ["Monthly step", STEPMED.toFixed(2) + "%"]]);
+document.getElementById("vgtable").innerHTML = tableView("vt", "September 2021 against August, chemicals and allied products",
+  ["Reading", "Change"], VG.map(([l, v]) => [l, sgn(v, 1)]));
+function drawAll() { drawSmall(); drawDist(); distNote(); drawStep(); drawVg(); }
 drawAll();
 MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
                         : MOBILE.addListener(drawAll);
