@@ -32,7 +32,7 @@
       "actual": "[(s['label'], s['peak']['date'], s['peak']['index'], s['now']['index']) for s in D['scissors']['series'] if s['stage']=='product']",
       "falsified_if": "Any month prints below the prior peak - at which point this page's headline is out of date and must be restated. This is the most perishable claim on the site; it expires with the next PPI release.",
       "breaks_if": "A new month puts product prices below their peak, or gas back above January 2019.",
-      "guards": "Natural gas gave the whole spike back. Finished polymer products are at a record high, before inflation.",
+      "guards": "Gas came back down. Finished products did not.",
       "counts": [
         {"figure": "finished polymer products none of it", "noun": "resin about a third"}
       ]
@@ -53,14 +53,14 @@
       "actual": "[(s['label'], s['peak']['index'], s['now']['index'], s['retraced']) for s in D['scissors']['series'] if 'natural gas' in s['label'].lower()]",
       "falsified_if": "Gas rises back above its January 2019 level. Note the base is a WINTER month, so this comparison is flattering by construction - the honest version is that gas has fully round-tripped, not that it is cheap.",
       "counts": [
-        {"figure": "gave the whole spike back", "noun": "Natural gas"}
+        {"figure": "given back its whole 2022 spike", "noun": "gas"}
       ]
     },
     {
       "id": "cs-gas-below-seven",
       "text": "In July 2026 gas cost 7% less than in January 2019: the hero card leads with the plain reading (-7%), the ladder row label repeats it as 'latest -7% vs 2019', and the vignette states it again.",
       "source": "EIA Henry Hub spot, current month against the 2019-01 base",
-      "scope": {"industry": "Henry Hub spot", "place": "US", "period": "Jan 2019–Jul 2026", "source": "EIA"},
+      "scope": {"industry": "Henry Hub spot", "place": "US", "period": "Jan 2019–Jul 2026", "source": "EIA", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."},
       "assert": "(lambda g: 6.5 <= 100 - g['now']['index'] <= 7.5)(one(s for s in D['scissors']['series'] if 'natural gas' in s['label'].lower()))",
       "actual": "(lambda g: (g['now']['date'], g['now']['index']))(one(s for s in D['scissors']['series'] if 'natural gas' in s['label'].lower()))",
       "falsified_if": "The next EIA month moves the index outside 92.5-93.5, so the hand-typed '7% less' and the '-7%' card no longer round from the data.",
@@ -105,7 +105,7 @@
       "id": "cs-resin-about-third",
       "text": "Both resin series have given back about a third of their rise; resin manufacturing now runs +25% against January 2019; the resin crests fall in 2021 and 2022 (standfirst, hero card, ledes, vignette, verdicts, closer).",
       "source": "PPI plastics material and resin manufacturing; PPI plastic resins and materials; NAICS 325211; BLS PPI; monthly, January 2019 to July 2026",
-      "scope": {"industry": "NAICS 325211", "place": "US", "period": "Jan 2019–Jul 2026", "source": "BLS PPI"},
+      "scope": {"industry": "NAICS 325211", "place": "US", "period": "Jan 2019–Jul 2026", "source": "BLS PPI", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."},
       "assert": "(lambda rs: all(0.28 <= r['retraced'] <= 0.42 for r in rs) and all(r['peak']['date'][:4] in ('2021','2022') for r in rs) and 24.5 <= one(r for r in rs if 'manufacturing' in r['label'])['now']['index'] - 100 <= 25.5)([s for s in D['scissors']['series'] if s['stage']=='resin'])",
       "actual": "[(s['label'], s['retraced'], s['peak']['date'], s['now']['index']) for s in D['scissors']['series'] if s['stage']=='resin']",
       "falsified_if": "Either resin retracement leaves 28-42% (no longer 'about a third'), the resin-manufacturing index leaves 124.5-125.5 (the '+25%' card and 'resin up 25%' stop rounding), or a revision moves a resin peak out of 2021-2022.",
@@ -163,7 +163,7 @@
       "id": "cs-spread-now",
       "text": "The converter gap (product index minus resin index) stands at +14.3 points, that is, product prices have risen 14.3 percentage points more than resin prices since January 2019 (hero card and its plain-unit sub-line, spread H2, spread lede, reconciliation block, verdicts, closer).",
       "source": "PCU326326 minus PCU325211325211, both rebased to 2019-01; NAICS 326 minus 325211; BLS PPI; monthly, January 2019 to July 2026",
-      "scope": {"industry": "NAICS 326 minus 325211", "place": "US", "period": "Jan 2019–Jul 2026", "source": "BLS PPI"},
+      "scope": {"industry": "NAICS 326 minus 325211", "place": "US", "period": "Jan 2019–Jul 2026", "source": "BLS PPI", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."},
       "assert": "(lambda sp: 14.25 <= sp[-1][1] <= 14.349)((lambda P, R: [(d, P[d]-R[d]) for d in sorted(P) if d in R])({p['date']: p['index'] for p in one(s for s in D['scissors']['series'] if s['label']=='PPI: plastics and rubber products manufacturing')['points']}, {p['date']: p['index'] for p in one(s for s in D['scissors']['series'] if s['label']=='PPI: plastics material and resin manufacturing')['points']}))",
       "actual": "(lambda P, R: [(d, round(P[d]-R[d],2)) for d in sorted(P) if d in R][-1])({p['date']: p['index'] for p in one(s for s in D['scissors']['series'] if s['label']=='PPI: plastics and rubber products manufacturing')['points']}, {p['date']: p['index'] for p in one(s for s in D['scissors']['series'] if s['label']=='PPI: plastics material and resin manufacturing')['points']})",
       "falsified_if": "The next PPI release moves the latest gap outside 14.25-14.349 points, so every typed '+14.3' stops rounding from the data. The band is tighter than the old one because the page now publishes the tenth, not the unit.",
@@ -258,7 +258,7 @@
     },
     {
       "id": "cs-eleven-years",
-      "text": "Eleven years of federal price series: every series starts January 2015 and the product series run into 2026. The standfirst no longer states the span; the byline does.",
+      "text": "Eleven years of federal price series: every series starts January 2015 and the product series run into 2026. The standfirst no longer states the span; the source line under the opening chart does (moved from the byline, 9 December 2026).",
       "source": "shipped span of all eight series",
       "assert": "all(s['points'][0]['date'] == '2015-01-01' for s in D['scissors']['series']) and max(s['now']['date'] for s in D['scissors']['series']) >= '2026-01-01'",
       "actual": "sorted(set((s['points'][0]['date'], s['now']['date']) for s in D['scissors']['series']))",
@@ -266,11 +266,11 @@
     },
     {
       "id": "cs-default-verdict",
-      "text": "The selector's default sentence: gas sellers have given back the whole rise, resin makers about a third, and product makers none of it. Per-seat variants restate these same ingredients and are unguarded by design; this claim guards the default state.",
+      "text": "The standfirst's order: gas has given back its whole 2022 spike, resin about a third, and finished polymer products none of it. Until 9 December 2026 this guarded the seat selector's default sentence, which said the same; the selector is gone and the standfirst carries it.",
       "source": "retraced field by stage",
       "assert": "(lambda g, rs, ps: g['retraced'] > 1 and all(0.28 <= r['retraced'] <= 0.42 for r in rs) and all(p['retraced'] == 0 for p in ps))(one(s for s in D['scissors']['series'] if 'natural gas' in s['label'].lower()), [s for s in D['scissors']['series'] if s['stage']=='resin'], [s for s in D['scissors']['series'] if s['stage']=='product'])",
       "actual": "[(s['stage'], s['label'], s['retraced']) for s in D['scissors']['series'] if s['retraced'] is not None]",
-      "falsified_if": "Gas drops below full retracement, a resin series leaves the 'about a third' band, or a product series starts retracing - each would rewrite the default verdict."
+      "falsified_if": "Gas drops below full retracement, a resin series leaves the 'about a third' band, or a product series starts retracing - each would rewrite the standfirst."
     },
     {
       "id": "cs-spread-not-margin",
@@ -291,11 +291,11 @@
     },
     {
       "id": "cs-byline-span",
-      "text": "The byline's data line spells out its sources rather than initialising them: the U.S. Energy Information Administration (EIA) and the producer price indexes the Bureau of Labor Statistics (BLS) publishes through FRED, January 2015 to July 2026. EIA, BLS and FRED appeared in the byline, three footnotes and the source list without ever being expanded.",
+      "text": "The source line under the opening chart states the span, January 2015 to July 2026, typed in app.js. Until 9 December 2026 the byline's data line stated it.",
       "source": "first and last shipped month across all eight series",
       "assert": "min(s['points'][0]['date'] for s in D['scissors']['series']) == '2015-01-01' and max(s['now']['date'] for s in D['scissors']['series']) == '2026-07-01'",
       "actual": "sorted(set((s['points'][0]['date'], s['now']['date']) for s in D['scissors']['series']))",
-      "falsified_if": "The fetch window moves at either end. The byline is static HTML, so a span that moves in the data leaves it stating a period the charts no longer cover. Not every series runs the full span (Ohio electricity ends in May 2026); the per-series last month is published in the ladder table's 'Latest month' column rather than implied by the byline."
+      "falsified_if": "The fetch window moves at either end. The source line types the span, so a span that moves in the data leaves it stating a period the charts no longer cover. Not every series runs the full span (Ohio electricity ends in May 2026); the per-series last month is published in the ladder table's 'Latest month' column rather than implied by the source line."
     },
     {
       "id": "cs-no-member-quote",

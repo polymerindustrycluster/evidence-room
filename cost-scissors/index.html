@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pv-v2">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="mast">
@@ -24,76 +24,17 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>Did the 2022 price spike come back out?</p>
-    <h1>Natural gas gave the whole spike back. Finished polymer products are at
-      <em>a record high, before inflation</em>.</h1>
-    <p class="stand">In cash terms, gas has given back its whole 2022 spike, crude oil about half, resin about a third, and finished polymer products none of it.</p>
-    <!-- NOT "SOMEBODY BANKED IT". The standfirst claimed a gain the page's own note ("This
-         is not a margin") says these selling-price indexes cannot show. What the data
-         shows is prices holding, so that is what the bold line now says. -->
-    <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic) &middot; Data from the federal energy and producer-price series,
-      January&nbsp;2015 to July&nbsp;2026</p>
+    <h1>Gas came back down. Finished products did not.</h1>
+    <p class="stand">In cash terms, gas has given back its whole 2022 spike, crude oil about half, resin about a third, and finished polymer products none of it. In July 2026 finished products hit a record high, before inflation.</p>
+    <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-05">5 December 2026</time>. <span data-pv-corr-sum>19 corrections since publication. Headline wording last changed 29 August 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/cost-scissors/index.html">repository history</a>). See them in the <a href="../corrections/?page=cost-scissors">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-09">9 December 2026</time>. <span data-pv-corr-sum>19 corrections since publication. Headline wording last changed 9 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/cost-scissors/index.html">repository history</a>). See them in the <a href="../corrections/?page=cost-scissors">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>Henry Hub spot · US · Jan 2019–Jul 2026 · EIA</li><li>NAICS 325211 · US · Jan 2019–Jul 2026 · BLS PPI</li><li>NAICS 326 · US · Jan 2019–Jul 2026 · BLS PPI</li><li>NAICS 326 minus 325211 · US · Jan 2019–Jul 2026 · BLS PPI</li></ul>
 <p><b>This finding breaks if:</b> A new month puts product prices below their peak, or gas back above January 2019.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Gas Came Back Down, Finished Products Did Not</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-05">5 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/cost-scissors/">https://polymerindustrycluster.github.io/evidence-room/cost-scissors/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Gas Came Back Down, Finished Products Did Not</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-09">9 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/cost-scissors/">https://polymerindustrycluster.github.io/evidence-room/cost-scissors/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
-    <!-- THE COLD OPEN. This page opened on 1,886px of headline, standfirst, byline and
-         stat cards: two full screens before a reader met a single mark. The stat cards
-         are not the problem and have not moved. This strip is the headline claim drawn,
-         three prices on the January 2019 = 100 scale, each shown at its peak and today,
-         and it is the only chart a reader meets before any explanation, so it carries
-         its own reading and its own direction in its labels. The detailed versions are
-         the ladder and the line chart below. Guarded by tools/coldopen.mjs. -->
-    <div class="hero-viz"><svg id="open" role="img" aria-labelledby="open-t"><title
-      id="open-t">Three prices along the polymer chain, each against its own January 2019
-      cost set to 100, drawn from its highest month to its latest, July 2026. By then natural
-      gas had come all the way back and cost less than it did in 2019, resin had come part of
-      the way, and finished polymer products had not come back at all.</title></svg></div>
-    <!-- THE NOMINAL DISCLOSURE, ABOVE THE STAT CARDS RATHER THAN IN THE METHODOLOGY BOX.
-         Every series here is nominal, and until 2026-08-29 the page never said so: "+40%",
-         "a record high" and "somebody banked it" all read as real gains to a reader who
-         had no reason to think otherwise, over a stretch in which consumer prices rose a
-         quarter. The disclosure sits between the cold-open strip and the four stat cards
-         because the cards are where the unqualified levels are asserted, and the reader
-         meets it before them. Every figure in it is computed in app.js from the CPI table
-         now shipped in data/scissors.json, and guarded by cs-nominal-not-real. -->
-    <div id="realnote"></div>
-    <div class="hero-row" id="figs"></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>In July 2026 each step away from the wellhead had kept more of the 2022 rise,
-      except the power bill</h2>
-    <p class="lede">Gas gave back its rise, crude about half, resin about a third and products none. That order held in 29 of the 43 months from January 2023. Ohio industrial electricity peaked in January 2026 and gave back only about a quarter by May, its latest month.</p>
-    <p class="note">After adjusting for inflation, resin gave back about 101 percent of its real rise, crude about three-quarters and finished products about a quarter.</p>
-    <details class="pv-more"><summary>More</summary><p>The July order broke in four of the last eight months, most recently in April. Adjusting for inflation swaps crude and resin, but gas still gave back the most and products the least. Feedstock includes the power plants buy, even though resin is not made from it. Four of the seven prices come in pairs: resin and finished products, each measured from their makers and as traded goods. The price gap uses the makers&rsquo; pair.</p></details>
-    <p class="csel-q">Where do you sit?</p>
-    <div class="csel" id="csel" role="group" aria-label="Re-read the page from one seat in the chain" aria-describedby="verdict"></div>
-    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
-    <p class="fig-title">Gas gave back more than its rise. Products gave back none.</p>
-    <p class="fig-sub">A full bar means a return to the January 2019 price. Beyond it, the price fell further.</p>
-    <details class="pv-more"><summary>More</summary><p>Gas is the worked example: on the scale in the next chart it peaked at 283 and read 93 in July 2026, a fall of 190 against the 183 points it had gained above 100: 104% given back, which is why its bar runs past the line.</p></details>
-    <div class="chart"><svg id="ladder" role="img" aria-labelledby="ladder-t">
-      <title id="ladder-t">Chart showing gas prices fully retraced their 2022 spike while
-        finished polymer product prices retraced none of theirs, with crude, resin and
-        electricity in between.</title>
-    </svg></div>
-    <div id="laddertable"></div>
-    <div id="laddersrc"></div>
-      </div>
-</section>
-
-<section class="band tint">
-  <div class="wrap">
-    <h2>The spike moved down the chain and stopped at the finished product</h2>
-    <p class="lede">Henry Hub gas rose to nearly three times its January 2019 price by August 2022 and fell back. The two finished-product lines climbed to about 40% above their January 2019 price and stayed there through July 2026.</p>
-    <details class="pv-more"><summary>More</summary><p>West Texas Intermediate crude peaked in June 2022. Resin peaked across 2021 and 2022.</p></details>
-    <p class="fig-title">Feedstock spiked and fell; product prices climbed and stayed</p>
     <p class="fig-sub">January 2019 is 100. A line at 140 costs 40% more than it did then.</p>
     <div class="legend" id="lineskey"></div>
     <div class="chart"><svg id="lines" role="img" aria-labelledby="lines-t">
@@ -103,16 +44,38 @@
     </svg></div>
     <div class="wide-table" id="linestable"></div>
     <div id="linessrc"></div>
+    <p class="body">Henry Hub gas rose to nearly three times its January 2019 price by August 2022 and fell back. The two finished-product lines climbed to about 40% above their January 2019 price and stayed there through July 2026.</p>
+    <p class="body" id="realnote"></p>
+    <details class="pv-more"><summary>When each price peaked</summary><p>West Texas Intermediate crude peaked in June 2022. Resin peaked across 2021 and 2022.</p></details>
   </div>
 </section>
 
-<section class="band">
+<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
+
+<section class="beat">
+  <div class="wrap">
+    <h2>In July 2026 each step away from the wellhead had kept more of the 2022 rise,
+      except the power bill</h2>
+    <p class="lede">Gas gave back its rise, crude about half, resin about a third and products none. That order held in 29 of the 43 months from January 2023. Ohio industrial electricity peaked in January 2026 and gave back only about a quarter by May, its latest month.</p>
+    <p class="fig-title">Gas gave back more than its rise. Products gave back none.</p>
+    <p class="fig-sub">A full bar means a return to the January 2019 price. Beyond it, the price fell further.</p>
+    <div class="chart"><svg id="ladder" role="img" aria-labelledby="ladder-t">
+      <title id="ladder-t">Chart showing gas prices fully retraced their 2022 spike while
+        finished polymer product prices retraced none of theirs, with crude, resin and
+        electricity in between.</title>
+    </svg></div>
+    <div id="laddertable"></div>
+    <div id="laddersrc"></div>
+    <details class="pv-more"><summary>How a bar past the line is read</summary><p>Gas is the worked example: on the scale in the opening chart it peaked at 283 and read 93 in July 2026, a fall of 190 against the 183 points it had gained above 100: 104% given back, which is why its bar runs past the line.</p><p id="laddermath"></p></details>
+    <details class="pv-more"><summary>When the order broke</summary><p>The July order broke in four of the last eight months, most recently in April. Adjusting for inflation swaps crude and resin, but gas still gave back the most and products the least. Feedstock includes the power plants buy, even though resin is not made from it. Four of the seven prices come in pairs: resin and finished products, each measured from their makers and as traded goods. The price gap uses the makers&rsquo; pair.</p></details>
+  </div>
+</section>
+
+<section class="beat">
   <div class="wrap">
     <h2>From 22.5 points under resin to 14.3 over</h2>
     <p class="lede">Product prices trailed resin through the shortage, bottoming 22.5 points under in August 2021. By July 2026, product prices had risen 14.3 percentage points more than resin prices since January 2019.</p>
-    <details class="pv-more"><summary>More</summary><p>The gap crossed zero in August 2022 and in January 2026 reached +22.5, as far above zero as the trough sat below it. Resin rose 23.2 points between March and May 2026. The gap closed to <b>+0.7, its thinnest month since September 2022</b>. Three of the forty-eight months since the crossing came in under a point: +0.08 in August 2022, +0.58 the month after and +0.71 in May 2026. The crossing is smaller than a routine revision: a published month of the product series moves by 0.10 percent of its level at the median, or 0.14 of a point on this scale.</p>
-    <p>One link up, resin against chemicals and allied products had a +19.2-point gap in September 2021 that has since unwound to just below zero.</p>
-    <p class="reckon" id="gapmath"></p></details>
+    <p class="body">At industry-average prices, a $1.00 Ohio part in January 2019 billed about $1.14 in August 2021, while the resin going into it cost 36% more than in 2019: the part up 14, resin up 36. In July 2026 the same part billed about $1.40, and its resin was up 25%. The dollars are rounded to the cent and the percentages to the point.</p>
     <p class="fig-title">Below zero through the shortage, above it since 2022, and three
       times by less than a point</p>
     <p class="fig-sub">Products minus resin: above zero, products rose more since January 2019. Below, resin did.</p>
@@ -127,34 +90,34 @@
     <div id="spreadtable"></div>
     <div id="spreadsrc"></div>
     <div class="note"><b>This is not a margin.</b> Labor, freight and other costs may have risen enough to require the higher price.</div>
+    <details class="pv-more"><summary>How the 14.3-point gap is worked out</summary><p class="reckon" id="gapmath"></p><p>The gap crossed zero in August 2022 and in January 2026 reached +22.5, as far above zero as the trough sat below it. Resin rose 23.2 points between March and May 2026. The gap closed to <b>+0.7, its thinnest month since September 2022</b>. Three of the forty-eight months since the crossing came in under a point: +0.08 in August 2022, +0.58 the month after and +0.71 in May 2026. The crossing is smaller than a routine revision: a published month of the product series moves by 0.10 percent of its level at the median, or 0.14 of a point on this scale.</p>
+    <p>One link up, resin against chemicals and allied products had a +19.2-point gap in September 2021 that has since unwound to just below zero.</p></details>
   </div>
 </section>
 
-<section class="band tint">
+<section class="beat">
   <div class="wrap">
-    <h2>What the scissors did to a dollar part</h2>
-    <p class="lede">At industry-average prices, a $1.00 Ohio part in January 2019 trailed resin in the shortage. In July 2026 the same part billed about $1.40.</p>
-    <details class="pv-more"><summary>More</summary><p>In August 2021 it billed about $1.14 while the resin going into it cost 36% more than in 2019: the part up 14, resin up 36. By July 2026 its resin was up 25%. The dollars are rounded to the cent and the percentages to the point.</p></details>
-    <div class="statgrid">
-      <div class="statv"><div class="n" id="v0"></div>
-        <div class="k">January 2019</div>
-        <div class="d">resin at its base</div></div>
-      <div class="statv"><div class="n" id="v1"></div>
-        <div class="k">August 2021</div>
-        <div class="d" id="v1d"></div></div>
-      <div class="statv"><div class="n" id="v2"></div>
-        <div class="k" id="v2k"></div>
-        <div class="d" id="v2d"></div></div>
-    </div>
-      </div>
+    <h2>After inflation, finished products are still up about 11%</h2>
+    <p class="lede">After adjusting for inflation, resin gave back about 101 percent of its real rise, crude about three-quarters and finished products about a quarter. Gas still gave back the most and products the least.</p>
+    <p class="body" id="realmath"></p>
+    <p class="fig-sub">Change since January 2019, in cash and after inflation.</p>
+    <div class="chart"><svg id="real" role="img" aria-labelledby="real-t">
+      <title id="real-t">Bar chart: finished products are up about 40% in cash since
+        January 2019 and about 11% after inflation; resin is up 25% in cash and roughly
+        back to its January 2019 price after inflation.</title>
+    </svg></div>
+    <div id="realsrc"></div>
+  </div>
 </section>
 
 <section class="band" id="gas-coverage">
   <div class="wrap">
-    <h2>How much gas does Ohio’s industrial price cover?</h2>
-    <p class="lede" data-claims="cs-gas-coverage-latest">In 2025, prices from the U.S. Energy Information Administration (EIA) covered 1.0% of Ohio’s industrial gas deliveries and 13.0% of industrial gas deliveries nationwide.</p>
-    <p class="body">For the rest, users buy from another seller and the utility or pipeline only delivers the gas. EIA’s price excludes those purchases.</p>
-    <p class="body">This page tracks the national benchmark, Henry Hub. For your plant, use your supplier’s quote.</p>
+    <details class="pv-more"><summary>What the gas price covers in Ohio</summary>
+    <p data-claims="cs-gas-coverage-latest">In 2025, prices from the U.S. Energy Information Administration (EIA) covered 1.0% of Ohio’s industrial gas deliveries and 13.0% of industrial gas deliveries nationwide.</p>
+    <p>For the rest, users buy from another seller and the utility or pipeline only delivers the gas. EIA’s price excludes those purchases.</p>
+    <p>This page tracks the national benchmark, Henry Hub. For your plant, use your supplier’s quote.</p>
+    <p>These are national series: Henry Hub is not what an Ohio plant pays once pipeline charges and long-term supply contracts are settled, and a producer price index is what a whole industry charges at the factory gate, not any member&rsquo;s realized price.</p>
+    </details>
   </div>
 </section>
 

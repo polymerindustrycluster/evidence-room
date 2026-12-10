@@ -322,6 +322,13 @@ const CASES = [
    inject: s => s.replace("</body>", '<script>setTimeout(() => document.querySelector(".hero .wrap")' +
      '.appendChild(document.querySelector(".pv-breaks")), 300)</script></body>')},
 
+  {gate: "breaksif", page: "cost-scissors", args: ["cost-scissors"],
+   expect: /not directly under the first chart/,
+   defect: "on a converted page, the breaks-if line moved below the opening's prose, away " +
+           "from the chart and the source line it must follow",
+   inject: s => s.replace("</body>", '<script>setTimeout(() => document.querySelector(".hero .wrap")' +
+     '.appendChild(document.querySelector(".pv-breaks")), 300)</script></body>')},
+
   {gate: "breaksif", page: "chain", args: ["chain"],
    expect: /after 768 to 1024px: the breaks-if line is not directly under the first chart/,
    defect: "the breaks-if line anchored once at load, left under chain's county map after a " +
@@ -595,12 +602,12 @@ const CASES = [
 
   /* Text a script writes only after a click: the rendered walk reads the default state, and
      cost-scissors printed its withdrawn "winning seat" in the seat selector's reading after
-     a tap, which passed (2026-09-30). The script scan must find it in the source. */
+     a tap, which passed (2026-09-30). The script scan must find it in the source. The
+     selector is gone (9 December 2026); the fixture plants it in the ladder's hover text. */
   {gate: "style", page: "cost-scissors", file: "cost-scissors/app.js", args: ["cost-scissors"],
    expect: /withdrawn:winning seat: cost-scissors\/app\.js:\d+ \(script\)/,
    defect: "a withdrawn phrasing written into the page only after a control is used",
-   inject: s => s.replace("<b>Finished products:</b> the seat still at its peak",
-                          "<b>Finished products:</b> the winning seat")},
+   inject: s => s.replace("${STAGE[s.stage].n} stage<br>", "the winning seat<br>")},
 
   /* The one fixture that must PASS: a bare dated note exempts. The drawn rule compares
      computed values with defaults as strings (zoom "1", clip "auto" ...), so a Chromium that
