@@ -6,6 +6,37 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-09 — A centred story page, Fraunces headlines, and how this redesign is checked (the owner)
+
+The owner chose the Cost Scissors and hub mockups on 9 December 2026 and approved the build spec
+that day. The story template is in `_shared/`; `DESIGN.md` describes it.
+
+**What this replaces.** A centred story column (678 px text; charts and wide tables break out
+evenly to 980 px) replaces "One left edge on story pages" of 2 December. A white opening with the
+best chart first replaces the dark panel and the four key figures of 1 December's "A story page":
+each story keeps one marked key figure, below the opening chart. "Corrections sit in the page
+footer" stands; earlier corrections now fold under one link. The rest of the 1 December design
+(the hub, Key figures, the fold rule, the budgets) stands.
+
+**Three items ship without PIC Marcom's word,** by the owner's ruling of 9 December: Fraunces for
+headlines, self-hosted with its SIL Open Font License; body text in brand charcoal `#585955`;
+the colour PIC mark on a light masthead. Each is one variable to change back if Marcom objects.
+
+**Five type sizes on a phone.** The mockup used eight. The owner ruled "keep 5; fit the look":
+the template merges near-equal sizes and uses four on a phone. The type-size target stays 5 and
+no ceiling rises.
+
+**Two modes until the last batch.** A story opts in with the class `pv-v2` on `<body>`. Every
+new rule and behaviour, and every layout gate, reads it, so an unconverted page renders and is
+checked as before. Gates that find the opening by class fail, not pass, on a converted page that
+lacks it. The last batch removes the old rules and the switch.
+
+**How this job is checked.** For this redesign only, the owner scoped the portfolio's
+completion review: `tools/numbers.mjs` holds every converted page to the numbers its page printed
+at commit 4f1f213 (`_data/numbers-frozen/`); the owner approves the look from contact sheets;
+and one Codex read, at deep effort, checks the new headlines and standfirsts against the old
+ones. There is no second model family and no refute per pull request.
+
 ## 2026-12-05 — Separate absent county records from withheld figures and name the state geographies
 
 Concentration distinguishes county records marked N from counties with no row.

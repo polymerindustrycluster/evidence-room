@@ -711,6 +711,10 @@ const PV = (() => {
      model credits or their roles differ from its byline's. A page with
      manual claims says how many rest on a person reading a document, because "every
      numbered sentence is re-run" would not be true of it. */
+  /* THE 9 DECEMBER TEMPLATE (DECISIONS.md, 9 December 2026). A page opts in with one class on
+     the body element; every behaviour that differs for it asks this, so a page without the class renders
+     as before. The gates ask the same question in tools/_mode.mjs. */
+  const converted = () => document.body.classList.contains("pv-v2");
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
                   "September", "October", "November", "December"];
   /* "2026-09-11" or "11 September 2026" -> "11 September 2026" */
@@ -746,8 +750,8 @@ const PV = (() => {
     const id = "pv-made-" + page;
     by.insertAdjacentHTML("beforeend", ` &middot; <span class="pv-revised">Revised
       <time datetime="${rec.revised}">${shortDate(rec.revised)}</time></span> &middot; <button type="button"
-      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">How we checked
-      &middot; Cite</button>`);
+      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">How we checked${
+      converted() ? "" : " &middot; Cite"}</button>`);
     const box = document.createElement("div");
     box.className = "pv-made";
     box.id = id;
@@ -766,6 +770,7 @@ const PV = (() => {
         : "Polymer Industry Cluster (PIC) Evidence Room, version"}
       <time datetime="${rec.revised}">${when}</time>. <a class="pv-cite-url"
       href="${rec.url}">${rec.url}</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>`;
+    if (by.dataset.dateline) box.insertAdjacentHTML("afterbegin", `<p class="dateline">${by.dataset.dateline}</p>`);
     by.after(box);
     const t = by.querySelector(".pv-made-toggle");
     t.addEventListener("click", () => {
@@ -1098,8 +1103,10 @@ const PV = (() => {
        madeAndChecked, so it sits ahead of "Revised" and the toggle. */
     const by = document.querySelector(".byline");
     const asOf = m.as_of || m.fetched;
-    if (!by?.querySelector(".dateline")) {
-      if (asOf && by) {
+    if (!by?.querySelector(".dateline") && !by?.dataset.dateline) {
+      if (asOf && by && converted()) {
+        by.dataset.dateline = `Newest data retrieved ${longDate(asOf)}.`;   // madeAndChecked puts it in the box
+      } else if (asOf && by) {
         by.insertAdjacentHTML("beforeend",
           ` &middot; <span class="dateline">Newest data retrieved ${longDate(asOf)}</span>`);
       } else {
@@ -1427,6 +1434,31 @@ const PV = (() => {
      outlet publishes. Generated, not written, like the methodology block: the page hands
      over its entries and cannot restyle or soften them. Entries mirror CORRECTIONS.md
      ({when, was, is, why}) — same events, standing where a reader can find them. */
+  /* THE FOOTER ON A CONVERTED PAGE: the newest correction shown, every earlier one under one
+     link. A correction is a paragraph (or a generated .entry) with the "What changed" folds
+     that follow it. The list is in the page's own order, newest first. Runs again after
+     whatWeGotWrong() adds entries, and only on a page with the 9 December class. */
+  function foldEarlierCorrections() {
+    const sec = document.getElementById("footcorr");
+    if (!sec || !converted()) return null;
+    let fold = sec.querySelector(":scope > details.pv-earlier");
+    const items = [...sec.children].filter(e => e !== fold && !e.matches("h2, h3"));
+    if (fold) items.push(...[...fold.children].filter(e => e.localName !== "summary"));
+    const first = items.findIndex(e => e.matches("p, .entry"));
+    let shown = first + 1;
+    while (items[shown] && items[shown].matches("details")) shown++;
+    const rest = items.slice(shown);
+    if (!rest.length) return fold;
+    if (!fold) {
+      fold = document.createElement("details");
+      fold.className = "pv-earlier";
+      fold.innerHTML = "<summary>Earlier corrections</summary>";
+    }
+    sec.append(fold);
+    fold.append(...rest);
+    return fold;
+  }
+
   function whatWeGotWrong(entries) {
     if (!entries || !entries.length) return null;
     const sec = document.getElementById("footcorr");
@@ -1436,6 +1468,7 @@ const PV = (() => {
       sec.insertAdjacentHTML("beforeend", `<div class="entry"><p class="when">${e.when}</p>
         <details class="pv-more"><summary>What changed</summary>${body.join("")}</details></div>`);
     }
+    foldEarlierCorrections();
     return sec;
   }
 
@@ -1455,10 +1488,11 @@ const PV = (() => {
     if (unit) txt(svg, unit, {x: 0, y: 31, class: "pv-tick", fill: "var(--caption)"});
   }
 
-  return {PIC18_PENDING, PIC18_SWITCHED, jobCounts, differsLink, wordsOnPage, plantBox, scopeChip, scopeLine, tableTools, onFill, whatWeGotWrong, correctionsSummary, correctionsSentence, el, txt, axlab, face, lead, ticks, frame, hoverable, rove, showTip, hideTip, tableView, data, footprint,
+  return {foldEarlierCorrections, PIC18_PENDING, PIC18_SWITCHED, jobCounts, differsLink, wordsOnPage, plantBox, scopeChip, scopeLine, tableTools, onFill, whatWeGotWrong, correctionsSummary, correctionsSentence, el, txt, axlab, face, lead, ticks, frame, hoverable, rove, showTip, hideTip, tableView, data, footprint,
           scriptCredit, methodology, figures, chart, chartTitle, footprintBanner, padGrid, mark, allStories, favicon, N,
           CAT, SEQ, GRAY, INK, usd, usdShort, reduced};
 })();
 PV.mark();
+PV.foldEarlierCorrections();
 PV.allStories();
 PV.favicon();

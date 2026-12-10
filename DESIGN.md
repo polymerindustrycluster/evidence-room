@@ -1,7 +1,7 @@
 # Design
 
 How a page in this room is laid out, and what it may not grow into. One page, on purpose.
-The reasons are in `DECISIONS.md` (1 December 2026). The numbers are in `_data/budget.json`,
+The reasons are in `DECISIONS.md` (1 and 9 December 2026). The numbers are in `_data/budget.json`,
 and `tools/budget.mjs` holds every page to them.
 
 ## What the room is for
@@ -41,50 +41,67 @@ reference pages. They follow the type and colour rules below and are exempt from
 
 ## A story page
 
-Dated corrections sit first in the footer, above the links to other pages.
+The 9 December design (`DECISIONS.md`, 9 December 2026). A page opts in with the class `pv-v2` on
+`<body>`; every rule and behaviour below asks for that class, so a page without it keeps the
+1 December layout until its batch converts it. The gates read the same class and hold each page
+to its own mode. The last batch converts the reference pages, removes the old rules and drops
+the switch.
 
 **Shown, in this order**
 
-1. Masthead: the PIC mark and name, linking home. A status flag if the page is not Published.
-2. Opening: the question (one line), the headline, a standfirst of at most two sentences, the
-   byline with its dates, the opening chart, and at most four key figures, one marked as the key.
-3. Sections: a heading that states a finding, a lede, the chart, the body. No label above the
-   heading.
-4. Under a chart: its title, one line on how to read it, the source line, and any sentence that
+1. Masthead: white, with the colour PIC mark and name, linking home. A status flag if the page is
+   not Published.
+2. Opening, on white: the question (one line), a headline of at most eight words, a standfirst of
+   at most 50 words that carries the precise claim and its limits, and a one-line credit: byline,
+   the AI credit, "Revised <date>" and "How we checked" (which holds "Cite as").
+3. The opening chart: the story's best chart. No dark panel and no number tiles above it.
+4. The one key figure, marked `.figv.key` with its scope chip, below the opening chart.
+5. Three or four sections (`section.beat`), each with a heading that states a finding, a lede, one
+   chart that answers a new question, and the body.
+6. Under a chart: its title, one line on how to read it, the source line, and any sentence that
    changes how the chart is read.
-5. What would prove the headline wrong.
-6. The closer, and "If you run a plant here".
+7. What would prove the headline wrong, shown.
+8. The closer, and "If you run a plant here". The footer: the newest correction shown, earlier
+   ones under "Earlier corrections".
 
-The masthead, story and footer share one left edge. Above the phone breakpoint the wrap sets
-a 678 px text column. Headings, controls, legends, table links and source lines fill that
-column. A chart can extend to the right, up to 980 px. Narrow charts take the text width.
-A table uses the text width if it fits. Otherwise it takes the figure width from the same edge and may scroll if it still needs more room.
-The opening chart follows the byline. A side-by-side opening was tried and dropped: on a desktop it squeezed the standfirst to under half the measure.
+**The column.** Text is centred in a 678 px column above the phone breakpoint. Charts and wide
+tables break out evenly on both sides, up to 980 px; a narrow chart keeps the column. On a phone
+the text sits on the left. The masthead centres on the same line as the story.
 
 **Folded, closed until the reader opens it**
 
-- Methodology, sources, limits and "Reproduce this". Two things stay shown above the fold: one
-  line saying what is inside and how to report an error, and any attribution a data licence
-  requires. A credit a licence obliges us to print is not reference matter.
-- The rest of a chart's notes, under "More".
-- Words on this page; how this was made and checked; cite as; quote this.
+- At most five story folds, each named for what it opens. No fold called "More". The method
+  box, "What would prove this page wrong", "Words on this page", "How we checked", a chart's
+  table and a fold inside a fold do not count.
+- Methodology, sources, limits and "Reproduce this". One line stays shown saying what is
+  inside and how to report an error, with any attribution a data licence requires.
 
 **The fold rule.** A sentence stays shown if a reader who skips it would misread the chart: an
 axis that does not start at zero, years that are incomplete, a break in a series, what a hollow
 mark means, a count that is a floor. Everything else about how the figure was made is folded.
 Folding is not hiding: folded text stays in the page, is searchable, and opens without scripting.
 
+**Pages not yet converted** keep the 1 December layout: one left edge shared by masthead, story
+and footer, a dark panel behind the opening chart, at most four key figures, and charts that
+extend to the right up to 980 px.
+
 ## Type, colour, boxes
 
-- **One typeface, Lato.** A display face is undecided (see Held).
-- **Five sizes at most** on a page. Desktop 40, 28, 18, 13 and chart text; phone 28, 22, 16, 13
-  and chart text. Nothing below 12px, as before.
-- **Four text colours at most:** text `#141A1C`, muted `#5F6663`, teal `#0C6473` for links and
-  emphasis, and white on the dark panel. Chart series colours are separate and unchanged.
-- **White ground. One filled box:** the dark panel (`#073F49`) behind the opening chart. No other
-  fills, borders or shadows around text. A rule on the left marks a note; a rule above marks a
-  section.
+- **Headlines in Fraunces**, self-hosted under `_shared/fonts/` with its licence, set by one
+  variable (`--display`). Everything else in Lato. Pages not yet converted keep Lato headlines.
+- **Five sizes at most** on a phone, chart text included; nothing below 12 px. The template uses
+  34, 21, 17 and 13 on a phone, and 56, 28, 21, 18 and 13 on a desktop.
+- **Four text colours at most.** The template uses three: headings `#141A1C`, body text in brand
+  charcoal `#585955`, and teal for links and emphasis. Chart colours are separate.
+- **One palette.** Chart fills and strokes come only from the colour tokens in
+  `_shared/pic-viz.css`. A chart is SVG, so a check can read it; a canvas or image chart must
+  be listed by name with a reason.
+- **White ground.** No chart sits on a dark ground, and no fills, borders or shadows around
+  text. A rule on the left marks a note; a rule above marks a section.
 - **No capital-letter labels** and no letter-spacing. Sentence case everywhere.
+
+`tools/onestyle.mjs` holds converted pages to the headline length, fold count and names,
+sections, key figure, ground and palette above.
 
 ## Budgets
 
@@ -119,11 +136,11 @@ Remove something, or record a decision. A new label, box, note, tile or paragrap
 
 A check that finds a problem should prefer a fix that removes words to one that adds them.
 
-## Held until Marcom answers
+## Every number stays
 
-Until then the page keeps what it has: Lato for headlines, text `#141A1C`, and the dark masthead
-with the white mark.
-
-- A serif display face for headlines (the brand kit names none).
-- Body text in brand charcoal `#585955` instead of `#141A1C`.
-- The colour PIC mark on a light masthead.
+A converted page may not print a number its page did not print before the redesign.
+`tools/numbers.mjs check` compares every number in the page's text, chart text, titles, labels
+and alt text, with its sign and unit, against `_data/numbers-frozen/`, a dump of every page at
+commit 4f1f213 with folds open, at both widths. Axis ticks drawn new go in
+`_data/numbers-ticks.json`, one list per page. It compares a page's set of numbers, not
+sentence by sentence.

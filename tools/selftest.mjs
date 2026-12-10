@@ -1178,6 +1178,73 @@ const CASES = [
    defect: "a scope chip set as a comma list rather than the house industry · place · period · source form",
    inject: s => s.replace('[s.industry, s.place, s.period, s.source].join(" \u00b7 ")',
                           '[s.industry, s.place, s.period, s.source].join(", ")')},
+  /* ---- THE 9 DECEMBER TEMPLATE: TWO MODES (DECISIONS.md, 9 December 2026). A converted page
+     carries the class in tools/_mode.mjs. Until a story converts, the clean converted page is
+     tools/fixtures/v2/story.html, run by tools/fixtures/v2.mjs on this checkout's shared sheet;
+     the unconverted cases above keep the old mode honest. Each gate that finds the opening by
+     class must fail, not pass, on a converted page that lacks it. */
+  ...[
+    ["centres", [".", "v2-story"], /v2-story 1440 p\.lede: left/, "a converted lede off the column's centre",
+     s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{margin-inline:0!important}</style></head>")],
+    ["centres", [".", "v2-story"], /converted page has no main \.hero \.stand/, "a converted page whose standfirst lost its class",
+     s => s.replace('<p class="stand">', '<p class="standfirst">')],
+    ["columns", ["v2-story"], /p\.lede: .*width 980/, "a converted lede at chart width",
+     s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{max-width:var(--figure)!important}</style></head>")],
+    ["coldopen", ["v2-story"], /the opening chart sits on a dark ground/, "the opening chart back in a dark panel",
+     s => s.replace("</head>", "<style>body.pv-v2 .hero .chart{background:#073F49}</style></head>")],
+    ["coldopen", ["v2-story"], /the first chart is not in the opening/, "a converted page that opens on prose and charts later",
+     s => s.replace("</head>", "<style>body.pv-v2 .hero .chart{display:none}</style></head>")],
+    ["coldopen", ["v2-story"], /converted page has no main \.hero/, "a converted opening that lost its class",
+     s => s.replace('<section class="hero">', '<section class="opening">')],
+    ["collide", ["--sweep", "v2-story"], /nothing probed/, "a converted page whose charts lost their .chart wrapper",
+     s => s.replaceAll('<div class="chart">', '<div class="plot">')],
+    ["alttext", ["v2-story"], /converted page has no main \.chart svg/, "converted charts outside .chart, described to nobody",
+     s => s.replaceAll('<div class="chart">', '<div class="plot">')],
+    ["onestyle", ["v2-story"], /headline: 9 words/, "a nine-word headline",
+     s => s.replace("<h1>The fixture series came back down.</h1>", "<h1>The fixture series came back down in every year.</h1>")],
+    ["onestyle", ["v2-story"], /folds: 6 story folds/, "a sixth story fold",
+     s => s.replace("</main>", ["a", "b", "c"].map(k => `<details class="pv-more"><summary>Fold ${k}</summary><p>x</p></details>`).join("") + "</main>")],
+    ["onestyle", ["v2-story"], /more: a fold named "More"/, "a fold named More",
+     s => s.replace("<summary>How section 2 is worked out</summary>", "<summary>More</summary>")],
+    ["onestyle", ["v2-story"], /sections: 2 section\.beat, not 3 or 4/, "two sections",
+     s => s.replace('<section class="beat"><div class="wrap">\n<h2>Section 3', '<section class="band"><div class="wrap">\n<h2>Section 3')],
+    ["onestyle", ["v2-story"], /sections: section\.beat 2 .* has no chart/, "a section with no chart",
+     s => s.replace('<svg id="c2"', '<svg id="c2" style="display:none"')],
+    ["onestyle", ["v2-story"], /tiles: div\.figv in the opening/, "a number tile back in the opening",
+     s => s.replace('<p class="byline">', '<div class="figv"><div class="n">+40%</div></div><p class="byline">')],
+    ["onestyle", ["v2-story"], /tiles: 2 marked key figures/, "a second key figure",
+     s => s.replace("</main>", '<div class="figv key"><div class="n">9</div></div></main>')],
+    ["onestyle", ["v2-story"], /dark: svg#c1/, "a section chart on a dark ground",
+     s => s.replace("</head>", "<style>#c1{background:#052E36}</style></head>")],
+    ["onestyle", ["v2-story"], /palette: #ff0000 is not a colour token/, "a chart line in a colour outside the tokens",
+     s => s.replace('stroke="#008BA8"', 'stroke="#FF0000"')],
+    ["onestyle", ["v2-story"], /unseen: canvas/, "a chart drawn on a canvas",
+     s => s.replace("</main>", '<canvas width="600" height="300"></canvas></main>')],
+  ].map(([gate, args, expect, defect, inject]) => ({gate, page: "v2-story", command: "node",
+    args: ["tools/fixtures/v2.mjs", gate, ...args], file: "tools/fixtures/v2/story.html", expect, defect, inject})),
+
+  /* the same gates on a real page: the old layout keeps the old rules, and the missing-element
+     checks fire only once the class is on */
+  {gate: "onestyle", page: "patents", args: ["patents"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
+   defect: "an unconverted page with a long headline and a More fold, which onestyle must leave alone",
+   inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")},
+  {gate: "budget", page: "patents", args: ["patents"], expect: /patents FAIL  converted page has no main \.hero \.stand/,
+   defect: "a converted page whose standfirst lost its class counts a standfirst of no words",
+   inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<p class="stand">', '<p class="standfirst">')},
+  {gate: "verify", page: "patents", args: ["patents"], expect: /1440:converted page has no main \.hero/,
+   defect: "a converted page with no .hero, whose contrast check would read the masthead alone",
+   inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<section class="hero">', '<section class="opening">')},
+  {gate: "measure", page: "wages", args: ["wages"], expect: /OFF-CENTRE.* wages  <p class="lede"> centred at/,
+   defect: "a converted lede pushed off the column's centre",
+   inject: s => s.replace("<body>", '<body class="pv-v2">').replace("</head>", "<style>body.pv-v2 .band .wrap > .lede{margin-inline:0!important}</style></head>")},
+
+  /* numbers.mjs: a number the frozen page never printed, a sign flipped, a unit changed */
+  ...[["41.7%", /not on the page at 4f1f213: .*41\.7%/, "a new number"],
+      ["−14.3 points", /not on the page at 4f1f213: .*−14\.3pt/, "a sign flipped (14.3 points over becomes under)"],
+      ["14.3%", /not on the page at 4f1f213: .*14\.3%/, "a unit changed (14.3 points read as 14.3%)"]].map(([n, expect, defect]) =>
+    ({gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect, defect,
+      inject: s => s.replace("</main>", `<p>Planted: ${n}.</p></main>`)})),
+
 ];
 
 const only = process.argv.slice(2).filter(a => !a.startsWith("--"));

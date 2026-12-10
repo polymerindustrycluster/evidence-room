@@ -17,6 +17,7 @@
 import {readFileSync, readdirSync, existsSync} from "fs";
 import {pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
+import {CONVERTED} from "./_mode.mjs";
 
 const CFG = JSON.parse(readFileSync("_data/coldopen.json", "utf8"));
 const LIMIT = CFG.limit;
@@ -35,7 +36,7 @@ for (const n of list) {
   const p = await b.newPage({viewport: {width: 1440, height: 900}});
   await p.goto(pathToFileURL(process.cwd() + "/dist/" + n + ".html").href);
   await p.waitForTimeout(1000);
-  const {top, hidden} = await p.evaluate(() => {
+  const {top, hidden, opening} = await p.evaluate(cls => {
     const c = [...document.querySelectorAll("svg")].find(s => {
       const bx = s.getBoundingClientRect();
       return bx.width > 200 && bx.height > 80 && !s.closest(".mast");
@@ -46,7 +47,7 @@ for (const n of list) {
        could not measure it at all. Repeated small empty elements are the signature, so
        name them rather than let a page keep an unmeasurable graphic. */
     const hidden = [];
-    document.querySelectorAll(".hero *, .band *").forEach(el => {
+    document.querySelectorAll(".hero *, .band *, .beat *").forEach(el => {
       const kids = [...el.children];
       if (kids.length < 12 || el.closest("svg")) return;
       const tag = kids[0].tagName;
@@ -56,9 +57,23 @@ for (const n of list) {
       if (ok) hidden.push(`${kids.length}x <${tag.toLowerCase()}> in ` +
         `.${(el.getAttribute("class") || el.tagName).split(" ")[0]}`);
     });
+    /* A CONVERTED PAGE (tools/_mode.mjs) opens on its best chart, inside the opening and on
+       white, not in a dark panel (DECISIONS.md, 9 December 2026). */
+    const opening = [];
+    if (document.body.classList.contains(cls)) {
+      if (!document.querySelector("main .hero")) opening.push("converted page has no main .hero");
+      else if (!c || !c.closest(".hero")) opening.push("the first chart is not in the opening");
+      for (let e = c; e && c; e = e.parentElement) {
+        const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+        if (!m || (m[3] !== undefined && +m[3] === 0)) continue;
+        const ch = v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+        const L = 0.2126 * ch(+m[0]) + 0.7152 * ch(+m[1]) + 0.0722 * ch(+m[2]);
+        if (L < 0.4) { opening.push(`the opening chart sits on a dark ground (${e.localName}.${[...e.classList].join(".")})`); break; }
+      }
+    }
     return {top: c ? Math.round(c.getBoundingClientRect().top + scrollY) : null,
-            hidden: [...new Set(hidden)]};
-  });
+            hidden: [...new Set(hidden)], opening};
+  }, CONVERTED);
   const room = n === "index" || n === "key-figures";
   const roomEvidence = async () => p.evaluate(n => {
     const el = document.querySelector(n === "index" ? ".hub-lead img.hub-picture" : ".numbers-table tr.numbers-row");
@@ -91,7 +106,10 @@ for (const n of list) {
   const ceiling = FIXED.has(n) ? LIMIT : (CFG.ceilings[n] ?? LIMIT);
   const kind = FIXED.has(n) || !(n in CFG.ceilings) ? "limit" : "debt";
 
-  if (top === null && NOCHART[n]) {
+  if (opening.length) {
+    bad++;
+    console.log(`${n.padEnd(18)} FAIL  ${opening.join("; ")}`);
+  } else if (top === null && NOCHART[n]) {
     console.log(`${n.padEnd(18)} EXEMPT  no chart, by design: ${NOCHART[n]}`);
   } else if (top === null) {
     /* a page with no chart at all cannot satisfy a cold-open rule, and pretending it

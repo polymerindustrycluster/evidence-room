@@ -6,6 +6,7 @@ import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
+import {CONVERTED} from "./_mode.mjs";
 
 const CONFIG = "_data/budget.json";
 const source = readFileSync(CONFIG, "utf8");
@@ -25,7 +26,7 @@ const reference = new Set(["sources", "unanswered", "corrections", "scorecard", 
 const kind = page => reference.has(page) ? "reference" : page === "index" ? "hub"
   : page === "key-figures" ? "key-figures" : "story";
 
-function measure() {
+function measure(cls) {
   const main = document.querySelector("main");
   if (!main) throw new Error("no <main>");
   const sizes = new Set(), colours = new Set();
@@ -46,6 +47,9 @@ function measure() {
     colours.add(color);
   }
   if (!wordsTotal) throw new Error("zero words in <main>");
+  /* a converted page (tools/_mode.mjs) with no .hero .stand would count a standfirst of 0 words */
+  if (document.body.classList.contains(cls) && !main.querySelector(".hero .stand"))
+    throw new Error("converted page has no main .hero .stand, so its standfirst cannot be counted");
   const grids = [...main.querySelectorAll(".pv-method .pv-method-grid")];
   return {
     screens: Number((document.documentElement.scrollHeight / innerHeight).toFixed(1)),
@@ -76,7 +80,7 @@ try {
     try {
       tab = await browser.newPage({viewport: cfg.viewport});
       await gotoReady(tab, pathToFileURL(bundle).href);
-      measurements.set(page, await tab.evaluate(measure));
+      measurements.set(page, await tab.evaluate(measure, CONVERTED));
     } catch (e) {
       const detail = e.message.split("\n")[0].replace(/^page\.evaluate: (?:Error: )?/, "");
       errors.push(`${page} FAIL  ${detail}`);
