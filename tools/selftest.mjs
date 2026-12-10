@@ -445,8 +445,8 @@ const CASES = [
      "min(678px, calc(min(980px, 100%) * 0.72)) !important}</style></head>")},
 
   {gate: "coldopen", page: "churn", args: ["churn"],
-   defect: "a page whose first chart sinks below its recorded budget",
-   inject: s => s.replace("</head>", "<style>.hero .wrap{padding-bottom:1000px}</style></head>")},
+   defect: "a page whose first chart sinks below its recorded budget (churn now opens on its chart, so the space goes above it)",
+   inject: s => s.replace("</head>", "<style>.hero .byline{margin-bottom:1000px!important}</style></head>")},
 
   {gate: "style", page: "revisions", args: ["revisions"],
    defect: "an em-dash in published prose, which the house style law forbids",
@@ -1143,7 +1143,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static cards region is stale/,
    defect: "a hand-edited list headline differs from the story",
-   inject: s => s.replace("<h3>Paint accounts for at least", "<h3>Paint accounts for exactly")},
+   inject: s => s.replace("<h3>Paint is at least", "<h3>Paint is exactly")},
 
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
