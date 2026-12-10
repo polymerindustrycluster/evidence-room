@@ -1386,7 +1386,12 @@ addEventListener("resize", () => {
   requestAnimationFrame(() => { openPending = false; drawOpen(); });
 });
 
-PV.footprintBanner({...FP, note: "The figures use PIC’s former region.", differs: ""});
+{
+  /* The shared banner sets its label and note as bare inline text in the wrap; centres.mjs
+     reads a bare <b> off the column's centre, so the text goes in one paragraph. */
+  const w = PV.footprintBanner({...FP, note: "The figures use PIC’s former region.", differs: ""}).querySelector(".wrap");
+  w.innerHTML = `<p>${w.innerHTML}</p>`;
+}
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 await PV.methodology({page: "location-quotient", meta: D.meta});

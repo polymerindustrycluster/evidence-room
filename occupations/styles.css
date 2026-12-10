@@ -116,3 +116,6 @@
   .legend{gap:12px 16px}
   .foot-grid{grid-template-columns:1fr;gap:14px}
 }
+
+/* The required-attribution box is one measure wide: centre it with the column. */
+.pv-method .wrap > .pv-attrib{margin-inline:auto}
