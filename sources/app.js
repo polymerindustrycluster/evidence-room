@@ -62,7 +62,7 @@ const Word = n => { const w = word(n); return w[0].toUpperCase() + w.slice(1); }
    a thing you cannot, and gray is context. The double-count chart borrows the orange for
    the duplicated jobs, which is the same meaning one level down: ink you should not have
    counted. Lime is never used to encode anything here. */
-const TEAL = INK, LIGHT = "#6BB8C4", PALE = "#CFE8EC", WARN = "#C85F0C";
+const TEAL = INK, LIGHT = "#188295", PALE = "#DDD9D2", WARN = "#C85F0C";
 
 /* ------------------------------------------------------------------ hero figures */
 figures([
@@ -72,10 +72,6 @@ figures([
   ["key", String(T.n_sources), "sources behind every page here",
    `${Word(T.n_public)} public. ${Word(T.n_key_required)} need a free key.
     ${Word(T.n_no_endpoint)} have no endpoint at all`, {scope: "src-register-size"}],
-  ["", String(T.n_filter_lines), "registry fields for selections and source notes",
-   "Includes industry codes, geographic limits and notes on what the records show"],
-  ["", N(DC.doubled), "jobs counted twice if you add a code family to its own parts",
-   "The first mistake a replicator makes, drawn below", {scope: "src-double-count"}],
 ]);
 
 /* ------------------------------------------------------- shared chart scaffolding
@@ -88,8 +84,8 @@ const fit = id => {
   if (!host) return 0;
   return Math.round(host.parentElement.getBoundingClientRect().width);
 };
-const LAB = {"font-size": 14.5, "font-weight": 700, fill: "#26333A"};
-const VAL = {"font-size": 14.5, "font-weight": 700, fill: "#26333A"};
+const LAB = {"font-size": 14.5, "font-weight": 700, fill: "#141A1C"};
+const VAL = {"font-size": 14.5, "font-weight": 700, fill: "#141A1C"};
 
 /* Measure a rendered string in viewBox units, which at scale 1 are the pixels the reader
    gets. getComputedTextLength returns 0 on a detached node, so the probe is attached. */
@@ -120,10 +116,10 @@ function drawStrip() {
   const {svg} = chart("lqstrip", {W, H: 10});
 
   const L = D.lq, w = W - 2;
-  const HEAD = {"font-size": 15.5, "font-weight": 900, fill: "#fff"};
-  const NOTE = {"font-size": 13.5, fill: "#B7D9DE"};
-  const CALL = {"font-size": 13.5, "font-weight": 700, fill: "#fff"};
-  const TICK = {"font-size": 13, fill: "#9FCBD2"};
+  const HEAD = {"font-size": 15.5, "font-weight": 900, fill: "#141A1C"};
+  const NOTE = {"font-size": 13.5, fill: "#585955"};
+  const CALL = {"font-size": 13.5, "font-weight": 700, fill: "#141A1C"};
+  const TICK = {"font-size": 13, fill: "#6A716D"};
 
   const wrap = (s, a, max) => {
     const out = [];
@@ -170,18 +166,18 @@ function drawStrip() {
 
   /* The 1.0 reference, drawn before every dot so no mark is buried under it. */
   el("line", {x1: X(1), y1: ROW - 22, x2: X(1), y2: ROW + 22,
-    stroke: "#B8D637", "stroke-width": 2}, svg);
+    stroke: "#995480", "stroke-width": 2}, svg);
 
   /* Every reading, from the file. Partly transparent so a cluster reads as a cluster;
      the two named cases are drawn again, opaque, on top. */
   (D.readings || []).forEach(r => {
-    el("circle", {cx: X(r.lq), cy: ROW, r: 5, fill: "#7FD3E0", opacity: 0.5}, svg);
+    el("circle", {cx: X(r.lq), cy: ROW, r: 5, fill: INK, opacity: 0.4}, svg);
   });
 
   const mark = (v, colour) => el("circle", {cx: X(v), cy: ROW, r: 6.5, fill: colour,
     stroke: "#0C6473", "stroke-width": 2}, svg);
   mark(L.worked.lq, "#fff");
-  mark(L.fragile.lq, "#F0A45C");
+  mark(L.fragile.lq, WARN);
 
   /* THREE CALLOUTS, ON THREE BASELINES, AND NO LEADER LINES. The first draft ran a
      leader from each named dot to its label, which is the usual idiom and was wrong
@@ -205,7 +201,7 @@ function drawStrip() {
   place([`${F.county} ${F.short}: ${F.lq} times the national share, on only ${N(F.emp)} jobs`,
          `${F.county} ${F.short}: ${F.lq}, on only ${N(F.emp)} jobs`,
          `${F.lq}, on ${N(F.emp)} jobs`],
-    X(F.lq), ROW - 34, Object.assign({}, CALL, {fill: "#F0A45C"}));
+    X(F.lq), ROW - 34, Object.assign({}, CALL, {fill: WARN}));
 
   place(["1.0: the same share of local jobs as the country",
          "1.0: the same share as the country", "1.0: the national share"],
@@ -222,7 +218,7 @@ function drawStrip() {
      it a hair under, and a 12-unit label then lands at 11.9 real pixels: under the floor
      this repo asserts, at one width, intermittently. Headroom is cheaper than a flake. */
   txt(svg, "TIMES THE NATIONAL SHARE", {x: 1, y: ROW + 118, "font-size": 13,
-    "font-weight": 700, "letter-spacing": 0.8, fill: "#7FB3BC"});
+    "font-weight": 700, "letter-spacing": 0.8, fill: "#6A716D"});
 }
 
 /* --------------------------------------------------------- a ranked-bar renderer
@@ -288,7 +284,7 @@ function drawTree() {
   const rows = [
     {label: "The column as printed", v: DC.column_sum, value: N(DC.column_sum),
      emphasis: true,
-     segments: [{v: DC.once_counted, fill: GRAY,
+     segments: [{v: DC.once_counted, fill: "#BDB7AC",
                  hint: `<b>Jobs that exist</b><br><span class="v">${N(DC.once_counted)}</span>`},
                 {v: DC.doubled, fill: WARN,
                  hint: `<b>Counted a second time</b><br><span class="v">${N(DC.doubled)}</span>`}]},
@@ -397,7 +393,7 @@ function drawHide() {
       segments: [
         {v: v.share, fill: TEAL,
          hint: `<b>${label}: published</b><br><span class="v">${N(v.disclosed)}</span> of ${N(v.total)}`},
-        {v: 100 - v.share, fill: "#DED9D0",
+        {v: 100 - v.share, fill: "#DDD9D2",
          hint: `<b>${label}: withheld</b><br><span class="v">${N(v.suppressed)}</span> of ${N(v.total)}`}]};
   });
   ranked("hide", rows, {max: 100, nameW: 280, rowH: 44, stackRowH: 62, top: 10,

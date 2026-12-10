@@ -52,7 +52,7 @@
    "words_total": 2943
   },
   "key-figures": {
-   "words_shown": 817
+   "words_shown": 799
   },
   "freight": {
    "screens": 10,
@@ -86,10 +86,10 @@
    "method_closed": true
   },
   "churn": {
-   "screens": 10.5,
-   "words_shown": 942,
-   "words_total": 5165,
-   "standfirst_words": 23,
+   "screens": 10.2,
+   "words_shown": 937,
+   "words_total": 5101,
+   "standfirst_words": 46,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 550,
+   "words_total": 532,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -163,16 +163,16 @@
   "location-quotient": {
    "screens": 10.3,
    "words_shown": 900,
-   "words_total": 3852,
+   "words_total": 3791,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "occupations": {
-   "screens": 12.2,
+   "screens": 11.9,
    "words_shown": 900,
-   "words_total": 6017,
+   "words_total": 5899,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25926
+   "words_total": 25791
   },
   "timeline": {
    "screens": 11.8,
@@ -286,6 +286,13 @@
   }
  },
  "raises": [
+  {
+   "page": "churn",
+   "measure": "standfirst_words",
+   "from": 23,
+   "to": 46,
+   "decision": "2026-12-09"
+  },
   {
    "page": "revisions",
    "measure": "words_total",

@@ -38,11 +38,18 @@ const NO_SECTION_COUNT = {
   "forty-billion": "text-led: it weighs one claim against its source in prose, and the opening chart carries the figures",
   patents: "table-led: its sections are tables of counts that a chart would only repeat",
 };
+/* REFERENCE pages (owner, 10 December 2026): a page read to look something up, not read through.
+   Named here with the reason. It carries no section.beat count and no cap on story folds; every
+   other rule holds (headline length, no fold named "More", opening, one key figure, palette,
+   dark ground, no unseen chart). A page not named here keeps both limits. */
+const REFERENCE = {
+  sources: "reference: seventeen worked recipes, a register and a classification guide, read one at a time and never top to bottom",
+};
 
 const names = process.argv.slice(2).filter(a => !a.startsWith("--"));
 const pages = names.length ? names : readdirSync("dist").filter(f => f.endsWith(".html")).map(f => f.slice(0, -5));
 
-function inspect([tokens, cls, unseenOk, noCount]) {
+function inspect([tokens, cls, unseenOk, noCount, reference]) {
   if (!document.body.classList.contains(cls)) return null;
   const out = [], main = document.querySelector("main");
   if (!main) return ["structure: no <main>"];
@@ -59,7 +66,7 @@ function inspect([tokens, cls, unseenOk, noCount]) {
   const exempt = ".pv-method, .pv-method-fold, .pv-breaks-all, .pv-words, .pv-table";
   const folds = [...main.querySelectorAll("details")].filter(d =>
     !d.matches(exempt) && !d.closest(exempt) && !d.parentElement.closest("details"));
-  if (folds.length > 5) out.push(`folds: ${folds.length} story folds (${folds.map(d =>
+  if (!reference && folds.length > 5) out.push(`folds: ${folds.length} story folds (${folds.map(d =>
     (d.querySelector("summary")?.textContent || "?").trim().slice(0, 30)).join("; ")})`);
   for (const s of main.querySelectorAll("summary"))
     if (/^more\W*$/i.test(s.textContent.trim())) out.push(`more: a fold named "${s.textContent.trim()}" in ${name(s.closest("section") || s.parentElement)}`);
@@ -121,7 +128,7 @@ try {
   for (const page of pages) {
     const tab = await browser.newPage({viewport: {width: 1440, height: 900}});
     await gotoReady(tab, pathToFileURL(resolve("dist", `${page}.html`)).href);
-    const r = await tab.evaluate(inspect, [TOKENS, CONVERTED, UNSEEN_OK[page] || {}, page in NO_SECTION_COUNT]);
+    const r = await tab.evaluate(inspect, [TOKENS, CONVERTED, UNSEEN_OK[page] || {}, page in NO_SECTION_COUNT || page in REFERENCE, page in REFERENCE]);
     await tab.close();
     if (r === null) { old.push(page); continue; }
     checked++;
