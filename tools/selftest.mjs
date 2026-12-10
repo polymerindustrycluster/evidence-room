@@ -445,8 +445,8 @@ const CASES = [
      "min(678px, calc(min(980px, 100%) * 0.72)) !important}</style></head>")},
 
   {gate: "coldopen", page: "churn", args: ["churn"],
-   defect: "a page whose first chart sinks below its recorded budget",
-   inject: s => s.replace("</head>", "<style>.hero .wrap{padding-bottom:1000px}</style></head>")},
+   defect: "a page whose first chart sinks below its recorded budget (churn now opens on its chart, so the space goes above it)",
+   inject: s => s.replace("</head>", "<style>.hero .byline{margin-bottom:1000px!important}</style></head>")},
 
   {gate: "style", page: "revisions", args: ["revisions"],
    defect: "an em-dash in published prose, which the house style law forbids",
@@ -1143,7 +1143,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static cards region is stale/,
    defect: "a hand-edited list headline differs from the story",
-   inject: s => s.replace("<h3>Paint accounts for at least", "<h3>Paint accounts for exactly")},
+   inject: s => s.replace("<h3>Paint is at least", "<h3>Paint is exactly")},
 
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -1258,6 +1258,17 @@ const CASES = [
   {gate: "onestyle", page: "wages", args: ["wages"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
    defect: "an unconverted page with a long headline and a More fold, which onestyle must leave alone",
    inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")},
+  /* the REFERENCE exemption (sources): no fold cap and no beat count, every other rule held */
+  {gate: "onestyle", page: "sources", args: ["sources"], exempt: true, expect: /sources\s+PASS/,
+   defect: "seven extra story folds on the named reference page, which pass because it has no fold cap",
+   inject: s => s.replace("</main>", ["a", "b", "c", "d", "e", "f", "g"].map(k => `<details class="pv-more"><summary>Fold ${k}</summary><p>x</p></details>`).join("") + "</main>")},
+  {gate: "onestyle", page: "sources", args: ["sources"], expect: /more: a fold named "More"/,
+   defect: "a fold named More on the reference page, which the exemption does not cover",
+   inject: s => s.replace("</main>", '<details class="pv-more"><summary>More</summary><p>x</p></details></main>')},
+  {gate: "onestyle", page: "sources", args: ["sources"], expect: /headline: 9 words/,
+   defect: "a nine-word headline on the reference page, which the exemption does not cover",
+   inject: s => s.replace(/<h1>[\s\S]*?<\/h1>/, "<h1>One two three four five six seven eight nine</h1>")},
+
   {gate: "budget", page: "patents", args: ["patents"], expect: /patents FAIL  converted page has no main \.hero \.stand/,
    defect: "a converted page whose standfirst lost its class counts a standfirst of no words",
    inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<p class="stand">', '<p class="standfirst">')},

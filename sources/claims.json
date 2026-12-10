@@ -24,7 +24,7 @@
    "falsified_if": "A source is added to or removed from the registry, or a filter line is added to one, without the two hero cards and the closer moving with it. The second half of the assertion is the one that matters: it re-derives the filter count from the entries themselves rather than trusting the total the same script wrote, so a totals block that stopped agreeing with its own rows fails here rather than shipping. Moved 2026-08-30 from fourteen to fifteen when the USPTO patent-applications source entered the register with six filter lines, the day the patents page shipped. READ THIS BEFORE TRUSTING THE PASS on the checks half. registry.json's checks block is a build artifact and it is currently BEHIND index/data/counts.json, the tally it is derived from: counts.json says 22 pages and 501 claims where this block says 17 and 443. The paragraph is publishing a count the site outgrew, and this assertion agrees with it only because both read the same stale file. It is pinned to the literals anyway, deliberately. Those numbers became text in index.html on 2026-09-01 and a pinned literal at least fails loudly on the next regeneration instead of a sentence quietly re-rendering behind a reader. The next derive_sources.py run WILL fail this claim on every figure in it, and the paragraph is what has to move. [2026-09-01, RESOLVED: the checks block was re-synced to counts.json and the paragraph moved with it, from 17/443/428/15/32 to 22/519/498/21/33. The pin did exactly what it was left for - it failed loudly on the regeneration instead of letting the sentence drift. What the sync also exposed: this claim's own first clause said fifteen datasets 'build every page on this site'. They build eighteen of twenty-three. The register is behind the site by nine sources and five pages, and no gate could see it, because every gate checks the page against the register and the register is what went stale.] [2026-09-01: the register was rebuilt from fifteen sources and eighteen pages to all twenty-four and twenty-three, after the nine missing 'what it cannot tell you' glosses were written. Every figure in this claim moved with it. The set-equality check added to verify_consistency.py the same day is what makes a future drift fail loudly instead of silently.] [2026-09-11: four documented chain filter lines and two registered claims were added. The page and pinned totals move with the regenerated counts: 156 filters, 526 article claims, 504 automatic, 22 manual, plus 29 hub claims.] [2026-11-01: funding-map added chamber-two-bases: 555 article claims, 533 automatic, 591 across the site.]",
    "counts": [
     {"figure": "55 sources, one row", "noun": "each"},
-    {"figure": "all fifty-five", "noun": "of the site’s sources"},
+    {"figure": "All fifty-five", "noun": "sources"},
     {"figure": "227 registry fields on this page", "noun": "list selections and source notes"},
     {"figure": "all 30", "noun": "site pages"}
    ]
@@ -60,7 +60,7 @@
     {"figure": "20,846", "noun": "appear twice"},
     {"figure": "alone hold 33,529", "noun": "two family codes"}
    ],
-   "scope": {"industry": "NAICS 325 and 326", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW"}
+   "scope": {"industry": "NAICS 325 and 326", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
   },
   {
    "id": "src-lq-worked",
@@ -81,7 +81,7 @@
    "actual": "(D['lq']['basis']['bls_basis'], D['lq']['basis']['same_basis'], D['lq']['worked']['lq'])",
    "falsified_if": "Either arithmetic stops reproducing from the six components it is printed with, or BLS's basis stops landing on the figure the pay page publishes for the same cell. THIS IS THE PAGE'S ACCEPTANCE TEST, and the page failed it: an outside reviewer with no access to this repository followed the rule this page stated, which held ownership constant across all four numbers, and landed on 3.123 against a published 3.27. Both are correct arithmetic on the same files; only one is a location quotient as the bureau computes it. The last clause is the reader's own check rather than ours — a same-ownership total divided by itself is 1.00 by construction, and BLS printing 1.05 for it is the file saying what its denominator is. The literals in this assertion were added on 2026-09-01, when this sentence stopped being rendered from the registry at runtime and became text in index.html. While app.js printed it, the sentence could not disagree with the data; now it can, and this is the only thing standing between a refetch and a paragraph nobody re-read.",
    "breaks_if": "Following this recipe no longer gives the 3.27 the bureau publishes for Summit County.",
-   "guards": "You can rebuild this for your own region.",
+   "guards": "You can rebuild this for your region",
    "counts": [
     {"figure": "rounds to the 3.27", "noun": "file prints"},
     {"figure": "3,824", "noun": ["jobs", "basis is", "private throughout"]},

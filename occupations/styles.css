@@ -76,35 +76,6 @@
 .legend span.off > span{min-width:0}
 .legend span.off i{margin-top:3px;flex:none}
 
-/* Occupation selector — 26 rows is too many for a button rail, so a native select:
-   compact, keyboard-native, and the default state tells the full story. */
-.osel{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 0;
-  max-width:var(--measure)}
-.osel label{font:700 var(--fs-4)/1 var(--sans);
-  color:var(--muted)}
-.osel select{font:700 var(--fs-4)/1.2 var(--sans);color:var(--teal);background:#fff;
-  border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;
-  max-width:100%}
-.osel select:focus-visible{outline:2px solid var(--action);outline-offset:2px}
-.verdict{margin:14px 0 0;font-size:var(--fs-3);line-height:1.55;max-width:var(--measure);
-  color:var(--text)}
-.verdict b{color:var(--teal)}
-
-/* Pacing: alternate band grounds so the scroll reads as a wave, not a loop. */
-.band.tint{}
-
-/* The stat band — the page's one register change: the two paychecks at display size.
-   Capped at the MEASURE, not the figure: a stat row set wider than the prose is a second
-   text rail however symmetric it looks (page-design.md), and this pair sat 151px left of
-   every sentence around it. Two cards at 220px plus a 40px gap fit 678px with room. */
-.statgrid{display:flex;gap:40px;flex-wrap:wrap;margin:28px 0 0;max-width:var(--measure)}
-.statv{border-top:4px solid #9FD2DA;padding:16px 0 0;min-width:220px;flex:1}
-.statv.deg{border-top-color:#0C6473}
-.statv .n{font-size:var(--fs-2);font-weight:900;line-height:1;font-variant-numeric:proportional-nums;color:var(--text)}
-.statv .k{margin:9px 0 0;font-size:var(--fs-4);
-  font-weight:900;color:var(--muted)}
-.statv .d{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:300px}
-
 /* Apparatus moved OFF the page and INTO the table twin. The caveat budget is 45 visible
    words per figure — one source line and one limitation sentence — and everything a
    reader only needs while reading the numbers themselves now sits inside the disclosure
@@ -142,8 +113,9 @@
   .chart::after{content:none}
   .fig-title{font-size:var(--fs-3);margin-top:26px}
   .src + .fig-title{margin-top:34px}
-  .statgrid{gap:24px}
-  .statv .n{font-size:var(--fs-2)}
   .legend{gap:12px 16px}
   .foot-grid{grid-template-columns:1fr;gap:14px}
 }
+
+/* The required-attribution box is one measure wide: centre it with the column. */
+.pv-method .wrap > .pv-attrib{margin-inline:auto}

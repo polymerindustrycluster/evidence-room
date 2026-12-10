@@ -19,7 +19,10 @@
    re-scaled scatter. No sideways-scroll hint, evidence in the first paint. */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, SEQ, CAT, GRAY, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, CAT, INK} = PV;
+/* One palette (onestyle): hires teal, separations orange, context grey, all colour tokens of
+   _shared/pic-viz.css. */
+const HIRE = CAT[0], GRAY = "#BDB7AC";
 const D = await PV.data("churn.json");
 /* The comparator and the age structure. A second file rather than a second block inside
    churn.json, so churn.json keeps one producer (derive_rest.py) and this keeps its own
@@ -231,13 +234,13 @@ function flowDesktop() {
   });
   PV.axlab(svg, "Jobs per quarter: starts positive, ends negative, net is the two added",
     {x: m.l, y: m.t - 62});
-  txt(svg, "hires", {x: m.l + w + 10, y: ys(maxF * .55), class: "pv-lab", fill: SEQ[5]});
+  txt(svg, "hires", {x: m.l + w + 10, y: ys(maxF * .55), class: "pv-lab", fill: INK});
   txt(svg, "separations", {x: m.l + w + 10, y: ys(-maxF * .55), class: "pv-lab",
     fill: CAT[1]});
 
   Q.forEach((q, i) => {
     const x = xs(i) - bw / 2;
-    el("rect", {x, y: ys(q.hires), width: bw, height: cy - ys(q.hires), fill: SEQ[4],
+    el("rect", {x, y: ys(q.hires), width: bw, height: cy - ys(q.hires), fill: HIRE,
       rx: 2}, svg);
     el("rect", {x, y: cy + 1, width: bw, height: cy - ys(q.seps), fill: CAT[1], rx: 2}, svg);
   });
@@ -325,7 +328,7 @@ function flowMobile() {
   YEARS.forEach((y, i) => {
     const x = xs(i) - bw / 2;
     const dim = y.n < 4 ? .55 : 1;
-    el("rect", {x, y: ys(y.hires), width: bw, height: cy - ys(y.hires), fill: SEQ[4],
+    el("rect", {x, y: ys(y.hires), width: bw, height: cy - ys(y.hires), fill: HIRE,
       rx: 2, opacity: dim}, svg);
     el("rect", {x, y: cy + 1, width: bw, height: cy - ys(y.seps), fill: CAT[1], rx: 2,
       opacity: dim}, svg);
@@ -341,7 +344,7 @@ function flowMobile() {
   });
   el("line", {x1: m.l, y1: cy, x2: m.l + w, y2: cy, stroke: "var(--pv-axis)",
     "stroke-width": 1.5}, svg);
-  txt(svg, "hires", {x: m.l + 2, y: m.t - 8, class: "pv-lab", fill: SEQ[5]});
+  txt(svg, "hires", {x: m.l + 2, y: m.t - 8, class: "pv-lab", fill: INK});
   txt(svg, "separations", {x: m.l + w, y: m.t + h + 44, "text-anchor": "end",
     class: "pv-lab", fill: CAT[1]});
   const s = `2020 to 2022: the rehiring wave`;
@@ -398,7 +401,7 @@ function rateVariant(W, H, mob) {
     const s2 = "single quarters";
     plate(svg, s2, xs(30), ys(Q[30].churn_rate) + 24, 7.1);
     txt(svg, s2, {x: xs(30), y: ys(Q[30].churn_rate) + 24, class: "pv-labq",
-      fill: "#8C857A"});
+      fill: "#6A716D"});
   }
 
   Q.forEach((q, i) => hoverable(
@@ -502,8 +505,8 @@ function splitVariant(W, H, mob) {
   const cpD = el("clipPath", {id: "split-down"}, defs);
   el("rect", {x: m.l, y: y0, width: w, height: Math.max(0, m.t + h - y0)}, cpD);
   el("path", {d: area, fill: "rgba(200,95,12,.20)", "clip-path": "url(#split-up)"}, svg);
-  el("path", {d: area, fill: "rgba(26,138,158,.20)", "clip-path": "url(#split-down)"}, svg);
-  el("path", {d: "M" + pts.join("L"), fill: "none", stroke: "#7A5A3A", "stroke-width": 2},
+  el("path", {d: area, fill: "rgba(0,139,168,.20)", "clip-path": "url(#split-down)"}, svg);
+  el("path", {d: "M" + pts.join("L"), fill: "none", stroke: INK, "stroke-width": 2},
     svg);
   el("line", {x1: m.l, y1: y0, x2: m.l + w, y2: y0, stroke: "var(--pv-axis)",
     "stroke-width": 1.5}, svg);
@@ -531,10 +534,10 @@ function splitVariant(W, H, mob) {
     txt(svg, `${sepSince} on: separations ahead`, {x: m.l + w, y: m.t - 4,
       "text-anchor": "end", class: "pv-lab", fill: CAT[1]});
     txt(svg, "2012: hiring ahead", {x: m.l + 4, y: ys(spread[3]) + 20, class: "pv-labq",
-      fill: SEQ[5]});
+      fill: INK});
   } else {
     txt(svg, `2012: hiring ran ${Math.abs(spread[3]).toFixed(1)} points ahead`,
-      {x: xs(4), y: ys(spread[3]) + 24, class: "pv-lab", fill: SEQ[5]});
+      {x: xs(4), y: ys(spread[3]) + 24, class: "pv-lab", fill: INK});
     txt(svg, "separations run ahead",
       {x: m.l + w + 10, y: ys(spread.at(-1)) - 6, class: "pv-lab", fill: CAT[1]});
     txt(svg, `since ${sepSince}: ${sepRun} quarters`,
@@ -543,7 +546,6 @@ function splitVariant(W, H, mob) {
 }
 
 /* ============================================================= 4. by county */
-let SEL = null;
 function drawCounty() { MOBILE.matches ? countyVariant(colW("county"), 460, true)
                                        : countyVariant(1100, 520, false); }
 
@@ -600,7 +602,7 @@ function countyVariant(W, H, mob) {
      only the three counties the annotations argue about, plus whichever county the reader
      has selected. Every dot keeps its hover value, and all twelve are in the table. */
   const NAMED = new Set([hiCo.county, loCo.county, bigCo.county]);
-  const shown = mob ? CO.filter(c => NAMED.has(c.county) || SEL === c.county) : CO;
+  const shown = mob ? CO.filter(c => NAMED.has(c.county)) : CO;
   const spots = placeLabels(shown.map(c => {
     const tw = c.county.length * cw, right = xs(c.emp) + off;
     /* Flip to the left when the right-hand run would print over another county's dot,
@@ -624,15 +626,15 @@ function countyVariant(W, H, mob) {
     mob ? 15 : 16);
   const spotOf = new Map(spots.map(s => [s.c.county, s]));
   CO.forEach(c => {
-    const g = el("g", !SEL || SEL === c.county ? {} : {opacity: .18}, svg);
+    const g = el("g", {}, svg);
     const cx = xs(c.emp), cyy = ys(c.churn_rate);
     const s = spotOf.get(c.county);
     if (s && Math.abs(s.ly - s.y) > 3)
       el("line", {x1: cx + (s.left ? -1 : 1) * (rDot + 1), y1: cyy,
         x2: s.x + (s.left ? 3 : -3), y2: s.ly - 4, stroke: "var(--pv-axis)",
         "stroke-width": 1}, g);
-    el("circle", {cx, cy: cyy, r: SEL === c.county ? rDot + 3 : rDot,
-      fill: SEL === c.county ? CAT[1] : SEQ[4], stroke: "var(--paper)",
+    el("circle", {cx, cy: cyy, r: rDot,
+      fill: HIRE, stroke: "var(--paper)",
       "stroke-width": 1.5}, g);
     if (s) {
       /* A paper plate under every name. Lake's rate sits within a tenth of a point of the
@@ -692,37 +694,7 @@ function countyVariant(W, H, mob) {
 }
 
 function verdict() {
-  const v = document.getElementById("verdict");
-  if (!SEL) {
-    v.innerHTML = `<b>All ${FP.words} counties:</b> ${pc1(loCo.churn_rate)} in ${loCo.county} to ${pc1(hiCo.churn_rate)} in ${hiCo.county}. Separations exceeded hires in ${outflowCo} of ${nCO} counties, by ${N(Math.abs(last4Net))} regionwide over four quarters.`;
-    return;
-  }
-  const c = CO.find(x => x.county === SEL);
-  const rank = byRate.indexOf(c) + 1;
-  v.innerHTML = `<b>${c.county} County:</b> ${pc1(c.churn_rate)} a quarter on
-    ${N(c.emp)} jobs, ${rank === 1 ? "the highest rate" : rank === nCO
-      ? "the lowest rate" : `the ${ORD[rank]} highest rate of ${nCO}`} in the footprint.
-    Over the last four published quarters that is ${N(c.hires)} hires and
-    ${N(c.seps)} separations, ${N(ev(c))} job events in all.`;
-}
-
-{
-  const host = document.getElementById("csel");
-  const mk = (text, name) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = text;
-    b.setAttribute("aria-pressed", String(name === null));
-    b.addEventListener("click", () => {
-      SEL = (SEL === name) ? null : name;
-      host.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed",
-        String(SEL === null ? x.dataset.all === "1" : x.textContent === SEL)));
-      verdict(); drawCounty();
-    });
-    if (name === null) b.dataset.all = "1";
-    host.appendChild(b);
-  };
-  mk("All 12", null);
-  [...CO].sort((a, b) => a.county.localeCompare(b.county)).forEach(c => mk(c.county, c.county));
+  document.getElementById("verdict").innerHTML = `<b>All ${FP.words} counties:</b> ${pc1(loCo.churn_rate)} in ${loCo.county} to ${pc1(hiCo.churn_rate)} in ${hiCo.county}. Separations exceeded hires in ${outflowCo} of ${nCO} counties, by ${N(Math.abs(last4Net))} regionwide over four quarters.`;
 }
 verdict();
 
@@ -828,9 +800,9 @@ function peerVariant(W, _H, mob) {
       class: me ? "pv-lab" : "pv-labq"});
     const gpos = r.gap_pts > 0;
     el("line", {x1: xb(0), y1: yB, x2: xb(r.gap_pts), y2: yB,
-      stroke: gpos ? CAT[1] : SEQ[4], "stroke-width": 2, opacity: me ? 1 : .5}, svg);
+      stroke: gpos ? CAT[1] : HIRE, "stroke-width": 2, opacity: me ? 1 : .5}, svg);
     el("circle", {cx: xb(r.gap_pts), cy: yB, r: me ? 7 : 5,
-      fill: gpos ? CAT[1] : SEQ[4], stroke: me ? INK : "var(--paper)",
+      fill: gpos ? CAT[1] : HIRE, stroke: me ? INK : "var(--paper)",
       "stroke-width": me ? 2.5 : 1.2}, svg);
     txt(svg, pts2(r.gap_pts), {x: xb(r.gap_pts) + 11, y: yB + 4,
       class: me ? "pv-lab" : "pv-labq"});
@@ -920,7 +892,7 @@ function ageVariant(W, mob) {
       "text-anchor": "end", class: "pv-labq"});
     el("line", {x1: xs(b.hire_rate), y1: y, x2: xs(b.sep_rate), y2: y,
       stroke: "var(--pv-axis)", "stroke-width": 2}, svg);
-    el("circle", {cx: xs(b.hire_rate), cy: y, r: mob ? 5 : 6, fill: SEQ[4],
+    el("circle", {cx: xs(b.hire_rate), cy: y, r: mob ? 5 : 6, fill: HIRE,
       stroke: "var(--paper)", "stroke-width": 1.4}, svg);
     el("circle", {cx: xs(b.sep_rate), cy: y, r: mob ? 5 : 6, fill: CAT[1],
       stroke: "var(--paper)", "stroke-width": 1.4}, svg);
@@ -945,7 +917,7 @@ function ageVariant(W, mob) {
                   : `a ${pc1(ABOT.hire_rate)} hire rate, about a tenth of the ${ATOP.label} band’s ${pc1(ATOP.hire_rate)}`;
     const ax = fit(s, xs(ABOT.sep_rate) + 16, mob ? 6.6 : 7.2);
     plate(svg, s, ax, yr(iBot) + 4, mob ? 6.6 : 7.2);
-    txt(svg, s, {x: ax, y: yr(iBot) + 4, class: "pv-lab", fill: SEQ[4]});
+    txt(svg, s, {x: ax, y: yr(iBot) + 4, class: "pv-lab", fill: HIRE});
   }
   {
     const iOld = rows.findIndex(b => b.band === "A08");
@@ -1072,9 +1044,6 @@ document.getElementById("flowsrc").textContent =
 /* The job-count link (W4) follows the first line under a chart that prints 17,725; after
    the standfirst it would push the first chart past its cold-open ceiling. */
 document.getElementById("flow-headcount").insertAdjacentHTML("afterend", PV.differsLink());
-/* The net-flow card's scope chip (W4). The hero row is static markup; this is the one card
-   with room for the chip's line without moving the first chart. */
-PV.scopeChip(document.querySelector("#figs .figv:nth-child(3)"), "churn-net");
 
 /* The measure and its direction now sit on the axis, and the dashed line names itself, so
    the subtitle keeps only what the eye cannot get from the plot: which line is which, and
@@ -1117,8 +1086,8 @@ document.getElementById("splitsrc").textContent =
 
 document.getElementById("countytable").innerHTML = tableView("c",
   "Churn by county, last four published quarters",
-  ["County", "Churn rate", "Hires", "Separations", "Jobs", "Quarters not published"],
-  byRate.map(c => [c.county, pc1(c.churn_rate), N(c.hires), N(c.seps), N(c.emp),
+  ["County", "Churn rate", "Hires", "Separations", "Job events", "Jobs", "Quarters not published"],
+  byRate.map(c => [c.county, pc1(c.churn_rate), N(c.hires), N(c.seps), N(ev(c)), N(c.emp),
     c.quarters_missing]));
 /* "cell" was analyst language for the one row of the source table this rate is computed
    from; a reader does not hold it, and "number" loses nothing here. */
