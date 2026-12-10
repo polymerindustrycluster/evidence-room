@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>No County Is A Labor Market</title>
+<title>No County Holds This Labor Market Alone</title>
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pv-v2">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="mast">
@@ -24,22 +24,33 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>Where do a county&rsquo;s workers live?</p>
-    <h1>No county holds this labor market alone. <em>All twelve do</em>.</h1>
-    <p class="stand">Residents of twelve Northeast Ohio counties held <b>87.8%</b> of all jobs there in 2022, counting workers from any state. No county filled 70 percent with its own residents.</p>
-    <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic) &middot; Data U.S. Census LEHD LODES (Longitudinal Employer-Household Dynamics Origin-Destination Employment Statistics), 2019 and 2022</p>
+    <h1>No county holds this labor market alone</h1>
+    <p class="stand">In 2022 residents of twelve Northeast Ohio counties held 87.8% of the covered jobs there, counting workers from any state. No county filled 70 percent of its own jobs with its own residents; Ashtabula came closest, at 68.5 percent. The figures cover all industries.</p>
+    <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-04">4 December 2026</time>. <span data-pv-corr-sum>15 corrections since publication. Headline wording last changed 30 August 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/laborshed/index.html">repository history</a>). See them in the <a href="../corrections/?page=laborshed">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-10">10 December 2026</time>. <span data-pv-corr-sum>15 corrections since publication. Headline wording last changed 30 August 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/laborshed/index.html">repository history</a>). See them in the <a href="../corrections/?page=laborshed">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>all home ends · Summit County · 2022 · LODES</li><li>all industries · PIC-12 · 2022 · LEHD LODES8</li></ul>
 <p><b>This finding breaks if:</b> Any of the twelve counties fills 70 percent or more of all its jobs with its own residents.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>No County Is A Labor Market</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-04">4 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/laborshed/">https://polymerindustrycluster.github.io/evidence-room/laborshed/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>No County Holds This Labor Market Alone</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-10">10 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/laborshed/">https://polymerindustrycluster.github.io/evidence-room/laborshed/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
-    <div class="hero-row" id="figs"></div>
+    <p class="fig-title" id="diagfigtitle"></p>
+    <p class="fig-sub">Orange bars fall below half.</p>
+    <div class="chart"><svg id="diag" role="img" aria-labelledby="diag-t">
+      <title id="diag-t">Ranked bars of each county&rsquo;s jobs held by its own
+        residents. Four counties, including Summit, fall below half.</title>
+    </svg></div>
+    <div id="diagtable"></div>
+    <div id="diagsrc"></div>
+    <p class="body"><span id="diagtitle"></span>. Four counties draw most workers from elsewhere. Census records show where workers live. In 2022 they put Summit County’s own residents at 48.4 percent of its 265,460 jobs.</p>
+    <details class="pv-more"><summary>What the share counts</summary><div id="fold-diag"></div></details>
   </div>
 </section>
 
-<section class="band">
+<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
+
+<section class="beat">
   <div class="wrap">
     <h2>Counting covered jobs, no county fills even seven of ten with its own
       residents</h2>
@@ -55,32 +66,15 @@
         settles.</title></svg></div>
     <div id="matrixsrc"></div>
     <div class="wide-table" id="matrixtable"></div>
+    <details class="pv-more"><summary>How the matrix is read</summary><div id="fold-matrix"></div></details>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2 id="diagtitle">How much of each county&rsquo;s workforce is its own</h2>
-    <p class="lede">Four counties draw most workers from elsewhere. Census records show where workers live. In 2022 they put Summit County’s own residents at 48.4 percent of its 265,460 jobs.</p>
-    <p class="fig-title" id="diagfigtitle"></p>
-    <p class="fig-sub">Orange bars fall below half.</p>
-    <div class="chart"><svg id="diag" role="img" aria-labelledby="diag-t">
-      <title id="diag-t">Ranked bars of each county&rsquo;s jobs held by its own
-        residents. Four counties, including Summit, fall below half.</title>
-    </svg></div>
-    <div id="diagsrc"></div>
-    <div id="diagtable"></div>
-  </div>
-</section>
-
-<section class="band tint pull">
-  <div class="wrap" id="pullimport"></div>
-</section>
-
-<section class="band">
+<section class="beat">
   <div class="wrap">
     <h2>A home address tells us where a worker lives, not whether they travel</h2>
     <p class="lede">Distant metros accounted for roughly half the jobs from adjacent counties and distant metros combined, but 29 percent of the imported workforce. Other counties supplied the largest group. Pre-pandemic addresses record no trips.</p>
+    <div id="pullimport"></div>
     <p class="fig-title" id="extfigtitle"></p>
     <p class="fig-sub" id="extsub"></p>
     <div class="chart"><svg id="ext" role="img" aria-labelledby="ext-t">
@@ -88,24 +82,19 @@
         distant metros grew 13 percent from 2019 to 2022.</title></svg></div>
     <div id="extsrc"></div>
     <div id="exttable"></div>
+    <p class="body">About 27,000 of these jobs go home to Columbus. Residents of Franklin County, the largest outside source, held 26,960 jobs in 2022, up from 23,506 in 2019.</p>
+    <details class="pv-more"><summary>Where the outside jobs come from</summary><div id="fold-ext-split"></div><div id="fold-ext-pull"></div></details>
   </div>
 </section>
 
-<section class="band tint">
-  <div class="wrap">
-    <h2>About 27,000 of these jobs go home to Columbus</h2>
-    <p class="lede">Residents of Franklin County, the largest outside source, held 26,960 jobs in 2022, up from 23,506 in 2019.</p>
-  </div>
-</section>
-
-<section class="band">
+<section class="beat">
   <div class="wrap">
     <h2>Where the people who live here work is a different question</h2>
     <p class="lede">In nine counties, the share of jobs filled locally exceeds the share of residents’ jobs located there.</p>
     <p class="fig-title" id="recipfigtitle"></p>
     <p class="fig-sub">One pair per county, 2022.</p>
     <div class="legend">
-      <span><i class="dot" style="background:#008BA8"></i> Filled: jobs here held by
+      <span><i class="dot" style="background:var(--c1)"></i> Filled: jobs here held by
         residents here</span>
       <span><i class="ring"></i> Open: residents&rsquo; jobs that sit in their own
         county</span>
@@ -117,10 +106,11 @@
     </svg></div>
     <div id="recipsrc"></div>
     <div id="reciptable"></div>
+    <details class="pv-more"><summary>How to read the two dots</summary><div id="fold-recip"></div></details>
   </div>
 </section>
 
-<section class="band">
+<section class="beat">
   <div class="wrap">
     <h2>Ninety-five percent of metropolitan counties look like this</h2>
     <p class="lede">Counting in-state workers, 378 of 397 counties in 73 peer metros, or 95.2 percent, fill fewer than seven of ten jobs locally.</p>
@@ -133,12 +123,7 @@
     <div id="benchsrc"></div>
     <div id="benchtable"></div>
     <p class="reading" id="benchreading"></p>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>The twelve-county region very nearly is a labor market</h2>
+    <h3>The twelve-county region very nearly is a labor market</h3>
     <!-- Corrected 2026-09-28: 89.60% vs 89.53% was reported as a ranking ("only
          Pittsburgh keeps more"); at that margin, with the boundaries themselves
          different (eight counties vs twelve), stating both shares is more honest
@@ -156,7 +141,7 @@
     <div id="regionssrc"></div>
     <div id="regionstable"></div>
     <p class="reading" id="regionsreading"></p>
-    <details class="pv-more"><summary>More</summary><p id="regionsmargin"></p></details>
+    <details class="pv-more"><summary>How the peer comparison is counted</summary><div id="fold-bench"></div><div id="fold-regions"></div><p id="regionsmargin"></p></details>
   </div>
 </section>
 

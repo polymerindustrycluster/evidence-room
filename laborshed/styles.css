@@ -59,23 +59,6 @@
 /* Detail that used to sit visible under a chart, moved into that figure's own table
    disclosure. Caption scale, one weight: this is depth, not the disclosure. */
 
-/* Pacing. Seven bands ran the same template (kicker → H2 → lede → chart → source →
-   table) in two runs of three, against the ≤2 rule, and the eye learned the loop. The
-   register break is a key number promoted OUT of body prose into display type: the
-   number the section was written to earn, on tinted ground, with nothing else on it. */
-.band.tint{}
-.band.pull{padding-top:44px;padding-bottom:44px}
-.pull-q{max-width:var(--measure)}
-.pull-q .pull-n{display:block;font-size:var(--fs-2);font-weight:900;
-  line-height:.95;color:var(--teal);
-  font-variant-numeric:proportional-nums}
-.pull-q .pull-t{display:block;margin:14px 0 0;font-size:var(--fs-3);line-height:1.5;
-  color:var(--text)}
-/* The reconciliation under the first band: caption register, because it is the hidden
-   step behind two totals rather than a second finding competing with them. */
-.pull-q .pull-note{display:block;margin:12px 0 0;font-size:var(--fs-4);line-height:1.6;
-  color:var(--muted)}
-
 /* The dumbbell's two series are told apart by SHAPE first — filled disc against open
    ring — because teal and slate sat at 0.21 and 0.08 relative luminance and printed as
    one gray. The legend has to carry the shape or it identifies nothing. */

@@ -10,16 +10,8 @@
 .fig-sub{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure)}
 .fig-title + .fig-sub + .chart{margin-top:16px}
 
-/* Byline: genre furniture under the standfirst. #BEDCE1 on the hero ink is 3.7:1 at
-   13px, matching the sibling pages' byline treatment. */
-.hero .byline{margin:0 auto;max-width:var(--measure);font-size:var(--fs-4);line-height:1.55;color:var(--muted)}
-
-/* THE COLD-OPEN STRIP, pinned to the TEXT rail. `var(--figure)` would put it 980px wide
-   and start it 151px left of the headline above it, which is the two-rail defect the house
-   has one law against. The `auto` side margins are load-bearing for the same reason the
-   byline's are: this sheet loads after the core, so a `margin:26px 0 4px` shorthand would
-   beat the core's centring rule and drop the block off the rail. */
-.hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
+.hero .wrap > .byline{margin:14px auto 0;max-width:var(--measure);font-size:var(--fs-4);
+  line-height:1.5;color:var(--muted)}
 
 /* Hero overflow, moved into band 1 per page-design's ≤4-line hero lede: the nominal/real
    framing and the two definitions, at body register rather than lede register so the
@@ -74,7 +66,6 @@
 .legend span[hidden]{display:none}
 
 /* Pacing: the human-scale band sits on its own ground so the scroll reads as a wave. */
-.band.tint{}
 
 /* Mobile: this page re-lays every chart out per form (compact rank list for the slope,
    full-width strip, subject-first scatter) — so the shared sideways-scroll fallback is

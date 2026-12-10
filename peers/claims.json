@@ -3,7 +3,7 @@
   "data": {"peers": "peers.json", "plastics": "plastics-rank.json"},
   "kicker": true,
   "quote": {
-    "text": "Ohio had more private plastics and rubber manufacturing jobs (NAICS 326) than any other state in 2024: 54,846, which is 10,248 more than second-place Texas (BLS QCEW, 2024 annual average).",
+    "text": "Ohio had more private plastics and rubber manufacturing jobs (NAICS 326) than any other state in 2024: 54,846 jobs, which is 10,248 more than second-place Texas (BLS QCEW, 2024 annual average).",
     "claims": ["oh-rank-1", "oh-jobs", "oh-lead-texas"]
   },
   "plant": [
@@ -70,7 +70,7 @@
       "actual": "D['peers']['states']['326']['subject_emp']",
       "falsified_if": "Any QCEW revision to Ohio 2024.",
       "counts": [
-        {"figure": "54,846 private plastics and rubber jobs", "noun": "Ohio had"}
+        {"figure": "54,846", "noun": "jobs"}
       ]
     },
     {

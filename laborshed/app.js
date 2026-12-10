@@ -23,7 +23,11 @@
 (async () => {
 "use strict";
 const {el, txt, ticks, frame, hoverable, tableView, chart, figures, N,
-       SEQ, CAT, GRAY, INK} = PV;
+       CAT, INK} = PV;
+/* Greys and the teal ramp come from the colour tokens in _shared/pic-viz.css, not from PV.GRAY and PV.SEQ. */
+const GRAY = "#BDB7AC";
+const tealA = a => `rgba(12, 100, 115, ${a})`;
+const SEQ = [tealA(.12), tealA(.3), tealA(.45), tealA(.65), "#188295", "#0C6473"];
 const D = await PV.data("laborshed.json");
 const FP = PV.footprint(D.meta);
 const M = D.matrix, ORDER = D.order;
@@ -38,7 +42,7 @@ const cap = s => s[0].toUpperCase() + s.slice(1);
    one thing the chart's title claims (which end of each gap is jobs) was undecodable in
    print or for a reader who cannot see the hue. Shape carries the series now; colour is
    the redundant channel. */
-const SLATE = "#2C3B41";
+const SLATE = "#3A4448";
 
 /* ---------------------------------------------------------------- derived facts */
 
@@ -178,9 +182,7 @@ const placeName = r => r.name === r.fips ? `Unnamed county ${r.fips}` : r.name;
    a stat card is where a reader lands without the paragraph. */
 figures([
   ["key", insidePctAll + "%", "jobs held by PIC-12 residents",
-   "", {scope: "ls-region-is-a-market"}],
-  ["", pct(summit.in_county), "Summit’s own residents", `of its ${N(summit.jobs_total)} jobs`],
-  ["", pct(weak.in_county), `${weak.work_name}, the lowest`, "7 in 10 live elsewhere", {scope: "ls-extremes"}]
+   "", {scope: "ls-region-is-a-market"}]
 ]);
 
 /* ------------------------------------------------------- county selector + verdict */
@@ -346,8 +348,9 @@ function matrixChrome(mobile) {
   const GLOSS = `LEHD is the Census Bureau’s Longitudinal Employer-Household Dynamics
     program, and a labor shed is the area a workplace draws its workers from.`;
   document.getElementById("matrixsrc").innerHTML =
-  `<p class="src">${CITE} ${mobile ? "" : `Boxes under five percent are shaded and left blank, so ${HIDDEN_LO} to ${HIDDEN_HI} jobs in every hundred sit in boxes with no number on them; the table has all of them.`}</p>
-     <details class="pv-more"><summary>More</summary><p>${GLOSS} The numbers are jobs, not people: a two-job worker appears twice. ${mobile ? "On a phone each row is compressed to a three-way split; the full matrix is in the table." : ""}</p></details>`;
+  `<p class="src">${CITE} ${mobile ? "" : `Boxes under five percent are shaded and left blank, so ${HIDDEN_LO} to ${HIDDEN_HI} jobs in every hundred sit in boxes with no number on them; the table has all of them.`}</p>`;
+document.getElementById("fold-matrix").innerHTML =
+  `<p>${GLOSS} The numbers are jobs, not people: a two-job worker appears twice. ${mobile ? "On a phone each row is compressed to a three-way split; the full matrix is in the table." : ""}</p>`;
 }
 
 function drawMatrix() {
@@ -464,7 +467,7 @@ function drawMatrixMobile() {
   txt(svg, `No county reaches ${CEIL_PCT}% of its own jobs`, {x: m.l, y: 18,
     class: "pv-lab"});
   const leg = [["own residents", SEQ[4]], ["rest of PIC-12", SEQ[1]],
-               ["outside", "#D8D3CB"]];
+               ["outside", "#E4E0D8"]];
   let lx = m.l;
   leg.forEach(([s, c]) => {
     el("rect", {x: lx, y: 28, width: 10, height: 10, fill: c}, svg);
@@ -492,7 +495,7 @@ function drawMatrixMobile() {
       const cx = x + wv / 2; x += wv; return {wv, cx}; };
     const s1 = seg(own, own < 0.5 ? CAT[1] : SEQ[4]);
     seg(rest, SEQ[1]);
-    seg(r.outside_share, "#D8D3CB");
+    seg(r.outside_share, "#E4E0D8");
     txt(g, Math.round(own * 100) + "%", {x: s1.cx, y: y + 13, "text-anchor": "middle",
       class: "pv-labq", fill: "#fff"});
     hoverable(el("rect", {x: m.l, y: y0, width: w, height: rowH, fill: "transparent"}, g),
@@ -1158,7 +1161,7 @@ document.getElementById("matrixtable").innerHTML = withNote(tableView("mx",
      shed" is the page's subject and arrived undefined here and defined four sections
      later. The strings stay unedited in the data files; only the rendered copy is
      glossed, the same treatment the methods box already gives them. */
-  `${D.meta.source}. Census LODES pairs work and home counties to measure where employers draw workers from. ${D.meta.row} JT00 is the file’s
+  `${D.meta.source}. Census Origin-Destination Employment Statistics (LODES) pairs work and home counties to measure where employers draw workers from. ${D.meta.row} JT00 is the file’s
    all-jobs segment; “main” and “aux” are its in-state and cross-state halves.
    ${D.meta.no_industry.replace("the WAC workplace files",
      "the separate workplace-area files, which record only where a job is done")}
@@ -1172,12 +1175,13 @@ document.getElementById("diagtable").innerHTML = tableView("dg",
   diagRows.map(r => [r.work_name, N(r.jobs_total), pct(r.in_county),
     pct(1 - r.in_county - r.outside_share), pct(r.outside_share)]));
 document.getElementById("diagsrc").innerHTML =
-  `<p class="src">${CITE}</p>
-   <details class="pv-more"><summary>More</summary><p>The share is over all the jobs in a county, including the ones held from
+  `<p class="src">${CITE}</p>`;
+document.getElementById("fold-diag").innerHTML =
+  `<p>The share is over all the jobs in a county, including the ones held from
    outside the twelve counties and including the ones held by residents of another
    state. The twelve bars come to ${N(rowsTotal)} jobs on that basis; the regions chart
    near the end of this page counts Ohio residents only and reaches a different total
-   for the same twelve counties, which the band below explains.</p></details>`;
+   for the same twelve counties, which the band below explains.</p>`;
 /* "WHAT THIS LICENSES" STOPPED A READER COLD, and the sentence under it carried three
    ideas and a nested quotation. Plain heading, and the claim is broken into the
    sentences it was always three of. */
@@ -1207,9 +1211,10 @@ document.getElementById("exttable").innerHTML = withNote(tableView("ex",
    way keeps this figure honest under a screenshot without spending the caveat budget
    twice on one explanation. */
 document.getElementById("extsrc").innerHTML =
-  `<p class="src">${CITE} The same file for 2019 supplies the baseline. The bars total ${N(ext22Total)}, ${N(TAIL)} short of jobs held by outside residents.</p>
-   <details class="pv-more"><summary>More</summary><p>${D.meta.split_is_judgment}
-   The two are never summed. Adjacent means a county close enough that a daily drive is plausible, distant an Ohio metro roughly two hours away.</p></details>`;
+  `<p class="src">${CITE} The same file for 2019 supplies the baseline. The bars total ${N(ext22Total)}, ${N(TAIL)} short of jobs held by outside residents.</p>`;
+document.getElementById("fold-ext-split").innerHTML =
+  `<p>${D.meta.split_is_judgment}
+   The two are never summed. Adjacent means a county close enough that a daily drive is plausible, distant an Ohio metro roughly two hours away.</p>`;
 /* "KILL CONDITION" IS AN ENGINEER'S WORD. The test is described instead of named, and
    "labor shed" gets its plain reading at its first appearance on the page. */
 
@@ -1233,12 +1238,13 @@ document.getElementById("reciptable").innerHTML = withNote(tableView("rc",
    callout, because the phone layout has no callout and a reader on it would otherwise
    meet the figure title's "three run the other way" with no way to learn which three. */
 document.getElementById("recipsrc").innerHTML =
-  `<p class="src">${BCITE}</p>
-   <details class="pv-more"><summary>More</summary><p>The two dots count different people against different totals and are never
+  `<p class="src">${BCITE}</p>`;
+document.getElementById("fold-recip").innerHTML =
+  `<p>The two dots count different people against different totals and are never
    subtracted from one another: a county can fill its jobs with outsiders while its own
    residents also leave. The ${WORDS[inverted.length]} counties running the other way, residents
    more local than jobs, are ${inverted.slice(0, -1).map(r => r.name).join(", ")} and
-   ${inverted.at(-1).name}, and only ${inverted[0].name}’s gap is wide.</p></details>`;
+   ${inverted.at(-1).name}, and only ${inverted[0].name}’s gap is wide.</p>`;
 
 document.getElementById("benchtable").innerHTML = withNote(tableView("bm",
   "PIC-12 counties against the peer distribution",
@@ -1254,10 +1260,11 @@ document.getElementById("benchtable").innerHTML = withNote(tableView("bm",
 /* The visible line says what the peer rule MEANS; "containment" and "in-state basis"
    are the register's words, and both still print in full in the methods box. */
 document.getElementById("benchsrc").innerHTML =
-  `<p class="src">${BCITE}</p>
-   <details class="pv-more"><summary>More</summary><p>Only metros inside a single state are compared, since the files count just
+  `<p class="src">${BCITE}</p>`;
+document.getElementById("fold-bench").innerHTML =
+  `<p>Only metros inside a single state are compared, since the files count just
    the jobs held by residents of that state. Metros whose residents hold fewer than
-   60,000 jobs are left out.</p></details>`;
+   60,000 jobs are left out.</p>`;
 /* "PERCENTAGE POINTS" IS SIZED AT ITS ONLY USE. A reader who knows the phrase is not
    deliberately "3.5%" still has no feel for whether 3.5 of them is a lot. */
 document.getElementById("benchreading").innerHTML =
@@ -1278,10 +1285,11 @@ document.getElementById("regionstable").innerHTML = withNote(tableView("rg",
 document.getElementById("regionssrc").innerHTML =
   `<p class="src">${BCITE} More counties means more of the work is
    inside the region for arithmetic reasons alone, so read each bar against its own
-   county count, never as a ranking.</p>
-   <details class="pv-more"><summary>More</summary><p>Every region counts only the jobs held by residents of its own state, which
+   county count, never as a ranking.</p>`;
+document.getElementById("fold-regions").innerHTML =
+  `<p>Every region counts only the jobs held by residents of its own state, which
    is what makes the regions comparable and what makes the PIC-12 total here
-   ${N(JOBS_OHIO)} rather than ${N(JOBS_ALL)}.</p></details>`;
+   ${N(JOBS_OHIO)} rather than ${N(JOBS_ALL)}.</p>`;
 document.getElementById("regionsreading").innerHTML =
   `Counting workers from any state, PIC-12 keeps ${insidePctAll}% of its jobs. On the resident side, ${pct2(PIC.region_share)} of PIC-12 residents’ in-state jobs stay inside PIC-12 against Pittsburgh’s ${pct2(PGH.region_share)}.`;
 document.getElementById("regionsmargin").textContent =
@@ -1306,9 +1314,9 @@ document.getElementById("regionsmargin").textContent =
    passed over in silence is owed both, in the one place the bigger total is set in
    display type. Guarded by ls-two-pic12-totals. */
 document.getElementById("pullimport").innerHTML =
-  `<div class="pull-q"><b class="pull-n">${pct(D.totals.share_imported)}</b>
-   <span class="pull-t">of ${N(JOBS_ALL)} jobs went to people living outside the twelve counties.</span></div>
-   <details class="pv-more"><summary>More</summary><p>Outside residents held ${N(D.totals.home_outside_pic12)} jobs in 2022, or ${importedPct} percent before rounding. The regions chart
+  `<p class="body"><b>${pct(D.totals.share_imported)}</b> of ${N(JOBS_ALL)} jobs went to people living outside the twelve counties.</p>`;
+document.getElementById("fold-ext-pull").innerHTML =
+  `<p>Outside residents held ${N(D.totals.home_outside_pic12)} jobs in 2022, or ${importedPct} percent before rounding. The regions chart
    near the end of this page counts only the jobs held by Ohio residents, so that PIC-12
    and every peer region are measured the same way, and the same twelve counties come to
    ${N(JOBS_OHIO)} jobs there: ${N(OUT_OF_STATE)} fewer, all of them workers living in
@@ -1327,7 +1335,7 @@ document.getElementById("pullimport").innerHTML =
    county totals, or the three bars in the next chart, lands ${N(TAIL)} jobs short of
    these figures either way: one job in every
    ${N(Math.round(JOBS_ALL / TAIL))}, in home counties that send a
-   handful of people each.</p></details>`;
+   handful of people each.</p>`;
 
 /* NEO-14 ARRIVED IN THE LAST SENTENCE OF THE ARGUMENT, UNDEFINED AND UNSHOWN, and it
    implies the twelve-county line may be drawn one county too tight, which is not a thing

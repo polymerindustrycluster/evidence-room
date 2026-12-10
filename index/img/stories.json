@@ -9,8 +9,8 @@
     }
   },
   "laborshed": {
-    "inputs": "37095bd712a8fae9a5918fbe8f998dfec3e51bdea88b139bfa852dad11c62383",
-    "alt": "Twelve by twelve matrix of jobs by work county and home county. No county fills 70 percent of the work inside it from its own residents, and four fill under half. Whether that is low is what the benchmark below settles.",
+    "inputs": "04d9aa8f946a18c7d0875aa0a7d8a1432c9871c3a336b7bc1f18c5c9122a982b",
+    "alt": "Ranked bars of each county’s jobs held by its own residents. Four counties, including Summit, fall below half.",
     "figure": {
       "value": "87.8%",
       "label": "jobs held by PIC-12 residents",
@@ -99,7 +99,7 @@
     }
   },
   "realwage": {
-    "inputs": "f05a3726d83a1c5c61a8ce6571bbfea80a7f4c30af188a7662bfd2a73b458752",
+    "inputs": "9bb88c32125a34e5b800d35b3558d52041835d1fd8fb23e61a9b7213af683e90",
     "alt": "Each of 29 matched metros drawn twice, by average weekly wage and its purchasing power. Akron ranks 13th and 8th, above both medians.",
     "figure": {
       "value": "#8",
