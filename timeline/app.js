@@ -54,7 +54,7 @@ function loadData(file) {
      gap 5.4) and keeps every one at or above 4.5:1 on white, because these hues are read
      as text in the lane names, the chips and the table. */
   const LANE_COLOR = {
-    desig: '#06414B', rd: '#78304F', work: '#9A6A08', startup: '#B0421A', infra: '#435F0B',
+    desig: '#073F49', rd: '#A32A78', work: '#C85F0C', startup: '#008BA8', infra: '#585955',
   };
   // Horizon is a FILTER facet only (the chips below the H2). It no longer sizes the
   // dots: three barely distinguishable radii read as importance, which the data never
@@ -70,7 +70,7 @@ function loadData(file) {
   let DATA = null, IN = [], PRE = [];
   let HER = null;                       // heritage.json — the prologue's data
   // 12.3 L* apart, so the two heritage rows separate in grayscale as well as by row.
-  const HCOL = { heritage: '#3B3C38', discoveries: '#8E3B62' };
+  const HCOL = { heritage: '#585955', discoveries: '#A32A78' };
   const offLane = new Set(), offHz = new Set();
   let mode = null, lastW = 0, tip = null;
   let tableExpanded = false;
@@ -1149,8 +1149,8 @@ function loadData(file) {
       return s;
     };
     lg.appendChild(grp('Status', [
-      h('span', { class: 'item' }, [svgDot('#06414B', false), h('span', { text: 'Delivered' })]),
-      h('span', { class: 'item' }, [svgDot('#06414B', true), h('span', { text: 'Scheduled, not delivered' })]),
+      h('span', { class: 'item' }, [svgDot('#073F49', false), h('span', { text: 'Delivered' })]),
+      h('span', { class: 'item' }, [svgDot('#073F49', true), h('span', { text: 'Scheduled, not delivered' })]),
     ]));
     lg.appendChild(grp('Size', [
       h('span', { class: 'item' }, [h('span', { text: 'Every dot is the same size.' })]),
@@ -1268,13 +1268,31 @@ function loadData(file) {
        wrapped to its own row at 1280 and the workstream count already leads the
        calendar H2. */
     PV.figures([
-      ['', hc.shown, 'Documented heritage events',
-       `First dated ${hc.firstYear}, last ${hc.lastYear}`],
-      ['', before, 'Events, 34 months before', 'A floor: up to October 2023'],
       ['key', since, 'Delivered, 34 months since', 'The same span, to within a day'],
-      ['', IN.filter((e) => !e.delivered).length, 'Scheduled at the cut-off',
-       'On the record, not delivered'],
     ]);
+
+    // Scheduled dates by when they fall due: the two counts the lede names, drawn.
+    {
+      const sch = IN.filter((e) => !e.delivered);
+      const rows = [['Due by the end of 2026', sch.filter((e) => e.date < '2027').length, '#188295'],
+        ['Due 2027 to 2029', sch.filter((e) => e.date >= '2027').length, '#C85F0C']];
+      const draw = () => {
+        const mob = matchMedia('(max-width:640px)').matches, W = mob ? 375 : 1100, bh = mob ? 22 : 28, gap = 16;
+        const { svg } = PV.chart('sched', { W, H: 12 + rows.length * (bh + gap), m: { t: 12, r: 8, b: 8, l: 8 } });
+        const lw = mob ? 150 : 230, mx = Math.max(...rows.map((r) => r[1]));
+        rows.forEach(([lab, v, c], i) => {
+          const y = 12 + i * (bh + gap);
+          PV.txt(svg, lab, { x: 0, y: y + bh / 2 + 5, class: 'pv-lab' });
+          PV.el('rect', { x: lw, y, width: v / mx * (W - lw - 60), height: bh, fill: c }, svg);
+          PV.txt(svg, String(v), { x: lw + v / mx * (W - lw - 60) + 8, y: y + bh / 2 + 5, class: 'pv-lab' }, svg);
+        });
+        svg.setAttribute('viewBox', `0 0 ${W} ${12 + rows.length * (bh + gap)}`);
+      };
+      document.getElementById('schedtable').innerHTML = PV.tableView('sc', 'Scheduled dates by year',
+        ['When due', 'Dates'], rows.map(([l, v]) => [l, String(v)]));
+      draw();
+      matchMedia('(max-width:640px)').addEventListener('change', draw);
+    }
 
     // The next three scheduled dates, straight from the record.
     const watch = document.getElementById('watch');

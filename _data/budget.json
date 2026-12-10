@@ -242,10 +242,10 @@
    "words_total": 25926
   },
   "timeline": {
-   "screens": 11.8,
-   "words_shown": 1226,
-   "words_total": 5147,
-   "standfirst_words": 50,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 5129,
+   "standfirst_words": 51,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -286,6 +286,13 @@
   }
  },
  "raises": [
+  {
+   "page": "timeline",
+   "measure": "standfirst_words",
+   "from": 50,
+   "to": 51,
+   "decision": "2026-12-09"
+  },
   {
    "page": "revisions",
    "measure": "words_total",
