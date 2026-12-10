@@ -48,6 +48,52 @@
   }
   draw();
   new ResizeObserver(draw).observe(svg);
+  /* the three new charts: plain bars and dots from the same figures */
+  function chart(id, rowH, rows, draw) {
+    const el = document.querySelector("#" + id);
+    const g = PV.el("g", {}, el);
+    const go = () => {
+      const w = el.clientWidth, h = rows * rowH + 8;
+      el.setAttribute("viewBox", `0 0 ${w} ${h}`); el.style.height = h + "px";
+      g.replaceChildren(); draw(g, w);
+    };
+    go(); new ResizeObserver(go).observe(el);
+  }
+  const n = v => v.toLocaleString("en-US");
+  const pairs = [
+    ["Jobs", data.quoted_job_floor, "more than " + n(data.quoted_job_floor) + " claimed", f.jobs.value, n(f.jobs.value) + " counted"],
+    ["Workplaces", f.sites.value, n(f.sites.value) + " claimed", f.sites.value, n(f.sites.value) + " counted"],
+    ["GDP", f.claim.value, "$" + f.claim.value + "+ billion claimed", f.products.value, "$" + f.products.value + " billion reported"]];
+  chart("parts", 88, pairs.length, (g, w) => pairs.forEach(([name, c, cl, r, rl], i) => {
+    const top = 14 + i * 88, max = Math.max(c, r), full = w - 2;
+    PV.txt(g, name, {x: 1, y: top, "font-weight": "bold"});
+    PV.el("rect", {x: 1, y: top + 8, width: full * c / max, height: 9, fill: "#5f6663"}, g);
+    PV.txt(g, cl, {x: 1, y: top + 32});
+    PV.el("rect", {x: 1, y: top + 42, width: full * r / max, height: 9, fill: "#0c6473"}, g);
+    PV.txt(g, rl, {x: 1, y: top + 68});
+  }));
+  const total = f.chemicals.value + f.plastics.value;
+  chart("revenue", 54, 3, (g, w) => {
+    const full = w - 2, a = full * f.chemicals.value / total;
+    PV.txt(g, "Two U.S. markets, 2020", {x: 1, y: 14, "font-weight": "bold"});
+    PV.el("rect", {x: 1, y: 22, width: a, height: 9, fill: "#0c6473"}, g);
+    PV.el("rect", {x: 1 + a, y: 22, width: full - a, height: 9, fill: "#188295"}, g);
+    PV.txt(g, "Chemicals $" + f.chemicals.value + " billion", {x: 1, y: 48});
+    PV.txt(g, "Plastics and rubber $" + f.plastics.value + " billion", {x: 1 + a, y: 62, "text-anchor": a > w / 2 ? "end" : "start"});
+    PV.txt(g, f.share.value + "% Ohio share", {x: 1, y: 92, "font-weight": "bold"});
+    PV.el("rect", {x: 1, y: 100, width: full * f.share.value / 100, height: 9, fill: "#5f6663"}, g);
+    PV.txt(g, "$" + data.revenue_calculation + " billion", {x: 1 + full * f.share.value / 100 + 8, y: 109});
+  });
+  const yrs = [["Value added, $" + f.three.value + "B", f.three.year, 1], ["Jobs and workplaces", f.jobs.year, 1],
+    ["Value added, $" + f.proxy.value + "B", f.proxy.year, 1], ["GDP, $" + f.products.value + "B", f.products.year, 1],
+    ["Revenue estimate, $" + f.revenue.value + "B", f.revenue.year, 0], ["Claimed GDP, $" + f.claim.value + "+B", null, 0]];
+  chart("years", 28, yrs.length, (g, w) => yrs.forEach(([name, yr, rep], i) => {
+    const y = 18 + i * 28, left = 190, right = w - 60;
+    PV.txt(g, name, {x: 1, y});
+    PV.el("line", {x1: left, x2: right, y1: y - 4, y2: y - 4, stroke: "#ddd9d2"}, g);
+    if (yr) PV.el("circle", {cx: left + (right - left) * (yr - 2012) / 8, cy: y - 4, r: 5, fill: rep ? "#0c6473" : "#5f6663"}, g);
+    PV.txt(g, yr ? String(yr) : "no year", {x: w - 1, y, "text-anchor": "end"});
+  }));
   PV.figures([["key", "$" + f.products.value + "B", "Ohio GDP from plastics and rubber products",
     "Current dollars in the cited state report", {scope: "state-gdp"}]]);
   const [march, april, reissue] = data.editions;
