@@ -606,7 +606,7 @@ function trendCopy() {
      workforce. Translation is exempt from the caveat budget; the budget pays for it by
      having lost the row definition and the ownership note to the methodology box. */
   document.getElementById("trendsrc").innerHTML =
-    `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}.</p><details class="pv-more"><summary>What the bureau withheld</summary><p>` + regLine +
+    `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}.</p><details class="pv-more"><summary>Withheld counties</summary><p>` + regLine +
     (supp || absent
       ? `For ${last.label.toLowerCase()} in ${LATEST}, the bureau withheld ${supp} of the ${FP.n} county figures.` +
         (absent ? ` For ${countyCount(absent)}, there is no row in the bureau’s file.` : "") +
@@ -722,7 +722,7 @@ function twistCopy() {
     `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}, county by county.</p>
      <p class="body">Using their own workforce puts the ${word(paintCounties.length)} reporting counties at ${fx(disclosedOwn)} in ${LATEST}, explaining most of the gap.</p>
      `;
-  document.getElementById("twistmore").insertAdjacentHTML("beforebegin", PV.differsLink());
+  document.getElementById("clustersize").insertAdjacentHTML("afterend", PV.differsLink());
   document.getElementById("twistmore").innerHTML =
     `<p>${drop.name}, ${fx(drop.lq)} on ${N(drop.emp)} paint jobs in ${LATEST - 1}, went withheld in ${LATEST}, accounting for most of the fall from ${fx(prev.lq)} to ${fx(paint.lq)}.</p><p>The five
      held still are ${alwaysOn.map(a => a.name).join(", ")}, a subset of ${FP.label} chosen
@@ -1195,7 +1195,7 @@ function scatterCopy() {
   const withheld = latestCountyCells.filter(c => c.suppressed).length;
   const absent = latestCountyCells.filter(noCountyRow).length;
   document.getElementById("scattersrc").innerHTML =
-    `<p class="src">Source: BLS QCEW annual averages, ${LATEST} county cells.</p><details class="pv-more"><summary>Disclosed and withheld cells</summary><p>The bureau disclosed ${disclosed} of ${POSSIBLE} possible county and industry combinations and withheld ${withheld}. For ${absent} combinations, there is no row in the bureau’s file. The chart shows the ${pts.length} disclosed combinations.</p><p>${Cap(word(below1.length))} county-industry pairs fall below the national share, ${word(below1Cuy.length)} in Cuyahoga.</p></details>`;
+    `<p class="src">Source: BLS QCEW annual averages, ${LATEST} county cells.</p><details class="pv-more"><summary>Withheld cells</summary><p>The bureau disclosed ${disclosed} of ${POSSIBLE} possible county and industry combinations and withheld ${withheld}. For ${absent} combinations, there is no row in the bureau’s file. The chart shows the ${pts.length} disclosed combinations.</p><p>${Cap(word(below1.length))} county-industry pairs fall below the national share, ${word(below1Cuy.length)} in Cuyahoga.</p></details>`;
   document.getElementById("scattertable").innerHTML = tableView("s",
     `Concentration against employment, ${LATEST}`,
     ["County", "Industry", "× the national share", "Jobs", "Separate sites"],

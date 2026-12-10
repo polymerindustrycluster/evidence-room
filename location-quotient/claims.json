@@ -60,7 +60,7 @@
       "guards": "Paint is at least 5.96× as concentrated here",
       "counts": [
         {"figure": "Paint is at least 5.96×", "noun": "as concentrated"},
-        {"figure": "5.96× its share", "noun": "of the country’s"},
+        {"figure": "5.96 times", "noun": "national share"},
         {"figure": "That 5.96× is summed", "noun": "across the seven counties"}
       ],
       "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025", "source": "BLS QCEW"}
@@ -89,7 +89,7 @@
       "actual": "[(c['year'], round(c['lq'],4)) for c in D['composite'] if c['naics']=='3262'][-3:]",
       "falsified_if": "The value moves outside 2.4374-2.4474 and '2.44x' stops rounding from the data. 4 of 12 counties are withheld for rubber products, so a disclosure change moves this directly.",
       "counts": [
-        {"figure": "rubber products reached at least 2.44×", "noun": "their national share"}
+        {"figure": "2.44 times", "noun": "Rubber products reached"}
       ],
       "scope": {"industry": "NAICS 3262", "place": "PIC-12", "period": "2025", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
