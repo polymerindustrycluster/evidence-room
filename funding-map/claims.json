@@ -10,7 +10,7 @@
       "id": "total-secured",
       "text": "$106.3M of public money awarded plus what others promised to put in beside it: the standfirst's 'the two added together are the $106.3 million the region reports as secured', the third hero stat card under the key 'The two added together', the meta description and the closer's 'every dollar of the $106.3 million, awarded and promised, has a line on it'. IT IS NO LONGER THE HEADLINE NUMBER. Until 2026-08-29 the H1 printed $106 million one line above a standfirst saying governments awarded $85.3 million, so a reader met a contradiction and then four totals before any explanation. The H1 now prints the awarded money and the standfirst reaches the total in its next sentence.",
       "source": "meta.totals in funding.json: awards + match; awards and match; EDA, Ohio; register as of 13 August 2026",
-      "scope": {"industry": "awards and match", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio"},
+      "scope": {"industry": "awards and match", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio", "unchipped": "tile cut: one key figure leads the page, and this figure is stated in the text"},
       "assert": "D['meta']['totals']['total'] == 106290451 and D['meta']['totals']['awards'] + D['meta']['totals']['match'] == D['meta']['totals']['total'] and abs(D['meta']['totals']['total'] / 1e6 - 106.3) <= 0.05",
       "actual": "D['meta']['totals']",
       "falsified_if": "Any award or match figure revises, so the hand-typed $106.3M and the $106 million headline no longer round from the data.",
@@ -27,7 +27,7 @@
       "actual": "(D['meta']['totals']['awards'], D['meta']['totals']['match'])",
       "falsified_if": "Either total revises so the hand-typed $85.3M or $21.0M no longer rounds from the data.",
       "breaks_if": "The $85.3 million moves, or two routes (direct, hub, single grantee) prove the same.",
-      "guards": "Three public awards, $85.3 million, and no two move the money the same way.",
+      "guards": "Three awards move $85.3 million three different ways",
       "counts": [
         {"figure": "Three public awards, $85.3 million", "noun": "no two move the money"},
         {"figure": "promised $21.0 million more", "noun": "Partners"}
@@ -142,7 +142,7 @@
       "id": "named-vs-awarded",
       "text": "Of the $85.3M awarded, $79.2M has reached a named recipient; $6.17M has not (the standfirst's '$79.2 million already names who receives it', the verdict sentence, A3 annotation, the fourth hero stat card, which now prints the $79.2M with the $6.17M in its sub-line rather than the other way round, the table foot and the closer).",
       "source": "sum over recipients[].awards[] against meta.totals.awards; public awards; EDA, Ohio; register as of 13 August 2026",
-      "scope": {"industry": "public awards", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio"},
+      "scope": {"industry": "public awards", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio", "unchipped": "tile cut: one key figure leads the page, and this figure is stated in the text"},
       "assert": "(lambda s: s == 79170176 and D['meta']['totals']['awards'] - s == 6165608 and abs(s / 1e6 - 79.2) <= 0.05 and abs((D['meta']['totals']['awards'] - s) / 1e6 - 6.17) <= 0.005)(sum(w['amount'] for r in D['recipients'] for w in r['awards']))",
       "actual": "(sum(w['amount'] for r in D['recipients'] for w in r['awards']), D['meta']['totals']['awards'] - sum(w['amount'] for r in D['recipients'] for w in r['awards']))",
       "falsified_if": "A new sub-grant executes or an award revises, so the named-recipient sum leaves $79,170,176 and $79.2M / $6.17M stop rounding from the data.",

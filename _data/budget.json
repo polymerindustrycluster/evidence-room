@@ -135,10 +135,10 @@
    "method_closed": true
   },
   "funding-map": {
-   "screens": 13.8,
-   "words_shown": 1010,
-   "words_total": 3177,
-   "standfirst_words": 0,
+   "screens": 13.1,
+   "words_shown": 1144,
+   "words_total": 3511,
+   "standfirst_words": 47,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -286,6 +286,27 @@
   }
  },
  "raises": [
+  {
+   "page": "funding-map",
+   "measure": "words_shown",
+   "from": 1010,
+   "to": 1144,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "funding-map",
+   "measure": "words_total",
+   "from": 3177,
+   "to": 3511,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "funding-map",
+   "measure": "standfirst_words",
+   "from": 0,
+   "to": 47,
+   "decision": "2026-12-09"
+  },
   {
    "page": "timeline",
    "measure": "standfirst_words",
