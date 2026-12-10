@@ -52,7 +52,7 @@
    "words_total": 2943
   },
   "key-figures": {
-   "words_shown": 817
+   "words_shown": 799
   },
   "freight": {
    "screens": 10,
@@ -146,16 +146,16 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 550,
+   "words_total": 533,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
   },
   "laborshed": {
-   "screens": 10.9,
+   "screens": 10.6,
    "words_shown": 900,
-   "words_total": 3436,
-   "standfirst_words": 42,
+   "words_total": 3421,
+   "standfirst_words": 44,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -189,8 +189,8 @@
   },
   "peers": {
    "screens": 9.4,
-   "words_shown": 915,
-   "words_total": 5206,
+   "words_shown": 900,
+   "words_total": 5170,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4243,
+   "words_total": 4171,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -251,10 +251,10 @@
    "method_closed": true
   },
   "wages": {
-   "screens": 11,
-   "words_shown": 985,
-   "words_total": 4731,
-   "standfirst_words": 31,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 4618,
+   "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -991,6 +991,20 @@
    "measure": "words_shown",
    "from": 869,
    "to": 901,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "wages",
+   "measure": "standfirst_words",
+   "from": 31,
+   "to": 40,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "laborshed",
+   "measure": "standfirst_words",
+   "from": 42,
+   "to": 44,
    "decision": "2026-12-09"
   }
  ]
