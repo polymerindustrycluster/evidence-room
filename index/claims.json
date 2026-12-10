@@ -10,8 +10,7 @@
     "fed": "../../federal-money/data/federal.json",
     "fm": "../../funding-map/data/funding.json",
     "ch2": "../../cluster-health/data/health.json",
-    "workplaces": "../../cluster-health/data/workplaces.json",
-    "states": "states.json"
+    "workplaces": "../../cluster-health/data/workplaces.json"
   },
   "claims": [
     {
@@ -83,14 +82,6 @@
       "verify": "manual",
       "checked_by": "Geography review inspected the official 2024 transition and Cleveland OEWS release. The browser regression verifies Ashtabula/Cuyahoga and Mahoning/Trumbull coverage, Stark source suppression and Wayne micropolitan exclusion.",
       "falsified_if": "A new metro delineation or a source-year change alters county membership. Coverage must follow the boundary used by the page, not the historical Cleveland name or a count of counties."
-    },
-  {
-      "id": "index-chart-states",
-      "text": "The hub's lead chart draws the ten states with the most plastics and rubber manufacturing jobs in 2024, with the job counts the rankings page prints, Ohio first at 54,846 and Texas second at 44,598.",
-      "source": "index/data/states.json, a copy of the ten largest rows of peers/data/peers.json states['326'].top",
-      "assert": "[(s['name'], s['emp']) for s in D['states']['states']] == [(t['name'].split(' -- ')[0], t['emp']) for t in D['peers']['states']['326']['top'][:10]] and D['states']['states'][0]['emp'] == 54846 and D['states']['states'][1]['emp'] == 44598",
-      "actual": "[(s['name'], s['emp']) for s in D['states']['states']][:2]",
-      "falsified_if": "A QCEW revision on the rankings page changes any of the ten rows, or their order, and the copy in index/data/states.json is not refreshed with it."
-  }
+    }
   ]
 }

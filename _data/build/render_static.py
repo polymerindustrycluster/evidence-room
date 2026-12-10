@@ -305,9 +305,12 @@ def lead_chart_html() -> str:
     The viewBox is the width of a phone column, so no label paints under 12 pixels there."""
     data = _load("index", "data", "states.json")
     states, meta = data["states"], data["meta"]
+    top = _load("peers", "data", "peers.json")["states"]["326"]["top"][:10]
+    if [(s["name"], s["emp"]) for s in states] != [(t["name"].split(" -- ")[0], t["emp"]) for t in top]:
+        raise ValueError("index/data/states.json differs from the ten largest rows of peers/data/peers.json")
     width, row, left, right = 440, 36, 150, 80
-    top = states[0]["emp"]
-    x = lambda value: left + value / top * (width - left - right)
+    biggest = states[0]["emp"]
+    x = lambda value: left + value / biggest * (width - left - right)
     marks = []
     for i, state in enumerate(states):
         y, lead = i * row, i == 0
