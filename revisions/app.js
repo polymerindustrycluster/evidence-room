@@ -618,10 +618,10 @@ document.getElementById("closersub").innerHTML =
 /* ------------------------------------------------------------------------ assemble */
 /* Two bars each, direct-labelled: the figures are the ones the prose prints. */
 function drawBars(id, rows, fmt) {
-  const mob = MOBILE.matches, W = mob ? 375 : 1100, bh = mob ? 22 : 28, gap = 16;
+  const mob = MOBILE.matches, W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth)), bh = mob ? 22 : 28, gap = 16;
   const {svg} = PV.chart(id, {W, H: 60 + rows.length * (bh + gap), m: {t: 12, r: 8, b: 8, l: 8}});
   const lo = Math.min(0, ...rows.map(r => r[1])), hi = Math.max(0, ...rows.map(r => r[1]));
-  const lw = mob ? 140 : 220, pad = mob ? 60 : 80;
+  const lw = mob ? 160 : 220, pad = mob ? 48 : 80;
   const x = v => lw + (v - lo) / (hi - lo) * (W - lw - pad * 2) + (lo < 0 ? pad : 0);
   rows.forEach(([lab, v, c], i) => {
     const y = 12 + i * (bh + gap);
@@ -641,6 +641,7 @@ document.getElementById("steptable").innerHTML = tableView("st", "Typical size",
    ["Monthly step", STEPMED.toFixed(2) + "%"]]);
 document.getElementById("vgtable").innerHTML = tableView("vt", "September 2021 against August, chemicals and allied products",
   ["Reading", "Change"], VG.map(([l, v]) => [l, sgn(v, 1)]));
+addEventListener("resize", () => { drawStep(); drawVg(); });
 function drawAll() { drawSmall(); drawDist(); distNote(); drawStep(); drawVg(); }
 drawAll();
 MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)

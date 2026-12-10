@@ -1045,13 +1045,14 @@ function loadData(file) {
      meets first and whether the parts arrive with it. */
   /* Two small bar charts of figures the page already prints. */
   function barRows(id, rows, key, mob) {
-    const W = mob ? 375 : 1100, bh = mob ? 20 : 24, gap = 10, lw = mob ? 150 : 250;
-    const H = 12 + rows.length * (bh + gap);
+    const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth));
+    const stack = W < 640, bh = mob ? 20 : 24, gap = stack ? 14 : 10, lw = stack ? 0 : 250, lh = stack ? 20 : 0;
+    const H = 12 + rows.length * (bh + lh + gap);
     const { svg } = PV.chart(id, { W, H, m: { t: 12, r: 8, b: 8, l: 8 } });
     const mx = Math.max(...rows.map((r) => r[1]));
     rows.forEach(([lab, v, c, fm], i) => {
-      const y = 12 + i * (bh + gap), w = v / mx * (W - lw - 70);
-      PV.txt(svg, lab, { x: 0, y: y + bh / 2 + 5, class: 'pv-lab' });
+      const y = 12 + i * (bh + lh + gap) + lh, w = v / mx * (W - lw - 80);
+      PV.txt(svg, lab, { x: 0, y: stack ? y - 6 : y + bh / 2 + 5, class: 'pv-lab' });
       PV.el('rect', { x: lw, y, width: Math.max(w, 2), height: bh, fill: c }, svg);
       PV.txt(svg, (fm || fmt)(v), { x: lw + w + 8, y: y + bh / 2 + 5, class: 'pv-lab' }, svg);
     });
@@ -1075,7 +1076,7 @@ function loadData(file) {
       ['Part', 'Amount'], [['Names a recipient', fmtHero(named)], ['Synthe6 through Bounce', fmt(3520000)],
         ['Translational R&D not yet awarded', fmt(rest - 3520000)]]);
   }
-  matchMedia('(max-width:640px)').addEventListener('change', () => { if (DATA) drawSmallCharts(); });
+  addEventListener('resize', () => { if (DATA) drawSmallCharts(); });
 
   function renderHero() {
     drawSmallCharts();
