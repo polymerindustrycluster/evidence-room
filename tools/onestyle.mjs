@@ -30,8 +30,8 @@ const hex6 = h => (h.length === 4 ? "#" + [...h.slice(1)].map(c => c + c).join("
 const TOKENS = [...new Set([...css.matchAll(/--[\w-]+\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)].map(m => hex6(m[1])))];
 if (TOKENS.length < 10) throw new Error(`onestyle: read only ${TOKENS.length} colour tokens from _shared/pic-viz.css`);
 
-/* A chart drawn without SVG, kept on purpose: {page: {selector: reason}}. Empty today. */
-const UNSEEN_OK = {};
+/* A chart drawn without SVG, kept on purpose: {page: {selector: reason}}. Timeline's archive photographs only. */
+const UNSEEN_OK = {timeline: {".photos img": "archive photographs with captions and source links, not charts"}};
 
 const names = process.argv.slice(2).filter(a => !a.startsWith("--"));
 const pages = names.length ? names : readdirSync("dist").filter(f => f.endsWith(".html")).map(f => f.slice(0, -5));

@@ -52,7 +52,7 @@
    "words_total": 2997
   },
   "key-figures": {
-   "words_shown": 901
+   "words_shown": 846
   },
   "freight": {
    "screens": 10,
@@ -70,8 +70,8 @@
   "atlas": {
    "screens": 7.5,
    "words_shown": 890,
-   "words_total": 5961,
-   "standfirst_words": 50,
+   "words_total": 5959,
+   "standfirst_words": 51,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 634,
+   "words_total": 579,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -286,6 +286,13 @@
   }
  },
  "raises": [
+  {
+   "page": "atlas",
+   "measure": "standfirst_words",
+   "from": 50,
+   "to": 51,
+   "decision": "2026-12-09"
+  },
   {
    "page": "funding-map",
    "measure": "words_shown",

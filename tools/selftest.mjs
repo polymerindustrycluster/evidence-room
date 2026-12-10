@@ -893,6 +893,10 @@ const CASES = [
    inject: s => s.replace("    if (status) status.textContent = '';\n    if (push && location.hash)",
                           "    if (push && location.hash)")},
 
+  {gate: "onestyle", page: "timeline", args: ["timeline"], expect: /unseen: img/,
+   defect: "a large image outside the named archive photographs on a converted page, which no gate can inspect",
+   inject: s => s.replace("</main>", '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="400" height="200" alt=""></main>')},
+
   /* From the review round of 5 October 2026. */
   {gate: "access", page: "chain", args: ["chain"], expect: /pressing Monomer[^;]* drops focus to <body>/,
    defect: "a stage or county press that redraws the ribbon and the map and drops the keyboard " +

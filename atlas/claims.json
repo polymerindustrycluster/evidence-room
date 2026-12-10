@@ -30,8 +30,8 @@
             "institution"
           ]
         },
-        {"figure": "147 institution records", "noun": "since 1991"},
-        {"figure": "Three of the 147", "noun": "account for more than a third"}
+        {"figure": "147 US institution records", "noun": "1991"},
+        {"figure": "Three, UMass Lowell", "noun": "Ferris State"}
       ],
       "scope": {"industry": "polymer CIP codes", "place": "US", "period": "1991–2023", "source": "IPEDS"}
     },
