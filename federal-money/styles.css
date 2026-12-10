@@ -39,7 +39,7 @@
    in body register, so it is set below the lede and above the apparatus, not inside a
    second callout box. Page-design allows one .note per page and this page spends it on
    "where the work is recorded". */
-.beat{margin:24px 0 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.6;
+p.beat{margin:24px auto 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.6;
   color:var(--text)}
 
 /* Detail that used to sit visible under each chart, moved inside the figure's own

@@ -30,13 +30,13 @@
     }
   },
   "federal-money": {
-    "inputs": "f05342c75a33cfd608407ca6ef18050e7a24b1c5c6bb41ab07d0e549b89c13cf",
-    "image": "c32d306504e5cabee784f9864bddf1976dc3f6d82470c762d3177ab0d29f2172",
+    "inputs": "abde9c48935774f6debc66b744477a41de1c14936531bf5ad0ae89bf7e2cc535",
+    "image": "de323e80a6680cf4ac7886ea3a6200a80e2313f2af72fd4e6aa58d667e29f7b2",
     "alt": "Federal chemical, plastics and rubber manufacturing obligations by fiscal year in 2025 dollars, with the EDA Tech Hub award drawn as a horizontal line across the bars and a dashed line at the $41.4 million average of the seven finished years, FY2019 to FY2025. Two years, 2019 and 2021, exceed the award. FY2019 reaches $59.9 million and FY2021 $55.7 million.",
     "figure": {
       "value": "$41.4M",
       "label": "a year the region already gets",
-      "claim": null
+      "claim": "fed-closed-average"
     }
   },
   "cluster-health": {
