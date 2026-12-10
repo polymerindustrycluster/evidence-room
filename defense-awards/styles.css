@@ -3,7 +3,6 @@
 svg text { fill: var(--text); font: 13px Lato, sans-serif; }
 .hero-row { grid-template-columns: minmax(0,1fr); }
 #annual { height: 116px; }
-#polychart { height: 90px; }
 #states { height: 624px; }
 .foot{border-top:1px solid var(--line);padding:34px 0 40px;
   font-size:var(--fs-4);line-height:1.6;color:var(--text)}

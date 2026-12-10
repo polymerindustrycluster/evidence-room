@@ -37,7 +37,7 @@ function dots(id, rows, max) {
       const y = 16+i*(id === "annual" ? 29 : 24);
       const left = id === "annual" ? 45 : 110;
       const right = w-64;
-      const ohio = label === "Ohio" || label === "Polymer-matched";
+      const ohio = label === "Ohio";
       PV.txt(g, label, {x:0, y, "font-weight":ohio ? "bold" : "normal"});
       PV.el("line", {x1:left, x2:right, y1:y-4, y2:y-4, stroke:"#ddd9d2"}, g);
       PV.el("circle", {cx:left+(right-left)*value/max, cy:y-4, r:ohio ? 6 : 4, fill:ohio ? "#0c6473" : "#5f6663"}, g);
@@ -46,9 +46,6 @@ function dots(id, rows, max) {
   });
 }
 dots("annual", Object.entries(d.years).map(([label,r]) => ({label, value:r.gap, unit:r.gap.toFixed(1)+" pts"})), 25);
-dots("polychart", [
-  {label:"Polymer-matched", value:100*d.polymer.defense/d.polymer.rows, unit:Math.round(100*d.polymer.defense/d.polymer.rows)+"%"},
-  {label:"All Ohio awards", value:d.ohio.share, unit:Math.round(d.ohio.share)+"%"}], 100);
 dots("states", d.states.map(r => ({label:r.name, value:r.share, unit:pct(r.share)})), 100);
 await PV.methodology({page:"defense-awards",meta:{...d.meta,
   definition:"We counted one row per award in the Small Business Innovation Research (SBIR) and Small Business Technology Transfer (STTR) programs, all phases. The state is the firm’s recorded address. Work may take place elsewhere. Each row names one awarding department.",
