@@ -551,7 +551,7 @@ function recipsMobile() {
   /* Under 600px the name sits above its bar, whole; beside it a phone can only fit the first word. */
   const drawLeads = () => {
     const W = Math.max(300, Math.round(document.getElementById("leadsc").parentElement.clientWidth)),
-      stack = W < 600, BH = stack ? 18 : 22, GAP = stack ? 10 : 12, LH = stack ? 19 : 0, lw = stack ? 0 : 300, pad = 60,
+      stack = W < 600, BH = stack ? 18 : 22, GAP = stack ? 10 : 12, LH = stack ? 19 : 0, lw = stack ? 0 : 300, pad = 72,
       RH = BH + LH + GAP, H = A.leads.length * RH + 8;
     const {svg} = PV.chart("leadsc", {W, H, m: {t: 4, r: 4, b: 4, l: 4}});
     A.leads.forEach((l, i) => {

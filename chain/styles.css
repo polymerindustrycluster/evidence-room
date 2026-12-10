@@ -144,6 +144,8 @@ a{color:var(--teal)}
   /* the immediate parent must scroll, or min-width pushes the whole page sideways */
   .mapgrid > div:has(#map){overflow-x:auto;overscroll-behavior-x:contain}
   #map{min-width:660px}
+  /* the role chart draws to its column; the shared 900px minimum would zoom and clip it */
+  #roles{min-width:0}
 }
 .county{stroke:#fff;stroke-width:1.2;cursor:pointer;transition:opacity .14s}
 .county:hover{opacity:.78}
