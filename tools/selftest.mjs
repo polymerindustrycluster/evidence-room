@@ -1139,7 +1139,13 @@ const CASES = [
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static cards region is stale/,
-   defect: "a hand-edited card headline differs from the story",
+   defect: "a hand-edited list headline differs from the story",
+   inject: s => s.replace("<h3>Paint accounts for at least", "<h3>Paint accounts for exactly")},
+
+  {gate: "consistency", page: "index", file: "index/index.html",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[static\] index\s+the static seconds region is stale/,
+   defect: "a hand-edited second-story headline differs from the story",
    inject: s => s.replace("<h3>No county holds this labor market alone.", "<h3>One county holds this labor market alone.")},
 
   {gate: "consistency", page: "chain", file: "chain/app.js",
