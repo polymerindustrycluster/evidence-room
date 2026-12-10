@@ -45,7 +45,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "a49b5c76f41c78cf0b7ab7163d5ea9cd926e4f2f723373980efe5b846da069bd",
+    "inputs": "5c66dd80bcc0a9da4151a0dcedf7a757c70da05a42a9cfe190c7618ccbf02a2f",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
       "value": "at least 5.96×",
@@ -90,7 +90,7 @@
     }
   },
   "occupations": {
-    "inputs": "f61625b22e5b50baf96237f389f6d2b99d13967cceb027d9a4f5ca65477e744e",
+    "inputs": "5dded0d711197c41ce7f565112ca45ed877c75b300c18ea55d38ec5bc55c9ba7",
     "alt": "The fourteen largest occupations in plastics and rubber manufacturing by share of the industry’s national employment. The largest, molding-machine setters, holds more of the industry than every engineer and scientist occupation combined.",
     "figure": {
       "value": "58.7%",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "6200c7ee4172ffc47c7a5feebff0afa6b0dbf12b8a627acd985d53f470b08b52",
+    "inputs": "686df37ac0358906421bed0ca80a9d3cccaff2fb15b264188cf6729a0f1e3c95",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
       "value": "55",
