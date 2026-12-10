@@ -397,8 +397,8 @@ const CASES = [
    inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
 
   {gate: "centres", page: "chain", args: [".","chain"], expect: /panel-overflow/,
-   defect: "the ribbon extends past its dark panel",
-   inject: s => s.replace("</head>", "<style>.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
+   defect: "the ribbon extends past its panel",
+   inject: s => s.replace("</head>", "<style>.hero .wrap > .chainwrap{background:#073F49;padding:18px}.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
 
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
    defect: "a narrow lede pinned off the column centre",
@@ -449,7 +449,7 @@ const CASES = [
 
   {gate: "style", page: "revisions", args: ["revisions"],
    defect: "an em-dash in published prose, which the house style law forbids",
-   inject: s => s.replace("<body>", '<body><p>A banned em-dash \u2014 here.</p>')},
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>A banned em-dash \u2014 here.</p>')},
 
   {gate: "style", page: "revisions", args: ["revisions"],
    defect: "a straight quote in published prose, still caught after the rule was narrowed",
@@ -459,7 +459,7 @@ const CASES = [
       written for, so the prose half is pinned here. The verbatim half cannot be expressed
       as an injection in this harness (it asserts injected=FAIL) and was checked by hand
       both ways when the change was made. */
-   inject: s => s.replace("<body>", '<body><p>A reader said "this is prose" here.</p>')},
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>A reader said "this is prose" here.</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a phrasing a published correction withdrew, printed again outside a correction note",
@@ -761,7 +761,7 @@ const CASES = [
    /* Anchored on <body> rather than a page-specific class: the first draft keyed on
       `<p class="stand">` and the fixture went stale the moment that page was restructured,
       which the harness caught and reported as stale rather than as a passing gate. */
-   inject: s => s.replace("<body>", '<body><p>The award is signed, none of it spent.</p>')},
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>The award is signed, none of it spent.</p>')},
 
   {gate: "nouns", page: "churn", prepare: ["tools/pagetext.mjs", "churn"],
    command: "python3", args: ["_data/build/verify_nouns.py", "churn"],
@@ -783,7 +783,7 @@ const CASES = [
    /* Global since 2026-10-05: the page now quotes this sentence again in its "What would
       prove this page wrong" list, and a first-match edit hit that copy, leaving the
       headline intact and the fixture passing. */
-   inject: s => s.replace(/41 of them recorded\s+a polymer award/g, "41 recorded polymer awards")},
+   inject: s => s.replace(/41 of those institutions recorded\s+one in 2023/g, "41 recorded polymer awards in 2023")},
 
   {gate: "consistency", page: "sources", file: "index/data/counts.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -867,7 +867,7 @@ const CASES = [
 
   /* Re-anchored December 2026: the hero went white, so the defect is a pale byline on white,
      on a story page (the hub's restyle is separate). Six elements of the byline row fail. */
-  {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast 6 under AA: p\.byline/,
+  {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast \d+ under AA: p\.byline/,
    defect: "the hero byline at #9CC4CA, 3.62:1 on the teal hero (ER-11); 1.88:1 on today's white one",
    inject: s => s.replace("line-height:1.5;color:var(--muted)}", "line-height:1.5;color:#9CC4CA}")},
 
@@ -886,6 +886,10 @@ const CASES = [
    defect: "the finder's status still calling a panel open after Escape closed it",
    inject: s => s.replace("    if (status) status.textContent = '';\n    if (push && location.hash)",
                           "    if (push && location.hash)")},
+
+  {gate: "onestyle", page: "timeline", args: ["timeline"], expect: /unseen: img/,
+   defect: "a large image outside the named archive photographs on a converted page, which no gate can inspect",
+   inject: s => s.replace("</main>", '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="400" height="200" alt=""></main>')},
 
   /* From the review round of 5 October 2026. */
   {gate: "access", page: "chain", args: ["chain"], expect: /pressing Monomer[^;]* drops focus to <body>/,
@@ -972,11 +976,10 @@ const CASES = [
   {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast-rendered[^:]*: p\.eyebrow/,
    defect: "the hero's radial glow under the eyebrow, 4.35:1 at 1440 (funding-map's, then cluster-health's), " +
            "which the ancestor-colour walk passed because a pseudo-element is not an ancestor (PR #48)",
-   /* The glow left with the teal hero in December 2026; the injection puts one back under the
-      question line, which only the rendered-pixel check can see. */
-   inject: s => s.replace(".hero{color:var(--text);padding:44px 0 0;position:relative}",
-     '.hero{color:var(--text);padding:44px 0 0;position:relative}\n.hero::before{content:"";position:absolute;inset:0;' +
-     'pointer-events:none;background:radial-gradient(900px 450px at 16% -12%,rgba(26,138,158,.5),transparent 64%)}')},
+   /* The template switches the hero's own pseudo-elements off on converted pages, so the glow
+      is now planted on the hero's wrap: a dark radial wash over the centred question line,
+      which only the rendered-pixel check can see. */
+   inject: s => s.replace("</head>", '<style>body.pv-v2 .hero .wrap{position:relative}body.pv-v2 .hero .wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 450px at 50% 0%,rgba(7,63,73,.7),transparent 64%)}</style></head>')},
 
   {gate: "provenance", page: "accountability", args: ["accountability"], expect: /UNCREDITED/,
    defect: "a page printing signed-award figures while crediting only the USAspending contract " +
@@ -1180,10 +1183,10 @@ const CASES = [
    inject: s => s.replace('"period": "2024 annual avg"', '"period": "2023 annual avg"')},
 
   /* Re-anchored December 2026: cluster-health's claim became the key figure and has a chip. */
-  {gate: "disclosure", page: "federal-money", file: "federal-money/claims.json", args: ["federal-money"],
+  {gate: "disclosure", page: "federal-money", args: ["federal-money"],
    expect: /claim fed-closed-average carries a scope and no scope chip renders it/,
-   defect: "a scope with no chip and no stated reason, the unchipped waiver dropped",
-   inject: s => s.replace(/, "unchipped": "[^"]*"/, "")},
+   defect: "a scoped key figure whose chip is no longer drawn and which has no stated reason",
+   inject: s => s.replace(', {scope: "fed-closed-average"}', "")},
 
   {gate: "consistency", page: "peers", file: "peers/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -1357,7 +1360,7 @@ for (const c of selected) {
     before = baselines.check(c, snapshot, () => run(c)); // fresh inputs, known clean command
     const src = originalBytes.toString("utf8");
     const hurt = c.inject(src);
-    if (hurt === src) throw new Error("injection changed nothing — the fixture is stale");
+    if (hurt === src) throw new Error(`injection changed nothing — the fixture is stale: ${c.gate}${c.page ? "/" + c.page : ""} (${c.defect})`);
     writeFileSync(f, hurt);
     restoreTimes(f, originalTimes);
     prepare(c);

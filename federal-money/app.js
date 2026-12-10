@@ -41,7 +41,7 @@ const MOBILE = matchMedia("(max-width: 760px)");
    reader who cannot see the hue, the page's central comparator became chrome. Three pixels
    of a darker tint puts it a full luminance step below the grid (93 vs 224 on the standard
    conversion) so the rule survives without its colour. */
-const AWARD = "#A34A08";
+const AWARD = "#C85F0C";
 
 const usd = v => "$" + Math.round(v).toLocaleString("en-US");
 /* ROUND AT THE UNIT, NOT AFTER DIVIDING. `(2650000 / 1e6).toFixed(1)` printed "$2.6M":
@@ -228,13 +228,11 @@ const esc = s => (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
    shows. Detail lines wrap past about thirty characters; both of these sit under. */
 PV.figures([
   ["key", short(avgClosed), "a year the region already gets",
-   `${closed.length} finished years, 2025 dollars`],
-  ["", short(award), "the Tech Hub award", `${A.leads.length} awards, as awarded`],
-  ["", yearsClosed.toFixed(1), "routine years to match it",
-   `${years.toFixed(1)} with fiscal ${PARTIAL} in`],
-  ["", short(totalReal), "eight-year total",
-   `${short(totalNom)} in the dollars of the day`]
+   `${closed.length} finished years, 2025 dollars`, {scope: "fed-closed-average"}]
 ]);
+/* The three cut tiles: the award and its years are in the standfirst; the eight-year total moves to the fold under the chart. */
+document.getElementById("totalmore").textContent =
+  `Eight-year total: ${short(totalReal)}, or ${short(totalNom)} in the dollars of the day. With fiscal ${PARTIAL} in, the award is ${years.toFixed(1)} years of the flow.`;
 
 /* ==================================================== 1. the year bars vs the award */
 function drawYears() { MOBILE.matches ? yearsMobile() : yearsDesktop(); }
@@ -244,8 +242,8 @@ function hatch(svg, id) {
   const defs = el("defs", {}, svg);
   const p = el("pattern", {id, width: 7, height: 7, patternUnits: "userSpaceOnUse",
     patternTransform: "rotate(45)"}, defs);
-  el("rect", {width: 7, height: 7, fill: SEQ[1]}, p);
-  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: SEQ[4], "stroke-width": 3.4}, p);
+  el("rect", {width: 7, height: 7, fill: "#E4E0D8"}, p);
+  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#188295", "stroke-width": 3.4}, p);
 }
 
 function yearsDesktop() {
@@ -265,9 +263,9 @@ function yearsDesktop() {
   fys.forEach((fy, i) => {
     const v = real[fy], x = xs(i) + 7, bwi = bw - 14, part = fy === PARTIAL;
     el("rect", {x, y: ys(v), width: bwi, height: m.t + h - ys(v),
-      fill: part ? "url(#fmhatch)" : SEQ[4], rx: 4}, svg);
+      fill: part ? "url(#fmhatch)" : "#188295", rx: 4}, svg);
     el("rect", {x, y: m.t + h - 5, width: bwi, height: 5,
-      fill: part ? SEQ[2] : SEQ[4]}, svg);
+      fill: part ? "#BDB7AC" : "#188295"}, svg);
   });
 
   /* ---- reference lines, then labels, then annotations: everything that carries text
@@ -359,7 +357,7 @@ function yearsMobile() {
   fys.forEach((fy, i) => {
     const y = m.t + i * rowH, v = real[fy], part = fy === PARTIAL;
     el("rect", {x: m.l, y: y + 18, width: Math.max(3, xs(v) - m.l), height: 14,
-      fill: part ? "url(#fmhatch)" : SEQ[4], rx: 3}, svg);
+      fill: part ? "url(#fmhatch)" : "#188295", rx: 3}, svg);
   });
 
   /* Reference lines after the bars, so the bars cannot paint over them. */
@@ -419,7 +417,7 @@ function codesDesktop() {
     /* One hue, two tints: the darker pair is the group the annotation names. Bar length
        already carries the amount, so a full value ramp would double-encode it. */
     el("rect", {x: m.l, y, width: Math.max(0, xs(r.real) - m.l), height: bh,
-      fill: i < 2 ? INK : SEQ[3], rx: 4}, svg);
+      fill: i < 2 ? INK : "#BDB7AC", rx: 4}, svg);
     txt(svg, label(r), {x: m.l - 12, y: y + bh - 5, "text-anchor": "end",
       class: "pv-labq"});
     /* The two long bars carry their value inside, in paper, so the right rail stays
@@ -462,7 +460,7 @@ function codesMobile() {
     const y = m.t + i * rowH;
     txt(svg, `${label(r)} · ${short(r.real)}`, {x: m.l, y: y + 13, class: "pv-labq"});
     el("rect", {x: m.l, y: y + 19, width: Math.max(0, xs(r.real) - m.l), height: 14,
-      fill: i < 2 ? INK : SEQ[3], rx: 3}, svg);
+      fill: i < 2 ? INK : "#BDB7AC", rx: 3}, svg);
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
       `<b>${r.code} &middot; ${r.name}</b><br><span class="v">${usd(r.real)}</span>
        in 2025 dollars<br>${usd(r.amount)} as awarded`,
@@ -488,7 +486,7 @@ function recipsDesktop() {
     /* The two dark bars are the holders of the two rubber codes the industry chart
        darkens: same encoding, one page. Bar length already carries the amount. */
     el("rect", {x: m.l, y, width: Math.max(3, xs(r.total) - m.l), height: bh,
-      fill: i < 2 ? INK : SEQ[3], rx: 4}, svg);
+      fill: i < 2 ? INK : "#BDB7AC", rx: 4}, svg);
     txt(svg, rlabel(r), {x: m.l - 12, y: y + bh - 5, "text-anchor": "end",
       class: "pv-labq"});
     const inside = xs(r.total) - m.l > w * 0.72;
@@ -533,7 +531,7 @@ function recipsMobile() {
     const y = m.t + i * rowH;
     txt(svg, `${rlabel(r)} · ${short(r.total)}`, {x: m.l, y: y + 13, class: "pv-labq"});
     el("rect", {x: m.l, y: y + 19, width: Math.max(3, xs(r.total) - m.l), height: 14,
-      fill: i < 2 ? INK : SEQ[3], rx: 3}, svg);
+      fill: i < 2 ? INK : "#BDB7AC", rx: 3}, svg);
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
       `<b>${esc(Cap(r.name))}</b><br><span class="v">${usd(r.total)}</span>
        across ${r.awards} award${r.awards === 1 ? "" : "s"}`,
@@ -550,10 +548,24 @@ function recipsMobile() {
      The figure now tells the reader a bar half as long is an award about half the size,
      which is only true of a rule with no floor under it. Same maximum width, no floor:
      the shortest is 24px, legible without lying. */
-  document.getElementById("leads").innerHTML = A.leads.map(l =>
-    `<div class="lead"><div class="amt">${short(l.amount)}<span class="bar"
-       style="width:${Math.round(l.amount / wide * 100)}px"></span></div>
-     <div class="who">${l.name}</div><div class="what">${l.funds}</div></div>`).join("");
+  /* Under 600px the name sits above its bar, whole; beside it a phone can only fit the first word. */
+  const drawLeads = () => {
+    const W = Math.max(300, Math.round(document.getElementById("leadsc").parentElement.clientWidth)),
+      stack = W < 600, BH = stack ? 18 : 22, GAP = stack ? 10 : 12, LH = stack ? 19 : 0, lw = stack ? 0 : 300, pad = 72,
+      RH = BH + LH + GAP, H = A.leads.length * RH + 8;
+    const {svg} = PV.chart("leadsc", {W, H, m: {t: 4, r: 4, b: 4, l: 4}});
+    A.leads.forEach((l, i) => {
+      const y = 4 + i * RH + LH, bw = (W - lw - pad) * l.amount / wide;
+      txt(svg, l.name, stack ? {x: 0, y: y - 5, class: "pv-lab"} : {x: lw - 8, y: y + BH - 6, "text-anchor": "end", class: "pv-lab"});
+      el("rect", {x: lw, y, width: Math.max(bw, 2), height: BH, fill: SEQ[5]}, svg);
+      txt(svg, short(l.amount), {x: lw + bw + 8, y: y + BH - 6, class: "pv-lab"});
+    });
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  };
+  drawLeads();
+  addEventListener("resize", drawLeads);
+  document.getElementById("leadstable").innerHTML = tableView("leads", "The seven named awards",
+    ["Award", "What it funds", "Amount"], A.leads.map(l => [l.name, l.funds, short(l.amount)]));
   /* The source line a reader can act on. What stood here named a script, a file path and
      the repository they live in: reproduction detail addressed to a maintainer, printed
      under a chart for an audience that has no repository. It now sits in the README and
@@ -566,10 +578,11 @@ function recipsMobile() {
   const leadDimes = A.leads.reduce((s, l) => s + Math.round(l.amount / 1e5), 0);
   document.getElementById("leadsrc").innerHTML =
     `<p class="src">PIC funding map, verified against the signed federal Notices of Award.</p>
-   <details class="pv-more"><summary>More</summary><p>The seven
+`;
+  document.getElementById("leadsmore").innerHTML = `<p>The seven
      amounts sum to exactly ${usd(A.leads.reduce((s, l) => s + l.amount, 0))}, which is the
      award line on the first chart. Each figure above is rounded to the nearest $0.1M, so
-     the seven as printed add to $${(leadDimes / 10).toFixed(1)}M.</p></details>`;
+     the seven as printed add to $${(leadDimes / 10).toFixed(1)}M.</p>`;
 }
 
 /* ------------------------------------------------------ tables and source lines */
@@ -679,6 +692,14 @@ document.getElementById("rgsrc").innerHTML =
    ${usd(R.meta.below_floor.median)}) are each too small to list and all counted in the
    company table above.</p></details>`;
 
+/* One named fold per section: the source lines' folded notes join it. */
+["fysrc", "nasrc", "rcsrc", "rgsrc"].forEach(id => {
+  const src = document.getElementById(id), d = src.querySelector("details");
+  const fold = [...src.closest("section").querySelectorAll("details.pv-more")].find(x => !src.contains(x));
+  fold.append(...[...d.children].filter(c => c.localName !== "summary"));
+  d.remove();
+});
+
 /* ------------------------------------------------------------------------ assemble */
 function drawAll() { drawYears(); drawCodes(); drawRecips(); }
 drawAll();
@@ -723,7 +744,11 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
    hero. The shared helper drops it under the mast, which made a county-reconciliation
    notice the first ink on the page: apparatus ahead of the question, and a sixth of the
    first screen on a phone. It belongs where the twelve counties are first argued about. */
-document.querySelector(".hero").after(PV.footprintBanner(FP));
+{ // one block child, so the centres gate sees a block rather than loose inline runs
+  const fp = PV.footprintBanner(FP), w = fp.querySelector(".wrap"), p = document.createElement("p");
+  p.style.margin = "0"; p.append(...w.childNodes); w.append(p);
+  document.querySelector(".hero").after(fp);
+}
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. The
    award register's basis warning joins the published Limitations as a classified meta

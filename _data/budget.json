@@ -52,7 +52,7 @@
    "words_total": 2943
   },
   "key-figures": {
-   "words_shown": 781
+   "words_shown": 740
   },
   "freight": {
    "screens": 10,
@@ -70,7 +70,7 @@
   "atlas": {
    "screens": 7.5,
    "words_shown": 890,
-   "words_total": 5962,
+   "words_total": 5958,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -79,7 +79,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3841,
+   "words_total": 3839,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -97,8 +97,8 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 8485,
-   "standfirst_words": 34,
+   "words_total": 8444,
+   "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -126,19 +126,19 @@
    "method_closed": true
   },
   "federal-money": {
-   "screens": 10.5,
+   "screens": 10,
    "words_shown": 900,
-   "words_total": 7796,
+   "words_total": 7792,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
   },
   "funding-map": {
-   "screens": 13.8,
-   "words_shown": 1010,
-   "words_total": 3177,
-   "standfirst_words": 0,
+   "screens": 13.1,
+   "words_shown": 1144,
+   "words_total": 3511,
+   "standfirst_words": 47,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 515,
+   "words_total": 460,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -197,9 +197,9 @@
    "method_closed": true
   },
   "programs": {
-   "screens": 12.5,
-   "words_shown": 1363,
-   "words_total": 4525,
+   "screens": 10.4,
+   "words_shown": 1112,
+   "words_total": 4445,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -226,7 +226,7 @@
   "revisions": {
    "screens": 9.1,
    "words_shown": 900,
-   "words_total": 4537,
+   "words_total": 4535,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -242,10 +242,10 @@
    "words_total": 25791
   },
   "timeline": {
-   "screens": 11.8,
-   "words_shown": 1226,
-   "words_total": 5147,
-   "standfirst_words": 50,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 5129,
+   "standfirst_words": 51,
    "type_sizes": 5,
    "text_colours": 4,
    "method_closed": true
@@ -286,6 +286,34 @@
   }
  },
  "raises": [
+  {
+   "page": "funding-map",
+   "measure": "words_shown",
+   "from": 1010,
+   "to": 1144,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "funding-map",
+   "measure": "words_total",
+   "from": 3177,
+   "to": 3511,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "funding-map",
+   "measure": "standfirst_words",
+   "from": 0,
+   "to": 47,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "timeline",
+   "measure": "standfirst_words",
+   "from": 50,
+   "to": 51,
+   "decision": "2026-12-09"
+  },
   {
    "page": "churn",
    "measure": "standfirst_words",
@@ -983,6 +1011,13 @@
    "page": "value-per-worker",
    "measure": "standfirst_words",
    "from": 32,
+   "to": 40,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "cluster-health",
+   "measure": "standfirst_words",
+   "from": 34,
    "to": 40,
    "decision": "2026-12-09"
   },

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Almost Every Month Moves</title>
+<title>Three Price Series Were Revised Often, by Little</title>
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pv-v2">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="mast">
@@ -24,29 +24,17 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>How much do the figures change?</p>
-    <h1>Almost every month of these three price series <em>moved after publication</em>,
-      by almost nothing.</h1>
-    <p class="stand">The Bureau of Labor Statistics publishes three producer-price series for chemicals, plastics and rubber:
-      259 of their 273 monthly figures were later changed. The typical revision was 0.15%.</p>
-    <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic) &middot; Data ALFRED, the federal archive of every version ever
-      published, 2019&ndash;2026, newest vintage <span id="asof">August&nbsp;2026</span></p>
+    <h1>Three price series were revised often, by little</h1>
+    <p class="stand">Of 273 monthly figures in three federal producer-price series for chemicals, plastics and rubber, January 2019 to July 2026, 259 were later revised. The typical revision was 0.15%, under half an ordinary month’s move of 0.34%; 137 went up and 121 down.</p>
+    <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-05">5 December 2026</time>. <span data-pv-corr-sum>18 corrections since publication. Headline wording last changed 28 August 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/revisions/index.html">repository history</a>). See them in the <a href="../corrections/?page=revisions">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-10">10 December 2026</time>. <span data-pv-corr-sum>18 corrections since publication. Headline wording last changed 28 August 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/revisions/index.html">repository history</a>). See them in the <a href="../corrections/?page=revisions">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>three PPI series · US · Jan 2019–Jul 2026 · ALFRED</li><li>three PPI series · US · 2019–2026 · ALFRED</li></ul>
 <p><b>This finding breaks if:</b> Many months prove unrevised, or typical revisions grow well past a fraction of a percent.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Almost Every Month Moves</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-05">5 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/revisions/">https://polymerindustrycluster.github.io/evidence-room/revisions/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Three Price Series Were Revised Often, by Little</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-10">10 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/revisions/">https://polymerindustrycluster.github.io/evidence-room/revisions/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
-    <div class="hero-row" id="figs"></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Almost every month moved, and almost none moved far</h2>
-    <p class="lede">Of 273 monthly figures, 259 changed. Half of those moved less than 0.15%.
-      Recent months have had less time to change.</p>
     <p class="fig-title">Chemicals and allied products typically moves 0.35% after
       publication, more than twice as far as either of the other two</p>
     <p class="fig-sub">Each bar shows one month on a shared scale: above zero means revised up, below zero revised down.</p>
@@ -58,14 +46,14 @@
     </svg></div>
     <div id="smtable"></div>
     <p class="src" id="smsrc"></p>
-    <!-- Below the first chart, not in the hero: the hero line cost 73px and put the first
-         chart past this page's cold-open debt. It sits beside the labels it corrects.
-         class="src", not "byline": byline's measure rule is scoped to the hero, and outside
-         it the paragraph ran to 980px against this page's 678px measure. -->
+    <p class="body">Of 273 monthly figures, 259 changed. Half of those moved less than 0.15%.
+      Recent months have had less time to change.</p>
   </div>
 </section>
 
-<section class="band tint">
+<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
+
+<section class="beat">
   <div class="wrap">
     <h2>How far a number typically travels</h2>
     <p class="lede">The typical revision was 0.15%. Of 259 revised months, 137 ended higher, 121 lower,
@@ -80,26 +68,34 @@
     </svg></div>
     <div id="disttable"></div>
     <p class="src" id="distsrc"></p>
+    <details class="pv-more"><summary>Corrections per revised month</summary><p id="corrmore"></p></details>
   </div>
 </section>
 
-<section class="band">
+<section class="beat">
+  <div class="wrap">
+    <h2>Median revisions run under half an ordinary month’s move</h2>
+    <p class="lede">A typical revision is under half an ordinary month’s 0.34% move.</p>
+    <div class="chart"><svg id="step" role="img" aria-labelledby="step-t">
+      <title id="step-t">Bar chart: the typical revision is 0.15 percent; the typical step from one month to the next is 0.34 percent.</title>
+    </svg></div>
+    <div id="steptable"></div>
+  </div>
+</section>
+
+<section class="beat">
   <div class="wrap">
     <h2>The month that changed direction</h2>
     <p class="lede">In the October figures, chemicals and allied products prices for September 2021
       stood 1.0 percent above August. As of 13 August 2026, they read 0.3 percent below August.</p>
-    <div class="statgrid">
-      <div class="statv"><div class="n" id="vg1"></div>
-        <div class="k">September against August, as first reported</div>
-        <div class="d" id="vg1d"></div></div>
-      <div class="statv down"><div class="n" id="vg2"></div>
-        <div class="k">the same two months, as of 13 August 2026</div>
-        <div class="d" id="vg2d"></div></div>
-    </div>
+        <div class="chart"><svg id="vg" role="img" aria-labelledby="vg-t">
+      <title id="vg-t">Bar chart: September 2021 against August, chemicals and allied products, read 1.0 percent higher as first reported and 0.3 percent lower as of 13 August 2026.</title>
+    </svg></div>
+    <div id="vgtable"></div>
     <p class="note">Against September 2020, prices were up 24.8 percent in the first estimate.
       As of 13 August 2026 the same comparison reads 23.1 percent.</p>
     <p class="src" id="vgnote"></p>
-    <details class="pv-more"><summary>More</summary><p>On 14 October 2021 the Bureau of Labor Statistics published its first
+    <details class="pv-more"><summary>How the September 2021 reading changed</summary><p id="vg1d"></p><p id="vg2d"></p><p>On 14 October 2021 the Bureau of Labor Statistics published its first
       estimate of September prices for chemicals and allied products: an index reading of 348.8,
       a level that means nothing on its own. The Bureau republished that month three more times,
       and as of 13 August 2026 it reads 343.866, which is 1.41 percent lower and the largest total
@@ -127,7 +123,7 @@
       <a href="https://www.bls.gov/news.release/ppi.htm">BLS’s published rule</a> allows
       revisions for four months after the originally scheduled publication. This finite archive cannot guarantee when future revisions stop.</p>
     <p class="sub" id="closersub"></p>
-    <details class="pv-more"><summary>More</summary><p>BLS’s separate five-year seasonal-factor window
+    <details class="pv-more"><summary>Seasonal factors and the hiring series</summary><p>BLS’s separate five-year seasonal-factor window
       concerns seasonally adjusted indexes; these three series are unadjusted.</p><p>The Quarterly
       Workforce Indicators, the federal count of hires and separations behind the churn page,
       can revise their full time series when the underlying state data are revised.

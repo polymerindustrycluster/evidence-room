@@ -100,13 +100,9 @@
  ],
  "ceilings": {
 
-  "cluster-health": 1082,
-  "federal-money": 1713,
   "laborshed": 1561,
   "occupations": 1552,
   "peers": 1318,
-  "revisions": 1317,
-  "timeline": 1343,
   "accountability": 934
  }
 }

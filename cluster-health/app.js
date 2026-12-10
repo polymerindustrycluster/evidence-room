@@ -37,7 +37,7 @@ const MOBILE = matchMedia("(max-width: 760px)");
 /* Direction is separated by LUMINANCE as well as hue, so up and down survive grayscale
    and a colourblind reader: #0C6473 sits at relative luminance 0.104, #C85F0C at 0.205.
    Any recolour has to keep roughly that 2:1 ratio or the two directions become one gray. */
-const UP = "#0C6473", DOWN = "#C85F0C", MARK = "#9A948A";
+const UP = "#0C6473", DOWN = "#C85F0C", MARK = "#6A716D";
 const dirColor = t => t.band.latest >= 0 ? UP : DOWN;
 
 /* The verdict, written out rather than left as a class name. A median is a description of
@@ -93,16 +93,17 @@ const standLine = t => `${t.dimension === "Job quality" ? "the median county-ind
   : t.dimension === "Scale" ? "jobs" : t.dimension === "Talent supply" ? "polymer degrees"
   : t.dimension === "Capital" ? "federal contracting" : t.dimension.toLowerCase()}
   at the ${t.standing.rank_words}`;
-document.getElementById("stand").innerHTML =
-  `Private plastics and rubber manufacturers lost ${N(E.groups[0].series.find(r => r.year === 2022).jobs - E.groups[0].series.at(-1).jobs)} jobs across twelve Northeast Ohio counties from 2022 to 2025. Workplace counts barely changed.`;
+{
+  const ser = E.groups[0].series, j22 = ser.find(r => r.year === 2022), j25 = ser.at(-1);
+  document.getElementById("stand").textContent =
+    `From 2022 to 2025, private plastics and rubber manufacturers in twelve Northeast Ohio counties lost ${N(j22.jobs - j25.jobs)} jobs, from ${N(j22.jobs)} to ${N(j25.jobs)}, while their workplaces went from ${N(j22.establishments)} to ${N(j25.establishments)}. Over 2015 to 2025, both jobs and workplaces fell. Annual averages.`;
+}
 
 /* Each hero figure carries its industry, time window and annual-average unit. */
 const withheld = D.register.possible_cells - D.register.disclosed.at(-1).cells;
 const employment = E.groups[0], endpoint = employment.series.at(-1);
 const signedPct = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%";
 PV.figures([
-  ["", N(endpoint.jobs), "plastics-and-rubber jobs", "2025 annual average."],
-  ["", N(endpoint.establishments), "establishments", "2025 annual average."],
   ["key", `−${Math.abs(employment.windows[0].jobs_pct).toFixed(1)}%`, "private plastics and rubber jobs", "", {scope: "workplaces-recent-contrast"}],
 ]);
 
@@ -152,6 +153,27 @@ document.getElementById("workplacescounties").innerHTML = tableView(
   ["County", "Jobs, 2022", "Jobs, 2025", "Job change", "Establishments, 2022", "Establishments, 2025"],
   E.counties.map(r => [r.name, N(r.jobs_2022), N(r.jobs_2025), String(r.jobs_change).replace("-", "−"), N(r.establishments_2022), N(r.establishments_2025)]));
 
+/* Direct-labelled bars from the numbers the two tables beneath print. */
+function drawBars(id, rows, fmt) {
+  const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth)), small = W < 600;
+  const bh = 20, gap = small ? 12 : 10, lh = small ? 20 : 0, lw = small ? 0 : 250, pad = small ? 56 : 56, rh = bh + lh + gap;
+  const {svg} = PV.chart(id, {W, H: 20 + rows.length * rh, m: {t: 4, r: 4, b: 4, l: 4}});
+  const lo = Math.min(0, ...rows.map(r => r[1])), hi = Math.max(0, ...rows.map(r => r[1]));
+  const x = v => lw + pad + (v - lo) / ((hi - lo) || 1) * (W - lw - pad * 2);
+  rows.forEach(([lab, v, c], i) => {
+    const y = 4 + i * rh + lh;
+    PV.txt(svg, lab, small ? {x: 0, y: y - 5, class: "pv-lab"} : {x: lw - 6, y: y + bh - 5, "text-anchor": "end", class: "pv-lab"});
+    PV.el("rect", {x: Math.min(x(0), x(v)), y, width: Math.max(Math.abs(x(v) - x(0)), 2), height: bh, fill: c}, svg);
+    PV.txt(svg, fmt(v), {x: v < 0 ? x(v) - 6 : x(v) + 6, y: y + bh - 5, "text-anchor": v < 0 ? "end" : "start", class: "pv-lab"}, svg);
+  });
+  PV.el("line", {x1: x(0), x2: x(0), y1: 0, y2: rows.length * rh, stroke: PV.INK, "stroke-width": 1}, svg);
+  svg.setAttribute("viewBox", `0 0 ${W} ${rows.length * rh + 8}`);
+}
+const DOWNC = "#C85F0C", UPC = "#0C6473";
+function drawCompare() {
+  drawBars("cmp", E.groups.map((g, i) => [g.name + " / " + g.naics, g.windows[0].jobs_pct, i === 0 ? DOWNC : "#BDB7AC"]), signedPct);
+  drawBars("cty", E.counties.map(r => [r.name, r.jobs_change, r.jobs_change < 0 ? DOWNC : UPC]), v => String(v).replace("-", "−"));
+}
 function drawWorkplaces() {
   const W = Math.max(300, Math.round(document.getElementById("workplaces-chart").parentElement.clientWidth));
   const small = W < 600;
@@ -162,12 +184,12 @@ function drawWorkplaces() {
   const x = year => m.l + (year - E.years[0]) / (E.years.at(-1) - E.years[0]) * w;
   const y = value => m.t + h - (value - lo) / (hi - lo) * h;
   for (const v of ticks(lo, hi, 5)) {
-    el("line", {x1: m.l, x2: m.l + w, y1: y(v), y2: y(v), stroke: v === 100 ? "#9A948A" : "#DDD7CE"}, svg);
-    txt(svg, String(v), {x: m.l - 9, y: y(v) + 4, "text-anchor": "end", class: "pv-axis"});
+    el("line", {x1: m.l, x2: m.l + w, y1: y(v), y2: y(v), stroke: v === 100 ? "#BDB7AC" : "#E4E0D8"}, svg);
+    txt(svg, String(v), {x: m.l - 9, y: y(v) + 4, "text-anchor": "end", fill: "#6A716D", class: "pv-axis"});
   }
   for (const year of [2015, 2019, 2022, 2025])
-    txt(svg, String(year), {x: x(year), y: m.t + h + 23, "text-anchor": year === 2015 ? "start" : year === 2025 ? "end" : "middle", class: "pv-axis"});
-  txt(svg, "2022 = 100", {x: m.l, y: 18, class: "pv-axis"});
+    txt(svg, String(year), {x: x(year), y: m.t + h + 23, "text-anchor": year === 2015 ? "start" : year === 2025 ? "end" : "middle", fill: "#6A716D", class: "pv-axis"});
+  txt(svg, "2022 = 100", {x: m.l, y: 18, fill: "#6A716D", class: "pv-axis"});
   for (const [key, label, color] of [["jobs", "Jobs", DOWN], ["establishments", "Establishments", UP]]) {
     el("path", {d: employment.series.map((r, i) => `${i ? "L" : "M"}${x(r.year)},${y(r[key] / base[key] * 100)}`).join(" "), fill: "none", stroke: color, "stroke-width": 3}, svg);
     for (const r of employment.series) {
@@ -182,7 +204,7 @@ function drawWorkplaces() {
     txt(svg, label + " " + signedPct(employment.windows[0][key === "jobs" ? "jobs_pct" : "establishments_pct"]),
       {x: m.l + w, y: labelY, "text-anchor": "end", fill: color, class: "pv-lab"});
   }
-  txt(svg, "Annual averages · private NAICS 326", {x: m.l, y: m.t + h + 52, class: "pv-axis"});
+  txt(svg, "Annual averages · private NAICS 326", {x: m.l, y: m.t + h + 52, fill: "#6A716D", class: "pv-axis"});
 }
 
 /* ------------------------------------------------------------------- the standing chart
@@ -227,10 +249,10 @@ function drawStandDesktop() {
     txt(svg, s.basis_short, {x: m.l - 16, y: cy + 13, "text-anchor": "end",
       class: "pv-labq"});
 
-    el("line", {x1: x(0), y1: cy, x2: x(1), y2: cy, stroke: "#D8D2C8", "stroke-width": 4,
+    el("line", {x1: x(0), y1: cy, x2: x(1), y2: cy, stroke: "#E4E0D8", "stroke-width": 4,
       "stroke-linecap": "round"}, svg);
     [0, 1].forEach(p => el("line", {x1: x(p), y1: cy - 9, x2: x(p), y2: cy + 9,
-      stroke: "#B9B3A9", "stroke-width": 2}, svg));
+      stroke: "#BDB7AC", "stroke-width": 2}, svg));
 
     /* The endpoint labels carry the real values and their years, so the rail is
        inspectable rather than decorative. When the current year IS an endpoint the
@@ -279,10 +301,10 @@ function drawStandMobile() {
       "text-anchor": "start", class: "pv-labq", fill: col});
     txt(svg, s.merit_short, {x: m.l, y: y + 51, "text-anchor": "start", class: "pv-labq"});
 
-    el("line", {x1: x(0), y1: ry, x2: x(1), y2: ry, stroke: "#D8D2C8", "stroke-width": 4,
+    el("line", {x1: x(0), y1: ry, x2: x(1), y2: ry, stroke: "#E4E0D8", "stroke-width": 4,
       "stroke-linecap": "round"}, svg);
     [0, 1].forEach(p => el("line", {x1: x(p), y1: ry - 8, x2: x(p), y2: ry + 8,
-      stroke: "#B9B3A9", "stroke-width": 2}, svg));
+      stroke: "#BDB7AC", "stroke-width": 2}, svg));
     const dot = el("circle", {cx: x(s.position), cy: ry, r: 8, fill: col}, svg);
     hoverable(dot, `<b>${t.dimension}</b><br>${sfmt(s, s.value)}, the ${s.rank_words}`,
       `${t.dimension}: ${sfmt(s, s.value)}, the ${s.rank_words}`);
@@ -313,11 +335,12 @@ document.getElementById("standtable").innerHTML = tableView("stand",
 document.getElementById("standsrc").innerHTML =
   `<p class="src">For ${WORDS[SS.with_merit.length]} of the five the right-hand end is the better one for
    the region; the fifth, ${SS.without_merit.join(" and ").toLowerCase()}, has no better
-   end and is drawn grey.</p><details class="pv-more"><summary>More</summary><p class="src">Each rail is one measure on one basis, recomputed from the shipped data of the page it
+   end and is drawn grey.</p>`;
+document.getElementById("standmore").innerHTML = `<p class="src">Each rail is one measure on one basis, recomputed from the shipped data of the page it
    links to: ${STAND.map(t => `${t.dimension.toLowerCase()}, ${t.standing.basis.replace(/\.\s*$/, "")}`)
      .join("; ")}. The dot is placed by VALUE and the rank counts YEARS, so a measure can
    sit near the middle of its rail and still be fourth from the bottom when the years
-   above it are bunched together.</p></details>`;
+   above it are bunched together.</p>`;
 
 
 /* ------------------------------------------------------------------- the movement chart
@@ -392,7 +415,7 @@ function drawMoveDesktop() {
 
   /* The reference line and the annotations, drawn LAST so nothing paints over them. The
      line is labelled by what CROSSING it means, not by what it equals. */
-  el("line", {x1: x(1), y1: m.t - 8, x2: x(1), y2: m.t + h + 4, stroke: "#2A3A3E",
+  el("line", {x1: x(1), y1: m.t - 8, x2: x(1), y2: m.t + h + 4, stroke: "#3A4448",
     "stroke-width": 2}, svg);
   txt(svg, "1.0: a normal year. Right of it, a bigger move than that measure usually makes",
     {x: x(1) + 10, y: m.t - 16, "text-anchor": "start", class: "pv-lab"});
@@ -454,13 +477,13 @@ function drawMoveMobile() {
 
   ORDER.forEach((t, i) => {
     const [y1, y2] = strip(i);
-    el("line", {x1: x(1), y1, x2: x(1), y2, stroke: "#2A3A3E", "stroke-width": 2}, svg);
+    el("line", {x1: x(1), y1, x2: x(1), y2, stroke: "#3A4448", "stroke-width": 2}, svg);
   });
   /* A STUB, not a full leader. Run all the way down to the first segment of the line it
      names, it struck through the first row's measure name and its move label on the way.
      The stub plus the shared x is enough to read the caption as belonging to the line
      rather than as a title centred over the plot. */
-  el("line", {x1: x(1), y1: m.t - 22, x2: x(1), y2: m.t - 6, stroke: "#2A3A3E",
+  el("line", {x1: x(1), y1: m.t - 22, x2: x(1), y2: m.t - 6, stroke: "#3A4448",
     "stroke-width": 2}, svg);
   txt(svg, "1.0: a normal year", {x: x(1) + 8, y: m.t - 46, "text-anchor": "start",
     class: "pv-lab"});
@@ -483,11 +506,12 @@ document.getElementById("movetable").innerHTML = tableView("move",
 
 document.getElementById("movesrc").innerHTML =
   `<p class="src">Recomputed from the published data of six pages in the Evidence Room, PIC&rsquo;s public
-   data archive.</p><details class="pv-more"><summary>More</summary><p>Employment, wage and contracting figures cover the ${FP.words} Northeast
+   data archive.</p>`;
+document.getElementById("movemore").innerHTML = `<p>Employment, wage and contracting figures cover the ${FP.words} Northeast
    Ohio counties. What a measure usually moves is the middle of all its year-to-year
    changes, direction ignored, over every earlier pair of years in its own series. That
    describes movement between published years, not the size of a future revision, which
-   nobody has measured for any of these five.</p></details>`;
+   nobody has measured for any of these five.</p>`;
 
 /* ---------------------------------------------------------------------------- tiles */
 const drivers = t => t.drivers.map(d => `<li><span class="d-lab">${d.label}</span>
@@ -576,7 +600,7 @@ document.getElementById("lagsub").textContent =
   `${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years`;
 
 /* -------------------------------------------------------------------------- assemble */
-const redraw = () => { drawWorkplaces(); drawStand(); drawMove(); };
+const redraw = () => { drawWorkplaces(); drawCompare(); drawStand(); drawMove(); };
 redraw();
 MOBILE.addEventListener ? MOBILE.addEventListener("change", redraw)
                         : MOBILE.addListener(redraw);

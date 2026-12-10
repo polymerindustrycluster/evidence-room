@@ -121,7 +121,7 @@ const drawOpen = () => {
     const max = rows[rows.length - 1].total_awards;
     const lo = 10, hi = W - 10, y = 84;
     const x = v => lo + Math.sqrt(v / max) * (hi - lo);
-    const ACTIVE = "#B8D637", NO_AWARD_2023 = "rgba(255,255,255,.34)";
+    const ACTIVE = SEQ[5], NO_AWARD_2023 = "#BDB7AC";
     /* key before data, in reading order */
     const kA = txt(svg, "still conferring in 2023", {x: lo, y: 18, "font-size": 12.5,
       fill: ACTIVE, "font-weight": 700});
@@ -144,7 +144,7 @@ const drawOpen = () => {
     probe.remove();
     const inline = lo + wA + 20 + wB <= hi;
     txt(svg, KEY2, {x: inline ? lo + wA + 20 : lo, y: inline ? 18 : 36,
-      "font-size": 12.5, fill: "rgba(255,255,255,.62)", "font-weight": 700});
+      "font-size": 12.5, fill: "#6A716D", "font-weight": 700});
     for (const r of rows)
       el("line", {x1: x(r.total_awards).toFixed(1), y1: y - 16,
         x2: x(r.total_awards).toFixed(1), y2: y + 16,
@@ -152,9 +152,9 @@ const drawOpen = () => {
     /* One caption names the trio; per-tick labels collided (the three deep records sit
        within 15% of each other on a sqrt scale, and three 13px names do not fit there). */
     txt(svg, W < 600 ? "Largest: Lowell, Big Rapids, Akron" : "the three deep records: Lowell, Big Rapids, Akron", {x: hi, y: y - 24,
-      "text-anchor": "end", "font-size": 13, fill: "#fff", "font-weight": 700});
+      "text-anchor": "end", "font-size": 13, fill: INK, "font-weight": 700});
     txt(svg, `${rows.length} institution records, placed by lifetime record size`,
-      {x: lo, y: H - 8, "font-size": 12.5, fill: "#C6E2E6"});
+      {x: lo, y: H - 8, "font-size": 12.5, fill: "#6A716D"});
   }
 };
 drawOpen();
@@ -207,26 +207,19 @@ const realStates = D.states_list.filter(s => s.state !== "DC" && s.state !== "PR
    tile, which is the sentence that would be false without it. */
 figures([
   ["key", N(T.ever), "institution records, ever",
-   `one federal institution identifier per record. Some schools have more than one;
-    teaching reported under other subject headings is missing.`, {scope: "atlas-counts"}],
-  /* THE GUARD-RAIL USED TO SAY SOMETHING FALSE. "It is not the survivors of the 147" was
-     written to stop a reader computing 41/147, and it stopped them by denying set
-     membership: all 41 of these institutions ARE among the 147, and a reader who checks
-     the register finds them there. A guard that can be caught out teaches the reader to
-     ignore the next one. What is actually wrong with the ratio is the DENOMINATOR and the
-     UNIT, so that is what this now says. */
-  ["", N(T.active), "were still awarding in 2023",
-   `a single year’s count, taken from the same ${N(T.ever)}. Dividing the two is not a
+   "one federal institution identifier per record", {scope: "atlas-counts"}]
+]);
+/* The three cut tiles, kept whole in a fold under the opening chart. */
+document.getElementById("tilesmore").innerHTML =
+  `<p><b>One federal institution identifier per record.</b> Some schools have more than one;
+    teaching reported under other subject headings is missing.</p>
+   <p><b>${N(T.active)} were still awarding in 2023.</b> A single year&rsquo;s count, taken from the same ${N(T.ever)}. Dividing the two is not a
     survival rate: the denominator is a 33-year union that counts colleges shut for
     decades, and survival on this record is measured program by program and above a size
-    threshold, which is a different page. This one never divides one by the other.`, {scope: "atlas-counts"}],
-  ["", N(T.states), "states and territories",
-   `${realStates} states, plus the District of Columbia and Puerto Rico. ${solo} of the
-    ${N(T.states)} hold exactly one institution record.`, {scope: "atlas-counts"}],
-  ["", String(D.invisible.length), "documented teaching outside this record",
-   `polymer or materials teaching absent from this selected census. The hollow
-    diamonds are four documented examples, not an exhaustive list.`],
-]);
+    threshold, which is a different page. This one never divides one by the other.</p>
+   <p><b>${N(T.states)} states and territories.</b> ${realStates} states, plus the District of Columbia and Puerto Rico. ${solo} of the
+    ${N(T.states)} hold exactly one institution record.</p>
+   <p><b>${D.invisible.length} documented teaching outside this record.</b> Polymer or materials teaching absent from this selected census; four examples are drawn as hollow diamonds.</p>`;
 
 /* ------------------------------------------------------------------ the map */
 {
@@ -239,8 +232,8 @@ figures([
     `${glN} of the ${N(T.ever)} institution records sit in the eight states that touch the Great Lakes`,
     "One dot is one institution record, sized by the square root of its 1991–2023 total.");
   const g = el("g", {transform: `translate(0,${TOP}) scale(${S.toFixed(6)})`}, svg);
-  el("path", {d: D.basemap.nation, fill: "#F4F2EE", stroke: "none"}, g);
-  el("path", {d: D.basemap.states, fill: "none", stroke: "#D8D3CA", "stroke-width": 1}, g);
+  el("path", {d: D.basemap.nation, fill: "#E4E0D8", stroke: "none"}, g);
+  el("path", {d: D.basemap.states, fill: "none", stroke: "#BDB7AC", "stroke-width": 1}, g);
   const r = v => 2 + Math.sqrt(v) * 0.32;
   /* Light (no award in 2023) dots draw first, then dark (conferring), then the diamonds
      — the marks a reader must be able to find are never buried under the ones they
@@ -248,7 +241,7 @@ figures([
   const order = [...D.dots].sort((a, b) => (still(a) ? 1 : 0) - (still(b) ? 1 : 0) || b.total_awards - a.total_awards);
   order.forEach(d => {
     const node = el("circle", {cx: d.x, cy: d.y, r: r(d.total_awards),
-      fill: still(d) ? SEQ[5] : SEQ[1], "fill-opacity": still(d) ? .82 : .6,
+      fill: still(d) ? SEQ[5] : "#BDB7AC", "fill-opacity": still(d) ? .82 : .6,
       stroke: "var(--paper)", "stroke-width": .8}, g);
     hoverable(node,
       `<b>${Cap(d.name)}</b><br>${d.city}, ${d.state}<br>
@@ -317,7 +310,7 @@ figures([
   });
   document.getElementById("maplegend").innerHTML =
     `<span><i style="background:${SEQ[5]};border-radius:50%"></i> still conferring, 2023</span>
-     <span><i style="background:${SEQ[1]};border-radius:50%;opacity:.7"></i> no polymer-coded award in 2023</span>
+     <span><i style="background:${"#BDB7AC"};border-radius:50%;opacity:.7"></i> no polymer-coded award in 2023</span>
      <span><i style="background:var(--paper);box-shadow:inset 0 0 0 2px ${INK};transform:rotate(45deg)"></i> confirmed invisible to the census</span>`;
   const offp = D.off_projection[0];
   /* The caption’s first sentence is what a reader would otherwise get wrong about THIS
@@ -363,7 +356,7 @@ figures([
   rows.forEach((d, i) => {
     const y = m.t + i * ROW + 4, bh = 17;
     el("rect", {x: m.l, y, width: Math.max(2, xs(d.total_awards) - m.l), height: bh,
-      fill: still(d) ? SEQ[5] : SEQ[1], rx: 3}, svg);
+      fill: still(d) ? SEQ[5] : "#BDB7AC", rx: 3}, svg);
     txt(svg, short(d.name), {x: MOBILE ? m.l : m.l - 10, y: MOBILE ? y - 8 : y + bh - 4, "text-anchor": MOBILE ? "start" : "end",
       class: still(d) ? "pv-lab" : "pv-labq"});
     txt(svg, N(d.total_awards), {x: xs(d.total_awards) + 8, y: y + bh - 4,
@@ -395,11 +388,29 @@ figures([
       ? `<b>All ${rows.length} of these institution records still had a polymer program conferring
          in 2023</b>, which is why every bar is the same colour.`
       : `<b>${stillN} of these ${rows.length} still had a polymer program conferring in
-         2023</b>; the pale bars are the ones with no polymer-coded award that year.`}</p>
-     <p class="body">The state ranking depends on which unit you pick: Michigan has
-     ${D.states_list[0].ever} institution records ever to Ohio&rsquo;s
-     ${D.states_list.find(s => s.state === "OH").ever}, while Ohio leads on substantive
-     <i>programs</i> over on the programs page. The units differ.</p>`;
+         2023</b>; the pale bars are the ones with no polymer-coded award that year.`}</p>`;
+}
+
+/* ------------------------------------------------------------ the two leading states
+   Two bars with direct labels: the figures are the ones the sentence beside them prints. */
+{
+  const MI = D.states_list[0], OH = D.states_list.find(s => s.state === "OH");
+  const rows = [["Michigan", MI.ever, SEQ[5]], ["Ohio", OH.ever, SEQ[5]]];
+  document.getElementById("statelede").innerHTML =
+    `Michigan has ${MI.ever} institution records ever to Ohio&rsquo;s
+     ${OH.ever}, while Ohio leads on substantive <i>programs</i>. The units differ.`;
+  const BH = 26, GAP = 14, H = rows.length * (BH + GAP);
+  const {svg, W, m, w} = chart("states", {W: COL, H, m: {t: 4, r: 56, b: 4, l: MOBILE ? 70 : 90}});
+  const xs = v => m.l + v / (MI.ever * 1.05) * w;
+  rows.forEach(([lab, v, c], i) => {
+    const y = 4 + i * (BH + GAP);
+    txt(svg, lab, {x: m.l - 10, y: y + BH - 7, "text-anchor": "end", class: "pv-lab"});
+    el("rect", {x: m.l, y, width: xs(v) - m.l, height: BH, fill: c, rx: 3}, svg);
+    txt(svg, N(v), {x: xs(v) + 8, y: y + BH - 7, class: "pv-lab"});
+  });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H + 8}`);
+  document.getElementById("statestable").innerHTML = tableView("st",
+    "State records", ["State", "Records"], [["Michigan", MI.ever], ["Ohio", OH.ever]]);
 }
 
 /* ------------------------------------------------------- the register (appendix)
