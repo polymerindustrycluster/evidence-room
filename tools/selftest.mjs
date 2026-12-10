@@ -322,6 +322,13 @@ const CASES = [
    inject: s => s.replace("</body>", '<script>setTimeout(() => document.querySelector(".hero .wrap")' +
      '.appendChild(document.querySelector(".pv-breaks")), 300)</script></body>')},
 
+  {gate: "breaksif", page: "cost-scissors", args: ["cost-scissors"],
+   expect: /not directly under the first chart/,
+   defect: "on a converted page, the breaks-if line moved below the opening's prose, away " +
+           "from the chart and the source line it must follow",
+   inject: s => s.replace("</body>", '<script>setTimeout(() => document.querySelector(".hero .wrap")' +
+     '.appendChild(document.querySelector(".pv-breaks")), 300)</script></body>')},
+
   {gate: "breaksif", page: "chain", args: ["chain"],
    expect: /after 768 to 1024px: the breaks-if line is not directly under the first chart/,
    defect: "the breaks-if line anchored once at load, left under chain's county map after a " +
