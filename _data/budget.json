@@ -154,7 +154,7 @@
   "laborshed": {
    "screens": 10.6,
    "words_shown": 900,
-   "words_total": 3421,
+   "words_total": 3418,
    "standfirst_words": 44,
    "type_sizes": 5,
    "text_colours": 4,
@@ -190,7 +190,7 @@
   "peers": {
    "screens": 9.4,
    "words_shown": 900,
-   "words_total": 5170,
+   "words_total": 5168,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4171,
+   "words_total": 4170,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -253,7 +253,7 @@
   "wages": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 4618,
+   "words_total": 4616,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
