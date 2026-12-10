@@ -83,6 +83,7 @@ const GATES = [
   ["centres",     "node",   ["tools/centres.mjs", "."],      "story blocks share the masthead edge"],
   ["disclosure",  "node",   ["tools/disclosure.mjs"],        "every page says an AI wrote it, in one wording"],
   ["breaksif",    "node",   ["tools/breaksif.mjs"],          "every listed story says what would prove its headline wrong"],
+  ["pitch",       "node",   ["tools/pitch.mjs"],             "every listed story keeps a pitch record whose headline is its h1"],
   ["style",       "node",   ["tools/style.mjs"],             "house style law in rendered prose"],
   ["coldopen",    "node",   ["tools/coldopen.mjs"],          "evidence in the first screen, ratcheted"],
   ["figures",     "node",   ["tools/figures.mjs"],           "cross-page figure registry"],
@@ -107,7 +108,7 @@ const GATES = [
    `keep` drops pages a gate does not check on a full run either, so a scoped run never
    asks a gate about a page it would have skipped; `extra` rides along with any page list. */
 const PAGE_GATES = {
-  verify: {}, disclosure: {}, breaksif: {}, style: {}, coldopen: {}, alttext: {},
+  verify: {}, disclosure: {}, breaksif: {}, pitch: {}, style: {}, coldopen: {}, alttext: {},
   furniture: {}, caveat: {}, budget: {}, classes: {}, legends: {},
   measure: {keep: p => p !== "index"},     // the hub is a card grid, not running prose
   access: {extra: ["404"]},                // its 404 check is cheap and page-independent

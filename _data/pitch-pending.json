@@ -1,0 +1,29 @@
+{
+ "why": "Pages whose pitch record is not yet written (owner, 10 Dec 2026). This list may only shrink; tools/pitch.mjs fails a listed page that has a record.",
+ "pending": [
+  "atlas",
+  "chain",
+  "churn",
+  "cluster-health",
+  "collaboration",
+  "cost-scissors",
+  "defense-awards",
+  "federal-money",
+  "forty-billion",
+  "freight",
+  "funding-map",
+  "laborshed",
+  "location-quotient",
+  "occupations",
+  "patents",
+  "peers",
+  "programs",
+  "reach",
+  "realwage",
+  "revisions",
+  "sources",
+  "timeline",
+  "value-per-worker",
+  "wages"
+ ]
+}

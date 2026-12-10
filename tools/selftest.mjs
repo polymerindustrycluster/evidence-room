@@ -54,6 +54,11 @@ const budgetCase = (defect, expect, change, {exempt, args = []} = {}) => ({
   file: "tools/fixtures/budget.json", defect, expect, exempt,
   inject: s => JSON.stringify(change(JSON.parse(s))),
 });
+/* The pitch gate on a one-story site (tools/fixtures/pitch.mjs): every case edits the fixture's JSON. */
+const pitchCase = (defect, expect, change) => ({
+  gate: "pitch", page: "pitch-story", command: "node", args: ["tools/fixtures/pitch.mjs"],
+  file: "tools/fixtures/pitch.json", defect, expect, inject: s => JSON.stringify(change(JSON.parse(s))),
+});
 const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
 /* The fixture page is one screen long, so the gate compares a ceiling with the 10-screen target;
    the recorded raise keeps the case about the allowance, not about an unrecorded raise. */
@@ -307,6 +312,23 @@ const CASES = [
    defect: "a prototype's hub card shown without its status, beside the published articles " +
            "(the gallery before 2026-09-29)",
    inject: s => s.replace(/(data-slug="chain"[^>]*>[\s\S]*?) · <span class="prototype">Prototype<\/span>/, "$1")},
+
+  pitchCase("a listed story with no pitch record, the state of all 24 pages after the 2026-12 redesign",
+    /no pitch record/, d => ({...d, record: null})),
+  pitchCase("a page whose h1 was rewritten without a new pitch", /the h1 does not match the pitch record/,
+    d => ({...d, h1: "Plastics leave the zone by road."})),
+  pitchCase("a pitch whose stakes line is left blank", /stakes is empty/,
+    d => ({...d, record: {...d.record, stakes: "  "}})),
+  pitchCase("an idea that is two ideas", /idea is more than one sentence/,
+    d => ({...d, record: {...d.record, idea: d.record.idea + " Imports fell too."}})),
+  pitchCase("a page still on the pending list after its record was written", /take story off/,
+    d => ({...d, pending: ["story"]})),
+  pitchCase("a pending entry for a page the hub no longer lists", /not listed on the hub/,
+    d => ({...d, pending: ["gone-page"]})),
+  pitchCase("a page whose bundle is missing, which must fail, not pass", /cannot inspect: dist\/story.html missing/,
+    d => ({...d, h1: null})),
+  pitchCase("a pitch record that is not JSON", /cannot inspect: story\/pitch.json unreadable/,
+    d => ({...d, record: "{reader:"})),
 
   {gate: "breaksif", page: "peers", file: "peers/claims.json", args: ["peers"],
    expect: /hero claim oh-rank-1 has no breaks_if/,
