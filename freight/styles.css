@@ -1,15 +1,12 @@
-.hero-viz svg { display: block; width: 100%; height: 112px; }
-.hero-viz svg text { fill: white; font: 13px Lato, sans-serif; }
+.chart svg { display: block; width: 100%; }
+svg text { fill: var(--text); font: 13px Lato, sans-serif; }
+#value { height: 112px; }
 .freight-table { width: 100%; max-width: var(--measure); border-collapse: collapse; margin: 16px 0; font-variant-numeric: tabular-nums; }
 .freight-table caption { text-align: left; font-weight: bold; }
 .freight-table th, .freight-table td { padding: 5px 4px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: bottom; }
 .freight-table th:first-child { text-align: left; }
-.freight-bars { max-width: var(--measure); margin-block: 16px; }
-.freight-bars p { margin: 8px 0; }
-.freight-bars span { display: block; border-bottom: 5px solid var(--teal, #0c6473); margin-top: 3px; }
-.hero .wrap > p, .band .wrap > p, .freight-bars, .freight-table { max-width: var(--measure); margin-inline: auto; }
+.hero .wrap > p, .band .wrap > p, .freight-table { max-width: var(--measure); margin-inline: auto; }
 .hero .wrap > p:not(.stand, .eyebrow, .byline), .band .wrap > p { margin-block: 12px; }
-.hero .wrap > .hero-viz svg { height: 112px; }
 .hero-row { grid-template-columns: minmax(0,1fr); }
 .foot{border-top:1px solid var(--line);padding:34px 0 40px;
   font-size:var(--fs-4);line-height:1.6;color:var(--text)}
@@ -19,4 +16,8 @@
 .foot-more{font-size:var(--fs-3);font-weight:700;color:var(--teal)}
 .foot-note{font-size:var(--fs-4);color:var(--muted)}
 .foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
-.freight-bars p.src { max-width: none; }
+@media (max-width:760px){
+  .chart{overflow-x:visible;padding-bottom:0}
+  .chart svg{min-width:0}
+  .chart::after{content:none}
+}

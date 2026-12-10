@@ -45,19 +45,19 @@
   "value-per-worker": {
    "screens": 6.2,
    "words_shown": 803,
-   "standfirst_words": 32,
+   "standfirst_words": 40,
    "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true,
-   "words_total": 2997
+   "words_total": 2943
   },
   "key-figures": {
-   "words_shown": 901
+   "words_shown": 817
   },
   "freight": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 1703,
+   "words_total": 1578,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -106,7 +106,7 @@
   "collaboration": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2113,
+   "words_total": 2051,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 634,
+   "words_total": 550,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -180,9 +180,9 @@
   },
   "patents": {
    "screens": 7.2,
-   "words_shown": 930,
-   "words_total": 2735,
-   "standfirst_words": 32,
+   "words_shown": 904,
+   "words_total": 2720,
+   "standfirst_words": 38,
    "type_sizes": 4,
    "text_colours": 3,
    "method_closed": true
@@ -208,7 +208,7 @@
   "reach": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2490,
+   "words_total": 2406,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -269,7 +269,7 @@
   "forty-billion": {
    "screens": 3.7,
    "words_shown": 492,
-   "words_total": 1152,
+   "words_total": 1050,
    "standfirst_words": 50,
    "type_sizes": 4,
    "text_colours": 4,
@@ -278,8 +278,8 @@
   "defense-awards": {
    "screens": 4.3,
    "words_shown": 441,
-   "words_total": 1102,
-   "standfirst_words": 35,
+   "words_total": 1079,
+   "standfirst_words": 47,
    "type_sizes": 4,
    "text_colours": 4,
    "method_closed": true
@@ -957,6 +957,27 @@
    "from": 2953,
    "to": 2997,
    "decision": "2026-12-05"
+  },
+  {
+   "page": "defense-awards",
+   "measure": "standfirst_words",
+   "from": 35,
+   "to": 47,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "patents",
+   "measure": "standfirst_words",
+   "from": 32,
+   "to": 38,
+   "decision": "2026-12-09"
+  },
+  {
+   "page": "value-per-worker",
+   "measure": "standfirst_words",
+   "from": 32,
+   "to": 40,
+   "decision": "2026-12-09"
   },
   {
    "page": "index",

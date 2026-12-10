@@ -23,7 +23,7 @@ chart("lead", (g, w) => {
       const y = top + 23 + j*22;
       PV.txt(g, name, {x: 0, y});
       const len = (w-97)*row[key]/100;
-      PV.el("rect", {x:40, y:y-9, height:9, width:len, fill:j ? "#ffffff" : "#70d5dd"}, g);
+      PV.el("rect", {x:40, y:y-9, height:9, width:len, fill:j ? "#5f6663" : "#0c6473"}, g);
       PV.txt(g, pct(row[key]), {x:47+len, y});
     }
   });
@@ -39,7 +39,7 @@ function dots(id, rows, max) {
       const right = w-64;
       const ohio = label === "Ohio";
       PV.txt(g, label, {x:0, y, "font-weight":ohio ? "bold" : "normal"});
-      PV.el("line", {x1:left, x2:right, y1:y-4, y2:y-4, stroke:"#c9cfcd"}, g);
+      PV.el("line", {x1:left, x2:right, y1:y-4, y2:y-4, stroke:"#ddd9d2"}, g);
       PV.el("circle", {cx:left+(right-left)*value/max, cy:y-4, r:ohio ? 6 : 4, fill:ohio ? "#0c6473" : "#5f6663"}, g);
       PV.txt(g, unit, {x:w-1, y, "text-anchor":"end", "font-weight":ohio ? "bold" : "normal"});
     });

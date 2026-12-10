@@ -19,8 +19,8 @@ function drawRange() {
     const y = 33 + i * 53;
     const side = i ? "Shipped to it" : "Shipped from the zone";
     PV.txt(marks, side + " · " + bn(r.value_millions), {x: 4, y: y - 16});
-    PV.el("line", {x1: x(lo), x2: x(hi), y1: y, y2: y, stroke: "white", "stroke-width": 3}, marks);
-    PV.el("circle", {cx: x(r.value_millions), cy: y, r: 5, fill: "white"}, marks);
+    PV.el("line", {x1: x(lo), x2: x(hi), y1: y, y2: y, stroke: "#0c6473", "stroke-width": 3}, marks);
+    PV.el("circle", {cx: x(r.value_millions), cy: y, r: 5, fill: "#0c6473"}, marks);
     PV.txt(marks, "$" + (lo/1000).toFixed(1) + "–" + (hi/1000).toFixed(1) + "bn",
       {x: x((lo+hi)/2), y: y+17, "text-anchor": "middle"});
   });
@@ -34,22 +34,31 @@ const gapRows = [
   ["Model · US legs · leaving minus arriving", f.difference.value_millions],
   ["Model · true ends · starts minus ends", end.starts_value_millions - end.ends_value_millions]
 ];
-document.getElementById("gaps").innerHTML = '<p class="fig-title">The gap is positive on all three counts</p>' +
-  gapRows.map(([name, value]) => '<p>' + name + ' · about <b>' + bn(value) +
-    '</b><span style="width:' + 100 * value / s.difference.value_millions + '%"></span></p>').join("") +
-  '<p class="src">Commodity Flow Survey and Freight Analysis Framework · ' + scope + '</p>';
-function bars(id, field, format, title) {
-  const box = document.getElementById(id);
-  const rows = [...survey, ...legs];
-  const max = Math.max(...rows.map(r => r[field]));
-  const labels = ["Survey · shipped from the zone", "Survey · shipped to it", "Model · US legs leaving the zone", "Model · US legs arriving"];
-  box.className = "freight-bars";
-  box.innerHTML = '<p class="fig-title">' + title + '</p>' + rows.map((r, i) =>
-    '<p>' + labels[i] + ' · <b>' + format(r[field]) + '</b><span style="width:' + 100*r[field]/max + '%"></span></p>').join("") +
-    '<p class="src">Commodity Flow Survey and Freight Analysis Framework · ' + scope + '</p>';
+/* horizontal bars: a label above each bar, longest bar full width */
+function hbars(id, rows, scope) {
+  const svg = document.getElementById(id), g = PV.el("g", {}, svg);
+  const draw = () => {
+    const w = svg.clientWidth, h = rows.length * 44 + 4;
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.style.height = h + "px";
+    g.replaceChildren();
+    const max = Math.max(...rows.map(r => r[1]));
+    rows.forEach(([name, value, text], i) => {
+      const y = 16 + i * 44;
+      PV.txt(g, name + " · " + text, {x: 1, y});
+      PV.el("rect", {x: 1, y: y + 8, width: Math.max(2, (w - 2) * value / max), height: 9, fill: "#0c6473"}, g);
+    });
+  };
+  draw(); new ResizeObserver(draw).observe(svg);
+  svg.querySelector("title").textContent += ". " + rows.map(r => r[0] + " " + r[2]).join(". ");
+  document.getElementById(id + "-src").textContent = "Commodity Flow Survey and Freight Analysis Framework · " + scope;
 }
-bars("weight", "weight_thousand_short_tons", n => (n/1000).toFixed(2), "Both measures put weight near 3 million short tons each way");
-bars("ratio", "dollars_per_short_ton", n => "$" + whole(n), "A ton is worth more on shipments from the zone");
+hbars("gaps", gapRows.map(([name, value]) => [name, value, "about " + bn(value)]), scope);
+function bars(id, field, format) {
+  const labels = ["Survey · shipped from the zone", "Survey · shipped to it", "Model · US legs leaving the zone", "Model · US legs arriving"];
+  hbars(id, [...survey, ...legs].map((r, i) => [labels[i], r[field], format(r[field])]), scope);
+}
+bars("weight", "weight_thousand_short_tons", n => (n/1000).toFixed(2));
+bars("ratio", "dollars_per_short_ton", n => "$" + whole(n));
 const tables = document.getElementById("partners");
 for (const [dir, label] of [["leaves","Where the zone’s shipments went · largest domestic destinations"], ["arrives","Where shipments to the zone came from · largest domestic origins"]]) {
   const table = document.createElement("table");
