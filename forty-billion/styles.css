@@ -1,4 +1,5 @@
-.hero-viz svg text { fill: white; font: 13px Lato, sans-serif; }
+.chart svg { display: block; width: 100%; }
+svg text { fill: var(--text); font: 13px Lato, sans-serif; }
 .hero-row { grid-template-columns: minmax(0, 1fr); }
 .band blockquote { margin-inline: 0; max-width: var(--measure); }
 .foot{border-top:1px solid var(--line);padding:34px 0 40px;
@@ -9,3 +10,8 @@
 .foot-more{font-size:var(--fs-3);font-weight:700;color:var(--teal)}
 .foot-note{font-size:var(--fs-4);color:var(--muted)}
 .foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
+@media (max-width:760px){
+  .chart{overflow-x:visible;padding-bottom:0}
+  .chart svg{min-width:0}
+  .chart::after{content:none}
+}

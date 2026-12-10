@@ -60,8 +60,8 @@
     }
   },
   "forty-billion": {
-    "inputs": "c272f6912ec927a9628116c2972d2756e0c4b06b13e5ab4186271e0413b6cdda",
-    "image": "eaafd3e46078403e2b6166b36e9cf025df9e4ad20c5a81c775a7a820cdf895e6",
+    "inputs": "71c6453b5efd280eda44e9165816378e79f868754e2a537fd6e8499e1d3943c9",
+    "image": "a2647960a1a954e12f295df9a0dbce8df3a26df9d0d669335ac5debd7da763ae",
     "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Undated · Claimed GDP · $40+B. 2017 · GDP, products · $6.03B. 2012 · Manufacturing value added · $10.29B. Products, resins, synthetic rubber and custom compounding. 2016 · Manufacturing value added · $11.911B. Products, broader resins and synthetics. 2020 · Separate revenue estimate · $42.3B",
     "figure": {
       "value": "$6.03B",
@@ -140,8 +140,8 @@
     }
   },
   "freight": {
-    "inputs": "7c9247a45442958134ad837cf8bba7166e6844afc5add0b04495845ec6b1244f",
-    "image": "2cb784436db5019ae109222ca4bccf15874ffdad19a00e7287d31cc3b7cd2a58",
+    "inputs": "3b4ea647bf1966586e4674fa17d1f5b3b30701ad6005232eac6818ed63d8dd73",
+    "image": "40cbceb107ae3a7271fb7067fe3759039c5f29e32971d02405bb536aa77fd721",
     "alt": "The entire range for plastics and rubber shipped from the zone lies above the range for shipments to it.",
     "figure": {
       "value": "$16.4 billion",

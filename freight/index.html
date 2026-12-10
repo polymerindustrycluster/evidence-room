@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Plastics and rubber freight</title>
+<title>More plastics and rubber value leaves than arrives</title>
 <link rel="stylesheet" href="../_shared/pic-viz.css"><link rel="stylesheet" href="styles.css">
-</head><body>
+</head><body class="pv-v2">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="mast"><div class="wrap"><a class="mast-home" href="../index/"><strong>Polymer Industry Cluster</strong></a></div></header>
 <main id="main-content" tabindex="-1">
@@ -13,40 +13,44 @@
 <!-- /pv:static -->
 <section class="hero"><div class="wrap">
 <p class="eyebrow" data-kicker>Which way does more value ship?</p>
-<h1>The zone ships <em>$16.4 billion</em> of plastics and rubber and receives $10.6 billion.</h1>
-<p class="stand">In 2022 the Cleveland–Akron–Canton freight zone shipped about $16.4 billion of plastics and rubber and received about $10.6 billion, according to the Commodity Flow Survey (CFS). Both the survey and the Freight Analysis Framework put the weight at about 3 million short tons each way.</p>
-<p>The zone covers 13 of the cluster’s 18 counties plus Carroll. Ashland, Columbiana, Mahoning, Richland and Trumbull fall outside it.</p>
-<p class="byline" id="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk · Analysis and graphics by Claude (Anthropic), built with Codex (OpenAI) · Data from the Census Commodity Flow Survey, Bureau of Transportation Statistics Freight Analysis Framework and Census County Business Patterns</p>
+<h1>More plastics and rubber value leaves than arrives</h1>
+<p class="stand">In 2022 the Cleveland–Akron–Canton freight zone, which holds 13 of the cluster’s 18 counties, shipped about $16.4 billion of plastics and rubber and received about $10.6 billion (Commodity Flow Survey). By weight, about 3 million short tons each way, the survey cannot tell which way is heavier.</p>
+<p class="byline" id="byline">By <b>John Swanson</b> · Analysis and graphics by Claude (Anthropic), built with Codex (OpenAI)</p>
 <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-03">3 December 2026</time>. <span data-pv-corr-sum>3 corrections since publication. Headline unchanged. See them in the <a href="../corrections/?page=freight">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-10">10 December 2026</time>. <span data-pv-corr-sum>3 corrections since publication. Headline unchanged. See them in the <a href="../corrections/?page=freight">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>Group 24 · Cleveland–Akron–Canton freight zone · 2022 · CFS</li><li>plastics and rubber · Cleveland–Akron–Canton freight zone · 2022 · Commodity Flow Survey</li><li>plastics and rubber · Cleveland–Akron–Canton freight zone · 2022 · Commodity Flow Survey and Freight Analysis Framework</li><li>plastics and rubber · Cleveland–Akron–Canton freight zone · 2022 · Freight Analysis Framework</li><li>plastics and rubber · Cleveland–Akron–Canton freight zone · 2022 · Census zone correspondence and County Business Patterns</li></ul>
 <p><b>This finding breaks if:</b> Revised survey ranges overlap, the gap falls within its largest possible margin, or either model count reverses the dollar gap. Too few random groups could make a survey range too narrow. Different shipper coverage at each end could also erase the gap.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Plastics and rubber freight</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-03">3 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/freight/">https://polymerindustrycluster.github.io/evidence-room/freight/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>More plastics and rubber value leaves than arrives</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-10">10 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/freight/">https://polymerindustrycluster.github.io/evidence-room/freight/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
 <!-- /pv:static -->
-<div class="hero-viz">
 <p class="fig-title">The survey’s dollar ranges do not overlap</p>
-<p>Each dot marks an estimate. Each line spans its 90% range.</p>
-<svg id="value" role="img" aria-labelledby="value-t"><title id="value-t">The entire range for plastics and rubber shipped from the zone lies above the range for shipments to it.</title></svg>
-<p class="src">Commodity Flow Survey · Cleveland–Akron–Canton freight zone · 2022</p>
-</div>
-<p class="src">A survey estimate built from few shipments can have too narrow a range. Census does not say which ones.</p>
-<div class="hero-row" id="figs"></div>
+<p class="fig-sub">Each dot marks an estimate. Each line spans its 90% range.</p>
+<div class="chart"><svg id="value" role="img" aria-labelledby="value-t"><title id="value-t">The entire range for plastics and rubber shipped from the zone lies above the range for shipments to it.</title></svg></div>
+<p class="src">Commodity Flow Survey · Cleveland–Akron–Canton freight zone · 2022. A survey estimate built from few shipments can have too narrow a range. Census does not say which ones.</p>
+<details class="pv-more"><summary>Which counties the zone covers</summary><p>The zone covers 13 of the cluster’s 18 counties plus Carroll. Ashland, Columbiana, Mahoning, Richland and Trumbull fall outside it.</p></details>
 </div></section>
-<section class="band"><div class="wrap">
+<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
+<section class="beat"><div class="wrap">
 <h2>Counting imports by their final stop narrows the dollar gap</h2>
 <p>The Freight Analysis Framework, a broader model built on the survey, checks coverage. The survey includes trips within the zone. The model’s counts below leave out trips that stay inside the zone.</p>
-<div id="gaps" class="freight-bars"></div>
+<p class="fig-title">The gap is positive on all three counts</p>
+<div class="chart"><svg id="gaps" role="img" aria-labelledby="gaps-t"><title id="gaps-t">The gap is positive on all three counts</title></svg></div>
+<p class="src" id="gaps-src"></p>
 <p>Counting shipments by their true ends drops imports that land here and travel on. It includes imports that land here and stay.</p>
 <p>Among shipments with one end in the zone, the model has about $14.2 billion starting here and $10.0 billion ending here.</p>
 </div></section>
-<section class="band"><div class="wrap"><h2>About 3 million short tons each way</h2>
+<section class="beat"><div class="wrap"><h2>About 3 million short tons each way</h2>
 <p>The survey cannot tell which way is heavier. The model’s weight gap has the opposite sign and no published error.</p>
-<div id="weight"></div>
+<p class="fig-title">Both measures put weight near 3 million short tons each way</p>
+<div class="chart"><svg id="weight" role="img" aria-labelledby="weight-t"><title id="weight-t">Both measures put weight near 3 million short tons each way</title></svg></div>
+<p class="src" id="weight-src"></p>
 </div></section>
-<section class="band"><div class="wrap"><h2>A ton shipped from the zone is worth about half as much again</h2>
-<p>Shipments from the zone averaged about 49% more per ton than shipments to it. US legs leaving the zone averaged about 63% more than those arriving. Neither ratio has a published error.</p><div id="ratio"></div>
+<section class="beat"><div class="wrap"><h2>A ton shipped from the zone is worth about half as much again</h2>
+<p>Shipments from the zone averaged about 49% more per ton than shipments to it. US legs leaving the zone averaged about 63% more than those arriving. Neither ratio has a published error.</p>
+<p class="fig-title">A ton is worth more on shipments from the zone</p>
+<div class="chart"><svg id="ratio" role="img" aria-labelledby="ratio-t"><title id="ratio-t">A ton is worth more on shipments from the zone</title></svg></div>
+<p class="src" id="ratio-src"></p>
 <p>Both sources group resin and products made from it together. Neither tells us which goods account for the difference.</p>
 </div></section>
 <section class="band"><div class="wrap">
