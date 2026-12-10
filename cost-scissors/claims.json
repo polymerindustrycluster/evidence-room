@@ -265,6 +265,14 @@
       "falsified_if": "The fetch window changes, so 'eleven years' no longer describes the span."
     },
     {
+      "id": "cs-default-verdict",
+      "text": "The standfirst's order: gas has given back its whole 2022 spike, resin about a third, and finished polymer products none of it. Until 9 December 2026 this guarded the seat selector's default sentence, which said the same; the selector is gone and the standfirst carries it.",
+      "source": "retraced field by stage",
+      "assert": "(lambda g, rs, ps: g['retraced'] > 1 and all(0.28 <= r['retraced'] <= 0.42 for r in rs) and all(p['retraced'] == 0 for p in ps))(one(s for s in D['scissors']['series'] if 'natural gas' in s['label'].lower()), [s for s in D['scissors']['series'] if s['stage']=='resin'], [s for s in D['scissors']['series'] if s['stage']=='product'])",
+      "actual": "[(s['stage'], s['label'], s['retraced']) for s in D['scissors']['series'] if s['retraced'] is not None]",
+      "falsified_if": "Gas drops below full retracement, a resin series leaves the 'about a third' band, or a product series starts retracing - each would rewrite the standfirst."
+    },
+    {
       "id": "cs-spread-not-margin",
       "text": "The product-minus-resin gap is stated as a difference between two indexes and never as a margin (note box, product verdict, closer). The page uses one word for it throughout, 'gap', so a reader is not asked to hold 'spread' as well.",
       "source": "BLS PPI overview https://www.bls.gov/ppi/overview.htm : these indexes track selling prices, not a producer's full costs. Labor, freight, energy and packaging are not separately measured by the two series; their effects may be reflected in selling prices.",
