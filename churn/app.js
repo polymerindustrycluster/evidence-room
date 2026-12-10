@@ -1086,8 +1086,8 @@ document.getElementById("splitsrc").textContent =
 
 document.getElementById("countytable").innerHTML = tableView("c",
   "Churn by county, last four published quarters",
-  ["County", "Churn rate", "Hires", "Separations", "Jobs", "Quarters not published"],
-  byRate.map(c => [c.county, pc1(c.churn_rate), N(c.hires), N(c.seps), N(c.emp),
+  ["County", "Churn rate", "Hires", "Separations", "Job events", "Jobs", "Quarters not published"],
+  byRate.map(c => [c.county, pc1(c.churn_rate), N(c.hires), N(c.seps), N(ev(c)), N(c.emp),
     c.quarters_missing]));
 /* "cell" was analyst language for the one row of the source table this rate is computed
    from; a reader does not hold it, and "number" loses nothing here. */

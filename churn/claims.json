@@ -70,7 +70,7 @@
       "breaks_if": "Revised Census figures put the average quarterly share starting or ending far from one in ten.",
       "guards": "Quarterly turnover averaged about one job in ten.",
       "counts": [
-        {"figure": "10.8% average churn", "noun": "2012 to 2025"}
+        {"figure": "10.8% a quarter over 55 published quarters", "noun": "2012 to 2025"}
       ]
     },
     {

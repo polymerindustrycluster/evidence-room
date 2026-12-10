@@ -308,6 +308,7 @@ function drawOpen() {
       const top = y, on = r.code === "3255", rank = bi === 0;
       tops.push(top);
       const ink = on ? O_PAINT : rank ? O_BAR : O_MUTE;
+      const vink = on ? O_PAINT : rank ? O_HEAD : O_MUTE;   // value text: the bar grey is 1.99:1 on white
       /* THE THREE THAT ARE NOT IN THE RANKING ARE HOLLOW. A shorter bar in the same ink
          is another entry in the same rank, which is exactly the reading this chart had to
          stop supporting: rubber products at 2.44x is LONGER than two of the three cluster
@@ -324,9 +325,9 @@ function drawOpen() {
         "font-size": M ? 14 : 15, "font-weight": on ? 900 : 700,
         fill: on ? O_PAINT : rank ? O_HEAD : O_MUTE});
       txt(svg, fx(r.lq), M ? {x: m.l + w, y: top + 12, "text-anchor": "end",
-          "font-size": 14, "font-weight": rank ? 900 : 700, fill: ink}
+          "font-size": 14, "font-weight": rank ? 900 : 700, fill: vink}
         : {x: X(r.lq) + 9, y: top + 14, "font-size": 15,
-           "font-weight": rank ? 900 : 700, fill: ink});
+           "font-weight": rank ? 900 : 700, fill: vink});
       y += ROW;
     });
     spans.push([from, y]);

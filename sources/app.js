@@ -201,7 +201,7 @@ function drawStrip() {
   place([`${F.county} ${F.short}: ${F.lq} times the national share, on only ${N(F.emp)} jobs`,
          `${F.county} ${F.short}: ${F.lq}, on only ${N(F.emp)} jobs`,
          `${F.lq}, on ${N(F.emp)} jobs`],
-    X(F.lq), ROW - 34, Object.assign({}, CALL, {fill: WARN}));
+    X(F.lq), ROW - 34, CALL);   // dark text: the orange label was 4.12:1 on white; the dot keeps the orange
 
   place(["1.0: the same share of local jobs as the country",
          "1.0: the same share as the country", "1.0: the national share"],

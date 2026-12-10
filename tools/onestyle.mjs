@@ -43,7 +43,7 @@ const NO_SECTION_COUNT = {
    other rule holds (headline length, no fold named "More", opening, one key figure, palette,
    dark ground, no unseen chart). A page not named here keeps both limits. */
 const REFERENCE = {
-  sources: "reference: seventeen worked recipes, a register and a classification guide, read one at a time and never top to bottom",
+  sources: "reference: five worked recipes, a register and a classification guide, read one at a time and never top to bottom",
 };
 
 const names = process.argv.slice(2).filter(a => !a.startsWith("--"));

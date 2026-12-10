@@ -45,7 +45,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "9115dc8cbf9d4b4b36d14d350f979a3a12864a1b329b9a5f6c7bd444ba3827e7",
+    "inputs": "fa39e129461ae32861f570fa2dabb077615d814f18c50aa6653a083a6e5f17df",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
       "value": "at least 5.96×",
@@ -81,7 +81,7 @@
     }
   },
   "churn": {
-    "inputs": "2c69961d6d2a27c5826e89427262bd942a0fb1b2dcc437a6f0b10654cb5b342d",
+    "inputs": "e88d46a1f750e58140710d0e742691628a8910b78a9a5c8e114c93b872d513ff",
     "alt": "Quarterly hires and separations in plastics and rubber manufacturing across twelve counties, hires drawn up from zero and separations down as negative jobs, with their sum as a net line that stays close to the zero axis.",
     "figure": {
       "value": "10.8%",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "08da8b929e412b1c9a0141cb9a0e800cf23a9641e18b43260557749c1882e074",
+    "inputs": "d8c5b47d54e1bedea7a17632eb5709dcac81597d6eb2f2a52d400dfc9b8f3ef6",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
       "value": "55",
