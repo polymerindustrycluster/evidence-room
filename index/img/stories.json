@@ -200,9 +200,9 @@
     }
   },
   "cost-scissors": {
-    "inputs": "6d915b542c948c2a86bdfdabb27ebf2fd33a1e83ebcb48b21ad3eab9ccc50c1c",
-    "image": "9742cacf75a8af8c233e6eba45df3afb5414fa68c9a4bd0708d5a4e6ac3e744e",
-    "alt": "Three prices along the polymer chain, each against its own January 2019 cost set to 100, drawn from its highest month to its latest, July 2026. By then natural gas had come all the way back and cost less than it did in 2019, resin had come part of the way, and finished polymer products had not come back at all.",
+    "inputs": "7def338c8d2df93a6b4c905dbdeae8a91a44e03dd658cad2bc7c13e5a6c17d6a",
+    "image": "d0af9bfe513ea458d0d101ffe8432ce6c46ead059d2a68fb43666c35ddb3fb41",
+    "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices climbed to about 40% above their 2019 base and stayed there.",
     "figure": {
       "value": "+40%",
       "label": "finished polymer products",

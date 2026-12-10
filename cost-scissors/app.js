@@ -12,7 +12,10 @@
    evidence in the first paint. */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, CAT, GRAY, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, CAT, INK} = PV;
+/* One palette (DESIGN.md, 9 December 2026): the context grey and the bar track are the
+   shared sheet's axis and grid tokens, not greys of this page's own. */
+const GRAY = "#BDB7AC", TRACK = "#E4E0D8";
 const D = await PV.data("scissors.json");
 const coverage = await PV.data("gas-coverage.json");
 const S = D.series;
@@ -147,8 +150,10 @@ const INFL = (CPI[CPIL] / CPIB - 1) * 100;
 {
   const pk = realPeak(prodMfg);
   document.getElementById("realnote").innerHTML =
-    `<p class="src">Under the annual inflation estimate, finished products are up about ${(realNow(prodMfg) - 100).toFixed(0)}%. Their dearest month was ${monF(pk.date)}.</p>
-     <details class="pv-more"><summary>More</summary><p>Consumer prices rose ${INFL.toFixed(1)}% from the ${D.deflator.base_year} annual average to the ${CPIL} mean of eleven published months (October unavailable). Carrying that factor into 2026 is an approximation, with no known error direction. Resin is roughly back to 100 (${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash).</p></details>`;
+    `Under the annual inflation estimate, finished products are up about ${(realNow(prodMfg) - 100).toFixed(0)}%. Their dearest month was ${monF(pk.date)}.`;
+  /* The third section's working: the deflator, and what it does to resin and to the gap. */
+  document.getElementById("realmath").innerHTML =
+    `Every price above is in cash. Consumer prices rose ${INFL.toFixed(1)}% from the ${D.deflator.base_year} annual average to the ${CPIL} mean of eleven published months (October unavailable). Carrying that factor into 2026 is an approximation, with no known error direction. Under it, resin is roughly back to 100 (${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash), and the gap between products and resin scales from ${sp(last.v)} to ${sp(last.v / defl(last.date))} points, changing neither its sign nor its shape.`;
 }
 
 /* ------------------------------------------------------------------- hero stats
@@ -160,31 +165,9 @@ const INFL = (CPI[CPIL] / CPIB - 1) * 100;
    reading, because this is where a reader meets it first — five screens before the
    section that explains it. */
 PV.figures([
-  ["", vsB(gas.now.index), "gas, against January 2019",
-   `the whole rise given back, and then some (${pct(gas.retraced)})`, {scope: "cs-gas-below-seven"}],
-  ["", vsB(resinMfg.now.index), "resin, against January 2019",
-   `about a third of the rise given back`, {scope: "cs-resin-about-third"}],
   ["key", vsB(prodMfg.now.index), "finished polymer products",
-   `against January 2019, a cash record in ${monF(prodMfg.now.date)}`, {scope: "cs-product-forty"}],
-  ["", sp(last.v), "points, products over resin",
-   `difference in price growth since January 2019`, {scope: "cs-spread-now"}]
+   `against January 2019, a cash record in ${monF(prodMfg.now.date)}`, {scope: "cs-product-forty"}]
 ]);
-
-/* The vignette stat band: one part, priced at three moments, from the same indexes. */
-document.getElementById("v0").textContent = "$" + (PM["2019-01-01"] / 100).toFixed(2);
-document.getElementById("v1").textContent = "$" + (PM["2021-08-01"] / 100).toFixed(2);
-/* Both legs of the subtraction, not just the resin one: the band's whole point is the
-   distance between what the part billed and what its resin cost, and a reader given only
-   one of the two numbers cannot see the gap the rest of the page is about. */
-document.getElementById("v1d").textContent =
-  `resin up ${(RM["2021-08-01"] - 100).toFixed(0)}%, the part up ` +
-  `${(PM["2021-08-01"] - 100).toFixed(0)}%: the trough`;
-document.getElementById("v2").textContent = "$" + (prodMfg.now.index / 100).toFixed(2);
-document.getElementById("v2k").textContent = monF(prodMfg.now.date);
-document.getElementById("v2d").textContent =
-  `resin up ${(RM[prodMfg.now.date] - 100).toFixed(0)}%, the part up ` +
-  `${(prodMfg.now.index - 100).toFixed(0)}%, gas ` +
-  `${(100 - gas.now.index).toFixed(0)}% below its 2019 price`;
 
 /* ------------------------------------------------------------- the reconciliation
    The page's second-most-prominent number could not be reproduced from any pair of
@@ -215,52 +198,6 @@ document.getElementById("v2d").textContent =
      points in the parts maker’s favour, not a shrinking from
      ${Math.abs(sTrough.v).toFixed(1)} to ${Math.abs(last.v).toFixed(1)}.`;
 }
-
-/* --------------------------------------------------------- seat selector + verdict
-   Lookup-rung interaction: the page re-tells its story from the reader's seat. The
-   selector only re-emphasizes and restates; it never recomputes a chart. */
-let SEL = null;
-function verdict() {
-  const v = document.getElementById("verdict");
-  if (!SEL) v.innerHTML = `<b>The whole chain:</b> gas sellers have given back the whole
-    rise, resin makers about a third, and product makers none of it.`;
-  else if (SEL === "feedstock") v.innerHTML = `<b>Feedstock:</b> the spike reversed.
-    Gas peaked at nearly three times its January 2019 level in ${mon3(gas.peak.date)} and
-    in ${monF(gas.now.date)} sat ${(100 - gas.now.index).toFixed(0)}% below it: the whole rise given back,
-    and then some (${pct(gas.retraced)}). Ohio industrial power is the exception: up
-    ${(elec.now.index - 100).toFixed(0)}% in ${monF(elec.now.date)}, and its peak was ${monF(elec.peak.date)}.`;
-  else if (SEL === "resin") v.innerHTML = `<b>Resin:</b> the middle seat. Your output
-    crested at about ${vsB(Math.max(resinsMat.peak.index, resinMfg.peak.index))} across
-    2021 and 2022, gave back about a third, and in ${monF(resinMfg.now.date)} ran
-    ${vsB(resinMfg.now.index)}. Your own version of the gap, resin against the broad
-    chemicals and allied products index that includes it, opened to ${sp(cPeak.v)} points
-    of extra price growth in ${mon3(cPeak.date)} and has unwound to just below zero: the
-    shortage gap did not keep.`;
-  else v.innerHTML = `<b>Finished products:</b> the seat still at its peak, on these two indexes.
-    Your main input gave back about a third of its rise; your output gave back none in cash
-    and was at its peak in ${monF(prodMfg.now.date)}. Your prices have risen ${sp(last.v)} percentage points more than
-    resin since 2019, against ${sp(sTrough.v)} at the 2021 trough, though
-    the gap came within a point of closing in ${monF(sDip.date)}, and it is not a margin:
-    these series do not measure your full costs.`;
-}
-{
-  const host = document.getElementById("csel");
-  const seats = [["The whole chain", null], ["Feedstock", "feedstock"],
-                 ["Resin", "resin"], ["Finished products", "product"]];
-  seats.forEach(([label, key]) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.textContent = label;
-    b.setAttribute("aria-pressed", String(key === SEL));
-    b.addEventListener("click", () => {
-      SEL = (SEL === key) ? null : key;
-      host.querySelectorAll("button").forEach((x, i) =>
-        x.setAttribute("aria-pressed", String(seats[i][1] === SEL)));
-      verdict(); drawAll();
-    });
-    host.appendChild(b);
-  });
-}
-verdict();
 
 const MOBILE = matchMedia("(max-width: 760px)");
 /* A paper plate behind a label that must cross other ink. The text is tagged
@@ -304,211 +241,6 @@ const face = (svg, cls) => {
 /* Baseline to baseline for a pair of lines that stack, plus a little air. */
 const lead = (upper, lower, air = 3) => upper.down + lower.up + air;
 
-const dimStage = stage => SEL && stage !== SEL;
-
-/* ==================================================== 0. THE COLD OPEN, IN THE HERO
-   The headline claim, drawn, before a word of explanation. This page opened on 1,886px
-   of headline, standfirst, byline and stat cards, so a reader scrolled two full screens
-   before meeting a single mark. The stat cards are not the problem and have not moved:
-   moving them out was tried on another page here and made the first screen worse, so
-   the hero gains a graphic instead of losing its numbers.
-
-   THREE PRICES, ONE AXIS, TWO MOMENTS EACH — and deliberately a POORER view than
-   anything below it, never a smaller copy of one. The ladder carries all seven series
-   and a different measure entirely (the SHARE of the run-up given back); the line chart
-   carries eight series across every month since 2015; the spread chart carries a derived
-   difference. This strip has one link per stage — no crude, no electricity, no commodity
-   twins, no history, no seat — and says one thing: the ring is where the price got to,
-   the dot is where it is now, and the gap between them is how much came back off. Its
-   whole job is to put that shape in the first screen and hand the reader on.
-
-   Every value is read off the shipped series (s.peak.index, s.now.index) through the
-   page's own vsB(), so a revision to scissors.json moves the marks and their labels
-   together. Nothing here is typed, including which row is still sitting at its peak:
-   that is a date comparison, so if products ever come off the top the strip stops
-   saying they have not.
-
-   IT DOES NOT ANSWER THE SEAT SELECTOR. The selector sits below it and re-reads charts
-   the reader has already been shown; a strip met before any explanation has nothing to
-   re-emphasize, so drawOpen ignores SEL by construction. */
-
-/* COLOUR ON THE DARK HERO. The ground is var(--ink) #0C6473 and this page's own chart
-   inks die on it: feedstock #A32A78 measures 1.02:1, resin #C85F0C 1.65:1, product
-   #008BA8 1.70:1 — all three under even the 3:1 floor for a mark, let alone the 4.5:1
-   for text. Each is lightened here and nowhere else, keeping its hue so the stage
-   mapping a reader learns in the hero is the one the ladder repeats: feedstock #F4C8E6
-   at 4.62:1, resin #FFCF8C at 4.72:1, product #A5E6F3 at 4.93:1. Every one clears the
-   text floor, because each carries its row's name as well as its marks.
-
-   THE 100 REFERENCE TAKES THE LIME, NOT --hover, AND THAT IS A DELIBERATE DEVIATION
-   from the ladder below, where the same reference is plum. Lightened enough to be
-   legible on this ground, --hover (#995480) lands within a few points of the lightened
-   feedstock plum, and a reference line a reader can mistake for a data series is worse
-   than a reference hue that changes between the hero and the first band. Lime is
-   already this hero's own emphasis ink (the headline's <em>) and encodes no series
-   anywhere on the page. #CFE85C measures 4.97:1; var(--lime) itself is 4.12:1, which
-   clears the mark floor but not the text floor its label needs. O_KEY #C6E2E6 is the
-   standfirst's own ink at 5.00:1, and white is 6.80:1. */
-const O_HUE = {feedstock: "#F4C8E6", resin: "#FFCF8C", product: "#A5E6F3"};
-const O_REF = "#CFE85C", O_KEY = "#C6E2E6";
-/* One link per stage, in chain order, so the strip reads wellhead to warehouse. The two
-   PPI series are the makers' pair — the same two every subtraction on this page uses. */
-const OPEN = [gas, resinMfg, prodMfg];
-const f0 = v => v.toFixed(0);
-const atPeak = s => s.peak.date === s.now.date;
-/* One wording for all three rows, so the reader compares three readings of the same
-   shape rather than three sentences. On the product row it prints the same number twice,
-   which is the finding said in the plainest way the strip can say it; the interpretation
-   goes on the chart, next to the mark, rather than into this line. */
-const openRead = s => `${f0(s.peak.index)} at its peak, ${f0(s.now.index)} latest`;
-
-function drawOpen() {
-  const host = document.getElementById("open");
-  if (!host) return;
-  /* THE VIEWBOX IS THE MEASURED TEXT RAIL IN REAL CSS PIXELS, NOT A CONSTANT. A fixed
-     unit count on a fluid rail is a scale factor in disguise: 700 units squeezed into a
-     350px column paints a 15-unit label at 7.5px, and a chart built that way passed this
-     project's text gate at 1440 AND at 390 while painting 10.0px labels everywhere
-     between 761 and 899, because only the two ends were ever sampled. Sizing the box to
-     the rail makes the render scale exactly 1, so a 15-unit label is 15px at every
-     width by construction. Verify: node tools/textsize.mjs --sweep cost-scissors. */
-  const W = Math.round(host.parentElement.getBoundingClientRect().width);
-  if (!W) return;
-  /* NO LEFT MARGIN, ON PURPOSE. The strip's block sits on the text rail, but its INK is
-     what a reader compares to the headline above it, and an inset of even a dozen units
-     puts the strip's first word off the rail every other line on this page sits on. The
-     marks are kept off the edge by the domain's own padding below, not by a margin, so
-     the type and the prose share one left edge exactly. The two units on the right are
-     insurance against a right-anchored string ending a hair past the viewBox. */
-  const m = {r: 2, l: 0}, w = W - m.l - m.r;
-  /* PV.chart is used for its title-safe clear (it keeps the first ELEMENT child, so an
-     indented <title> survives the redraw). Its height is provisional: the real one is
-     not known until the strings have been measured, so the viewBox is set again below. */
-  const {svg} = PV.chart("open", {W, H: 10});
-
-  const HEAD = {"font-size": 16, "font-weight": 900, fill: "#fff"};
-  const SUBA = {"font-size": 14, fill: O_KEY};
-  const NAME = {"font-size": 15, "font-weight": 900};
-  const READ = {"font-size": 14, "font-weight": 700, fill: O_KEY};
-  const TICK = {"font-size": 14, "font-weight": 700, fill: O_KEY};
-
-  /* WHETHER TWO STRINGS FIT IS A QUESTION ABOUT RENDERED LENGTHS, NOT ABOUT THE
-     VIEWPORT, so nothing below is switched on a hard-coded breakpoint. Every line here
-     is packed by measurement, and the row layout stacks or does not stack on the same
-     evidence. getComputedTextLength reports user units, which at scale 1 are the pixels
-     the reader gets. */
-  const measure = (s, a) => {
-    const n = txt(svg, s, Object.assign({x: 0, y: -90}, a));
-    const len = n.getComputedTextLength();
-    svg.removeChild(n);
-    return len;
-  };
-  const wrapText = (s, a, max) => {
-    const out = [];
-    let cur = "";
-    for (const word of s.split(" ")) {
-      const next = cur ? `${cur} ${word}` : word;
-      if (cur && measure(next, a) > max) { out.push(cur); cur = word; }
-      else cur = next;
-    }
-    if (cur) out.push(cur);
-    return out;
-  };
-
-  const READING = `In ${monF(gas.now.date)} gas cost ${vsB(gas.now.index)} against January 2019. Finished ` +
-                  `products, ${vsB(prodMfg.now.index)}.`;
-  /* The strip has to be readable cold, so it says what its two marks are and what its
-     one axis means in its own labels: a reader meets this before the standfirst has
-     explained a single thing, and an index is the most common place a page becomes
-     unreadable while every number in it is correct. */
-  const SUBTEXT = "The ring is each price at its peak, the dot its latest month. A long line is " +
-                  "a price that came a long way back.";
-  const DIRTEXT = "Further left is a lower price: at 100 it is back to what it cost in " +
-                  "January 2019.";
-  const headL = wrapText(READING, HEAD, w);
-  const subL = wrapText(SUBTEXT, SUBA, w);
-  const dirL = wrapText(DIRTEXT, SUBA, w);
-
-  /* A row sets its name and its reading on ONE baseline at opposite ends, which is the
-     house idiom, and stacks them when the measured pair cannot clear a 24-unit gutter.
-     One row deciding for all three: three rows at two different heights would read as
-     three different things rather than one comparison. */
-  const stack = OPEN.some(s => measure(SHORT[s.label], NAME) + 24 +
-                               measure(openRead(s), READ) > w);
-  /* PROXIMITY DECIDES WHICH LABEL A MARK BELONGS TO, and the first draft got the grouping
-     backwards on the wide rendering: 20 units from a row name down to its own marks, 26
-     from those marks on to the NEXT name, and only 24 from the last row's marks to the
-     axis rule. A reader reported the products row as a legend rather than as a row, which
-     is exactly what that spacing says. The arm is shortened so a mark sits nearer its own
-     name than the next one, and the axis is pushed further down so the bottom row's marks
-     stop reading as axis furniture. Stacked rows already carry their reading between the
-     name and the marks, so their arm is left alone. */
-  const rowH = stack ? 62 : 46, ARM = stack ? 48 : 27;
-  const top = 18 + (headL.length - 1) * 22 + subL.length * 19 + 14;
-  const AXIS = top + 2 * rowH + ARM + 42;
-  const H = AXIS + 40 + dirL.length * 18;
-
-  /* Domain from the data, with a little air at each end so no mark is drawn on an edge.
-     It is anchored at neither 0 nor 100: these are POSITIONS on a rebased scale, not
-     lengths, and 100 — the only anchor that means anything here — is drawn and labelled
-     rather than assumed. */
-  const vals = OPEN.flatMap(s => [s.peak.index, s.now.index]);
-  const LO = Math.min(...vals) - 9, HI = Math.max(...vals) + 11;
-  const X = v => m.l + (v - LO) / (HI - LO) * w;
-
-  headL.forEach((s, i) => txt(svg, s, Object.assign({x: m.l, y: 18 + i * 22}, HEAD)));
-  subL.forEach((s, i) => txt(svg, s,
-    Object.assign({x: m.l, y: 18 + (headL.length - 1) * 22 + 22 + i * 19}, SUBA)));
-
-  OPEN.forEach((s, i) => {
-    const y0 = top + i * rowH, c = O_HUE[s.stage], y = y0 + ARM;
-    txt(svg, SHORT[s.label], Object.assign({x: m.l, y: y0 + 12}, NAME, {fill: c}));
-    txt(svg, openRead(s), stack ? Object.assign({x: m.l, y: y0 + 31}, READ)
-      : Object.assign({x: m.l + w, y: y0 + 12, "text-anchor": "end"}, READ));
-    const px = X(s.peak.index), nx = X(s.now.index);
-    /* The connector is the finding: its length IS how far the price came back. A row
-       with no connector is a price that has not moved, which is the other half of the
-       headline, so the zero-length case is left empty and named instead of faked. */
-    if (Math.abs(nx - px) > 1)
-      el("line", {x1: px, y1: y, x2: nx, y2: y, stroke: c, "stroke-width": 2.4,
-        "stroke-linecap": "round"}, svg);
-    el("circle", {cx: px, cy: y, r: 6.5, fill: "none", stroke: c, "stroke-width": 2}, svg);
-    el("circle", {cx: nx, cy: y, r: 4, fill: c}, svg);
-    /* The one row whose ring and dot are the same mark, said in words next to it: a
-       reader cannot be asked to notice an absence. */
-    if (atPeak(s))
-      txt(svg, "still at its peak", Object.assign({x: nx + 13, y: y + 5},
-        {"font-size": 14, "font-weight": 700, fill: c}));
-  });
-
-  /* THE 100 REFERENCE IS DRAWN AS ONE SEGMENT PER ROW, not one full-height rule, and in
-     its own pass so it is never buried under a connector. Run edge to edge it would pass
-     straight through every row name: the names start at the left margin and 100 lands
-     about fifty units in, so here a data-positioned rule and a margin-positioned label
-     meet at EVERY width, not merely at some. The last segment carries on down to the
-     axis, where the tick it belongs to is labelled in the same ink. */
-  OPEN.forEach((_, i) => {
-    const y = top + i * rowH + ARM;
-    el("line", {x1: X(100), y1: y - 11, x2: X(100),
-      y2: i === OPEN.length - 1 ? AXIS : y + 11, stroke: O_REF, "stroke-width": 2}, svg);
-  });
-
-  el("line", {x1: m.l, y1: AXIS, x2: m.l + w, y2: AXIS,
-    stroke: "rgba(255,255,255,.32)", "stroke-width": 1}, svg);
-  /* Ticks come off the shared tick maker rather than a typed list, so a revision that
-     moves the domain moves them, and they skip anything near 100: parity has the lime
-     rule and its own label, and a grey tick beneath it would print the same number
-     twice in two inks. */
-  ticks(LO, HI, 5).filter(v => v > LO && v < HI && Math.abs(v - 100) > 20).forEach(v =>
-    txt(svg, f0(v), Object.assign({x: X(v), y: AXIS + 20, "text-anchor": "middle"}, TICK)));
-  txt(svg, "100", Object.assign({x: X(100), y: AXIS + 20, "text-anchor": "middle"},
-    TICK, {fill: O_REF}));
-  dirL.forEach((s, i) => txt(svg, s,
-    Object.assign({x: m.l, y: AXIS + 44 + i * 18}, SUBA)));
-
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-}
-
 /* ------------------------------------------------------------ 1. the ladder */
 function drawLadder() { MOBILE.matches ? drawLadderMobile() : drawLadderDesktop(); }
 
@@ -530,9 +262,9 @@ function drawLadderDesktop() {
     {x: xs(1) + 6, y: m.t - 16, "text-anchor": "end", class: "pv-lab",
      fill: "var(--hover)"});
   rows.forEach((s, i) => {
-    const g = el("g", dimStage(s.stage) ? {opacity: .18} : {}, svg);
+    const g = el("g", {}, svg);
     const y = m.t + i * 42 + 8, bh = 24, c = STAGE[s.stage].c;
-    el("rect", {x: m.l, y, width: xs(1) - m.l, height: bh, fill: "#EDE9E2", rx: 4}, g);
+    el("rect", {x: m.l, y, width: xs(1) - m.l, height: bh, fill: TRACK, rx: 4}, g);
     el("rect", {x: m.l, y, width: Math.max(3, xs(s.retraced) - m.l), height: bh,
       fill: c, rx: 4}, g);
     txt(g, SHORT[s.label], {x: m.l - 14, y: y + bh - 6, "text-anchor": "end",
@@ -542,8 +274,8 @@ function drawLadderDesktop() {
        used to read IN THE GAP, which names a thing three sections below it: a reader met
        the term here and could not decode it until the spread chart. It now names the pair
        the lede one paragraph up has just defined. */
-    txt(g, STAGE[s.stage].n.toUpperCase() +
-           (INGAP.has(s.label) ? " · THE MAKERS’ PAIR" : ""),
+    txt(g, STAGE[s.stage].n +
+           (INGAP.has(s.label) ? " · the makers’ pair" : ""),
       {x: m.l - 14, y: y + bh + 9, "text-anchor": "end", class: "pv-labq", fill: c});
     txt(g, `${pct(s.retraced)} of its rise given back`,
       {x: m.l + w + 12, y: y + bh - 12, class: "pv-lab"});
@@ -598,7 +330,7 @@ function drawLadderMobile() {
     let x = m.l;
     ["feedstock", "resin", "product"].forEach(k => {
       el("rect", {x, y: 12, width: 9, height: 9, rx: 2, fill: STAGE[k].c}, svg);
-      txt(svg, STAGE[k].n.toUpperCase(), {x: x + 13, y: 20, class: "pv-labq"});
+      txt(svg, STAGE[k].n, {x: x + 13, y: 20, class: "pv-labq"});
       /* 9.6 user units per uppercase Lato character at this size, measured off the
          render: 7.4 is the mixed-case figure and it ran the three words together. */
       x += 22 + STAGE[k].n.length * 9.6;
@@ -611,14 +343,14 @@ function drawLadderMobile() {
   txt(svg, "100% = back to the 2019 price", {x: xs(1), y: m.t - 10,
     "text-anchor": "end", class: "pv-labq", fill: "var(--hover)"});
   rows.forEach((s, i) => {
-    const g = el("g", dimStage(s.stage) ? {opacity: .18} : {}, svg);
+    const g = el("g", {}, svg);
     const y = m.t + i * rowH, c = STAGE[s.stage].c;
     txt(g, TINY[s.label] + (INGAP.has(s.label) ? " · the makers’ pair"
                             : s === elec ? " · the exception" : ""),
       {x: m.l, y: y + nameY, class: "pv-lab"});
     txt(g, `${pct(s.retraced)} of its rise given back · latest ` +
       `${vsB(s.now.index)} vs 2019`, {x: m.l, y: y + subY, class: "pv-labq"});
-    el("rect", {x: m.l, y: y + barY, width: xs(1) - m.l, height: bh, fill: "#EDE9E2",
+    el("rect", {x: m.l, y: y + barY, width: xs(1) - m.l, height: bh, fill: TRACK,
       rx: 3}, g);
     el("rect", {x: m.l, y: y + barY, width: Math.max(3, xs(s.retraced) - m.l),
       height: bh, fill: c, rx: 3}, g);
@@ -670,10 +402,6 @@ const CTXDASH = {[elec.label]: "6 3",
 const dashed = (a, st) => st.dash ? Object.assign(a, {"stroke-dasharray": st.dash}) : a;
 function lineStyle(s) {
   const ctx = {stroke: GRAY, lab: "var(--pv-muted)", dash: CTXDASH[s.label]};
-  if (SEL) return s.stage === SEL
-    ? {stroke: STAGE[s.stage].c, wd: STORYWD[s.stage] || 2.8, op: 1,
-       lab: STAGE[s.stage].c}
-    : Object.assign({wd: 1.1, op: .5}, ctx);
   return STORY.has(s.label)
     ? {stroke: STAGE[s.stage].c, wd: STORYWD[s.stage], op: .95, lab: STAGE[s.stage].c}
     : Object.assign({wd: 1.1, op: .75}, ctx);
@@ -865,12 +593,9 @@ function drawSpread() { MOBILE.matches ? drawSpreadMobile() : drawSpreadDesktop(
 
 function spreadStyles() {
   return {
-    main: SEL === "resin"
-      ? {wd: 2, op: .4} : {wd: SEL === "product" ? 3 : 2.6, op: 1},
-    area: SEL === "resin" ? .06 : .14,
-    cmp: SEL === "resin"
-      ? {stroke: CAT[1], wd: 2.6, op: 1, lab: CAT[1]}
-      : {stroke: GRAY, wd: 1.8, op: .9, lab: "var(--pv-muted)"}
+    main: {wd: 2.6, op: 1},
+    area: .14,
+    cmp: {stroke: GRAY, wd: 1.8, op: .9, lab: "var(--pv-muted)"}
   };
 }
 
@@ -1022,6 +747,40 @@ function drawSpreadMobile() {
     "latest gap");
 }
 
+/* ------------------------------------------------------------- 4. after inflation
+   The two makers' indexes in July 2026, in cash and after the annual-CPI approximation
+   above: one pair of bars per link. Direct labels, no value axis, so the chart prints
+   only figures the prose already prints. */
+const REAL = [[prodMfg, "Finished products, from their makers"], [resinMfg, "Resin, from its makers"]];
+const realRead = v => Math.abs(v) < 1 ? "roughly back to 100" : `about ${vsB(v + 100)}`;
+function drawReal() {
+  const mob = MOBILE.matches, W = mob ? 375 : 1100;
+  const {svg} = PV.chart("real", {W, H: 300});
+  const LAB = face(svg, "pv-lab"), Q = face(svg, "pv-labq");
+  const l = mob ? 124 : 200, r = mob ? 150 : 260, bh = mob ? 16 : 24, gap = 8;
+  const x = v => l + Math.max(v, 0) / 40 * (W - l - r);
+  const nameH = LAB.up + LAB.down + 8, groupH = nameH + 2 * bh + gap + 26;
+  REAL.forEach(([s, name], i) => {
+    const y0 = i * groupH, c = STAGE[s.stage].c;
+    txt(svg, name, {x: 0, y: y0 + LAB.up, class: "pv-lab"});
+    el("line", {x1: l, x2: l, y1: y0 + nameH - 4, y2: y0 + nameH + 2 * bh + gap + 4,
+      stroke: INK, "stroke-width": 1}, svg);
+    [["In cash", s.now.index - 100, .35, vsB(s.now.index)],
+     ["After inflation", realNow(s) - 100, 1, realRead(realNow(s) - 100)]].forEach(([lab, v, op, read], j) => {
+      const y = y0 + nameH + j * (bh + gap), mid = y + bh / 2 + (Q.up - Q.down) / 2;
+      txt(svg, lab, {x: 0, y: mid, class: "pv-labq"});
+      el("rect", {x: l, y, width: Math.max(x(v) - l, 3), height: bh, fill: c, "fill-opacity": op}, svg);
+      txt(svg, read, {x: Math.max(x(v), l + 3) + 8, y: mid, class: j ? "pv-lab" : "pv-labq"});
+    });
+  });
+  svg.setAttribute("viewBox", `0 0 ${W} ${Math.ceil(REAL.length * groupH - 18)}`);
+}
+document.getElementById("realsrc").innerHTML =
+  `<p class="src">FRED (BLS producer price indexes), July 2026 against January 2019; inflation from the BLS consumer price index (${D.deflator.index}).</p>` +
+  tableView("rl", "Index level in July 2026, in cash and after inflation (January 2019 = 100)",
+    ["Series", "In cash", "After inflation"],
+    REAL.map(([s, name]) => [name, s.now.index.toFixed(0), realNow(s).toFixed(0)]));
+
 /* --------------------------------------------------------------- the lines key
    The gray "context series" used to be one anonymous legend entry covering four lines,
    and on mobile those four lost their end labels entirely: crude oil, Ohio power and the
@@ -1068,10 +827,11 @@ document.getElementById("laddertable").innerHTML = tableView("ld",
    the READING and never the rule, and the rule then sat five screens below the chart it
    defines — the reader had already decided what the bars meant. Forty-four words. */
 document.getElementById("laddersrc").innerHTML =
-  `<p class="src">${D.meta.sources}, monthly, 2015 through mid-2026, measured against January 2019.</p>
-   <details class="pv-more"><summary>More</summary><p class="src">January 2019 (midwinter, so gas enters at a seasonal high): the ordering survives that, the exact
+  `<p class="src">${D.meta.sources}, monthly, 2015 through mid-2026, measured against January 2019.</p>`;
+document.getElementById("laddermath").innerHTML =
+  `January 2019 (midwinter, so gas enters at a seasonal high): the ordering survives that, the exact
    percentages do not. Share of the rise given back = (peak &minus; latest) &divide;
-   (peak &minus; 100).</p></details>`;
+   (peak &minus; 100).`;
 
 /* THE LEVEL TABLE CARRIES EVERY SERIES THE PAGE DRAWS, INCLUDING THE ONE IT DRAWS ONLY
    AS A SUBTRACTION. Chemicals and allied products (BLS WPU06) is the comparator behind
@@ -1095,11 +855,7 @@ document.getElementById("laddersrc").innerHTML =
       })]), {label: "Index level by series"});
 }
 document.getElementById("linessrc").innerHTML =
-  `<p class="src">${D.meta.sources}, monthly, 2015 through mid-2026.</p>
-   <details class="pv-more"><summary>More</summary><p class="src">These are national series: Henry
-   Hub is not what an Ohio plant pays once pipeline charges and long-term supply
-   contracts are settled, and a producer price index is what a whole industry charges at
-   the factory gate, not any member&rsquo;s realized price.</p></details>`;
+  `<p class="src">${D.meta.sources}, monthly, January 2015 to July 2026.</p>`;
 
 /* Every January, plus the three months the prose and the chart both name: the peak, the
    near-closure and now. A reader checking "+0.7 in May 2026" should not have to
@@ -1156,11 +912,7 @@ document.getElementById("spreadsrc").innerHTML =
   `<p class="src">The two makers&rsquo; indexes, 2015 through July 2026, both set to 100 at January 2019:
    products from their makers (BLS plastics and rubber products manufacturing) minus resin
    from its makers (BLS plastics material and resin manufacturing).</p>
-   <details class="pv-more"><summary>More</summary><p class="src">Both are nominal:
-   deflating them by one consumer price index scales the ${sp(last.v)} to
-   ${sp(last.v / defl(last.date))} points and changes neither its sign nor its shape.
-   Whether every downstream industry held price this way is a question this page cannot
-   answer.</p></details>`;
+`;
 
 /* The closer resolves the hero's question and hands the reader the next thing to watch:
    the gap the whole page is about came within a point of closing three months ago,
@@ -1180,7 +932,7 @@ document.getElementById("closersub").innerHTML =
    months to ${monF(sDip.date)} and the gap closed to +${sDip.v.toFixed(1)}; ${dipAfter}`;
 
 /* --------------------------------------------------------------------- assemble */
-function drawAll() { drawOpen(); drawLadder(); drawLines(); drawSpread(); }
+function drawAll() { drawLadder(); drawLines(); drawSpread(); drawReal(); }
 drawAll();
 /* MEASURE THE FACE THAT WILL PAINT (the peers/app.js helper, same reasons). Lato ships with
    font-display:swap, so the first draw measures in the fallback. The page draws at once,
@@ -1218,19 +970,6 @@ const onFonts = redraw => {
 onFonts(drawAll);
 MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
                         : MOBILE.addListener(drawAll);
-
-/* THE COLD-OPEN STRIP IS THE ONE CHART HERE THAT REDRAWS ON A PLAIN RESIZE, and that is
-   the price of sizing it in real pixels. Every chart below is authored in fixed viewBox
-   units and only re-lays out when the 760px breakpoint moves; the strip's box IS the
-   text rail, which is fluid between about 320px and 678px, so a resize that never
-   crosses the breakpoint still changes its geometry and its measured line breaks. Rate
-   limited to one redraw per frame. */
-let openPending = false;
-addEventListener("resize", () => {
-  if (openPending) return;
-  openPending = true;
-  requestAnimationFrame(() => { openPending = false; drawOpen(); });
-});
 
 /* This page is national throughout — no county footprint applies. */
 
