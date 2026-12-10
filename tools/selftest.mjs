@@ -1055,7 +1055,7 @@ const CASES = [
   {gate: "disclosure", page: "peers", args: ["peers"],
    expect: /its total 18,594 is in the job-count table and the page has no link to it/,
    defect: "a story whose total is in the hub's job-count table with no link to it",
-   inject: s => s.replace("A county total, not a sum of metros.`, {differs: true}]", "A county total, not a sum of metros.`]")},
+   inject: s => s.replace("` + PV.differsLink();", "`;")},
 
   /* 1 November 2026: the check holds the hub's table to every row of the file, not to a count. */
   {gate: "consistency", page: "index", file: "index/index.html",
@@ -1147,7 +1147,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static seconds region is stale/,
    defect: "a hand-edited second-story headline differs from the story",
-   inject: s => s.replace("<h3>No county holds this labor market alone.", "<h3>One county holds this labor market alone.")},
+   inject: s => s.replace("<h3>No county holds this labor market alone", "<h3>One county holds this labor market alone")},
 
   {gate: "consistency", page: "chain", file: "chain/app.js",
    command: "python3", args: ["_data/build/verify_consistency.py"],
