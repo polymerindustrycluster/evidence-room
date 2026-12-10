@@ -392,7 +392,7 @@ const CASES = [
    defect: "an undefined footer class on a page styled through :has(footer.foot)",
    inject: s => s.replace('<footer class="foot">', '<footer class="foot unseen-footer-class">')},
 
-  {gate: "centres", page: "funding-map", args: [".","funding-map"], expect: /panel-text-inset/,
+  {gate: "centres", page: "scorecard", args: [".","scorecard"], expect: /panel-text-inset/,
    defect: "opening chart labels drawn flush with the panel edge",
    inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
 
