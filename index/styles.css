@@ -1,82 +1,80 @@
-:root { --action: var(--teal); }
-body { background: var(--bg); color: var(--text); }
-main a, .hub-foot a { color: var(--teal); }
-.hub-lead .card {
-  display: grid;
-  color: var(--text);
-  text-decoration: none;
-  grid-template-columns: 5fr 7fr;
-  align-items: center;
-  gap: 40px;
-  padding: 36px 0;
+/* The hub, in the 9 December design (DESIGN.md). It takes the template's type and colour
+   without the story class pv-v2, which holds a page to the story layout. */
+body.hub {
+  --head: #141A1C; --body: #585955; --text: var(--body); --muted: var(--body);
+  --display: Fraunces, Georgia, serif; --action: var(--teal);
+  --fs-1: 40px; --fs-2: 28px; --fs-h3: 21px; --fs-3: 18px; --fs-4: 13px;
+  background: var(--bg); color: var(--text);
 }
-.hub-lead h1 { margin: 0; font-size: var(--fs-1); line-height: 1.1; }
-.hub-lead .card:hover h1, .picked .hub-lead .card.hit h1 { color: var(--teal); text-decoration: underline; }
-.hub-quote { margin: 12px 0; font-size: var(--fs-3); line-height: 1.45; }
-.hub-scope { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-4); line-height: 1.4; }
-.hub-scope .prototype { font-weight: 700; }
+@media (max-width: 640px) { body.hub { --fs-1: 34px; --fs-2: 21px; --fs-3: 17px; } }
+.hub :is(h1, h2, h3) { color: var(--head); }
+.hub main :is(h1, h2, h3) { font-family: var(--display); font-weight: 640; letter-spacing: -.02em; text-wrap: balance; }
+.hub main a { color: var(--teal); }
+
+/* the masthead: white, the colour mark, the name in sentence case */
+.hub .mast { background: #fff; color: var(--head); border-bottom: 1px solid var(--line); }
+.hub .mast .mast-home { color: var(--head); }
+.hub .mast strong { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.hub .pv-mark #path3 { fill: #964182 !important; }
+.hub .pv-mark :is(#path2, #path4, #path5) { fill: #50524F !important; }
+.hub .pv-mark #path6 { fill: #ABD920 !important; }
+.hub .pv-mark #path7 { fill: #E65235 !important; }
+.hub .pv-mark #path8 { fill: #F8A02F !important; }
+.hub .pv-mark #path9 { fill: #7AD3D5 !important; }
+.hub .pv-mark #path10 { fill: #388BA1 !important; }
+
+.hub .card { color: var(--text); text-decoration: none; }
+.hub .card:hover :is(h1, h3), .picked .card.hit :is(h1, h3) { color: var(--teal); text-decoration: underline; }
+.hub-kicker { margin: 0 0 10px; font-size: var(--fs-4); line-height: 1.4; }
+.hub-scope { margin: 4px 0 0; font-size: var(--fs-4); line-height: 1.4; }
+.hub-scope .prototype { font-weight: 700; color: var(--head); }
 .hub-picture { display: block; width: 100%; height: auto; }
+
+.hub-lead { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; padding: 48px 0; }
+.hub-lead h1 { margin: 0 0 20px; font-size: var(--fs-1); line-height: 1.05; }
+.hub-quote { margin: 0 0 14px; font-size: var(--fs-3); line-height: 1.5; }
+.hub-chart { margin: 0; }
+.hub-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hub-chart svg text { fill: var(--head); font-family: Lato, system-ui, sans-serif; }
+.hub-chart figcaption { margin-top: 8px; font-size: var(--fs-4); line-height: 1.4; }
+
+.hub-seconds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 2px solid var(--head); padding: 28px 0 8px; }
+.hub-seconds .card { display: block; }
+.hub-seconds .hub-picture { aspect-ratio: 3 / 2; border: 1px solid var(--line); margin-bottom: 14px; }
+.hub-seconds h3 { margin: 0 0 8px; font-size: var(--fs-h3); line-height: 1.15; }
+
+.listhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px;
+  margin-top: 64px; padding-bottom: 10px; border-bottom: 2px solid var(--head); }
+.listhead h2 { margin: 0; font-size: var(--fs-2); line-height: 1.12; }
 .picker { display: none; }
-.js .picker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  border-top: 2px solid var(--text);
-  padding: 8px 0;
-  font-size: var(--fs-4);
-}
+.js .picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: var(--fs-4); }
 .picker label { font-weight: 700; }
-.picker select {
-  min-height: 44px;
-  padding: 4px 10px;
-  font: inherit;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--muted);
-  border-radius: 3px;
-}
-.picker .verdict { margin: 0; color: var(--muted); }
-.hub-group {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: 16px 20px;
-  border-top: 1px solid var(--line);
-  padding: 22px 0;
-}
-.hub-group h2, .card h3 { margin: 0; font-size: var(--fs-3); line-height: 1.25; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.cards .card { display: block; color: var(--text); text-decoration: none; }
-.card h3 { margin-top: 8px; }
-.cards .card:hover h3, .picked .card.hit h3 { color: var(--teal); text-decoration: underline; }
-.record {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-3);
-}
-.hub-foot { border-top: 1px solid var(--line); padding: 16px 0 24px; }
-.hub-foot p, .hub-foot .pv-jobcounts, .hub-foot .pv-jobcounts thead th {
-  font-size: var(--fs-4);
-  color: var(--muted);
-}
-.hub-foot .pv-jobcounts th { color: var(--text); }
+.picker select { min-height: 44px; padding: 4px 10px; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--muted); border-radius: 3px; }
+.picker .verdict { margin: 0; }
+.picker .verdict:empty { display: none; }
+
+.hub-group { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.hub-group h2 { margin: 0; font-size: var(--fs-h3); line-height: 1.2; }
+.hub-group ul { margin: 0; padding: 0; list-style: none; }
+.hub-group li { padding-bottom: 16px; }
+.hub-group li:last-child { padding-bottom: 0; }
+.hub-group h3 { margin: 0 0 2px; font-family: Lato, system-ui, sans-serif; font-weight: 700; letter-spacing: 0;
+  font-size: var(--fs-3); line-height: 1.3; }
+
+.record { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 28px 0 8px; font-size: var(--fs-3); font-weight: 700; }
+.hub-foot { margin-top: 40px; border-top: 1px solid var(--line); padding: 16px 0 24px; }
+.hub-foot p, .hub-foot .pv-jobcounts, .hub-foot .pv-jobcounts thead th { font-size: var(--fs-4); color: var(--body); }
+.hub-foot .pv-jobcounts th { color: var(--head); }
 .hub-foot .pv-jobcounts thead th { text-transform: none; letter-spacing: 0; }
 .hub-foot .pv-jobcounts-scroll:focus-visible { outline: 2px solid var(--teal); }
+.hub-foot a { color: var(--teal); }
+
 @media (max-width: 760px) {
-  .hub-lead .card { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }
-  .hub-lead .hub-picture { max-width: 420px; margin-inline: auto; }
-  .hub-group { grid-template-columns: 1fr; padding: 14px 0; gap: 8px; }
-  .hub-group h2 { font-size: var(--fs-2); }
-  .cards { grid-template-columns: 1fr; gap: 12px; }
-  .cards .card {
-    display: grid;
-    grid-template-columns: 106px minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 14px;
-  }
-  .cards .card .hub-picture { grid-row: 1 / span 2; align-self: start; }
-  .card h3 { margin: 0; }
+  .hub-lead { grid-template-columns: 1fr; gap: 22px; padding: 20px 0 24px; }
+  .hub-seconds { grid-template-columns: 1fr; gap: 22px; padding-top: 20px; }
+  .hub-seconds .hub-picture { aspect-ratio: 3 / 1; margin-bottom: 10px; }
+  .listhead { margin-top: 32px; }
+  .hub-group li { padding-bottom: 12px; }
+  .hub-group { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
 }

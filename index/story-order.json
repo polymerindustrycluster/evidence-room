@@ -5,32 +5,34 @@
     "wages": "pic12",
     "federal-money": "pic12"
   },
-  "National position": {
+  "How big is the industry here?": {
     "cluster-health": "pic12",
     "location-quotient": "pic12",
     "forty-billion": "ohio",
     "value-per-worker": "ohio",
     "patents": "ohio"
   },
-  "Workforce": {
+  "Who works in it, and what does it pay?": {
     "churn": "pic12",
-    "occupations": "metros4"
+    "occupations": "metros4",
+    "realwage": "price-metros3",
+    "programs": "national",
+    "atlas": "national"
   },
-  "Money": {
+  "Where does public money go?": {
     "defense-awards": "ohio",
     "funding-map": "register"
   },
-  "Operating conditions": {
-    "realwage": "price-metros3",
-    "freight": "Cleveland–Akron–Canton freight zone",
-    "chain": "pic12plus2",
-    "programs": "national",
-    "reach": "national",
-    "collaboration": "Akron metro",
-    "atlas": "national",
-    "cost-scissors": "national"
+  "What does it cost to make and ship here?": {
+    "cost-scissors": "national",
+    "freight": "Cleveland–Akron–Canton freight zone"
   },
-  "Method and governance": {
+  "Who makes what, and who does the research?": {
+    "chain": "pic12plus2",
+    "reach": "national",
+    "collaboration": "Akron metro"
+  },
+  "How do we know?": {
     "revisions": "national",
     "sources": "method",
     "timeline": "register"

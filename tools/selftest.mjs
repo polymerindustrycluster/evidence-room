@@ -1116,9 +1116,24 @@ const CASES = [
    inject: s => s.replace(/<a class="card"[^>]*data-slug="laborshed"[\s\S]*?<\/a>/, card =>
      `<script>document.currentScript.insertAdjacentHTML("beforebegin", ${JSON.stringify(card)});</script>`)},
 
-  {gate: "coldopen", page: "index", args: ["index"], expect: /FAIL  lead picture @\d+px on phone/,
-   defect: "the hub lead picture starts below the first phone screen",
+  {gate: "coldopen", page: "index", args: ["index"], expect: /FAIL  lead chart @\d+px on phone/,
+   defect: "the hub lead chart starts below the first phone screen",
    inject: s => s.replace("</head>", "<style>@media (max-width: 390px){.hub-lead{margin-top:900px}}</style></head>")},
+
+  {gate: "coldopen", page: "index", args: ["index"], expect: /FAIL  lead chart missing on desktop/,
+   defect: "the hub lead chart with no description, which a reader without sight meets as a blank",
+   inject: s => s.replace(/<title id="hub-chart-title">.*?<\/title>/, "")},
+
+  {gate: "breaksif", page: "index", file: "dist/index.html", args: [],
+   expect: /the hub has \d+ story cards; story-order\.json lists \d+\. Missing: cost-scissors/,
+   defect: "a hub that lists one story fewer than story-order.json, so that story is never checked",
+   inject: s => s.replace(/<li><a class="card"[^>]*data-slug="cost-scissors"[\s\S]*?<\/li>/, "")},
+
+  {gate: "consistency", page: "index", file: "federal-money/data/techhub.json",
+   command: "python3", args: ["_data/build/render_static.py", "--check"],
+   expect: /federal-money: picture inputs changed; run _data\/build\/draw_hub_pictures\.py/,
+   defect: "a hub picture left as drawn after the data behind it changed",
+   inject: s => s.replace(/"award_2025_dollars": \d+/, m => m + "0")},
 
   {gate: "coldopen", page: "key-figures", args: ["key-figures"], expect: /FAIL  first data row @\d+px on desktop/,
    defect: "the Key figures page starts its evidence below the first screen",
@@ -1127,7 +1142,13 @@ const CASES = [
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static cards region is stale/,
-   defect: "a hand-edited card headline differs from the story",
+   defect: "a hand-edited list headline differs from the story",
+   inject: s => s.replace("<h3>Paint accounts for at least", "<h3>Paint accounts for exactly")},
+
+  {gate: "consistency", page: "index", file: "index/index.html",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[static\] index\s+the static seconds region is stale/,
+   defect: "a hand-edited second-story headline differs from the story",
    inject: s => s.replace("<h3>No county holds this labor market alone.", "<h3>One county holds this labor market alone.")},
 
   {gate: "consistency", page: "chain", file: "chain/app.js",

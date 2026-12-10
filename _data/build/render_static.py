@@ -53,6 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import draw_hub_pictures
 import masthead
 import stamp_cite
 
@@ -268,17 +269,13 @@ def story_html(slug: str, geo: str, capture: dict) -> tuple[str, str, str]:
     scope = (claim or {}).get("scope")
     if not scope or not all(scope.get(field) for field in SCOPE_FIELDS):
         raise ValueError(f"{slug}: the key figure's claim {claim_id!r} has no complete scope")
-    # A description written for the story can point at its table or benchmark "below"; the hub has neither.
-    alt = html.escape(re.sub(r"\s*[^.]*\b(?:table|benchmark) below\b[^.]*\.", "", capture["alt"]).strip())
-    if not alt:
+    if not capture["alt"]:
         raise ValueError(f"{slug}: the first chart has no description")
     status = status_of(slug)
     if status not in ("PUBLISHED", "PROTOTYPE"):
         raise ValueError(f"{slug}: listed story declares {status!r}")
     prototype = ' · <span class="prototype">Prototype</span>' if status == "PROTOTYPE" else ""
     where_when = html.escape(f'{scope["place"]} · {scope["period"]}')
-    pic = (f'<img class="hub-picture" src="img/{slug}.jpg" width="600" height="400" '
-           f'alt="{alt}"')
     href = f"../{slug}/"
     link = f'<a class="card" href="{href}" data-slug="{slug}" data-geo="{html.escape(geo)}">'
     location = f'<p class="hub-scope">{where_when}{prototype}</p>'
@@ -290,33 +287,76 @@ def story_html(slug: str, geo: str, capture: dict) -> tuple[str, str, str]:
            f'  <td role="cell">{title}</td><td class="basis" role="cell">{basis}{draft}</td>\n</tr>')
     if slug == "peers":
         quote = html.escape(spec["quote"]["text"])
-        lead = (f'<section class="hub-lead">\n{link}\n  <div>\n'
-                f'    <h1>{title}</h1>\n'
-                f'    <p class="hub-quote">{quote}</p>\n'
-                f'    {location}\n  </div>\n'
-                f'  {pic} fetchpriority="high">\n</a>\n</section>')
+        lead = (f'<section class="hub-lead">\n<div>\n{link}\n'
+                f'  <p class="hub-kicker">{question}</p>\n'
+                f'  <h1>{title}</h1>\n'
+                f'  <p class="hub-quote">{quote}</p>\n'
+                f'  {location}\n</a>\n</div>\n{lead_chart_html()}\n</section>')
         return "", row, lead
-    card = f'{link}\n  {pic} loading="lazy">\n  <h3>{title}</h3>\n  {location}\n</a>'
-    return card, row, ""
+    if slug in draw_hub_pictures.DRAW:
+        second = (f'{link}\n  <img class="hub-picture" src="img/{slug}.svg" width="600" height="400" alt="" '
+                  f'loading="lazy">\n  <p class="hub-kicker">{question}</p>\n  <h3>{title}</h3>\n  {location}\n</a>')
+        return second, row, ""
+    return f'<li>{link}\n  <h3>{title}</h3>\n  {location}\n</a></li>', row, ""
 
 
-def story_regions(groups: dict, captures: dict) -> tuple[str, str, str]:
-    cards, rows, lead = [], [], ""
+def lead_chart_html() -> str:
+    """The lead chart: jobs in the ten largest states, drawn as static SVG so it reads with scripting off.
+    The viewBox is the width of a phone column, so no label paints under 12 pixels there."""
+    data = _load("index", "data", "states.json")
+    states, meta = data["states"], data["meta"]
+    top = _load("peers", "data", "peers.json")["states"]["326"]["top"][:10]
+    if [(s["name"], s["emp"]) for s in states] != [(t["name"].split(" -- ")[0], t["emp"]) for t in top]:
+        raise ValueError("index/data/states.json differs from the ten largest rows of peers/data/peers.json")
+    width, row, left, right = 440, 36, 150, 80
+    biggest = states[0]["emp"]
+    x = lambda value: left + value / biggest * (width - left - right)
+    marks = []
+    for i, state in enumerate(states):
+        y, lead = i * row, i == 0
+        name, jobs = html.escape(state["name"]), f'{state["emp"]:,}'
+        weight = ' font-weight="900"' if lead else ""
+        marks.append(f'<rect x="{left}" y="{y + 3}" width="{x(state["emp"]) - left:.1f}" height="{row - 8}" '
+                     f'fill="{"#0C6473" if lead else "#B5D3D9"}"/>'
+                     f'<text x="{left - 10}" y="{y + row / 2 + 5}" text-anchor="end" font-size="17"{weight}>{name}</text>')
+        if i < 2:
+            marks.append(f'<text x="{x(state["emp"]) + 8:.1f}" y="{y + row / 2 + 6}" font-size="17" '
+                         f'font-weight="{900 if lead else 700}">{jobs}</text>')
+    gap = states[0]["emp"] - states[1]["emp"]
+    desc = (f'Bar chart of the ten states with the most plastics and rubber manufacturing jobs in {meta["year"]}. '
+            f'{states[0]["name"]} leads with {states[0]["emp"]:,}, {gap:,} ahead of {states[1]["name"]} '
+            f'with {states[1]["emp"]:,}.')
+    caption = (f'Plastics and rubber manufacturing jobs in the ten largest states, {meta["year"]} annual average '
+               f'({meta["source"].split(",")[0].replace(" open data", "")}).')
+    return (f'<figure class="hub-chart"><svg viewBox="0 0 {width} {len(states) * row}" role="img" '
+            f'aria-labelledby="hub-chart-title"><title id="hub-chart-title">{html.escape(desc)}</title>'
+            f'{"".join(marks)}</svg>\n<figcaption>{html.escape(caption)}</figcaption></figure>')
+
+
+def story_regions(groups: dict, captures: dict) -> tuple[str, str, str, str]:
+    """(list, rows, lead, seconds): the story list under its question headings, the Key figures rows,
+    the lead, and the three second stories."""
+    cards, rows, lead, seconds = [], [], "", []
     if set(captures) != {slug for stories in groups.values() for slug in stories}:
         raise ValueError("thumbnail manifest must contain every listed story exactly once")
+    if set(draw_hub_pictures.DRAW) | {"peers"} != set(next(iter(groups.values()))):
+        raise ValueError("the first story group must be the lead and the three second stories")
     for group, stories in groups.items():
         name = html.escape(group)
-        cards.append(f'<section class="hub-group"><h2>{name}</h2><div class="cards">')
+        listed = []
         rows.append(f'<tbody role="rowgroup"><tr class="numbers-group" role="row">'
                     f'<td colspan="4" role="rowheader"><h2>{name}</h2></td></tr>')
         for slug, geo in stories.items():
             card, row, opening = story_html(slug, geo, captures[slug])
             if opening:
                 lead = opening
+            elif slug in draw_hub_pictures.DRAW:
+                seconds.append(card)
             else:
-                cards.append(card)
+                listed.append(card)
             rows.append(row)
-        cards.append("</div></section>")
+        if listed:
+            cards.append(f'<section class="hub-group"><h2>{name}</h2><ul>\n' + "\n".join(listed) + "\n</ul></section>")
         rows.append("</tbody>")
     if not lead:
         raise ValueError("peers: missing the hub lead")
@@ -324,24 +364,23 @@ def story_regions(groups: dict, captures: dict) -> tuple[str, str, str]:
                        for name in ("Question", "Figure", "Finding", "Basis"))
     table = ['<table class="numbers-table" role="table" aria-label="Key figures by story">',
              f'<thead role="rowgroup"><tr role="row">{headings}</tr></thead>', *rows, "</table>"]
-    return "\n".join(cards), "\n".join(table), lead
+    start = html.escape(next(iter(groups)))
+    return ("\n".join(cards), "\n".join(table), lead,
+            f'<section class="hub-seconds" aria-label="{start}">\n' + "\n".join(seconds) + "\n</section>")
 
 
 def check_thumbnails(groups: dict, captures: dict) -> list[tuple[str, str]]:
+    """Each story's marked key figure must be current (Key figures reads it from the capture), and the
+    three drawn hub pictures must be current. The hub shows no other story picture."""
     problems = []
     for slug in (slug for stories in groups.values() for slug in stories):
-        capture = captures[slug]
-        picture = Path(WEB, "index", "img", f"{slug}.jpg")
-        if capture["inputs"] != thumb_inputs(slug):
+        if captures[slug]["inputs"] != thumb_inputs(slug):
             problems.append((slug, f"chart or key figure inputs changed; run node tools/shots.mjs --thumbs {slug}"))
-        elif not picture.is_file() or picture.stat().st_size >= 60_000 \
-                or hashlib.sha256(picture.read_bytes()).hexdigest() != capture["image"]:
-            problems.append((slug, f"{picture.name} is missing, oversized or changed; recapture it"))
         if not STATIC_KEY.search(Path(WEB, slug, "index.html").read_text(encoding="utf-8")):
             app = Path(WEB, slug, "app.js").read_text(encoding="utf-8")
             if not re.search(r"""\[\s*['"]key['"]\s*,""", app):
                 problems.append((slug, "no marked key figure in the story"))
-    return problems
+    return problems + draw_hub_pictures.problems()
 
 
 def defense_regions(data: dict) -> dict[str, str]:
@@ -377,9 +416,9 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     glossary = _load("_data", "glossary.json")
     corr = _load("_data", "corrections_by_page.json")
     root = stamp_cite.base()
-    cards, rows, lead = story_regions(groups, captures)
+    cards, rows, lead, seconds = story_regions(groups, captures)
     out = {"index": {"jobcounts": jobcounts_html(_load("_data", "jobcounts.json")),
-                     "cards": cards, "lead": lead},
+                     "cards": cards, "lead": lead, "seconds": seconds},
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
@@ -424,13 +463,13 @@ def problems(write: bool = False, write_stories: bool = False) -> list[tuple[str
                 continue
             if m.group(4).strip() == markup:
                 continue
-            if write and (name not in ("lead", "cards", "key-figures") or write_stories):
+            if write and (name not in ("lead", "seconds", "cards", "key-figures") or write_stories):
                 ind = m.group(1)
                 new = new.replace(m.group(0), f"{ind}{m.group(2)}\n{markup}\n{ind}<!-- /pv:static -->", 1)
             else:
                 out.append((page, f"the static {name} region is "
                             f"{'empty' if not m.group(4).strip() else 'stale'}; run _data/build/render_static.py"
-                            + (" --stories" if name in ("lead", "cards", "key-figures") else "")))
+                            + (" --stories" if name in ("lead", "seconds", "cards", "key-figures") else "")))
         for name in found:
             if name not in regions:
                 out.append((page, f"a pv:static {name} region the page's data does not declare"))
@@ -457,5 +496,5 @@ if __name__ == "__main__":
         print(f"{page}: {msg}")
     if not probs:
         n = sum(len(stories) for stories in story_groups().values())
-        print(f"{n} listed stories, 1 lead + {n - 1} hub cards, {n} key-figure rows and {n} current chart pictures")
+        print(f"{n} listed stories: 1 lead, 3 second stories, {n - 4} list rows, {n} key-figure rows and 3 current hub pictures")
     sys.exit(1 if probs else 0)
