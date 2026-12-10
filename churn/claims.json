@@ -50,14 +50,14 @@
       "id": "churn-totals",
       "text": "111,529 hire events and 111,361 separation events across the period.",
       "source": "Census QWI, not seasonally adjusted, NAICS 326, PIC-12 counties summed; 2012 Q1–2025 Q3",
-      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012 Q1–2025 Q3", "source": "Census QWI", "unchipped": "The opening uses the net-flow tile for the scope shared by these counts."},
+      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012 Q1–2025 Q3", "source": "Census QWI", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."},
       "assert": "sum(q['hires'] for q in D['ch']['quarters']) == 111529 and sum(q['seps'] for q in D['ch']['quarters']) == 111361",
       "actual": "(sum(q['hires'] for q in D['ch']['quarters']), sum(q['seps'] for q in D['ch']['quarters']))",
       "falsified_if": "QWI re-benchmarks, which it does periodically and substantially — the most volatile series published here. UNITS: these are events, not people; one worker hired three times is three hires. Summing counties also counts a Summit-to-Stark move as one separation AND one hire, so the regional figure is inflated relative to any single-county comparison by an amount QWI cannot measure. Never write 'people'. FOOTPRINT: these are the 12 PIC-12 counties only. An earlier version published 139,180/137,727 because the derivation summed every row in qwi.json, which deliberately holds BOTH footprints — so the total was a 14-county mixture labeled PIC-12. The H1 now prints the exact 111,529 rather than a rounded 111,500, because the hero stat card beside it prints the exact figure and two numbers for one quantity read as an error.",
       "counts": [
         {"figure": "111,529 hires, 111,361 separations", "noun": "168"},
-        {"figure": "111,529 hires across 55 quarters", "noun": "111,361 separations"},
-        {"figure": "111,361 separations over the same period", "noun": "111,529 hires"}
+        {"figure": "recorded 111,529 hires", "noun": "111,361 separations"},
+        {"figure": "111,361 separations", "noun": "111,529 hires"}
       ]
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "id": "churn-span-and-source",
-      "text": "The byline's data line reads 'U.S. Census QWI, 2012Q1 to 2025Q3'.",
+      "text": "The source line under the opening chart reads 'U.S. Census Quarterly Workforce Indicators (QWI), 2012Q1 to 2025Q3' (moved from the byline, 9 December 2026).",
       "source": "churn.json meta: source name and published span",
       "assert": "D['ch']['meta']['span'] == ['2012Q1', '2025Q3'] and D['ch']['meta']['source'].startswith('U.S. Census Quarterly Workforce Indicators') and D['ch']['quarters'][0]['year'] == 2012 and D['ch']['quarters'][0]['q'] == 1 and D['ch']['quarters'][-1]['year'] == 2025 and D['ch']['quarters'][-1]['q'] == 3",
       "actual": "(D['ch']['meta']['span'], D['ch']['meta']['source'])",
@@ -108,9 +108,9 @@
       "guards": "Starts barely exceeded ends.",
       "counts": [
         {"figure": "111,361 separations, +168", "noun": "hires"},
-        {"figure": "+168 net flow", "noun": "starts minus ends"}
+        {"figure": "ends by 168", "noun": "Starts outnumbered"}
       ],
-      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012–2025", "source": "Census QWI"}
+      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012–2025", "source": "Census QWI", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "churn-stock-and-flow",
@@ -146,7 +146,7 @@
       "falsified_if": "The aligned net leaves +376, or it turns negative, at which point the flow chart's source line stops being able to say the mismatch survives period alignment. THIS EXISTS BECAUSE THE OBVIOUS OBJECTION IS AN OFF-BY-ONE: the +168 headline sums flows across all 55 quarters while the 719-job fall compares two stock readings 54 quarters apart, and a sceptical reader will suspect the whole gap is that extra quarter. It is not. Dropping 2025Q3's flows moves the ledger from +168 to +376, further from the stock, not nearer.",
       "counts": [
         {"figure": "fell by 719, to 17,725", "noun": "the headcount"},
-        {"figure": "fell 719", "noun": "the headcount"}
+        {"figure": "fell by 719", "noun": "headcount"}
       ]
     },
     {
@@ -173,8 +173,8 @@
       "actual": "(len(D['ch']['quarters']), len(D['ch']['quarters']) / 4, min(q['counties'] for q in D['ch']['quarters']))",
       "falsified_if": "QWI publishes 2025Q4 and the pipeline is not re-run. THE SPAN IS COUNTED IN QUARTERS EVERYWHERE ON THE PAGE, because it was counted in years and the years were wrong: the hero card read 'net flow, 14 years' and two ledes read 'across all fourteen years' for a series that runs 13.75 years. 2012 to 2025 is fourteen CALENDAR years touched, which is why the churn-average-rate card still says '2012 to 2025', but it is not fourteen years of data and no card, lede or app.js string may say so again. If a quarter is added or dropped, this assert fails before the prose can drift.",
       "counts": [
-        {"figure": "across 55 quarters", "noun": "111,529 hires"},
-        {"figure": "55 quarters starts minus ends", "noun": "net flow"}
+        {"figure": "over 55 published quarters", "noun": "turnover"},
+        {"figure": "Starts outnumbered ends by 168", "noun": "headcount fell"}
       ]
     },
     {
