@@ -31,7 +31,7 @@
       "actual": "D['peers']['states']['326']['rank_emp']",
       "falsified_if": "A 2024 revision moves another state above Ohio, or BLS restates NAICS 326.",
       "breaks_if": "A 2024 revision moves another state above Ohio, or BLS redefines plastics and rubber.",
-      "guards": "Ohio led the country in plastics and rubber jobs in 2024.",
+      "guards": "Ohio had the most plastics and rubber jobs",
       "scope": {"industry": "NAICS 326", "place": "Ohio", "period": "2024 annual avg", "source": "BLS QCEW"},
       "official_check": "Rank computed directly from BLS annual_avg_emplvl; no derived quantity."
     },

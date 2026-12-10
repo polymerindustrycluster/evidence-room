@@ -11,7 +11,10 @@
    760px: no sideways-scroll hint, subject and reference line in the first paint. */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, face, lead, SEQ, CAT, GRAY, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, face, lead, CAT, INK} = PV;
+/* Greys and the teal ramp come from the colour tokens in _shared/pic-viz.css, not from PV.GRAY and PV.SEQ. */
+const GRAY = "#BDB7AC";
+const SEQ = [null, null, null, "#008BA8", "#188295", "#0C6473"];
 const D = await PV.data("peers.json");
 /* MEASURE THE FACE THAT WILL PAINT. Lato ships with font-display:swap, so until it has
    loaded every label is laid out, and measured, in the fallback. gutter() below ran in
@@ -177,17 +180,10 @@ const picShare = picEmp / S.subject_emp;
    in second place it lengthened the first row and pushed the first chart 21px down. */
 PV.figures([
   ["key", "#" + S.rank_emp, "Ohio, nationally",
-   `${N(S.subject_emp)} jobs, and every state figure published`, {scope: "oh-rank-1"}],
-  ["", `#${cleRank} · #${M.rank_emp}`, "cleveland · akron",
-   `Cleveland ${ord(cleRank)} on ${N(cle.emp)} jobs, Akron ${ord(M.rank_emp)} on
-    ${N(akron.emp)}, of the ${M.of_disclosed} metros that disclose`],
-  ["", N(picEmp), "the twelve counties",
-   `the PIC-12 footprint, ${pctf(picShare, 1)} of Ohio&rsquo;s ${N(S.subject_emp)}.
-    A county total, not a sum of metros.`, {differs: true}],
-  ["", akron.lq.toFixed(2) + "×", "Akron concentration",
-   `plastics fills nearly five times as much of Akron&rsquo;s job base as of the
-    country&rsquo;s: the region&rsquo;s selling point and its exposure at once`]
+   `${N(S.subject_emp)} jobs, and every state figure published`, {scope: "oh-rank-1"}]
 ]);
+document.getElementById("picnote").innerHTML =
+  `<p class="body">The twelve PIC counties held ${N(picEmp)} of those jobs, ${pctf(picShare, 1)} of Ohio&rsquo;s ${N(S.subject_emp)}. A county total, not a sum of metros.</p>` + PV.differsLink();
 
 /* ------------------------------------------------------------- 1. states */
 function drawStates() { MOBILE.matches ? statesMobile() : statesDesktop(); }
@@ -210,7 +206,7 @@ function statesDesktop() {
     const isOh = r.area === S.subject;
     // emphasis, not categorical: one bar is the subject, the rest are context
     el("rect", {x: m.l, y, width: Math.max(3, xs(r.emp) - m.l), height: bh,
-      fill: isOh ? SEQ[5] : SEQ[2], rx: 4}, svg);
+      fill: INK, "fill-opacity": isOh ? 1 : .4, rx: 4}, svg);
     txt(svg, shortName(r.name), {x: m.l - GUT, y: y + bh - 4, "text-anchor": "end",
       class: isOh ? "pv-lab" : "pv-labq"});
     /* Two text nodes, not one string. The bars encode jobs and nothing else, and a reader
@@ -260,7 +256,7 @@ function statesMobile() {
     if (r.lq) txt(svg, `${r.lq.toFixed(2)}×`, {x: m.l + w, y: y + 13, "text-anchor": "end",
       class: "pv-labq", fill: "var(--pv-axis)"});
     el("rect", {x: m.l, y: y + 19, width: Math.max(3, xs(r.emp) - m.l), height: 11,
-      fill: isOh ? SEQ[5] : SEQ[2], rx: 3}, svg);
+      fill: INK, "fill-opacity": isOh ? 1 : .4, rx: 3}, svg);
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
       `<b>${r.name}</b><br><span class="v">${N(r.emp)}</span> jobs<br>
        <span class="v">${r.lq ? r.lq.toFixed(2) : "—"}</span>× the national share`,
@@ -294,7 +290,7 @@ function voidWash(svg, m, w, h) {
   const defs = el("defs", {}, svg);
   const pat = el("pattern", {id: "voidhatch", width: 7, height: 7,
     patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, defs);
-  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#E3DED5", "stroke-width": 2}, pat);
+  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#E4E0D8", "stroke-width": 2}, pat);
   el("rect", {x: m.l, y: m.t, width: w, height: h, fill: "url(#voidhatch)"}, svg);
 }
 
@@ -321,8 +317,8 @@ function quadLines(svg, m, w, h, xs, ys) {
    seat for them that does not land on the corner caption, so the phone layout names both
    thresholds inside that caption instead of printing them twice. */
 function quadLabels(svg, m, h, xs, ys) {
-  plated(svg, `${N(JOBCUT)} jobs`, xs(JOBCUT) + 7, m.t + h - 8, {fill: "#00707F"});
-  plated(svg, `${LQCUT.toFixed(1)}×`, m.l + 5, ys(LQCUT) - 7, {fill: "#00707F"});
+  plated(svg, `${N(JOBCUT)} jobs`, xs(JOBCUT) + 7, m.t + h - 8, {fill: INK});
+  plated(svg, `${LQCUT.toFixed(1)}×`, m.l + 5, ys(LQCUT) - 7, {fill: INK});
 }
 
 function dotFill(p) {
@@ -386,7 +382,7 @@ function scatterDesktop() {
   quadLabels(svg, m, h, xs, ys);
   // the corner's claim, written in the corner
   platedBlock(svg, [
-    {s: "Large and concentrated", cls: "pv-lab", fill: "#00707F"},
+    {s: "Large and concentrated", cls: "pv-lab", fill: INK},
     {s: `${quad.length} of the ${M.of_disclosed} disclosed metros are past both dashed lines`}
   ], m.l + w - 6, m.t + 24, {rule: "#008BA8"});
   // the void, written on the plane it covers
@@ -394,7 +390,7 @@ function scatterDesktop() {
     {s: `${M.suppressed} metros are withheld from this whole chart.`, cls: "pv-lab"},
     {s: `${M.could_displace.slice(0, 4).map(x => shortName(x.name)).join(", ")} are somewhere on`},
     {s: "this plane, at jobs BLS will not publish."}
-  ], m.l + w - 6, m.t + 116, {rule: "#C9C3B8"});
+  ], m.l + w - 6, m.t + 116, {rule: "#BDB7AC"});
   drawFound(svg, xs, ys, 13);
 }
 
@@ -447,11 +443,11 @@ function scatterMobile() {
   /* Two short lines rather than one long one: at 375px a one-line caption's plate ran
      back past the corner's own boundary and read as a label for the whole plot. */
   platedBlock(svg, [{s: `${quad.length} of ${M.of_disclosed} metros`, cls: "pv-lab",
-    fill: "#00707F"}, {s: `past ${N(JOBCUT)} jobs and 2.0×`}], m.l + w - 2, m.t + 16,
+    fill: INK}, {s: `past ${N(JOBCUT)} jobs and 2.0×`}], m.l + w - 2, m.t + 16,
     {fs: 7.6, lh: 17, rule: "#008BA8"});
   platedBlock(svg, [{s: `${M.suppressed} withheld metros`, cls: "pv-lab"},
     {s: "could be anywhere here"}], m.l + w - 2, m.t + h - 34,
-    {fs: 7.6, lh: 17, rule: "#C9C3B8"});
+    {fs: 7.6, lh: 17, rule: "#BDB7AC"});
   /* At 375px the two axis titles are the only place direction can live, so they say the
      reading rather than the formula. */
   /* PLACED OFF THE TICK ROW, NOT OFF THE CANVAS FLOOR. These were pinned at H-24 and
@@ -560,8 +556,8 @@ function hatchDefs(svg) {
   const defs = el("defs", {}, svg);
   const pat = el("pattern", {id: "supp", width: 8, height: 8,
     patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, defs);
-  el("rect", {width: 8, height: 8, fill: "#F2EFE9"}, pat);
-  el("line", {x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#C9C3B8", "stroke-width": 3}, pat);
+  el("rect", {width: 8, height: 8, fill: "#FAF9F7"}, pat);
+  el("line", {x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#BDB7AC", "stroke-width": 3}, pat);
 }
 
 function visDesktop() {
@@ -807,7 +803,7 @@ document.getElementById("statefigsub").textContent =
   `Bar length shows jobs. The grey figure compares the industry’s share of jobs with its national share. Only ${S.rank_lq - 1} states exceed Ohio’s ${S.subject_lq.toFixed(2)}×, all with fewer jobs.`;
 document.getElementById("statesrc").innerHTML =
   `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>
-   <details class="pv-more"><summary>More</summary><p class="src">All ${S.of_disclosed} state
+   <details class="pv-more"><summary>What the state ranking covers</summary><p class="src">All ${S.of_disclosed} state
    geographies are disclosed and none are suppressed, so this is the only complete ranking
    on the page. The chart draws the top 20; the table below lists the top ${S.top.length}.</p></details>`;
 document.getElementById("statestable").innerHTML = withNote(tableView("s",
@@ -858,10 +854,11 @@ document.getElementById("metrofigsub").textContent =
   PV.tableTools("#scattertable", {placeholder: "a metro name, such as Youngstown"});
 }
 document.getElementById("scatsrc").innerHTML =
-  `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>
-   <details class="pv-more"><summary>More</summary><p class="src">${M.of_disclosed} of
+  `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>`;
+document.getElementById("scatwithheld").innerHTML =
+  `${M.of_disclosed} of
    ${M.of_disclosed + M.suppressed} metro areas are disclosed; the other ${M.suppressed}
-   are withheld and appear nowhere on this chart, which is what the hatching says.</p></details>`;
+   are withheld and appear nowhere on this chart, which is what the hatching says.`;
 document.getElementById("bound").innerHTML =
   `${M.suppressed} metros withhold their employment, including ${M.could_displace.slice(0, 4).map(x => shortName(x.name)).join(", ")}. Establishment counts cannot stand in: a withheld metro with forty large plants beats Akron on jobs while running fewer sites.`;
 
@@ -871,7 +868,7 @@ document.getElementById("visfigsub").textContent =
   `Each bar counts areas. Solid is disclosed; hatching is withheld.`;
 document.getElementById("vissrc").innerHTML =
   `<p class="src">${D.meta.source}, ${D.cross_year}.</p>
-   <details class="pv-more"><summary>More</summary><p class="src">The withheld areas are not empty:
+   <details class="pv-more"><summary>What withheld areas hold</summary><p class="src">The withheld areas are not empty:
    ${N(V.metro.suppressed_estabs)} establishments sit in withheld metro cells and
    ${N(V.county.suppressed_estabs)} in withheld county cells, so a withheld cell is never
    a zero. Every ${FP.label} county is on the disclosed side of this chart.</p></details>`;
@@ -892,7 +889,7 @@ document.getElementById("trendfigsub").textContent =
   `Akron is orange, your comparison metro dark teal. Lines bridge withheld years.`;
 document.getElementById("trendsrc").innerHTML =
   `<p class="src">BLS QCEW, NAICS 326, ${YRS[0]}&ndash;${YRS.at(-1)}. Cleveland&rsquo;s ${D.cross_year} point uses an expanded boundary; its disclosed 2015&ndash;2023 history is separate.</p>
-   <details class="pv-more"><summary>More</summary><p class="src">These ${TR.length} metros finished
+   <details class="pv-more"><summary>Which metros are compared</summary><p class="src">These ${TR.length} metros finished
    in the ${D.cross_year} top 30 and disclose at least eight years.  Unchanged metro codes do not prove unchanged boundaries.</p></details>`;
 
 document.getElementById("closersub").innerHTML =
