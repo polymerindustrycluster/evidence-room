@@ -1049,11 +1049,11 @@ function loadData(file) {
     const H = 12 + rows.length * (bh + gap);
     const { svg } = PV.chart(id, { W, H, m: { t: 12, r: 8, b: 8, l: 8 } });
     const mx = Math.max(...rows.map((r) => r[1]));
-    rows.forEach(([lab, v, c], i) => {
+    rows.forEach(([lab, v, c, fm], i) => {
       const y = 12 + i * (bh + gap), w = v / mx * (W - lw - 70);
       PV.txt(svg, lab, { x: 0, y: y + bh / 2 + 5, class: 'pv-lab' });
       PV.el('rect', { x: lw, y, width: Math.max(w, 2), height: bh, fill: c }, svg);
-      PV.txt(svg, fmt(v), { x: lw + w + 8, y: y + bh / 2 + 5, class: 'pv-lab' }, svg);
+      PV.txt(svg, (fm || fmt)(v), { x: lw + w + 8, y: y + bh / 2 + 5, class: 'pv-lab' }, svg);
     });
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   }
@@ -1066,13 +1066,13 @@ function loadData(file) {
     barRows('routes', rows, 'routes', mob);
     const t = DATA.meta.totals, named = DATA.recipients.reduce((a, r) => a + r.total, 0);
     const rest = t.awards - named;
-    barRows('recon', [['Names a recipient', named, '#188295'],
+    barRows('recon', [['Names a recipient', named, '#188295', fmtHero],
       ['Synthe6 through Bounce, not yet named', 3520000, '#008BA8'],
       ['Translational R&D, not yet awarded', rest - 3520000, '#BDB7AC']], 'recon', mob);
     document.getElementById('routestable').innerHTML = PV.tableView('rt', 'Award and match by route',
       ['Route', 'Awarded', 'Match promised'], route.map(([id, n]) => [n, fmt(S[id].award), fmt(S[id].matchAmount)]));
     document.getElementById('recontable').innerHTML = PV.tableView('rc', 'Where the $85.3M stands',
-      ['Part', 'Amount'], [['Names a recipient', fmt(named)], ['Synthe6 through Bounce', fmt(3520000)],
+      ['Part', 'Amount'], [['Names a recipient', fmtHero(named)], ['Synthe6 through Bounce', fmt(3520000)],
         ['Translational R&D not yet awarded', fmt(rest - 3520000)]]);
   }
   matchMedia('(max-width:640px)').addEventListener('change', () => { if (DATA) drawSmallCharts(); });
