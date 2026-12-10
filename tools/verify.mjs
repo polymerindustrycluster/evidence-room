@@ -353,7 +353,7 @@ for (const name of names) {
         const items = name === "index"
           ? [...document.querySelectorAll(".card[data-slug]")].filter(el =>
               shown(el) && el.querySelector("h1, h3")?.textContent.trim() &&
-              el.querySelector("img")?.complete && el.querySelector("img")?.naturalWidth)
+              (!el.querySelector("img") || (el.querySelector("img").complete && el.querySelector("img").naturalWidth)))
             .map(el => el.dataset.slug)
           : [...document.querySelectorAll("tr[data-story]")].filter(el => shown(el) && el.cells.length === 4 &&
               [...el.cells].every(cell => shown(cell) && cell.textContent.trim())).map(el => el.dataset.story);

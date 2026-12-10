@@ -76,8 +76,9 @@ for (const n of list) {
   }, CONVERTED);
   const room = n === "index" || n === "key-figures";
   const roomEvidence = async () => p.evaluate(n => {
-    const el = document.querySelector(n === "index" ? ".hub-lead img.hub-picture" : ".numbers-table tr.numbers-row");
-    if (!el || (n === "index" && (!el.alt.trim() || !el.complete || !el.naturalWidth))) return null;
+    // The hub leads with a drawn chart that has a description; Key figures with its first data row.
+    const el = document.querySelector(n === "index" ? ".hub-lead .hub-chart svg" : ".numbers-table tr.numbers-row");
+    if (!el || (n === "index" && (!el.querySelector(":scope > title")?.textContent.trim() || !el.querySelector("rect")))) return null;
     const rect = el.getBoundingClientRect();
     return rect.width && rect.height ? Math.round(rect.top + scrollY) : null;
   }, n);
@@ -87,7 +88,7 @@ for (const n of list) {
     const phone = await roomEvidence();
     const failure = [["desktop", desktop, LIMIT], ["phone", phone, 844]].find(
       ([, top, limit]) => top === null || top >= limit);
-    const label = n === "index" ? "lead picture" : "first data row";
+    const label = n === "index" ? "lead chart" : "first data row";
     if (failure) {
       const [view, top, limit] = failure;
       bad++;
