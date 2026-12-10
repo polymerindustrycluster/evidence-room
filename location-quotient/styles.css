@@ -16,14 +16,6 @@
 .hero .wrap > .byline{max-width:var(--measure);margin:18px auto 0;font-size:var(--fs-4);color:var(--muted);line-height:1.5}
 .hero .wrap > .byline b{color:var(--muted);font-weight:700}
 
-/* THE COLD-OPEN STRIP, pinned to the TEXT rail. The shared sheet caps `.hero .wrap > *`
-   at --figure (980px), so left alone this chart would start 151px outboard of the
-   headline it draws: the two-rail defect. This selector is (0,3,0) and beats it. The
-   `auto` side margins are load-bearing for the same reason they are on the byline one
-   rule up: a `margin:24px 0 4px` shorthand silently zeroes them and left-rails the whole
-   block against the wrap. */
-.hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
-
 /* A NARROW CHART STILL CLEARS THE TEXT COLUMN. The shared token is 640px against a 678px
    measure, so the two small-series charts on this page rendered NARROWER than the prose
    beside them — a chart is never allowed to be the narrowest thing in the band. Raised
@@ -71,17 +63,6 @@
 .pick.reg-detail .reg{background:#E4E0D8;color:var(--text)}
 .pick.reg-context .reg{background:var(--hover);color:#fff}
 .pick[aria-pressed=true] .reg{background:#fff;color:var(--teal)}
-
-/* Provenance, demoted. The verification argument is a B-plot now: one sentence, one
-   chart, and the definition fight folded behind a disclosure the reader opens on
-   purpose (page-design.md, progressive disclosure). */
-.disclose{margin:26px 0 0;max-width:var(--measure);border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);padding:2px 0}
-.disclose > summary{padding:13px 2px}
-.disclose > summary:focus-visible{outline:2px solid var(--action);outline-offset:2px}
-.disclose[open] > summary{border-bottom:1px solid var(--line)}
-.disclose > div{padding:14px 2px 18px;font-size:var(--fs-4);line-height:1.6;color:var(--text)}
-.disclose b{color:var(--teal)}
 
 /* Site-level end. The page used to stop dead on the closer, so the story had no visible
    finish: no related reading, no way to reach a person, no org identity. Three stages on a
