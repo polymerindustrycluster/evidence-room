@@ -29,11 +29,11 @@
       },
       "assert": "sorted(D['years']) == ['2020','2021','2022','2023'] and [(D[k]['defense'],D[k]['rows'],round(D[k]['share'],1),round(D[k]['dollar_share'],1)) for k in ['ohio','us']]==[(763,1144,66.7,65.5),(13815,27122,50.9,50.0)] and min(D['ohio'][k]-D['us'][k] for k in ['share','dollar_share'])>=10 and min(v['gap'] for v in D['years'].values())>=5 and D['trimmed']['gap']>=10 and D['trimmed']['firms_removed']==5 and [round(D['ohio'][k]-D['us'][k],1) for k in ('share','dollar_share')]==[15.8,15.5] and (D['trimmed']['removed'],round(D['trimmed']['share'],1),round(D['trimmed']['gap'],1))==(271,63.3,12.4) and [(round(D[k]['defense_dollars']/scale,n),round(D[k]['dollars']/scale,n)) for k,scale,n in [('ohio',1e6,1),('us',1e9,2)]]==[(370.1,564.9),(7.95,15.91)]",
       "falsified_if": "Either pooled gap falls below ten percentage points, any annual count gap below five, or the count gap without Ohio’s five most-awarded firms below ten.",
-      "guards": "Ohio led by 15.8 percentage points in award counts and 15.5 in dollars. The count gap was 7.3–21.5 points by year and 12.4 points without Ohio’s five most-awarded firms.",
+      "guards": "Ohio’s share was 15.8 points higher by count and 15.5 by dollars; without its five most-awarded firms, 12.4 by count.",
       "breaks_if": "Either pooled gap falls below ten percentage points, any annual count gap below five, or the count gap without Ohio’s five most-awarded firms below ten.",
       "counts": [
         {
-          "figure": "In 2020–23 the Department",
+          "figure": "From 2020 to 2023 the Department",
           "noun": "Defense"
         },
         {
@@ -41,7 +41,7 @@
           "noun": "Defense"
         },
         {
-          "figure": "(SBIR and STTR) to Ohio firms and one in two",
+          "figure": "(SBIR and STTR) to Ohio firms, against one in two",
           "noun": "nationally"
         },
         {
@@ -57,20 +57,16 @@
           "noun": "nationally"
         },
         {
-          "figure": "15.8 percentage points",
-          "noun": "award counts"
+          "figure": "15.8 points higher",
+          "noun": "by count"
         },
         {
-          "figure": "15.5 in dollars",
-          "noun": "award counts"
+          "figure": "15.5 by",
+          "noun": "dollars"
         },
         {
-          "figure": "7.3–21.5 points",
-          "noun": "count gap"
-        },
-        {
-          "figure": "12.4 points without",
-          "noun": "most-awarded firms"
+          "figure": "12.4 by",
+          "noun": "count"
         },
         {
           "figure": "without Ohio’s five most-awarded",
@@ -170,7 +166,7 @@
       "counts": [
         {
           "figure": "award counts · 2020–23",
-          "noun": "Small Business Administration"
+          "noun": "SBA"
         },
         {
           "figure": "7.3 points in 2020",
@@ -209,12 +205,8 @@
           "noun": "Ohio ranked"
         },
         {
-          "figure": "States with at least 200 SBIR",
-          "noun": "STTR awards"
-        },
-        {
           "figure": "STTR awards · 2020–23",
-          "noun": "Small Business Administration"
+          "noun": "SBA"
         },
         {
           "figure": "also ranked third",

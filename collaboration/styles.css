@@ -9,3 +9,9 @@
 @media (max-width: 760px){
   .foot-links{grid-template-columns:1fr}
 }
+
+@media (max-width:760px){
+  .chart{overflow-x:visible;padding-bottom:0}
+  .chart svg{min-width:0}
+  .chart::after{content:none}
+}

@@ -16,7 +16,7 @@ const C = ROWS.filter(r => r.complete);
 const BASE = C[0], LAST = C.at(-1);
 const idx = (r, k) => r[k] / BASE[k] * 100;
 
-const OHIO = INK, ALL = "#7A8C91", US = "#B9C4C7", WARN = "#C85F0C";
+const OHIO = INK, ALL = "#5f6663", US = "#bdb7ac", WARN = "#C85F0C";
 
 /* ---------------------------------------------------------------- hero stats */
 figures([
@@ -60,7 +60,7 @@ function drawIdx() {
   const series = [
     {k: "us_inv_all", c: US,        wd: 2,   dash: "5 4", lab: mob ? "US, all" : "US, all classes"},
     {k: "ohio_all",   c: ALL,       wd: 2,   dash: null,  lab: mob ? "Ohio, all" : "Ohio, all classes"},
-    {k: "us_inv",     c: "#4E8A96", wd: 2.5, dash: "5 4", lab: mob ? "US poly." : "US polymer"},
+    {k: "us_inv",     c: "#188295", wd: 2.5, dash: "5 4", lab: mob ? "US poly." : "US polymer"},
     {k: "ohio",       c: OHIO,      wd: 3.5, dash: null,  lab: mob ? "Ohio poly." : "Ohio polymer"},
   ];
   /* End labels, de-collided the cost-scissors way. */
@@ -68,7 +68,7 @@ function drawIdx() {
     .sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++)
     if (ends[i].y - ends[i - 1].y < 17) ends[i].y = ends[i - 1].y + 17;
-  txt(svg, RULE.lab, {x: m.l + w + 20, y: RULE.y + 4, class: "pv-labq", fill: "#4A5A5E"});
+  txt(svg, RULE.lab, {x: m.l + w + 20, y: RULE.y + 4, class: "pv-labq", fill: "#3a4448"});
 
   series.forEach(s => {
     const a = {d: "M" + C.map(r => `${xs(r.year)},${ys(idx(r, s.k))}`).join("L"),
@@ -84,7 +84,7 @@ function drawIdx() {
     el("line", a, svg);
     txt(svg, `${idx(LAST, s.k).toFixed(mob ? 0 : 1)} ${s.lab}`,
       {x: m.l + w + 20, y: e.y + 4, class: "pv-labq",
-       fill: s.k === "ohio" ? OHIO : "#4A5A5E"});
+       fill: s.k === "ohio" ? OHIO : "#3a4448"});
   });
 
   /* The claim, on the chart. */
@@ -148,9 +148,9 @@ function drawBars() {
   /* Annotations last (house smell list). */
   const li = ROWS.indexOf(LAST);
   txt(svg, "complete through here", {x: xs(li), y: ys(LAST.ohio) - 22,
-    "text-anchor": mob ? "end" : "middle", class: "pv-lab", fill: "#26333A"});
+    "text-anchor": mob ? "end" : "middle", class: "pv-lab", fill: "#3a4448"});
   el("line", {x1: xs(li), y1: ys(LAST.ohio) - 17, x2: xs(li), y2: ys(LAST.ohio) - 4,
-    stroke: "#26333A", "stroke-width": 1.2}, svg);
+    stroke: "#3a4448", "stroke-width": 1.2}, svg);
   const tallestHollow = Math.max(...ROWS.filter(r => !r.complete).map(r => r.ohio));
   txt(svg, "the lag, not a collapse", {x: m.l + w,
     y: ys(tallestHollow) - 12, "text-anchor": "end", class: "pv-lab", fill: WARN});
@@ -167,43 +167,7 @@ document.getElementById("citytable").innerHTML =
   ["Year", "Akron", "Cleveland", "Canton", "Youngstown"],
   C.map(r => [r.year, r.akron, r.cleveland, r.canton, r.youngstown]));
 
-/* The cold open: the four lines, minimal, in the hero itself. The cold-open gate
-   counts this svg as the first chart, so it must never be allowed to render empty:
-   drawAll() throws loudly if the spark drew nothing, because an empty svg that
-   satisfies a gate is the silent pass this repo's own lessons warn about. */
-function drawSpark() {
-  const host = document.getElementById("spark");
-  if (!host) return;
-  const CW = Math.max(300, Math.round(host.parentElement.getBoundingClientRect().width));
-  const m = {t: 14, r: 124, b: 8, l: 8}, H = 170;
-  const {svg, w, h} = chart("spark", {W: CW, H, m});
-  const years = C.map(r => r.year);
-  const KEYS = [
-    {k: "us_inv_all", c: "#9FCBD2", wd: 1.6, dash: "4 3", lab: "US, all"},
-    {k: "ohio_all",   c: "#9FCBD2", wd: 1.6, dash: null,  lab: "Ohio, all"},
-    {k: "us_inv",     c: "#CBE64D", wd: 2,   dash: "4 3", lab: "US polymer"},
-    {k: "ohio",       c: "#CBE64D", wd: 3,   dash: null,  lab: "Ohio polymer"},
-  ];
-  const vals = C.flatMap(r => KEYS.map(x => idx(r, x.k)));
-  const lo = Math.min(...vals) - 3, hi = Math.max(...vals) + 3;
-  const xs = y => m.l + (y - years[0]) / (years.at(-1) - years[0]) * w;
-  const ys = v => m.t + (hi - v) / (hi - lo) * h;
-  const ends = KEYS.map(x => ({x, y: ys(idx(LAST, x.k))})).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < ends.length; i++)
-    if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
-  KEYS.forEach(x => {
-    const a = {d: "M" + C.map(r => `${xs(r.year)},${ys(idx(r, x.k))}`).join("L"),
-      fill: "none", stroke: x.c, "stroke-width": x.wd};
-    if (x.dash) a["stroke-dasharray"] = x.dash;
-    el("path", a, svg);
-    const e = ends.find(q => q.x === x);
-    txt(svg, `${Math.round(idx(LAST, x.k))} ${x.lab}`,
-      {x: m.l + w + 8, y: e.y + 4, class: "pv-labq", fill: x.c});
-  });
-  if (!svg.querySelector("path")) throw new Error("spark drew nothing");
-}
-
-function drawAll() { drawSpark(); drawIdx(); drawBars(); }
+function drawAll() { drawIdx(); drawBars(); }
 drawAll();
 let pending = false;
 addEventListener("resize", () => {
