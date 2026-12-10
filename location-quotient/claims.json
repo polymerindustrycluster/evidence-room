@@ -57,9 +57,9 @@
       "actual": "[(c['year'], round(c['lq'],4), tofixed(c['lq'], 2)) for c in D['composite'] if c['naics']=='3255'][-3:]",
       "falsified_if": "A disclosure flip changes which counties enter the paint composite, or a QCEW revision moves the value outside 5.9544-5.9644, at which point the hand-typed '5.96' in the standfirst no longer rounds from the data. The band also has to round to 'six times' at one significant figure for the headline to hold, which it does across 5.5-6.49; a value below 5.5 breaks the headline before it breaks the standfirst. Corrected 2026-09-28: the stand paragraph used to read this employment quotient as 'more paint sites, more suppliers and more people who know the work'; an employment LQ does not establish establishment counts or supplier density on its own, so it now reads as job share alone. This assert cannot read that HTML sentence directly, only the 5.96 figure behind it. Extended 2026-09-28 (round 4): the figure must also round to the 5.96 the pages print; the 0.005 tolerance alone accepted 5.9545.",
       "breaks_if": "Revised county figures put paint below 5.96× its national share.",
-      "guards": "Paint accounts for at least 5.96× its national share of jobs here.",
+      "guards": "Paint is at least 5.96× as concentrated here",
       "counts": [
-        {"figure": "Paint accounts for at least 5.96×", "noun": "its national share"},
+        {"figure": "Paint is at least 5.96×", "noun": "as concentrated"},
         {"figure": "5.96× its share", "noun": "of the country’s"},
         {"figure": "That 5.96× is summed", "noun": "across the seven counties"}
       ],
@@ -91,7 +91,7 @@
       "counts": [
         {"figure": "rubber products reached at least 2.44×", "noun": "their national share"}
       ],
-      "scope": {"industry": "NAICS 3262", "place": "PIC-12", "period": "2025", "source": "BLS QCEW"}
+      "scope": {"industry": "NAICS 3262", "place": "PIC-12", "period": "2025", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-paint-beats-rubber",
@@ -155,7 +155,7 @@
       "assert": "(lambda y: (lambda c, tot: abs(c['lq'] - 11.1984) <= 0.01 and c['emp'] == 3256 and c['estabs'] == 39 and abs(c['emp']/tot - 0.765) <= 0.005)(one(c for c in D['cells'] if c['year']==y and c['name']=='Cuyahoga' and c['naics']=='3255'), one(c for c in D['composite'] if c['naics']=='3255' and c['year']==y)['emp']))(max(x['year'] for x in D['cells']))",
       "actual": "[(c['name'], c['lq'], c['emp'], c['estabs']) for c in D['cells'] if c['naics']=='3255' and c['year']==max(x['year'] for x in D['cells']) and c['lq']]",
       "falsified_if": "The Cuyahoga cell is revised or withheld, or the disclosed paint total moves so the share leaves 76.0-77.0 percent and the '76%' card and 'three of every four' phrasing stop being true.",
-      "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW"}
+      "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-grid-darkest-shade",
@@ -178,11 +178,11 @@
     },
     {
       "id": "lq-byline",
-      "text": "The byline reads 'Data BLS QCEW, 2015-2025, retrieved September 2026'; the agency, the span and the month are all read from the data file's own meta rather than typed. The month moved from August to September on 2026-09-12 when the 2025 rows' re-read date was stamped into the file's fetched field.",
+      "text": "The source line under the opening chart reads 'BLS QCEW annual averages, 2015-2025, retrieved September 2026' (moved from the byline, 9 December 2026); the agency, the span and the month are all read from the data file's own meta rather than typed. The month moved from August to September on 2026-09-12 when the 2025 rows' re-read date was stamped into the file's fetched field.",
       "source": "meta.source, meta.years and meta.fetched in lq.json, which the fetch script writes",
       "assert": "D['meta']['source'].split(' ')[0] == 'BLS' and D['meta']['source'].split(' ')[1] == 'QCEW' and D['meta']['fetched'][:7] == '2026-09' and D['meta']['years'] == [2015, 2025]",
       "actual": "(D['meta']['source'], D['meta']['fetched'], D['meta']['years'])",
-      "falsified_if": "A refetch moves the vintage into a different month, and the byline's date silently follows it while the page's prose still describes the old pull; or the source string stops starting with the two tokens the byline slices off it, at which point the byline prints something that is not an agency name."
+      "falsified_if": "A refetch moves the vintage into a different month, and the source line's date silently follows it while the page's prose still describes the old pull; or the source string stops starting with the two tokens the byline slices off it, at which point the byline prints something that is not an agency name."
     },
     {
       "id": "lq-cuyahoga-largest-base-above-ten",
@@ -308,7 +308,7 @@
         {"figure": "4,257 of those", "noun": "Paint is"},
         {"figure": "18%", "noun": "4,257 of those"}
       ],
-      "scope": {"industry": "NAICS 3252, 3255, 326", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW"}
+      "scope": {"industry": "NAICS 3252, 3255, 326", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-paint-outside-cuyahoga",

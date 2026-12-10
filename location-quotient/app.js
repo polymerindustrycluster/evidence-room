@@ -9,7 +9,9 @@
    paint. */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, face, lead, SEQ, GRAY, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, face, lead, INK} = PV;
+/* One palette (onestyle): colour tokens of _shared/pic-viz.css only. */
+const GRAY = "#BDB7AC";
 const D = await PV.data("lq.json");
 const FP = PV.footprint(D.meta);
 const N = n => n.toLocaleString("en-US");
@@ -179,16 +181,8 @@ const entrants = CNTY.filter(a => !cell(a.name, "3255", LATEST - 1)?.lq && cell(
    "disclosed", which did its first work here four screens before the page explained that
    the bureau hides small counts. */
 PV.figures([
-  /* "strongest of the six" was the same defect as the cold open's ranking: three of the
-     six are a slice of a fourth or sit outside the cluster. The card ranks the three that
-     can be ranked, and the count is counted. */
   ["key", "at least " + fx(paint.lq), "paint & coatings",
-   `share of local jobs against the national share, ${LATEST}`, {scope: "lq-paint-latest"}],
-  ["", "at least " + fx(rubber.lq), "rubber products", "the industry Akron is named for", {scope: "lq-rubber-latest"}],
-  ["", N(clusterJobs), "polymer cluster jobs",
-   `of ${regionM} million in the region, about one job in ${oneIn(clusterJobs)}`, {scope: "lq-cluster-size", differs: true}],
-  ["", Math.round(cuyShare * 100) + "%", "paint jobs in Cuyahoga",
-   `${N(cuyPaint.emp)} of the ${N(paint.emp)} paint jobs the bureau publishes`, {scope: "lq-cuyahoga-paint"}]
+   `share of local jobs against the national share, ${LATEST}`, {scope: "lq-paint-latest"}]
 ]);
 
 /* The byline. Every element of it is read from the data rather than typed, so the month
@@ -197,11 +191,8 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
                 "September", "October", "November", "December"];
 const [fy, fm] = D.meta.fetched.split("-");
 const AGENCY = D.meta.source.split(/[ ,]+/).slice(0, 2).join(" ");   // "BLS QCEW"
-document.getElementById("byline").innerHTML =
-  /* One person holds both roles, so the roles collapse rather than printing the name
-     twice (page-design.md, byline anatomy). */
-  `By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic) &middot; Data
-   ${AGENCY}, ${FIRST}&ndash;${LATEST}, retrieved ${MONTHS[+fm - 1]}&nbsp;${fy}`;
+document.getElementById("opensrc").innerHTML =
+  `Source: ${AGENCY} annual averages, ${FIRST}&ndash;${LATEST}, retrieved ${MONTHS[+fm - 1]}&nbsp;${fy}.`;
 
 /* ------------------------------------------------------- the cold open, in the hero
    The headline claim, drawn, before a word of explanation: one year, one axis. It is the
@@ -246,14 +237,10 @@ function drawOpen() {
      tick set, its own reading. That is a re-layout, not the wide one shrunk. */
   const M = rail < 560;
 
-  /* THE HERO GROUND IS var(--ink) #0C6473 AND THE LIGHT-GROUND INKS DIE ON IT. The page's
-     own chart ink IS that colour, and var(--hover), the plum every chart below uses for
-     the 1.0x reference, measures 1.3:1 against it. So each is lightened here and nowhere
-     else: O_BAR is the light end of the page's own sequential ramp (4.1:1), O_PAINT is
-     var(--lime), the hue the headline already gives the subject (4.1:1), and O_REF is
-     var(--hover) lightened to 3.5:1 so the reference line keeps its hue from chart to
-     chart. O_MUTE clears 4.6:1, above the byline's own 3.9:1 on this ground. */
-  const O_BAR = "#9FD2DA", O_PAINT = "var(--lime)", O_REF = "#E9A9D0", O_MUTE = "#BFDDE2";
+  /* White ground (9 December template): the paint bar is the page's chart ink, the other
+     rank bars and the hollow ones are greys, and the 1.0x rule keeps the plum every chart
+     below uses for it. Every colour is a token of _shared/pic-viz.css (onestyle). */
+  const O_BAR = "#BDB7AC", O_PAINT = INK, O_REF = "var(--hover)", O_MUTE = "#5F6663", O_HEAD = "#141A1C";
 
   /* THREE BLOCKS, AND MEMBERSHIP IS READ FROM THE DATA FILE'S OWN REGISTER, never typed
      here: reclassify a code in the file and it moves block, and the heading above it is
@@ -299,7 +286,7 @@ function drawOpen() {
      smaller. */
   txt(svg, `Paint: at least ${fx(paint.lq)}, ${LATEST}`,
     {x: M ? m.l : 8, y: M ? 20 : 22, "font-size": M ? 15 : 16, "font-weight": 900,
-     fill: "#fff"});
+     fill: O_HEAD});
   txt(svg, M ? "Each bar is one industry: its share of" :
     "Each bar is one industry: its share of jobs here against its share nationally.",
     {x: M ? m.l : 8, y: M ? 42 : 44, "font-size": M ? 13 : 14, fill: O_MUTE});
@@ -314,7 +301,7 @@ function drawOpen() {
   BLOCKS.forEach((b, bi) => {
     if (bi) y += GAP;
     txt(svg, b.head, {x: M ? m.l : 8, y: y + 13, "font-size": 13, "font-weight": 700,
-      fill: bi ? O_MUTE : "#fff", opacity: bi ? 1 : .82});
+      fill: bi ? O_MUTE : O_HEAD});
     y += HEADH;
     const from = y;
     b.rows.forEach(r => {
@@ -335,7 +322,7 @@ function drawOpen() {
          width and leave the shortest bar barely longer than its own label. */
       txt(svg, r.name, {x: M ? m.l : 8, y: top + (M ? 12 : 14),
         "font-size": M ? 14 : 15, "font-weight": on ? 900 : 700,
-        fill: on ? O_PAINT : rank ? "#fff" : O_MUTE});
+        fill: on ? O_PAINT : rank ? O_HEAD : O_MUTE});
       txt(svg, fx(r.lq), M ? {x: m.l + w, y: top + 12, "text-anchor": "end",
           "font-size": 14, "font-weight": rank ? 900 : 700, fill: ink}
         : {x: X(r.lq) + 9, y: top + 14, "font-size": 15,
@@ -362,7 +349,7 @@ function drawOpen() {
     .forEach(([y1, y2]) => el("line", {x1: X(1), y1, x2: X(1), y2, stroke: O_REF,
       "stroke-width": 2}, svg));
   el("line", {x1: m.l, y1: AXIS, x2: m.l + w, y2: AXIS,
-    stroke: "rgba(255,255,255,.3)", "stroke-width": 1}, svg);
+    stroke: "#BDB7AC", "stroke-width": 1}, svg);
 
   /* Ticks skip anything within half a unit of parity: 1.0x gets the plum label and its
      own rule, and a grey tick beneath it would print the same number twice in two inks. */
@@ -619,7 +606,7 @@ function trendCopy() {
      workforce. Translation is exempt from the caveat budget; the budget pays for it by
      having lost the row definition and the ownership note to the methodology box. */
   document.getElementById("trendsrc").innerHTML =
-    `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}.</p><details class="pv-more"><summary>More</summary><p>` + regLine +
+    `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}.</p><details class="pv-more"><summary>What the bureau withheld</summary><p>` + regLine +
     (supp || absent
       ? `For ${last.label.toLowerCase()} in ${LATEST}, the bureau withheld ${supp} of the ${FP.n} county figures.` +
         (absent ? ` For ${countyCount(absent)}, there is no row in the bureau’s file.` : "") +
@@ -734,9 +721,12 @@ function twistCopy() {
   document.getElementById("twistbody").innerHTML =
     `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}, county by county.</p>
      <p class="body">Using their own workforce puts the ${word(paintCounties.length)} reporting counties at ${fx(disclosedOwn)} in ${LATEST}, explaining most of the gap.</p>
-     <details class="pv-more"><summary>More</summary><p>${drop.name}, ${fx(drop.lq)} on ${N(drop.emp)} paint jobs in ${LATEST - 1}, went withheld in ${LATEST}, accounting for most of the fall from ${fx(prev.lq)} to ${fx(paint.lq)}.</p><p>The five
+     `;
+  document.getElementById("twistmore").insertAdjacentHTML("beforebegin", PV.differsLink());
+  document.getElementById("twistmore").innerHTML =
+    `<p>${drop.name}, ${fx(drop.lq)} on ${N(drop.emp)} paint jobs in ${LATEST - 1}, went withheld in ${LATEST}, accounting for most of the fall from ${fx(prev.lq)} to ${fx(paint.lq)}.</p><p>The five
      held still are ${alwaysOn.map(a => a.name).join(", ")}, a subset of ${FP.label} chosen
-     because the bureau discloses paint there in every year, and not a second footprint.</p></details>`;
+     because the bureau discloses paint there in every year, and not a second footprint.</p>`;
   document.getElementById("fixednote").innerHTML =
     `<b>Derived from the same county figures as the chart above, not from a second file.</b> The
      national paint share each year is recovered from any disclosed county
@@ -771,7 +761,9 @@ const HEAD = {
 const HEAD1 = {"325": "Chemicals (context)", "3252": "Resin", "3255": "Paint",
   "326": "All plastics & rubber", "3261": "Plastics products", "3262": "Rubber products"};
 const STEPS = [0, 1, 2, 4, 7, 11];
-const shade = lq => SEQ[Math.max(0, STEPS.findLastIndex(s => lq >= s))];
+/* The ramp is one token, the chart ink, at six strengths. */
+const STRENGTH = [.08, .2, .38, .58, .78, 1];
+const shade = lq => ({fill: INK, "fill-opacity": STRENGTH[Math.max(0, STEPS.findLastIndex(s => lq >= s))]});
 /* WHAT THE DARKEST SHADE ACTUALLY CONTAINS. This page shipped "Cuyahoga paint is the
    darkest cell in the grid" in three places while the binned ramp drew SIX cells in the
    identical darkest colour, one of them at twice the value — a claim any reader could
@@ -803,15 +795,15 @@ function suppPattern(svg) {
   const defs = el("defs", {}, svg);
   const pat = el("pattern", {id: "supp", width: 7, height: 7,
     patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"}, defs);
-  el("rect", {width: 7, height: 7, fill: "#F2EFE9"}, pat);
-  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#C9C3B8", "stroke-width": 3}, pat);
+  el("rect", {width: 7, height: 7, fill: "#FAF9F7"}, pat);
+  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#BDB7AC", "stroke-width": 3}, pat);
 }
-const LEGEND = STEPS.map((s, i) => [SEQ[i],
+const LEGEND = STEPS.map((s, i) => [{fill: INK, "fill-opacity": STRENGTH[i]},
   i === STEPS.length - 1 ? `${s}×+` : `${s}–${STEPS[i + 1]}×`])
-  .concat([["url(#supp)", "withheld"]]);
+  .concat([[{fill: "url(#supp)"}, "withheld"]]);
 function heatLegend(svg, items, x, y, step) {
-  items.forEach(([fill, label], i) => {
-    el("rect", {x: x + i * step, y, width: 18, height: 18, fill}, svg);
+  items.forEach(([paint, label], i) => {
+    el("rect", {x: x + i * step, y, width: 18, height: 18, ...paint}, svg);
     txt(svg, label, {x: x + i * step + 22, y: y + 14, class: "pv-tick"});
   });
 }
@@ -861,7 +853,7 @@ function drawHeatDesktop() {
       const x = m.l + c * cw + 1, y = m.t + r * ch + 1;
       const ok = cl && cl.lq != null;
       if (ok || cl?.suppressed) el("rect", {x, y, width: cw - 2, height: ch - 2,
-        fill: ok ? shade(cl.lq) : "url(#supp)"}, svg);
+        ...(ok ? shade(cl.lq) : {fill: "url(#supp)"})}, svg);
       // White is legible on the darkest step only. PIC brand law: never white on #1A8A9E.
       /* The × goes IN the cell. Every other number on the page carries it, and a reader
          who lands on the grid first has no way to tell whether a bare 22.7 is a multiple,
@@ -1014,7 +1006,7 @@ function drawHeatMobile() {
       const x = m.l + c * cw + 1, y = m.t + r * ch + 1;
       const ok = cl && cl.lq != null;
       if (ok || cl?.suppressed) el("rect", {x, y, width: cw - 2, height: ch - 2,
-        fill: ok ? shade(cl.lq) : "url(#supp)"}, svg);
+        ...(ok ? shade(cl.lq) : {fill: "url(#supp)"})}, svg);
       /* The × goes IN the cell. Every other number on the page carries it, and a reader
          who lands on the grid first has no way to tell whether a bare 22.7 is a multiple,
          a percentage or a job count in hundreds. */
@@ -1203,7 +1195,7 @@ function scatterCopy() {
   const withheld = latestCountyCells.filter(c => c.suppressed).length;
   const absent = latestCountyCells.filter(noCountyRow).length;
   document.getElementById("scattersrc").innerHTML =
-    `<p class="src">Source: BLS QCEW annual averages, ${LATEST} county cells.</p><details class="pv-more"><summary>More</summary><p>The bureau disclosed ${disclosed} of ${POSSIBLE} possible county and industry combinations and withheld ${withheld}. For ${absent} combinations, there is no row in the bureau’s file. The chart shows the ${pts.length} disclosed combinations.</p><p>${Cap(word(below1.length))} county-industry pairs fall below the national share, ${word(below1Cuy.length)} in Cuyahoga.</p></details>`;
+    `<p class="src">Source: BLS QCEW annual averages, ${LATEST} county cells.</p><details class="pv-more"><summary>Disclosed and withheld cells</summary><p>The bureau disclosed ${disclosed} of ${POSSIBLE} possible county and industry combinations and withheld ${withheld}. For ${absent} combinations, there is no row in the bureau’s file. The chart shows the ${pts.length} disclosed combinations.</p><p>${Cap(word(below1.length))} county-industry pairs fall below the national share, ${word(below1Cuy.length)} in Cuyahoga.</p></details>`;
   document.getElementById("scattertable").innerHTML = tableView("s",
     `Concentration against employment, ${LATEST}`,
     ["County", "Industry", "× the national share", "Jobs", "Separate sites"],
@@ -1242,7 +1234,7 @@ function drawResidVariant(W, H, mobile) {
     ylab: mobile ? "" : "Cells"});
   bins.forEach(b => {
     const x = xs(b.x0), wd = xs(b.x1) - xs(b.x0) - 1.5;
-    el("rect", {x, y: ys(b.n), width: wd, height: m.t + h - ys(b.n), fill: SEQ[3]}, svg);
+    el("rect", {x, y: ys(b.n), width: wd, height: m.t + h - ys(b.n), fill: INK}, svg);
     hoverable(el("rect", {x, y: m.t, width: wd, height: h, fill: "transparent"}, svg),
       `<b>${b.x0.toFixed(4)} to ${b.x1.toFixed(4)}</b><br><span class="v">${b.n}</span>
        of ${N(RS.length)} checked cells`,
@@ -1268,7 +1260,7 @@ document.getElementById("residtitle").textContent =
   `${N(RS.length)} checks against the bureau’s published figures`;
 document.getElementById("residsrc").innerHTML =
   `<p class="src">Source: the location quotient BLS publishes against the one computed here, all years and
-   areas.</p><details class="pv-more"><summary>More</summary><p>Cells the bureau withholds carry no published figure and cannot be checked.</p></details>`;
+   areas.</p><p class="body">Cells the bureau withholds carry no published figure and cannot be checked.</p>`;
 document.getElementById("residtable").innerHTML = tableView("v",
   "Reproduction check against the bureau&rsquo;s published location quotient",
   ["Measure", "Value"],
