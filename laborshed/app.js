@@ -1180,8 +1180,8 @@ document.getElementById("fold-diag").innerHTML =
   `<p>The share is over all the jobs in a county, including the ones held from
    outside the twelve counties and including the ones held by residents of another
    state. The twelve bars come to ${N(rowsTotal)} jobs on that basis; the regions chart
-   near the end of this page counts Ohio residents only and reaches a different total
-   for the same twelve counties, which the band below explains.</p>`;
+   counts Ohio residents only and reaches a different total
+   for the same twelve counties, which “Where the outside jobs come from” explains.</p>`;
 /* "WHAT THIS LICENSES" STOPPED A READER COLD, and the sentence under it carried three
    ideas and a nested quotation. Plain heading, and the claim is broken into the
    sentences it was always three of. */

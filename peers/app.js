@@ -180,7 +180,7 @@ const picShare = picEmp / S.subject_emp;
    in second place it lengthened the first row and pushed the first chart 21px down. */
 PV.figures([
   ["key", "#" + S.rank_emp, "Ohio, nationally",
-   `${N(S.subject_emp)} jobs, and every state figure published`, {scope: "oh-rank-1"}]
+   `${N(S.subject_emp)} plastics and rubber jobs, every state figure published`, {scope: "oh-rank-1"}]
 ]);
 document.getElementById("picnote").innerHTML =
   `<p class="body">The twelve PIC counties held ${N(picEmp)} of those jobs, ${pctf(picShare, 1)} of Ohio&rsquo;s ${N(S.subject_emp)}. A county total, not a sum of metros.</p>` + PV.differsLink();
@@ -804,8 +804,7 @@ document.getElementById("statefigsub").textContent =
 document.getElementById("statesrc").innerHTML =
   `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>
    <details class="pv-more"><summary>What the state ranking covers</summary><p class="src">All ${S.of_disclosed} state
-   geographies are disclosed and none are suppressed, so this is the only complete ranking
-   on the page. The chart draws the top 20; the table below lists the top ${S.top.length}.</p></details>`;
+   geographies are disclosed, none suppressed. The chart draws the top 20; the table lists the top ${S.top.length}.</p></details>`;
 document.getElementById("statestable").innerHTML = withNote(tableView("s",
   `Plastics and rubber products employment, top ${S.top.length} of ${S.of_disclosed} disclosed state geographies, ${D.cross_year}`,
   /* The column head carries the anchor, so a reader scanning the table alone still knows

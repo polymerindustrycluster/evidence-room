@@ -121,7 +121,7 @@ const gutter = (id, W, labels, gap) => {
    the claim, not more good news. */
 PV.figures([
   ["key", `#${AK.big_rank_real}`, `of ${B.length} polymer metros, on what the pay buys`,
-   `up ${AK.big_climb} places from #${AK.big_rank_nominal} on the paycheck itself; #1 is the best paid of the ${B.length} metros with 2,000+ polymer jobs`, {scope: "rw-flip"}]
+   `up ${AK.big_climb} places from #${AK.big_rank_nominal} on the paycheck itself; #1 is the best paid of the ${B.length} disclosed metros with 2,000+ polymer jobs`, {scope: "rw-flip"}]
 ]);
 
 /* ------------------------------------------------ comparator: picker + verdict */
@@ -783,7 +783,7 @@ function drawOpen() {
   /* The takeaway, with a verb, and the reading under it. A ratio, an index or a rank would
      need its direction spelled out; dollars a week still need to be told which way is good,
      because nothing about a tick strip says so. */
-  wrapTo(`Akron: ${ord(AK.big_rank_nominal)} on paper, ${ord(AK.big_rank_real)} once local prices count, among ${B.length} matched metros.`, w)
+  wrapTo(`Akron: ${ord(AK.big_rank_nominal)} on paper, ${ord(AK.big_rank_real)} once local prices count, among ${B.length} disclosed, matched metros.`, w)
     .forEach(s => { put(s, {x: m.l, y, fill: WHITE}); y += 19; });
   y += 3;
   wrapTo(`One tick per metro. Further right is more money a week: better for a worker.`, w)

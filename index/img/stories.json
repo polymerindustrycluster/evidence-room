@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "f821586a8f676746ea62064af14919916198ac9a543e1bb4fae2d8137d622209",
+    "inputs": "55840e25619cbff5817dd5550ea699e3157dadcab2ef941ef805dd6694cb14a8",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "b5c806b3f91a734db2c8b26615f014d0feebb79498f116d77ed34df33ba78460",
+    "inputs": "2fe34bd13a5564382c75fb04eb918c2b271b798da337c6b7df5fa309fb95c455",
     "alt": "Ranked bars of each county’s jobs held by its own residents. Four counties, including Summit, fall below half.",
     "figure": {
       "value": "87.8%",
@@ -99,7 +99,7 @@
     }
   },
   "realwage": {
-    "inputs": "9bb88c32125a34e5b800d35b3558d52041835d1fd8fb23e61a9b7213af683e90",
+    "inputs": "a0f16818fc6f900f69104daf3c42cd78d3e61e710319fcaafe3ad637dcfb075c",
     "alt": "Each of 29 matched metros drawn twice, by average weekly wage and its purchasing power. Akron ranks 13th and 8th, above both medians.",
     "figure": {
       "value": "#8",
