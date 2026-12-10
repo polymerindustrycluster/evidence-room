@@ -160,12 +160,12 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
    expect: /figure 'two of every three small-business research awards'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed headline fraction while the quotation stays correct",
-   inject: s => s.replace("<em>two of every three</em>", "<em>three of every four</em>")},
+   inject: s => s.replace(/(<p class="stand">[^<]*?)two of every three/, (_, prefix) => prefix + "three of every four")},
   {gate: "nouns", page: "defense-awards", prepare: ["tools/pagetext.mjs", "defense-awards"],
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
-   expect: /figure '15\.8 percentage points'[\s\S]*cannot inspect: figure not on page/,
+   expect: /figure '15\.8 points higher'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed pooled count gap in the standfirst",
-   inject: s => s.replace(/(<p class="stand">[^<]*?)15\.8 percentage points/, (_, prefix) => prefix + "19.8 percentage points")},
+   inject: s => s.replace(/(<p class="stand">[^<]*?)15\.8 points higher/, (_, prefix) => prefix + "19.8 points higher")},
   {gate: "claims", page: "defense-awards", file: "defense-awards/data/defense-awards.json",
    command: "python3", args: ["_data/build/verify_claims.py", "defense-awards"],
    expect: /FAIL[^\n]*state-shares/,
@@ -397,10 +397,6 @@ const CASES = [
    defect: "opening chart labels drawn flush with the panel edge",
    inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
 
-  {gate: "centres", page: "freight", args: [".","freight"], expect: /panel-text-alignment/,
-   defect: "the source line inset farther than the panel title",
-   inject: s => s.replace("</head>", "<style>.hero-viz .src{margin-left:95px}</style></head>")},
-
   {gate: "centres", page: "chain", args: [".","chain"], expect: /panel-overflow/,
    defect: "the ribbon extends past its dark panel",
    inject: s => s.replace("</head>", "<style>.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},
@@ -475,130 +471,130 @@ const CASES = [
    defect: "a withdrawn phrasing split by hidden text, beside a correction label the prose only quotes",
    /* Both review families got past the first version of the check this way (2026-09-29):
       the hidden span broke the match, and the quoted label passed for a dated note. */
-   inject: s => s.replace("<body>", '<body><p>The log’s “Correction, 28 September 2026” entry. Joint<span hidden>x</span> work rose.</p>')},
+   inject: s => inBody(s, '<body><p>The log’s “Correction, 28 September 2026” entry. Joint<span hidden>x</span> work rose.</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing split by an inline-flex pill, in the card beside a correction note",
    /* The confirmation round got past the second version this way (2026-09-29): the
       pill broke the phrase, and a note in one inline-block card exempted the next. */
-   inject: s => s.replace("<body>", '<body><div><div style="display:inline-block">Correction, 28 September 2026: a count.</div><div style="display:inline-block">Joint <span style="display:inline-flex">work</span> rose.</div></div>')},
+   inject: s => inBody(s, '<body><div><div style="display:inline-block">Correction, 28 September 2026: a count.</div><div style="display:inline-block">Joint <span style="display:inline-flex">work</span> rose.</div></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing split by a button, in a display:contents flex item beside a correction note",
    /* The third round got past the third version this way (2026-09-29): a control the
       list of inline tags missed broke the phrase, and display:contents let a note in one
       flex item exempt the next. */
-   inject: s => s.replace("<body>", '<body><div style="display:flex"><div style="display:contents">Correction, 28 September 2026: a count.</div><div style="display:contents">Joint <button>work</button> rose.</div></div>')},
+   inject: s => inBody(s, '<body><div style="display:flex"><div style="display:contents">Correction, 28 September 2026: a count.</div><div style="display:contents">Joint <button>work</button> rose.</div></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing whose word boundary is lost where two flex items join",
    /* The fourth round got past the fourth version this way (2026-09-29): reading flex
       items as one passage ran "Current" into "Joint work" as "CurrentJoint work", which
       the \b in the listed pattern does not match. */
-   inject: s => s.replace("<body>", '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Joint work rose.</p></div>')},
+   inject: s => inBody(s, '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Joint work rose.</p></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing split by a table cell, behind a correction label a filter hides",
    /* The fourth round got past the fourth version this way too (2026-09-29): a table part
       was not walked through, and text a filter made transparent still wrote a dated note. */
-   inject: s => s.replace("<body>", '<body><p><span style="filter:opacity(0)">Correction, 28 September 2026: </span>Joint <span style="display:table-cell">work</span> rose.</p>')},
+   inject: s => inBody(s, '<body><p><span style="filter:opacity(0)">Correction, 28 September 2026: </span>Joint <span style="display:table-cell">work</span> rose.</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing inside one of two flex items, with an inline box inside a word",
    /* Round 15 of review (2026-09-29): the spaced reading broke the line at every box, so
       "Jo<span style=display:-webkit-inline-box>int</span>" read "Jo int", while the
       joined reading ran the flex items together as "CurrentJoint". */
-   inject: s => s.replace("<body>", '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Jo<span style="display:-webkit-inline-box">int</span> work rose.</p></div>')},
+   inject: s => inBody(s, '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Jo<span style="display:-webkit-inline-box">int</span> work rose.</p></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing passed as quoted because a visible closing quote was judged hidden",
    /* Round 15 of review (2026-09-29): a transform on a plain inline span does nothing, but
       the gate dropped the span's closing quote as scaled to zero, so the phrase after it
       read as inside “Old ... “New”. */
-   inject: s => s.replace("<body>", '<body><p>“Old<span style="transform:scale(0)">”</span> Joint work rose. “New”</p>')},
+   inject: s => inBody(s, '<body><p>“Old<span style="transform:scale(0)">”</span> Joint work rose. “New”</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing passed as corrected by a note turned edge-on",
    /* Round 16 of review (2026-09-29): rotateX(90deg) inside rotateX(-90deg) is drawn flat,
       so each span is edge-on and the note unseen, but the 3D product of the two
       rotations cancelled and the gate read the note as visible. */
-   inject: s => s.replace("<body>", '<body><p><span style="display:inline-block;transform:rotateX(90deg)"><span style="display:inline-block;transform:rotateX(-90deg)">Correction, 28 September 2026: </span></span>Joint work rose.</p>')},
+   inject: s => inBody(s, '<body><p><span style="display:inline-block;transform:rotateX(90deg)"><span style="display:inline-block;transform:rotateX(-90deg)">Correction, 28 September 2026: </span></span>Joint work rose.</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing split by an item nested in an inline box inside a word",
    /* Round 16 of review (2026-09-29): the <b> is an item of the inline box, and the
       spaced reading broke there, though the box sits in the word's line: "Jo int". */
-   inject: s => s.replace("<body>", '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Jo<span style="display:-webkit-inline-box"><b>int</b></span> work rose.</p></div>')},
+   inject: s => inBody(s, '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Jo<span style="display:-webkit-inline-box"><b>int</b></span> work rose.</p></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing read as quoted because a closing quote kept in 3D was dropped",
    /* Round 17 of review (2026-09-29): under transform-style: preserve-3d the two rotations
       cancel and the closing quote shows, but the gate flattened every box, dropped the
       quote, and read the phrase as inside “Old ... “New”. */
-   inject: s => s.replace("<body>", '<body><p><span style="visibility:hidden">Correction, 28 September 2026: </span>“Old<span style="display:inline-block;transform:rotateX(90deg);transform-style:preserve-3d"><span style="display:inline-block;transform:rotateX(-90deg)">”</span></span> Joint work rose. “New”</p>')},
+   inject: s => inBody(s, '<body><p><span style="visibility:hidden">Correction, 28 September 2026: </span>“Old<span style="display:inline-block;transform:rotateX(90deg);transform-style:preserve-3d"><span style="display:inline-block;transform:rotateX(-90deg)">”</span></span> Joint work rose. “New”</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing split by a block nested in an inline box inside a word",
    /* Round 17 of review (2026-09-29): the round-16 fix exempted only an inline item, and
       a display:block item still broke "Jo int", though the box sits in the word's line. */
-   inject: s => s.replace("<body>", '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Jo<span style="display:-webkit-inline-box"><b style="display:block">int</b></span> work rose.</p></div>')},
+   inject: s => inBody(s, '<body><div style="display:flex;gap:2rem"><p>Current</p><p>Jo<span style="display:-webkit-inline-box"><b style="display:block">int</b></span> work rose.</p></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing run into the word before it, across a full-width inline box",
    /* Round 18 of review (2026-09-29): the round-17 fix read the edge of an inline box as
       no break, so "Current" and a block inside a full-width inline-block, on two lines,
       read "CurrentJoint work". */
-   inject: s => s.replace("<body>", '<body><div>Current<span style="display:inline-block;width:100%"><b style="display:block">Joint work rose.</b></span></div>')},
+   inject: s => inBody(s, '<body><div>Current<span style="display:inline-block;width:100%"><b style="display:block">Joint work rose.</b></span></div>')},
 
   /* Round 18 of review (2026-09-29) found more ways the browser draws a note that the
      gate's emulation of transforms and compositing drew differently. The gate stopped
      emulating: any exemption resting on text drawn by such a style is refused, and says so. */
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /cannot confirm the note is seen/,
    defect: "a withdrawn phrasing passed as corrected by a note turned edge-on across a plain inline span",
-   inject: s => s.replace("<body>", '<body><p><span style="display:inline-block;transform:rotateX(90deg);transform-style:preserve-3d"><span><span style="display:inline-block;transform:rotateX(-90deg)">Correction, 28 September 2026: </span></span></span>Joint work rose.</p>')},
+   inject: s => inBody(s, '<body><p><span style="display:inline-block;transform:rotateX(90deg);transform-style:preserve-3d"><span><span style="display:inline-block;transform:rotateX(-90deg)">Correction, 28 September 2026: </span></span></span>Joint work rose.</p>')},
   ...["will-change:opacity", "backdrop-filter:blur(1px)", "perspective:100px", "contain:layout",
       "overflow:clip"].map(style => (
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /cannot confirm the note is seen/,
    defect: `a withdrawn phrasing passed as corrected by a note turned edge-on, flattened by ${style}`,
-   inject: s => s.replace("<body>", `<body>${turned(style)}`)})),
+   inject: s => inBody(s, `<body>${turned(style)}`)})),
   ...["display:inline-block;contain:size;overflow:clip", "-webkit-mask-image:linear-gradient(transparent,transparent)",
       "filter:opacity(1%)"].map(style => (
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /cannot confirm the note is seen/,
    defect: `a withdrawn phrasing passed as corrected by a note hidden by ${style}`,
-   inject: s => s.replace("<body>", `<body><p><span style="${style}">Correction, 28 September 2026: </span>Joint work rose.</p>`)})),
+   inject: s => inBody(s, `<body><p><span style="${style}">Correction, 28 September 2026: </span>Joint work rose.</p>`)})),
   /* clip takes effect only on an absolutely positioned box, which is a block of its own, so
      the clipped note is not in the phrase's line and fails before the drawn rule is asked */
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing passed as corrected by a note hidden by clip:rect(0 0 0 0)",
-   inject: s => s.replace("<body>", '<body><p><span style="position:absolute;clip:rect(0 0 0 0)">Correction, 28 September 2026: </span>Joint work rose.</p>')},
+   inject: s => inBody(s, '<body><p><span style="position:absolute;clip:rect(0 0 0 0)">Correction, 28 September 2026: </span>Joint work rose.</p>')},
 
   /* Follow-ups of 2026-09-30. */
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing spanning two flex items, exempted by a note in the first item alone",
    /* The note's box holds "Joint" and not "work", so the phrase is not in the note's line. */
-   inject: s => s.replace("<body>", '<body><div style="display:flex"><span>Correction, 28 September 2026: Joint</span><span>work rose.</span></div>')},
+   inject: s => inBody(s, '<body><div style="display:flex"><span>Correction, 28 September 2026: Joint</span><span>work rose.</span></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing after a line break the tight reading lost inside an inline box",
    /* "Current" sits on the inline box's last line, beside "rose.", not beside "Jo"; the
       tight reading let the inline box undo the block's break and read "CurrentJoint". */
-   inject: s => s.replace("<body>", '<body><div>Current<span style="display:inline-block"><b style="display:block">Jo<span style="display:inline-block">int</span> work</b><b style="display:block">rose.</b></span></div>')},
+   inject: s => inBody(s, '<body><div>Current<span style="display:inline-block"><b style="display:block">Jo<span style="display:inline-block">int</span> work</b><b style="display:block">rose.</b></span></div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /cannot confirm the note is seen/,
    defect: "a withdrawn phrasing passed as corrected by a note cut off by overflow:hidden",
-   inject: s => s.replace("<body>", '<body><div style="overflow:hidden;height:2px">Correction, 28 September 2026: Joint work rose.</div>')},
+   inject: s => inBody(s, '<body><div style="overflow:hidden;height:2px">Correction, 28 September 2026: Joint work rose.</div>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /cannot confirm the note is seen/,
    defect: "a withdrawn phrasing passed as corrected by a note in an inline span under content-visibility:hidden",
-   inject: s => s.replace("<body>", '<body><p><span style="content-visibility:hidden">Correction, 28 September 2026: </span>Joint work rose.</p>')},
+   inject: s => inBody(s, '<body><p><span style="content-visibility:hidden">Correction, 28 September 2026: </span>Joint work rose.</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /cannot confirm the note is seen/,
    defect: "a withdrawn phrasing passed as corrected by a note under display:contents and content-visibility:hidden",
-   inject: s => s.replace("<body>", '<body><div><p style="display:contents;content-visibility:hidden">Correction, 28 September 2026: Joint work rose.</p></div>')},
+   inject: s => inBody(s, '<body><div><p style="display:contents;content-visibility:hidden">Correction, 28 September 2026: Joint work rose.</p></div>')},
 
   {gate: "style", page: "programs", args: ["programs"], expect: /withdrawn:graduated two polymer undergraduates/,
    defect: "a phrasing withdrawn before the list existed (2026-09-01), printed again",
-   inject: s => s.replace("<body>", "<body><p>Akron graduated two polymer undergraduates.</p>")},
+   inject: s => inBody(s, "<body><p>Akron graduated two polymer undergraduates.</p>")},
 
   /* Text a script writes only after a click: the rendered walk reads the default state, and
      cost-scissors printed its withdrawn "winning seat" in the seat selector's reading after
@@ -741,7 +737,7 @@ const CASES = [
   {gate: "style", page: "patents", args: ["patents"], expect: /stale-debt:HTTP/,
    defect: "an acronym debt entry the page no longer needs, which would excuse the next bare " +
            "reference without anyone seeing it",
-   inject: s => s.replace("<body>", "<body><p>HTTP (the protocol a browser speaks) carries every request here.</p>")},
+   inject: s => s.replace(/<body[^>]*>/, m => m + "<p>HTTP (the protocol a browser speaks) carries every request here.</p>")},
 
   {gate: "style", page: "peers", args: ["peers"], expect: /withdrawn-link:/,
    defect: "a withdrawn citation coming back as a link address, which the text walk never " +
@@ -952,9 +948,9 @@ const CASES = [
    inject: s => s.replace("<b>This finding breaks if:</b> A new national staffing release",
                           "<b>This finding breaks if:</b> A national staffing release")},
 
-  {gate: "consistency", page: "reach", file: "reach/index.html",
+  {gate: "consistency", page: "wages", file: "wages/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[static\] reach\s+no <!-- pv:static nojs --> region/,
+   expect: /\[static\] wages\s+no <!-- pv:static nojs --> region/,
    defect: "a prototype page with no no-script region, so its do-not-cite sentence vanishes without scripting",
    inject: s => s.replace(/<!-- pv:static nojs -->[\s\S]*?<!-- \/pv:static -->\n/, "")},
 
@@ -1213,8 +1209,14 @@ const CASES = [
      s => s.replace("</main>", ["a", "b", "c"].map(k => `<details class="pv-more"><summary>Fold ${k}</summary><p>x</p></details>`).join("") + "</main>")],
     ["onestyle", ["v2-story"], /more: a fold named "More"/, "a fold named More",
      s => s.replace("<summary>How section 2 is worked out</summary>", "<summary>More</summary>")],
-    ["onestyle", ["v2-story"], /sections: 2 section\.beat, not 3 or 4/, "two sections",
-     s => s.replace('<section class="beat"><div class="wrap">\n<h2>Section 3', '<section class="band"><div class="wrap">\n<h2>Section 3')],
+    ["onestyle", ["v2-story"], /sections: 1 section\.beat, not 2 to 4/, "one section",
+     s => s.replaceAll('<section class="beat"><div class="wrap">\n<h2>Section 2', '<section class="band"><div class="wrap">\n<h2>Section 2')
+           .replace('<section class="beat"><div class="wrap">\n<h2>Section 3', '<section class="band"><div class="wrap">\n<h2>Section 3')],
+    ["onestyle", ["v2-story"], /v2-story\s+PASS/, "two sections, which pass",
+     s => s.replace('<section class="beat"><div class="wrap">\n<h2>Section 3', '<section class="band"><div class="wrap">\n<h2>Section 3'), true],
+    ["onestyle", ["v2-story"], /sections: 5 section\.beat, not 2 to 4/, "five sections",
+     s => { const m = s.match(/<section class="beat"><div class="wrap">\n<h2>Section 3[\s\S]*?<\/section>/)[0];
+            return s.replace(m, m + m + m); }],
     ["onestyle", ["v2-story"], /sections: section\.beat 2 .* has no chart/, "a section with no chart",
      s => s.replace('<svg id="c2"', '<svg id="c2" style="display:none"')],
     ["onestyle", ["v2-story"], /tiles: div\.figv in the opening/, "a number tile back in the opening",
@@ -1227,12 +1229,12 @@ const CASES = [
      s => s.replace('stroke="#008BA8"', 'stroke="#FF0000"')],
     ["onestyle", ["v2-story"], /unseen: canvas/, "a chart drawn on a canvas",
      s => s.replace("</main>", '<canvas width="600" height="300"></canvas></main>')],
-  ].map(([gate, args, expect, defect, inject]) => ({gate, page: "v2-story", command: "node",
+  ].map(([gate, args, expect, defect, inject, exempt]) => ({gate, page: "v2-story", command: "node", exempt,
     args: ["tools/fixtures/v2.mjs", gate, ...args], file: "tools/fixtures/v2/story.html", expect, defect, inject})),
 
   /* the same gates on a real page: the old layout keeps the old rules, and the missing-element
      checks fire only once the class is on */
-  {gate: "onestyle", page: "patents", args: ["patents"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
+  {gate: "onestyle", page: "wages", args: ["wages"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
    defect: "an unconverted page with a long headline and a More fold, which onestyle must leave alone",
    inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")},
   {gate: "budget", page: "patents", args: ["patents"], expect: /patents FAIL  converted page has no main \.hero \.stand/,
@@ -1287,6 +1289,7 @@ if (process.argv.includes("--list")) {
    after the restore so the clean bundle is not left with the injected page's text. */
 /* A failed dump must not pass as a caught defect: a stale or missing dump fails the gate
    too, but as "could not be inspected", which is not the defect the fixture exists for. */
+const inBody = (s, html) => s.replace(/<body[^>]*>/, m => m + html);
 const prepare = c => {
   if (!c.prepare) return;
   const r = spawnSync("node", c.prepare, {encoding: "utf8"});

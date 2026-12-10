@@ -9,7 +9,7 @@
  *               prove this page wrong", "Words on this page", the method box, a chart's
  *               table twin, and anything folded inside one of those
  *   more        a fold named "More"
- *   sections    other than three or four section.beat, or one without a chart (SVG over 200 by 80)
+ *   sections    other than two to four section.beat, or one without a chart (SVG over 200 by 80)
  *   tiles       a number tile in the opening, or other than one marked key figure (.figv.key)
  *               outside the opening and after the first chart
  *   dark        a chart with an ancestor whose background has relative luminance under 0.4
@@ -59,7 +59,7 @@ function inspect([tokens, cls, unseenOk]) {
     if (/^more\W*$/i.test(s.textContent.trim())) out.push(`more: a fold named "${s.textContent.trim()}" in ${name(s.closest("section") || s.parentElement)}`);
 
   const beats = [...main.querySelectorAll("section.beat")];
-  if (beats.length < 3 || beats.length > 4) out.push(`sections: ${beats.length} section.beat, not 3 or 4`);
+  if (beats.length < 2 || beats.length > 4) out.push(`sections: ${beats.length} section.beat, not 2 to 4`);
   beats.forEach((b, i) => { if (![...b.querySelectorAll("svg")].some(big))
     out.push(`sections: section.beat ${i + 1} ("${(b.querySelector("h2")?.textContent || "").trim().slice(0, 40)}") has no chart`); });
 
