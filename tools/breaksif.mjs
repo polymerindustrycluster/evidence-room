@@ -64,8 +64,11 @@ const PROBE = () => {
     const line = document.querySelector(".pv-breaks");
     if (!svg) return "cannot inspect: no chart on the page";
     if (!line) return null;
+    /* the same rule as picviz.js CHART_TAIL, including its converted-page clause */
     const tail = e => e.matches("p.src, details, [id$='table'], [class*='legend']") ||
-      !!e.querySelector(":scope > .pv-table");
+      !!e.querySelector(":scope > .pv-table") ||
+      (document.body.classList.contains("pv-v2") && e.localName === "div" &&
+       e.children.length === 1 && e.firstElementChild.matches("p.src"));
     let at = svg.closest(".wrap > *") || svg;
     while (at.nextElementSibling && at.nextElementSibling !== line && tail(at.nextElementSibling))
       at = at.nextElementSibling;

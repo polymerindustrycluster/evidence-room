@@ -52,7 +52,7 @@
    "words_total": 2997
   },
   "key-figures": {
-   "words_shown": 910
+   "words_shown": 901
   },
   "freight": {
    "screens": 10,
@@ -118,8 +118,8 @@
   },
   "cost-scissors": {
    "screens": 10.2,
-   "words_shown": 1116,
-   "words_total": 3605,
+   "words_shown": 1051,
+   "words_total": 3501,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 643,
+   "words_total": 634,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -961,15 +961,15 @@
   {
    "page": "index",
    "measure": "words_total",
-   "from": 574,
-   "to": 643,
+   "from": 565,
+   "to": 634,
    "decision": "2026-12-09"
   },
   {
    "page": "key-figures",
    "measure": "words_shown",
-   "from": 878,
-   "to": 910,
+   "from": 869,
+   "to": 901,
    "decision": "2026-12-09"
   }
  ]

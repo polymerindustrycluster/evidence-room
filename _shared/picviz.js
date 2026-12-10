@@ -1251,8 +1251,12 @@ const PV = (() => {
      coldopen gate's definition. Every claim that has a breaks_if is listed, closed by
      default, just before the methodology box. tools/breaksif.mjs fails a listed story
      that lacks either, or whose line is anywhere but there. */
+  /* On a converted page a source line written into its own wrapper (a div holding only
+     p.src) is the chart's tail too, so "This finding breaks if" follows it rather than
+     splitting the chart from its source. Unconverted pages keep the old rule. */
   const CHART_TAIL = e => e.matches("p.src, details, [id$='table'], [class*='legend']") ||
-    !!e.querySelector(":scope > .pv-table");
+    !!e.querySelector(":scope > .pv-table") ||
+    (converted() && e.localName === "div" && e.children.length === 1 && e.firstElementChild.matches("p.src"));
   function breaksIf(spec, method) {
     const list = ((spec && spec.claims) || []).filter(c => c.breaks_if && c.guards);
     const hero = list.find(c => c.id === spec.hero);
