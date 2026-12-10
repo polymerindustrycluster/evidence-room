@@ -13,7 +13,6 @@
  * table views are collapsed hides half of what it publishes.
  */
 import {execFileSync} from "node:child_process";
-import {createHash} from "node:crypto";
 import {readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync} from "fs";
 import {resolve, dirname} from "path";
 import {fileURLToPath, pathToFileURL} from "url";
@@ -80,7 +79,6 @@ async function thumbs(names) {
   if (!list.length) return;
   execFileSync("python3", ["_data/build/stamp_cite.py"], {cwd: WEB});
   const browser = await launch();
-  const captures = new Map();
   try {
     for (const slug of list) {
       const page = await browser.newPage({viewport: {width: 1440, height: 900}, reducedMotion: "reduce"});
@@ -113,30 +111,10 @@ async function thumbs(names) {
         if (figures.length !== 1 || !figures[0].value || !figures[0].label)
           throw new Error(`expected one marked key figure with a value and label, found ${figures.length}`);
         if (!alt || chartIndex < 0) throw new Error("first chart needs a description");
-        const png = await page.locator("svg").nth(chartIndex).screenshot({animations: "disabled"});
-        const jpeg = await page.evaluate(async png => {
-          const img = new Image();
-          img.src = "data:image/png;base64," + png;
-          await img.decode();
-          const canvas = document.createElement("canvas");
-          canvas.width = 600;
-          canvas.height = 400;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
-          const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-          ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-          ctx.fillRect(0, 0, 600, 400);
-          const scale = Math.min(600 / img.width, 400 / img.height);
-          const w = img.width * scale, h = img.height * scale;
-          ctx.drawImage(img, (600 - w) / 2, (400 - h) / 2, w, h);
-          return canvas.toDataURL("image/jpeg", 0.83).split(",")[1];
-        }, png.toString("base64"));
-        const image = Buffer.from(jpeg, "base64");
-        if (image.length >= 60_000) throw new Error(`thumbnail is ${image.length} bytes`);
-        captures.set(slug, image);
-        manifest[slug] = {inputs: before[slug], image: createHash("sha256").update(image).digest("hex"),
-          alt, figure: figures[0]};
-        console.log(`${slug}: ${image.length} bytes, ${figures[0].value} ${figures[0].label}`);
+        // The hub shows no story's chart picture any more (three drawn pictures come from
+        // _data/build/draw_hub_pictures.py); the capture records the key figure and the chart's description.
+        manifest[slug] = {inputs: before[slug], alt, figure: figures[0]};
+        console.log(`${slug}: ${figures[0].value} ${figures[0].label}`);
       } catch (error) {
         throw new Error(`${slug}: ${error.message}`, {cause: error});
       } finally {
@@ -146,7 +124,6 @@ async function thumbs(names) {
     const after = inputs();
     for (const slug of list)
       if (before[slug] !== after[slug]) throw new Error(`${slug}: inputs changed during capture`);
-    for (const [slug, image] of captures) writeFileSync(resolve(dir, `${slug}.jpg`), image);
     const ordered = Object.keys(before).filter(slug => manifest[slug]).map(slug => [slug, manifest[slug]]);
     writeFileSync(manifestPath, JSON.stringify(Object.fromEntries(ordered), null, 2) + "\n");
   } finally {
