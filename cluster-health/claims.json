@@ -421,7 +421,7 @@
    "actual": "([x for x in D['h']['register']['disclosed'] if x['year'] in (2022, 2025)], D['tide']['trend'], tofixed((one(x['us_register_emp'] for x in D['tide']['trend'] if x['year'] == 2025) / one(x['us_register_emp'] for x in D['tide']['trend'] if x['year'] == 2022) - 1) / (one(x['balanced'] for x in D['h']['register']['disclosed'] if x['year'] == 2025) / one(x['balanced'] for x in D['h']['register']['disclosed'] if x['year'] == 2022) - 1), 4))",
    "falsified_if": "Either series revises the two rates apart, or the region stops falling faster than its industry. Re-based twice. 2026-08-30: a naive reader caught the first version comparing the region's three-industry register to a national series of 326 alone, a one-industry tide under a three-industry fall. 2026-09-01: the window was 2023 to 2025 while the run it explains is 2022 to 2025, and a three-year fall divided by a two-year tide is not a share of anything. On the matched window the industry accounts for 72 percent rather than the 60 the page printed, which moves the reading and not only the arithmetic.",
    "counts": [
-    {"figure": "from 909,558 in 2022 to 857,341 in 2025, down 5.7 percent", "noun": "United States"},
+    {"figure": "from 909,558 in 2022 to 857,341 in 2025, down 5.7 percent", "noun": ["United States", "nationally"]},
     {"figure": "fell 7.9 percent", "noun": "count"}
    ]
   }

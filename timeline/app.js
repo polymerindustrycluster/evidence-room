@@ -51,8 +51,8 @@ function loadData(file) {
      teals 0.9 L* apart, which is one color at dot and chip size, and the Designations
      teal was the same hex as the cadence chart's "since designation" story bar. This set
      drops teal from four of the five lanes, spreads them over 24.7-48.5 L* (min pairwise
-     gap 5.4) and keeps every one at or above 4.5:1 on white, because these hues are read
-     as text in the lane names, the chips and the table. */
+     gap 5.4) and keeps the dots distinct; two of them fall under 4.5:1 on white, so lane names are set
+     in ink and the colour stays on the dots and swatches. */
   const LANE_COLOR = {
     desig: '#073F49', rd: '#A32A78', work: '#C85F0C', startup: '#008BA8', infra: '#585955',
   };
@@ -205,7 +205,7 @@ function loadData(file) {
       svg.appendChild(el('rect', { class: 'lane-band' + (i % 2 ? ' alt' : ''),
         x: 0, y: ln.y, width: W, height: ln.h, rx: 8 }));
       svg.appendChild(el('text', { class: 'lane-name', x: 4, y: ln.y + 24,
-        fill: LANE_COLOR[ln.key] }, ln.name));
+        fill: '#141A1C' }, ln.name));
       const shown = ln.evs.length;
       svg.appendChild(el('text', { class: 'lane-count', x: 4, y: ln.y + 45 },
         shown === ln.all ? `${shown} events` : `${shown} of ${ln.all} events`));
@@ -377,7 +377,7 @@ function loadData(file) {
 
     lanes.forEach((ln) => {
       svg.appendChild(el('text', { class: 'pnl-name', x: 4, y: ln.y + 12,
-        fill: LANE_COLOR[ln.key] }, ln.name));
+        fill: '#141A1C' }, ln.name));
       svg.appendChild(el('text', { class: 'pnl-count', x: plotR, y: ln.y + 12,
         'text-anchor': 'end' },
         ln.evs.length === ln.all ? `${ln.evs.length}` : `${ln.evs.length} of ${ln.all}`));
@@ -1050,7 +1050,7 @@ function loadData(file) {
     panel.textContent = '';
     panel.appendChild(h('button', { class: 'p-close', type: 'button', 'aria-label': 'Close',
       onclick: closePanel, text: '×' }));
-    panel.appendChild(h('p', { class: 'p-kind', style: `color:${LANE_COLOR[e.laneKey]}`, text: e.lane }));
+    panel.appendChild(h('p', { class: 'p-kind', text: e.lane }));
     panel.appendChild(h('h2', { id: 'panel-title', text: e.title }));
     const meta = h('dl', { class: 'p-meta' }, [
       h('div', {}, [h('dt', { text: 'Date' }), h('dd', { text: showDate(e) })]),
@@ -1111,7 +1111,6 @@ function loadData(file) {
     const lf = document.getElementById('lane-filters');
     DATA.lanes.forEach((ln) => {
       const b = h('button', { class: 'chip', type: 'button', 'aria-pressed': 'true',
-        style: `color:${LANE_COLOR[ln.key]}`,
         onclick: () => { offLane.has(ln.key) ? offLane.delete(ln.key) : offLane.add(ln.key);
           b.setAttribute('aria-pressed', String(!offLane.has(ln.key))); refresh(); } }, [
         h('span', { class: 'sw', style: `background:${LANE_COLOR[ln.key]}` }),

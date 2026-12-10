@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "d8e5c2d7604aa0fd6cde058c3f9522582dfae3c55d8dcf4d383a4c9a91380a0c",
+    "inputs": "5615a290b40db1a753812d47f095a35bedc06d7a2d285075be38ccc4707d7b61",
     "alt": "Federal chemical, plastics and rubber manufacturing obligations by fiscal year in 2025 dollars, with the EDA Tech Hub award drawn as a horizontal line across the bars and a dashed line at the $41.4 million average of the seven finished years, FY2019 to FY2025. Two years, 2019 and 2021, exceed the award. FY2019 reaches $59.9 million and FY2021 $55.7 million.",
     "figure": {
       "value": "$41.4M",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "44872c03e462ef57626e578b654df3091d3112b902424c672d417cf3a54960f9",
+    "inputs": "ecd6fa4dc7ddcfdb5c2b6534b2c30c6edf2740dff2443e3c3dfc82ee4e371e6a",
     "alt": "Every organization named so far as receiving this money, one row each, ordered by size. Nine of the twenty-one clear a million dollars and hold ninety-six percent of the $79.2 million named; twelve get under a million each, $2.9 million between them. The longest single row is the polymer pilot facility at $18.5 million.",
     "figure": {
       "value": "$85.3M",
@@ -162,7 +162,7 @@
     }
   },
   "chain": {
-    "inputs": "78f3bb6fb79665165fb438828c510483ec944b215b88df733ba7ae4c0c8e68be",
+    "inputs": "23fb482ceaacae0888622b170ae395674881da9380b439282abe56156e9ad24c",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -207,7 +207,7 @@
     }
   },
   "timeline": {
-    "inputs": "381b1fee9dc790163a0d9b36aacaab156966c4e2af67228fa23fe8c0cd642d70",
+    "inputs": "b3242ed45d4efdd5540a861b445d16c24dcca958c96561e48f4f998ff3293803",
     "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
     "figure": {
       "value": "66",

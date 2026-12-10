@@ -1066,15 +1066,16 @@ function loadData(file) {
       [n + ', match', S[id].matchAmount, '#BDB7AC']]);
     barRows('routes', rows, 'routes', mob);
     const t = DATA.meta.totals, named = DATA.recipients.reduce((a, r) => a + r.total, 0);
-    const rest = t.awards - named;
+    const bal = (id) => G.programs.get(id).amount - G.progOut.get(id).reduce((a, o) => a + o.award.amount, 0);
+    const s6 = bal('oh-startup'), rd = bal('oh-rd');
     barRows('recon', [['Names a recipient', named, '#188295', fmtHero],
-      ['Synthe6 through Bounce, not yet named', 3520000, '#008BA8'],
-      ['Translational R&D, not yet awarded', rest - 3520000, '#BDB7AC']], 'recon', mob);
+      ['Synthe6 through Bounce, not yet named', s6, '#008BA8'],
+      ['Translational R&D, awaiting a sub-grant', rd, '#BDB7AC']], 'recon', mob);
     document.getElementById('routestable').innerHTML = PV.tableView('rt', 'Award and match by route',
       ['Route', 'Awarded', 'Match promised'], route.map(([id, n]) => [n, fmt(S[id].award), fmt(S[id].matchAmount)]));
     document.getElementById('recontable').innerHTML = PV.tableView('rc', 'Where the $85.3M stands',
-      ['Part', 'Amount'], [['Names a recipient', fmtHero(named)], ['Synthe6 through Bounce', fmt(3520000)],
-        ['Translational R&D not yet awarded', fmt(rest - 3520000)]]);
+      ['Part', 'Amount'], [['Names a recipient', fmtHero(named)], ['Synthe6 through Bounce', fmt(s6)],
+        ['Translational R&D awaiting a sub-grant', fmt(rd)]]);
   }
   addEventListener('resize', () => { if (DATA) drawSmallCharts(); });
 

@@ -450,7 +450,7 @@ const CASES = [
 
   {gate: "style", page: "revisions", args: ["revisions"],
    defect: "an em-dash in published prose, which the house style law forbids",
-   inject: s => s.replace("<body>", '<body><p>A banned em-dash \u2014 here.</p>')},
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>A banned em-dash \u2014 here.</p>')},
 
   {gate: "style", page: "revisions", args: ["revisions"],
    defect: "a straight quote in published prose, still caught after the rule was narrowed",
@@ -460,7 +460,7 @@ const CASES = [
       written for, so the prose half is pinned here. The verbatim half cannot be expressed
       as an injection in this harness (it asserts injected=FAIL) and was checked by hand
       both ways when the change was made. */
-   inject: s => s.replace("<body>", '<body><p>A reader said "this is prose" here.</p>')},
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>A reader said "this is prose" here.</p>')},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a phrasing a published correction withdrew, printed again outside a correction note",
@@ -1351,7 +1351,7 @@ for (const c of selected) {
     before = baselines.check(c, snapshot, () => run(c)); // fresh inputs, known clean command
     const src = originalBytes.toString("utf8");
     const hurt = c.inject(src);
-    if (hurt === src) throw new Error("injection changed nothing — the fixture is stale");
+    if (hurt === src) throw new Error(`injection changed nothing — the fixture is stale: ${c.gate}${c.page ? "/" + c.page : ""} (${c.defect})`);
     writeFileSync(f, hurt);
     restoreTimes(f, originalTimes);
     prepare(c);

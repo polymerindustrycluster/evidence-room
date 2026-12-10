@@ -282,8 +282,8 @@ function drawMap(hits) {
   hits.forEach(c => liveCount[c.c] = (liveCount[c.c]||0) + 1);
   const filtered = state.q.trim() !== "" || state.tier !== null;
 
-  /* Six classes from the colour tokens: grey for none, the action teal at three strengths, then ink and deep. */
-  const KS = [["#E4E0D8", 1], ["#188295", .18], ["#188295", .35], ["#188295", .55], ["#0C6473", 1], ["#073F49", 1]];
+  /* Six classes from the colour tokens: pale grey for none, lighter than the first teal step so a darker county always holds more records, the action teal at three strengths, then ink and deep. */
+  const KS = [["#EFEDE8", 1], ["#188295", .18], ["#188295", .35], ["#188295", .55], ["#0C6473", 1], ["#073F49", 1]];
   const cls = count => count === 0 ? 0 : 1 + [25, 50, 100, 200].filter(boundary => count >= boundary).length;
   const shade = count => KS[cls(count)][0];
   const alpha = count => KS[cls(count)][1];
@@ -591,24 +591,24 @@ const VIZ = await PV.data("viz-data.json");
   const rows = [["Stage role", stageN, "#188295"],
     ["Supporting roles only", cls - stageN, "#BDB7AC"],
     ["No value-chain role", meta.unclassified, "#E4E0D8"]];
-  const MOB = matchMedia("(max-width:640px)");
   const drawRoles = () => {
-    const W = MOB.matches ? 375 : 1100, bh = MOB.matches ? 22 : 28, gap = 16;
-    const {svg} = PV.chart("roles", {W, H: 12 + rows.length * (bh + gap), m: {t: 12, r: 8, b: 8, l: 8}});
-    const lw = MOB.matches ? 150 : 230, pad = MOB.matches ? 50 : 80, mx = Math.max(...rows.map(r => r[1]));
+    const W = Math.max(300, Math.round(document.getElementById("roles").parentElement.clientWidth));
+    const stack = W < 640, bh = stack ? 20 : 28, gap = stack ? 10 : 16, lh = stack ? 19 : 0, lw = stack ? 0 : 230, pad = 80, rh = bh + lh + gap;
+    const {svg} = PV.chart("roles", {W, H: 12 + rows.length * rh, m: {t: 12, r: 8, b: 8, l: 8}});
+    const mx = Math.max(...rows.map(r => r[1]));
     const x = v => lw + v / mx * (W - lw - pad);
     rows.forEach(([lab, v, c], i) => {
-      const y = 12 + i * (bh + gap);
-      PV.txt(svg, lab, {x: 0, y: y + bh / 2 + 5, class: "pv-lab"});
-      PV.el("rect", {x: lw, y, width: x(v) - lw, height: bh, fill: c}, svg);
+      const y = 12 + i * rh + lh;
+      PV.txt(svg, lab, {x: 0, y: stack ? y - 5 : y + bh / 2 + 5, class: "pv-lab"});
+      PV.el("rect", {x: lw, y, width: Math.max(x(v) - lw, 2), height: bh, fill: c}, svg);
       PV.txt(svg, N(v), {x: x(v) + 8, y: y + bh / 2 + 5, class: "pv-lab"}, svg);
     });
-    svg.setAttribute("viewBox", `0 0 ${W} ${12 + rows.length * (bh + gap)}`);
+    svg.setAttribute("viewBox", `0 0 ${W} ${12 + rows.length * rh}`);
   };
   document.getElementById("rolestable").innerHTML = PV.tableView("rl", "Records by role",
     ["Records", "Count"], rows.map(([l, v]) => [l, N(v)]));
   drawRoles();
-  MOB.addEventListener("change", drawRoles);
+  addEventListener("resize", drawRoles);
 }
 
 drawCoverage();

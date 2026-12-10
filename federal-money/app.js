@@ -548,17 +548,22 @@ function recipsMobile() {
      The figure now tells the reader a bar half as long is an award about half the size,
      which is only true of a rule with no floor under it. Same maximum width, no floor:
      the shortest is 24px, legible without lying. */
-  const BH = 22, GAP = 12, mob = window.innerWidth < 600, W = Math.max(300, Math.round(document.getElementById("leadsc").parentElement.clientWidth)),
-    lw = mob ? 120 : 300, pad = 60;
-  const {svg} = PV.chart("leadsc", {W, H: A.leads.length * (BH + GAP) + 8, m: {t: 4, r: 4, b: 4, l: 4}});
-  const short2 = n => mob ? n.split(/[ (,]/)[0] : n;
-  A.leads.forEach((l, i) => {
-    const y = 4 + i * (BH + GAP), bw = (W - lw - pad) * l.amount / wide;
-    txt(svg, short2(l.name), {x: lw - 8, y: y + BH - 6, "text-anchor": "end", class: "pv-lab"});
-    el("rect", {x: lw, y, width: Math.max(bw, 2), height: BH, fill: SEQ[5]}, svg);
-    txt(svg, short(l.amount), {x: lw + bw + 8, y: y + BH - 6, class: "pv-lab"});
-  });
-  svg.setAttribute("viewBox", `0 0 ${W} ${A.leads.length * (BH + GAP) + 8}`);
+  /* Under 600px the name sits above its bar, whole; beside it a phone can only fit the first word. */
+  const drawLeads = () => {
+    const W = Math.max(300, Math.round(document.getElementById("leadsc").parentElement.clientWidth)),
+      stack = W < 600, BH = stack ? 18 : 22, GAP = stack ? 10 : 12, LH = stack ? 19 : 0, lw = stack ? 0 : 300, pad = 60,
+      RH = BH + LH + GAP, H = A.leads.length * RH + 8;
+    const {svg} = PV.chart("leadsc", {W, H, m: {t: 4, r: 4, b: 4, l: 4}});
+    A.leads.forEach((l, i) => {
+      const y = 4 + i * RH + LH, bw = (W - lw - pad) * l.amount / wide;
+      txt(svg, l.name, stack ? {x: 0, y: y - 5, class: "pv-lab"} : {x: lw - 8, y: y + BH - 6, "text-anchor": "end", class: "pv-lab"});
+      el("rect", {x: lw, y, width: Math.max(bw, 2), height: BH, fill: SEQ[5]}, svg);
+      txt(svg, short(l.amount), {x: lw + bw + 8, y: y + BH - 6, class: "pv-lab"});
+    });
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  };
+  drawLeads();
+  addEventListener("resize", drawLeads);
   document.getElementById("leadstable").innerHTML = tableView("leads", "The seven named awards",
     ["Award", "What it funds", "Amount"], A.leads.map(l => [l.name, l.funds, short(l.amount)]));
   /* The source line a reader can act on. What stood here named a script, a file path and
