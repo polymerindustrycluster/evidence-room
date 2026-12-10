@@ -80,14 +80,14 @@ function loadData(file) {
   // `deep` paints the solid stem; `textInk` is the only value allowed on white
   // type — each measured at or above 4.5:1 so small labels stay legible.
   const TINT = {
-    eda:  { solid: '#1A8A9E', deep: '#0C6473', textInk: '#0C6473', chipBg: '#D3EAEF', chipFg: '#0A5361' },
+    eda:  { solid: '#188295', deep: '#0C6473', textInk: '#0C6473', chipBg: '#E4E0D8', chipFg: '#141A1C' },
     // `ohio` is the source hue; `hub` is the same green used for the hub's own
     // workstreams. Same value, two names, because they mean different things.
-    ohio: { solid: '#8FAE2B', deep: '#6E8A1E', textInk: '#4F6310', chipBg: '#E2EDC6', chipFg: '#3D4E0D' },
-    hub:  { solid: '#8FAE2B', deep: '#6E8A1E', textInk: '#4F6310', chipBg: '#E2EDC6', chipFg: '#3D4E0D' },
-    rd:   { solid: '#5E7A10', deep: '#4C630C', textInk: '#3E520A', chipBg: '#DCE7BE', chipFg: '#34450A' },
-    s6:   { solid: '#B8D637', deep: '#93AE22', textInk: '#4A5A12', chipBg: '#EDF5C9', chipFg: '#4A5A12' },
-    apex: { solid: '#E5673E', deep: '#C24E27', textInk: '#B04521', chipBg: '#FADCD1', chipFg: '#8A3419' }
+    ohio: { solid: '#B8D637', deep: '#585955', textInk: '#141A1C', chipBg: '#E4E0D8', chipFg: '#141A1C' },
+    hub:  { solid: '#B8D637', deep: '#585955', textInk: '#141A1C', chipBg: '#E4E0D8', chipFg: '#141A1C' },
+    rd:   { solid: '#BDB7AC', deep: '#656661', textInk: '#141A1C', chipBg: '#E4E0D8', chipFg: '#141A1C' },
+    s6:   { solid: '#008BA8', deep: '#0C6473', textInk: '#141A1C', chipBg: '#E4E0D8', chipFg: '#141A1C' },
+    apex: { solid: '#C85F0C', deep: '#C85F0C', textInk: '#141A1C', chipBg: '#E4E0D8', chipFg: '#141A1C' }
   };
   const chipClass = (chip) => 'chip chip--' + chip.replace(/[^A-Z0-9]/gi, '');
 
@@ -1043,18 +1043,49 @@ function loadData(file) {
      $106.3M IS STILL THE PAGE'S TOTAL and still the figure the hub, the scorecard and the
      accountability page carry for this quantity. What changed is which number the reader
      meets first and whether the parts arrive with it. */
+  /* Two small bar charts of figures the page already prints. */
+  function barRows(id, rows, key, mob) {
+    const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth));
+    const stack = W < 640, bh = stack ? 16 : 24, gap = stack ? 8 : 10, lw = stack ? 0 : 300, lh = stack ? 19 : 0;
+    const H = 12 + rows.length * (bh + lh + gap);
+    const { svg } = PV.chart(id, { W, H, m: { t: 12, r: 8, b: 8, l: 8 } });
+    const mx = Math.max(...rows.map((r) => r[1]));
+    rows.forEach(([lab, v, c, fm], i) => {
+      const y = 12 + i * (bh + lh + gap) + lh, w = v / mx * (W - lw - 80);
+      PV.txt(svg, lab, { x: 0, y: stack ? y - 6 : y + bh / 2 + 5, class: 'pv-lab' });
+      PV.el('rect', { x: lw, y, width: Math.max(w, 2), height: bh, fill: c }, svg);
+      PV.txt(svg, (fm || fmt)(v), { x: lw + w + 8, y: y + bh / 2 + 5, class: 'pv-lab' }, svg);
+    });
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  }
+  function drawSmallCharts() {
+    const mob = matchMedia('(max-width:640px)').matches;
+    const S = Object.fromEntries(DATA.sources.map((x) => [x.id, x]));
+    const route = [['eda', 'EDA Tech Hub'], ['ohio', 'Ohio Innovation Hub'], ['apex', 'Good Jobs Challenge']];
+    const rows = route.flatMap(([id, n]) => [[n + ', awarded', S[id].award, '#188295'],
+      [n + ', match', S[id].matchAmount, '#BDB7AC']]);
+    barRows('routes', rows, 'routes', mob);
+    const t = DATA.meta.totals, named = DATA.recipients.reduce((a, r) => a + r.total, 0);
+    const bal = (id) => G.programs.get(id).amount - G.progOut.get(id).reduce((a, o) => a + o.award.amount, 0);
+    const s6 = bal('oh-startup'), rd = bal('oh-rd');
+    barRows('recon', [['Names a recipient', named, '#188295', fmtHero],
+      ['Synthe6 through Bounce, not yet named', s6, '#008BA8'],
+      ['Translational R&D, awaiting a sub-grant', rd, '#BDB7AC']], 'recon', mob);
+    document.getElementById('routestable').innerHTML = PV.tableView('rt', 'Award and match by route',
+      ['Route', 'Awarded', 'Match promised'], route.map(([id, n]) => [n, fmt(S[id].award), fmt(S[id].matchAmount)]));
+    document.getElementById('recontable').innerHTML = PV.tableView('rc', 'Where the $85.3M stands',
+      ['Part', 'Amount'], [['Names a recipient', fmtHero(named)], ['Synthe6 through Bounce', fmt(s6)],
+        ['Translational R&D awaiting a sub-grant', fmt(rd)]]);
+  }
+  addEventListener('resize', () => { if (DATA) drawSmallCharts(); });
+
   function renderHero() {
+    drawSmallCharts();
     const t = DATA.meta.totals;
     const named = DATA.recipients.reduce((a, r) => a + r.total, 0);
     PV.figures([
       ['key', `<span id="hero-count" data-value="${t.awards}">${fmtHero(t.awards)}</span>`,
         'Awarded by government', 'the three signed awards this page follows', {scope: "hero-awards-match"}],
-      ['', fmtHero(t.match), 'Promised beside it',
-        'match and cost share from partners, not the state: promised, not awarded', {scope: "hero-awards-match"}],
-      ['', fmtHero(t.total), 'The two added together',
-        'the total the region reports as secured', {scope: "total-secured"}],
-      ['', fmtHero(named), 'Already names a recipient',
-        `of the money awarded; the other ${fmt(t.awards - named)} sits in two Ohio lines`, {scope: "named-vs-awarded"}]
     ]);
   }
 
@@ -1500,7 +1531,7 @@ function loadData(file) {
     [...svg.childNodes].slice(1).forEach((n) => svg.removeChild(n));
     const add = (tag, attrs, text) => { const n = el(tag, attrs, text); svg.appendChild(n); return n; };
 
-    const MARK = '#7ADAEA', KEY = '#C6E2E6';
+    const MARK = '#188295', KEY = '#585955', INKC = '#141A1C';
     const LABEL = { 'font-size': 15, 'font-weight': 700 };
 
     const reading = M ? `${over} of ${rows.length} clear $1M, taking ${share}%`
@@ -1539,7 +1570,7 @@ function loadData(file) {
 
     const ay = m.t + rows.length * rowH + 8;
     add('line', { x1: m.l, y1: ay, x2: m.l + w, y2: ay,
-      stroke: 'rgba(255,255,255,.32)', 'stroke-width': 1 });
+      stroke: '#BDB7AC', 'stroke-width': 1 });
     (M ? [0, 10e6] : [0, 5e6, 10e6, 15e6]).forEach((v) => {
       add('text', { ...LABEL, x: X(v), y: H - 10, 'text-anchor': 'middle', fill: KEY },
         v ? '$' + v / 1e6 + 'M' : '$0');
@@ -1548,12 +1579,12 @@ function loadData(file) {
     /* The reading. The phone has no room for the whole sentence on one line, so it takes
        three of its own; the wide layout says it in two. */
     if (M) {
-      add('text', { ...LABEL, x: m.l, y: 16, fill: '#fff' },
+      add('text', { ...LABEL, x: m.l, y: 16, fill: INKC },
         `Where the ${fmtHero(named)} lands:`);
-      add('text', { ...LABEL, x: m.l, y: 36, fill: '#fff' }, 'one row per recipient');
+      add('text', { ...LABEL, x: m.l, y: 36, fill: INKC }, 'one row per recipient');
       add('text', { ...LABEL, x: m.l, y: 56, fill: KEY }, reading);
     } else {
-      add('text', { ...LABEL, x: m.l, y: 16, fill: '#fff' },
+      add('text', { ...LABEL, x: m.l, y: 16, fill: INKC },
         `Where the ${fmtHero(named)} lands: one row per recipient`);
       add('text', { ...LABEL, x: m.l, y: 36, fill: KEY }, reading);
     }
@@ -1561,15 +1592,15 @@ function loadData(file) {
     // The longest row, named where it ends, with a leader down to it: a direct label is
     // the primary decoding here, and there is no legend to shuttle to.
     const tx = X(top.total), ty = oneLine ? 36 : (M ? 79 : 58);
-    add('text', { ...LABEL, x: tx, y: ty, 'text-anchor': 'end', fill: '#fff' }, topLabel);
+    add('text', { ...LABEL, x: tx, y: ty, 'text-anchor': 'end', fill: INKC }, topLabel);
     add('line', { x1: tx, y1: ty + 5, x2: tx, y2: rowY(0) - 4,
-      stroke: 'rgba(255,255,255,.5)', 'stroke-width': 1 });
+      stroke: '#BDB7AC', 'stroke-width': 1 });
 
     /* The tail, bracketed rather than labelled row by row: twelve rows at this scale
        cannot each carry a name, and the claim is about the group, not its members. */
     const bx = M ? 30 : 52;
     add('line', { x1: bx, y1: rowY(over) - rowH / 2 - 1, x2: bx, y2: rowY(rows.length - 1) + rowH / 2 + 1,
-      stroke: 'rgba(255,255,255,.4)', 'stroke-width': 1 });
+      stroke: '#BDB7AC', 'stroke-width': 1 });
     add('text', { ...LABEL, x: bx + 8, y: (rowY(over) + rowY(rows.length - 1)) / 2 + 5, fill: KEY },
       M ? `${under} under $1M` : `${under} recipients under $1M each`);
   }

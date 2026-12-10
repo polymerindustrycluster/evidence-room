@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Northeast Ohio Polymer Cluster Health</title>
+<title>Jobs Fell After 2022; Workplace Counts Held Steady</title>
 <meta name="description" content="Five measures of the Northeast Ohio polymer cluster: jobs, paint concentration, pay, degrees and federal money. Each carries its baseline, how far it normally moves, and what it cannot see.">
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="pv-v2">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 <header class="mast">
@@ -25,49 +25,53 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>Are jobs and workplaces moving together?</p>
-    <h1>The region has fewer plastics-and-rubber jobs at roughly as many workplaces.</h1>
+    <h1>Jobs fell after 2022; workplace counts held steady</h1>
     <p class="stand" id="stand"></p>
-    <p class="byline">By <b>John Swanson</b>, Polymer Industry Cluster desk &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI) &middot; Recomputed from
-      QCEW annual files and the linked Evidence Room data</p>
+    <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-05">5 December 2026</time>. <span data-pv-corr-sum>27 corrections since publication. Headline wording last changed 11 September 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/cluster-health/index.html">repository history</a>). See them in the <a href="../corrections/?page=cluster-health">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-10">10 December 2026</time>. <span data-pv-corr-sum>27 corrections since publication. Headline wording last changed 10 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/cluster-health/index.html">repository history</a>). See them in the <a href="../corrections/?page=cluster-health">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>NAICS 326 · PIC-12 · 2022–2025 annual avg · BLS QCEW</li></ul>
 <p><b>This finding breaks if:</b> Revised records show no 2022 to 2025 job loss, or workplaces moving over 5 percent.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Northeast Ohio Polymer Cluster Health</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-05">5 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/cluster-health/">https://polymerindustrycluster.github.io/evidence-room/cluster-health/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Jobs Fell After 2022; Workplace Counts Held Steady</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-10">10 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/cluster-health/">https://polymerindustrycluster.github.io/evidence-room/cluster-health/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
-  </div>
-</section>
-
-<section class="band" id="workplaces">
-  <div class="wrap">
-    <h2>The recent job decline outpaced the change in workplaces</h2>
-    <p class="lede" id="workplaceslede"></p>
     <p class="fig-title">Fewer jobs at roughly as many workplaces</p>
     <p class="fig-sub">Annual averages, indexed to 2022 = 100. Scale starts above zero.</p>
     <div class="legend"><span><i class="ln" style="background:#C85F0C"></i>Jobs</span><span><i class="ln" style="background:#0C6473"></i>Establishments</span></div>
     <div class="chart"><svg id="workplaces-chart" role="img" aria-labelledby="workplaces-t"><title id="workplaces-t">PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.</title></svg></div>
     <p class="src">Source: <a href="https://data.bls.gov/cew/doc/access/csv_data_slices.htm">BLS QCEW annual files</a>, private ownership, NAICS 326, all twelve PIC counties.</p>
-    <div class="hero-row" id="figs"></div>
     <div id="workplacestable"></div>
-    <details class="pv-more"><summary>More</summary><p>Both fell over ten years. All twelve county employment figures are disclosed in every year shown. Establishments are workplaces reported in the records, not unique companies.</p><p id="workplaceswindows"></p></details>
-    <p class="note">Openings and closures can offset each other.</p>
-    <details class="pv-more"><summary>More</summary><p>QCEW industry reclassification and changes in multi-unit employer reporting can also affect establishment counts. Jobs per establishment is not productivity, and these records cannot identify automation or labor shortages as the cause.</p></details>
+    <p class="body" id="workplaceslede"></p>
+    <details class="pv-more"><summary>Establishments, and what these counts cannot see</summary><p>Both fell over ten years. All twelve county employment figures are disclosed in every year shown. Establishments are workplaces reported in the records, not unique companies.</p><p id="workplaceswindows"></p><p class="note">Openings and closures can offset each other.</p><p>QCEW industry reclassification and changes in multi-unit employer reporting can also affect establishment counts. Jobs per establishment is not productivity, and these records cannot identify automation or labor shortages as the cause.</p></details>
+  </div>
+</section>
+
+<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
+
+<section class="beat" id="workplaces">
+  <div class="wrap">
     <h2>Plastics and rubber lost jobs nationally too</h2>
     <p class="lede" id="workplacescompare"></p>
-    <details class="pv-more"><summary>More</summary><p id="workplacescomparemore"></p></details>
+    <p class="fig-sub">Change in jobs, 2022 to 2025.</p>
+    <div class="chart"><svg id="cmp" role="img" aria-labelledby="cmp-t"><title id="cmp-t">Bar chart of the change in jobs from 2022 to 2025 for PIC-12, Ohio, the United States, bordering states and manufacturing.</title></svg></div>
     <div id="workplacesbenchmarks"></div>
     <p class="src">Comparisons cover Ohio’s neighboring states.</p>
-    <details class="pv-more"><summary>More</summary><p>They provide context, not a matched peer experiment. State boundaries are stable; Ohio and the United States include PIC-12. The manufacturing row uses NAICS 31–33 separately.</p></details>
+    <details class="pv-more"><summary>How the comparisons are read</summary><p id="workplacescomparemore"></p><p>They provide context, not a matched peer experiment. State boundaries are stable; Ohio and the United States include PIC-12. The manufacturing row uses NAICS 31–33 separately.</p><p id="workplacescountymore"></p></details>
+  </div>
+</section>
+
+<section class="beat">
+  <div class="wrap">
     <h2>Summit had the largest county job decline</h2>
     <p class="lede" id="workplacescounty"></p>
-    <details class="pv-more"><summary>More</summary><p id="workplacescountymore"></p></details>
+    <p class="fig-sub">Change in jobs by county, 2022 to 2025.</p>
+    <div class="chart"><svg id="cty" role="img" aria-labelledby="cty-t"><title id="cty-t">Bar chart of the change in plastics-and-rubber jobs from 2022 to 2025 in each of the twelve counties.</title></svg></div>
     <div id="workplacescounties"></div>
   </div>
 </section>
 
-<section class="band">
+<section class="beat">
   <div class="wrap">
     <h2>Each measure in its own range</h2>
     <p class="lede" id="standlede"></p>
@@ -75,9 +79,9 @@
     <div class="legend">
       <span><i style="background:#0C6473;border-radius:50%"></i> Where the measure sits
         in its latest year, on a measure that has a better end</span>
-      <span><i style="background:#9A948A;border-radius:50%"></i> The one measure with no
+      <span><i style="background:#6A716D;border-radius:50%"></i> The one measure with no
         better end</span>
-      <span><i class="ln" style="background:#D8D2C8"></i> Its own lowest to its own
+      <span><i class="ln" style="background:#E4E0D8"></i> Its own lowest to its own
         highest published year</span>
     </div>
     <div class="chart"><svg id="stand-chart" role="img" aria-labelledby="stand-t">
@@ -91,11 +95,11 @@
     <div id="standsrc"></div>
 
     <p class="body-note">Across plastics and rubber, resin, and paint, the 2022–2025 job count fell 7.9 percent on consistently disclosed county-industry figures, against 5.7 percent nationally.</p>
-    <details class="pv-more"><summary>More</summary><p>Private employment in those three across the United States went from 909,558 in 2022 to 857,341 in 2025, down 5.7 percent.</p></details>
+    <details class="pv-more"><summary>Baselines and limits</summary><div id="standmore"></div><p>Each has a baseline and no target.</p><p>Employment in plastics and rubber, resin, and paint nationally went from 909,558 in 2022 to 857,341 in 2025, down 5.7 percent.</p><div class="tiles" id="tiles"></div></details>
   </div>
 </section>
 
-<section class="band tint">
+<section class="beat">
   <div class="wrap">
     <h2>How far each measure moved, which is a different question from how it is doing</h2>
     <p class="lede">Employment fell furthest relative to its usual move. Only degrees moved less than usual.</p>
@@ -112,42 +116,15 @@
         range of its earlier moves. Employment, concentration and pay moved further than
         usual, as did federal contracting; degrees did not.</title></svg></div>
     <div id="movetable"></div>
-    <details class="pv-more"><summary>More</summary><p>In the latest year the median county-industry wage ratio against its national industry moved 0.034, from 0.861 to 0.895 times that rate. Federal contract obligations moved $16.21 million, from $25.01 million in FY2024 to $41.22 million in FY2025, in 2025 dollars.</p></details>
     <div id="movesrc"></div>
-    <details class="pv-more"><summary>More</summary><p>Lorain, which reported 465 paint jobs at 11.2 times the national share, went withheld this year. On the counties published in both years the same measure rose, and on the five published in every year it reached an eleven-year high.</p></details>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Each one, the baseline it is read against, and what it cannot see</h2>
-    <p class="lede">Each has a baseline and no target.</p>
-    <details class="pv-more"><summary>Baselines and limits</summary><div class="tiles" id="tiles"></div></details>
-  </div>
-</section>
-
-<section class="band tint">
-  <div class="wrap">
-    <h2>How far these numbers normally move, and what nobody has measured</h2>
-    <p class="lede">About half of years exceed the median move. None of the five has a measured revision.</p>
-    <details class="pv-more"><summary>More</summary><p>A reference month is one month of one of the three producer-price indexes, paired with what the index first published for that month. The archived releases cover 259 such months. Across them the middle revision moved the published level by 0.15 percent and the largest moved it by 1.41 percent. The <a href="../revisions/">revisions page</a> names archived employment releases as the file it needs.</p></details>
-    <div class="statgrid" id="statgrid"></div>
-    <details class="pv-more"><summary>More</summary><div class="note" id="note"><b>Withheld is not zero.</b> Three of the five measures
+    <details class="pv-more"><summary>How the movements are read</summary><div id="movemore"></div><p>In the latest year the median county-industry wage ratio against its national industry moved 0.034, from 0.861 to 0.895 times that rate. Federal contract obligations moved $16.21 million, from $25.01 million in FY2024 to $41.22 million in FY2025, in 2025 dollars.</p><p>Lorain, which reported 465 paint jobs at 11.2 times the national share, went withheld this year. On the counties published in both years the same measure rose, and on the five published in every year it reached an eleven-year high.</p></details>
+    <details class="pv-more"><summary>How often these numbers change, and what would change them</summary><p>About half of years exceed the median move. None of the five has a measured revision.</p><p>A reference month is one month of one of the three producer-price indexes, paired with what the index first published for that month. The archived releases cover 259 such months. Across them the middle revision moved the published level by 0.15 percent and the largest moved it by 1.41 percent. The <a href="../revisions/">revisions page</a> names archived employment releases as the file it needs.</p><div class="statgrid" id="statgrid"></div><div class="note" id="note"><b>Withheld is not zero.</b> Three of the five measures
       are built from one employment figure per county per industry, and the Bureau of
       Labor Statistics withholds a figure when publishing it would identify an employer.
       The set it withholds changes from year to year, so a raw comparison of two annual
       totals mixes real change with the bureau&rsquo;s publication decisions. Where that
       applies, the direction on this page is read from the figures present in every
-      year.</div></details>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>For four of the five, the next thing to move them is a data release</h2>
-    <p class="lede">Four measures await releases. Paint concentration depends on county disclosure. Polymer degrees lag by <span id="lagsub"></span>.</p>
-    <details class="pv-more"><summary>Release details</summary><ul class="changes" id="changes"></ul></details>
-    <details class="pv-more"><summary>Jobs and awards in context</summary><p class="body-note" id="scalesub"></p></details>
+      year.</div><p>Four measures await releases. Paint concentration depends on county disclosure. Polymer degrees lag by <span id="lagsub"></span>.</p><ul class="changes" id="changes"></ul><p class="body-note" id="scalesub"></p></details>
   </div>
 </section>
 

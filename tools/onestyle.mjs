@@ -30,8 +30,8 @@ const hex6 = h => (h.length === 4 ? "#" + [...h.slice(1)].map(c => c + c).join("
 const TOKENS = [...new Set([...css.matchAll(/--[\w-]+\s*:\s*(#[0-9a-fA-F]{3,8})\b/g)].map(m => hex6(m[1])))];
 if (TOKENS.length < 10) throw new Error(`onestyle: read only ${TOKENS.length} colour tokens from _shared/pic-viz.css`);
 
-/* A chart drawn without SVG, kept on purpose: {page: {selector: reason}}. Empty today. */
-const UNSEEN_OK = {};
+/* A chart drawn without SVG, kept on purpose: {page: {selector: reason}}. Timeline's archive photographs only. */
+const UNSEEN_OK = {timeline: {".photos img": "archive photographs with captions and source links, not charts"}};
 /* Pages the owner exempted by name (10 December 2026) from the two-to-four chart sections count, each with its reason.
    A page not named here that has fewer or more still fails. */
 const NO_SECTION_COUNT = {

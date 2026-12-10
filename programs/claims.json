@@ -25,12 +25,12 @@
    "actual": "{k: (v['still'], v['ever'], v['survive_pct']) for k, v in D['layers'].items() if isinstance(v, dict)}",
    "falsified_if": "Any named numerator or denominator changes, or the technician share ceases to be lower than either comparator. All three must retain the greater-than-ten threshold, positive final-year completion test, certificate canonicalisation and the same years (the mirror's, without 2022: adding C2023_A per program can only raise every numerator and denominator here, so the shares can move either way). These administrative-record shares do not establish a causal difference or stability.",
    "breaks_if": "Revised filings put technician programs level with, or above, degrees or peer trades.",
-   "guards": "Polymer technician programs were less likely to report completions in 2023 than degrees or the peer trades.",
+   "guards": "Polymer technician programs less often reported 2023 completions",
    "counts": [
-    {"figure": "Of 73 polymer technician programs", "noun": "more than ten recorded lifetime completions"},
+    {"figure": "Of 73 US polymer technician programs", "noun": "more than ten recorded lifetime completions"},
     {"figure": "20 reported a completion", "noun": "lifetime completions"},
     {"figure": "in 2023: 27%", "noun": "20 reported a completion"},
-    {"figure": "each reached 48%", "noun": "six peer technician trades"}
+    {"figure": "reached 48%", "noun": "Polymer degree programs"}
    ],
    "scope": {"industry": "polymer CIP codes", "place": "US", "period": "2023", "source": "IPEDS"}
   },
@@ -54,7 +54,7 @@
     {"figure": "all 168", "noun": "technician program"},
     {"figure": "Of 168", "noun": "polymer technician program"}
    ],
-   "scope": {"industry": "polymer CIP codes", "place": "US", "period": "1991–2023", "source": "IPEDS"}
+   "scope": {"industry": "polymer CIP codes", "place": "US", "period": "1991–2023", "source": "IPEDS", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
   },
   {
    "id": "prog-base-rate-control",
@@ -101,7 +101,7 @@
     {"figure": "16", "noun": "master"},
     {"figure": "26", "noun": "doctorate"}
    ],
-   "scope": {"industry": "polymer CIP codes", "place": "Akron", "period": "2016–2023", "source": "IPEDS"}
+   "scope": {"industry": "polymer CIP codes", "place": "Akron", "period": "2016–2023", "source": "IPEDS", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
   },
   {
    "id": "prog-states-ohio",

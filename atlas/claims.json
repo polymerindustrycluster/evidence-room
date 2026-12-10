@@ -22,7 +22,7 @@
       "actual": "(D['totals'], len(D['dots']), [o['name'] for o in D['off_projection']])",
       "falsified_if": "2024 data lands or IPEDS revises (the census probes every build); or the mixed-denominator trap re-enters — any sentence stating 41-of-147 as a survival rate fails the census's own documented kill of that headline. Or Urban reloads completions-cip-6 and 2020 stops being a copy of 2019, at which point the year is real, the quarantine lifts, and this page is rebuilt rather than patched.",
       "breaks_if": "A federal revision changes the 147 records, or the 41 institutions still conferring in 2023.",
-      "guards": "147 institution records since 1991; 41 of them recorded a polymer award in 2023.",
+      "guards": "41 institutions recorded a polymer award in 2023",
       "counts": [
         {
           "figure": "41",
@@ -30,8 +30,8 @@
             "institution"
           ]
         },
-        {"figure": "147 institution records", "noun": "since 1991"},
-        {"figure": "Three of the 147", "noun": "account for more than a third"}
+        {"figure": "147 US institution records", "noun": "1991"},
+        {"figure": "Three, UMass Lowell", "noun": "Ferris State"}
       ],
       "scope": {"industry": "polymer CIP codes", "place": "US", "period": "1991–2023", "source": "IPEDS"}
     },

@@ -146,16 +146,15 @@ figures([
   ["key", pct(L.technician.survive_pct), "of substantive technician programs active in 2023",
    `${N(L.technician.still)} of ${N(L.technician.ever)} programs above ten lifetime completions
     reported a completion in 2023. The peer trades reached ${pct(L.control.survive_pct)},
-    polymer degrees ${pct(L.degree.survive_pct)}.`, {scope: "prog-spine-hollowing"}],
-  ["", pct(D.base.both_pct), "of technician records both small and brief",
-   `${D.base.both} of ${D.base.ever} records: ten or fewer lifetime completions and
-    a first-to-last reporting span of five years or less, inclusive. Neither measure establishes failure.`, {scope: "prog-base-rate"}],
-  ["", String(D.ua.latest), "Akron completions in the selected codes, 2023",
-   `${D.ua.masters_2023} master’s degrees, ${D.ua.doctorate_2023} doctorates and
-    ${D.ua.bachelor_2016_2023.at(-1)} bachelor’s degrees.`, {scope: "prog-ua-collapse"}],
-  ["", pct(D.ua.pct_off), "below Akron’s 2016 completions peak",
-   `The selected-code record ends in 2023 and does not measure subsequent grant outcomes.`, {scope: "prog-ua-collapse"}],
+    polymer degrees ${pct(L.degree.survive_pct)}.`, {scope: "prog-spine-hollowing"}]
 ]);
+/* The three cut tiles, kept whole in the fold under the opening chart. */
+document.getElementById("tilesmore").innerHTML =
+  `<p><b>${pct(D.base.both_pct)} of technician records both small and brief.</b> ${D.base.both} of ${D.base.ever} records: ten or fewer lifetime completions and
+    a first-to-last reporting span of five years or less, inclusive. Neither measure establishes failure.</p>
+   <p><b>${D.ua.latest} Akron completions in the selected codes, 2023.</b> ${D.ua.masters_2023} master’s degrees, ${D.ua.doctorate_2023} doctorates and
+    ${D.ua.bachelor_2016_2023.at(-1)} bachelor’s degrees.</p>
+   <p><b>${pct(D.ua.pct_off)} below Akron’s 2016 completions peak.</b> The selected-code record ends in 2023 and does not measure subsequent grant outcomes.</p>`;
 
 /* ------------------------------------------- THE HERO GRAPHIC: the spine chart.
    Editorial standard rule 3: one figure carries the finding and gets dominant weight. It
@@ -167,8 +166,8 @@ figures([
     {label: "Polymer technician", full: "Polymer technician (associate + certificate)",
      c: SEQ[5], d: L.technician},
     {label: "The trades next door", full: "The six peer trades, same buildings (control)",
-     c: GRAY, d: L.control},
-    {label: "Polymer degree", full: "Polymer degree (BS / MS / PhD)", c: SEQ[2], d: L.degree},
+     c: "#BDB7AC", d: L.control},
+    {label: "Polymer degree", full: "Polymer degree (BS / MS / PhD)", c: "#BDB7AC", d: L.degree},
   ];
   /* THE HERO GRAPHIC, AND IT IS ALLOWED TO BE BIGGER. Editorial standard rule 3: exactly
      one figure on a page carries the finding and gets dominant weight. Until 2026-08-26
@@ -193,10 +192,10 @@ figures([
       fill: r.c, rx: 3}, svg);
     txt(svg, r.label, {x: MOBILE ? m.l : m.l - 12, y: MOBILE ? y - 12 : y + bh / 2 + 5, "text-anchor": MOBILE ? "start" : "end", class: "pv-lab"});
     /* The count sits ON the bar, so its colour is derived from the bar it sits on rather
-       than picked: teal at SEQ[5] wants white, the gray control and the pale SEQ[2] want
+       than picked: teal at SEQ[5] wants white, the gray control and the pale "#BDB7AC" want
        ink, and a hard-coded choice would be wrong for one of the three. */
     txt(svg, `${N(r.d.still)} of ${N(r.d.ever)}`, {x: m.l + 12, y: y + bh / 2 + 5,
-      class: "pv-labq", fill: onFill(r.c)});
+      class: "pv-labq", fill: r.c === SEQ[5] ? "#fff" : "#141A1C"});
     txt(svg, pct(r.d.survive_pct), {x: xs(r.d.survive_pct) + 12, y: y + bh / 2 + 5,
       class: "pv-lab"});
     hoverable(el("rect", {x: 0, y: y - 12, width: W, height: bh + 24, fill: "transparent"}, svg),
@@ -275,8 +274,8 @@ figures([
 {
   const B = D.base;
   const rows = [
-    {label: "Ten or fewer completions", v: B.le10_awards, p: B.le10_awards_pct, c: SEQ[3]},
-    {label: "Five years or less", v: B.le5_years, p: B.le5_years_pct, c: SEQ[3]},
+    {label: "Ten or fewer completions", v: B.le10_awards, p: B.le10_awards_pct, c: "#BDB7AC"},
+    {label: "Five years or less", v: B.le5_years, p: B.le5_years_pct, c: "#BDB7AC"},
     {label: "Both at once", v: B.both, p: B.both_pct, c: SEQ[5]},
   ];
   /* The base-rate comparison includes all records, with no size threshold, under the
@@ -372,7 +371,7 @@ figures([
     const y = m.t + i * ROW + 4, bh = 16;
     const active = r.status === "active";
     el("rect", {x: m.l, y, width: Math.max(2, xs(r.total_awards) - m.l), height: bh,
-      fill: active ? SEQ[5] : SEQ[1], rx: 3}, svg);
+      fill: active ? SEQ[5] : "#E4E0D8", rx: 3}, svg);
     txt(svg, rowLabel(r), {x: MOBILE ? m.l : m.l - 12, y: MOBILE ? y - 9 : y + bh - 3, "text-anchor": MOBILE ? "start" : "end",
       class: active ? "pv-lab" : "pv-labq"});
     /* THE TAIL PRINTS THE MEASUREMENT, NOT A VERDICT. The record's "ended" flag means
@@ -393,7 +392,7 @@ figures([
   });
   document.getElementById("worklegend").innerHTML =
     `<span><i style="background:${SEQ[5]}"></i> still conferring, 2023</span>
-     <span><i style="background:${SEQ[1]}"></i> no completion filed in 2023</span>`;
+     <span><i style="background:${"#E4E0D8"}"></i> no completion filed in 2023</span>`;
   document.getElementById("worktable").innerHTML = tableView("working",
     `All ${all.length} technician programs with 100+ lifetime completions`,
     ["Institution", "State", "Award", "Run", "Lifetime completions", "Status"],
@@ -490,47 +489,6 @@ figures([
 /* ------------------------------------------------------------ 7. what it pays */
 {
   const rows = D.pay;
-  const ROW = MOBILE ? 70 : 36;
-  const {svg, W, m, w} = chart("pay", {W: COL, rows: rows.length, rowH: ROW,
-    m: {t: 78, r: 20, b: 54, l: 172}});
-  const lo = 50000;
-  const vals = rows.flatMap(r => [r.earn_1yr, r.earn_4yr]).filter(v => v != null);
-  const hi = Math.max(...vals, rows[0].earn_4yr_p75_national || 0) * 1.05;
-  const xs = v => m.l + ((v - lo) / (hi - lo)) * w;          // position, not length
-  frame(svg, {x: m.l, y: m.t, w, h: rows.length * ROW, xs, ys: () => 0,
-    xt: ticks(lo, hi, MOBILE ? 3 : 5), yt: [], xfmt: v => "$" + Math.round(v / 1000) + "k",
-    band: [rows[0].earn_4yr_p25_national, rows[0].earn_4yr_p75_national],
-    xlab: "Median earnings"});
-  chartTitle(svg, "Every institution the Scorecard publishes clears $87,000 four years out",
-    "Median earnings by institution, against the national middle half. Axis starts at $50,000.");
-  if (!MOBILE) txt(svg, "national middle half, 4 years out", {x: xs(rows[0].earn_4yr_p25_national),
-    y: m.t - 8, class: "pv-labq"});
-  rows.forEach((r, i) => {
-    const y = m.t + i * ROW + 18;
-    if (r.earn_1yr != null && r.earn_4yr != null)
-      el("line", {x1: xs(r.earn_1yr), y1: y, x2: xs(r.earn_4yr), y2: y,
-        stroke: "var(--pv-grid)", "stroke-width": 2}, svg);
-    if (r.earn_1yr != null)
-      el("circle", {cx: xs(r.earn_1yr), cy: y, r: 5, fill: SEQ[2],
-        stroke: "var(--paper)", "stroke-width": 1.5}, svg);
-    if (r.earn_4yr != null)
-      el("circle", {cx: xs(r.earn_4yr), cy: y, r: 5.5, fill: SEQ[5],
-        stroke: "var(--paper)", "stroke-width": 1.5}, svg);
-    txt(svg, shortInst(r.institution), {x: MOBILE ? m.l : m.l - 12, y: MOBILE ? y - 14 : y + 4, "text-anchor": MOBILE ? "start" : "end",
-      class: "pv-lab"});
-    const nat = rows[0].earn_4yr_national;
-    hoverable(el("rect", {x: 0, y: y - 18, width: W, height: ROW, fill: "transparent"}, svg),
-      `<b>${r.institution}</b> (${r.state})<br>
-       1 year out: <span class="v">${money(r.earn_1yr)}</span> &middot;
-       4 years out: <span class="v">${money(r.earn_4yr)}</span><br>
-       median federal-loan debt at graduation: <span class="v">${money(r.debt)}</span><br>
-       national 4-year median for the program code: <span class="v">${money(nat)}</span>`,
-      `${r.institution}: ${money(r.earn_1yr)} at 1 year, ${money(r.earn_4yr)} at 4 years, debt ${money(r.debt)}`);
-  });
-  document.getElementById("paylegend").innerHTML =
-    `<span><i style="background:${SEQ[2]};border-radius:50%"></i> 1 year after graduation</span>
-     <span><i style="background:${SEQ[5]};border-radius:50%"></i> 4 years after</span>
-     <span><i style="background:rgba(12,100,115,.12)"></i> national p25&ndash;p75, 4 years</span>`;
   document.getElementById("paytable").innerHTML = tableView("pay",
     "Scorecard earnings and debt, polymer engineering bachelor’s",
     ["Institution", "State", "Median 1 year out", "Median 4 years out",
@@ -544,6 +502,18 @@ figures([
      one year out are the pooled 2020 cohorts, four years out the 2022 file, debt the 2019
      file.</p>`;
 }
+
+/* One named fold per topic: the source lines' folded notes join it. */
+const moveMore = (srcId, foldName) => {
+  const src = document.getElementById(srcId), d = src.querySelector("details");
+  const fold = [...document.querySelectorAll("main details.pv-more")].find(x => !src.contains(x) &&
+    x.querySelector(":scope > summary").textContent.startsWith(foldName));
+  fold.append(...[...d.children].filter(c => c.localName !== "summary"));
+  d.remove();
+};
+moveMore("spinesrc", "What the other tiles said");
+moveMore("seriessrc", "Programs that stayed tiny");
+moveMore("statessrc", "The largest programs");
 
 /* closer */
 {

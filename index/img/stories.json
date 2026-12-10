@@ -27,16 +27,16 @@
     }
   },
   "federal-money": {
-    "inputs": "9ada508de27b4c2d5e4527b934816bcd3cf77f52bdc8e3758b0f06641df5556d",
+    "inputs": "5efcafd6814bf36cfef5c7670cb64794fd6d88d4c63ca3204831b555e110b7fc",
     "alt": "Federal chemical, plastics and rubber manufacturing obligations by fiscal year in 2025 dollars, with the EDA Tech Hub award drawn as a horizontal line across the bars and a dashed line at the $41.4 million average of the seven finished years, FY2019 to FY2025. Two years, 2019 and 2021, exceed the award. FY2019 reaches $59.9 million and FY2021 $55.7 million.",
     "figure": {
       "value": "$41.4M",
       "label": "a year the region already gets",
-      "claim": null
+      "claim": "fed-closed-average"
     }
   },
   "cluster-health": {
-    "inputs": "2e08cdf6630ca0a7bce18541be2b27c8ed4f350445c39002128dcfbcb7864632",
+    "inputs": "1faf9f892bc20e92b446af996c0031a67ea16ef48f98488b8dd873b79ff19503",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "−10.3%",
@@ -108,8 +108,8 @@
     }
   },
   "programs": {
-    "inputs": "59fe07aeb35b84aacd89061f08fb1526b613ad1edda202a8fdcd9e3f3b83b508",
-    "alt": "Among programs with more than ten recorded lifetime completions, 27 percent of polymer technician programs reported a completion in 2023, compared with 48 percent of polymer degree programs and 48 percent of the six peer trades.",
+    "inputs": "f0e6d85f6b4f00b741e38bbec674e024bfcc96761d006694d47f9164ff885974",
+    "alt": "Share of programs still conferring in 2023: polymer technician, the peer-trades control, and polymer degrees.",
     "figure": {
       "value": "27%",
       "label": "of substantive technician programs active in 2023",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "b99f9e523d6f8bc3b0dd52e2da8d024ca64892f736caaeaedae750d4f7d9a2de",
+    "inputs": "ecaeada748391f58f081e7e34c6f9c3a13b4548d018b44dca1efdc736fa4b7a6",
     "alt": "Every institution record drawn as one tick, placed by the size of its lifetime polymer record. Most are small and recorded no polymer-coded award in 2023; three records, at Lowell, Big Rapids and Akron, are far larger than everything else.",
     "figure": {
       "value": "147",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "65b5d3b5b932d57c217def15c004f2c747e32195979392774f5eb7791e7ee866",
+    "inputs": "ecd6fa4dc7ddcfdb5c2b6534b2c30c6edf2740dff2443e3c3dfc82ee4e371e6a",
     "alt": "Every organization named so far as receiving this money, one row each, ordered by size. Nine of the twenty-one clear a million dollars and hold ninety-six percent of the $79.2 million named; twelve get under a million each, $2.9 million between them. The longest single row is the polymer pilot facility at $18.5 million.",
     "figure": {
       "value": "$85.3M",
@@ -162,7 +162,7 @@
     }
   },
   "chain": {
-    "inputs": "ece31bbe5f0437048f8d853f140133923d413a74d35f9737f5b3d30e764d548e",
+    "inputs": "588faf78a86a9b6c8c4478f10b7da3c3b1cc3737e16d4f6e24ba313a2f722d80",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -189,12 +189,12 @@
     }
   },
   "revisions": {
-    "inputs": "7a8918044f127da2521afdff3792c8a35931a7111fdfb3004ccfb2abed06b6df",
+    "inputs": "fc6969dfb495cd00f2254aa422a45fdc3b5dc3c430b55667de2204099f9bb00f",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {
       "value": "95%",
       "label": "were revised",
-      "claim": null
+      "claim": "rev-share"
     }
   },
   "sources": {
@@ -207,8 +207,8 @@
     }
   },
   "timeline": {
-    "inputs": "12d698d065ee48963dba18b9ba700ddf8190cff5a05a1122f03e545860863e8d",
-    "alt": "Two rows of 31 documented heritage events dated 1898 to 2012, running earlier to later across five era columns that are each the same width however many years the era ran, so distance across is not years: 1898–1919, 1920–1945, 1946–1969, 1970–1999, 2000–2012, followed by a sixth column, 2013–2023, in which no new documented row is dated. Two earlier rows are recorded as running on into that column, the later of them to 2016, and each is drawn there as a bar. Top row: what changed the region’s capacity. Bottom row: research contributions with regional connections. Named labels mark Goodyear 1898, PVC 1926, the Case polymer department 1963, the ALCOM center 1991 and the last dated row in 2012. After 2016 no documented row is dated or still running until the 2023 designation. That is a silence in the documented rows, not in the register: 1 row it labels claimed falls inside that window and is withheld here, and 29 rows in its other collections are outside this view altogether. The same rows are in the table below.",
+    "inputs": "b3242ed45d4efdd5540a861b445d16c24dcca958c96561e48f4f998ff3293803",
+    "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
     "figure": {
       "value": "66",
       "label": "Delivered, 34 months since",

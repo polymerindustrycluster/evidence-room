@@ -41,8 +41,8 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
    980px figure width a chart sitting directly under the headline starts 151px outboard of
    it, which is the two-rail defect. The `auto` side margins are load-bearing for the same
    reason the byline's are, since this sheet loads after the core. */
-.hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
-.hero-viz text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.open-strip svg{width:100%;height:auto;display:block;overflow:visible}
+.open-strip text{font-family:var(--sans);font-variant-numeric:tabular-nums}
 
 /* The headline's key figure is one token to a reader; balanced wrapping broke it as
    "$106 / million" across two lines, which reads as two numbers for an instant. */
@@ -126,9 +126,9 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 .sankey .mech-sub{font-size:13px;fill:var(--caption)}
 .sankey .hub-title,.sankey .plate-title{font-size:15px;font-weight:900;fill:#fff}
 .sankey .plate-sub{font-size:12px;fill:rgba(255,255,255,.78)}
-.sankey .ws-name{font-size:14.5px;font-weight:700;fill:#1F2A04}
-.sankey .ws-amt{font-size:15px;font-weight:900;fill:#1F2A04;font-variant-numeric:tabular-nums}
-.sankey .ws-rider{font-size:12px;fill:#1F2A04;opacity:.78}
+.sankey .ws-name{font-size:14.5px;font-weight:700;fill:#141A1C}
+.sankey .ws-amt{font-size:15px;font-weight:900;fill:#141A1C;font-variant-numeric:tabular-nums}
+.sankey .ws-rider{font-size:12px;fill:#141A1C;opacity:.78}
 .sankey .ws-out{font-size:13.5px;font-weight:700;fill:var(--pv-ink)}
 .sankey .ws-out-amt{font-size:13.5px;font-weight:900;fill:var(--pv-ink);
   font-variant-numeric:tabular-nums}
@@ -142,8 +142,8 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 /* annotation layer — editorial callouts, distinct from data labels */
 .sankey .anno-t{font-size:12.5px;fill:var(--pv-ink)}
 .sankey .anno-strong{font-weight:900;fill:var(--text)}
-.sankey .anno-lead{stroke:#9AA19F;stroke-width:1.25;fill:none}
-.sankey .anno-dot{fill:#9AA19F}
+.sankey .anno-lead{stroke:#BDB7AC;stroke-width:1.25;fill:none}
+.sankey .anno-dot{fill:#BDB7AC}
 
 /* staged reveal. Runs once. Any interaction cancels the remainder. */
 .viz .wipe{transform:scaleX(0);transform-origin:left center;transform-box:fill-box}

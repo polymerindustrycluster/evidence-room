@@ -7,10 +7,10 @@
 .chart svg{min-width:0!important;width:100%!important}
 .chart::after{content:none}
 .chart-heading{font-size:var(--fs-3);font-weight:650;line-height:1.4;margin:0 0 8px}
-.chart-unit,.map-orientation{font-size:var(--fs-4);line-height:1.5;margin:0 0 14px;color:var(--muted)}
-.map-picker{display:block;margin:18px 0 8px;font-weight:700}
-#map-institution{display:block;width:100%;max-width:100%;padding:10px;font:inherit;color:var(--text);border:1px solid var(--pv-axis)}
-#map-selection{min-height:4.5em;font-size:var(--fs-4);line-height:1.5;margin:12px 0 22px}
+.chart-unit,.map-orientation{font-size:var(--fs-4);line-height:1.5;margin:0 auto 14px;color:var(--muted)}
+.map-picker{display:block;margin:18px auto 8px;font-weight:700}
+#map-institution{display:block;width:100%;max-width:var(--measure);margin-inline:auto;padding:10px;font:inherit;color:var(--text);border:1px solid var(--pv-axis)}
+#map-selection{min-height:4.5em;font-size:var(--fs-4);line-height:1.5;margin:12px auto 22px}
 
 /* Footer: .foot-id/.foot-links are promoted (_shared/pic-viz.css) and already fit the
    dark ground; .foot itself, .foot-k, and the reason text under each link were never
@@ -23,3 +23,5 @@
 @media (max-width: 760px){
   .foot-links{grid-template-columns:1fr}
 }
+
+body.pv-v2 .pv-method .wrap > .pv-attrib{margin-inline:auto}
