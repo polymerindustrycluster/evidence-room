@@ -712,7 +712,7 @@ const PV = (() => {
      manual claims says how many rest on a person reading a document, because "every
      numbered sentence is re-run" would not be true of it. */
   /* THE 9 DECEMBER TEMPLATE (DECISIONS.md, 9 December 2026). A page opts in with one class on
-     <body>; every behaviour that differs for it asks this, so a page without the class renders
+     the body element; every behaviour that differs for it asks this, so a page without the class renders
      as before. The gates ask the same question in tools/_mode.mjs. */
   const converted = () => document.body.classList.contains("pv-v2");
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",

@@ -1230,13 +1230,13 @@ const CASES = [
    inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")},
   {gate: "budget", page: "patents", args: ["patents"], expect: /patents FAIL  converted page has no main \.hero \.stand/,
    defect: "a converted page whose standfirst lost its class counts a standfirst of no words",
-   inject: s => s.replace(/<body>\n/, '<body class="pv-v2">\n').replace('<p class="stand">', '<p class="standfirst">')},
+   inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<p class="stand">', '<p class="standfirst">')},
   {gate: "verify", page: "patents", args: ["patents"], expect: /1440:converted page has no main \.hero/,
    defect: "a converted page with no .hero, whose contrast check would read the masthead alone",
-   inject: s => s.replace(/<body>\n/, '<body class="pv-v2">\n').replace('<section class="hero">', '<section class="opening">')},
+   inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<section class="hero">', '<section class="opening">')},
   {gate: "measure", page: "wages", args: ["wages"], expect: /OFF-CENTRE.* wages  <p class="lede"> centred at/,
    defect: "a converted lede pushed off the column's centre",
-   inject: s => s.replace(/<body>\n/, '<body class="pv-v2">\n').replace("</head>", "<style>body.pv-v2 .band .wrap > .lede{margin-inline:0!important}</style></head>")},
+   inject: s => s.replace("<body>", '<body class="pv-v2">').replace("</head>", "<style>body.pv-v2 .band .wrap > .lede{margin-inline:0!important}</style></head>")},
 
   /* numbers.mjs: a number the frozen page never printed, a sign flipped, a unit changed */
   ...[["41.7%", /not on the page at 4f1f213: .*41\.7%/, "a new number"],

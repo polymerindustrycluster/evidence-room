@@ -667,7 +667,7 @@ details.pv-more > *{--measure:100%;margin-left:0;margin-right:0}
 @media (max-width:640px){ .hero-row{grid-template-columns:1fr;gap:16px 0} }
 
 /* ===================================================== THE 9 DECEMBER TEMPLATE (body.pv-v2)
- * DESIGN.md and DECISIONS.md, 9 December 2026. A story opts in with one class on <body>, and
+ * DESIGN.md and DECISIONS.md, 9 December 2026. A story opts in with one class on the body element, and
  * every rule below is scoped to that class, so a page without it renders as it did. The
  * gates read the same class (tools/_mode.mjs) and hold a converted page to these rules.
  *
