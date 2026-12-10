@@ -1256,7 +1256,7 @@ const CASES = [
 
   /* the same gates on a real page: the old layout keeps the old rules, and the missing-element
      checks fire only once the class is on */
-  {gate: "onestyle", page: "funding-map", args: ["funding-map"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
+  {gate: "onestyle", page: "scorecard", args: ["scorecard"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
    defect: "an unconverted page with a long headline and a More fold, which onestyle must leave alone",
    inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")},
   /* the REFERENCE exemption (sources): no fold cap and no beat count, every other rule held */
