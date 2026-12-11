@@ -216,7 +216,17 @@ def thumb_inputs(slug: str) -> str:
     inputs += list((root / "_shared").rglob("*.css"))
     inputs += list((root / "_shared/fonts").glob("*.woff2"))
     pairs = [(str(p.relative_to(root)), hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(inputs)]
+    # a key figure kept in the data (tools/_keyfigure.mjs) is a capture input too, so a changed one goes stale
+    key = data_key(slug)
+    if key is not None:
+        pairs.append((f"{slug}/claims.json#key_figure", hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()))
     return hashlib.sha256(json.dumps(pairs).encode()).hexdigest()
+
+
+def data_key(slug: str):
+    """claims.json key_figure: the key figure of a page whose standfirst states it, kept out of a tile."""
+    path = Path(WEB, slug, "claims.json")
+    return json.loads(path.read_text(encoding="utf-8")).get("key_figure") if path.exists() else None
 
 
 SCOPE_FIELDS = ("industry", "place", "period", "source")
@@ -232,7 +242,6 @@ KEY_CLAIMS = {
     "revisions": ("rev-share", "a5abb0a5380db382"),
     "sources": ("src-register-size", "6e1fbb8a6894cd49"),
     "timeline": ("tl-cadence-before-after", "d7c5e3f1f596d334"),
-    "freight": ("freight-value", "79f59d5ce9e3f4b9"),
 }
 STATIC_KEY = re.compile(r'<div class="figv key">\s*<div class="n">(.*?)</div>\s*<div class="k">(.*?)</div>', re.S)
 
@@ -377,7 +386,7 @@ def check_thumbnails(groups: dict, captures: dict) -> list[tuple[str, str]]:
     for slug in (slug for stories in groups.values() for slug in stories):
         if captures[slug]["inputs"] != thumb_inputs(slug):
             problems.append((slug, f"chart or key figure inputs changed; run node tools/shots.mjs --thumbs {slug}"))
-        if not STATIC_KEY.search(Path(WEB, slug, "index.html").read_text(encoding="utf-8")):
+        if data_key(slug) is None and not STATIC_KEY.search(Path(WEB, slug, "index.html").read_text(encoding="utf-8")):
             app = Path(WEB, slug, "app.js").read_text(encoding="utf-8")
             if not re.search(r"""\[\s*['"]key['"]\s*,""", app):
                 problems.append((slug, "no marked key figure in the story"))

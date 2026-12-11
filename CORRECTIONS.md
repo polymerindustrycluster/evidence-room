@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-11 — What the method box counted
+
+**Correction, 11 December 2026:** The method box said how many sentences on the page carry a written condition tying each one to its data. That number counted claim records, not sentences. One record can cover several sentences, and some records test a statement the page does not print. The box now gives only the number of registered assertions the checks run. No figure changes.
+
+Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, defense-awards, federal-money, forty-billion, freight, funding-map, index, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
+
 ## 2026-12-05 — Scope of the NAICS 326 entry, *peers*
 
 **Correction, 5 December 2026:** Under “Words on this page”, the NAICS 326 entry said the code is what every number on this page counts. The page also prints a paint reading from another story, and paint has a different industry code. No figure changes.

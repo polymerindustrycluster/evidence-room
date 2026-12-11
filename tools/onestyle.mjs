@@ -11,8 +11,8 @@
  *   more        a fold named "More"
  *   sections    other than two to four section.beat (forty-billion and patents are exempt from the count, by name), or one without a chart (SVG over 200 by 80)
  *   tiles       a number tile in the opening, or other than one marked key figure (.figv.key)
- *               outside the opening and after the first chart, or one left unrendered whose
- *               number is not in the standfirst (tools/_keyfigure.mjs)
+ *               outside the opening and after the first chart; none is allowed when claims.json
+ *               key_figure holds it and the standfirst states it (tools/_keyfigure.mjs)
  *   dark        a chart with an ancestor whose background has relative luminance under 0.4
  *   palette     a chart fill, stroke or stop colour that is not a colour token in
  *               _shared/pic-viz.css
@@ -24,7 +24,7 @@ import {pathToFileURL} from "node:url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 import {CONVERTED} from "./_mode.mjs";
-import {readKey, keyFaults} from "./_keyfigure.mjs";
+import {readTiles, dataKey, keyFaults} from "./_keyfigure.mjs";
 
 /* Every colour token the shared sheet declares, as lowercase six-digit hex. */
 const css = readFileSync("_shared/pic-viz.css", "utf8");
@@ -84,8 +84,8 @@ function inspect([tokens, cls, unseenOk, noCount, reference]) {
     out.push(`tiles: ${name(t)} in the opening`);
   const keys = [...main.querySelectorAll(".figv.key")];
   const first = [...main.querySelectorAll("svg")].find(big);
-  if (keys.length !== 1) out.push(`tiles: ${keys.length} marked key figures, not 1`);
-  else if (first && !(first.compareDocumentPosition(keys[0]) & Node.DOCUMENT_POSITION_FOLLOWING))
+  /* how many key tiles a page has is tools/_keyfigure.mjs's call: one, or none with claims.json key_figure */
+  if (keys.length === 1 && first && !(first.compareDocumentPosition(keys[0]) & Node.DOCUMENT_POSITION_FOLLOWING))
     out.push("tiles: the key figure comes before the first chart");
 
   const charts = [...main.querySelectorAll("svg")].filter(big);
@@ -131,8 +131,12 @@ try {
     const tab = await browser.newPage({viewport: {width: 1440, height: 900}});
     await gotoReady(tab, pathToFileURL(resolve("dist", `${page}.html`)).href);
     const r = await tab.evaluate(inspect, [TOKENS, CONVERTED, UNSEEN_OK[page] || {}, page in NO_SECTION_COUNT || page in REFERENCE, page in REFERENCE]);
-    /* an unrendered key figure must repeat a standfirst number (tools/_keyfigure.mjs) */
-    if (r !== null) r.push(...keyFaults(await tab.evaluate(readKey)).map(f => "tiles: " + f));
+    /* one key figure: a tile, or claims.json key_figure stated in the standfirst (tools/_keyfigure.mjs) */
+    if (r !== null) {
+      let data = null;
+      try { data = dataKey(page); } catch (e) { r.push("tiles: " + e.message); }
+      r.push(...keyFaults(await tab.evaluate(readTiles), data).map(f => "tiles: " + f));
+    }
     await tab.close();
     if (r === null) { old.push(page); continue; }
     checked++;

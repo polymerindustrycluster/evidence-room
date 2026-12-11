@@ -35,9 +35,8 @@ import {pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 import {standardFaults} from "./standard.mjs";
+import {ALSO_PITCHED, EXEMPT} from "./_roster.mjs";
 
-const ALSO_PITCHED = ["scorecard", "accountability"];
-const EXEMPT = ["index", "key-figures", "unanswered", "corrections"];
 const SITE_FILES = new Set(["index.html", "404.html"]);  // the root redirect and the not-found page
 const FIELDS = ["reader", "stakes", "idea", "headline"];
 const ONE_SENTENCE = ["stakes", "idea"];
@@ -47,11 +46,12 @@ const norm = s => String(s).replace(/\s+/g, " ").trim();
    "U.S." does, so write "US". A false failure costs a rewrite; a false pass costs the rule. */
 const sentences = s => norm(s).split(/(?<!\b(?:Dr|Mr|Mrs|Ms|Prof|St|Jr|Sr|No|vs)\.)(?<!(?:^|\s)[A-Z]\.)(?<=[.!?]["”’)]?)\s+(?=[^a-z])/).length;
 
-let bad = 0, checked = 0, waiting = 0;
+let bad = 0, passing = 0, failing = 0, waiting = 0;
 const say = (n, word, msg) => console.log(`${String(n).padEnd(18)} ${word.padEnd(5)} ${msg}`);
 const fault = (n, msg) => { bad++; say(n, "FAIL", msg); };
 const readJSON = f => { try { return JSON.parse(readFileSync(f, "utf8")); } catch (e) { return {error: e.message.split("\n")[0]}; } };
-const done = () => { console.log(`\n${checked} checked, ${waiting} pending, ${bad} fault(s)`); process.exit(bad ? 1 : 0); };
+/* a story counts as passing only after every check on it has run clean */
+const done = () => { console.log(`\n${passing} passing, ${failing} failing, ${waiting} pending, ${bad} fault(s)`); process.exit(bad ? 1 : 0); };
 
 const order = readJSON("index/story-order.json");
 const carded = order.error ? null : Object.values(order).flatMap(g => g && typeof g === "object" ? Object.keys(g) : []);
@@ -144,7 +144,6 @@ try {
       else { waiting++; say(n, "PEND", "no record yet (allowed by _data/pitch-pending.json)"); }
       continue;
     }
-    checked++;
     if (!has) probs.push(`no pitch record: write ${file} with the data-journalism-house pitch gate`);
     else {
       const rec = readJSON(file);
@@ -158,9 +157,9 @@ try {
       }
     }
     /* a story leaves the pending list only by passing the standard (tools/standard.mjs) */
-    if (existsSync(`dist/${n}.html`)) probs.push(...(await standardFaults(b, `dist/${n}.html`)).map(f => "standard: " + f));
-    if (probs.length) probs.forEach(p => fault(n, p));
-    else say(n, "ok", norm(h1s[0]));
+    if (existsSync(`dist/${n}.html`)) probs.push(...(await standardFaults(b, `dist/${n}.html`, n)).map(f => "standard: " + f));
+    if (probs.length) { failing++; probs.forEach(p => fault(n, p)); }
+    else { passing++; say(n, "ok", norm(h1s[0])); }
   }
 } finally { await b.close(); }
 done();

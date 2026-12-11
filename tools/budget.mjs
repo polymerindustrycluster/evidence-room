@@ -7,6 +7,7 @@ import {pathToFileURL} from "node:url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 import {CONVERTED} from "./_mode.mjs";
+import {countWords} from "./_words.mjs";
 
 const CONFIG = "_data/budget.json";
 const source = readFileSync(CONFIG, "utf8");
@@ -32,13 +33,12 @@ function measure(cls) {
   const sizes = new Set(), colours = new Set();
   const hidden = "details:not([open]) > :not(summary)";
   const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-  let wordsShown = 0, wordsTotal = 0, standfirstWords = 0;
+  let wordsShown = 0, wordsTotal = 0;
   for (let node; (node = walker.nextNode());) {
     const text = node.textContent.trim(), el = node.parentElement;
     if (!text || el.closest("svg,script,style,noscript")) continue;
     const words = text.split(/\s+/).length;
     wordsTotal += words;
-    if (el.closest(".hero .stand")) standfirstWords += words;
     const {width, height} = el.getBoundingClientRect();
     if (!width || !height || el.closest(hidden)) continue;
     wordsShown += words;
@@ -55,7 +55,8 @@ function measure(cls) {
     screens: Number((document.documentElement.scrollHeight / innerHeight).toFixed(1)),
     words_shown: wordsShown,
     words_total: wordsTotal,
-    standfirst_words: standfirstWords,
+    /* counted in Node by tools/_words.mjs, the one standfirst count (owner, 11 December 2026) */
+    standfirst_words: [...main.querySelectorAll(".hero .stand")].map(s => s.textContent).join(" "),
     type_sizes: sizes.size,
     text_colours: colours.size,
     method_closed: !!grids.length && grids.every(grid => grid.closest(hidden)),
@@ -80,7 +81,8 @@ try {
     try {
       tab = await browser.newPage({viewport: cfg.viewport});
       await gotoReady(tab, pathToFileURL(bundle).href);
-      measurements.set(page, await tab.evaluate(measure, CONVERTED));
+      const m = await tab.evaluate(measure, CONVERTED);
+      measurements.set(page, {...m, standfirst_words: countWords(m.standfirst_words)});
     } catch (e) {
       const detail = e.message.split("\n")[0].replace(/^page\.evaluate: (?:Error: )?/, "");
       errors.push(`${page} FAIL  ${detail}`);

@@ -806,6 +806,24 @@ const PV = (() => {
       (moved.length ? `Headline wording last changed ${longDate(moved.at(-1))} ` +
         `(<a href="${hist}">repository history</a>).` : "Headline unchanged.");
   }
+  /* A FOOTER WITH NO CORRECTION OF ITS OWN STILL SHOWS THE LOG'S (Astra review of Freight,
+     11 December 2026): a page counted three corrections in its byline box and showed none in
+     its footer. When #footcorr holds no correction paragraph, the page's log entries go there,
+     newest first, each with its date and first sentence, saying when the note is shared with
+     other pages; foldEarlierCorrections() then folds all but the newest. */
+  function footerFromLog(list, page) {
+    const sec = document.getElementById("footcorr");
+    if (!sec || !list.length || sec.querySelector("p, .entry")) return null;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    if (!sec.querySelector("h2")) sec.insertAdjacentHTML("beforeend", "<h2>Corrections</h2>");
+    for (const e of list) {
+      const shared = e.pages > 1 ? ` This note is shared with ${e.pages - 1} other page${e.pages === 2 ? "" : "s"}.` : "";
+      sec.insertAdjacentHTML("beforeend", `<p><b>Correction, ${longDate(e.date)}:</b> ${esc(e.first || e.title || "")}${shared} ` +
+        `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`);
+    }
+    foldEarlierCorrections();
+    return sec;
+  }
   async function correctionsSummary(page) {
     if (document.querySelector(".pv-corr-sum")) return null;
     const file = "corrections_by_page.json";
@@ -816,6 +834,7 @@ const PV = (() => {
     catch (e) { console.error(`PV.correctionsSummary: ${e.message}`); return null; }
     const list = ((all && all.pages) || {})[page] || [];
     const n = list.filter(e => !e.before_publication).length;
+    footerFromLog(list.filter(e => !e.before_publication), page);
     const box = document.querySelector(".pv-made");
     if (!n || !box) return null;
     /* Inside the how-we-checked box, before the cite line (John, 2026-10-06): in the byline
@@ -1200,9 +1219,8 @@ const PV = (() => {
         <div>
           <h3>How we checked it</h3>
           <p>${list.length
-            ? `<b>${list.length}</b> sentences on this page carry a written condition tying
-               each one to its data. The checks run ${auto.length} registered assertions against
-               the shipped files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
+            ? `The checks run <b>${auto.length}</b> registered assertions against the shipped
+               files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
             : (o.noClaimsNote || "This page makes no numeric claim of its own: every " +
                "figure on it is carried by the page it links to, and is checked there.")}
             What the checks have missed is dated in <a href="../corrections/">the

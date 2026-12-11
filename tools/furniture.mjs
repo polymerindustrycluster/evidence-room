@@ -95,11 +95,8 @@ for (const page of list) {
   const got = await pg.evaluate(sels => {
     const inChart = [];
     for (const sel of sels)
-      for (const el of document.querySelectorAll(sel)) {
-        /* a key figure left unrendered because the standfirst prints it is not furniture (tools/_keyfigure.mjs) */
-        if (el.matches(".figv.key") && !el.getClientRects().length) continue;
+      for (const el of document.querySelectorAll(sel))
         inChart.push({sel, text: el.textContent || ""});
-      }
     /* SVG <title> is the figure for a screen-reader user, so it is furniture too. */
     for (const t of document.querySelectorAll(".chart svg > title, figure svg > title"))
       inChart.push({sel: "svg>title", text: t.textContent || ""});
