@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "857d10e791321578e27f012ae05c6ad8f901a4627c7f513a252d633c22b7f99d",
+    "inputs": "c3468d20ccf5c39bc8fd6ad21f8426caffc76f68a7010e230e3666d826216996",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "−10.3%",
@@ -108,7 +108,7 @@
     }
   },
   "programs": {
-    "inputs": "eb2c50acb2cae6b01f5925bde402e2399d508fcc467a426ca6575939455da6f5",
+    "inputs": "9f6c698434ee556b9485e30f155f42efc6663737dad5c8e2dfb8f8dd347fecfd",
     "alt": "Share of programs still conferring in 2023: polymer technician, the peer-trades control, and polymer degrees.",
     "figure": {
       "value": "27%",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "1b6d6d915971d409b3aa16ac6f66a70c66bd59993fe0add8c47e07035b6ed0eb",
+    "inputs": "81ab883bb8ca161a4e0f0296ac51a7df9dfa9705ccd7e3aa755cbe4ce2c1b66e",
     "alt": "Every institution record drawn as one tick, placed by the size of its lifetime polymer record. Most are small and recorded no polymer-coded award in 2023; three records, at Lowell, Big Rapids and Akron, are far larger than everything else.",
     "figure": {
       "value": "147",
@@ -207,7 +207,7 @@
     }
   },
   "timeline": {
-    "inputs": "5125805045d68b4ab20188a2392407ec7d3d0d94c48c68142ec22bb51f4eb659",
+    "inputs": "5cbdee7df6172a595a2e4a1c4978de652864ce508c7e02b14e40d07bed3d18da",
     "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
     "figure": {
       "value": "66",
