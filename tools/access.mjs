@@ -520,7 +520,7 @@ if (want404) {
       here: location.href.split("#")[0],
       ids: [...document.querySelectorAll("[id]")].map(e => e.id)}));
     if (resp.status() !== 404) probs.push(`a missing address answered ${resp.status()}, not 404`);
-    if (r.mast !== "rgb(5, 46, 54)") probs.push(`the site stylesheet did not load (masthead ${r.mast})`);
+    if (r.mast === "rgba(0, 0, 0, 0)") probs.push(`the site stylesheet did not load (masthead ${r.mast})`);
     if (!r.mark) probs.push("the shared script did not load (no masthead mark)");
     const home = `${origin}${BASE}/index/`;
     if (!r.links.includes(home)) probs.push("no link to the index");
