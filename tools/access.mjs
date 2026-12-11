@@ -515,12 +515,17 @@ if (want404) {
     await p.waitForTimeout(600);
     const r = await p.evaluate(() => ({
       mast: getComputedStyle(document.querySelector(".mast") || document.body).backgroundColor,
+      sheet: [...document.styleSheets].some(x => /\/_shared\/pic-viz\.css$/.test(x.href || "") && x.cssRules.length > 0),
       mark: !!document.querySelector(".pv-mark"),
       links: [...document.querySelectorAll("a[href]")].map(a => a.href),
       here: location.href.split("#")[0],
       ids: [...document.querySelectorAll("[id]")].map(e => e.id)}));
     if (resp.status() !== 404) probs.push(`a missing address answered ${resp.status()}, not 404`);
-    if (r.mast === "rgba(0, 0, 0, 0)") probs.push(`the site stylesheet did not load (masthead ${r.mast})`);
+    /* The shared sheet itself must load, and the masthead must be the template's white one
+       (DECISIONS.md, 9 December 2026): an inline fallback colour, or a dark ground under
+       the template's dark ink, passed a test that only asked for an opaque masthead. */
+    if (!r.sheet) probs.push("the site stylesheet did not load (_shared/pic-viz.css has no rules)");
+    if (r.mast !== "rgb(255, 255, 255)") probs.push(`the masthead is not the template's white one (${r.mast})`);
     if (!r.mark) probs.push("the shared script did not load (no masthead mark)");
     const home = `${origin}${BASE}/index/`;
     if (!r.links.includes(home)) probs.push("no link to the index");

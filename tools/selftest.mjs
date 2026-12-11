@@ -945,6 +945,14 @@ const CASES = [
   {gate: "access", page: "404", file: "404.html", args: ["404"], expect: /no element with id "stories"/,
    defect: "a 404 page whose story-list link points at nothing",
    inject: s => s.replace("/evidence-room/index/#alltitle", "/evidence-room/index/#stories")},
+  {gate: "access", page: "404", file: "404.html", args: ["404"],
+   expect: /404\s+FAIL\s+the site stylesheet did not load/,
+   defect: "the shared sheet missing behind an inline fallback that keeps the masthead opaque (PR #100 review)",
+   inject: s => s.replace(/<link rel="stylesheet" href="[^"]*pic-viz\.css">/, "<style>.mast{background:#eee}</style>")},
+  {gate: "access", page: "404", file: "404.html", args: ["404"],
+   expect: /404\s+FAIL\s+the masthead is not the template's white one \(rgb\(20, 26, 28\)\)/,
+   defect: "a dark masthead under the template's dark ink, with the sheet loaded (PR #100 review)",
+   inject: s => s.replace("</head>", "<style>.mast{background:#141a1c!important}</style></head>")},
 
   /* Re-anchored December 2026: the hero went white, so the defect is a pale byline on white,
      on a story page (the hub's restyle is separate). Six elements of the byline row fail. */
