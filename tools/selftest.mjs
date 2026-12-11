@@ -826,6 +826,19 @@ const CASES = [
    inject: s => s.replace("The headcount fell by 719, to 17,725.",
                           "The total fell by 719, to 17,725.")},
 
+  /* A date is not a figure: timeline binds 11 to "research contributions", and the
+     generated "Revised 11 December 2026" line read as a second, unbound 11. */
+  {gate: "nouns", page: "timeline", prepare: ["tools/pagetext.mjs", "timeline"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "timeline"], exempt: true,
+   defect: "a dated 11 inside <time>, which a figure bound to 11 must not read as its own",
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>Revised <time datetime="2026-11-11">11 November 2026</time>.</p>')},
+
+  {gate: "nouns", page: "timeline", prepare: ["tools/pagetext.mjs", "timeline"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "timeline"],
+   expect: /tl-heritage-count[\s\S]*\(0 could not be inspected, [1-9]\d* of \d+ occurrence\(s\) missing/,
+   defect: "a real 11 with no noun beside it, which the date exemption must not cover",
+   inject: s => s.replace(/<body[^>]*>/, m => m + '<p>The desk found 11 more.</p>')},
+
   {gate: "nouns", page: "atlas", prepare: ["tools/pagetext.mjs", "atlas"],
    command: "python3", args: ["_data/build/verify_nouns.py", "atlas"],
    expect: /\(0 could not be inspected, [1-9]\d* of \d+ occurrence\(s\) missing/,
