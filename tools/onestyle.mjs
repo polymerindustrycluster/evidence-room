@@ -134,9 +134,12 @@ try {
     const tab = await browser.newPage({viewport: {width: 1440, height: 900}});
     await gotoReady(tab, pathToFileURL(resolve("dist", `${page}.html`)).href);
     const r = await tab.evaluate(inspect, [TOKENS, story, UNSEEN_OK[page] || {}, page in NO_SECTION_COUNT || page in REFERENCE, page in REFERENCE]);
+    // printed, so an exemption fixture can show what the page it let through rendered
+    const keys = await tab.evaluate(() => document.querySelectorAll("main .figv.key").length);
     await tab.close();
     if (story) stories++; else others++;
-    if (!r.length) console.log(`${page.padEnd(18)} PASS${story ? "" : `  (${kind(page)}: type and colour rules)`}`);
+    if (!r.length) console.log(`${page.padEnd(18)} PASS${story ? "" :
+      `  (${kind(page)}: type and colour rules; ${keys} key figure${keys === 1 ? "" : "s"})`}`);
     for (const line of r) console.log(`${page.padEnd(18)} FAIL  ${line}`);
     if (r.length) bad++;
   }

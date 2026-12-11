@@ -1343,9 +1343,12 @@ const CASES = [
 
   /* the same gates on real pages. A reference page is not held to the story rules, and is held
      to the type and colour rules and the column like every page. */
-  {gate: "onestyle", page: "scorecard", args: ["scorecard"], exempt: true, expect: /scorecard\s+PASS  \(reference: type and colour rules\)/,
+  {gate: "onestyle", page: "scorecard", args: ["scorecard"], exempt: true, expect: /scorecard\s+PASS  \(reference: type and colour rules; 0 key figures\)/,
    defect: "a long headline, a fold named More and no key figure on a reference page, which onestyle holds to no story rule",
-   inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")
+   /* The stat row's mount is renamed, so no key figure renders; the expect asserts zero
+      (PR #100 review: the injected page still drew "8 of 15"). */
+   inject: s => s.replace('<div class="hero-row" id="figs">', '<div class="hero-row" id="figs-off">')
+                 .replace("<h1>", "<h1>Nine words and more words in this one long headline ")
                  .replace("</main>", '<details class="pv-more"><summary>More</summary><p>x</p></details></main>')},
   {gate: "onestyle", page: "scorecard", args: ["scorecard"], expect: /scorecard\s+FAIL  dark: svg#open/,
    defect: "the opening chart back on a dark panel on a reference page, which the type and colour rules still forbid",
