@@ -108,7 +108,7 @@ const GATES = [
    `keep` drops pages a gate does not check on a full run either, so a scoped run never
    asks a gate about a page it would have skipped; `extra` rides along with any page list. */
 const PAGE_GATES = {
-  verify: {}, disclosure: {}, breaksif: {}, pitch: {}, style: {}, coldopen: {}, alttext: {},
+  verify: {}, disclosure: {}, breaksif: {}, style: {}, coldopen: {}, alttext: {},
   furniture: {}, caveat: {}, budget: {}, classes: {}, legends: {},
   measure: {keep: p => p !== "index"},     // the hub is a card grid, not running prose
   access: {extra: ["404"]},                // its 404 check is cheap and page-independent
