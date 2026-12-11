@@ -77,7 +77,7 @@ else {
     if (!absent) { try { base = JSON.parse(at.stdout).pending; } catch { base = null; } }
     if (!Array.isArray(base)) fault("site", "cannot inspect: the base copy of _data/pitch-pending.json has no pending list");
     /* a page newly brought under the gate may join; one that had a record at the base may not go back */
-    else for (const p of pending) if (!base.includes(p) && git("cat-file", "-e", `${mb.stdout.trim()}:${p}/pitch.json`).status === 0)
+    else for (const p of pending) if (!base.includes(p) && git("ls-tree", "--name-only", mb.stdout.trim(), "--", `${p}/pitch.json`).stdout.trim())
       fault(p, `had a pitch record at ${ref} and was put back on _data/pitch-pending.json; the list may only shrink`);
   }
 }

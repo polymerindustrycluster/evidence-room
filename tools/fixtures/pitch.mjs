@@ -18,7 +18,9 @@ try {
   put("README", "fixture\n");
   if (fx.basePending !== null) put("_data/pitch-pending.json", JSON.stringify({pending: fx.basePending}));
   for (const slug of fx.baseRecords || []) put(`${slug}/pitch.json`, "{}");
+  for (const slug of fx.folders) put(`${slug}/index.html`, "");  // so a new-coverage case tests the file, not the folder
   git("add", "-A"); git("commit", "-qm", "base"); git("update-ref", "refs/remotes/origin/main", "HEAD");
+  for (const slug of fx.baseRecords || []) rmSync(join(cwd, slug, "pitch.json"));  // deleted since the base
   put("index/story-order.json", JSON.stringify({"Stories": Object.fromEntries(fx.stories.map(s => [s, "x"]))}));
   put("dist/index.html", `<!doctype html><body>${fx.hub}</body>`);
   for (const [slug, html] of Object.entries(fx.pages)) put(`dist/${slug}.html`, `<!doctype html><body>${html}</body>`);
