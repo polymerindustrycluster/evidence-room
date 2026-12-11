@@ -111,7 +111,7 @@ sized("gaps", (g, w) => {
 });
 
 await PV.methodology({page: "freight", meta: {...edition.meta,
-  source: "The Commodity Flow Survey counts shipments by US shippers in the industries it covers. The Freight Analysis Framework is a national model built on the survey, with foreign-trade records and other sources added. This page uses it as a second count. Both count resin and the products made from it as one group, plastics and rubber.",
+  source: "The Commodity Flow Survey counts shipments by US shippers in the industries it covers. The Freight Analysis Framework is a national model built on the survey, with foreign-trade records and other sources added. Both count resin and the products made from it as one group, plastics and rubber.",
   method: "Shipments worth $" + whole(s.within_zone.value_millions) + " million start and end within the zone; the survey counts them in both the out and in totals. This page worked out each 90% range by Census’s method: the estimate plus and minus 1.833 standard errors. Each standard error is the estimate times the published percentage error, which Census rounds to one decimal place.",
   limitations: "An estimate built from few shipments can have too narrow a range, and the public file does not say which estimates those are. The survey leaves out the leg from abroad to the first US stop. The net effect of what it leaves out is unknown.",
   excludes: "The national model publishes no margin of error for these flows and is not tailored to this region. Counted at the zone’s edge, it includes imports that land here and move on, but leaves out foreign shipments whose US trip stays inside the zone. Neither model count includes shipments that start and end inside the zone.",
