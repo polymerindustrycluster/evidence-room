@@ -84,6 +84,7 @@ const GATES = [
   ["disclosure",  "node",   ["tools/disclosure.mjs"],        "every page says an AI wrote it, in one wording"],
   ["breaksif",    "node",   ["tools/breaksif.mjs"],          "every listed story says what would prove its headline wrong"],
   ["pitch",       "node",   ["tools/pitch.mjs"],             "every listed story keeps a pitch record whose headline is its h1"],
+  ["standard",    "node",   ["tools/standard.mjs"],          "every story off the pending list passes the owner's standard"],
   ["style",       "node",   ["tools/style.mjs"],             "house style law in rendered prose"],
   ["coldopen",    "node",   ["tools/coldopen.mjs"],          "evidence in the first screen, ratcheted"],
   ["figures",     "node",   ["tools/figures.mjs"],           "cross-page figure registry"],

@@ -195,7 +195,7 @@ return {async check(n, p) {
               rest.querySelectorAll("script,style,.pv-words").forEach(e => e.remove());
               return {
                 scopes: [...document.querySelectorAll(".pv-scope")].map(e =>
-                  [e.dataset.claim || null, t(e), !!e.closest(".figv,[data-hero-figure]")]),
+                  [e.dataset.claim || null, t(e), !!e.closest(".figv,[data-hero-figure]"), e.getClientRects().length > 0]),
                 plant: [...document.querySelectorAll(".pv-plant")].map(b => ({
                   head: t(b.querySelector("h2")),
                   afterCloser: (() => { const band = b.closest(".pv-plant-band");
@@ -324,7 +324,8 @@ return {async check(n, p) {
     const spec = specOf(n), w = r.w4, claims = (spec && spec.claims) || [];
     const scoped = Object.fromEntries(claims.filter(c => c.scope).map(c => [c.id, c.scope]));
     for (const [id, sc] of Object.entries(scoped)) {
-      const got = w.scopes.filter(x => x[0] === id);
+      /* a chip inside an unrendered key figure (tools/_keyfigure.mjs) is not shown, so it does not count */
+      const got = w.scopes.filter(x => x[0] === id && x[3]);
       /* A scope may carry `unchipped`, the reason no chip fits (a page with no cold-open
          headroom): it still scopes the page's quote, and the waiver prints on every run. */
       if (!got.length && sc.unchipped) notes.push(`${id} scope unchipped: ${sc.unchipped}`);

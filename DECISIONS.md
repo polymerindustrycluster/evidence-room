@@ -629,3 +629,14 @@ folded words on the other QCEW stories with total-word ceilings, and on the sour
 | value-per-worker | 2,953 | 2,997 |
 | wages | 4,687 | 4,731 |
 | sources | 25,882 | 25,926 |
+
+## 2026-12-11 — One standard for every story with a pitch record
+
+The owner set one check that every story with a pitch record must pass. A story leaves `_data/pitch-pending.json` only by passing it. `tools/standard.mjs` runs the check, and `tools/pitch.mjs` runs it on every story that is off the list. A page fails it when:
+
+- it has no closer, or no "If you run a plant here" section;
+- its standfirst runs over 35 words. Pending pages keep the 50-word ceiling until they are rebuilt;
+- the first screen at 390 by 844 shows less than 200 px of the first chart, or less than all of it when the chart is shorter than 200 px. `tools/coldopen.mjs` defines the first chart. This reading of the owner's rule is the controller's. A chart is not to be stretched to pass;
+- its key figure is shown although the standfirst prints its number, or hidden although it does not.
+
+A key figure the standfirst repeats stays in the page unrendered (`display: none`, inside `aria-hidden`). The hub card and the Key figures row are built from it, so neither changes. One predicate, `tools/_keyfigure.mjs`, decides whether a key figure is rendered and whether the standfirst prints its number. The standard, onestyle, disclosure and furniture gates all use it. Freight was the only page with a pitch record on 11 December. The 25 rewrites must meet the standard when they come off the pending list.

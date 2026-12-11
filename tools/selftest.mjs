@@ -54,6 +54,12 @@ const budgetCase = (defect, expect, change, {exempt, args = []} = {}) => ({
   file: "tools/fixtures/budget.json", defect, expect, exempt,
   inject: s => JSON.stringify(change(JSON.parse(s))),
 });
+/* The owner's standard on a one-story site (tools/fixtures/standard.mjs): each case sets one page option. */
+const standardCase = (defect, expect, page, {exempt, pending, args} = {}) => ({
+  gate: "standard", page: "standard-story", command: "node", args: ["tools/fixtures/standard.mjs"],
+  file: "tools/fixtures/standard.json", defect, expect, exempt,
+  inject: s => JSON.stringify({...JSON.parse(s), pages: {story: page}, ...(pending ? {pending} : {}), ...(args ? {args} : {})}),
+});
 /* The pitch gate on a one-story site (tools/fixtures/pitch.mjs): every case edits the fixture's JSON. */
 const pitchCase = (defect, expect, change) => ({
   gate: "pitch", page: "pitch-story", command: "node", args: ["tools/fixtures/pitch.mjs"],
@@ -313,6 +319,31 @@ const CASES = [
            "(the gallery before 2026-09-29)",
    inject: s => s.replace(/(data-slug="chain"[^>]*>[\s\S]*?) · <span class="prototype">Prototype<\/span>/, "$1")},
 
+  standardCase("no \"If you run a plant here\" section, as live Freight shipped (owner, 11 December 2026)",
+    /plant: no shown "If you run a plant here" section/, {plant: false}),
+  standardCase("no closer", /closer: no shown section\.closer/, {closer: false}),
+  standardCase("a 36-word standfirst, as live Freight shipped 50", /standfirst: 36 words, over 35/,
+    {stand: Array.from({length: 36}, (_, i) => "word" + i).join(" ")}),
+  standardCase("an opening chart with only 100 px on the first phone screen, as live Freight", /first chart: \d+ px of it .* under 200 px/,
+    {above: 560}),
+  standardCase("a chart shorter than 200 px cut off by the first screen", /first chart: \d+ px of it .*120 px tall\), under 120 px/,
+    {chartHeight: 120, above: 640}),
+  standardCase("a chart shorter than 200 px wholly on the first screen, which must pass", /1 page\(s\) held to the standard, 0 failing/,
+    {chartHeight: 120}, {exempt: true}),
+  standardCase("a key figure shown although the standfirst prints its number, as live Freight", /repeats the standfirst/,
+    {key: {value: "$16.4 billion", shown: true}}),
+  standardCase("a key figure hidden although the standfirst does not print it", /is not rendered and its number is not in the standfirst/,
+    {key: {value: "4 in 5", shown: false}}),
+  standardCase("a key figure left unrendered whose number the standfirst prints as $16.4 billion, which must pass",
+    /1 page\(s\) held to the standard, 0 failing/, {key: {value: "$16.4bn", shown: false}}, {exempt: true}),
+  standardCase("a page with no standfirst and no chart, which it cannot measure and must fail", /standfirst: none[\s\S]*first chart: none/,
+    {html: "<!doctype html><body><main><p>Nothing to measure.</p></main></body>"}),
+  standardCase("a pending page that meets none of it, which is not held to it and must pass", /story +PEND/,
+    {html: "<!doctype html><body><main><p>Nothing to measure.</p></main></body>"}, {exempt: true, pending: ["story"], args: ["story"]}),
+  pitchCase("a story taken off the pending list without meeting the standard", /story +FAIL +standard: closer/,
+    d => ({...d, bare: ["story"]})),
+  {...pitchCase("a pending story that meets none of the standard, which is not held to it and must pass", /2 checked, 1 pending, 0 fault/,
+    d => ({...d, bare: ["story"], records: {...d.records, story: null}, pending: ["story"], basePending: ["story"]})), exempt: true},
   pitchCase("a story with no pitch record, the state of all 24 pages after the 2026-12 redesign",
     /no pitch record/, d => ({...d, records: {...d.records, story: null}})),
   pitchCase("a page whose h1 was rewritten without a new pitch", /the h1 does not match the pitch record/,

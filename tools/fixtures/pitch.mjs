@@ -1,9 +1,10 @@
-/* Run tools/pitch.mjs on a small site built from tools/fixtures/pitch.json, in a temp git repository whose
+/* Run tools/pitch.mjs (and through it tools/standard.mjs) on a small site built from tools/fixtures/pitch.json, in a temp git repository whose
    base commit holds `basePending` (null: no pending file at the base) as _data/pitch-pending.json. */
 import {spawnSync} from "node:child_process";
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
+import {storyPage} from "./_story-page.mjs";
 
 const fx = JSON.parse(readFileSync("tools/fixtures/pitch.json", "utf8"));
 const cwd = mkdtempSync(join(tmpdir(), "evidence-room-pitch-"));
@@ -24,7 +25,9 @@ try {
   for (const slug of fx.baseRecords || []) rmSync(join(cwd, slug, "pitch.json"));  // deleted since the base
   put("index/story-order.json", JSON.stringify({"Stories": Object.fromEntries(fx.stories.map(s => [s, "x"]))}));
   put("dist/index.html", `<!doctype html><body>${fx.hub}</body>`);
-  for (const [slug, html] of Object.entries(fx.pages)) put(`dist/${slug}.html`, `<!doctype html><body>${html}</body>`);
+  /* each page is its h1 inside a page that meets the standard (tools/standard.mjs); a page named in `bare` is only its h1 */
+  for (const [slug, html] of Object.entries(fx.pages))
+    put(`dist/${slug}.html`, (fx.bare || []).includes(slug) ? `<!doctype html><body>${html}</body>` : storyPage({head: html}));
   for (const slug of fx.folders) put(`${slug}/index.html`, "");
   for (const [slug, rec] of Object.entries(fx.records))
     if (rec !== null) put(`${slug}/pitch.json`, typeof rec === "string" ? rec : JSON.stringify(rec));

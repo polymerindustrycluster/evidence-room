@@ -17,7 +17,8 @@
  * bundle is loaded in Chromium and read once it is ready, so a headline a script writes
  * counts; it must have exactly one h1. Unless the story is pending, it must have a record,
  * every field non-empty text, stakes and idea one sentence each, and the h1's text equal
- * to `headline`. A new headline needs a new pitch, not only a new h1.
+ * to `headline`. A new headline needs a new pitch, not only a new h1. It must also pass
+ * tools/standard.mjs (owner, 11 December 2026): a pending page is not held to it.
  *
  * `_data/pitch-pending.json` lists stories whose record is not yet written. It may only
  * shrink: against the merge base with PITCH_BASE (default origin/main), a name added
@@ -33,6 +34,7 @@ import {spawnSync} from "child_process";
 import {pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
+import {standardFaults} from "./standard.mjs";
 
 const ALSO_PITCHED = ["scorecard", "accountability"];
 const EXEMPT = ["index", "key-figures", "unanswered", "corrections"];
@@ -155,6 +157,8 @@ try {
           probs.push(`the h1 does not match the pitch record's headline\n${"".padEnd(24)}page:   ${norm(h1s[0])}\n${"".padEnd(24)}record: ${norm(rec.headline)}`);
       }
     }
+    /* a story leaves the pending list only by passing the standard (tools/standard.mjs) */
+    if (existsSync(`dist/${n}.html`)) probs.push(...(await standardFaults(b, `dist/${n}.html`)).map(f => "standard: " + f));
     if (probs.length) probs.forEach(p => fault(n, p));
     else say(n, "ok", norm(h1s[0]));
   }
