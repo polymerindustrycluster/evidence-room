@@ -5,3 +5,7 @@
 #questions p { max-width: 678px; }
 #questions .src { margin: .5rem 0; }
 #groups::after { content: none; }
+
+/* The opening's second paragraph takes the template's alignment: centred, left on a phone. */
+.hero .wrap > .stand + p{text-align:center}
+@media (max-width:640px){ .hero .wrap > .stand + p{text-align:left} }

@@ -26,7 +26,7 @@
    law against. And the side margins are `auto` rather than a `margin:24px 0 0`
    shorthand: this sheet loads after pic-viz, so the shorthand at (0,2,0) would beat
    `.hero .wrap > *{margin-left:auto}` and open that same second rail by another route. */
-.hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
+.hero .chart svg{width:100%;height:auto;display:block;overflow:visible}
 .hero-cap{margin:9px 0 0;font-size:var(--fs-4);line-height:1.5;color:var(--muted)}
 
 /* ------------------------------------------------------------------ the governance gate

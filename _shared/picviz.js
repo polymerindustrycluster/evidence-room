@@ -711,10 +711,6 @@ const PV = (() => {
      model credits or their roles differ from its byline's. A page with
      manual claims says how many rest on a person reading a document, because "every
      numbered sentence is re-run" would not be true of it. */
-  /* THE 9 DECEMBER TEMPLATE (DECISIONS.md, 9 December 2026). A page opts in with one class on
-     the body element; every behaviour that differs for it asks this, so a page without the class renders
-     as before. The gates ask the same question in tools/_mode.mjs. */
-  const converted = () => document.body.classList.contains("pv-v2");
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
                   "September", "October", "November", "December"];
   /* "2026-09-11" or "11 September 2026" -> "11 September 2026" */
@@ -750,8 +746,7 @@ const PV = (() => {
     const id = "pv-made-" + page;
     by.insertAdjacentHTML("beforeend", ` &middot; <span class="pv-revised">Revised
       <time datetime="${rec.revised}">${shortDate(rec.revised)}</time></span> &middot; <button type="button"
-      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">How we checked${
-      converted() ? "" : " &middot; Cite"}</button>`);
+      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">How we checked</button>`);
     const box = document.createElement("div");
     box.className = "pv-made";
     box.id = id;
@@ -1104,11 +1099,8 @@ const PV = (() => {
     const by = document.querySelector(".byline");
     const asOf = m.as_of || m.fetched;
     if (!by?.querySelector(".dateline") && !by?.dataset.dateline) {
-      if (asOf && by && converted()) {
+      if (asOf && by) {
         by.dataset.dateline = `Newest data retrieved ${longDate(asOf)}.`;   // madeAndChecked puts it in the box
-      } else if (asOf && by) {
-        by.insertAdjacentHTML("beforeend",
-          ` &middot; <span class="dateline">Newest data retrieved ${longDate(asOf)}</span>`);
       } else {
         console.error(`PV.methodology: page "${o.page || "index"}" ${by ? "supplied no meta.fetched or meta.as_of" : "has no .byline"}, so it shows no data date.`);
       }
@@ -1251,12 +1243,12 @@ const PV = (() => {
      coldopen gate's definition. Every claim that has a breaks_if is listed, closed by
      default, just before the methodology box. tools/breaksif.mjs fails a listed story
      that lacks either, or whose line is anywhere but there. */
-  /* On a converted page a source line written into its own wrapper (a div holding only
-     p.src) is the chart's tail too, so "This finding breaks if" follows it rather than
-     splitting the chart from its source. Unconverted pages keep the old rule. */
+  /* A source line written into its own wrapper (a div holding only p.src) is the chart's
+     tail too, so "This finding breaks if" follows it rather than splitting the chart from
+     its source. */
   const CHART_TAIL = e => e.matches("p.src, details, [id$='table'], [class*='legend']") ||
     !!e.querySelector(":scope > .pv-table") ||
-    (converted() && e.localName === "div" && e.children.length === 1 && e.firstElementChild.matches("p.src"));
+    (e.localName === "div" && e.children.length === 1 && e.firstElementChild.matches("p.src"));
   function breaksIf(spec, method) {
     const list = ((spec && spec.claims) || []).filter(c => c.breaks_if && c.guards);
     const hero = list.find(c => c.id === spec.hero);
@@ -1438,13 +1430,13 @@ const PV = (() => {
      outlet publishes. Generated, not written, like the methodology block: the page hands
      over its entries and cannot restyle or soften them. Entries mirror CORRECTIONS.md
      ({when, was, is, why}) — same events, standing where a reader can find them. */
-  /* THE FOOTER ON A CONVERTED PAGE: the newest correction shown, every earlier one under one
-     link. A correction is a paragraph (or a generated .entry) with the "What changed" folds
-     that follow it. The list is in the page's own order, newest first. Runs again after
-     whatWeGotWrong() adds entries, and only on a page with the 9 December class. */
+  /* THE FOOTER: the newest correction shown, every earlier one under one link. A correction
+     is a paragraph (or a generated .entry) with the "What changed" folds that follow it. The
+     list is in the page's own order, newest first. Runs again after whatWeGotWrong() adds
+     entries. */
   function foldEarlierCorrections() {
     const sec = document.getElementById("footcorr");
-    if (!sec || !converted()) return null;
+    if (!sec) return null;
     let fold = sec.querySelector(":scope > details.pv-earlier");
     const items = [...sec.children].filter(e => e !== fold && !e.matches("h2, h3"));
     if (fold) items.push(...[...fold.children].filter(e => e.localName !== "summary"));
