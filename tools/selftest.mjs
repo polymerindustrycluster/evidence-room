@@ -380,7 +380,7 @@ const CASES = [
 
   {gate: "breaksif", page: "cost-scissors", args: ["cost-scissors"],
    expect: /not directly under the first chart/,
-   defect: "on a converted page, the breaks-if line moved below the opening's prose, away " +
+   defect: "on a story, the breaks-if line moved below the opening's prose, away " +
            "from the chart and the source line it must follow",
    inject: s => s.replace("</body>", '<script>setTimeout(() => document.querySelector(".hero .wrap")' +
      '.appendChild(document.querySelector(".pv-breaks")), 300)</script></body>')},
@@ -459,7 +459,7 @@ const CASES = [
 
   {gate: "centres", page: "wages", args: [".", "wages"], expect: /wages 1280 p.lede: left/,
    defect: "a narrow lede pinned off the column centre",
-   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{width:488px;margin-inline:0!important}</style></head>")},
+   inject: s => s.replace("</head>", "<style>body:not(.hub) section.beat .wrap > .lede{width:488px;margin-inline:0!important}</style></head>")},
 
   {gate: "columns", page: "scorecard", args: ["scorecard"], expect: /sc cell spills:/,
    defect: "scorecard cells spill into their neighbours in a fixed 678px table",
@@ -475,7 +475,7 @@ const CASES = [
 
   {gate: "columns", page: "wages", args: ["wages"], expect: /div.legend: .*width 980/,
    defect: "a legend at chart width",
-   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .legend{width:980px;max-width:none}</style></head>")},
+   inject: s => s.replace("</head>", "<style>body:not(.hub) section.beat .legend{width:980px;max-width:none}</style></head>")},
 
   {gate: "measure", page: "wages", args: ["wages"], expect: /plant box at 488px/,
    defect: "a plant box narrowed to 488 pixels inside the text column",
@@ -945,7 +945,7 @@ const CASES = [
                           "    if (push && location.hash)")},
 
   {gate: "onestyle", page: "timeline", args: ["timeline"], expect: /unseen: img/,
-   defect: "a large image outside the named archive photographs on a converted page, which no gate can inspect",
+   defect: "a large image outside the named archive photographs on a story, which no gate can inspect",
    inject: s => s.replace("</main>", '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="400" height="200" alt=""></main>')},
 
   /* From the review round of 5 October 2026. */
@@ -1033,10 +1033,9 @@ const CASES = [
   {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /1440:contrast-rendered[^:]*: p\.eyebrow/,
    defect: "the hero's radial glow under the eyebrow, 4.35:1 at 1440 (funding-map's, then cluster-health's), " +
            "which the ancestor-colour walk passed because a pseudo-element is not an ancestor (PR #48)",
-   /* The template switches the hero's own pseudo-elements off on converted pages, so the glow
-      is now planted on the hero's wrap: a dark radial wash over the centred question line,
+   /* The template draws no glow, so it is planted on the hero's wrap: a dark radial wash over the centred question line,
       which only the rendered-pixel check can see. */
-   inject: s => s.replace("</head>", '<style>body.pv-v2 .hero .wrap{position:relative}body.pv-v2 .hero .wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 450px at 50% 0%,rgba(7,63,73,.7),transparent 64%)}</style></head>')},
+   inject: s => s.replace("</head>", '<style>body:not(.hub) .hero .wrap{position:relative}body:not(.hub) .hero .wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 450px at 50% 0%,rgba(7,63,73,.7),transparent 64%)}</style></head>')},
 
   {gate: "provenance", page: "accountability", args: ["accountability"], expect: /UNCREDITED/,
    defect: "a page printing signed-award figures while crediting only the USAspending contract " +
@@ -1260,27 +1259,26 @@ const CASES = [
    defect: "a scope chip set as a comma list rather than the house industry · place · period · source form",
    inject: s => s.replace('[s.industry, s.place, s.period, s.source].join(" \u00b7 ")',
                           '[s.industry, s.place, s.period, s.source].join(", ")')},
-  /* ---- THE 9 DECEMBER TEMPLATE: TWO MODES (DECISIONS.md, 9 December 2026). A converted page
-     carries the class in tools/_mode.mjs. Until a story converts, the clean converted page is
-     tools/fixtures/v2/story.html, run by tools/fixtures/v2.mjs on this checkout's shared sheet;
-     the unconverted cases above keep the old mode honest. Each gate that finds the opening by
-     class must fail, not pass, on a converted page that lacks it. */
+  /* ---- THE 9 DECEMBER TEMPLATE (DECISIONS.md, 9 and 11 December 2026). One layout; a page's
+     kind (tools/_mode.mjs) says which rules hold it. The clean story is tools/fixtures/v2/story.html,
+     run by tools/fixtures/v2.mjs on this checkout's shared sheet. Each gate that finds the opening
+     by class must fail, not pass, on a story that lacks it. */
   ...[
-    ["centres", [".", "v2-story"], /v2-story 1440 p\.lede: left/, "a converted lede off the column's centre",
-     s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{margin-inline:0!important}</style></head>")],
-    ["centres", [".", "v2-story"], /converted page has no main \.hero \.stand/, "a converted page whose standfirst lost its class",
+    ["centres", [".", "v2-story"], /v2-story 1440 p\.lede: left/, "a lede off the column's centre",
+     s => s.replace("</head>", "<style>body:not(.hub) section.beat .wrap > .lede{margin-inline:0!important}</style></head>")],
+    ["centres", [".", "v2-story"], /story page has no main \.hero \.stand/, "a story whose standfirst lost its class",
      s => s.replace('<p class="stand">', '<p class="standfirst">')],
-    ["columns", ["v2-story"], /p\.lede: .*width 980/, "a converted lede at chart width",
-     s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{max-width:var(--figure)!important}</style></head>")],
+    ["columns", ["v2-story"], /p\.lede: .*width 980/, "a lede at chart width",
+     s => s.replace("</head>", "<style>body:not(.hub) section.beat .wrap > .lede{max-width:var(--figure)!important}</style></head>")],
     ["coldopen", ["v2-story"], /the opening chart sits on a dark ground/, "the opening chart back in a dark panel",
-     s => s.replace("</head>", "<style>body.pv-v2 .hero .chart{background:#073F49}</style></head>")],
-    ["coldopen", ["v2-story"], /the first chart is not in the opening/, "a converted page that opens on prose and charts later",
-     s => s.replace("</head>", "<style>body.pv-v2 .hero .chart{display:none}</style></head>")],
-    ["coldopen", ["v2-story"], /converted page has no main \.hero/, "a converted opening that lost its class",
+     s => s.replace("</head>", "<style>body:not(.hub) .hero .chart{background:#073F49}</style></head>")],
+    ["coldopen", ["v2-story"], /the first chart is not in the opening/, "a story that opens on prose and charts later",
+     s => s.replace("</head>", "<style>body:not(.hub) .hero .chart{display:none}</style></head>")],
+    ["coldopen", ["v2-story"], /story page has no main \.hero/, "a story opening that lost its class",
      s => s.replace('<section class="hero">', '<section class="opening">')],
-    ["collide", ["--sweep", "v2-story"], /nothing probed/, "a converted page whose charts lost their .chart wrapper",
+    ["collide", ["--sweep", "v2-story"], /nothing probed/, "a story whose charts lost their .chart wrapper",
      s => s.replaceAll('<div class="chart">', '<div class="plot">')],
-    ["alttext", ["v2-story"], /converted page has no main \.chart svg/, "converted charts outside .chart, described to nobody",
+    ["alttext", ["v2-story"], /story page has no main \.chart svg/, "story charts outside .chart, described to nobody",
      s => s.replaceAll('<div class="chart">', '<div class="plot">')],
     ["onestyle", ["v2-story"], /headline: 9 words/, "a nine-word headline",
      s => s.replace("<h1>The fixture series came back down.</h1>", "<h1>The fixture series came back down in every year.</h1>")],
@@ -1311,11 +1309,18 @@ const CASES = [
   ].map(([gate, args, expect, defect, inject, exempt]) => ({gate, page: "v2-story", command: "node", exempt,
     args: ["tools/fixtures/v2.mjs", gate, ...args], file: "tools/fixtures/v2/story.html", expect, defect, inject})),
 
-  /* the same gates on a real page: the old layout keeps the old rules, and the missing-element
-     checks fire only once the class is on */
-  {gate: "onestyle", page: "scorecard", args: ["scorecard"], exempt: true, expect: /0 converted page\(s\) checked.*1 on the old layout/s,
-   defect: "an unconverted page with a long headline and a More fold, which onestyle must leave alone",
-   inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")},
+  /* the same gates on real pages. A reference page is not held to the story rules, and is held
+     to the type and colour rules and the column like every page. */
+  {gate: "onestyle", page: "scorecard", args: ["scorecard"], exempt: true, expect: /scorecard\s+PASS  \(reference: type and colour rules\)/,
+   defect: "a long headline, a fold named More and no key figure on a reference page, which onestyle holds to no story rule",
+   inject: s => s.replace("<h1>", "<h1>Nine words and more words in this one long headline ")
+                 .replace("</main>", '<details class="pv-more"><summary>More</summary><p>x</p></details></main>')},
+  {gate: "onestyle", page: "scorecard", args: ["scorecard"], expect: /scorecard\s+FAIL  dark: svg#open/,
+   defect: "the opening chart back on a dark panel on a reference page, which the type and colour rules still forbid",
+   inject: s => s.replace("</head>", "<style>#open{background:#052E36}</style></head>")},
+  {gate: "centres", page: "scorecard", args: [".", "scorecard"], expect: /scorecard 1440 p\.hero-cap: left/,
+   defect: "a caption pushed off the column's centre on a reference page, which keeps the one column",
+   inject: s => s.replace("</head>", "<style>.hero .wrap > .hero-cap{width:488px;margin-inline:0!important}</style></head>")},
   /* the REFERENCE exemption (sources): no fold cap and no beat count, every other rule held */
   {gate: "onestyle", page: "sources", args: ["sources"], exempt: true, expect: /sources\s+PASS/,
    defect: "seven extra story folds on the named reference page, which pass because it has no fold cap",
@@ -1327,15 +1332,15 @@ const CASES = [
    defect: "a nine-word headline on the reference page, which the exemption does not cover",
    inject: s => s.replace(/<h1>[\s\S]*?<\/h1>/, "<h1>One two three four five six seven eight nine</h1>")},
 
-  {gate: "budget", page: "patents", args: ["patents"], expect: /patents FAIL  converted page has no main \.hero \.stand/,
-   defect: "a converted page whose standfirst lost its class counts a standfirst of no words",
-   inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<p class="stand">', '<p class="standfirst">')},
-  {gate: "verify", page: "patents", args: ["patents"], expect: /1440:converted page has no main \.hero/,
-   defect: "a converted page with no .hero, whose contrast check would read the masthead alone",
-   inject: s => s.replace("<body>", '<body class="pv-v2">').replace('<section class="hero">', '<section class="opening">')},
+  {gate: "budget", page: "patents", args: ["patents"], expect: /patents FAIL  story page has no main \.hero \.stand/,
+   defect: "a story whose standfirst lost its class counts a standfirst of no words",
+   inject: s => s.replace('<p class="stand">', '<p class="standfirst">')},
+  {gate: "verify", page: "patents", args: ["patents"], expect: /1440:story page has no main \.hero/,
+   defect: "a story with no .hero, whose contrast check would read the masthead alone",
+   inject: s => s.replace('<section class="hero">', '<section class="opening">')},
   {gate: "measure", page: "wages", args: ["wages"], expect: /OFF-CENTRE.* wages  <p class="lede"> centred at/,
-   defect: "a converted lede pushed off the column's centre",
-   inject: s => s.replace("</head>", "<style>body.pv-v2 section.beat .wrap > .lede{margin-inline:0!important}</style></head>")},
+   defect: "a lede pushed off the column's centre",
+   inject: s => s.replace("</head>", "<style>body:not(.hub) section.beat .wrap > .lede{margin-inline:0!important}</style></head>")},
 
   /* numbers.mjs: a number the frozen page never printed, a sign flipped, a unit changed */
   ...[["41.7%", /not on the page at 4f1f213: .*41\.7%/, "a new number"],

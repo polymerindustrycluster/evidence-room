@@ -1,16 +1,18 @@
-/* ONE STYLE: the 9 December story rules a script can see (spec 161, sections 2 and 11).
+/* ONE STYLE: the 9 December rules a script can see (spec 161, sections 2 and 11).
  *
  *   node tools/onestyle.mjs [names...]
  *
- * Runs on converted pages only (tools/_mode.mjs); every other page is named and counted as
- * on the old layout, never passed in silence. On a converted page it fails:
- *   headline    a page with other than one h1, or an h1 over eight words
- *   folds       more than five story folds. The folds gates require do not count: "What would
+ * What a page is held to follows from its kind (tools/_mode.mjs). Every page but the hub is
+ * held to one h1 and to the type and colour rules: dark, palette and unseen below. A story
+ * (and sources, by the owner's ruling) is held to every rule. The hub, which has its own rules
+ * (DESIGN.md "The hub"), is named and skipped, never passed in silence. It fails:
+ *   headline    a page with other than one h1, or an h1 over eight words (story)
+ *   folds       more than five story folds (story). The folds gates require do not count: "What would
  *               prove this page wrong", "Words on this page", the method box, a chart's
  *               table twin, and anything folded inside one of those
- *   more        a fold named "More"
- *   sections    other than two to four section.beat (forty-billion and patents are exempt from the count, by name), or one without a chart (SVG over 200 by 80)
- *   tiles       a number tile in the opening, or other than one marked key figure (.figv.key)
+ *   more        a fold named "More" (story)
+ *   sections    (story) other than two to four section.beat (forty-billion and patents are exempt from the count, by name), or one without a chart (SVG over 200 by 80)
+ *   tiles       (story) a number tile in the opening, or other than one marked key figure (.figv.key)
  *               outside the opening and after the first chart
  *   dark        a chart with an ancestor whose background has relative luminance under 0.4
  *   palette     a chart fill, stroke or stop colour that is not a colour token in
@@ -22,7 +24,7 @@ import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
-import {CONVERTED} from "./_mode.mjs";
+import {kind, storyOpening} from "./_mode.mjs";
 
 /* Every colour token the shared sheet declares, as lowercase six-digit hex. */
 const css = readFileSync("_shared/pic-viz.css", "utf8");
@@ -38,10 +40,10 @@ const NO_SECTION_COUNT = {
   "forty-billion": "text-led: it weighs one claim against its source in prose, and the opening chart carries the figures",
   patents: "table-led: its sections are tables of counts that a chart would only repeat",
 };
-/* REFERENCE pages (owner, 10 December 2026): a page read to look something up, not read through.
-   Named here with the reason. It carries no section.beat count and no cap on story folds; every
-   other rule holds (headline length, no fold named "More", opening, one key figure, palette,
-   dark ground, no unseen chart). A page not named here keeps both limits. */
+/* The reference page the owner held to the story rules (10 December 2026), named with the reason
+   (tools/_mode.mjs, storyOpening). It carries no section.beat count and no cap on story folds;
+   every other story rule holds (headline length, no fold named "More", opening, one key figure).
+   The other reference pages and Key figures keep the type and colour rules only. */
 const REFERENCE = {
   sources: "reference: five worked recipes, a register and a classification guide, read one at a time and never top to bottom",
 };
@@ -49,8 +51,7 @@ const REFERENCE = {
 const names = process.argv.slice(2).filter(a => !a.startsWith("--"));
 const pages = names.length ? names : readdirSync("dist").filter(f => f.endsWith(".html")).map(f => f.slice(0, -5));
 
-function inspect([tokens, cls, unseenOk, noCount, reference]) {
-  if (!document.body.classList.contains(cls)) return null;
+function inspect([tokens, story, unseenOk, noCount, reference]) {
   const out = [], main = document.querySelector("main");
   if (!main) return ["structure: no <main>"];
   const big = e => { const b = e.getBoundingClientRect(); return b.width > 200 && b.height > 80; };
@@ -58,33 +59,35 @@ function inspect([tokens, cls, unseenOk, noCount, reference]) {
 
   const h1 = [...main.querySelectorAll("h1")];
   if (h1.length !== 1) out.push(`headline: ${h1.length} h1 elements`);
-  for (const h of h1) {
+  if (story) for (const h of h1) {
     const n = h.textContent.trim().split(/\s+/).filter(Boolean).length;
     if (n > 8) out.push(`headline: ${n} words ("${h.textContent.trim().slice(0, 60)}")`);
   }
 
-  const exempt = ".pv-method, .pv-method-fold, .pv-breaks-all, .pv-words, .pv-table";
-  const folds = [...main.querySelectorAll("details")].filter(d =>
-    !d.matches(exempt) && !d.closest(exempt) && !d.parentElement.closest("details"));
-  if (!reference && folds.length > 5) out.push(`folds: ${folds.length} story folds (${folds.map(d =>
-    (d.querySelector("summary")?.textContent || "?").trim().slice(0, 30)).join("; ")})`);
-  for (const s of main.querySelectorAll("summary"))
-    if (/^more\W*$/i.test(s.textContent.trim())) out.push(`more: a fold named "${s.textContent.trim()}" in ${name(s.closest("section") || s.parentElement)}`);
+  if (story) {
+    const exempt = ".pv-method, .pv-method-fold, .pv-breaks-all, .pv-words, .pv-table";
+    const folds = [...main.querySelectorAll("details")].filter(d =>
+      !d.matches(exempt) && !d.closest(exempt) && !d.parentElement.closest("details"));
+    if (!reference && folds.length > 5) out.push(`folds: ${folds.length} story folds (${folds.map(d =>
+      (d.querySelector("summary")?.textContent || "?").trim().slice(0, 30)).join("; ")})`);
+    for (const s of main.querySelectorAll("summary"))
+      if (/^more\W*$/i.test(s.textContent.trim())) out.push(`more: a fold named "${s.textContent.trim()}" in ${name(s.closest("section") || s.parentElement)}`);
 
-  const beats = [...main.querySelectorAll("section.beat")];
-  if (!noCount && (beats.length < 2 || beats.length > 4)) out.push(`sections: ${beats.length} section.beat, not 2 to 4`);
-  beats.forEach((b, i) => { if (![...b.querySelectorAll("svg")].some(big))
-    out.push(`sections: section.beat ${i + 1} ("${(b.querySelector("h2")?.textContent || "").trim().slice(0, 40)}") has no chart`); });
+    const beats = [...main.querySelectorAll("section.beat")];
+    if (!noCount && (beats.length < 2 || beats.length > 4)) out.push(`sections: ${beats.length} section.beat, not 2 to 4`);
+    beats.forEach((b, i) => { if (![...b.querySelectorAll("svg")].some(big))
+      out.push(`sections: section.beat ${i + 1} ("${(b.querySelector("h2")?.textContent || "").trim().slice(0, 40)}") has no chart`); });
 
-  const hero = main.querySelector(".hero");
-  if (!hero) out.push("tiles: no .hero, so the opening cannot be read");
-  else for (const t of hero.querySelectorAll(".figv, .statv, .statgrid, .hero-row, .tile, .tiles"))
-    out.push(`tiles: ${name(t)} in the opening`);
-  const keys = [...main.querySelectorAll(".figv.key")];
-  const first = [...main.querySelectorAll("svg")].find(big);
-  if (keys.length !== 1) out.push(`tiles: ${keys.length} marked key figures, not 1`);
-  else if (first && !(first.compareDocumentPosition(keys[0]) & Node.DOCUMENT_POSITION_FOLLOWING))
-    out.push("tiles: the key figure comes before the first chart");
+    const hero = main.querySelector(".hero");
+    if (!hero) out.push("tiles: no .hero, so the opening cannot be read");
+    else for (const t of hero.querySelectorAll(".figv, .statv, .statgrid, .hero-row, .tile, .tiles"))
+      out.push(`tiles: ${name(t)} in the opening`);
+    const keys = [...main.querySelectorAll(".figv.key")];
+    const first = [...main.querySelectorAll("svg")].find(big);
+    if (keys.length !== 1) out.push(`tiles: ${keys.length} marked key figures, not 1`);
+    else if (first && !(first.compareDocumentPosition(keys[0]) & Node.DOCUMENT_POSITION_FOLLOWING))
+      out.push("tiles: the key figure comes before the first chart");
+  }
 
   const charts = [...main.querySelectorAll("svg")].filter(big);
   const lum = c => {
@@ -123,20 +126,21 @@ function inspect([tokens, cls, unseenOk, noCount, reference]) {
 }
 
 const browser = await launch();
-let bad = 0, checked = 0, old = [];
+let bad = 0, stories = 0, others = 0;
+const skipped = pages.filter(page => kind(page) === "hub");
 try {
-  for (const page of pages) {
+  for (const page of pages.filter(page => kind(page) !== "hub")) {
+    const story = storyOpening(page);
     const tab = await browser.newPage({viewport: {width: 1440, height: 900}});
     await gotoReady(tab, pathToFileURL(resolve("dist", `${page}.html`)).href);
-    const r = await tab.evaluate(inspect, [TOKENS, CONVERTED, UNSEEN_OK[page] || {}, page in NO_SECTION_COUNT || page in REFERENCE, page in REFERENCE]);
+    const r = await tab.evaluate(inspect, [TOKENS, story, UNSEEN_OK[page] || {}, page in NO_SECTION_COUNT || page in REFERENCE, page in REFERENCE]);
     await tab.close();
-    if (r === null) { old.push(page); continue; }
-    checked++;
-    if (!r.length) console.log(`${page.padEnd(18)} PASS`);
+    if (story) stories++; else others++;
+    if (!r.length) console.log(`${page.padEnd(18)} PASS${story ? "" : `  (${kind(page)}: type and colour rules)`}`);
     for (const line of r) console.log(`${page.padEnd(18)} FAIL  ${line}`);
     if (r.length) bad++;
   }
 } finally { await browser.close(); }
-console.log(`\n${checked} converted page(s) checked, ${bad} failing; ${old.length} on the old layout, not held to these rules` +
-  (old.length && old.length <= 8 ? ` (${old.join(", ")})` : ""));
+console.log(`\n${stories + others} page(s) checked, ${bad} failing: ${stories} held to the story rules, ${others} to the ` +
+  `type and colour rules only` + (skipped.length ? `; skipped ${skipped.join(", ")} (the hub, held by its own rules)` : ""));
 process.exit(bad ? 1 : 0);

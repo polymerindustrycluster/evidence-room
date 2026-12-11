@@ -47,25 +47,37 @@ const html = `<title>${title}</title>
 
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">TODO: what this measures, and over what period</p>
-    <h1>TODO: the finding, as a sentence with <em>the number in it</em>.</h1>
-    <p class="stand">TODO: the standfirst. Say what the data is, what one row is, and
-      what this page will not claim. If you cannot say what is uncertain here, you are
-      not ready to draw it.</p>
-    <div class="hero-row" id="figs"></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <p class="takeaway">The chart</p>
-    <h2 id="maintitle">TODO: a takeaway title, not a label</h2>
-    <p class="lede">TODO: what the reader is looking at and why this form was chosen.</p>
+    <p class="eyebrow">TODO: the question this page answers, in one line</p>
+    <h1>TODO: the finding in at most eight words</h1>
+    <p class="stand">TODO: the standfirst, at most 50 words. Say what the data is, what one
+      row is, and what this page will not claim.</p>
+    <p class="byline">By <b>TODO</b></p>
+    <p class="fig-title" id="maintitle">TODO: a takeaway title, not a label</p>
     <div class="chart"><svg id="main" role="img" aria-labelledby="main-t">
       <title id="main-t">TODO: a one-sentence description for a screen reader.</title>
     </svg></div>
     <div id="maintable"></div>
     <p class="src" id="mainsrc"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap"><div class="hero-row" id="figs"></div></div>
+</section>
+
+<section class="beat">
+  <div class="wrap">
+    <h2>TODO: a heading that states a finding</h2>
+    <p class="lede">TODO: what the reader is looking at.</p>
+    <!-- TODO: one chart that answers a new question (tools/onestyle.mjs wants an SVG over 200 by 80) -->
+  </div>
+</section>
+
+<section class="beat">
+  <div class="wrap">
+    <h2>TODO: a second heading that states a finding</h2>
+    <p class="lede">TODO: what the reader is looking at.</p>
+    <!-- TODO: its chart -->
   </div>
 </section>
 
@@ -107,13 +119,13 @@ const {el, txt, ticks, frame, hoverable, tableView, chart, figures, N,
 const D = await PV.data("${slug}.json");
 const FP = PV.footprint(D.meta);
 
-/* ------------------------------------------------------------ hero figures */
+/* ------------------------------------------------------- the one key figure
+   Below the opening chart (DESIGN.md, "A story page"); one marked key, no tiles above it. */
 figures([
   ["key", "TODO", "the headline measure", "and what qualifies it"],
-  ["", "TODO", "second figure", ""],
 ]);
 
-/* ---------------------------------------------------------------- 1. chart
+/* ------------------------------------------------------- the opening chart
    EXAMPLE ONLY — replace with the form the data's job actually calls for.
 
    WIDTH: a chart is as wide as its data needs, not as wide as the column allows. A
@@ -179,7 +191,7 @@ await writeFile(path.join(dir, "app.js"), app, "utf8");
 await writeFile(path.join(dir, "claims.json"), claims, "utf8");
 
 console.log(`created ${slug}/
-  index.html    hero, one band, closer — fill in every TODO
+  index.html    the one layout: opening and its chart, key figure, two sections, closer — fill in every TODO
   app.js        one example chart wired to the shared core
   claims.json   one stub claim; the harness reads this automatically
   data/         put ${slug}.json here, written by a script in _data/build/
