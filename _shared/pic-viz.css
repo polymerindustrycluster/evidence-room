@@ -779,7 +779,7 @@ main > :not(.pv-words-band,.pv-breaks-all,.pv-method) + section:is(.pv-words-ban
 :is(.pv-words,.pv-breaks-all details,.pv-method-fold) > summary{display:list-item;list-style:disclosure-closed inside;
   font-size:var(--fs-3);font-weight:700;color:var(--teal)}
 :is(.pv-words,.pv-breaks-all details,.pv-method-fold)[open] > summary{list-style-type:disclosure-open}
-.pv-method-fold > summary h2{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:0}
+.pv-method .pv-method-fold > summary h2{display:inline;margin:0;padding:0;border:0;font:inherit;color:inherit;letter-spacing:0}
 .pv-method-fold > summary h2::after,.pv-method-fold[open] > summary h2::after{content:none}
 .pv-method .wrap > .pv-method-line{margin-top:8px}
 
@@ -805,3 +805,7 @@ main > :not(.pv-words-band,.pv-breaks-all,.pv-method) + section:is(.pv-words-ban
   line-height:1.35;color:var(--teal);text-decoration:none}
 .pv-next a:hover{text-decoration:underline}
 .pv-next a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* The opening chart sits close under its title and key on a phone, so its marks reach the
+   first screen (DESIGN.md item 3, 11 December 2026). */
+@media (max-width:640px){ body .hero .wrap > .chart{margin-top:12px} }
