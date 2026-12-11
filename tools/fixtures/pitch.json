@@ -1,0 +1,13 @@
+{
+ "stories": ["story"],
+ "hub": "<a class=\"card\" href=\"../story/\" data-slug=\"story\">Story</a>",
+ "pages": {"story": "<h1>The zone ships <em>$16.4 billion</em> of plastics &amp; rubber, 5.96&times; more.</h1>"},
+ "records": {"story": {
+  "reader": "A county official deciding whether freight links matter to local plastics jobs.",
+  "stakes": "If the zone mostly ships out, road and rail money is spent on exporters' costs.",
+  "idea": "The US zone sends out more plastics by value than it takes in.",
+  "headline": "The zone ships $16.4 billion of plastics & rubber, 5.96× more."
+ }},
+ "pending": [],
+ "basePending": null
+}

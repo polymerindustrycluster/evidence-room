@@ -54,6 +54,11 @@ const budgetCase = (defect, expect, change, {exempt, args = []} = {}) => ({
   file: "tools/fixtures/budget.json", defect, expect, exempt,
   inject: s => JSON.stringify(change(JSON.parse(s))),
 });
+/* The pitch gate on a one-story site (tools/fixtures/pitch.mjs): every case edits the fixture's JSON. */
+const pitchCase = (defect, expect, change) => ({
+  gate: "pitch", page: "pitch-story", command: "node", args: ["tools/fixtures/pitch.mjs"],
+  file: "tools/fixtures/pitch.json", defect, expect, inject: s => JSON.stringify(change(JSON.parse(s))),
+});
 const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
 /* The fixture page is one screen long, so the gate compares a ceiling with the 10-screen target;
    the recorded raise keeps the case about the allowance, not about an unrecorded raise. */
@@ -307,6 +312,43 @@ const CASES = [
    defect: "a prototype's hub card shown without its status, beside the published articles " +
            "(the gallery before 2026-09-29)",
    inject: s => s.replace(/(data-slug="chain"[^>]*>[\s\S]*?) · <span class="prototype">Prototype<\/span>/, "$1")},
+
+  pitchCase("a story with no pitch record, the state of all 24 pages after the 2026-12 redesign",
+    /no pitch record/, d => ({...d, records: {story: null}})),
+  pitchCase("a page whose h1 was rewritten without a new pitch", /the h1 does not match the pitch record/,
+    d => ({...d, pages: {story: "<h1>Plastics leave the zone by road.</h1>"}})),
+  pitchCase("a headline a script rewrites after load, while the static h1 still matches the pitch (Codex, PR #97)",
+    /the h1 does not match the pitch record/,
+    d => ({...d, pages: {story: d.pages.story + '<script>setTimeout(() => document.querySelector("h1").textContent = "Imports win.", 50)</script>'}})),
+  pitchCase("a second h1 hidden from a text scan by a closing tag with a space", /2 h1 elements, not one/,
+    d => ({...d, pages: {story: d.pages.story + "<h1>Another</h1 >"}})),
+  pitchCase("a pitch whose stakes line is left blank", /stakes is empty/,
+    d => ({...d, records: {story: {...d.records.story, stakes: "  "}}})),
+  pitchCase("an idea that is two ideas", /idea is more than one sentence/,
+    d => ({...d, records: {story: {...d.records.story, idea: d.records.story.idea + " Imports fell too."}}})),
+  pitchCase("two sentences, the second opening on a dollar figure (Codex, PR #97)", /idea is more than one sentence/,
+    d => ({...d, records: {story: {...d.records.story, idea: "Exports rose. $16.4 billion went by rail."}}})),
+  pitchCase("two sentences, the first ending on U.S. (Codex, PR #97)", /stakes is more than one sentence/,
+    d => ({...d, records: {story: {...d.records.story, stakes: "Exports rose in the U.S. Imports fell."}}})),
+  {...pitchCase("an idea with a title and an initial, which is one sentence and must pass", /1 checked, 0 pending, 0 fault/,
+    d => ({...d, records: {story: {...d.records.story, idea: "Dr. Lee and J. Smith count 16.4 tons in the US Census."}}})), exempt: true},
+  pitchCase("a page still on the pending list after its record was written", /take story off/,
+    d => ({...d, pending: ["story"], basePending: ["story"]})),
+  pitchCase("a pending entry for a page that is not a story", /not a story in index\/story-order.json/,
+    d => ({...d, pending: ["gone-page"], basePending: ["gone-page"]})),
+  pitchCase("a story put back on the pending list after main took it off (Codex, PR #97)", /the list may only shrink/,
+    d => ({...d, records: {story: null}, pending: ["story"], basePending: []})),
+  pitchCase("a pending story whose bundle is missing, which must fail, not wait (Codex, PR #97)",
+    /cannot inspect: dist\/story.html missing/, d => ({...d, records: {story: null}, pending: ["story"], basePending: ["story"], pages: {}})),
+  pitchCase("a hub card with href first, for a story with no record (Codex, PR #97)", /story2 +FAIL +no pitch record/,
+    d => ({...d, stories: ["story", "story2"], hub: d.hub + '<a href="../story2/" class="card feature" data-slug="story2">Two</a>',
+      pages: {...d.pages, story2: "<h1>Two</h1>"}})),
+  pitchCase("a card whose data-slug names another story than its link", /its card links to/,
+    d => ({...d, hub: '<a class="card" href="../other/" data-slug="story">Story</a>'})),
+  pitchCase("a story with no hub card", /is a story with no card on the hub/,
+    d => ({...d, hub: ""})),
+  pitchCase("a pitch record that is not JSON", /cannot inspect: story\/pitch.json unreadable/,
+    d => ({...d, records: {story: "{reader:"}})),
 
   {gate: "breaksif", page: "peers", file: "peers/claims.json", args: ["peers"],
    expect: /hero claim oh-rank-1 has no breaks_if/,
