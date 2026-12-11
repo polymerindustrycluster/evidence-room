@@ -6,6 +6,15 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-11 — Scorecard and Accountability need pitch records too; four pages are exempt by name (the owner)
+
+Scorecard and Accountability have no hub card, but readers act on their claims, so the owner
+ruled on 11 December 2026 that they keep pitch records like the stories. The hub, Key figures,
+Unanswered and Corrections are navigation and reference pages and are exempt by name. Both
+lists sit in `tools/pitch.mjs`; any other page folder fails the gate until it has a pitch or a
+name on the exempt list. The two pages join the pending list: a page newly brought under the
+gate may join it, but a page that had a record on main still may not go back.
+
 ## 2026-12-10 — Every story keeps a pitch record, and its h1 must match it (the owner)
 
 The 2026-12 redesign rebuilt 24 pages as layout work; no lane ran the pitch gate of the house

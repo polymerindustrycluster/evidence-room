@@ -16,11 +16,16 @@ const git = (...args) => {
 try {
   git("init", "-q", "--template=");
   put("README", "fixture\n");
+  put(".gitignore", "dist/\n");  // as in the repository: bundles are built, not published from git
   if (fx.basePending !== null) put("_data/pitch-pending.json", JSON.stringify({pending: fx.basePending}));
+  for (const slug of fx.baseRecords || []) put(`${slug}/pitch.json`, "{}");
+  for (const slug of fx.folders) put(`${slug}/index.html`, "");  // so a new-coverage case tests the file, not the folder
   git("add", "-A"); git("commit", "-qm", "base"); git("update-ref", "refs/remotes/origin/main", "HEAD");
+  for (const slug of fx.baseRecords || []) rmSync(join(cwd, slug, "pitch.json"));  // deleted since the base
   put("index/story-order.json", JSON.stringify({"Stories": Object.fromEntries(fx.stories.map(s => [s, "x"]))}));
   put("dist/index.html", `<!doctype html><body>${fx.hub}</body>`);
   for (const [slug, html] of Object.entries(fx.pages)) put(`dist/${slug}.html`, `<!doctype html><body>${html}</body>`);
+  for (const slug of fx.folders) put(`${slug}/index.html`, "");
   for (const [slug, rec] of Object.entries(fx.records))
     if (rec !== null) put(`${slug}/pitch.json`, typeof rec === "string" ? rec : JSON.stringify(rec));
   put("_data/pitch-pending.json", JSON.stringify({pending: fx.pending}));

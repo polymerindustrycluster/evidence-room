@@ -9,16 +9,20 @@
  *   {"reader": "who reads this and why", "stakes": "one sentence: what turns on it",
  *    "idea": "the one point, in one sentence", "headline": "the h1, as printed"}
  *
- * The stories are every slug in index/story-order.json. The hub must carry one card
- * (a.card[data-slug]) for each, linking to that story, and no other card. Each story's
+ * The stories are every slug in index/story-order.json, plus ALSO_PITCHED: pages with no
+ * hub card whose claims readers act on (owner, 11 December 2026). The hub must carry one
+ * card (a.card[data-slug]) for each carded story, linking to it, and no other card. Every
+ * other page folder must be in EXEMPT, the navigation and reference pages, so a new page
+ * cannot ship outside the gate by having no card. Each story's
  * bundle is loaded in Chromium and read once it is ready, so a headline a script writes
  * counts; it must have exactly one h1. Unless the story is pending, it must have a record,
  * every field non-empty text, stakes and idea one sentence each, and the h1's text equal
  * to `headline`. A new headline needs a new pitch, not only a new h1.
  *
  * `_data/pitch-pending.json` lists stories whose record is not yet written. It may only
- * shrink: against its copy at the merge base with PITCH_BASE (default origin/main), a
- * new or repeated name fails, and so does a pending story that has a record. When the
+ * shrink: against the merge base with PITCH_BASE (default origin/main), a name added
+ * whose page had a record there fails, a repeated name fails, and so does a pending story
+ * that has a record. A page newly brought under the gate may join the list. When the
  * base has no such file (the pull request that adds it), the file is its own baseline.
  * Anything it cannot read fails as uninspectable. It runs site-wide, never sharded, so
  * no story can fall between page lists. It checks the record exists and agrees with the
@@ -30,6 +34,9 @@ import {pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 
+const ALSO_PITCHED = ["scorecard", "accountability"];
+const EXEMPT = ["index", "key-figures", "unanswered", "corrections"];
+const SITE_FILES = new Set(["index.html", "404.html"]);  // the root redirect and the not-found page
 const FIELDS = ["reader", "stakes", "idea", "headline"];
 const ONE_SENTENCE = ["stakes", "idea"];
 const norm = s => String(s).replace(/\s+/g, " ").trim();
@@ -45,14 +52,25 @@ const readJSON = f => { try { return JSON.parse(readFileSync(f, "utf8")); } catc
 const done = () => { console.log(`\n${checked} checked, ${waiting} pending, ${bad} fault(s)`); process.exit(bad ? 1 : 0); };
 
 const order = readJSON("index/story-order.json");
-const stories = order.error ? null : Object.values(order).flatMap(g => g && typeof g === "object" ? Object.keys(g) : []);
-if (!stories?.length) { fault("site", `cannot inspect: index/story-order.json gives no stories (${order.error || "empty"})`); done(); }
+const carded = order.error ? null : Object.values(order).flatMap(g => g && typeof g === "object" ? Object.keys(g) : []);
+if (!carded?.length) { fault("site", `cannot inspect: index/story-order.json gives no stories (${order.error || "empty"})`); done(); }
+const stories = [...carded, ...ALSO_PITCHED.filter(p => !carded.includes(p))];
+/* every HTML file the site would publish (anything git tracks or would add) must be a covered page's
+   index.html, so a nested appendix or an _underscore folder cannot ship outside the gate (Codex, PR #98) */
+const git = (...a) => spawnSync("git", a, {encoding: "utf8"});
+const html = git("ls-files", "--cached", "--others", "--exclude-standard", "--", "*.html");
+if (html.status !== 0) fault("site", "cannot inspect: git could not list the site's HTML files");
+for (const f of html.stdout.split("\n").filter(Boolean)) {
+  if (SITE_FILES.has(f) || f.startsWith("tools/fixtures/")) continue;
+  const m = f.match(/^([^/]+)\/index\.html$/);
+  if (!m || (!stories.includes(m[1]) && !EXEMPT.includes(m[1])))
+    fault(f, "is a page that is neither a story, in ALSO_PITCHED, nor in EXEMPT: give it a pitch or name it exempt");
+}
 const pend = readJSON("_data/pitch-pending.json");
 if (!Array.isArray(pend.pending)) { fault("site", `cannot inspect: _data/pitch-pending.json has no pending list (${pend.error || "no list"})`); done(); }
 const pending = pend.pending;
 
 /* the pending list may only shrink: compare with its copy at the merge base */
-const git = (...a) => spawnSync("git", a, {encoding: "utf8"});
 const ref = process.env.PITCH_BASE || "origin/main";
 const mb = git("merge-base", ref, "HEAD");
 if (mb.status !== 0) fault("site", `cannot inspect: no merge base with ${ref}, so the pending list cannot be checked for growth`);
@@ -64,14 +82,23 @@ else {
     let base = pending;
     if (!absent) { try { base = JSON.parse(at.stdout).pending; } catch { base = null; } }
     if (!Array.isArray(base)) fault("site", "cannot inspect: the base copy of _data/pitch-pending.json has no pending list");
-    else for (const p of pending) if (!base.includes(p)) fault(p, `added to _data/pitch-pending.json since ${ref}; the list may only shrink`);
+    /* a page newly brought under the gate may join; one that had a record at the base may not go back */
+    else {
+      /* records at the base that are gone now: a story renamed onto the pending list loses one (Codex, PR #98) */
+      const gone = git("ls-tree", "-r", "--name-only", mb.stdout.trim()).stdout.split("\n")
+        .filter(f => /^[^/]+\/pitch\.json$/.test(f) && !existsSync(f)).map(f => f.split("/")[0]);
+      for (const p of pending) if (!base.includes(p)) {
+        if (gone.includes(p)) fault(p, `had a pitch record at ${ref} and was put back on _data/pitch-pending.json; the list may only shrink`);
+        else if (gone.length) fault(p, `added to _data/pitch-pending.json while ${gone.join(", ")} lost its pitch record; a renamed story keeps its pitch`);
+      }
+    }
   }
 }
 const seen = new Set();
 for (const p of pending) {
   if (seen.has(p)) fault(p, "named twice in _data/pitch-pending.json");
   seen.add(p);
-  if (!stories.includes(p)) fault(p, "on the pending list but not a story in index/story-order.json: take it off");
+  if (!stories.includes(p)) fault(p, "on the pending list but not a story: take it off");
 }
 
 const b = await launch();
@@ -91,10 +118,10 @@ try {
       if (!c.slug) { fault("hub", `a card linking to ${c.path} has no data-slug`); continue; }
       if (bySlug.has(c.slug)) fault(c.slug, "has two cards on the hub");
       bySlug.set(c.slug, c);
-      if (!stories.includes(c.slug)) fault(c.slug, "has a hub card but is not a story in index/story-order.json");
+      if (!carded.includes(c.slug)) fault(c.slug, "has a hub card but is not a story in index/story-order.json");
       if (!new RegExp(`/${c.slug}(?:/(?:index\\.html)?|\\.html)$`).test(c.path)) fault(c.slug, `its card links to ${c.path}, not to ${c.slug}`);
     }
-    for (const s of stories) if (!bySlug.has(s)) fault(s, "is a story with no card on the hub");
+    for (const s of carded) if (!bySlug.has(s)) fault(s, "is a story with no card on the hub");
   }
 
   const names = process.argv.slice(2).filter(a => !a.startsWith("--"));

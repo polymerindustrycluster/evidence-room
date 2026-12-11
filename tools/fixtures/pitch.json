@@ -1,13 +1,39 @@
 {
- "stories": ["story"],
+ "stories": [
+  "story"
+ ],
  "hub": "<a class=\"card\" href=\"../story/\" data-slug=\"story\">Story</a>",
- "pages": {"story": "<h1>The zone ships <em>$16.4 billion</em> of plastics &amp; rubber, 5.96&times; more.</h1>"},
- "records": {"story": {
-  "reader": "A county official deciding whether freight links matter to local plastics jobs.",
-  "stakes": "If the zone mostly ships out, road and rail money is spent on exporters' costs.",
-  "idea": "The US zone sends out more plastics by value than it takes in.",
-  "headline": "The zone ships $16.4 billion of plastics & rubber, 5.96× more."
- }},
+ "pages": {
+  "story": "<h1>The zone ships <em>$16.4 billion</em> of plastics &amp; rubber, 5.96&times; more.</h1>",
+  "scorecard": "<h1>Ohio met 3 of 9 goals</h1>",
+  "accountability": "<h1>The cluster kept 4 of 10 promises</h1>"
+ },
+ "records": {
+  "story": {
+   "reader": "A county official deciding whether freight links matter to local plastics jobs.",
+   "stakes": "If the zone mostly ships out, road and rail money is spent on exporters' costs.",
+   "idea": "The US zone sends out more plastics by value than it takes in.",
+   "headline": "The zone ships $16.4 billion of plastics & rubber, 5.96× more."
+  },
+  "scorecard": {
+   "reader": "A member checking the cluster's record.",
+   "stakes": "Members renew on whether goals were met.",
+   "idea": "Ohio met 3 of 9 goals.",
+   "headline": "Ohio met 3 of 9 goals"
+  },
+  "accountability": {
+   "reader": "A member checking the cluster's record.",
+   "stakes": "Members renew on whether goals were met.",
+   "idea": "The cluster kept 4 of 10 promises.",
+   "headline": "The cluster kept 4 of 10 promises"
+  }
+ },
  "pending": [],
- "basePending": null
+ "basePending": null,
+ "folders": [
+  "story",
+  "scorecard",
+  "accountability",
+  "index"
+ ]
 }
