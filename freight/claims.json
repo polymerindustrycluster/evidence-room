@@ -3,7 +3,7 @@
   "data": "freight.json",
   "kicker": true,
   "quote": {
-    "text": "The 2022 Commodity Flow Survey (CFS) puts plastics and rubber shipped out of the Cleveland–Akron–Canton freight zone at about $16.4 billion and shipments into it at about $10.6 billion, on about 3 million short tons each way.",
+    "text": "The 2022 Commodity Flow Survey (CFS) puts plastics and rubber shipped from the Cleveland–Akron–Canton freight zone at about $16.4 billion and shipments to it at about $10.6 billion, on about 3 million short tons each.",
     "claims": [
       "freight-value",
       "freight-weight"
@@ -19,7 +19,7 @@
         "period": "2022",
         "source": "CFS"
       },
-      "text": "The zone shipped out $16.4 billion of plastics and rubber and received $10.6 billion, and the two 90% ranges do not overlap. About $5.8 billion more plastics and rubber was shipped out of the zone than into it, more than the gap's largest possible 90% margin.",
+      "text": "Shipments of plastics and rubber from the zone were worth $16.4 billion and shipments to it $10.6 billion, and the two 90% ranges do not overlap. About $5.8 billion more plastics and rubber was shipped out of the zone than into it, more than the gap's largest possible 90% margin.",
       "falsified_if": "A revision changes either rounded total or the rounded $5.8 billion gap, the ranges overlap, or the gap falls inside its margin.",
       "assert": "D['meta']['year']==2022 and D['meta']['commodity']['sctg']=='24' and D['meta']['zone']['faf']=='392' and [tofixed(D['survey'][side]['value_millions']/1000,1) for side in ['from_zone','to_zone']]==['16.4','10.6'] and D['survey']['from_zone']['value_range_90_millions'][0]>D['survey']['to_zone']['value_range_90_millions'][1] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions'] and tofixed(D['survey']['difference']['value_millions']/1000,1)=='5.8' and D['survey']['difference']['value_millions']==D['survey']['from_zone']['value_millions']-D['survey']['to_zone']['value_millions'] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions']",
       "guards": "Cleveland–Akron–Canton ships out more plastics and rubber dollars",
@@ -77,7 +77,7 @@
         "source": "Commodity Flow Survey and Freight Analysis Framework",
         "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
       },
-      "text": "Both measures put weight at about 3 million short tons each way. The survey's 90% weight ranges overlap: 3.21 million short tons out and 3.10 million in. A ton shipped out was worth $5,110 against $3,422 for a ton shipped in, about 49% more.",
+      "text": "Both measures put weight at about 3 million short tons each. The survey's 90% weight ranges overlap: 3.21 million short tons from the zone and 3.10 million to it. A ton shipped from the zone was worth $5,110 against $3,422 for a ton shipped to it, about 49% more.",
       "falsified_if": "A weight rounds differently, the survey resolves the direction, or the signs agree. Or the weight ranges separate, a rounded weight changes, or a dollars-per-ton figure stops matching its value and weight.",
       "assert": "all(round(x['weight_thousand_short_tons']/1000)==3 for x in [D['survey']['from_zone'],D['survey']['to_zone'],D['framework']['leaves'],D['framework']['arrives']]) and abs(D['survey']['difference']['weight_thousand_short_tons'])<D['survey']['difference']['weight_margin_90_lower_bound_thousand_short_tons'] and D['survey']['difference']['weight_thousand_short_tons']*D['framework']['difference']['weight_thousand_short_tons']<0 and (lambda o,i,r: r(o)[0]<r(i)[1] and r(i)[0]<r(o)[1])(D['survey']['from_zone'],D['survey']['to_zone'],lambda x:(x['weight_thousand_short_tons']*(1-1.833*x['weight_cv_pct']/100),x['weight_thousand_short_tons']*(1+1.833*x['weight_cv_pct']/100))) and [tofixed(D['survey'][k]['weight_thousand_short_tons']/1000,2) for k in ['from_zone','to_zone']]==['3.21','3.10'] and all(abs(D['survey'][k]['value_millions']*1000/D['survey'][k]['weight_thousand_short_tons']-D['survey'][k]['dollars_per_short_ton'])<1 for k in ['from_zone','to_zone']) and [D['survey'][k]['dollars_per_short_ton'] for k in ['from_zone','to_zone']]==[5110,3422] and D['survey']['difference']['dollars_per_short_ton_premium_pct']==49 and round(100*(D['survey']['from_zone']['dollars_per_short_ton']/D['survey']['to_zone']['dollars_per_short_ton']-1))==49"
     },
