@@ -54,7 +54,7 @@ rangeChart("weight", [vOut, vIn].map((r, i) => {
     v: r.weight_thousand_short_tons, lo, hi};
 }), 4000, 1000, v => String(v / 1000));
 
-PV.figures([["key", "$5.8 billion", "more plastics and rubber, by value, shipped out of the zone than into it in 2022", "", {scope: "freight-value"}]]);
+PV.figures([["key", "$5.8 billion", "more plastics and rubber, by value, shipped out of the zone than into it in 2022", ""]]);
 
 /* The six largest domestic sources and destinations: a value bar and a weight bar per
    place, each on one scale across both lists, with the number at the bar's end. */
@@ -92,6 +92,21 @@ sized("partners", (g, w) => {
   }
   return y + 6;
 });
+/* The same figures as two tables, with the model's full zone names, for screen readers and checking. */
+const tables = document.getElementById("partner-tables");
+for (const [dir, label] of [["arrives", "Largest domestic sources of shipments to the zone"], ["leaves", "Largest domestic destinations of shipments from the zone"]]) {
+  const table = document.createElement("table");
+  table.className = "freight-table";
+  table.innerHTML = '<caption>' + label + '</caption><thead><tr><th scope="col">Freight zone</th><th scope="col">$&nbsp;million</th><th scope="col">Thousand short tons</th></tr></thead>';
+  const body = table.createTBody();
+  for (const row of f.top_domestic_partners[dir]) {
+    const tr = body.insertRow(), head = document.createElement("th");
+    head.scope = "row"; head.textContent = row.name; tr.append(head);
+    tr.insertCell().textContent = whole(row.value_millions);
+    tr.insertCell().textContent = whole(row.weight_thousand_short_tons);
+  }
+  tables.append(table);
+}
 
 /* Shipped out minus shipped in, three ways; the label sits above each bar, the value at its end. */
 const end = f.by_true_end;
@@ -114,7 +129,7 @@ await PV.methodology({page: "freight", meta: {...edition.meta,
   source: "The Commodity Flow Survey counts shipments by US shippers in the industries it covers. The Freight Analysis Framework is a national model built on the survey, with foreign-trade records and other sources added.",
   method: "Shipments worth $" + whole(s.within_zone.value_millions) + " million start and end within the zone; the survey counts them in both the out and in totals. This page worked out each 90% range by Census’s method: the estimate plus and minus 1.833 standard errors. Each standard error is the estimate times the published percentage error, which Census rounds to one decimal place.",
   limitations: "An estimate built from few shipments can have too narrow a range, and the public file does not say which estimates those are. The survey leaves out the leg from abroad to the first US stop. The net effect of what it leaves out is unknown.",
-  excludes: "The national model publishes no margin of error for these flows and is not tailored to this region. Counted at the zone’s edge, it includes imports that land here and move on, but leaves out foreign shipments whose US trip stays inside the zone. Neither model count includes shipments that start and end inside the zone.",
+  excludes: "The national model publishes no margin of error for these flows and is not tailored to this region. Counted at the zone’s edge, it includes imports that land here and move on, but leaves out foreign shipments whose US trip stays inside the zone. Neither model count includes shipments that start and end inside the zone. On legs crossing the zone’s edge, imports were about $" + whole(f.by_trade_type.imports.leaves.value_millions) + " million leaving and $" + whole(f.by_trade_type.imports.arrives.value_millions) + " million arriving; exports about $" + whole(f.by_trade_type.exports.leaves.value_millions) + " million leaving and $" + whole(f.by_trade_type.exports.arrives.value_millions) + " million arriving.",
   geography: "The official zone is “" + d.meta.zone.official_name + "”. It covers 13 of the cluster’s 18 counties plus Carroll; Ashland, Columbiana, Mahoning, Richland and Trumbull fall outside it. On March " + d.meta.year + " County Business Patterns counts, the cluster counties in the zone held " + d.footprint.zone_jobs_share_bounds_pct.join("% to ") + "% of its plastics and rubber manufacturing jobs. Carroll County publishes no count for that industry, so the lower bound takes all of Carroll’s manufacturing jobs as the ceiling. Job shares cannot allocate freight to counties.",
   no_raw_trends: "The earlier model release rests on a different survey. This comparison covers " + d.meta.year + " only."
 }});

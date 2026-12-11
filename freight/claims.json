@@ -15,15 +15,16 @@
       "source": "plastics and rubber, Cleveland–Akron–Canton freight zone, 2022, Commodity Flow Survey (CFS)",
       "scope": {
         "industry": "plastics and rubber",
-        "place": "Cleveland–Akron–Canton",
+        "place": "Cleveland–Akron–Canton freight zone",
         "period": "2022",
-        "source": "CFS"
+        "source": "CFS",
+        "unchipped": "The zone’s full name is too long for one line of a figure card; the standfirst and every source line name it."
       },
       "text": "Shipments of plastics and rubber from the zone were worth $16.4 billion and shipments to it $10.6 billion, and the two 90% ranges do not overlap. About $5.8 billion more plastics and rubber was shipped out of the zone than into it, more than the gap's largest possible 90% margin.",
       "falsified_if": "A revision changes either rounded total or the rounded $5.8 billion gap, the ranges overlap, or the gap falls inside its margin.",
       "assert": "D['meta']['year']==2022 and D['meta']['commodity']['sctg']=='24' and D['meta']['zone']['faf']=='392' and [tofixed(D['survey'][side]['value_millions']/1000,1) for side in ['from_zone','to_zone']]==['16.4','10.6'] and D['survey']['from_zone']['value_range_90_millions'][0]>D['survey']['to_zone']['value_range_90_millions'][1] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions'] and tofixed(D['survey']['difference']['value_millions']/1000,1)=='5.8' and D['survey']['difference']['value_millions']==D['survey']['from_zone']['value_millions']-D['survey']['to_zone']['value_millions'] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions']",
       "guards": "Cleveland–Akron–Canton ships out more plastics and rubber dollars",
-      "breaks_if": "The survey’s revised ranges overlap, or the national freight model reverses the gap. A range built from few shipments can be too narrow, and shippers may be counted unevenly at each end."
+      "breaks_if": "The survey’s revised ranges overlap, or either model count reverses the gap. A range built from few shipments can be too narrow, and shippers may be counted unevenly at each end."
     },
     {
       "id": "freight-houston",
@@ -35,7 +36,7 @@
         "source": "Freight Analysis Framework",
         "unchipped": "The figure carries its source and zone in the story; the key figure carries the headline scope."
       },
-      "text": "Houston sent the zone about five times the tons that the zone sent to its top destination, the rest of Indiana, for about the same dollars.",
+      "text": "Houston sent the zone about five times the tons that the zone sent to its top domestic destination by value, the rest of Indiana, for about the same dollars.",
       "falsified_if": "The tonnage ratio rounds to other than five, the dollars differ by more than 2%, or another place tops either list.",
       "assert": "(lambda h,i: h['zone']=='486' and i['zone']=='189' and round(h['weight_thousand_short_tons']/i['weight_thousand_short_tons'])==5 and abs(h['value_millions']/i['value_millions']-1)<0.02)(D['framework']['top_domestic_partners']['arrives'][0],D['framework']['top_domestic_partners']['leaves'][0])"
     },
@@ -49,9 +50,9 @@
         "source": "Freight Analysis Framework",
         "unchipped": "The figure carries its source and zone in the story; the key figure carries the headline scope."
       },
-      "text": "At the zone’s edge, the model has $5.2 billion more leaving than arriving; by where each shipment first started and finally stopped, $4.2 billion. By weight, the model has slightly more arriving than leaving.",
-      "falsified_if": "A model revision changes a rounded gap, or the model's weight gap turns positive or exceeds a tenth of either weight.",
-      "assert": "tofixed(D['framework']['difference']['value_millions']/1000,1)=='5.2' and tofixed((D['framework']['by_true_end']['starts_value_millions']-D['framework']['by_true_end']['ends_value_millions'])/1000,1)=='4.2' and D['framework']['difference']['weight_thousand_short_tons']<0 and -D['framework']['difference']['weight_thousand_short_tons']<0.1*min(D['framework']['leaves']['weight_thousand_short_tons'],D['framework']['arrives']['weight_thousand_short_tons'])"
+      "text": "At the zone’s edge, the model has $5.2 billion more leaving than arriving; by where each shipment first started and finally stopped, $4.2 billion. By weight, both counts have more arriving than leaving.",
+      "falsified_if": "A model revision changes a rounded gap, or either model weight gap turns positive.",
+      "assert": "tofixed(D['framework']['difference']['value_millions']/1000,1)=='5.2' and tofixed((D['framework']['by_true_end']['starts_value_millions']-D['framework']['by_true_end']['ends_value_millions'])/1000,1)=='4.2' and D['framework']['difference']['weight_thousand_short_tons']<0 and D['framework']['by_true_end']['starts_weight_thousand_short_tons']<D['framework']['by_true_end']['ends_weight_thousand_short_tons']"
     },
     {
       "id": "freight-ranges",
@@ -77,7 +78,7 @@
         "source": "Commodity Flow Survey and Freight Analysis Framework",
         "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
       },
-      "text": "Both measures put weight at about 3 million short tons each. The survey's 90% weight ranges overlap: 3.21 million short tons from the zone and 3.10 million to it. A ton shipped from the zone was worth $5,110 against $3,422 for a ton shipped to it, about 49% more.",
+      "text": "Both measures put weight at about 3 million short tons each. The survey's 90% weight ranges overlap, so it cannot tell which way is heavier: 3.21 million short tons from the zone and 3.10 million to it. On the survey's averages a ton shipped from the zone was worth $5,110 against $3,422 for a ton shipped to it, about 49% more; the survey publishes no margin for that comparison.",
       "falsified_if": "A weight rounds differently, the survey resolves the direction, or the signs agree. Or the weight ranges separate, a rounded weight changes, or a dollars-per-ton figure stops matching its value and weight.",
       "assert": "all(round(x['weight_thousand_short_tons']/1000)==3 for x in [D['survey']['from_zone'],D['survey']['to_zone'],D['framework']['leaves'],D['framework']['arrives']]) and abs(D['survey']['difference']['weight_thousand_short_tons'])<D['survey']['difference']['weight_margin_90_lower_bound_thousand_short_tons'] and D['survey']['difference']['weight_thousand_short_tons']*D['framework']['difference']['weight_thousand_short_tons']<0 and (lambda o,i,r: r(o)[0]<r(i)[1] and r(i)[0]<r(o)[1])(D['survey']['from_zone'],D['survey']['to_zone'],lambda x:(x['weight_thousand_short_tons']*(1-1.833*x['weight_cv_pct']/100),x['weight_thousand_short_tons']*(1+1.833*x['weight_cv_pct']/100))) and [tofixed(D['survey'][k]['weight_thousand_short_tons']/1000,2) for k in ['from_zone','to_zone']]==['3.21','3.10'] and all(abs(D['survey'][k]['value_millions']*1000/D['survey'][k]['weight_thousand_short_tons']-D['survey'][k]['dollars_per_short_ton'])<1 for k in ['from_zone','to_zone']) and [D['survey'][k]['dollars_per_short_ton'] for k in ['from_zone','to_zone']]==[5110,3422] and D['survey']['difference']['dollars_per_short_ton_premium_pct']==49 and round(100*(D['survey']['from_zone']['dollars_per_short_ton']/D['survey']['to_zone']['dollars_per_short_ton']-1))==49"
     },

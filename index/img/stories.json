@@ -153,12 +153,12 @@
     }
   },
   "freight": {
-    "inputs": "80eac206f1b3d9ba063f8e0b663c816acbce33b86d4b039b1aedbbee67f072d1",
+    "inputs": "260a79689c05a705a2550f2fdecdbc21c64eb6a728e0681261a6a67174fbe13e",
     "alt": "The whole range for plastics and rubber shipped from the zone lies above the range for shipments to it.",
     "figure": {
       "value": "$5.8 billion",
       "label": "more plastics and rubber, by value, shipped out of the zone than into it in 2022",
-      "claim": "freight-value"
+      "claim": null
     }
   },
   "chain": {
