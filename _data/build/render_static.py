@@ -207,6 +207,29 @@ def story_groups() -> dict:
     return groups
 
 
+def kicker(slug: str) -> str:
+    src = Path(WEB, slug, "index.html").read_text(encoding="utf-8")
+    found = re.findall(r"<p\b[^>]*\bdata-kicker\b[^>]*>(.*?)</p>", src, re.S)
+    if len(found) != 1:
+        raise ValueError(f"{slug}: expected one data-kicker eyebrow")
+    return html.escape(flat(found[0]))
+
+
+def readnext_regions(groups: dict) -> dict[str, str]:
+    """READ NEXT, one rule for every story (DESIGN.md, 11 December 2026): the story after this
+    one in its hub group, wrapping, and the first story of the next group, wrapping. Following
+    either link reaches every story; each is the target's question, so no number is new."""
+    order = [list(stories) for stories in groups.values()]
+    out = {}
+    for g, stories in enumerate(order):
+        for i, slug in enumerate(stories):
+            picks = [stories[(i + 1) % len(stories)], order[(g + 1) % len(order)][0]]
+            picks = [p for j, p in enumerate(picks) if p != slug and p not in picks[:j]]
+            items = "".join(f'<li><a href="../{p}/">{kicker(p)}</a></li>' for p in picks)
+            out[slug] = f'<nav class="pv-next" aria-label="Read next"><h2>Read next</h2><ul>{items}</ul></nav>'
+    return out
+
+
 def thumb_inputs(slug: str) -> str:
     root = Path(WEB)
     inputs = [root / slug / "app.js", root / "_shared/picviz.js", root / "tools/shots.mjs"]
@@ -422,6 +445,8 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
                      "cards": cards, "lead": lead, "seconds": seconds},
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
+    for slug, markup in readnext_regions(groups).items():
+        out.setdefault(slug, {})["readnext"] = markup
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for a in sorted(os.listdir(WEB)):
