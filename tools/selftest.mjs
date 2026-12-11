@@ -432,6 +432,13 @@ const CASES = [
    defect: "NEO-14 naming the chain register's PIC-12+2 counties",
    inject: s => s.replace("PIC-12+2 · Aug 2026", "NEO-14 includes Columbiana and Tuscarawas · Aug 2026")},
 
+  {gate: "style", page: "accountability", args: ["accountability"], expect: /correction-newer-folded: Correction, 2 November 2026/,
+   defect: "a superseded note shown alone while the newer notes fold under Earlier corrections " +
+           "(accountability showed its 29 September note and folded the 2 November one, PR #100)",
+   /* A dated note placed above the newest moves the newest into the fold. */
+   inject: s => s.replace("<h2>Corrections</h2>", "<h2>Corrections</h2>\n      <p>Correction, " +
+     "29 September 2026. Was: an older note. Is: shown first.</p>")},
+
   {gate: "style", page: "peers", args: ["peers"],
    defect: "a bare acronym on first reference: AP's define-on-first-reference law, the " +
            "machine-checkable slice (a cold reader met EDA, APEX and an unexpanded PIC " +
