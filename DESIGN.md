@@ -105,10 +105,11 @@ start their own line.
   filter and the download sit above the rows. Every row stays in the page, and the filter
   reaches any row.
 
-**Read next.** Every story ends with two next stories, built from the hub's order by the shared
-script: the story after it in the same group, and the first story of the next group, so a
-reader following either link reaches every story. Each is a body-size linked question, the whole
-row tappable, with no summary under it. The hub link sits in the site footer, not among them.
+**Read next.** Every story ends with two next stories, written into the footer by
+`_data/build/render_static.py` from the hub's order: the story after it in the same group,
+and the first story of the next group, so a reader following either link reaches every story.
+Each is the story's question, or its headline when the question carries a number, at body size
+with the whole row tappable and no summary under it. The hub link sits in the site footer.
 
 **Tap targets.** On a phone every disclosure summary and standalone control is at least 44 px
 tall, the padding inside its active area.

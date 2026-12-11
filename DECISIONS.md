@@ -629,3 +629,27 @@ folded words on the other QCEW stories with total-word ceilings, and on the sour
 | value-per-worker | 2,953 | 2,997 |
 | wages | 4,687 | 4,731 |
 | sources | 25,882 | 25,926 |
+
+## 2026-12-11 — One template pass from the UI review
+
+A review against Upshot, Silver Bulletin and The Pudding pages found template faults a
+reader notices on a phone. They are fixed once in `_shared/` and written into `DESIGN.md`,
+which the rewrite lanes follow.
+
+- One white masthead on every page. The mark and the name are one link home; "All stories"
+  and "Key figures" sit beside it. A mark that did nothing when clicked, and a scorecard no
+  first screen mentioned, were the faults.
+- "All stories" lands at the top of the four features, so all 24 stories follow in order
+  and none is listed twice (controller ruling: no ceiling rises).
+- Read next is generated for every story from the hub's order: the next story in its group
+  and the first story of the next group. Every story is now reachable; before, every branch
+  from the four features reached 11 of 24. Each link is the target's question.
+- Under the first chart: source, then "This finding breaks if", then the chart's table, so
+  an opened table cannot push the condition or the source out of sight.
+- Tables lose the 420 px minimum, pin the row label while panning, and open a long table on
+  its first ten rows, clipped rather than removed; the filter lifts the clip.
+- "Words on this page", "What would prove this page wrong" and the methodology are one run
+  of compact rows; the strong rule is the closer's. The challenge opens on the specific
+  tests; limits lead the methodology.
+- The credit gives the date and the control their own line, and the control is named for
+  both checks and citation. Disclosure summaries are 44 px tall on phones.

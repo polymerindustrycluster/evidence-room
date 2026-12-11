@@ -207,12 +207,19 @@ def story_groups() -> dict:
     return groups
 
 
-def kicker(slug: str) -> str:
+def next_title(slug: str) -> str:
+    """The story's question, or its headline when the question carries a digit: a Read next
+    link is printed on other pages, and DESIGN.md's number freeze lets no page print a number
+    it did not print before (Cost Scissors asks about 2022; Funding map never printed 2022)."""
     src = Path(WEB, slug, "index.html").read_text(encoding="utf-8")
     found = re.findall(r"<p\b[^>]*\bdata-kicker\b[^>]*>(.*?)</p>", src, re.S)
-    if len(found) != 1:
-        raise ValueError(f"{slug}: expected one data-kicker eyebrow")
-    return html.escape(flat(found[0]))
+    heads = re.findall(r"<h1\b[^>]*>(.*?)</h1>", src, re.S)
+    if len(found) != 1 or len(heads) != 1:
+        raise ValueError(f"{slug}: expected one data-kicker eyebrow and one headline")
+    for text in (flat(found[0]), flat(heads[0])):
+        if not re.search(r"\d", text):
+            return html.escape(text)
+    raise ValueError(f"{slug}: both its question and its headline carry a number, so no Read next title")
 
 
 def readnext_regions(groups: dict) -> dict[str, str]:
@@ -225,7 +232,7 @@ def readnext_regions(groups: dict) -> dict[str, str]:
         for i, slug in enumerate(stories):
             picks = [stories[(i + 1) % len(stories)], order[(g + 1) % len(order)][0]]
             picks = [p for j, p in enumerate(picks) if p != slug and p not in picks[:j]]
-            items = "".join(f'<li><a href="../{p}/">{kicker(p)}</a></li>' for p in picks)
+            items = "".join(f'<li><a href="../{p}/">{next_title(p)}</a></li>' for p in picks)
             out[slug] = f'<nav class="pv-next" aria-label="Read next"><h2>Read next</h2><ul>{items}</ul></nav>'
     return out
 
