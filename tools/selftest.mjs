@@ -849,6 +849,14 @@ const CASES = [
   {gate: "nouns", page: "atlas", prepare: ["tools/pagetext.mjs", "atlas"],
    command: "python3", args: ["_data/build/verify_nouns.py", "atlas"],
    expect: /\(0 could not be inspected, [1-9]\d* of \d+ occurrence\(s\) missing/,
+   defect: "a wrong count beside a date: dropping the date's words pulled 'Institutions' inside " +
+           "the window and '41 awards' passed (PR #100 review); masking its digits keeps the distance",
+   inject: s => s.replace("</main>", '<p>Institutions that filed their reports by <time ' +
+     'datetime="2023-12-31">31 December 2023</time> recorded 41 awards.</p></main>')},
+
+  {gate: "nouns", page: "atlas", prepare: ["tools/pagetext.mjs", "atlas"],
+   command: "python3", args: ["_data/build/verify_nouns.py", "atlas"],
+   expect: /\(0 could not be inspected, [1-9]\d* of \d+ occurrence\(s\) missing/,
    defect: "the atlas relapse itself: the right noun one clause back, the wrong one beside " +
            "the figure ('147 institution records since 1991; 41 recorded polymer awards')",
    /* Grok's refute, 2026-09-28: with "institution records" four words before the 41, the
