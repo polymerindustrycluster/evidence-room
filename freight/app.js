@@ -4,6 +4,8 @@ const d = await PV.data("freight.json");
 const edition = await PV.data("edition.json");
 const s = d.survey, f = d.framework;
 const INK = "#0c6473", GREY = "#656661", GRID = "#e4e0d8", AXIS = "#bdb7ac";
+/* a white outline keeps a label readable where a gridline runs behind it */
+const HALO = {stroke: "#ffffff", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round"};
 const bn = n => "$" + (n / 1000).toFixed(1) + "bn";
 const whole = n => Math.round(n).toLocaleString("en-US");
 /* Census's 90% range: the estimate plus and minus 1.833 standard errors (claim freight-ranges) */
@@ -32,8 +34,8 @@ function rangeChart(id, rows, max, step, tick, rangeText) {
       const y = top + i * rowH + 34;
       PV.el("line", {x1: x(r.lo), x2: x(r.hi), y1: y, y2: y, stroke: INK, "stroke-width": 3}, g);
       PV.el("circle", {cx: x(r.v), cy: y, r: 6, fill: INK}, g);
-      fit(PV.txt(g, r.label, {x: x(r.lo), y: y - 12, class: "pv-lab", fill: "var(--text)"}), w);
-      if (rangeText) fit(PV.txt(g, rangeText(r), {x: x(r.lo), y: y + 20, class: "pv-tick", fill: GREY}), w);
+      fit(PV.txt(g, r.label, {x: x(r.lo), y: y - 12, class: "pv-lab", fill: "var(--text)", ...HALO}), w);
+      if (rangeText) fit(PV.txt(g, rangeText(r), {x: x(r.lo), y: y + 20, class: "pv-tick", fill: GREY, ...HALO}), w);
     });
     return base + 24;
   });
@@ -52,7 +54,7 @@ rangeChart("weight", [vOut, vIn].map((r, i) => {
     v: r.weight_thousand_short_tons, lo, hi};
 }), 4000, 1000, v => String(v / 1000));
 
-PV.figures([["key", "$5.8 billion", "more plastics and rubber shipped out of the zone than into it in 2022", "", {scope: "freight-value"}]]);
+PV.figures([["key", "$5.8 billion", "more plastics and rubber, by value, shipped out of the zone than into it in 2022", "", {scope: "freight-value"}]]);
 
 /* The six largest domestic sources and destinations: a value bar and a weight bar per
    place, each on one scale across both lists, with the number at the bar's end. */
@@ -95,7 +97,7 @@ sized("partners", (g, w) => {
 const end = f.by_true_end;
 const gapRows = [
   ["Survey", s.difference.value_millions],
-  ["Model, where shipments cross the zone’s edge", f.difference.value_millions],
+  ["Model, at the zone’s edge", f.difference.value_millions],
   ["Model, by first start and last stop", end.starts_value_millions - end.ends_value_millions]];
 sized("gaps", (g, w) => {
   const max = Math.max(...gapRows.map(r => r[1])), numW = 52;
@@ -110,7 +112,7 @@ sized("gaps", (g, w) => {
 
 await PV.methodology({page: "freight", meta: {...edition.meta,
   source: "The Commodity Flow Survey counts shipments by US shippers in the industries it covers. The Freight Analysis Framework is a national model built on the survey, with foreign-trade records and other sources added. This page uses it as a second count. Both count resin and the products made from it as one group, plastics and rubber.",
-  method: "Shipments worth $" + whole(s.within_zone.value_millions) + " million start and end within the zone and appear in both survey totals. This page worked out each 90% range by Census’s method: the estimate plus and minus 1.833 standard errors. Each standard error is the estimate times the published percentage error, which Census rounds to one decimal place.",
+  method: "Shipments worth $" + whole(s.within_zone.value_millions) + " million start and end within the zone; the survey counts them in both the out and in totals. This page worked out each 90% range by Census’s method: the estimate plus and minus 1.833 standard errors. Each standard error is the estimate times the published percentage error, which Census rounds to one decimal place.",
   limitations: "An estimate built from few shipments can have too narrow a range, and the public file does not say which estimates those are. The survey leaves out the leg from abroad to the first US stop. The net effect of what it leaves out is unknown.",
   excludes: "The national model publishes no margin of error for these flows and is not tailored to this region. Counted at the zone’s edge, it includes imports that land here and move on, but leaves out foreign shipments whose US trip stays inside the zone. Neither model count includes shipments that start and end inside the zone.",
   geography: "The official zone is “" + d.meta.zone.official_name + "”. It covers 13 of the cluster’s 18 counties plus Carroll; Ashland, Columbiana, Mahoning, Richland and Trumbull fall outside it. On March " + d.meta.year + " County Business Patterns counts, the cluster counties in the zone held " + d.footprint.zone_jobs_share_bounds_pct.join("% to ") + "% of its plastics and rubber manufacturing jobs. Carroll County publishes no count for that industry, so the lower bound takes all of Carroll’s manufacturing jobs as the ceiling. Job shares cannot allocate freight to counties.",
