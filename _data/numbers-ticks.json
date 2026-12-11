@@ -15,6 +15,13 @@
  "defense-awards": [
   "12.4"
  ],
+ "freight": [
+  "1",
+  "$0",
+  "$5bn",
+  "$15bn",
+  "$20bn"
+ ],
  "funding-map": [
   "12",
   "21",

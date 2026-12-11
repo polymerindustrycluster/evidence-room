@@ -232,6 +232,7 @@ KEY_CLAIMS = {
     "revisions": ("rev-share", "a5abb0a5380db382"),
     "sources": ("src-register-size", "6e1fbb8a6894cd49"),
     "timeline": ("tl-cadence-before-after", "d7c5e3f1f596d334"),
+    "freight": ("freight-value", "79f59d5ce9e3f4b9"),
 }
 STATIC_KEY = re.compile(r'<div class="figv key">\s*<div class="n">(.*?)</div>\s*<div class="k">(.*?)</div>', re.S)
 
