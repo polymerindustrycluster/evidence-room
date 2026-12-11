@@ -28,7 +28,7 @@
  * no story can fall between page lists. It checks the record exists and agrees with the
  * page, not that the pitch is good: that is the reviewer's call.
  */
-import {readFileSync, existsSync, readdirSync} from "fs";
+import {readFileSync, existsSync} from "fs";
 import {spawnSync} from "child_process";
 import {pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
@@ -36,7 +36,7 @@ import {gotoReady} from "./_ready.mjs";
 
 const ALSO_PITCHED = ["scorecard", "accountability"];
 const EXEMPT = ["index", "key-figures", "unanswered", "corrections"];
-const NOT_PAGES = new Set(["dist", "tools", "node_modules", "shots"]);
+const SITE_FILES = new Set(["index.html", "404.html"]);  // the root redirect and the not-found page
 const FIELDS = ["reader", "stakes", "idea", "headline"];
 const ONE_SENTENCE = ["stakes", "idea"];
 const norm = s => String(s).replace(/\s+/g, " ").trim();
@@ -55,16 +55,22 @@ const order = readJSON("index/story-order.json");
 const carded = order.error ? null : Object.values(order).flatMap(g => g && typeof g === "object" ? Object.keys(g) : []);
 if (!carded?.length) { fault("site", `cannot inspect: index/story-order.json gives no stories (${order.error || "empty"})`); done(); }
 const stories = [...carded, ...ALSO_PITCHED.filter(p => !carded.includes(p))];
-const folders = readdirSync(".", {withFileTypes: true}).filter(d => d.isDirectory() && !/^[_.]/.test(d.name) &&
-  !NOT_PAGES.has(d.name) && existsSync(`${d.name}/index.html`)).map(d => d.name);
-for (const f of folders) if (!stories.includes(f) && !EXEMPT.includes(f))
-  fault(f, "is a page that is neither a story, in ALSO_PITCHED, nor in EXEMPT: give it a pitch or name it exempt");
+/* every HTML file the site would publish (anything git tracks or would add) must be a covered page's
+   index.html, so a nested appendix or an _underscore folder cannot ship outside the gate (Codex, PR #98) */
+const git = (...a) => spawnSync("git", a, {encoding: "utf8"});
+const html = git("ls-files", "--cached", "--others", "--exclude-standard", "--", "*.html");
+if (html.status !== 0) fault("site", "cannot inspect: git could not list the site's HTML files");
+for (const f of html.stdout.split("\n").filter(Boolean)) {
+  if (SITE_FILES.has(f) || f.startsWith("tools/fixtures/")) continue;
+  const m = f.match(/^([^/]+)\/index\.html$/);
+  if (!m || (!stories.includes(m[1]) && !EXEMPT.includes(m[1])))
+    fault(f, "is a page that is neither a story, in ALSO_PITCHED, nor in EXEMPT: give it a pitch or name it exempt");
+}
 const pend = readJSON("_data/pitch-pending.json");
 if (!Array.isArray(pend.pending)) { fault("site", `cannot inspect: _data/pitch-pending.json has no pending list (${pend.error || "no list"})`); done(); }
 const pending = pend.pending;
 
 /* the pending list may only shrink: compare with its copy at the merge base */
-const git = (...a) => spawnSync("git", a, {encoding: "utf8"});
 const ref = process.env.PITCH_BASE || "origin/main";
 const mb = git("merge-base", ref, "HEAD");
 if (mb.status !== 0) fault("site", `cannot inspect: no merge base with ${ref}, so the pending list cannot be checked for growth`);
@@ -77,8 +83,15 @@ else {
     if (!absent) { try { base = JSON.parse(at.stdout).pending; } catch { base = null; } }
     if (!Array.isArray(base)) fault("site", "cannot inspect: the base copy of _data/pitch-pending.json has no pending list");
     /* a page newly brought under the gate may join; one that had a record at the base may not go back */
-    else for (const p of pending) if (!base.includes(p) && git("ls-tree", "--name-only", mb.stdout.trim(), "--", `${p}/pitch.json`).stdout.trim())
-      fault(p, `had a pitch record at ${ref} and was put back on _data/pitch-pending.json; the list may only shrink`);
+    else {
+      /* records at the base that are gone now: a story renamed onto the pending list loses one (Codex, PR #98) */
+      const gone = git("ls-tree", "-r", "--name-only", mb.stdout.trim()).stdout.split("\n")
+        .filter(f => /^[^/]+\/pitch\.json$/.test(f) && !existsSync(f)).map(f => f.split("/")[0]);
+      for (const p of pending) if (!base.includes(p)) {
+        if (gone.includes(p)) fault(p, `had a pitch record at ${ref} and was put back on _data/pitch-pending.json; the list may only shrink`);
+        else if (gone.length) fault(p, `added to _data/pitch-pending.json while ${gone.join(", ")} lost its pitch record; a renamed story keeps its pitch`);
+      }
+    }
   }
 }
 const seen = new Set();

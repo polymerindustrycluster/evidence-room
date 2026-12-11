@@ -16,6 +16,7 @@ const git = (...args) => {
 try {
   git("init", "-q", "--template=");
   put("README", "fixture\n");
+  put(".gitignore", "dist/\n");  // as in the repository: bundles are built, not published from git
   if (fx.basePending !== null) put("_data/pitch-pending.json", JSON.stringify({pending: fx.basePending}));
   for (const slug of fx.baseRecords || []) put(`${slug}/pitch.json`, "{}");
   for (const slug of fx.folders) put(`${slug}/index.html`, "");  // so a new-coverage case tests the file, not the folder
