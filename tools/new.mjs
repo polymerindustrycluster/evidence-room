@@ -45,6 +45,7 @@ const html = `<title>${title}</title>
   </div>
 </header>
 
+<main id="main-content" tabindex="-1">
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">TODO: the question this page answers, in one line</p>
@@ -87,6 +88,8 @@ const html = `<title>${title}</title>
     <p class="sub" id="closersub"></p>
   </div>
 </section>
+
+</main>
 
 <footer class="foot"><div class="wrap"><div id="footcorr" class="foot-note"></div></div></footer>
 
