@@ -1353,6 +1353,9 @@ const CASES = [
   {gate: "centres", page: "scorecard", args: [".", "scorecard"], expect: /scorecard 1440 p\.hero-cap: left/,
    defect: "a caption pushed off the column's centre on a reference page, which keeps the one column",
    inject: s => s.replace("</head>", "<style>.hero .wrap > .hero-cap{width:488px;margin-inline:0!important}</style></head>")},
+  {gate: "centres", page: "scorecard", args: [".", "scorecard"], expect: /scorecard 1440 span\.pv-markwrap: left/,
+   defect: "the masthead mark moved over the home link's words, which the centred column must not excuse (PR #100 review)",
+   inject: s => s.replace("</head>", "<style>.mast .pv-markwrap{transform:translateX(48px)}</style></head>")},
   /* the REFERENCE exemption (sources): no fold cap and no beat count, every other rule held */
   {gate: "onestyle", page: "sources", args: ["sources"], exempt: true, expect: /sources\s+PASS/,
    defect: "seven extra story folds on the named reference page, which pass because it has no fold cap",

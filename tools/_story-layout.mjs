@@ -17,7 +17,15 @@ export function geometry() {
   if (!mast) throw new Error("Missing masthead wrap");
   const edge = mast.getBoundingClientRect().left + parseFloat(getComputedStyle(mast).paddingLeft);
   const mb = mast.getBoundingClientRect(), mid = mb.left + mb.width / 2;
-  const selectors = [".mast .wrap > :first-child", ".mast .pv-status", "main .wrap > *", "main.wrap > *",
+  const wrapRight = mb.right - parseFloat(getComputedStyle(mast).paddingRight);
+  /* The mark and the home link share the masthead's first line; a mark pushed over the
+     link's words is measured as the overlap of the two boxes (PR #100 review). */
+  const home = document.querySelector(".mast .mast-home");
+  const overlap = e => { if (!home || e === home) return 0;
+    const a = e.getBoundingClientRect(), b = home.getBoundingClientRect();
+    return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+           Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); };
+  const selectors = [".mast .wrap > *", ".mast .pv-status", "main .wrap > *", "main.wrap > *",
     ".hero .wrap > *", "footer .wrap > *", ".closer .wrap", ".chainwrap > svg", ".mapgrid svg[role=img]", ".chart svg[role=img]", ".pv-plant > *", ".pv-table > summary", ".hero-viz > *",
     ".wrap .fig-title", ".wrap .fig-sub", ".wrap .legend", ".wrap .chart", ".wrap .src"];
   const rows = [];
@@ -30,7 +38,7 @@ export function geometry() {
     const measure = panel ? Math.min(678,panel.getBoundingClientRect().width - 2*inset) : 678;
     rows.push({block:e.localName + (e.id ? "#" + e.id : "") + [...e.classList].map(c => "."+c).join(""),
       left:r.left, width:r.width, edge:edge+inset, measure, centre:r.left + r.width / 2, mid,
-      inMast:!!e.closest(".mast"),
+      inMast:!!e.closest(".mast"), wrapRight, clash:e.closest(".mast") ? overlap(e) : 0,
       panned:(() => { const c = e.matches("svg") && e.parentElement?.closest(".chart"); return !!c && c.scrollWidth > c.clientWidth + 1; })(), chart:e.matches(".chart:not(.narrow), .chart:not(.narrow) svg, .chainwrap, .chainwrap > svg"), narrow:e.matches(".chart.narrow"),
       wideTable:e.matches(".wide-table:is(.board,.table-scroll,.tablewrap)"),
       text:e.matches("h1,h2,p.stand,p.lede,.pv-plant,.legend,.pv-table > summary")});
