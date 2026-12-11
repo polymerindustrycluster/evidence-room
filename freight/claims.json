@@ -3,7 +3,7 @@
   "data": "freight.json",
   "kicker": true,
   "quote": {
-    "text": "The 2022 Commodity Flow Survey puts plastics and rubber shipped out of the Cleveland–Akron–Canton freight zone at about $16.4 billion and shipments into it at about $10.6 billion, on about 3 million short tons each way.",
+    "text": "The 2022 Commodity Flow Survey (CFS) puts plastics and rubber shipped out of the Cleveland–Akron–Canton freight zone at about $16.4 billion and shipments into it at about $10.6 billion, on about 3 million short tons each way.",
     "claims": [
       "freight-value",
       "freight-weight"
