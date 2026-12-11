@@ -34,6 +34,11 @@ reference pages. They follow the type and colour rules below and are exempt from
 - **A card is three things:** the picture of the story's first chart, the story's published
   headline word for word, and one line of where and when. A prototype says "Prototype" in that
   line. No question, no answer line, no paragraph, no pills.
+- **"All stories" lands on the four features** (`#alltitle`, the top of the list), so all 24
+  stories follow in reading order with the county picker between the features and the groups.
+  No story is listed twice.
+- **The masthead and foot carry the way around**: Key figures in the masthead; who PIC is, how
+  to report an error, and the corrections log in the foot. Key figures ends with "All stories".
 - **The hub writes no findings of its own.** Every word on a card comes from its story, so the
   hub cannot disagree with a page.
 - Pictures are made from the live charts by `tools/shots.mjs`, and a check fails a picture
@@ -49,20 +54,64 @@ the switch.
 
 **Shown, in this order**
 
-1. Masthead: white, with the colour PIC mark and name, linking home. A status flag if the page is
-   not Published.
+1. Masthead: one white bar. The colour PIC mark and the name are one link home; "All stories"
+   and "Key figures" sit beside it on every page. A status flag if the page is not Published.
 2. Opening, on white: the question (one line), a headline of at most eight words, a standfirst of
-   at most 50 words that carries the precise claim and its limits, and a one-line credit: byline,
-   the AI credit, "Revised <date>" and "How we checked" (which holds "Cite as").
-3. The opening chart: the story's best chart. No dark panel and no number tiles above it.
-4. The one key figure, marked `.figv.key` with its scope chip, below the opening chart.
+   at most 35 words that carries the precise claim and its limits, and the credit (below).
+3. The opening chart: the story's best chart. No dark panel and no number tiles above it. On a
+   390 x 844 screen, with the fonts loaded, its drawn marks show on the first screen: the whole
+   chart, or at least 200 px of it when it is taller. The chart is never stretched to pass.
+   Cut words above it first: repeated figures, then introductory lines.
+4. The one key figure, marked `.figv.key` with its scope chip, below the opening chart, shown
+   only when the standfirst does not already state its number. When it does, the figure stays
+   in the page's data for the hub and Key figures and is not drawn. A shown key figure takes the
+   text measure.
 5. Three or four sections (`section.beat`), each with a heading that states a finding, a lede, one
    chart that answers a new question, and the body.
-6. Under a chart: its title, one line on how to read it, the source line, and any sentence that
-   changes how the chart is read.
-7. What would prove the headline wrong, shown.
+6. A chart unit, in this order: title, one line on how to read it, the chart, the source line,
+   any sentence that changes how the chart is read, then the chart's table and other folds. Under
+   the opening chart, "This finding breaks if" comes after the source line and before the table,
+   so opening the table never pushes the condition off the screen.
+7. What would prove the headline wrong, in a closed fold.
 8. The closer, and "If you run a plant here". The footer: the newest correction shown, earlier
-   ones under "Earlier corrections".
+   ones under "Earlier corrections", then Read next.
+
+**One job per element** (11 December 2026). The opening question, the headline and the first
+chart's title, plotted measure, comparison and "This finding breaks if" all test the same claim:
+a first chart that plots counts under a claim about a rate is the wrong first chart. In a
+section, the heading states the result, the lede says why it matters or qualifies it, and the
+chart's reading line gives units or how to read it; none repeats another. A worked example or a
+second comparison goes after the chart. A reader who starts at a section heading on a phone sees
+the marks its lede describes without scrolling past more than the heading, lede and title.
+
+**The credit** is one line where it fits: byline, AI credit, "Revised <date>", and one control,
+"How we checked and how to cite", that holds the checks, the corrections count and "Cite as".
+Each role wraps as a unit and the date never breaks. On a narrow screen the date and the control
+start their own line.
+
+**Charts on a phone** (11 December 2026)
+
+- A text alternative (the SVG title or alt text, and the table) gives the same periods, units and
+  comparison as the drawing, names a sample (such as January-only years) where the closed table
+  summary can be read, and never names an orientation the chart changes with the width. A chart
+  that a table cannot follow links its source series or calculation instead. No new number: the
+  table carries figures the page already prints.
+- A ranked chart keeps a scale or a direct value within sight of each row. Start with the rows
+  the claim needs, name the selection in the title, and keep the full ordered list in the table,
+  where the filter finds any row. The axis keeps its real zero; a tiny bar is never lengthened.
+- A table fits the column: headers wrap, cells are tight on a phone, and no table sets a minimum
+  width wider than the screen. A table too wide anyway keeps its row label pinned while it pans.
+  A table of more than a dozen rows opens on its first ten with a button to show every row; the
+  filter and the download sit above the rows. Every row stays in the page, and the filter
+  reaches any row.
+
+**Read next.** Every story ends with two next stories, built from the hub's order by the shared
+script: the story after it in the same group, and the first story of the next group, so a
+reader following either link reaches every story. Each is a body-size linked question, the whole
+row tappable, with no summary under it. The hub link sits in the site footer, not among them.
+
+**Tap targets.** On a phone every disclosure summary and standalone control is at least 44 px
+tall, the padding inside its active area.
 
 **The column.** Text is centred in a 678 px column above the phone breakpoint. Charts and wide
 tables break out evenly on both sides, up to 980 px; a narrow chart keeps the column. On a phone
@@ -74,7 +123,12 @@ the text sits on the left. The masthead centres on the same line as the story.
   box, "What would prove this page wrong", "Words on this page", "How we checked", a chart's
   table and a fold inside a fold do not count.
 - Methodology, sources, limits and "Reproduce this". One line stays shown saying what is
-  inside and how to report an error, with any attribution a data licence requires.
+  inside and how to report an error, with any attribution a data licence requires. Inside, the
+  limits come first, then the sources and the reproducible detail.
+- "Words on this page", "What would prove this page wrong" and the methodology are one run of
+  compact ruled rows at body size, with no heavy rule between them; the strong rule belongs to
+  the closer. "What would prove this page wrong" opens on the specific tests, the headline's
+  own condition last, since it already sits under the first chart.
 
 **The fold rule.** A sentence stays shown if a reader who skips it would misread the chart: an
 axis that does not start at zero, years that are incomplete, a break in a series, what a hollow
@@ -113,7 +167,7 @@ each page's **ceiling**, which is what it measures today and may only go down.
 | Phone screens, story | 10 |
 | Words shown, story | 900 |
 | Words in the page, shown and folded | no target; the ceiling may not rise |
-| Standfirst | 50 words |
+| Standfirst | 35 words (50 until a page's pitch is done) |
 | Type sizes | 5 |
 | Text colours | 4 |
 | Method box | closed |

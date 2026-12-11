@@ -385,6 +385,14 @@ const CASES = [
    inject: s => s.replace("</body>", '<script>setTimeout(() => document.querySelector(".hero .wrap")' +
      '.appendChild(document.querySelector(".pv-breaks")), 300)</script></body>')},
 
+  {gate: "breaksif", page: "peers", args: ["peers"],
+   expect: /a source line sits below the breaks-if line/,
+   defect: "the first chart's source line below the breaks-if line, where opening the chart's " +
+           "table pushes it out of sight (UI review, 11 December 2026)",
+   inject: s => s.replace("</body>", '<script>setTimeout(() => { const l = document.querySelector(".pv-breaks"); ' +
+     'let p = l.previousElementSibling; while (p && !p.matches("p.src")) p = p.previousElementSibling; ' +
+     'if (p) p.before(l); }, 300)</script></body>')},
+
   {gate: "breaksif", page: "chain", args: ["chain"],
    expect: /after 768 to 1024px: the breaks-if line is not directly under the first chart/,
    defect: "the breaks-if line anchored once at load, left under chain's county map after a " +

@@ -170,7 +170,8 @@ return {async check(n, p) {
               const t = by?.querySelector(".pv-made-toggle"), rev = by?.querySelector(".pv-revised time");
               const cite = box.querySelector(".pv-cite"), u = cite?.querySelector("a.pv-cite-url");
               const rest = by ? [...by.childNodes].filter(c => !(c.classList &&
-                (c.classList.contains("pv-revised") || c.classList.contains("pv-made-toggle")))) : [];
+                (c.classList.contains("pv-revised") || c.classList.contains("pv-made-toggle") ||
+                 c.classList.contains("pv-credit-when")))) : [];
               return {beside: by?.nextElementSibling === box,
                       byLine: norm(rest.map(c => c.textContent).join("")),
                       boxCredit: norm(box.querySelector(".pv-made-credit")?.textContent || ""),

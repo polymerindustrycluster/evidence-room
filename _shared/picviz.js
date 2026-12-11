@@ -391,6 +391,39 @@ const PV = (() => {
         </tbody></table></div></details>`;
   }
 
+  /* A LONG TABLE OPENS SHORT (UI review, 11 December 2026): opening a 155-row table added
+     ten thousand pixels between the chart and the rest of the story. When a table of more
+     than a dozen rows is first opened, its wrap is clipped after the tenth row and a button
+     shows every row, then hides them again. Clipped, not removed: the rows stay in the text
+     the page carries, and the filter above the rows lifts the clip. */
+  const SHORT = 10;
+  function shortTable(wrap) {
+    const table = wrap.querySelector("table"), body = table && table.tBodies[0];
+    if (!body || body.rows.length <= SHORT + 2 || wrap.dataset.pvShort) return null;
+    wrap.dataset.pvShort = "1";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pv-more-rows";
+    const set = short => {
+      wrap.classList.toggle("pv-short", short);
+      wrap.style.maxHeight = short
+        ? `${body.rows[SHORT].getBoundingClientRect().top - wrap.getBoundingClientRect().top}px` : "";
+      btn.textContent = short ? "Show every row" : "Show fewer rows";
+      btn.setAttribute("aria-expanded", String(!short));
+    };
+    btn.addEventListener("click", () => {
+      const short = !wrap.classList.contains("pv-short");
+      set(short);
+      if (short) wrap.scrollIntoView({block: "nearest"});
+    });
+    wrap.after(btn);
+    set(true);
+    return btn;
+  }
+  document.addEventListener("toggle", e => {
+    if (e.target.open) e.target.querySelectorAll?.(".pv-tablewrap").forEach(shortTable);
+  }, true);
+
   /* ---------------------------------------------------------------- ceremony
 
      Three helpers for the parts every page repeats verbatim. They exist because the
@@ -554,32 +587,47 @@ const PV = (() => {
     document.head.appendChild(link);
   }
 
+  /* The mark and the name are one link home (UI review, 11 December 2026): a mark beside
+     the link did nothing when clicked. The SVG is aria-hidden, so the link keeps the
+     site's name as its own. */
   function mark() {
     const host = document.querySelector(".mast .wrap");
     if (!host || host.querySelector(".pv-mark")) return null;
     const span = document.createElement("span");
     span.className = "pv-markwrap";
     span.innerHTML = MARK;
-    host.insertBefore(span, host.firstChild);
+    const home = host.querySelector(".mast-home");
+    if (home) home.prepend(span); else host.prepend(span);
     return span;
   }
 
-  /* THE WAY BACK TO THE LIST. Inside a story the wordmark went home but nothing said where
-     the other stories were, so a reader who wanted the next one used the browser (review,
-     4 October 2026). Every story's masthead carries the wordmark link to the hub, so the
-     list link is built from it: it resolves wherever the page is served from, the 404 page
-     included. The hub, which holds the list itself, gets none. */
+  /* THE WAY AROUND. Inside a story the wordmark went home but nothing said where the other
+     stories were (review, 4 October 2026), and nothing above the fold said a scorecard
+     existed (UI review, 11 December 2026). Every masthead carries "All stories" and "Key
+     figures", built from the wordmark's link so they resolve wherever the page is served
+     from, the 404 page included. The hub, which holds the list, gets no "All stories";
+     Key figures gets no link to itself. */
   function allStories() {
     const home = document.querySelector(".mast .mast-home");
-    if (!home || document.getElementById("alltitle") ||
-        home.parentNode.querySelector(".mast-all")) return null;
-    const a = document.createElement("a");
-    a.className = "mast-all";
-    a.href = new URL("#alltitle", home.href).href;
-    a.textContent = "All stories";
+    if (!home || home.parentNode.querySelector(".mast-nav")) return null;
+    const nav = document.createElement("nav");
+    nav.className = "mast-nav";
+    nav.setAttribute("aria-label", "Site");
+    const links = [];
+    if (!document.getElementById("alltitle")) links.push(["mast-all", new URL("#alltitle", home.href), "All stories"]);
+    const kf = new URL("../key-figures/", home.href);
+    if (kf.pathname !== location.pathname) links.push(["mast-kf", kf, "Key figures"]);
+    for (const [cls, url, text] of links) {
+      const a = document.createElement("a");
+      a.className = cls;
+      a.href = url.href;
+      a.textContent = text;
+      nav.append(a);
+    }
+    if (!links.length) return null;
     const sub = home.nextElementSibling;
-    (sub && sub.tagName === "SPAN" ? sub : home).after(a);
-    return a;
+    (sub && sub.tagName === "SPAN" ? sub : home).after(nav);
+    return nav;
   }
 
   /* Load a data file. Served from the folder it fetches; bundled into dist/ it reads
@@ -748,10 +796,11 @@ const PV = (() => {
       .filter(c => MODEL.test(c)).join("; ");
     const checks = page === "sources" ? "#sec-checks" : "../sources/#sec-checks";
     const id = "pv-made-" + page;
-    by.insertAdjacentHTML("beforeend", ` &middot; <span class="pv-revised">Revised
+    /* The date and the control start their own line, so the credit wraps between roles and
+       never strands the control after a dot (UI review, 11 December 2026). */
+    by.insertAdjacentHTML("beforeend", ` <span class="pv-credit-when"><span class="pv-revised">Revised
       <time datetime="${rec.revised}">${shortDate(rec.revised)}</time></span> &middot; <button type="button"
-      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">How we checked${
-      converted() ? "" : " &middot; Cite"}</button>`);
+      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">How we checked and how to cite</button></span>`);
     const box = document.createElement("div");
     box.className = "pv-made";
     box.id = id;
@@ -1151,6 +1200,10 @@ const PV = (() => {
       <details class="pv-method-fold">
       <summary><h2>Methodology, limits, and who to argue with</h2></summary>
       <div class="pv-method-grid">
+        ${limits.length ? `<div>
+          <h3>Limitations</h3>
+          <ul>${li(limits)}</ul>
+        </div>` : ""}
         ${(() => {
           /* REPRODUCE THIS. An audit on 2026-08-17 found only three of twenty datasets
              published a source URL and none published its industry or programme codes — so
@@ -1192,10 +1245,6 @@ const PV = (() => {
           ${m.row ? `<p>${m.row}</p>` : ""}
           ${o.definitions ? `<p>${o.definitions}</p>` : ""}
           ${method.length ? `<ul>${li(method)}</ul>` : ""}
-        </div>` : ""}
-        ${limits.length ? `<div>
-          <h3>Limitations</h3>
-          <ul>${li(limits)}</ul>
         </div>` : ""}
         <div>
           <h3>How we checked it</h3>
@@ -1251,12 +1300,16 @@ const PV = (() => {
      coldopen gate's definition. Every claim that has a breaks_if is listed, closed by
      default, just before the methodology box. tools/breaksif.mjs fails a listed story
      that lacks either, or whose line is anywhere but there. */
-  /* On a converted page a source line written into its own wrapper (a div holding only
-     p.src) is the chart's tail too, so "This finding breaks if" follows it rather than
-     splitting the chart from its source. Unconverted pages keep the old rule. */
-  const CHART_TAIL = e => e.matches("p.src, details, [id$='table'], [class*='legend']") ||
-    !!e.querySelector(":scope > .pv-table") ||
-    (converted() && e.localName === "div" && e.children.length === 1 && e.firstElementChild.matches("p.src"));
+  /* A source line written into its own wrapper (a div holding only p.src) is a source line
+     too, so "This finding breaks if" follows it rather than splitting the chart from it. */
+  /* THE SOURCE STAYS AGAINST THE CHART (UI review, 11 December 2026): a table opened between
+     the chart and "This finding breaks if" pushed the condition a screen or more down, and a
+     table written before the source put the source below every row. So the chart's tail is
+     reordered once: legends and source lines first, then the line, then tables and folds. */
+  const SOURCE_TAIL = e => e.matches("p.src, [class*='legend']") ||
+    (e.localName === "div" && e.children.length === 1 && e.firstElementChild.matches("p.src"));
+  const CHART_TAIL = e => SOURCE_TAIL(e) || e.matches("details, [id$='table']") ||
+    !!e.querySelector(":scope > .pv-table");
   function breaksIf(spec, method) {
     const list = ((spec && spec.claims) || []).filter(c => c.breaks_if && c.guards);
     const hero = list.find(c => c.id === spec.hero);
@@ -1275,10 +1328,13 @@ const PV = (() => {
           return b.width > 200 && b.height > 80 && !s.closest(".mast");
         });
         if (!svg) return;
-        let at = svg.closest(".wrap > *") || svg;
-        const next = e => { let n = e.nextElementSibling; return n === p ? n.nextElementSibling : n; };
-        while (next(at) && CHART_TAIL(next(at))) at = next(at);
-        if (at.nextElementSibling !== p) at.after(p);
+        const at = svg.closest(".wrap > *") || svg;
+        const tail = [];
+        for (let n = at.nextElementSibling; n; n = n.nextElementSibling)
+          if (n !== p) { if (!CHART_TAIL(n)) break; tail.push(n); }
+        const want = [...tail.filter(SOURCE_TAIL), p, ...tail.filter(e => !SOURCE_TAIL(e))];
+        let prev = at;
+        for (const e of want) { if (prev.nextElementSibling !== e) prev.after(e); prev = e; }
       };
       place();
       let t;
@@ -1288,9 +1344,7 @@ const PV = (() => {
     sec.className = "band pv-breaks-all";
     sec.innerHTML = `<div class="wrap"><details>
       <summary>What would prove this page wrong</summary>
-      <p class="intro">Under each finding is the change in the data that would overturn it.
-        The checks test each finding’s registered assertion against the shipped data files.</p>
-      <ul>${[hero, ...list.filter(c => c !== hero)].filter(Boolean).map(c =>
+      <ul>${[...list.filter(c => c !== hero), hero].filter(Boolean).map(c =>
         `<li><p class="said">${c.guards}</p><p><b>Breaks if:</b> ${c.breaks_if}</p></li>`).join("")}
       </ul></details></div>`;
     method.parentNode.insertBefore(sec, method);
@@ -1355,6 +1409,7 @@ const PV = (() => {
         if (hit) shown++;
       });
       count.textContent = q ? `${shown} of ${rows.length} rows` : `${rows.length} rows`;
+      root.querySelector(".pv-tablewrap")?.classList.toggle("pv-filtered", !!q);
     };
     input.addEventListener("input", applyFilter);
     applyFilter();

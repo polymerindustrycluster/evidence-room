@@ -120,28 +120,31 @@ p{margin:0 0 1.1em} a{color:var(--teal);text-underline-offset:3px}
 dfn{font-style:normal}
 dfn b{font-weight:900}
 
-.mast{background:var(--deeper);color:#EAF4F5;padding:11px 0}
-.mast .wrap{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.mast strong{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
-/* The wordmark links to the hub; it must read as the same masthead text, not as a link. */
-.mast .mast-home{color:inherit;text-decoration:none}
-.mast .mast-home:hover{text-decoration:underline}
-.mast .mast-home:focus-visible{outline:2px solid var(--action);outline-offset:2px}
-/* "All stories", written by picviz.js beside the wordmark on every story page. */
-.mast .mast-all{color:#EAF4F5;font-size:12px;letter-spacing:.02em}
-.mast .mast-all:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+/* ONE WHITE MASTHEAD on every page (DESIGN.md, 9 and 11 December 2026): the colour mark and
+   the name are one link home; "All stories" and "Key figures" sit at the right. */
+.mast{background:#fff;color:var(--head,#141A1C);border-bottom:1px solid var(--line);padding:3px 0}
+.mast .wrap{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.mast strong{font-weight:900;font-size:14px}
+.mast .mast-home{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}
+.mast .mast-home:hover strong{text-decoration:underline}
+.mast :is(.mast-home,.mast-nav a):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.mast-nav{display:flex;gap:4px 18px;margin-left:auto}
+.mast .mast-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--head,#141A1C);font-size:13px}
 /* Official PIC mark, sized to the cap-height of the wordmark beside it and given real
-   clear space. It leads the masthead; the PROTOTYPE flag opposite it must stay legible,
-   because a registered mark on a draft is the thing most likely to be misread. */
-.pv-markwrap{display:inline-flex;align-items:center;align-self:center;margin-right:2px}
-/* The parent masthead row aligns on BASELINE, which floats an inline SVG upward — hence
-   align-self:center. Sized at 30px because the mark is fine-lined: below about 26 it stops
+   clear space. Sized at 30px because the mark is fine-lined: below about 26 it stops
    reading as a molecule and becomes scattered dots. */
+.pv-markwrap{display:inline-flex;align-items:center}
 .pv-mark{display:block;height:30px;width:auto}
 @media (max-width:640px){ .pv-mark{height:24px} }
-.mast span{color:#7FB3BC;font-size:12px}
-.mast .proto{margin-left:auto;color:var(--lime);font-size:12px;letter-spacing:.14em;
-  text-transform:uppercase;font-weight:700}
+.pv-mark #path3{fill:#964182 !important}
+.pv-mark :is(#path2,#path4,#path5){fill:#50524F !important}
+.pv-mark #path6{fill:#ABD920 !important}
+.pv-mark #path7{fill:#E65235 !important}
+.pv-mark #path8{fill:#F8A02F !important}
+.pv-mark #path9{fill:#7AD3D5 !important}
+.pv-mark #path10{fill:#388BA1 !important}
+.mast span{color:var(--head,#141A1C);font-size:12px}
+.mast .proto{color:#A34A08;font-size:12px;font-weight:700}
 /* Status banner (DECISIONS.md 2026-10-04), drawn by PV.methodology from meta.status on
    PROTOTYPE and INTERNAL pages, in the masthead and again at the top of the footer. It
    carries its own ground so it reads the same on the dark masthead and on light or dark
@@ -286,13 +289,28 @@ footer .pv-status{margin:0 auto 18px}
 .pv-table summary:hover{color:var(--hover)}
 .pv-tablewrap{overflow-x:auto;margin:10px 0 0;max-width:100%}
 details.pv-table:not([open]) .pv-tablewrap{display:none}
-.pv-table table{border-collapse:collapse;width:100%;min-width:420px}
+.pv-table table{border-collapse:collapse;width:100%}
 .pv-table caption{text-align:left;font-size:var(--fs-4);color:var(--muted);padding:0 0 8px}
 .pv-table th,.pv-table td{padding:7px 12px;border-bottom:1px solid var(--line);
   text-align:right;font-variant-numeric:tabular-nums}
 .pv-table th[scope=row]{text-align:left;font-weight:700;font-variant-numeric:normal}
 .pv-table thead th{font-size:var(--fs-4);color:var(--muted);border-bottom:2px solid var(--text);text-align:right}
 .pv-table thead th:first-child{text-align:left}
+/* PHONE TABLES (UI review, 11 December 2026): a blanket 420px minimum put every three-column
+   table past a 350px column. Headers wrap and cells tighten instead; a table still too wide
+   pins its row label while it pans. A long table opens on its first ten rows, clipped, not
+   removed, so every row stays in the page; the filter lifts the clip. */
+.pv-tablewrap :is(th[scope=row],tbody td:first-child){position:sticky;left:0;background:var(--bg,#fff)}
+.pv-tablewrap.pv-short{overflow-y:hidden}
+.pv-tablewrap.pv-short.pv-filtered{max-height:none !important}
+.pv-more-rows{display:block;min-height:44px;margin:4px 0 0;padding:0;font:inherit;font-size:var(--fs-4);
+  font-weight:700;color:var(--teal);background:none;border:0;cursor:pointer;text-align:left}
+.pv-more-rows:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (max-width:640px){
+  .pv-table th,.pv-table td{padding:6px 6px}
+  .pv-table thead th{vertical-align:bottom}
+  th.pv-sortable{white-space:normal}
+}
 
 .note{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:26px 0 0;
   font-size:var(--fs-4);color:var(--muted);line-height:1.6;max-width:var(--measure)}
@@ -748,3 +766,42 @@ body.pv-v2 .pv-axlab{text-transform:none;letter-spacing:0}
 /* the footer: dated corrections first, the newest shown and the rest under one link */
 body.pv-v2 footer .wrap{border-top:1px solid var(--line);padding-top:26px}
 body.pv-v2 #footcorr details.pv-earlier > summary{font-size:var(--fs-4)}
+
+/* THE FOLDS BEFORE THE CLOSER ARE ONE RUN OF ROWS (UI review, 11 December 2026): the
+   methodology heading took a finding's size and three bands of padding sat between the last
+   chart and the closer. "Words on this page", "What would prove this page wrong" and the
+   methodology are ruled rows at body size with the same marker; the strong rule is the
+   closer's. */
+main > section:is(.pv-words-band,.pv-breaks-all,.pv-method){padding-block:0}
+main > :not(.pv-words-band,.pv-breaks-all,.pv-method) + section:is(.pv-words-band,.pv-breaks-all,.pv-method){padding-top:44px}
+:is(.pv-words,.pv-breaks-all details,.pv-method-fold){margin:0;border-top:1px solid var(--line)}
+.pv-method-fold{border-bottom:1px solid var(--line)}
+:is(.pv-words,.pv-breaks-all details,.pv-method-fold) > summary{display:list-item;list-style:disclosure-closed inside;
+  font-size:var(--fs-3);font-weight:700;color:var(--teal)}
+:is(.pv-words,.pv-breaks-all details,.pv-method-fold)[open] > summary{list-style-type:disclosure-open}
+.pv-method-fold > summary h2{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:0}
+.pv-method-fold > summary h2::after,.pv-method-fold[open] > summary h2::after{content:none}
+.pv-method .wrap > .pv-method-line{margin-top:8px}
+
+/* Every disclosure summary is a 44px target on a phone, the padding inside it (UI review,
+   11 December 2026). :is() lifts this over the single-class summary rules above. */
+@media (max-width:760px){
+  :is(details[open],details:not([open])) > summary{min-height:44px;box-sizing:border-box;
+    padding-block:max(0px,calc((44px - 1lh) / 2))}
+}
+
+/* The credit: author and AI credit on one line, the date and the control on the next; the
+   date never breaks (UI review, 11 December 2026). */
+.byline .pv-credit-when{display:block}
+.byline .pv-revised,.byline .pv-made-toggle{white-space:nowrap}
+
+/* Read next: body-size questions, the whole row a link (DESIGN.md, 11 December 2026). */
+.pv-next{max-width:var(--measure);margin:28px auto 0}
+.pv-next h2{margin:0 0 4px;font-size:var(--fs-4);font-weight:700;color:var(--muted)}
+.pv-next ul{list-style:none;margin:0;padding:0}
+.pv-next li{border-top:1px solid var(--line)}
+.pv-next li:last-child{border-bottom:1px solid var(--line)}
+.pv-next a{display:flex;align-items:center;min-height:44px;padding:8px 0;font-size:var(--fs-3);font-weight:700;
+  line-height:1.35;color:var(--teal);text-decoration:none}
+.pv-next a:hover{text-decoration:underline}
+.pv-next a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}

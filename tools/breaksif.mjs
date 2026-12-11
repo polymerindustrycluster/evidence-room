@@ -15,7 +15,8 @@
  *   - every claim with `breaks_if` also has `guards`, and the reverse;
  *   - the page carries exactly one line reading "This finding breaks if: " followed by
  *     the hero claim's sentence, DIRECTLY UNDER THE FIRST CHART: nothing between the
- *     chart's block and the line but its table twin, legend and source lines. First chart
+ *     chart's block and the line but its legend and source lines, and the chart's table
+ *     and folds after the line (UI review, 11 December 2026). First chart
  *     is tools/coldopen.mjs's definition. Under the hero, where it first shipped, it
  *     pushed four first charts past their cold-open ceilings (John, 2026-10-05);
  *   - the page carries one closed "What would prove this page wrong" disclosure, placed
@@ -64,16 +65,20 @@ const PROBE = () => {
     const line = document.querySelector(".pv-breaks");
     if (!svg) return "cannot inspect: no chart on the page";
     if (!line) return null;
-    /* the same rule as picviz.js CHART_TAIL, including its converted-page clause */
-    const tail = e => e.matches("p.src, details, [id$='table'], [class*='legend']") ||
-      !!e.querySelector(":scope > .pv-table") ||
-      (document.body.classList.contains("pv-v2") && e.localName === "div" &&
-       e.children.length === 1 && e.firstElementChild.matches("p.src"));
+    /* the same rules as picviz.js SOURCE_TAIL and CHART_TAIL: after the chart, its legends and
+       source lines, then the line, then its tables and folds; no source line below the line
+       within the chart's tail, where an opened table would push it out of sight */
+    const source = e => e.matches("p.src, [class*='legend']") ||
+      (e.localName === "div" && e.children.length === 1 && e.firstElementChild.matches("p.src"));
+    const tail = e => source(e) || e.matches("details, [id$='table']") || !!e.querySelector(":scope > .pv-table");
     let at = svg.closest(".wrap > *") || svg;
-    while (at.nextElementSibling && at.nextElementSibling !== line && tail(at.nextElementSibling))
+    while (at.nextElementSibling && at.nextElementSibling !== line && source(at.nextElementSibling))
       at = at.nextElementSibling;
-    return at.nextElementSibling === line ? null
-      : `the breaks-if line is not directly under the first chart (${svg.id || "unnamed svg"})`;
+    if (at.nextElementSibling !== line)
+      return `the breaks-if line is not directly under the first chart and its source (${svg.id || "unnamed svg"})`;
+    for (let n = line.nextElementSibling; n && tail(n); n = n.nextElementSibling)
+      if (source(n)) return `a source line sits below the breaks-if line and the chart's table (${svg.id || "unnamed svg"})`;
+    return null;
   };
 };
 /* WHICH CHART IS FIRST CAN CHANGE WITH THE WIDTH (chain: county map when narrow, chain
