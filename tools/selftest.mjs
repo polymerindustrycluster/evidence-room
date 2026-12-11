@@ -321,6 +321,8 @@ const CASES = [
     d => ({...d, record: {...d.record, stakes: "  "}})),
   pitchCase("an idea that is two ideas", /idea is more than one sentence/,
     d => ({...d, record: {...d.record, idea: d.record.idea + " Imports fell too."}})),
+  {...pitchCase("an idea with abbreviations, which is one sentence and must pass", /1 checked, 0 pending, 0 fault/,
+    d => ({...d, record: {...d.record, idea: "The U.S. Census and Dr. Lee count J. Smith's 16.4 tons."}})), exempt: true},
   pitchCase("a page still on the pending list after its record was written", /take story off/,
     d => ({...d, pending: ["story"]})),
   pitchCase("a pending entry for a page the hub no longer lists", /not listed on the hub/,

@@ -31,8 +31,8 @@ const ENT = {amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo:
 const decode = s => s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e) =>
   e[0] !== "#" ? ENT[e.toLowerCase()] ?? m
   : String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)));
-/* a sentence ends at . ! or ? followed by a space and a capital; "U.S." and "$16.4" do not split */
-const sentences = s => norm(s).split(/(?<=[.!?])\s+(?=[A-Z“"])/).length;
+/* a sentence ends at . ! or ? then a space and a capital; "U.S. Census", "J. Smith", "Dr. Lee" and "$16.4" do not split */
+const sentences = s => norm(s).split(/(?<!\b[A-Z]\.)(?<!\b(?:Dr|Mr|Mrs|Ms|St|No|vs|etc)\.)(?<=[.!?])\s+(?=[A-Z“"])/).length;
 
 if (!existsSync("dist/index.html")) {
   console.log("cannot inspect: dist/index.html missing, so the hub's story list is unknown (run tools/bundle.mjs)");
