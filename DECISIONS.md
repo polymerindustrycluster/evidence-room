@@ -6,6 +6,22 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-10 — Every story keeps a pitch record, and its h1 must match it (the owner)
+
+The 2026-12 redesign rebuilt 24 pages as layout work; no lane ran the pitch gate of the house
+data-journalism method, and the shipped Freight page showed it: no stakes, an abstract headline.
+The owner ruled on 10 December 2026 that each story keeps `<page>/pitch.json` with four fields:
+the reader, the stakes in one sentence, the one idea in one sentence, and the headline.
+`tools/pitch.mjs` reads every story in `index/story-order.json`, checks the hub has one card per
+story, loads each page in Chromium, and fails a story with no record, a blank or two-sentence
+field, or a rendered h1 that differs from the record's headline. A new headline therefore needs a new pitch.
+
+**The one allowance.** No page has a record yet, so `_data/pitch-pending.json` lists the 24
+pages. The list may only shrink: against main, the gate fails a name added or repeated, a page on it
+that has a record, and a name that is no story. Freight's rebuild writes the first record; the rest follow in the pass
+that brings every page to the same standard. The gate checks that the record exists and agrees
+with the page; whether the pitch is any good is the reviewer's call.
+
 ## 2026-12-09 — A centred story page, Fraunces headlines, and how this redesign is checked (the owner)
 
 The owner chose the Cost Scissors and hub mockups on 9 December 2026 and approved the build spec
