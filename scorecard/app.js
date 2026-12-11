@@ -354,8 +354,8 @@ function hatch(svg, id) {
   const defs = el("defs", {}, svg);
   const p = el("pattern", {id, width: 7, height: 7, patternUnits: "userSpaceOnUse",
     patternTransform: "rotate(45)"}, defs);
-  el("rect", {width: 7, height: 7, fill: "#EFEAE2"}, p);
-  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#9A9284", "stroke-width": 2.6}, p);
+  el("rect", {width: 7, height: 7, fill: "#FAF9F7"}, p);
+  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#BDB7AC", "stroke-width": 2.6}, p);
 }
 
 const maxAward = Math.max(...DEL.sources.map(s => s.award));
@@ -378,7 +378,7 @@ function deliveryDesktop() {
       fill: INK, rx: 3}, svg);
     if (s.unassigned > 0)
       el("rect", {x: xs(s.assigned), y, width: xs(s.award) - xs(s.assigned), height: bh,
-        fill: "url(#schatch)", stroke: "#9A9284", "stroke-width": 1,
+        fill: "url(#schatch)", stroke: "#6A716D", "stroke-width": 1,
         "stroke-dasharray": "4 3", rx: 3}, svg);
   });
 
@@ -393,7 +393,7 @@ function deliveryDesktop() {
     /* The status line is written by derive_scorecard.py so sc-executed can read it. */
     txt(svg, s.label,
       {x: xs(s.award) + 14, y: y + 29, class: "pv-labq",
-       fill: s.unassigned ? "#7A7263" : "var(--pv-muted)"});
+       fill: s.unassigned ? "#3A4448" : "var(--pv-muted)"});
   });
 
   /* No leader line to the Ohio hatch. The first version drew one and it crossed the EDA
@@ -488,7 +488,7 @@ function deliveryMobile() {
       height: barH, fill: INK, rx: 3}, svg);
     if (s.unassigned > 0)
       el("rect", {x: xs(s.assigned), y: y + barY, width: xs(s.award) - xs(s.assigned),
-        height: barH, fill: "url(#schatch)", stroke: "#9A9284", "stroke-width": 1,
+        height: barH, fill: "url(#schatch)", stroke: "#6A716D", "stroke-width": 1,
         "stroke-dasharray": "4 3", rx: 3}, svg);
     txt(svg, s.short, {x: m.l, y: y + nameY, class: "pv-lab"});
     txt(svg, amt, {x: stack ? m.l : m.l + nw + GAP, y: y + amtY, class: "pv-labq"});

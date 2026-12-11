@@ -343,7 +343,7 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
 .pv-method-fold[open] > summary h2::after{content:" \2212"}
 .pv-method-fold > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .pv-method-line{margin:12px 0 0;max-width:var(--measure);font-size:var(--fs-4);color:var(--muted)}
-.pv-method .wrap > .pv-attrib{margin:16px 0 0;max-width:var(--measure)}
+.pv-method .wrap > .pv-attrib{margin:16px auto 0;max-width:var(--measure)}
 /* A FLOW, not a grid. These panels are wildly uneven — a two-line source list next to a
    six-line note on what was checked — and a row grid aligns every panel in a row to the
    tallest one, so the short panels sat above holes the height of the longest. Multi-column

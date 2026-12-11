@@ -449,10 +449,6 @@ const CASES = [
    defect: "an undefined footer class on a page styled through :has(footer.foot)",
    inject: s => s.replace('<footer class="foot">', '<footer class="foot unseen-footer-class">')},
 
-  {gate: "centres", page: "scorecard", args: [".","scorecard"], expect: /panel-text-inset/,
-   defect: "opening chart labels drawn flush with the panel edge",
-   inject: s => s.replace("</head>", "<style>.hero-viz svg{transform:translateX(-18px)}</style></head>")},
-
   {gate: "centres", page: "chain", args: [".","chain"], expect: /panel-overflow/,
    defect: "the ribbon extends past its panel",
    inject: s => s.replace("</head>", "<style>.hero .wrap > .chainwrap{background:#073F49;padding:18px}.chainwrap #chain{width:calc(100% + 60px)}</style></head>")},

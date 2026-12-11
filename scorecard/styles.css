@@ -105,7 +105,7 @@
 .sc .s-vault > *{background:
   repeating-linear-gradient(45deg,#F7F5F1 0 6px,#EFEBE3 6px 12px)}
 .sc .cur.empty{vertical-align:middle}
-.sc .cur.empty .chip{display:inline-block;padding:3px 9px;border:1px dashed #9A9284;
+.sc .cur.empty .chip{display:inline-block;padding:3px 9px;border:1px dashed #6A716D;
   border-radius:11px;font-size:var(--fs-4);font-weight:700;color:var(--muted);}
 .sc .cur.empty .s{display:block;margin:4px 0 0;font-size:var(--fs-4);color:var(--muted)}
 
@@ -119,8 +119,8 @@
 .sc .s-context th{font-style:normal}
 
 .legend i.sw-public{background:var(--ink)}
-.legend i.sw-vault{border:1px dashed #9A9284;
-  background:repeating-linear-gradient(45deg,#EFEAE2 0 4px,#DAD3C6 4px 8px)}
+.legend i.sw-vault{border:1px dashed #6A716D;
+  background:repeating-linear-gradient(45deg,#FAF9F7 0 4px,#BDB7AC 4px 8px)}
 .legend i.sw-context{background:var(--pv-axis)}
 
 /* Footer: site furniture on its own ground, so the story visibly ends. */
