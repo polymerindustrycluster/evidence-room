@@ -90,7 +90,7 @@
     },
     {
       "id": "churn-net",
-      "text": "168 more job starts than job ends across the period (the flow ledger). The page has not printed this net since 12 December 2026; the corrections log still cites it.",
+      "text": "168 more job starts than job ends across the period (the flow ledger). The page prints it as starts against ends, in the closer and the notes fold; the corrections log also cites it.",
       "source": "derived: hires minus separations, summed; Census QWI, NAICS 326, PIC-12, 2012Q1 to 2025Q3",
       "assert": "sum(q['hires'] for q in D['ch']['quarters']) - sum(q['seps'] for q in D['ch']['quarters']) == 168",
       "actual": "sum(q['hires'] for q in D['ch']['quarters']) - sum(q['seps'] for q in D['ch']['quarters'])",

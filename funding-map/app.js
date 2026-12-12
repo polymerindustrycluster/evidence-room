@@ -1241,7 +1241,7 @@ function loadData(file) {
       const big = ex.awards.slice().sort((a, b) => b.amount - a.amount)[0];
       const rest = ex.awards.filter((w) => w !== big);
       unit.textContent =
-        ` ${numword(multi.length, true)} organizations hold multiple awards. ` +
+        ` ${numword(multi.length, true)} recipients have multiple awards. ` +
         /* Curly, not straight: tools/style.mjs asserts the house apostrophe against the
            rendered page, and a template literal is the easiest place to lose it. */
         `${ex.name}’s ${fmt(ex.total)} in the finder includes its ${fmtFull(big.amount)} table row and a ` +
