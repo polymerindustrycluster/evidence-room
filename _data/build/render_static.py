@@ -515,6 +515,44 @@ def value_per_worker_regions(data: dict) -> dict[str, str]:
     }
 
 
+def patents_regions(data: dict, grants: dict) -> dict[str, str]:
+    """Patents' three chart tables and its grant table, so each holds its rows without scripting."""
+    n = lambda v: f"{math.floor(v + 0.5):,}"
+    def table(id_, caption, head, rows):
+        label = caption.split(". ")[0]
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {label}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    rows = data["rows"]
+    done = [r for r in rows if r["complete"]]
+    base = done[0]
+    idx = lambda r, k: f"{r[k] / base[k] * 100:.1f}"
+    share = lambda c, t: f"{100 * c / t:.2f}"
+    grant_head = ["Grant year", "Grants", "With a US inventor address", "All inventor addresses abroad",
+                  "Unresolved", "Share with no US inventor address"]
+    grant_rows = "".join(
+        f'<tr><th scope="row">{r["year"]}</th><td>{n(r["grants"])}</td><td>{n(r["with_us"])}</td>'
+        f'<td>{n(r["all_abroad"])}</td><td>{n(r["unresolved"])}</td>'
+        f'<td>{share(r["all_abroad"], r["grants"])}–{share(r["all_abroad"] + r["unresolved"], r["grants"])}%</td></tr>'
+        for r in grants["rows"])
+    return {
+        "idxtable": table("idxtable", "Indexed to 2015 = 100, complete years, US inventor addresses",
+                          ["Year", "Ohio polymer", "US polymer", "Ohio all classes", "US all classes"],
+                          [(r["year"], idx(r, "ohio"), idx(r, "us_inv"), idx(r, "ohio_all"), idx(r, "us_inv_all")) for r in done]),
+        "barstable": table("barstable", "Ohio polymer applications by filing year", ["Year", "Filed", "Status"],
+                           [(r["year"], n(r["ohio"]), "complete" if r["complete"] else "still filling (after cutoff)") for r in rows]),
+        "citytable": table("citytable", "Anchor-city counts, complete years. Small numbers; no ranking.",
+                           ["Year", "Akron", "Cleveland", "Canton", "Youngstown"],
+                           [(r["year"], r["akron"], r["cleveland"], r["canton"], r["youngstown"]) for r in done]),
+        "grant-year-table": ('<table><caption>US polymer patent grants by grant year</caption><thead><tr>'
+                             + "".join(f'<th scope="col">{h}</th>' for h in grant_head)
+                             + f'</tr></thead><tbody>{grant_rows}</tbody></table>'),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -528,6 +566,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     out["forty-billion"] = forty_billion_regions(_load("forty-billion", "data", "forty-billion.json"))
     out["value-per-worker"] = value_per_worker_regions(_load("value-per-worker", "data", "value-added.json"))
+    out["patents"] = patents_regions(_load("patents", "data", "patents.json"), _load("patents", "data", "patents-no-us-inventor.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():

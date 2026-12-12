@@ -11,6 +11,11 @@
       "CPC"
     ]
   },
+  "key_figure": {
+    "value": "342",
+    "label": "polymer patent applications filed from Ohio in 2023, down from 455 in 2015",
+    "claim": "pat-hero-fall"
+  },
   "plant": [
     {
       "text": "When you check whether a polymer patent is from Ohio, check both addresses: Ohio’s polymer count is 8,854 applications all-time by inventor address, and its polymer count by applicant address is 3,948.",
@@ -64,8 +69,9 @@
       "scope": {
         "industry": "CPC C08",
         "place": "Ohio",
-        "period": "2023 filing year",
-        "source": "USPTO"
+        "period": "2015–2023",
+        "source": "USPTO",
+        "unchipped": "The figure is stated in the standfirst or the opening chart’s text, which name the class, place, years and source."
       }
     },
     {
@@ -122,7 +128,8 @@
         "industry": "CPC C08",
         "place": "US",
         "period": "2015–2023",
-        "source": "USPTO"
+        "source": "USPTO",
+        "unchipped": "The figure is stated in the standfirst or the opening chart’s text, which name the class, place, years and source."
       }
     },
     {
@@ -168,7 +175,8 @@
         "industry": "CPC C08",
         "place": "Ohio",
         "period": "2015–2023",
-        "source": "USPTO"
+        "source": "USPTO",
+        "unchipped": "The figure is stated in the standfirst or the opening chart’s text, which name the class, place, years and source."
       }
     },
     {
