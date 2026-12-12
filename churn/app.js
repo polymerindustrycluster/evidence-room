@@ -38,6 +38,8 @@ const FP = PV.footprint(D.meta);
 const NAICS = D.meta.naics.split(",")[0].trim();
 const NAICS_NAME = D.meta.naics.slice(D.meta.naics.indexOf(",") + 1).trim();
 const Q = D.quarters, N = n => Math.round(n).toLocaleString("en-US");
+/* Round once, at display: each quarter's rate comes from its counts, not the stored four-decimal value. */
+Q.forEach(q => { q.churn_rate = (q.hires + q.seps) / 2 / q.emp; });
 const label = q => `${q.year}Q${q.q}`;
 const avg = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
 /* Percent formatters that never round-lie: a tick prints at its own precision. */
@@ -77,6 +79,7 @@ const peakI = rChurn.reduce((b, v, i) => v != null && (b < 0 || v > rChurn[b]) ?
 const lowHire = Q.reduce((a, q) => q.hires < a.hires ? q : a);
 const topHire = Q.reduce((a, q) => q.hires > a.hires ? q : a);
 const replMult = tHires / first.emp;
+const netMin = Q.reduce((a, q) => q.net < a.net ? q : a), netMax = Q.reduce((a, q) => q.net > a.net ? q : a);
 
 /* ------------------------------------------- TWO INSTRUMENTS, TWO QUESTIONS
    The page publishes two Census numbers for the same industry and the same span, and
@@ -293,7 +296,7 @@ function splitVariant(W, H, mob) {
       `<b>${label(q)}</b>, four quarters to date<br>hire rate
        <span class="v">${pc1(rHire[i])}</span><br>separation rate
        <span class="v">${pc1(rSep[i])}</span><br>gap
-       <span class="v">${ptsT(+spread[i].toFixed(2))}</span> points`,
+       <span class="v">${ptsT(spread[i])}</span> points`,
       `${label(q)}: separations minus hires ${spread[i].toFixed(2)} points`);
   });
 
@@ -798,7 +801,7 @@ document.getElementById("splittable").innerHTML = tableView("s",
   "Hire rate, separation rate and the gap, each averaged over a year",
   ["Quarter", "Hire rate", "Separation rate", "Gap, points"],
   Q.map((q, i) => rHire[i] == null ? null
-    : [label(q), pc1(rHire[i]), pc1(rSep[i]), ptsT(+spread[i].toFixed(2))]).filter(Boolean));
+    : [label(q), pc1(rHire[i]), pc1(rSep[i]), ptsT(spread[i])]).filter(Boolean));
 /* This figure names its own source. It used to open "Derived from the same series",
    which is a reference to a caption 800px above and leaves the figure unreadable alone. */
 document.getElementById("splitsrc").textContent =
@@ -872,8 +875,12 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
   <details class="fold">
     <summary><h3>Notes behind the figures</h3></summary>
     <p>Across the period ${N(tHires)} jobs started and ${N(tSeps)} ended, so the region
-      replaced about ${replMult.toFixed(1)} times its own opening workforce to finish with
-      ${N(tNet)} more. The beginning-of-quarter count reads ${N(first.emp)} in
+      replaced about ${replMult.toFixed(1)} times its own opening workforce, with
+      ${N(tNet)} more starts than ends: about ${N((tHires + tSeps) / tNet)} events for each one
+      of that margin. Quarterly, starts ran from ${netMin.net < 0 ? "−" : ""}${N(Math.abs(netMin.net))} in
+      ${label(netMin)} to +${N(netMax.net)} in ${label(netMax)} against ends; at
+      ${label(clash.q)} the ledger ran ${N(Math.abs(clash.q.net))} jobs ${clash.q.net < 0 ? "short" : "over"}
+      while the headcount ${clash.d >= 0 ? "rose" : "fell"} ${N(Math.abs(clash.d))}. The beginning-of-quarter count reads ${N(first.emp)} in
       ${label(first)} against ${N(last.emp)} in ${label(last)}: the Census publishes the
       headcount and the flows as separate estimates and they do not add up to one another,
       so their net is a ledger of flows rather than the change in the stock.</p>
@@ -882,15 +889,13 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       about ${stockPct.toFixed(1)}% of the ${label(first)} level. The flow ledger answers
       a different question, how the quarter&rsquo;s starts came out against its ends, and
       ${N(Math.abs(tNet))} is what is left of ${N(tHires + tSeps)} events after they
-      cancel. Neither number is a correction of the other and neither is wrong. The
+      cancel. The
       mismatch is not confined to the endpoints: quarter by quarter, the ledger and the
       change in the headcount point opposite ways in ${clashes.length} of
       ${pairs.length} comparisons, and the widest gap between them falls at
       ${label(clash.q)}. Aligned to the
       ${pairs.length} quarters the two headcount readings bracket, the flows still net
-      ${netAligned >= 0 ? "+" : "−"}${N(Math.abs(netAligned))}. This is ordinary for
-      QWI and not a defect in this pull; a flow count and a point-in-time count of the
-      same industry are separate estimates with separate reference periods. Neither
+      ${netAligned >= 0 ? "+" : "−"}${N(Math.abs(netAligned))}. Neither
       series here is seasonally adjusted, so the quarterly swing is real movement in the
       data and every trend on this page is read off a four-quarter average.</p>
     <p>Every published quarter carries all ${FP.words} counties, so no quarterly figure
@@ -900,16 +905,14 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       internal files also carry a different fourteen-county definition called NEO-14, which
       adds Crawford, Huron, Richland and Tuscarawas and leaves out Ashtabula and Trumbull. The
       two share ten counties and never reconcile, so a total from this page and a total from a NEO-14 page are not
-      comparable and should not be differenced.</p>
+      comparable.</p>
     <p>On the gap chart, one point of separation rate on a ${N(last.emp)}-job base is about
       ${N(last.emp / 100)} jobs a quarter.</p>
     <p>On the county chart the horizontal scale starts at zero, so a county with twice the
       jobs sits twice as far right. The vertical scale starts a point below the lowest
-      county rather than at zero, because zero-based it left all twelve crowded into the
-      top third of the plot and made the contrast the section is about look small. Heights
+      county rather than at zero, because zero-based it crowded all twelve into the top third. Heights
       on it are therefore differences in rate rather than multiples of it, and the dashed
-      line at the regional rate is the anchor. Each county’s rate is
-      computed from its own row. County
+      line at the regional rate is the anchor. County
       employment totals ${N(CO.reduce((a, c) => a + c.emp, 0))} against
       ${N(avg(Q.slice(-4).map(q => q.emp)))} in the quarterly series over the same span,
       because the two are averaged differently in the derivation; the dashed reference line
@@ -920,19 +923,16 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
     <p>The comparison with six states is against whole states. An earlier version
       ended with a different one: six COUNTIES picked off a national ranking of payroll
       records, with Greenville County, South Carolina shown as holding its workers nearly
-      twice as well. That one was removed rather than fixed, for three reasons, and the
-      third is the one that decided which comparison replaced it.</p>
+      twice as well. It was removed for three reasons.</p>
     <p><b>One.</b> A ratio of churn rates is not a ratio of retention.
       ${pc1(meanChurn)} quarterly churn against a peer at half that is roughly
       ${(100 - meanChurn * 100).toFixed(0)}% retention against
       ${(100 - meanChurn * 50).toFixed(0)}%, a real gap and nothing like
       &ldquo;twice as well.&rdquo;</p>
     <p><b>Two.</b> The peer was selected to match the Akron metro on scale and
-      concentration, then measured as a single county against twelve summed ones. The
-      geography did not match itself.</p>
+      concentration, then measured as a single county against twelve summed ones.</p>
     <p><b>Three.</b> Summing counties counts a worker moving from Summit to Stark as a
-      separation and a hire, and a one-county peer records only one end of that move. This
-      page used to call the resulting bias unmeasurable. It is measurable against a whole
+      separation and a hire, and a one-county peer records only one end of that move. It is measurable against a whole
       state, which is the comparison the page now publishes: summing every Ohio county the
       Census discloses for NAICS ${NAICS} in ${AGGC.quarter} gives a hire rate of
       ${pc1(AGGC.county_hire_rate)} against the ${pc1(AGGC.state_hire_rate)} Ohio
@@ -942,9 +942,6 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       withheld. Summing does not inflate the flows. That licenses a twelve-county rate
       beside a whole-state rate; it does not license one beside a single county, where the
       lost end of each cross-boundary move is a real difference and still unquantified.</p>
-    <p>QWI also cannot support the word &ldquo;holds.&rdquo; It counts separations without
-      distinguishing a quit from a layoff from a plant closing, so nothing in this data
-      says whether an employer kept anyone.</p>
   </details>
   <details class="fold">
     <summary><h3>What the state comparison is, and three it still is not</h3></summary>
@@ -973,6 +970,10 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
         replacement demand. It is not a floor for a reason this series does record:
         separations exceed hires.</li>
     </ul>
+    <p><b>The plant illustration.</b> At the 55-quarter average the same 150-person plant
+      would hire about ${N(150 * meanChurn * 4)} a year rather than ${N(RET.plant.replacement_hires)}.
+      Under the age assumption below, about ${N(RET.plant.from_age)} of its ${N(RET.plant.replacement_hires)}
+      would replace people reaching 65.</p>
     <p><b>The age estimate, stated as arithmetic.</b> ${N(RET.avg_jobs_5564)} of the
       region&rsquo;s ${N(RET.avg_jobs)} jobs are held by someone 55 to 64. Spread evenly
       over ten single-year cohorts, ${N(RET.annual)} of them reach 65 a year, which is

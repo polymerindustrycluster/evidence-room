@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Rounding in the turnover tables, *churn*
+
+**Correction, 12 December 2026:** Four entries in the turnover tables were rounded twice, first in the stored rate and then for display. The 2015Q1 rate read 8.6% and is 8.5%; the 2023Q2 rate read 11.7% and is 11.6%; the year to 2025Q2 read 9.6% and is 9.7%; and the 2013Q2 gap between the separation and hire rates read −0.3 points and is −0.2. The page now computes each rate from the hire, separation and job counts and rounds once. The 10.8% average and the 9.6% for the latest four quarters do not change.
+
+Affected pages: *churn*.
+
 ## 2026-12-12 — Comparing contracts and Tech Hub grants at the same prices, *federal-money*
 
 **Correction, 12 December 2026:** We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value. We now use 2025 dollars for both. The [calculation](federal-money/README.md#correction-12-december-2026) shows how the adjustment changes the gap.
