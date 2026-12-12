@@ -1,5 +1,5 @@
 /* The hub, in the 9 December design (DESIGN.md). It takes the template's type and colour
-   without the story class pv-v2, which holds a page to the story layout. */
+   from this sheet; the shared template rules skip the hub (_shared/pic-viz.css). */
 body.hub {
   --head: #141A1C; --body: #585955; --text: var(--body); --muted: var(--body);
   --display: Fraunces, Georgia, serif; --action: var(--teal);

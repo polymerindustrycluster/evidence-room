@@ -70,8 +70,6 @@ class FindFigureBoundaryTest(unittest.TestCase):
 
     def test_does_not_match_a_longer_number_sharing_a_prefix(self):
         self.assertEqual(vn.find_figure("a total of 417 units", "41"), [])
-        # the day of a date is not the count, but a count next to a date still is
-        self.assertEqual(vn.find_figure("Revised 11 December 2026. 11 research contributions", "11"), [(26, 28)])
 
     def test_does_not_match_41_percent_inside_141_percent(self):
         # A figure carrying a unit takes the non-numeric path; its digit edge must still

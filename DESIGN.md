@@ -41,11 +41,9 @@ reference pages. They follow the type and colour rules below and are exempt from
 
 ## A story page
 
-The 9 December design (`DECISIONS.md`, 9 December 2026). A page opts in with the class `pv-v2` on
-`<body>`; every rule and behaviour below asks for that class, so a page without it keeps the
-1 December layout until its batch converts it. The gates read the same class and hold each page
-to its own mode. The last batch converts the reference pages, removes the old rules and drops
-the switch.
+The 9 December design (`DECISIONS.md`, 9 and 11 December 2026). There is one layout: every page
+but the hub takes it. The reference pages and Key figures take its type and column, not the story
+structure below. The gates hold a page by its kind, named by slug in `tools/_mode.mjs`.
 
 **Shown, in this order**
 
@@ -91,14 +89,10 @@ axis that does not start at zero, years that are incomplete, a break in a series
 mark means, a count that is a floor. Everything else about how the figure was made is folded.
 Folding is not hiding: folded text stays in the page, is searchable, and opens without scripting.
 
-**Pages not yet converted** keep the 1 December layout: one left edge shared by masthead, story
-and footer, a dark panel behind the opening chart, at most four key figures, and charts that
-extend to the right up to 980 px.
-
 ## Type, colour, boxes
 
 - **Headlines in Fraunces**, self-hosted under `_shared/fonts/` with its licence, set by one
-  variable (`--display`). Everything else in Lato. Pages not yet converted keep Lato headlines.
+  variable (`--display`). Everything else in Lato.
 - **Five sizes at most** on a phone, chart text included; nothing below 12 px. The template uses
   34, 21, 17 and 13 on a phone, and 56, 28, 21, 18 and 13 on a desktop.
 - **Four text colours at most.** The template uses three: headings `#141A1C`, body text in brand
@@ -110,8 +104,8 @@ extend to the right up to 980 px.
   text. A rule on the left marks a note; a rule above marks a section.
 - **No capital-letter labels** and no letter-spacing. Sentence case everywhere.
 
-`tools/onestyle.mjs` holds converted pages to the headline length, fold count and names,
-sections, key figure, ground and palette above.
+`tools/onestyle.mjs` holds stories to the headline length, fold count and names, sections and
+key figure above, and every page but the hub to the ground and palette.
 
 ## Budgets
 
@@ -148,7 +142,7 @@ A check that finds a problem should prefer a fix that removes words to one that 
 
 ## Every number stays
 
-A converted page may not print a number its page did not print before the redesign.
+A redesigned page may not print a number its page did not print before the redesign.
 `tools/numbers.mjs check` compares every number in the page's text, chart text, titles, labels
 and alt text, with its sign and unit, against `_data/numbers-frozen/`, a dump of every page at
 commit 4f1f213 with folds open, at both widths. Axis ticks drawn new go in

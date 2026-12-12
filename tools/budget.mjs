@@ -6,7 +6,7 @@ import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
-import {CONVERTED} from "./_mode.mjs";
+import {kind, storyOpening} from "./_mode.mjs";
 import {countWords} from "./_words.mjs";
 
 const CONFIG = "_data/budget.json";
@@ -23,11 +23,8 @@ const folders = readdirSync(".", {withFileTypes: true})
   .map(d => d.name).sort();
 const pages = names.length ? [...new Set(names)] : folders;
 
-const reference = new Set(["sources", "unanswered", "corrections", "scorecard", "accountability"]);
-const kind = page => reference.has(page) ? "reference" : page === "index" ? "hub"
-  : page === "key-figures" ? "key-figures" : "story";
 
-function measure(cls) {
+function measure(story) {
   const main = document.querySelector("main");
   if (!main) throw new Error("no <main>");
   const sizes = new Set(), colours = new Set();
@@ -47,9 +44,9 @@ function measure(cls) {
     colours.add(color);
   }
   if (!wordsTotal) throw new Error("zero words in <main>");
-  /* a converted page (tools/_mode.mjs) with no .hero .stand would count a standfirst of 0 words */
-  if (document.body.classList.contains(cls) && !main.querySelector(".hero .stand"))
-    throw new Error("converted page has no main .hero .stand, so its standfirst cannot be counted");
+  /* a story (tools/_mode.mjs) with no .hero .stand would count a standfirst of 0 words */
+  if (story && !main.querySelector(".hero .stand"))
+    throw new Error("story page has no main .hero .stand, so its standfirst cannot be counted");
   const grids = [...main.querySelectorAll(".pv-method .pv-method-grid")];
   return {
     screens: Number((document.documentElement.scrollHeight / innerHeight).toFixed(1)),
@@ -81,7 +78,7 @@ try {
     try {
       tab = await browser.newPage({viewport: cfg.viewport});
       await gotoReady(tab, pathToFileURL(bundle).href);
-      const m = await tab.evaluate(measure, CONVERTED);
+      const m = await tab.evaluate(measure, storyOpening(page));
       measurements.set(page, {...m, standfirst_words: countWords(m.standfirst_words)});
     } catch (e) {
       const detail = e.message.split("\n")[0].replace(/^page\.evaluate: (?:Error: )?/, "");

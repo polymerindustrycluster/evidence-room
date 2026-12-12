@@ -1,6 +1,6 @@
-/* Run one gate on the static converted story (tools/fixtures/v2/story.html), styled by this
- * checkout's _shared/pic-viz.css, in a scratch folder. Until a story converts, this page is
- * the clean case every converted-mode fixture plants its defect in.
+/* Run one gate on the static story (tools/fixtures/v2/story.html), styled by this checkout's
+ * _shared/pic-viz.css, in a scratch folder. It is the clean case the template fixtures in
+ * tools/selftest.mjs plant their defects in.
  *
  *   node tools/fixtures/v2.mjs <gate> [gate arguments, naming the page v2-story]
  */
