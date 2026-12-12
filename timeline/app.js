@@ -448,64 +448,49 @@ function loadData(file) {
     cadW = W;
     cadBox.textContent = '';
     const { rows, before, since } = cadenceData();
+    const fwd = IN.filter((e) => !e.delivered).length;
+    const open = rows.filter((r) => r.yr >= 2023).reduce((s, r) => s + r.before + r.since, 0);
     const narrow = W < 560;
-    // On a phone the two annotation lines sit above the plot: over it they met the tall bars' value labels at 360px.
-    const m = { t: narrow ? 58 : 40, r: 12, b: narrow ? 56 : 44, l: 34 };
-    const Hpx = narrow ? 248 : 260;
-    const annY = narrow ? 16 : m.t + 8;
+    // one bar a year for what was delivered, then one hollow bar for the dates scheduled after the cut-off
+    const bars = rows.map((r) => ({ v: r.before + r.since, lab: String(r.yr), kind: r.yr < 2023 ? 'pre' : r.yr === 2026 ? 'partial' : 'post' }))
+      .concat([{ v: fwd, lab: narrow ? 'Later' : 'After 13 Aug', kind: 'fwd' }]);
+    const m = { t: 40, r: 8, b: 44, l: 28 };
+    const Hpx = narrow ? 236 : 250;
     const w = W - m.l - m.r, hp = Hpx - m.t - m.b;
-    const yMax = Math.max(...rows.map((r) => r.before + r.since)) + 4;
+    const yMax = 30;
     const ys = (v) => m.t + hp - (v / yMax) * hp;
-    const bw = Math.min(72, (w / rows.length) * 0.58);
-    const cx = (i) => m.l + (w / rows.length) * (i + 0.5);
+    const step = w / bars.length, bw = Math.min(64, step * 0.62);
+    const cx = (i) => m.l + step * (i + 0.5);
 
     const svg = el('svg', { viewBox: `0 0 ${W} ${Hpx}`, role: 'img',
-      'aria-label': `Bar chart of delivered public events per year, 2021 to 2026: ` +
+      'aria-label': `Bar chart of delivered public events a year, 2021 to 2026: ` +
         rows.map((r) => `${r.yr}: ${r.before + r.since}`).join(', ') +
-        `. At least ${before} events fall before the 23 October 2023 designation and ${since} after; ` +
-        '2026 is counted through 13 August.' });
+        `, 2026 counted through 13 August. ${open} were delivered from January 2023, and a hollow bar shows ` +
+        `${fwd} dates scheduled after the 13 August 2026 cut-off.` });
 
-    // y gridlines
     [0, 10, 20, 30].forEach((v) => {
-      if (v > yMax) return;
-      svg.appendChild(el('line', { class: 'axis-rule', x1: m.l, x2: W - m.r,
-        y1: ys(v), y2: ys(v) }));
-      svg.appendChild(el('text', { class: 'axis-y cad-tick', x: m.l - 8, y: ys(v) + 4,
-        'text-anchor': 'end' }, String(v)));
+      svg.appendChild(el('line', { class: 'axis-rule', x1: m.l, x2: W - m.r, y1: ys(v), y2: ys(v) }));
+      svg.appendChild(el('text', { class: 'axis-y cad-tick', x: m.l - 6, y: ys(v) + 4, 'text-anchor': 'end' }, String(v)));
     });
 
-    rows.forEach((r, i) => {
-      const xc = cx(i);
-      let top = ys(0);
-      if (r.before) {
-        const y1 = ys(r.before);
-        svg.appendChild(el('rect', { class: 'cad-pre', x: xc - bw / 2, y: y1,
-          width: bw, height: top - y1 }));
-        top = y1 - 2;
-      }
-      if (r.since) {
-        const y1 = top - (ys(0) - ys(r.since));
-        // 2026 is eight and a half months, not twelve. A partial period drawn at full
-        // saturation reads as a complete one; lighten it and tag it under the axis.
-        svg.appendChild(el('rect', { class: 'cad-post' + (r.yr === 2026 ? ' partial' : ''),
-          x: xc - bw / 2, y: y1, width: bw, height: ys(0) - ys(r.since) }));
-        top = y1;
-      }
-      svg.appendChild(el('text', { class: 'cad-val', x: xc, y: top - 6,
-        'text-anchor': 'middle' }, String(r.before + r.since)));
-      svg.appendChild(el('text', { class: 'axis-y', x: xc, y: ys(0) + 18,
-        'text-anchor': 'middle' }, String(r.yr)));
-      if (r.yr === 2023) svg.appendChild(el('text', { class: 'cad-note', x: xc,
-        y: ys(0) + (narrow ? 34 : 33), 'text-anchor': 'middle' }, 'designation · 23 Oct'));
-      if (r.yr === 2026) svg.appendChild(el('text', { class: 'cad-note', x: xc,
-        y: ys(0) + (narrow ? 34 : 33), 'text-anchor': 'middle' }, 'to 13 Aug'));
+    bars.forEach((b, i) => {
+      const xc = cx(i), y1 = ys(b.v);
+      svg.appendChild(el('rect', { class: b.kind === 'pre' ? 'cad-pre' : b.kind === 'fwd' ? 'cad-fwd' : 'cad-post' + (b.kind === 'partial' ? ' partial' : ''),
+        x: xc - bw / 2, y: y1, width: bw, height: ys(0) - y1 }));
+      svg.appendChild(el('text', { class: 'cad-val', x: xc, y: y1 - 6, 'text-anchor': 'middle' }, String(b.v)));
+      svg.appendChild(el('text', { class: 'axis-y', x: xc, y: ys(0) + 18, 'text-anchor': 'middle' }, b.lab));
+      if (narrow) return;   // the reading line says where 2026 ends and what the hollow bar is
+      if (b.kind === 'partial') svg.appendChild(el('text', { class: 'cad-note', x: xc, y: ys(0) + 34, 'text-anchor': 'middle' }, 'to 13 Aug'));
+      if (b.kind === 'fwd') svg.appendChild(el('text', { class: 'cad-note', x: xc, y: ys(0) + 34, 'text-anchor': 'middle' }, 'scheduled'));
     });
 
-    // the two-phase annotation, stacked over the short early bars
-    svg.appendChild(el('text', { class: 'ann cad-ann-pre', x: m.l + 4, y: annY },
-      `before · at least ${before} events in 34 months`));
-    svg.appendChild(el('text', { class: 'ann cad-ann-post', x: m.l + 4, y: annY + 20 },
-      `since · ${since} delivered in 34 months`));
+    // the two counts the headline names, each over the bars it adds up
+    const x0 = cx(2) - bw / 2, x1 = cx(5) + bw / 2, xf = cx(6);
+    svg.appendChild(el('line', { class: 'cad-brace', x1: x0, x2: x1, y1: 19, y2: 19 }));
+    svg.appendChild(el('line', { class: 'cad-brace', x1: xf - bw / 2, x2: xf + bw / 2, y1: 19, y2: 19 }));
+    svg.appendChild(el('text', { class: 'ann cad-ann-post', x: (x0 + x1) / 2, y: 12, 'text-anchor': 'middle' }, `${open} delivered`));
+    svg.appendChild(el('text', { class: 'ann cad-ann-fwd', x: xf + bw / 2, y: 12, 'text-anchor': 'end' }, `${fwd} scheduled`));
+    void before; void since;
 
     cadBox.appendChild(svg);
 
@@ -713,7 +698,7 @@ function loadData(file) {
          the bars cannot; the bars and their end years carry the rest. */
       svg.appendChild(el('text', { class: 'void-note', x: x0 + eraW / 2,
         y: rows[0].y + rows[0].h + 26, 'text-anchor': 'middle' }, V.note));
-      svg.appendChild(el('text', { class: 'void-lab', x: x0 + eraW / 2, y: yBot + 18,
+      svg.appendChild(el('text', { class: 'void-lab', x: x0 + eraW / 2, y: rows[0].y + rows[0].h + 44,
         'text-anchor': 'middle' }, V.foot));
     })();
     // row labels
@@ -811,9 +796,16 @@ function loadData(file) {
       return { era, bands };
     });
     let y = 6;
+    const named = new Set();   // each series is named beside its first row, as the wide layout names its rows
     blocks.forEach((b) => {
       b.y = y; y += LABH;
-      b.bands.forEach((bd) => { bd.y = y; y += bd.n * ROW + 4; });
+      b.bands.forEach((bd) => {
+        if (!named.has(bd.key)) { named.add(bd.key); bd.nameY = y + 10; y += 18; }
+        bd.y = y; y += bd.n * ROW + 4;
+        // the events the copy names keep their labels at this width, one line each under their row
+        bd.anns = HANN.filter((a) => bd.evs.some((e) => e.id === a.id));
+        bd.labY = y + 14; y += bd.anns.length * 18;
+      });
       if (b.era.isVoid) { b.voidY = y; y += 64; }
       y += PADB;
     });
@@ -849,8 +841,17 @@ function loadData(file) {
         return;
       }
       b.bands.forEach((bd) => {
+        if (bd.nameY) svg.appendChild(el('text', { class: 'era-lab', x: GUT, y: bd.nameY,
+          fill: HCOL[bd.key] }, HER.collections.find((c) => c.key === bd.key).name));
         svg.appendChild(el('rect', { x: 0, y: bd.y, width: 3, height: bd.n * ROW - 4,
           fill: HCOL[bd.key], rx: 1.5 }));
+        bd.anns.forEach((a, k) => {
+          const e = bd.evs.find((x) => x.id === a.id), cy = bd.y + 9 + e._row * ROW, ly = bd.labY + k * 18;
+          const anchor = e._cx < W * 0.35 ? 'start' : e._cx > W * 0.65 ? 'end' : 'middle';
+          svg.appendChild(el('line', { class: 'leader', x1: e._cx, x2: e._cx, y1: cy + 7, y2: ly - 11 }));
+          svg.appendChild(el('text', { class: 'ann-name', x: anchor === 'start' ? e._cx - 4 : anchor === 'end' ? e._cx + 4 : e._cx,
+            y: ly, 'text-anchor': anchor }, a.text));
+        });
         const g = el('g', {});
         bd.evs.forEach((e) => {
           const cy = bd.y + 9 + e._row * ROW;
@@ -1260,15 +1261,6 @@ function loadData(file) {
         : `The two counts differ by the ${gapRows.length} rows dated between 1 January 2023 ` +
           `and the designation: ` + gapRows.map((e) => `${showDate(e)}, ${e.title}`).join('; ') + '.';
     }
-
-    /* The hero stat row, through the shared ceremony helper rather than a page-local
-       list: four cards, 2x2 on the measure rail, and exactly one carries the accent
-       because exactly one of them is the page's finding. Four, not five — the fifth
-       wrapped to its own row at 1280 and the workstream count already leads the
-       calendar H2. */
-    PV.figures([
-      ['key', since, 'Delivered, 34 months since', 'The same span, to within a day'],
-    ]);
 
     // Scheduled dates by when they fall due: the two counts the lede names, drawn.
     {

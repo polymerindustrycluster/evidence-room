@@ -207,12 +207,12 @@
     }
   },
   "timeline": {
-    "inputs": "eb13eb88ceff1dd8edbb21752e08ac554b3e2de289c629fc0ce18e8b8c202476",
-    "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
+    "inputs": "1383823e6c7d49142e48763dd9b73f12d71b817df711ab8973ee76ca51ef6d68",
+    "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
-      "value": "66",
-      "label": "Delivered, 34 months since",
-      "claim": null
+      "value": "67",
+      "label": "delivered public events in PIC’s record, 1 January 2023 to the 13 August 2026 cut-off",
+      "claim": "tl-shown-counts"
     }
   }
 }
