@@ -59,22 +59,14 @@ const CEIL_PCT = Math.round(CEIL * 100);
 const weak = M.reduce((a, r) => r.in_county < a.in_county ? r : a);
 const strong = M.reduce((a, r) => r.in_county > a.in_county ? r : a);
 const summit = M.find(r => r.work_name === "Summit");
-const underHalf = M.filter(r => r.in_county < 0.5);
 const E = D.external;
 const distGrew = Math.round((E["2022"].distant / E["2019"].distant - 1) * 100);
 const adjGrew = Math.round((E["2022"].adjacent / E["2019"].adjacent - 1) * 100);
 const franklin = E.top[0];
-const pairs = B.pairs.slice().sort((a, b) => b.work_own - a.work_own);
-const nJobsMoreLocal = pairs.filter(p => p.work_own > p.res_own).length;
-/* THE COUNTIES THAT RUN THE OTHER WAY, ALL OF THEM, WIDEST GAP FIRST.
-   The figure title says nine of twelve and the chart's own callout named one. Three run
-   the other way and only one of the three is a real gap, which is a finding the page had
-   the data for and did not print. Read from the pairs rather than typed, so a revision
-   that flips Mahoning rewrites the sentence instead of falsifying it silently. */
-const inverted = pairs.filter(p => p.res_own > p.work_own)
-  .sort((a, b) => (b.res_own - b.work_own) - (a.res_own - a.work_own));
-const gapPtsOf = p => (Math.abs(p.res_own - p.work_own) * 100).toFixed(1);
 const bm = B.benchmark;
+/* The page no longer draws the two-direction chart, so its sentence leaves the bases note. */
+const BASES = B.meta.bases.replace(/^The reciprocal chart[^.]*\.\s*/, "");
+if (BASES === B.meta.bases) throw new Error("laborshed: bench.json bases no longer opens with the reciprocal sentence");
 
 /* THE VISIBLE CITATION, DERIVED FROM THE FULL ONE SO THE TWO CANNOT DRIFT.
    Every figure's visible note used to open with the whole registry citation — segment
@@ -174,17 +166,6 @@ const unnamedJobs = unnamed.reduce((a, r) => a + r.jobs_2022, 0);
 const unnamedOutState = unnamed.filter(r => !r.fips.startsWith(OHIO_FIPS));
 const placeName = r => r.name === r.fips ? `Unnamed county ${r.fips}` : r.name;
 
-/* ------------------------------------------------------------------- hero stats */
-/* DIRECTION OF MERIT, NOT ONLY DIRECTION OF MAGNITUDE. A card reading 48.4% told a
-   reader which way the number ran and nothing about whether to be alarmed, which is the
-   one thing the rest of the page exists to settle: a low county share is ordinary.
-   Cards 1 and 4 now carry that reading in their own sub-lines, in plain words, because
-   a stat card is where a reader lands without the paragraph. */
-figures([
-  ["key", insidePctAll + "%", "jobs held by PIC-12 residents",
-   "", {scope: "ls-region-is-a-market"}]
-]);
-
 /* ------------------------------------------------------- county selector + verdict */
 let SEL = null;
 function verdict() {
@@ -210,7 +191,7 @@ function verdict() {
       SEL = (SEL === name) ? null : name;
       host.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed",
         String(SEL === null ? x.dataset.all === "1" : x.textContent === SEL)));
-      verdict(); drawMatrix(); drawDiag(); drawRecip(); drawBench();
+      verdict(); drawMatrix(); drawDiag(); drawBench();
     });
     if (name === null) { b.dataset.all = "1"; b.setAttribute("aria-pressed", "true"); }
     host.appendChild(b); return b;
@@ -315,6 +296,10 @@ const HIDDEN_HI = Math.ceil(Math.max(...M.map(hiddenShare)) * 100);
    applies to nothing a desktop reader can see. Each rendering now states its own measure
    and its own single limitation, which is also how both stay inside the 45-word caveat
    budget: the caveat that does not apply is not spent. */
+/* The section's finding, checked here as well as in claims.json (ls-neighbors-beat-outside). */
+const restOf = r => 1 - r.in_county - r.outside_share;
+if (!M.every(r => restOf(r) > r.outside_share)) throw new Error("laborshed: a county draws more from outside the twelve than from its neighbors");
+const mostOutside = M.reduce((a, r) => r.outside_share > a.outside_share ? r : a);
 const matrixTitle = document.getElementById("matrix-t");
 const wideMatrixTitle = matrixTitle.textContent;
 function matrixChrome(mobile) {
@@ -326,7 +311,7 @@ function matrixChrome(mobile) {
      phone renders none of those: it renders twelve three-way splits. A reader on a
      phone was handed the reading instructions for a figure that was not on the screen. */
   document.getElementById("matrixlede").innerHTML =
-  `${strong.work_name} has the highest share (${pct(strong.in_county)}), ${weak.work_name} the lowest (${pct(weak.in_county)}).`;
+  `Residents of the other eleven counties hold more of each county’s jobs than people living beyond the twelve, even in ${mostOutside.work_name}, where outsiders hold the most: ${pct(restOf(mostOutside))} against ${pct(mostOutside.outside_share)}.`;
   /* DIRECTION, NOT ARITHMETIC. The subtitle used to say "each row sums to 100%", which
      is the formula; the row-is-a-whole reading is in the section lede, in words. What
      the subtitle owes the reader is what a DARK box means and what the bare numbers
@@ -381,8 +366,8 @@ function drawMatrixDesktop() {
   };
   ORDER.forEach((o, i) => head(o.name, i, "pv-labq"));
   head("Outside", n, "pv-lab");
-  txt(svg, "LIVES IN →", {x: LEFT, y: TOP - 88, class: "pv-axlab"});
-  txt(svg, "WORKS IN ↓", {x: 8, y: TOP - 12, class: "pv-axlab"});
+  txt(svg, "Lives in →", {x: LEFT, y: TOP - 88, class: "pv-axlab"});
+  txt(svg, "Works in ↓", {x: 8, y: TOP - 12, class: "pv-axlab"});
 
   M.forEach((r, ri) => {
     const g = el("g", dimRow(r.work_name) ? {opacity: .22} : {}, svg);
@@ -449,10 +434,10 @@ function drawMatrixDesktop() {
   const ay = TOP + aRow * CELL;
   el("line", {x1: railX - 4, y1: ay, x2: LEFT + (aDi + 1) * CELL + 1, y2: ay,
     stroke: "#3A4448", "stroke-width": 1.2}, ag);
-  [`Ashtabula tops out at ${Math.round(strong.in_county * 100)}%,`,
-   `and no county reaches ${CEIL_PCT}%.`,
-   "Whether that is low is what",
-   "the benchmark below settles."].forEach((s, i) =>
+  [`Ashtabula’s own residents, ${Math.round(strong.in_county * 100)}%,`,
+   "the highest outlined box.",
+   "In every row the other eleven",
+   "fill more than outsiders do."].forEach((s, i) =>
     txt(ag, s, {x: railX, y: ay - 60 + i * 17, class: i ? "pv-labq" : "pv-lab"}));
 }
 
@@ -464,7 +449,7 @@ function drawMatrixMobile() {
   const H = m.t + M.length * rowH + m.b;
   const {svg} = chart("matrix", {W, H});
   const w = W - m.l - m.r;
-  txt(svg, `No county reaches ${CEIL_PCT}% of its own jobs`, {x: m.l, y: 18,
+  txt(svg, "Each county’s jobs, by where workers live", {x: m.l, y: 18,
     class: "pv-lab"});
   const leg = [["own residents", SEQ[4]], ["rest of PIC-12", SEQ[1]],
                ["outside", "#E4E0D8"]];
@@ -507,103 +492,80 @@ function drawMatrixMobile() {
 }
 
 /* --------------------------------------------------------- 2. the diagonal */
-/* The context bars are a PALE step of the ramp, not SEQ[4]. Orange #C85F0C and teal
-   #1A8A9E are 0.205 and 0.209 relative luminance: the same gray. The story here is
-   "these four are under half", so the four accent bars have to be the darker ink, not
-   merely the differently-coloured one. SEQ[2] puts the context a full luminance step
-   above the accent and the squint read improves with it. */
+/* THE OPENING CHART TESTS THE HEADLINE. The top bar is the twelve counties counted as one
+   place, 87.8% (home_inside_pic12 over jobs_worked_in_pic12); each county bar below is the
+   same measure for one county, every job counted, any state. The rule is the 70% line no
+   county reaches (UX review, 11 Dec 2026: the old rule marked 50%, a test the headline
+   does not make). */
 const DIAG_CONTEXT = SEQ[2];
 const diagRows = [...M].sort((a, b) => b.in_county - a.in_county);
+const REGION_ROW = {work_name: "All twelve together", in_county: D.totals.home_inside_pic12 /
+  D.totals.jobs_worked_in_pic12, jobs_total: D.totals.jobs_worked_in_pic12, region: true};
+const diagAll = [REGION_ROW, ...diagRows];
 function drawDiag() { MOBILE.matches ? drawDiagMobile() : drawDiagDesktop(); }
 
 function drawDiagDesktop() {
-  const {svg, W, m, w, h} = chart("diag", {rows: diagRows.length, rowH: 34,
+  const {svg, W, m, w, h} = chart("diag", {rows: diagAll.length, rowH: 34,
     m: {t: 44, r: 17, b: 58,
-        l: gutter("diag", 1100, diagRows.map(r => [r.work_name, "pv-lab"]))}});
+        l: gutter("diag", 1100, diagAll.map(r => [r.work_name, "pv-lab"]))}});
   const xs = v => m.l + v * w;
   frame(svg, {x: m.l, y: m.t, w, h, xs, ys: () => 0, yt: [],
     xt: [0, .2, .4, .6, .8, 1], xfmt: v => (v * 100).toFixed(0) + "%",
-    xlab: "most jobs filled from outside ←  50%  → most filled by its own residents"});
-  el("line", {x1: xs(.5), y1: m.t - 8, x2: xs(.5), y2: m.t + h, stroke: "var(--hover)",
-    "stroke-width": 1.5}, svg);
-  /* The rule grew from a one-word label into the sentence it stands for, and then out of
-     "minority-resident workplace", which is a phrase this page coined and no reader
-     holds. It also said BELOW of a VERTICAL line, which points the wrong way. */
-  txt(svg, "left of this line, most of the jobs go to people who live elsewhere",
-    {x: xs(.5) + 8, y: m.t - 12, class: "pv-labq", fill: "var(--hover)"});
-  diagRows.forEach((r, i) => {
-    const g = el("g", dimRow(r.work_name) ? {opacity: .22} : {}, svg);
+    xlab: "share of the place’s jobs held by people living there"});
+  diagAll.forEach((r, i) => {
+    const g = el("g", !r.region && dimRow(r.work_name) ? {opacity: .22} : {}, svg);
     const y = m.t + i * 34 + 6, bh = 22;
-    const me = r.in_county < 0.5;
     el("rect", {x: m.l, y, width: Math.max(3, xs(r.in_county) - m.l), height: bh,
-      fill: me ? CAT[1] : DIAG_CONTEXT, rx: 4}, g);
+      fill: r.region ? SEQ[5] : DIAG_CONTEXT, rx: 4}, g);
     txt(g, r.work_name, {x: m.l - GUT, y: y + bh - 6, "text-anchor": "end",
       class: "pv-lab"});
-    txt(g, `${pct(r.in_county)}  ·  ${N(r.jobs_total)} jobs`,
-      {x: xs(r.in_county) + 10, y: y + bh - 6, class: me ? "pv-lab" : "pv-labq"});
-    /* THE ROW TARGET STOPS AT THE VIEWBOX, NOT 170 UNITS PAST IT. Written as
-       `m.l + w + 170` to reach past the bar and under its direct label, this ran to 1253
-       in an 1100-unit box: with overflow:visible that is a focusable, hover-catching
-       surface 104px out in the page margin at 1180px and wider, outside the column every
-       other element on the page respects. The widest direct label ends near 910, so the
-       box is coverage enough and cannot leave the figure. Found by collide.mjs's
-       against-the-wrap check, 2026-08-28. */
+    /* County values sit inside the bar end so the 70% rule never crosses them; the dark
+       region bar keeps its value outside. */
+    txt(g, `${pct(r.in_county)}  ·  ${N(r.jobs_total)} jobs`, r.region
+      ? {x: xs(r.in_county) + 10, y: y + bh - 6, class: "pv-lab"}
+      : {x: xs(r.in_county) - 8, y: y + bh - 6, "text-anchor": "end", class: "pv-lab"});
     hoverable(el("rect", {x: 0, y: y - 6, width: W, height: bh + 12,
       fill: "transparent"}, g),
       `<b>${r.work_name}</b><br><span class="v">${N(r.jobs_total)}</span> jobs<br>
-       <span class="v">${pct(r.in_county)}</span> held by ${r.work_name} residents<br>
-       <span class="v">${pct(r.outside_share)}</span> from outside the twelve counties`,
-      `${r.work_name}: ${pct(r.in_county)} in-county`);
+       <span class="v">${pct(r.in_county)}</span> held by ${r.region ? "residents of the twelve" : r.work_name + " residents"}`,
+      `${r.work_name}: ${pct(r.in_county)}`);
   });
+  /* The rule is drawn per county row so it never crosses a label or the region bar. */
+  diagRows.forEach((r, i) => {
+    const y = m.t + (i + 1) * 34 + 2;
+    el("line", {x1: xs(CEIL), y1: y, x2: xs(CEIL), y2: y + 30, stroke: "var(--hover)",
+      "stroke-width": 1.5}, svg);
+  });
+  txt(svg, `${CEIL_PCT}%: no county reaches it`, {x: xs(CEIL) + 8, y: m.t + diagRows.length * 34 + 22,
+    class: "pv-lab", fill: "var(--hover)"});
 }
 
 function drawDiagMobile() {
-  const L = lead();
-  const W = 375, m = {t: 64, r: 12, b: axisFootDepth(), l: 12}, rowH = 40;
-  const H = m.t + diagRows.length * rowH + m.b;
+  const W = 375, m = {t: 8, r: 12, b: axisFootDepth(), l: 12}, rowH = 40;
+  const H = m.t + diagAll.length * rowH + m.b;
   const {svg} = chart("diag", {W, H});
   const w = W - m.l - m.r;
   const xs = v => m.l + v * w;
-  const note1 = 18, note2 = note1 + L;
-  txt(svg, "left of the line: most of a county’s jobs", {x: m.l, y: note1,
-    class: "pv-labq", fill: "var(--hover)"});
-  txt(svg, "go to people who live somewhere else", {x: m.l, y: note2,
-    class: "pv-labq", fill: "var(--hover)"});
-  /* The rule is drawn PER ROW, over the bar band only. As one full-height line it ran
-     through the label text of nine rows — "Stark · 59.2% · 157,552 jobs" with a plum
-     stroke through it — because a text node has no backing plate to hide behind, and
-     drawing it first does not stop it showing through the gaps in the letters. */
-  diagRows.forEach((r, i) => {
-    const yr = m.t + i * rowH;
-    el("line", {x1: xs(.5), y1: yr + 15, x2: xs(.5), y2: yr + 34,
-      stroke: "var(--hover)", "stroke-width": 1.4}, svg);
-  });
-  el("line", {x1: xs(.5), y1: note2 + 8, x2: xs(.5), y2: m.t, stroke: "var(--hover)",
-    "stroke-width": 1.4}, svg);
-  diagRows.forEach((r, i) => {
-    const g = el("g", dimRow(r.work_name) ? {opacity: .22} : {}, svg);
+  diagAll.forEach((r, i) => {
+    const g = el("g", !r.region && dimRow(r.work_name) ? {opacity: .22} : {}, svg);
     const y0 = m.t + i * rowH;
-    const me = r.in_county < 0.5;
     txt(g, `${r.work_name} · ${pct(r.in_county)} · ${N(r.jobs_total)} jobs`,
-      {x: m.l, y: y0 + 11, class: me ? "pv-lab" : "pv-labq"});
+      {x: m.l, y: y0 + 11, class: r.region ? "pv-lab" : "pv-labq"});
     el("rect", {x: m.l, y: y0 + 17, width: Math.max(3, xs(r.in_county) - m.l),
-      height: 15, fill: me ? CAT[1] : DIAG_CONTEXT, rx: 3}, g);
+      height: 15, fill: r.region ? SEQ[5] : DIAG_CONTEXT, rx: 3}, g);
+    /* The 70% rule over each county's bar band only, so it never strikes a label. */
+    if (!r.region) el("line", {x1: xs(CEIL), y1: y0 + 15, x2: xs(CEIL), y2: y0 + 34,
+      stroke: "var(--hover)", "stroke-width": 1.4}, svg);
     hoverable(el("rect", {x: 0, y: y0, width: W, height: rowH, fill: "transparent"}, g),
-      `<b>${r.work_name}</b><br><span class="v">${pct(r.in_county)}</span> held by its
-       own residents`, `${r.work_name}: ${pct(r.in_county)} in-county`);
+      `<b>${r.work_name}</b><br><span class="v">${pct(r.in_county)}</span> held by
+       ${r.region ? "residents of the twelve" : "its own residents"}`, `${r.work_name}: ${pct(r.in_county)}`);
   });
-  /* Lower case, not the uppercase pv-axlab: at 375px the letter-spaced caps run past
-     the viewBox and a directional axis title has to fit to do its job. */
-  axisFoot(svg, H, m, [0, .5, 1].map(v =>
+  axisFoot(svg, H, m, [0, CEIL, 1].map(v =>
       [xs(v), Math.round(v * 100) + "%", v ? (v === 1 ? "end" : "middle") : "start"]),
-    "← fewer of its own residents · more →");
+    "the line is 70%; no county reaches it");
 }
-
-document.getElementById("diagtitle").textContent =
-  WORDS[underHalf.length].replace(/^./, c => c.toUpperCase()) +
-  " of the twelve counties are under half";
 document.getElementById("diagfigtitle").textContent =
-  `Share of jobs held by county residents`;
+  `No county fills ${CEIL_PCT}% of its jobs with its own residents`;
 
 /* --------------------------------------------------- 3. adjacent vs distant */
 /* BOTH BUCKETS NAME THEIR MEMBERS, AND BOTH LISTS COME FROM THE DATA.
@@ -728,140 +690,6 @@ function drawExtMobile() {
 
 document.getElementById("extfigtitle").textContent =
   `Jobs held by distant residents grew ${distGrew}% since 2019; adjacent residents, ${adjGrew}%`;
-
-/* ------------------------------------------- 4. the reciprocal (dumbbell) */
-function drawRecip() { MOBILE.matches ? drawRecipMobile() : drawRecipDesktop(); }
-
-function recipDomain() {
-  /* The domain comes from the DATA, not from a guess (a hard-coded 0.25–0.80 once
-     clipped Geauga outside its own axis). It rounds out to the TENTH, not the twentieth,
-     because the tick generator only labels tenths: at 0.24–0.81 the first tick was 30%
-     and Geauga's open dot sat at 25.5%, to the left of the smallest number on the scale.
-     An axis that stops labelling before the data ends deletes the reader's anchor. */
-  const all = pairs.flatMap(r => [r.work_own, r.res_own]);
-  const lo = Math.floor(Math.min(...all) * 10) / 10 - 0.02;
-  const hi = Math.ceil(Math.max(...all) * 10) / 10 + 0.02;
-  return {lo, hi};
-}
-
-/* Two dots at nearly the same x read as ONE datum, and Mahoning's pair is 0.6 of a
-   point apart — 1.4px on this scale — so the teal dot sat entirely under the slate one
-   and the row published as a missing value. Near-coincident pairs are dodged inside
-   their own row band. The dodge is on the CATEGORICAL axis; the x position, which is
-   the encoded quantity, never moves. */
-const TIGHT = 0.012;
-const tightPair = r => Math.abs(r.work_own - r.res_own) < TIGHT;
-
-/* THE WIDE LAYOUT HAD MORE ROOM AND SHOWED LESS. Twelve rows of paired dots carried not
-   one printed value on desktop, against a phone version that prints both figures on
-   every row ("Cuyahoga: jobs 58% · residents 76%"). A reader could not read Summit's
-   pair without measuring pixels against the axis. The phone's row label is ported here
-   into the right-hand rail, which had been holding one annotation and white space. */
-const recipRow = r => `jobs ${Math.round(r.work_own * 100)}%  ·  residents ` +
-  `${Math.round(r.res_own * 100)}%`;
-
-function drawRecipDesktop() {
-  const {svg, m, w} = chart("recip", {rows: pairs.length, rowH: 30,
-    m: {t: 86, r: 210, b: 58,
-        l: gutter("recip", 1100, pairs.map(r => [r.name, "pv-lab"]))}});
-  const {lo, hi} = recipDomain();
-  const xs = v => m.l + ((v - lo) / (hi - lo)) * w;
-  frame(svg, {x: m.l, y: m.t, w, h: pairs.length * 30, xs, ys: () => 0,
-    xt: ticks(Math.ceil(lo * 10) / 10, Math.floor(hi * 10) / 10, 5),
-    xfmt: v => Math.round(v * 100) + "%",
-    /* "Share held locally" was one axis title over two different measures with two
-       different totals, and it said nothing about which way was which. */
-    xlab: "more of it leaves the county ←  → more of it stays inside the county",
-    ylab: "County"});
-  /* The series are named ON the chart, at the top row's own two dots. The legend below
-     the figure is reinforcement; it was the only key, and a reader had to shuttle to it
-     to learn which end of every gap the title is talking about. */
-  /* Each series label is anchored AWAY from the other's tick rather than centred on its
-     own: centred, the pair collided once the axis domain widened to hold Geauga, and two
-     series names running into each other identify neither. */
-  const top = pairs[0];
-  [[top.work_own, "jobs held by residents here", CAT[0], "start", 8],
-   [top.res_own, "residents’ jobs in their own county", SLATE, "end", -8]]
-    .forEach(([v, s, c, anchor, dx]) => {
-      el("line", {x1: xs(v), y1: m.t - 14, x2: xs(v), y2: m.t + 8,
-        stroke: "var(--pv-axis)", "stroke-width": 1}, svg);
-      txt(svg, s, {x: xs(v) + dx, y: m.t - 20, "text-anchor": anchor, class: "pv-lab",
-        fill: c});
-    });
-  pairs.forEach((r, i) => {
-    const g = el("g", dimRow(r.name) ? {opacity: .22} : {}, svg);
-    const y = m.t + i * 30 + 15;
-    const tight = tightPair(r), dy = tight ? 5 : 0;
-    txt(g, r.name, {x: m.l - GUT, y: y + 5, "text-anchor": "end", class: "pv-lab"});
-    el("line", {x1: xs(r.work_own), y1: y - dy, x2: xs(r.res_own), y2: y + dy,
-      stroke: "var(--pv-axis)", "stroke-width": 2}, g);
-    el("circle", {cx: xs(r.work_own), cy: y - dy, r: 6, fill: CAT[0],
-      stroke: "var(--paper)", "stroke-width": 2}, g);
-    /* OPEN against FILLED. Shape is the primary decoder because it is the one channel
-       that survives grayscale and print; the two inks are the redundant one. */
-    el("circle", {cx: xs(r.res_own), cy: y + dy, r: 5.6, fill: "var(--paper)",
-      stroke: SLATE, "stroke-width": 2.6}, g);
-    txt(g, recipRow(r), {x: m.l + w + 16, y: y + 5, class: "pv-labq"});
-    hoverable(el("rect", {x: m.l, y: y - 15, width: w, height: 30,
-      fill: "transparent"}, g),
-      `<b>${r.name}</b><br><span class="v">${pct(r.work_own)}</span> of its
-       ${N(r.work_jobs)} jobs are held by its own residents<br>
-       <span class="v">${pct(r.res_own)}</span> of its residents’ ${N(r.res_jobs)} jobs
-       sit in the county${tight ? "<br>The two are effectively equal." : ""}`,
-      `${r.name}: ${pct(r.work_own)} of jobs held locally, ${pct(r.res_own)} of residents work locally${tight ? ", effectively equal" : ""}`);
-  });
-  /* THE CALLOUT NAMED ONE COUNTY AND THERE ARE THREE. "Cuyahoga runs the other way" was
-     printed over a chart in which Cuyahoga, Summit and Mahoning all run the other way,
-     and the figure title's "nine of the twelve" implied the other three without ever
-     saying which. A reader who counted found the gap. All three are named now, in order
-     of how wide the gap is, and Mahoning is called what it is: a tie, not a direction.
-     Guarded by ls-cuyahoga-inverts and ls-nine-of-twelve-jobs-more-local. */
-  const cg = el("g", {}, svg);
-  [`${cap(WORDS[inverted.length])} of the twelve run the other way: ` +
-     `${inverted.slice(0, -1).map(r => r.name).join(", ")} and ${inverted.at(-1).name}.`,
-   `${inverted[0].name} is the widest, at ${Math.round(inverted[0].work_own * 100)}% of ` +
-     `its jobs filled locally against ${Math.round(inverted[0].res_own * 100)}% of its ` +
-     `residents’ jobs staying local.`,
-   `${inverted.at(-1).name}, at the other end, is ${gapPtsOf(inverted.at(-1))} points ` +
-     `apart, which is a tie rather than a direction.`]
-    .forEach((s, i) => txt(cg, s, {x: m.l, y: 14 + i * 16, class: "pv-labq"}));
-}
-
-function drawRecipMobile() {
-  const W = 375, m = {t: 20, r: 14, b: axisFootDepth(), l: 12}, rowH = 42;
-  const H = m.t + pairs.length * rowH + m.b;
-  const {svg} = chart("recip", {W, H});
-  const w = W - m.l - m.r;
-  const {lo, hi} = recipDomain();
-  const xs = v => m.l + ((v - lo) / (hi - lo)) * w;
-  pairs.forEach((r, i) => {
-    const g = el("g", dimRow(r.name) ? {opacity: .22} : {}, svg);
-    const y0 = m.t + i * rowH;
-    txt(g, `${r.name}: jobs ${Math.round(r.work_own * 100)}% · residents ${Math.round(r.res_own * 100)}%`,
-      {x: m.l, y: y0 + 11, class: "pv-labq"});
-    const y = y0 + 24, dy = tightPair(r) ? 4 : 0;
-    el("line", {x1: xs(r.work_own), y1: y - dy, x2: xs(r.res_own), y2: y + dy,
-      stroke: "var(--pv-axis)", "stroke-width": 2}, g);
-    el("circle", {cx: xs(r.work_own), cy: y - dy, r: 5, fill: CAT[0],
-      stroke: "var(--paper)", "stroke-width": 1.5}, g);
-    el("circle", {cx: xs(r.res_own), cy: y + dy, r: 4.6, fill: "var(--paper)",
-      stroke: SLATE, "stroke-width": 2.2}, g);
-    hoverable(el("rect", {x: 0, y: y0, width: W, height: rowH, fill: "transparent"}, g),
-      `<b>${r.name}</b><br><span class="v">${pct(r.work_own)}</span> of its jobs held
-       locally<br><span class="v">${pct(r.res_own)}</span> of residents’ jobs local`,
-      `${r.name}: ${pct(r.work_own)} of jobs held locally`);
-  });
-  /* Ticks start at 20, not 30: Geauga's open dot is at 25.5% and used to sit outside the
-     labelled part of the scale. Same fix as the desktop domain. */
-  axisFoot(svg, H, m,
-    [.2, .4, .6, .8].map(v => [xs(v), Math.round(v * 100) + "%", "middle"]),
-    "← more leaves the county · more stays →");
-}
-
-/* THE TITLE COUNTED NINE AND LEFT THE OTHER THREE TO THE READER, which is how a callout
-   naming one of them came to read as though it were naming the only one. */
-document.getElementById("recipfigtitle").textContent =
-  `${cap(WORDS[inverted.length])} counties run the other way: ${inverted.map(r => r.name).join(", ")}`;
 
 /* --------------------------------------------------------- 5. the benchmark */
 
@@ -1136,7 +964,7 @@ const PIC = R.find(r => r.kind === "footprint");
    against 89.5, a full tenth apart, when the gap is 0.07, so the closer's margin uses it too. */
 const pct2 = v => (v * 100).toFixed(2) + "%";
 document.getElementById("regionsfigtitle").textContent =
-  "Share of a region’s jobs held by its own residents";
+  "PIC-12 and Pittsburgh keep more of their work local than any other region shown";
 
 /* -------------------------------------------------------- tables + prose slots */
 
@@ -1218,34 +1046,6 @@ document.getElementById("fold-ext-split").innerHTML =
 /* "KILL CONDITION" IS AN ENGINEER'S WORD. The test is described instead of named, and
    "labor shed" gets its plain reading at its first appearance on the page. */
 
-document.getElementById("reciptable").innerHTML = withNote(tableView("rc",
-  "Both directions, by county",
-  /* A table header is prose. "Resident jobs" was one of two columns of jobs on the same
-     row with no way to tell which population each counted. */
-  ["County", "Jobs located here", "Held by own residents", "Jobs its residents hold",
-   "In own county", "Anywhere in PIC-12"],
-  pairs.map(r => [r.name, N(r.work_jobs), pct(r.work_own), N(r.res_jobs),
-    pct(r.res_own), pct(r.res_region)])),
-  /* "RECIPROCAL" IS THE REGISTER'S WORD FOR TWO DIRECTIONS AND IT IS NOT THE READER'S.
-     The methods box already swapped it out of this same string and this note printed the
-     original, so the one word the page had decided not to use survived in the one place
-     nobody re-read. Same substitution, applied where the string is rendered. */
-  `${B.meta.source} ${B.meta.row}
-   ${B.meta.bases.replace("The reciprocal chart", "The two-direction chart above")}
-   Region-wide, ${pct(B.totals.res_region_share)} of PIC-12 residents’ jobs sit inside
-   PIC-12 and ${pct(B.totals.out_of_state_share)} sit outside Ohio.`);
-/* The three inverted counties are named in the SOURCE line as well as the desktop
-   callout, because the phone layout has no callout and a reader on it would otherwise
-   meet the figure title's "three run the other way" with no way to learn which three. */
-document.getElementById("recipsrc").innerHTML =
-  `<p class="src">${BCITE}</p>`;
-document.getElementById("fold-recip").innerHTML =
-  `<p>The two dots count different people against different totals and are never
-   subtracted from one another: a county can fill its jobs with outsiders while its own
-   residents also leave. The ${WORDS[inverted.length]} counties running the other way, residents
-   more local than jobs, are ${inverted.slice(0, -1).map(r => r.name).join(", ")} and
-   ${inverted.at(-1).name}, and only ${inverted[0].name}’s gap is wide.</p>`;
-
 document.getElementById("benchtable").innerHTML = withNote(tableView("bm",
   "PIC-12 counties against the peer distribution",
   ["County", "Jobs held by own residents", "Higher than this share of peer counties"],
@@ -1254,7 +1054,7 @@ document.getElementById("benchtable").innerHTML = withNote(tableView("bm",
   /* Same substitution as the two-direction table and the methods box: this note prints
      the same bases string and was the last place "reciprocal" survived on the page. */
   `${B.meta.source}
-   ${B.meta.bases.replace("The reciprocal chart", "The two-direction chart")}
+   ${BASES}
    On this basis the twelve counties hold ${N(JOBS_OHIO)} jobs, not the ${N(JOBS_ALL)}
    the charts above them count.`);
 /* The visible line says what the peer rule MEANS; "containment" and "in-state basis"
@@ -1313,8 +1113,6 @@ document.getElementById("regionsmargin").textContent =
    jobs. A reader who noticed the smaller discrepancy being reconciled and the larger one
    passed over in silence is owed both, in the one place the bigger total is set in
    display type. Guarded by ls-two-pic12-totals. */
-document.getElementById("pullimport").innerHTML =
-  `<p class="body"><b>${pct(D.totals.share_imported)}</b> of ${N(JOBS_ALL)} jobs went to people living outside the twelve counties.</p>`;
 document.getElementById("fold-ext-pull").innerHTML =
   `<p>Outside residents held ${N(D.totals.home_outside_pic12)} jobs in 2022, or ${importedPct} percent before rounding. The regions chart
    near the end of this page counts only the jobs held by Ohio residents, so that PIC-12
@@ -1337,25 +1135,10 @@ document.getElementById("fold-ext-pull").innerHTML =
    ${N(Math.round(JOBS_ALL / TAIL))}, in home counties that send a
    handful of people each.</p>`;
 
-/* NEO-14 ARRIVED IN THE LAST SENTENCE OF THE ARGUMENT, UNDEFINED AND UNSHOWN, and it
-   implies the twelve-county line may be drawn one county too tight, which is not a thing
-   to open on the way out the door without naming what it means. The four counties are
-   named from the data and the label is replaced by what it stands for. */
-const WIDER_ADDS = D.meta.footprint.wider_adds;
-const ADDS_OUT = WIDER_ADDS.filter(n =>
-  !E.top.slice(0, 10).some(r => r.name.split(" (")[0] === n));
-
-/* The closer is 77 words and resolves the hero with the caveat attached. It ran 250 in
-   three bold-led paragraphs, and one of them was WRONG: it said the four counties
-   feeding this workforce most heavily are exactly the ones the wider footprint adds.
-   The largest outside sources are Franklin and Columbiana, which neither footprint
-   contains; three of the four additions do rank in the top ten, and that is the version
-   the data supports. Guarded by ls-wider-footprint-adds. */
 document.getElementById("closersub").innerHTML =
-  `The fourteen-county Northeast Ohio footprint adds ${WIDER_ADDS.slice(0, -1).join(", ")} and ${WIDER_ADDS.at(-1)} and omits Ashtabula and Trumbull. All additions except ${ADDS_OUT.join(" and ")} rank among the ten largest outside job sources.`;
-
+  `The counts cover every industry and record where workers live, not how they travel.`;
 /* --------------------------------------------------------------------- assemble */
-function drawAll() { drawMatrix(); drawDiag(); drawExt(); drawRecip(); drawBench();
+function drawAll() { drawMatrix(); drawDiag(); drawExt(); drawBench();
                      drawRegions(); }
 drawAll();
 /* MEASURE THE FACE THAT WILL PAINT (the peers/app.js helper, same reasons). Lato ships with
@@ -1421,7 +1204,7 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
    them is one this page had already replaced everywhere else. The strings themselves
    stay in the data files, unedited; only the rendered copy is glossed. */
 Object.assign(D.meta, {sources: B.meta.source,
-  bases: B.meta.bases.replace("The reciprocal chart", "The two-direction chart"),
+  bases: BASES,
   peer_rule: B.meta.peer_rule
     .replace("falsely high containment", "a falsely high share of work kept inside")
     .replace("Metros under 60,000 resident jobs",
@@ -1445,7 +1228,7 @@ try {
     && REGISTRY.sources.lodes.filters;
   if (e && typeof e.geography === "string")
     e.geography = e.geography
-      .replace("for the reciprocal", "for the two-direction chart")
+      .replace("for the reciprocal", "for the resident-side shares")
       .replace("work end", "workplace end");
 } catch (err) { REGISTRY = null; }
 /* The call keeps its literal-object shape: verify_consistency.py matches

@@ -152,9 +152,9 @@
    "text_colours": 4
   },
   "laborshed": {
-   "screens": 10.6,
+   "screens": 10,
    "words_shown": 900,
-   "words_total": 3377,
+   "words_total": 3051,
    "standfirst_words": 44,
    "type_sizes": 5,
    "text_colours": 4,
@@ -190,7 +190,7 @@
   "peers": {
    "screens": 9.4,
    "words_shown": 900,
-   "words_total": 5127,
+   "words_total": 5111,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,

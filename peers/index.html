@@ -25,7 +25,7 @@
   <div class="wrap">
     <p class="eyebrow" data-kicker>Where does Ohio rank?</p>
     <h1>Ohio had the most plastics and rubber jobs</h1>
-    <p class="stand">Ohio had 54,846 private plastics and rubber manufacturing jobs in 2024, an annual average, 10,248 more than second-place Texas, in the federal Quarterly Census of Employment and Wages. The ranking covers the 50 states and Puerto Rico.</p>
+    <p class="stand">Ohio ranked first among the 50 states and Puerto Rico, averaging 54,846 private plastics and rubber manufacturing jobs in 2024, 10,248 more than Texas. Metro ranks are partial: most metro figures are withheld.</p>
     <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
@@ -39,20 +39,19 @@
     <p class="fig-sub" id="statefigsub"></p>
     <div class="chart"><svg id="states" role="img" aria-labelledby="states-t">
       <title id="states-t">Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.</title></svg></div>
-    <div id="statestable"></div>
     <div id="statesrc"></div>
-    <p class="body">Every state and Puerto Rico disclosed plastics and rubber employment for 2024.</p>
+    <div id="statestable"></div>
+    <div id="statecover"></div>
+    <p class="body" id="lqthree"></p>
     <p class="body" id="plastics-rank">Ohio ranks first among the states for plastics product jobs, apart from rubber. Ohio had 43,343 private plastics product jobs in 2024. The bureau withheld six state counts; together they hold fewer than 4,976 jobs, so the rank holds.</p>
+    <div id="picnote"></div>
   </div>
 </section>
 
-<section><div class="wrap"><div class="hero-row" id="figs"></div>
-  <div id="picnote"></div></div></section>
-
 <section class="beat">
   <div class="wrap">
-    <h2 id="metrotitle">Akron and Cleveland among the metros we can see</h2>
-    <p class="lede">Among the 155 disclosed metros, Akron ranks sixth on plastics and rubber jobs and eighth on concentration.</p>
+    <h2>Akron ranks sixth of 155 disclosed metros on jobs</h2>
+    <p class="lede">The bureau withholds the other 227 metros, so the rank holds only among those it publishes. Akron is eighth on concentration.</p>
     <p class="fig-title" id="metrofig"></p>
     <p class="fig-sub" id="metrofigsub"></p>
     <div class="msearch">
@@ -73,8 +72,8 @@
         Akron sits in a shaded upper-right region occupied by seven of the 155 disclosed
         metros; Cleveland sits further right and much lower.</title>
     </svg></div>
-    <div id="scattertable"></div>
     <div id="scatsrc"></div>
+    <div id="scattertable"></div>
     <details class="pv-more"><summary>What the metro chart leaves out</summary>
       <p class="src" id="scatwithheld"></p>
       <p>Cleveland ranks fourth on jobs and has a smaller industry share. Of the same 155 disclosed metros, seventeen carry 4,000 or more plastics and rubber jobs.
@@ -103,24 +102,24 @@
 
 <section class="beat">
   <div class="wrap">
-    <h2>Most of the country is withheld, and that changes what a ranking means</h2>
-    <p class="lede">Metro rankings are incomplete: the Bureau of Labor Statistics (BLS) withholds employment in
-      <b>227 of 382 metro areas</b>. It withholds 1,135 of 1,838 county areas.</p>
+    <h2>The bureau withholds most metro and county figures</h2>
+    <p class="lede">Only state figures are complete: the Bureau of Labor Statistics (BLS) withholds employment in
+      227 of 382 metro areas and 1,135 of 1,838 county areas.</p>
     <p class="fig-title">Disclosure is complete for state geographies, lower for metro areas and lowest for county areas</p>
     <p class="fig-sub" id="visfigsub"></p>
     <div class="chart"><svg id="vis" role="img" aria-labelledby="vis-t">
       <title id="vis-t">Share of areas disclosed versus withheld, by geography level, 2024.
         State geographies are fully disclosed. Most metro and county areas are withheld.</title>
     </svg></div>
-    <div id="vistable"></div>
     <div id="vissrc"></div>
+    <div id="vistable"></div>
     <p class="body" id="vislede"></p>
   </div>
 </section>
 
 <section class="beat">
   <div class="wrap">
-    <h2 id="trendtitle">Akron against the biggest disclosed metros</h2>
+    <h2 id="trendtitle">Akron held near its 2015 level as Los Angeles shrank</h2>
     <p class="lede" id="trendlede"></p>
     <p class="fig-title" id="trendfig"></p>
     <p class="fig-sub" id="trendfigsub"></p>
@@ -128,8 +127,8 @@
     <div class="chart"><svg id="trend" role="img" aria-labelledby="trend-t">
       <title id="trend-t">Employment over time for Akron and the largest disclosed metros,
         2015 to 2024. Los Angeles declines steadily; Akron stays close to flat.</title></svg></div>
-    <div id="trendtable"></div>
     <div id="trendsrc"></div>
+    <div id="trendtable"></div>
   </div>
 </section>
 
@@ -151,8 +150,7 @@
 
 <section class="closer">
   <div class="wrap">
-    <p>&ldquo;Among the metros the bureau discloses&rdquo; is six words. They are the
-      difference between a claim that survives a reviewer and one that does not.</p>
+    <p>Ohio ranks first among the states, with every state figure published. Among metros the answer is partial: Cleveland ranks fourth and Akron sixth of the 155 the bureau publishes.</p>
     <p class="sub" id="closersub"></p>
   </div>
 </section>
@@ -160,7 +158,7 @@
 <!-- pv:static plant -->
 <section class="pv-plant-band"><div class="wrap"><aside class="pv-plant" aria-labelledby="pv-plant-h">
 <h2 id="pv-plant-h">If you run a plant here</h2>
-<ul><li data-claims="akron-lq">Plan for a downturn to reach further here: in Akron, plastics and rubber fills 4.69 times the national share of the local job base, so a slump in the industry touches more of the local economy than it would elsewhere.</li><li data-claims="metro-visibility">When you compare your region with others, start from state or county figures: only 155 of 382 metros publish a plastics and rubber jobs figure, so a metro ranking leaves most places unknown.</li><li data-claims="akron-per-site">Do not benchmark your plant’s headcount against Akron’s average of about 59 people a site, which is taken across 117 establishments of every size and describes no single plant.</li></ul>
+<ul><li data-claims="akron-lq">Plan for a downturn to reach further here: in Akron, plastics and rubber fills 4.69 times the national share of the local job base, so a slump in the industry touches more of the local economy than it would elsewhere.</li><li data-claims="oh-complete metro-visibility county-withheld">When you compare your region with others, start from state figures: every state publishes a plastics and rubber jobs figure, while only 155 of 382 metros and 703 of 1,838 county areas do.</li><li data-claims="akron-per-site">Do not benchmark your plant’s headcount against Akron’s average of about 59 people a site, which is taken across 117 establishments of every size and describes no single plant.</li></ul>
 </aside>
 <noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">Ohio had more private plastics and rubber manufacturing jobs (NAICS 326) than any other state in 2024: 54,846 jobs, which is 10,248 more than second-place Texas (BLS QCEW, 2024 annual average).</span>”</p></noscript></div></section>
 <!-- /pv:static -->

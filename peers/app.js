@@ -113,20 +113,6 @@ function gutter(id, W, labels, gap = GUT) {
 const plate = (parent, s, x, y, fs = 6.4, anchor = "start") =>
   el("rect", {x: (anchor === "end" ? x - s.length * fs - 3 : x - 3), y: y - 12,
     width: s.length * fs + 6, height: 16, fill: "var(--paper)", opacity: .93, rx: 2}, parent);
-/* A multi-line caption gets ONE plate, not one per line: three stacked rects read as a
-   ragged wall of white boxes where a single card reads as a caption. `rule` paints the
-   block's left edge in the withheld grey, which is how the void caption ties itself to
-   the hatch under the whole plot rather than to the shaded corner it happens to sit in. */
-const platedBlock = (parent, lines, xRight, y0, o = {}) => {
-  const fs = o.fs || 6.4, lh = o.lh || 18;
-  const wmax = Math.max(...lines.map(l => l.s.length * fs));
-  const x0 = xRight - wmax - 10, H = lines.length * lh + 6;
-  el("rect", {x: x0, y: y0 - 13, width: wmax + 16, height: H, fill: "var(--paper)",
-    opacity: .93, rx: 3}, parent);
-  if (o.rule) el("rect", {x: x0, y: y0 - 13, width: 3, height: H, fill: o.rule}, parent);
-  lines.forEach((l, i) => txt(parent, l.s, {x: xRight, y: y0 + i * lh, "text-anchor": "end",
-    class: l.cls || "pv-labq", "data-pv-plated": "1", fill: l.fill}));
-};
 const plated = (parent, s, x, y, o = {}) => {
   const fs = o.fs || 6.4, anchor = o.anchor || "start";
   plate(parent, s, x, y, fs, anchor);
@@ -142,7 +128,6 @@ const ranked = [...SC].sort((a, b) => b.emp - a.emp);
 const rankOf = a => ranked.findIndex(p => p.area === a) + 1;
 const akron = SC.find(p => p.area === AKRON);
 const cle = SC.find(p => p.area === CLE);
-const cleRank = rankOf(CLE);
 /* The corner's two thresholds are editorial round numbers, stated on the chart and in the
    source line so a reader can re-cut them from the table view. */
 const JOBCUT = 4000, LQCUT = 2;
@@ -163,30 +148,16 @@ const FC = D.footprint_counties;
 const picEmp = FC.reduce((s, c) => s + c.emp, 0);
 const picShare = picEmp / S.subject_emp;
 
-/* ------------------------------------------------------------------- hero stats */
-/* Four cards, and they must not wrap onto a second row (house rule: cut to three before
-   letting four wrap). The binding constraint is the KEY line — uppercase and letterspaced,
-   with no max-width — so every key here is kept under about twenty characters. */
-/* The concentration card is the FIRST place a reader meets the × unit, so its sub-line
-   gives the plain reading of the ratio AND says which way to read it as news: a naive
-   reader could state what the number measured and still not say whether the page was
-   delivering good news or bad, which is the defect that costs a stat card its job.
-   The withheld-metro count lost its own card to the region total: 227 is already the
-   bolded number in the standfirst, the subject of a whole band and of the closer, while
-   the twelve-county figure was the one thing the page promised and never printed.
-   The rank card names which city holds which rank, in the order the numbers are set.
-   The twelve-county card sits third since W4 (7 October 2026): its link to the hub's
-   job-count table takes the free line beside the concentration card's longer note, where
-   in second place it lengthened the first row and pushed the first chart 21px down. */
-PV.figures([
-  ["key", "#" + S.rank_emp, "Ohio, nationally",
-   `${N(S.subject_emp)} plastics and rubber jobs, every state figure published`, {scope: "oh-rank-1"}]
-]);
+/* The key figure (#1) lives in claims.json key_figure: the standfirst states the rank, so no tile. */
 document.getElementById("picnote").innerHTML =
   `<p class="body">The twelve PIC counties held ${N(picEmp)} of those jobs, ${pctf(picShare, 1)} of Ohio&rsquo;s ${N(S.subject_emp)}. A county total, not a sum of metros.</p>` + PV.differsLink();
 
 /* ------------------------------------------------------------- 1. states */
 function drawStates() { MOBILE.matches ? statesMobile() : statesDesktop(); }
+
+/* The concentration multiple in muted ink, and heavier where a state beats Ohio's. */
+const lqInk = r => ({class: "pv-labq", fill: "var(--pv-muted)",
+  ...(r.lq > S.subject_lq ? {"font-weight": 700} : {})});
 
 function statesDesktop() {
   const rows = top20;
@@ -217,8 +188,7 @@ function statesDesktop() {
     const jobs = N(r.emp);
     txt(svg, jobs, {x: xs(r.emp) + 10, y: y + bh - 4, class: isOh ? "pv-lab" : "pv-labq"});
     if (r.lq) txt(svg, `${r.lq.toFixed(2)}×`,
-      {x: xs(r.emp) + 20 + jobs.length * 8.2, y: y + bh - 4, class: "pv-labq",
-       fill: "var(--pv-axis)"});
+      {x: xs(r.emp) + 20 + jobs.length * 8.2, y: y + bh - 4, ...lqInk(r)});
     hoverable(el("rect", {x: 0, y: y - 5, width: W, height: bh + 10, fill: "transparent"},
       svg), `<b>${r.name}</b><br><span class="v">${N(r.emp)}</span> jobs<br>
       <span class="v">${r.lq ? r.lq.toFixed(2) : "—"}</span>× the national share<br>
@@ -254,7 +224,7 @@ function statesMobile() {
        at 375px a character-width estimate ran the two labels into each other on nine of
        the twenty rows, and collide.mjs is desktop-only, so nothing but the crop caught it. */
     if (r.lq) txt(svg, `${r.lq.toFixed(2)}×`, {x: m.l + w, y: y + 13, "text-anchor": "end",
-      class: "pv-labq", fill: "var(--pv-axis)"});
+      ...lqInk(r)});
     el("rect", {x: m.l, y: y + 19, width: Math.max(3, xs(r.emp) - m.l), height: 11,
       fill: INK, "fill-opacity": isOh ? 1 : .4, rx: 3}, svg);
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
@@ -272,7 +242,7 @@ function statesMobile() {
     {x: m.l + w, y: m.t - 12, "text-anchor": "end", class: "pv-lab",
      fill: "var(--hover)"});
   txt(svg, "plastics and rubber products jobs", {x: m.l, y: H - 26, class: "pv-labq"});
-  txt(svg, "bar length is jobs; the grey × is concentration",
+  txt(svg, "bar length is jobs; the × figure is concentration",
     {x: m.l, y: H - 8, class: "pv-labq"});
 }
 
@@ -313,12 +283,13 @@ function quadLines(svg, m, w, h, xs, ys) {
   el("line", {x1: m.l, y1: y0, x2: m.l + w, y2: y0, stroke: "#008BA8", "stroke-width": 1.5,
     "stroke-dasharray": "6 4"}, svg);
 }
-/* Values at the axes, drawn last so the plates sit over the dots. At 375px there is no
-   seat for them that does not land on the corner caption, so the phone layout names both
-   thresholds inside that caption instead of printing them twice. */
-function quadLabels(svg, m, h, xs, ys) {
-  plated(svg, `${N(JOBCUT)} jobs`, xs(JOBCUT) + 7, m.t + h - 8, {fill: INK});
-  plated(svg, `${LQCUT.toFixed(1)}×`, m.l + 5, ys(LQCUT) - 7, {fill: INK});
+/* The US average and the 2.0× cutoff, named at the axis edge beside the ticks, so no
+   plate covers a dot (UX review, 11 Dec 2026). The 7-of-155 count sits in the figure
+   title and the withheld count in the key. */
+function axisMarks(svg, m, w, ys, mobile) {
+  const at = (s, v, fill) => txt(svg, s, {x: m.l - (mobile ? 6 : 10), y: ys(v) + 4,
+    "text-anchor": "end", class: "pv-tick", fill});
+  at("US 1×", 1, "var(--hover)");
 }
 
 function dotFill(p) {
@@ -333,7 +304,7 @@ function dotTip(p) {
 
 function scatterDesktop() {
   const {svg, m, w, h} = PV.chart("scatter",
-    {W: 1100, H: 520, m: {t: 44, r: 132, b: 84, l: 34}});
+    {W: 1100, H: 520, m: {t: 44, r: 132, b: 84, l: 62}});
   const maxE = Math.max(...SC.map(p => p.emp)), maxL = Math.max(...SC.map(p => p.lq)) * 1.05;
   const xs = v => m.l + (Math.sqrt(v) / Math.sqrt(maxE)) * w;
   const ys = v => m.t + h - (v / maxL) * h;
@@ -378,19 +349,8 @@ function scatterDesktop() {
      is where the big low-concentration metros carry their names, and a longer caption
      there plated over "Detroit". Outside the right margin it was the only ink on the page
      past the figure's quantized width, so left-inside is the remaining seat. */
-  plated(svg, "1.0× = the US average", m.l + 6, ys(1) - 8, {fill: "var(--hover)"});
-  quadLabels(svg, m, h, xs, ys);
-  // the corner's claim, written in the corner
-  platedBlock(svg, [
-    {s: "Large and concentrated", cls: "pv-lab", fill: INK},
-    {s: `${quad.length} of the ${M.of_disclosed} disclosed metros are past both dashed lines`}
-  ], m.l + w - 6, m.t + 24, {rule: "#008BA8"});
-  // the void, written on the plane it covers
-  platedBlock(svg, [
-    {s: `${M.suppressed} metros are withheld from this whole chart.`, cls: "pv-lab"},
-    {s: `${M.could_displace.slice(0, 4).map(x => shortName(x.name)).join(", ")} are somewhere on`},
-    {s: "this plane, at jobs BLS will not publish."}
-  ], m.l + w - 6, m.t + 116, {rule: "#BDB7AC"});
+  axisMarks(svg, m, w, ys, false);
+  plated(svg, `${N(JOBCUT)} jobs`, xs(JOBCUT) + 7, m.t + h - 8, {fill: INK});
   drawFound(svg, xs, ys, 13);
 }
 
@@ -406,7 +366,7 @@ function scatterMobile() {
      out of the pan box, so it simply printed in the page margin: the second-rail defect
      rather than a lost glyph, and invisible to every gate either way. */
   {
-    const probeT = PV.txt(probe.svg, "7.5×", {x: 0, y: 0, class: "pv-tick", opacity: 0});
+    const probeT = PV.txt(probe.svg, "US 1×", {x: 0, y: 0, class: "pv-tick", opacity: 0});
     m.l = Math.ceil(probeT.getComputedTextLength()) + 12;
     probe.svg.removeChild(probeT);
   }
@@ -435,19 +395,11 @@ function scatterMobile() {
      the parity rule drawn and named. Nothing here is behind a pan. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.4}, svg);
-  plated(svg, "1.0× = the US average", m.l + 4, ys(1) - 6, {fs: 7.6, fill: "var(--hover)"});
+  axisMarks(svg, m, w, ys, true);
   plated(svg, "Akron", xs(akron.emp) + 11, ys(akron.lq) + 5,
     {fs: 7.8, cls: "pv-lab", fill: CAT[1]});
   plated(svg, "Cleveland", xs(cle.emp) + 11, ys(cle.lq) + 5,
     {fs: 7.8, cls: "pv-lab", fill: CAT[2]});
-  /* Two short lines rather than one long one: at 375px a one-line caption's plate ran
-     back past the corner's own boundary and read as a label for the whole plot. */
-  platedBlock(svg, [{s: `${quad.length} of ${M.of_disclosed} metros`, cls: "pv-lab",
-    fill: INK}, {s: `past ${N(JOBCUT)} jobs and 2.0×`}], m.l + w - 2, m.t + 16,
-    {fs: 7.6, lh: 17, rule: "#008BA8"});
-  platedBlock(svg, [{s: `${M.suppressed} withheld metros`, cls: "pv-lab"},
-    {s: "could be anywhere here"}], m.l + w - 2, m.t + h - 34,
-    {fs: 7.6, lh: 17, rule: "#BDB7AC"});
   /* At 375px the two axis titles are the only place direction can live, so they say the
      reading rather than the formula. */
   /* PLACED OFF THE TICK ROW, NOT OFF THE CANVAS FLOOR. These were pinned at H-24 and
@@ -800,10 +752,17 @@ document.getElementById("statefig").textContent =
    how-to-read line spends its ink on what the number means rather than on how it is
    computed. The arithmetic is in the methodology. */
 document.getElementById("statefigsub").textContent =
-  `Bar length shows jobs. The grey figure compares the industry’s share of jobs with its national share. Only ${S.rank_lq - 1} states exceed Ohio’s ${S.subject_lq.toFixed(2)}×, all with fewer jobs.`;
+  `Bars are jobs. The × figure is concentration: the industry’s share of state jobs against its US share.`;
+{
+  const beat = top20.filter(r => r.lq > S.subject_lq).map(r => shortName(r.name));
+  if (beat.length !== S.rank_lq - 1) throw new Error("peers: a state above Ohio's concentration is outside the top 20");
+  document.getElementById("lqthree").textContent =
+    `Only ${S.rank_lq - 1} states fill more of their job base with plastics and rubber than Ohio’s ${S.subject_lq.toFixed(2)}×: ${beat.slice(0, -1).join(", ")} and ${beat.at(-1)}, each with fewer jobs.`;
+}
 document.getElementById("statesrc").innerHTML =
-  `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>
-   <details class="pv-more"><summary>What the state ranking covers</summary><p class="src">All ${S.of_disclosed} state
+  `<p class="src">${D.meta.source}, ${D.cross_year}, private ownership.</p>`;
+document.getElementById("statecover").innerHTML =
+  `<details class="pv-more"><summary>What the state ranking covers</summary><p class="src">All ${S.of_disclosed} state
    geographies are disclosed, none suppressed. The chart draws the top 20; the table lists the top ${S.top.length}.</p></details>`;
 document.getElementById("statestable").innerHTML = withNote(tableView("s",
   `Plastics and rubber products employment, top ${S.top.length} of ${S.of_disclosed} disclosed state geographies, ${D.cross_year}`,
@@ -818,8 +777,6 @@ document.getElementById("statestable").innerHTML = withNote(tableView("s",
    ${N(S.subject_emp)} are ${pctf(S.subject_emp / S.top[1].emp - 1, 1)} more than
    second-place ${shortName(S.top[1].name)}.`);
 
-document.getElementById("metrotitle").textContent =
-  `Akron and Cleveland among the ${M.of_disclosed} metros we can see, ${D.cross_year}`;
 document.getElementById("metrofig").textContent =
   `${quad.length} of ${M.of_disclosed} disclosed metros are both large and concentrated, ` +
   `and Akron is one`;
@@ -878,12 +835,11 @@ document.getElementById("vistable").innerHTML = tableView("v",
     return [VLAB[k], N(v.disclosed), N(v.suppressed), pctf(v.disclosed, t),
             N(v.suppressed_estabs)]; }));
 
-document.getElementById("trendtitle").textContent =
-  `Akron against the biggest disclosed metros, ${YRS[0]}–${YRS.at(-1)}`;
 document.getElementById("trendlede").innerHTML =
   `Los Angeles, the largest disclosed metro, shed <b>${N(laDrop)} plastics and rubber jobs</b> since ${YRS[0]}, a ${laPct.toFixed(1)}% fall. Akron stayed within ${N(akSwing)} jobs of its starting point, reaching its low of ${N(last(tAkron))} in ${YRS.at(-1)}. Of the ${TR.length} qualifying metros, ${grew} gained jobs.`;
+if (last(tAkron) >= first(tAkron)) throw new Error("peers: the trend title says Akron did not gain");
 document.getElementById("trendfig").textContent =
-  `Los Angeles lost jobs while Akron stayed close to flat`;
+  `${grew} of the ${TR.length} large metros gained jobs; Akron did not`;
 document.getElementById("trendfigsub").textContent =
   `Akron is orange, your comparison metro dark teal. Lines bridge withheld years.`;
 document.getElementById("trendsrc").innerHTML =
@@ -892,7 +848,7 @@ document.getElementById("trendsrc").innerHTML =
    in the ${D.cross_year} top 30 and disclose at least eight years.  Unchanged metro codes do not prove unchanged boundaries.</p></details>`;
 
 document.getElementById("closersub").innerHTML =
-  `Cleveland ranks ${ord(cleRank)} and Akron ${ord(M.rank_emp)} among the ${M.of_disclosed} metros that disclose.`;
+  `The other ${M.suppressed} metros’ jobs are unknown, not zero.`;
 
 /* --------------------------------------------------------------------- assemble */
 function drawAll() { drawStates(); drawScatter(); drawVis(); drawTrend(); }

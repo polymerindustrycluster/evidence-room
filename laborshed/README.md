@@ -1,4 +1,4 @@
-# No County Holds This Labor Market Alone
+# Twelve Counties’ Residents Held 87.8% of Local Jobs
 
 **Where do the people who work in each county actually live — and is the answer a
 Northeast Ohio problem or a definition of what a metro is?**
@@ -207,3 +207,13 @@ sections down. "Reciprocal" is gone from the rendered page: the shared source re
 `_data/SOURCES.json` held the last one and is not this page's to edit, so `app.js` loads
 it and glosses its own entry on the way into the methods box. WAC is expanded where it
 appears.
+
+## Rebuild to the Freight standard, 12 December 2026
+
+The headline now leads with the region's own share: twelve counties' residents held 87.8%
+of the jobs there. The standfirst carries the 70% test on the every-industry basis. The
+opening chart puts a bar for the twelve together above the county bars, with the 70% rule
+drawn on each county row. The two-direction (reciprocal) beat and its four claims are gone,
+along with the "About 27,000" rounding of Franklin County's 26,960. The peer-region chart is
+now its own beat. `ls-region-is-a-market` is the hero claim; `pitch.json` records reader,
+stakes, idea and headline.

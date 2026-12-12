@@ -14,7 +14,7 @@ index.html      page shell
 styles.css      page-local CSS: figure chrome, metro finder, mobile re-layout
 app.js          four charts, each with a desktop and a phone rendering
 data/peers.json THE DATA (65 KB). Edit the builder, not this.
-claims.json     24 assertions, re-run by _data/build/verify_claims.py
+claims.json     31 assertions, re-run by _data/build/verify_claims.py
 shots/          desktop.png, mobile.png
 ```
 
@@ -117,3 +117,14 @@ cd .. && python -m http.server 8899     # http://localhost:8899/peers/
 node ../tools/bundle.mjs peers          # → ../dist/peers.html
 python ../_data/build/verify_claims.py peers
 ```
+
+## Rebuild to the Freight standard, 12 December 2026
+
+The page now follows the one-key-figure template: no figure tiles in the hero, so the #1
+figure's scope chip is gone. `oh-rank-1` keeps its scope with an `unchipped` reason, and its
+`key_figure` lives in claims.json for the hub. The standfirst carries the 54,846 and the
+Texas margin. The hero opens on the state chart; the twelve-county total and its job-count
+link sit in `#picnote` under it. Concentration multiples are muted, and bold only for the
+three states that beat Ohio's 2.14×. The scatter lost its in-plot plates: "US 1×" sits at the
+axis edge. Plant item 2 now points to state figures first and names the county gap (703 of
+1,838 county areas published). `pitch.json` records reader, stakes, idea and headline.
