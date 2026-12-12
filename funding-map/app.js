@@ -849,19 +849,23 @@ function loadData(file) {
 
   /* ---------------------------------------------------------------- 4 cards */
 
+  let segEl = null;
   function renderCards() {
     const d = DATA;
     const root = h('div', { class: 'cards' });
 
-    const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Arrange recipients' });
-    [['program', 'By program'], ['amount', 'By amount'], ['name', 'A–Z']].forEach(([k, lab]) => {
-      seg.appendChild(h('button', { type: 'button', text: lab, 'aria-pressed': String(cardMode === k),
-        /* render() rebuilds the cards and this button with them; hand focus to its
-           successor, or a keyboard reader is dropped on <body> (tools/access.mjs) */
-        onclick: () => { cardMode = k; render();
-          const b = [...viz.querySelectorAll('.seg button')].find((x) => x.textContent === lab);
-          if (b) b.focus({ preventScroll: true }); } }));
-    });
+    /* One button group for the page's life: render() rebuilds the cards around it, so the
+       control a keyboard reader pressed is the control that keeps focus (tools/access.mjs). */
+    if (!segEl) {
+      segEl = h('div', { class: 'seg', role: 'group', 'aria-label': 'Arrange recipients' });
+      [['program', 'By program'], ['amount', 'By amount'], ['name', 'A–Z']].forEach(([k, lab]) => {
+        const b = h('button', { type: 'button', text: lab, 'data-k': k,
+          onclick: () => { cardMode = k; render(); b.focus({ preventScroll: true }); } });
+        segEl.appendChild(b);
+      });
+    }
+    segEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(cardMode === b.dataset.k)));
+    const seg = segEl;
     root.appendChild(h('div', { class: 'sortbar' }, [
       h('span', { class: 'sortbar-label', text: 'Arrange' }), seg
     ]));
@@ -1081,12 +1085,6 @@ function loadData(file) {
 
   function renderHero() {
     drawSmallCharts();
-    const t = DATA.meta.totals;
-    const named = DATA.recipients.reduce((a, r) => a + r.total, 0);
-    PV.figures([
-      ['key', `<span id="hero-count" data-value="${t.awards}">${fmtHero(t.awards)}</span>`,
-        'Awarded by government', 'the three signed awards this page follows', {scope: "hero-awards-match"}],
-    ]);
   }
 
   /* The generated "How we did this" band, in the house position: after the last story
@@ -1456,31 +1454,6 @@ function loadData(file) {
     setTimeout(() => { revealDone = true; root.classList.remove('reveal'); root.classList.add('static'); }, REVEAL_MS);
   }
 
-  /* Animates the hero's KEY figure, which is the awarded money now rather than the total
-     secured. The id moved with it; a node id naming a quantity the card no longer shows is
-     the next reader's wrong turn. */
-  function countUp() {
-    const node = document.getElementById('hero-count');
-    const target = Number(node.dataset.value);
-    if (reduceMotion.matches) { node.textContent = fmtHero(target); return; }
-    let ran = false;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting || ran) return;
-        ran = true; io.disconnect();
-        const t0 = performance.now(), dur = 900;
-        const step = (t) => {
-          const k = Math.min(1, (t - t0) / dur);
-          const e2 = 1 - Math.pow(1 - k, 3);
-          node.textContent = fmtHero(target * e2);
-          if (k < 1) requestAnimationFrame(step); else node.textContent = fmtHero(target);
-        };
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.4 });
-    io.observe(node);
-  }
-
   /* ------------------------------------------------------------- cold open */
   /* The hero strip. Every organization that has been named as receiving this money, one
      row each, ordered by size: the shape of where it lands, before a word of explanation.
@@ -1759,7 +1732,6 @@ function loadData(file) {
     renderTable();
     renderLegend();
     buildCsv();
-    countUp();
     await renderMethods();
 
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) { /* measure anyway */ } }

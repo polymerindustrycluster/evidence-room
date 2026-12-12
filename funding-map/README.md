@@ -408,3 +408,17 @@ chips from `hero-awards-match`, `total-secured` and `named-vs-awarded`, dated to
 13 August 2026 as-of date (meta.asOf), which their source fields now name. The how-we-checked
 box carries the `quote`. The “Words on this page” block declares match. “If you run a plant
 here” carries one sentence, on `unrouted-split` and `company-facing-fourteen`.
+
+## Rebuild to the house standard, 12 December 2026
+
+The headline now leads with the named destinations: "Named recipients hold $79.2M of $85.3M
+signed" (provisional; the editor may prefer a routes headline). The standfirst no longer adds
+the match to the awards: the per-route match stays in the routes chart, apart from the
+awarded money, and the $106.3M sum is off the page (`total-secured` keeps its assert, with no
+noun binding). The $85.3M tile is gone because the standfirst states it; `key_figure` in
+claims.json carries it to the hub. Every chart is column-width (`.chart.narrow`), so the
+funding diagram draws its card layout at every width (the 900px card breakpoint does this with
+no new code). The breakdown chart (`#recon`) moved up into "Follow one dollar", whose lede it
+answers; "Every award, in full" is now a band holding the table. The "Arrange" buttons are
+built once and kept across renders, so focus and the access check survive a re-sort. The
+pitch record is `pitch.json`.
