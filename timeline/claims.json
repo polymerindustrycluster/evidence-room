@@ -8,12 +8,12 @@
   {"text": "Read the record’s pace as a ceiling, not a count of activity you can join: 66 delivered events from designation day against at least 4 in the 34 months before, and the 66 include PIC’s own presentations and reviews.", "claims": ["tl-cadence-before-after"]}
  ],
  "hero": "tl-shown-counts",
- "key_figure": {"value": "67", "label": "delivered public events in PIC’s record, 1 January 2023 to the 13 August 2026 cut-off", "claim": "tl-shown-counts"},
+ "key_figure": {"value": "67", "label": "delivered public events, January 2023 to the 13 August 2026 cut-off", "claim": "tl-shown-counts"},
  "data": {
   "h": "heritage.json",
   "t": "timeline.json"
  },
- "quote": {"text": "The PIC timeline register lists 67 delivered public events for the Northeast Ohio polymer cluster from 1 January 2023 to its 13 August 2026 cut-off, PIC’s own presentations and reviews among them, and 18 dates then still scheduled.", "claims": ["tl-shown-counts"]},
+ "quote": {"text": "The PIC timeline register lists 67 delivered public events for the Northeast Ohio polymer cluster from January 2023 to its 13 August 2026 cut-off, PIC’s own presentations and reviews among them, and 18 dates then still scheduled.", "claims": ["tl-shown-counts"]},
  "claims": [
   {
    "id": "tl-heritage-count",
@@ -149,7 +149,7 @@
   {
    "id": "tl-shown-counts",
    "text": "Since January 2023 the calendar shows 67 delivered events and 18 scheduled, 85 in all (calendar-band H2, closer sub, archive-band lede); the 85 is the sum, never typed independently. 66 of the 67 fall on or after the 23 October 2023 designation, and the difference is the single row dated 9 January 2023 (calendar-band lede, methodology). [2026-10-05: the assertion also holds timeline.json's meta.counts row-count note to its rows; it said 86 delivered while the rows held 85.] [2026-08-28: page migrated onto the house anatomy (mast / hero / bands / generated methodology box / closer); the sentence moved with its section and the assertion is unchanged.] [2026-08-29: a reader hit 68 in the pace band, 69 in the calendar band and 69 again in the closer, and could only reconcile them by adding up the bar chart. Both counts were typed into the markup. They are the same rows measured from two different start dates, the two start dates are now named on the page, and the row that separates them is named too. The assertion holds the relationship, not just the two numbers.] [2026-10-04: the 25 May 2026 Wall Street Journal feature on Akron (E183) was a shown, delivered HERO row although it is press coverage, which this page holds out of both charts. It is reclassified to MEDIA and held out, so the counts it sat in are one lower and the held-out press rows are thirteen, not twelve.] [2026-12-12: the headline, standfirst, opening chart title and closer now lead on the 67 and the 18; the assertion is unchanged.]",
-   "scope": {"industry": "polymer cluster", "place": "Northeast Ohio", "period": "1 January 2023 to 13 August 2026", "source": "PIC timeline register", "unchipped": "the standfirst states the figure, so no tile shows; the standfirst and the opening chart’s source line carry its scope"},
+   "scope": {"industry": "polymer cluster", "place": "Northeast Ohio", "period": "January 2023 to 13 August 2026", "source": "PIC timeline register", "unchipped": "the standfirst states the figure, so no tile shows; the standfirst and the opening chart’s source line carry its scope"},
    "breaks_if": "The record lists as delivered events that never took place, or counts as delivered dates that fell after its 13 August 2026 cut-off.",
    "guards": "PIC’s public record lists 67 delivered events",
    "source": "timeline.json events, in-window shown universe as app.js builds it; PIC timeline register; polymer cluster",

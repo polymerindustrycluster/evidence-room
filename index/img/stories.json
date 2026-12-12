@@ -207,11 +207,11 @@
     }
   },
   "timeline": {
-    "inputs": "2ad383d30b9b1fc5813cd2550d7b03866f647609145c5bdc26a2290c28e742f1",
+    "inputs": "1a0eedac582912b461172266396b935d7a033d4c87a6aebbbf17416dcdb03db5",
     "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
       "value": "67",
-      "label": "delivered public events in PIC’s record, 1 January 2023 to the 13 August 2026 cut-off",
+      "label": "delivered public events, January 2023 to the 13 August 2026 cut-off",
       "claim": "tl-shown-counts"
     }
   }
