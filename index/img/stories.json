@@ -117,12 +117,12 @@
     }
   },
   "atlas": {
-    "inputs": "ab3da5c7c21dc805a7ba97c016d35af392f541562ccb5112575568c346f5e232",
-    "alt": "Every institution record drawn as one tick, placed by the size of its lifetime polymer record. Most are small and recorded no polymer-coded award in 2023; three records, at Lowell, Big Rapids and Akron, are far larger than everything else.",
+    "inputs": "6835356c85150ce1605a34e6241f534aec95b6cc5ae0a39e622c9b0f77ba7ce2",
+    "alt": "The twelve institution records with the most polymer-coded completions from 1991 to 2023. UMass Lowell, Ferris State and the University of Akron lead; the fourth, Penn State Behrend, has under half of Lowell’s total.",
     "figure": {
-      "value": "147",
-      "label": "institution records, ever",
-      "claim": "atlas-counts"
+      "value": "7,401 of the 20,052",
+      "label": "polymer-coded credentials, three schools",
+      "claim": "atlas-top-three"
     }
   },
   "defense-awards": {

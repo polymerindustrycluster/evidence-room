@@ -511,6 +511,30 @@ def revisions_regions(data: dict) -> dict[str, str]:
                          f"<caption>{cap}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>"}
 
 
+def atlas_regions(data: dict) -> dict[str, str]:
+    """Atlas's three chart tables, so each fold holds its rows without scripting."""
+    def table(caption, head, rows):
+        body = "\n".join("<tr>" + " ".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                          for i, c in enumerate(r)) + "</tr>" for r in rows)
+        cols = "".join(f'<th scope="col">{h}</th>' for h in head)
+        return (f'<noscript><details class="pv-table"><summary>Table view: {caption}</summary><div class="pv-tablewrap"><table>'
+                f"<caption>{caption}</caption><thead><tr>{cols}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>")
+    rows = data["dots"] + data["off_projection"]
+    top = sorted(rows, key=lambda d: -d["total_awards"])[:12]
+    years = lambda d: str(d["first_year"]) if d["first_year"] == d["last_year"] else f'{d["first_year"]}–{d["last_year"]}'
+    active = sum(1 for d in rows if d["active_programs"] > 0)
+    return {
+        "top-table": table("The twelve largest institution records",
+                           ["Institution", "State", "Lifetime completions", "Years", "Polymer-coded award 2023"],
+                           [[html.escape(d["name"]), d["state"], f'{d["total_awards"]:,}', years(d),
+                             "yes" if d["active_programs"] > 0 else "no"] for d in top]),
+        "status-table": table("Institution records by 2023 reporting status", ["Status in 2023", "Institution records"],
+                              [["Reported a polymer-coded award", active], ["No polymer-coded award", len(rows) - active]]),
+        "states-table": table("Institution records by state, 1991–2023", ["State", "Records ever", "Reported in 2023"],
+                              [[s["state"], s["ever"], s["active"]] for s in data["states_list"]]),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -523,6 +547,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     out["revisions"] = revisions_regions(_load("revisions", "data", "revisions.json"))
+    out["atlas"] = atlas_regions(_load("atlas", "data", "viz-data.json"))
     out["collaboration"] = collaboration_regions(_load("collaboration", "data", "collaboration.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
