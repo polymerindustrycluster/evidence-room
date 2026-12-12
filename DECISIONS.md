@@ -642,3 +642,16 @@ folded words on the other QCEW stories with total-word ceilings, and on the sour
 | value-per-worker | 2,953 | 2,997 |
 | wages | 4,687 | 4,731 |
 | sources | 25,882 | 25,926 |
+
+## 2026-12-11 — One standard for every story with a pitch record
+
+The owner set one check that every story with a completed pitch must pass. A story leaves `_data/pitch-pending.json` only by passing it. `tools/standard.mjs` runs the check, and `tools/pitch.mjs` runs it on every story on the pitch roster that is off the list. The roster is the 24 carded stories plus Scorecard and Accountability. A page fails when:
+
+- it has no closer whose lead differs from the h1, or no "If you run a plant here" box directly after the closer;
+- it has other than one visible standfirst, or the standfirst runs over 35 words. One count, `tools/_words.mjs`, serves this check and `tools/budget.mjs`: the joined text split on spaces. Pending pages keep their own budget rows;
+- the first chart (`tools/coldopen.mjs`'s test) is not in the opening, or the first screen at 390 by 844 shows less than 200 px of its content box, or less than all of it when the chart is shorter, or no painted data mark in that part. The owner ruled on 12 December: the whole chart, or 200 px if it is taller (spec 2b). A chart is not stretched to pass;
+- its key figure is a tile although the standfirst states that quantity.
+
+This ruling replaces the compulsory visible key figure tile of 9 December. Every listed story still has one verified key figure. When the standfirst states it, the tile goes, and the value, label and claim live in `claims.json` as `key_figure`. `tools/shots.mjs` reads it from there for the hub card and the Key figures row, and `tools/disclosure.mjs` and `tools/onestyle.mjs` accept it. `tools/_keyfigure.mjs` decides whether a standfirst states a figure. It compares the same quantity with its sign, currency, unit and any ratio, and accepts spellings the data declares in `also_printed_as`. The editor settles cases it cannot read, such as a shown tile repeated in words. A gate cannot judge whether the standfirst keeps the claim's limits, whether the closer answers the question, or whether the plant point is useful; the review does. Freight was the only page with a pitch record on 11 December. The 25 rewrites must meet the standard when they come off the pending list, one at a time.
+
+One budget ceiling rises with this change (owner, 12 December). Freight's total words rise from 1,512 to 1,642: the partner tables are now in the page itself, and the page now says how trips inside the zone count and how the margins were tested. Defense awards and Cost Scissors stay at their ceilings. Defense awards' charts sit closer together to make room for its corrections footer, and Cost Scissors' key keeps May on Ohio power's last reading in fewer words.

@@ -23,6 +23,9 @@ it present and leaves it alone. verify_consistency.py [static] fails a page whos
 missing, empty or differs from what this file would write now, so editing _data/glossary.json,
 _data/jobcounts.json or a page's glossary declaration without re-running this fails the build.
 
+    <!-- pv:static partner-tables -->  ...  <!-- /pv:static --> freight/index.html: the
+                                                           partner tables in the chart's fold
+
     <!-- pv:static nojs -->  ...  <!-- /pv:static -->       every page with a claims.json:
                                                            directly after <main>
     <!-- pv:static nojs-byline -->  ...  <!-- /pv:static --> the same pages: directly after
@@ -47,6 +50,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import subprocess
@@ -154,6 +158,10 @@ def nojs_html(page: str) -> str:
                 f"{status}</div></noscript>")
     if page in ("index", "key-figures"):
         return "<!-- All figures and links are available without JavaScript. -->"
+    if page == "freight":   # its partner tables are static HTML (freight_regions), so only the charts and method box need scripting
+        return ('<noscript><div class="wrap pv-nojs">'
+                "<p>This page\u2019s charts and how-we-checked box need JavaScript; the figures below are the text version, and its partner tables work without it.</p>"
+                f"{status}</div></noscript>")
     if page in ("value-per-worker", "forty-billion"):
         charts = "charts" if page == "value-per-worker" else "chart"
         return ('<noscript><div class="wrap pv-nojs">'
@@ -216,7 +224,17 @@ def thumb_inputs(slug: str) -> str:
     inputs += list((root / "_shared").rglob("*.css"))
     inputs += list((root / "_shared/fonts").glob("*.woff2"))
     pairs = [(str(p.relative_to(root)), hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(inputs)]
+    # a key figure kept in the data (tools/_keyfigure.mjs) is a capture input too, so a changed one goes stale
+    key = data_key(slug)
+    if key is not None:
+        pairs.append((f"{slug}/claims.json#key_figure", hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()))
     return hashlib.sha256(json.dumps(pairs).encode()).hexdigest()
+
+
+def data_key(slug: str):
+    """claims.json key_figure: the key figure of a page whose standfirst states it, kept out of a tile."""
+    path = Path(WEB, slug, "claims.json")
+    return json.loads(path.read_text(encoding="utf-8")).get("key_figure") if path.exists() else None
 
 
 SCOPE_FIELDS = ("industry", "place", "period", "source")
@@ -232,7 +250,6 @@ KEY_CLAIMS = {
     "revisions": ("rev-share", "a5abb0a5380db382"),
     "sources": ("src-register-size", "6e1fbb8a6894cd49"),
     "timeline": ("tl-cadence-before-after", "d7c5e3f1f596d334"),
-    "freight": ("freight-value", "79f59d5ce9e3f4b9"),
 }
 STATIC_KEY = re.compile(r'<div class="figv key">\s*<div class="n">(.*?)</div>\s*<div class="k">(.*?)</div>', re.S)
 
@@ -377,7 +394,7 @@ def check_thumbnails(groups: dict, captures: dict) -> list[tuple[str, str]]:
     for slug in (slug for stories in groups.values() for slug in stories):
         if captures[slug]["inputs"] != thumb_inputs(slug):
             problems.append((slug, f"chart or key figure inputs changed; run node tools/shots.mjs --thumbs {slug}"))
-        if not STATIC_KEY.search(Path(WEB, slug, "index.html").read_text(encoding="utf-8")):
+        if data_key(slug) is None and not STATIC_KEY.search(Path(WEB, slug, "index.html").read_text(encoding="utf-8")):
             app = Path(WEB, slug, "app.js").read_text(encoding="utf-8")
             if not re.search(r"""\[\s*['"]key['"]\s*,""", app):
                 problems.append((slug, "no marked key figure in the story"))
@@ -412,6 +429,21 @@ def defense_regions(data: dict) -> dict[str, str]:
     return regions
 
 
+def freight_regions(data: dict) -> dict[str, str]:
+    """Freight's partner tables, so the fold under the partner chart holds its rows without scripting."""
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    tables = []
+    for side, label in (("arrives", "Largest domestic sources of shipments to the zone"),
+                        ("leaves", "Largest domestic destinations of shipments from the zone")):
+        rows = "".join(f'<tr><th scope="row">{html.escape(r["name"])}</th><td>{whole(r["value_millions"])}</td>'
+                       f'<td>{whole(r["weight_thousand_short_tons"])}</td></tr>'
+                       for r in data["framework"]["top_domestic_partners"][side])
+        tables.append(f'<table class="freight-table"><caption>{label}</caption><thead><tr><th scope="col">Freight zone</th>'
+                      f'<th scope="col">$&nbsp;million</th><th scope="col">Thousand short tons</th></tr></thead>'
+                      f'<tbody>{rows}</tbody></table>')
+    return {"partner-tables": "\n".join(tables)}
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -422,6 +454,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
                      "cards": cards, "lead": lead, "seconds": seconds},
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
+    out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for a in sorted(os.listdir(WEB)):

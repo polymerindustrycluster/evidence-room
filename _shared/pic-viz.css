@@ -628,6 +628,9 @@ main > noscript > .pv-nojs{padding-block:14px}
 /* "MORE" (DESIGN.md, the fold rule): the rest of a chart's notes, closed until opened. The
    copy lane decides which sentence stays shown. Inline after the shown sentence; once open,
    its text takes the page's rail and measure like any other note. */
+/* A fold whose contents a script builds opens empty when scripting is off (Astra review of
+   Freight, 11 December 2026): hide any fold with nothing but empty elements after its summary. */
+details:not(:has(> :not(summary):is(:not(:empty), img, canvas, video, iframe, input, object, embed))){display:none}
 details.pv-more,.closer .wrap > details.pv-more{max-width:var(--measure);margin-left:auto;margin-right:auto}
 details:not(.pv-method-fold) > summary{display:list-item;list-style-position:inside;cursor:pointer;
   font-size:var(--fs-4);font-weight:700;color:var(--teal);text-decoration:none}

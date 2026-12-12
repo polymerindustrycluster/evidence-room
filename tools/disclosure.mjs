@@ -18,6 +18,7 @@
 import {readFileSync, existsSync} from "fs";
 import {spawnSync} from "child_process";
 import {standalone, isMain} from "./_page-runner.mjs";
+import {dataKey} from "./_keyfigure.mjs";
 
 export function createGate(list, {log = console.log} = {}) {
 
@@ -269,7 +270,7 @@ return {async check(n, p) {
   }
   if (r.method && !r.method.includes("Claude (Anthropic)"))
     probs.push("methodology box drops the disclosure");
-  if (/carry a written condition/.test(r.method) && !r.method.includes(SCOPE))
+  if (/carry a written condition|registered assertions/.test(r.method) && !r.method.includes(SCOPE))
     probs.push("methodology box prints its check count without saying what the checks cannot do");
   const over = r.text.match(OVERCLAIM);
   if (over) probs.push(`claims a check would prove a sentence wrong: "${over[0]}"`);
@@ -394,8 +395,13 @@ return {async check(n, p) {
     }
   }
   const capture = CAPTURES[n];
-  if (capture && JSON.stringify(r.w4.figures) !== JSON.stringify([capture.figure]))
-    probs.push(`key figure differs from the captured figure: ${JSON.stringify(r.w4.figures)}`);
+  /* the key figure is one tile or, when the standfirst states it, claims.json key_figure (tools/_keyfigure.mjs) */
+  let data = null;
+  try { data = dataKey(n); } catch (e) { probs.push(e.message); }
+  if (data && r.w4.figures.length) probs.push(`key figure is in claims.json key_figure and also shown as a tile: ${JSON.stringify(r.w4.figures)}`);
+  const shownKey = data ? {value: data.value, label: data.label, claim: data.claim} : r.w4.figures.length === 1 ? r.w4.figures[0] : null;
+  if (capture && JSON.stringify(shownKey) !== JSON.stringify(capture.figure))
+    probs.push(`key figure differs from the captured figure: ${JSON.stringify(data ? shownKey : r.w4.figures)}`);
   if (capture && r.w4.firstChart !== capture.alt)
     probs.push("first chart description differs from the hub picture's alt text");
   /* status: see the note above BANNER */

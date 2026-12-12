@@ -3,11 +3,16 @@
   "data": "freight.json",
   "kicker": true,
   "quote": {
-    "text": "The 2022 Commodity Flow Survey (CFS) puts plastics and rubber shipped from the Cleveland–Akron–Canton freight zone at about $16.4 billion and shipments to it at about $10.6 billion, on about 3 million short tons each.",
+    "text": "The 2022 Commodity Flow Survey (CFS) puts plastics and rubber shipped from the Cleveland–Akron–Canton freight zone at about $16.4 billion and shipments to it at about $10.6 billion, both counting trips within the zone, on about 3 million short tons each.",
     "claims": [
       "freight-value",
       "freight-weight"
     ]
+  },
+  "key_figure": {
+    "value": "$5.8 billion",
+    "label": "more plastics and rubber, by value, shipped out of the zone than into it in 2022",
+    "claim": "freight-value"
   },
   "claims": [
     {
@@ -24,7 +29,7 @@
       "falsified_if": "A revision changes either rounded total or the rounded $5.8 billion gap, the ranges overlap, or the gap falls inside its margin.",
       "assert": "D['meta']['year']==2022 and D['meta']['commodity']['sctg']=='24' and D['meta']['zone']['faf']=='392' and [tofixed(D['survey'][side]['value_millions']/1000,1) for side in ['from_zone','to_zone']]==['16.4','10.6'] and D['survey']['from_zone']['value_range_90_millions'][0]>D['survey']['to_zone']['value_range_90_millions'][1] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions'] and tofixed(D['survey']['difference']['value_millions']/1000,1)=='5.8' and D['survey']['difference']['value_millions']==D['survey']['from_zone']['value_millions']-D['survey']['to_zone']['value_millions'] and D['survey']['difference']['value_millions']>D['survey']['difference']['value_margin_90_upper_bound_millions']",
       "guards": "Cleveland–Akron–Canton ships out more plastics and rubber dollars",
-      "breaks_if": "The survey’s revised ranges overlap, or either model count reverses the gap. A range built from few shipments can be too narrow, and shippers may be counted unevenly at each end."
+      "breaks_if": "A revised survey puts the dollar gap inside its 90% margin. The national model is a separate check: if it reversed the gap, the two sources would disagree; that alone would not overturn the survey."
     },
     {
       "id": "freight-houston",
@@ -34,7 +39,7 @@
         "place": "Cleveland–Akron–Canton freight zone",
         "period": "2022",
         "source": "Freight Analysis Framework",
-        "unchipped": "The figure carries its source and zone in the story; the key figure carries the headline scope."
+        "unchipped": "The figure carries its source and zone in the story; the standfirst carries the headline scope."
       },
       "text": "Houston sent the zone about five times the tons that the zone sent to its top domestic destination by value, the rest of Indiana, for about the same dollars.",
       "falsified_if": "The tonnage ratio rounds to other than five, the dollars differ by more than 2%, or another place tops either list.",
@@ -48,7 +53,7 @@
         "place": "Cleveland–Akron–Canton freight zone",
         "period": "2022",
         "source": "Freight Analysis Framework",
-        "unchipped": "The figure carries its source and zone in the story; the key figure carries the headline scope."
+        "unchipped": "The figure carries its source and zone in the story; the standfirst carries the headline scope."
       },
       "text": "At the zone’s edge, the model has $5.2 billion more leaving than arriving; by where each shipment first started and finally stopped, $4.2 billion. By weight, both counts have more arriving than leaving.",
       "falsified_if": "A model revision changes a rounded gap, or either model weight gap turns positive.",
@@ -62,7 +67,7 @@
         "place": "Cleveland–Akron–Canton freight zone",
         "period": "2022",
         "source": "Commodity Flow Survey",
-        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+        "unchipped": "The figure carries its source and zone in the story; the standfirst carries the headline scope."
       },
       "text": "Each 90% range is the estimate plus and minus 1.833 standard errors, Census’s multiplier for this survey.",
       "falsified_if": "Either range fails to reproduce from its published error.",
@@ -76,9 +81,9 @@
         "place": "Cleveland–Akron–Canton freight zone",
         "period": "2022",
         "source": "Commodity Flow Survey and Freight Analysis Framework",
-        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+        "unchipped": "The figure carries its source and zone in the story; the standfirst carries the headline scope."
       },
-      "text": "Both measures put weight at about 3 million short tons each. The survey's 90% weight ranges overlap, so it cannot tell which way is heavier: 3.21 million short tons from the zone and 3.10 million to it. On the survey's averages a ton shipped from the zone was worth $5,110 against $3,422 for a ton shipped to it, about 49% more; the survey publishes no margin for that comparison.",
+      "text": "Both measures put weight at about 3 million short tons each. The survey’s error is too large to tell which way more weight moved: the gap between 3.21 million short tons from the zone and 3.10 million to it is smaller than the smallest possible 90% margin for the difference. Including trips within the zone, a ton shipped from the zone averaged $5,110 against $3,422 for a ton shipped to it, about 49% more; the survey publishes no margin for that comparison.",
       "falsified_if": "A weight rounds differently, the survey resolves the direction, or the signs agree. Or the weight ranges separate, a rounded weight changes, or a dollars-per-ton figure stops matching its value and weight.",
       "assert": "all(round(x['weight_thousand_short_tons']/1000)==3 for x in [D['survey']['from_zone'],D['survey']['to_zone'],D['framework']['leaves'],D['framework']['arrives']]) and abs(D['survey']['difference']['weight_thousand_short_tons'])<D['survey']['difference']['weight_margin_90_lower_bound_thousand_short_tons'] and D['survey']['difference']['weight_thousand_short_tons']*D['framework']['difference']['weight_thousand_short_tons']<0 and (lambda o,i,r: r(o)[0]<r(i)[1] and r(i)[0]<r(o)[1])(D['survey']['from_zone'],D['survey']['to_zone'],lambda x:(x['weight_thousand_short_tons']*(1-1.833*x['weight_cv_pct']/100),x['weight_thousand_short_tons']*(1+1.833*x['weight_cv_pct']/100))) and [tofixed(D['survey'][k]['weight_thousand_short_tons']/1000,2) for k in ['from_zone','to_zone']]==['3.21','3.10'] and all(abs(D['survey'][k]['value_millions']*1000/D['survey'][k]['weight_thousand_short_tons']-D['survey'][k]['dollars_per_short_ton'])<1 for k in ['from_zone','to_zone']) and [D['survey'][k]['dollars_per_short_ton'] for k in ['from_zone','to_zone']]==[5110,3422] and D['survey']['difference']['dollars_per_short_ton_premium_pct']==49 and round(100*(D['survey']['from_zone']['dollars_per_short_ton']/D['survey']['to_zone']['dollars_per_short_ton']-1))==49"
     },
@@ -90,7 +95,7 @@
         "place": "Cleveland–Akron–Canton freight zone",
         "period": "2022",
         "source": "Census zone correspondence and County Business Patterns",
-        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+        "unchipped": "The figure carries its source and zone in the story; the standfirst carries the headline scope."
       },
       "text": "The zone includes 13 of the cluster’s 18 counties.",
       "falsified_if": "A county changes zone or the employment bounds change.",
@@ -104,11 +109,20 @@
         "place": "Cleveland–Akron–Canton freight zone",
         "period": "2022",
         "source": "Freight Analysis Framework",
-        "unchipped": "The figure carries its source and zone in the story; the opening tile carries the headline scope."
+        "unchipped": "The figure carries its source and zone in the story; the standfirst carries the headline scope."
       },
       "text": "Among the six largest sources and destinations by value, Houston ships the most weight, at lower value per ton than each destination.",
       "falsified_if": "A domestic partner shown exceeds Houston's weight or a destination has a lower average value per ton.",
       "assert": "((lambda a,b: len(a)==len(b)==6 and a[0]['name'].startswith('Houston') and all(a[0]['weight_thousand_short_tons']>r['weight_thousand_short_tons'] for r in a[1:]+b) and all(a[0]['value_millions']/a[0]['weight_thousand_short_tons'] < r['value_millions']/r['weight_thousand_short_tons'] for r in b))(D['framework']['top_domestic_partners']['arrives'], D['framework']['top_domestic_partners']['leaves']))"
+    }
+  ],
+  "plant": [
+    {
+      "text": "Size outbound loads from your plant’s own tonnage: the zone’s dollar lead does not show which way more weight moved.",
+      "claims": [
+        "freight-weight",
+        "freight-value"
+      ]
     }
   ]
 }

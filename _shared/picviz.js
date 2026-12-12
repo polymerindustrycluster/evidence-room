@@ -69,6 +69,11 @@ const PV = (() => {
     let x = ev.clientX + 14, y = ev.clientY - r.height - 12;
     if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
     if (y < 8) y = ev.clientY + 18;
+    /* Flipping left alone pushed a wide tip off a phone's left edge and cut its digits
+       (68.5% read 8.5%): keep the whole box on screen. */
+    const vw = document.documentElement.clientWidth || innerWidth;
+    x = Math.max(8, Math.min(x, vw - r.width - 8));
+    y = Math.max(8, Math.min(y, innerHeight - r.height - 8));
     t.style.left = x + "px"; t.style.top = y + "px";
   }
   const hideTip = () => tip && tip.classList.remove("on");
@@ -801,6 +806,56 @@ const PV = (() => {
       (moved.length ? `Headline wording last changed ${longDate(moved.at(-1))} ` +
         `(<a href="${hist}">repository history</a>).` : "Headline unchanged.");
   }
+  /* A FOOTER WITH NO CORRECTION OF ITS OWN STILL SHOWS THE LOG'S (Astra review of Freight,
+     11 December 2026): a page counted three corrections in its byline box and showed none in
+     its footer. When #footcorr holds no correction paragraph, the page's log entries go there,
+     newest first, each with its date and first sentence, saying when the note is shared with
+     other pages; foldEarlierCorrections() then folds all but the newest. */
+  /* The note's first sentence is quoted from CORRECTIONS.md as written (data-verbatim):
+     an old entry predates rules the style gate holds page prose to. */
+  /* The newest date a footer's own notes carry, as YYYY-MM-DD, or "" when none can be read.
+     Only each note's heading counts: "Correction, 5 October 2026", "September 28, 2026", a
+     <time> in its bold lead, or an entry's .when. A date later in a note's text, such as a
+     commitment due 30 September 2029 on Accountability, is not when the note was written
+     (Astra refute of PR #101, round 2). */
+  function newestFooterDate(sec) {
+    const M = "January|February|March|April|May|June|July|August|September|October|November|December";
+    const iso = (y, m, d) => `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const fold = sec.querySelector(":scope > details.pv-earlier");
+    const notes = [...sec.children, ...(fold ? fold.children : [])].filter(e => e.matches("p, .entry"));
+    const dates = [];
+    for (const n of notes) {
+      const t = n.querySelector(":scope > b:first-child time[datetime], :scope > time[datetime]");
+      if (t) { dates.push(t.getAttribute("datetime").slice(0, 10)); continue; }
+      const head = (n.querySelector(".when") || n).textContent.replace(/\s+/g, " ").trim().slice(0, 48);
+      const m = head.match(new RegExp(`\\b(\\d{1,2}) (${M}) (\\d{4})`)) || head.match(new RegExp(`\\b(${M}) (\\d{1,2}), (\\d{4})`));
+      if (m) dates.push(/^\d/.test(m[1]) ? iso(m[3], m[2], m[1]) : iso(m[3], m[1], m[2]));
+    }
+    return dates.sort().pop() || "";
+  }
+  /* The footer's corrections from the log: every note on a footer with none, and on a footer
+     with its own notes, each log note dated after the newest of them and not already quoted
+     there (Astra refute of PR #101: 28 of 31 new notes never reached a footer). Newest first,
+     after the heading; the newest stays in view and the rest fold under "Earlier corrections". */
+  function footerFromLog(list, page) {
+    const sec = document.getElementById("footcorr");
+    if (!sec || !list.length) return null;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const own = sec.querySelector("p, .entry") ? newestFooterDate(sec) : "";
+    const said = sec.textContent.replace(/\s+/g, " ");
+    const add = list.filter(e => e.date > own && !(e.first && said.includes(e.first.replace(/\s+/g, " ").slice(0, 80))))
+      .sort((a, b) => b.date.localeCompare(a.date));
+    if (!add.length) return null;
+    let h = sec.querySelector(":scope > h2");
+    if (!h) { sec.insertAdjacentHTML("afterbegin", "<h2>Corrections</h2>"); h = sec.querySelector(":scope > h2"); }
+    h.insertAdjacentHTML("afterend", add.map(e => {
+      const shared = e.pages > 1 ? " This note is shared with other pages." : "";
+      return `<p><b>Correction, <time datetime="${e.date}">${longDate(e.date)}</time>:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
+        `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`;
+    }).join(""));
+    foldEarlierCorrections();
+    return sec;
+  }
   async function correctionsSummary(page) {
     if (document.querySelector(".pv-corr-sum")) return null;
     const file = "corrections_by_page.json";
@@ -811,6 +866,7 @@ const PV = (() => {
     catch (e) { console.error(`PV.correctionsSummary: ${e.message}`); return null; }
     const list = ((all && all.pages) || {})[page] || [];
     const n = list.filter(e => !e.before_publication).length;
+    footerFromLog(list.filter(e => !e.before_publication), page);
     const box = document.querySelector(".pv-made");
     if (!n || !box) return null;
     /* Inside the how-we-checked box, before the cite line (John, 2026-10-06): in the byline
@@ -1192,9 +1248,8 @@ const PV = (() => {
         <div>
           <h3>How we checked it</h3>
           <p>${list.length
-            ? `<b>${list.length}</b> sentences on this page carry a written condition tying
-               each one to its data. The checks run ${auto.length} registered assertions against
-               the shipped files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
+            ? `The checks run <b>${auto.length}</b> registered assertions against the shipped
+               files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
             : (o.noClaimsNote || "This page makes no numeric claim of its own: every " +
                "figure on it is carried by the page it links to, and is checked there.")}
             What the checks have missed is dated in <a href="../corrections/">the

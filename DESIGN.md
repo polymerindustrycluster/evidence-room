@@ -50,10 +50,14 @@ structure below. The gates hold a page by its kind, named by slug in `tools/_mod
 1. Masthead: white, with the colour PIC mark and name, linking home. A status flag if the page is
    not Published.
 2. Opening, on white: the question (one line), a headline of at most eight words, a standfirst of
-   at most 50 words that carries the precise claim and its limits, and a one-line credit: byline,
+   at most 35 words that carries the precise claim and its limits (a page still on
+   `_data/pitch-pending.json` keeps its budget row), and a one-line credit: byline,
    the AI credit, "Revised <date>" and "How we checked" (which holds "Cite as").
 3. The opening chart: the story's best chart. No dark panel and no number tiles above it.
-4. The one key figure, marked `.figv.key` with its scope chip, below the opening chart.
+4. The one key figure, marked `.figv.key` with its scope chip, below the opening chart, unless the
+   standfirst already states that quantity. Then the tile goes and the figure lives in the page's
+   `claims.json` as `key_figure: {value, label, claim}`, so the hub card and Key figures row still
+   read it. `tools/_keyfigure.mjs` holds the rule.
 5. Three or four sections (`section.beat`), each with a heading that states a finding, a lede, one
    chart that answers a new question, and the body.
 6. Under a chart: its title, one line on how to read it, the source line, and any sentence that
@@ -61,6 +65,12 @@ structure below. The gates hold a page by its kind, named by slug in `tools/_mod
 7. What would prove the headline wrong, shown.
 8. The closer, and "If you run a plant here". The footer: the newest correction shown, earlier
    ones under "Earlier corrections".
+
+**The standard** (owner, 11 December 2026). A story with a pitch record passes `tools/standard.mjs`
+before it leaves `_data/pitch-pending.json`: a closer whose lead is not the h1, then "If you run a
+plant here" directly after it; one standfirst of at most 35 words; the first chart's drawn marks on
+the first 390 by 844 screen, at least 200 px of it or all of it if shorter; and the key figure rule
+in item 4. `DECISIONS.md`, 11 December 2026.
 
 **The column.** Text is centred in a 678 px column above the phone breakpoint. Charts and wide
 tables break out evenly on both sides, up to 980 px; a narrow chart keeps the column. On a phone
