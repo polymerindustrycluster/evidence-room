@@ -474,6 +474,43 @@ def freight_regions(data: dict) -> dict[str, str]:
     return {"partner-tables": "\n".join(tables)}
 
 
+def realwage_regions(data: dict) -> dict[str, str]:
+    """Realwage's chart tables, so each chart's table opens without scripting."""
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    usd = lambda v: "$" + whole(v)
+    name = lambda r: r["name"].replace("'", "’").split(" (")[0]
+
+    def table(chart, caption, head, rows):
+        body = "".join("<tr>" + "".join((f'<th scope="row">{html.escape(c)}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{chart}"><summary>Table view: {caption}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div></details>")
+
+    big, metros = data["big"], data["metros"]
+    ak = next(r for r in metros if r["area"] == "10420")
+    flips = [r for r in big if r["nominal"] > ak["nominal"] and r["real"] < ak["real"]]
+    def at_floor(floor):
+        s = [r for r in metros if r["emp"] >= floor]
+        return (len(s), 1 + sum(r["nominal"] > ak["nominal"] for r in s), 1 + sum(r["real"] > ak["real"] for r in s))
+    fields = [("All matched metros", (len(metros), ak["rank_nominal"], ak["rank_real"]))] + [
+        (f"Metros with {f:,}+ jobs", at_floor(f)) for f in (1000, 2000, 5000)]
+    return {
+        "open-table": table("open", "the 29 metros, ranked by what the wage buys",
+            ["Metro", "Average weekly wage", "Price index", "What it buys", "Rank on wage", "Rank on what it buys"],
+            [[name(r), usd(r["nominal"]), f'{r["rpp"]:.1f}', usd(r["real"]), r["big_rank_nominal"], r["big_rank_real"]]
+             for r in sorted(big, key=lambda r: r["big_rank_real"])]),
+        "prices-table": table("strip", "price index of every matched metro, lowest first",
+            ["Metro", "Price index"], [[name(r), f'{r["rpp"]:.1f}'] for r in sorted(metros, key=lambda r: r["rpp"])]),
+        "flips-table": table("flips", "Akron and the five metros that pay more but buy less",
+            ["Metro", "Average weekly wage", "What it buys"],
+            [[name(r), usd(r["nominal"]), usd(r["real"])] for r in [ak] + sorted(flips, key=lambda r: -r["real"])]),
+        "floors-table": table("floors", "Akron’s rank in four fields of metros",
+            ["Field", "Metros", "Akron on wage", "Akron on what it buys"],
+            [[label, n, nom, real] for label, (n, nom, real) in fields]),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -485,6 +522,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
+    out["realwage"] = realwage_regions(_load("realwage", "data", "realwage.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():

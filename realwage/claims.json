@@ -3,6 +3,7 @@
   "data": "realwage.json",
   "kicker": true,
   "quote": {"text": "In 2024, Akron ranked 13th among 29 metros with 2,000+ jobs in NAICS 326 on the average weekly wage and 8th once local prices are counted, where the average plastics-and-rubber paycheck of $1,291 a week buys like $1,383 (QCEW/RPP).", "claims": ["rw-flip", "rw-wage"]},
+  "key_figure": {"value": "#8", "label": "of 29 metros with 2,000+ plastics and rubber jobs, on what the 2024 average weekly wage buys", "claim": "rw-flip", "also_printed_as": ["8th"]},
   "glossary": {"terms": ["QCEW", "NAICS 326", "withheld", "price level", "nominal"]},
   "plant": [{"text": "When you recruit from pricier metros, compare offers on what they buy: Akron’s average plastics-and-rubber paycheck is $1,291 a week, and it buys like $1,383 at national-average prices.", "claims": ["rw-wage"]}, {"text": "Expect some metros to out-pay Akron even after local prices: Los Angeles averages $1,908 a week, which still buys like $1,680 against Akron’s $1,383.", "claims": ["rw-la"]}],
   "claims": [
@@ -14,13 +15,12 @@
       "assert": "(lambda a, big: (a['big_rank_nominal'], a['big_rank_real'], a['big_climb'], a['rank_nominal'], a['rank_real']) == (13,8,5,60,48) and 0 < big[a['big_rank_real']-2]['real'] - a['real'] < 6 and 0 < a['real'] - big[a['big_rank_real']]['real'] < 6)(one(r for r in D['big'] if r['area']=='10420'), sorted(D['big'], key=lambda r: -r['real'])) and len(D['big'])==29 and len(D['metros'])==155 and D['meta']['big_floor']==2000",
       "falsified_if": "The rebuilt source values, geography, sample membership or named quantities differ, OR Akron's adjusted-wage gap to the metro ranked 7th or the one ranked 9th moves to zero, goes negative (the rank itself would have flipped) or reaches $6, at which point 'less than $6 a week' is no longer honest. Rewrite the associated sentence and correction before publication.",
       "breaks_if": "Revised 2024 figures leave Akron’s adjusted rank no better than its nominal rank.",
-      "guards": "Local prices lift Akron’s plastics-and-rubber pay rank",
+      "guards": "Lower prices lift Akron’s plastics-and-rubber pay to 8th",
       "counts": [
-        {"figure": "13th among 29 metros", "noun": "Akron"},
-        {"figure": "at least 2,000 private jobs", "noun": "covers metros with"},
-        {"figure": "less than $6 a week", "noun": "which ranks 8th"},
-        {"figure": "155 matched, disclosed metros", "noun": "Across all"},
-        {"figure": "from 60th to 48th", "noun": "Akron moves"}
+        {"figure": "13th of 29 metros", "noun": "Akron"},
+        {"figure": "at least 2,000 such jobs", "noun": "metros with"},
+        {"figure": "less than $6 a week", "noun": "ranked 8th"},
+        {"figure": "155 matched metros", "noun": ["all", "price"]}
       ]
     },
     {
@@ -38,9 +38,9 @@
       "assert": "(lambda a: a['nominal']==1291 and tofixed(a['real'], 0) == '1383' and tofixed(a['rpp'], 1) == '93.4' and tofixed(100-a['rpp'], 0) == '7')(one(r for r in D['metros'] if r['area']=='10420'))",
       "falsified_if": "The rebuilt source values, geography, sample membership or named quantities differ. Rewrite the associated sentence and correction before publication.",
       "counts": [
-        {"figure": "$1,291 a week", "noun": "average plastics-and-rubber paycheck"},
-        {"figure": "$1,383 at national-average prices", "noun": "it buys like"},
-        {"figure": "with Akron’s 93.4", "noun": "price index"}
+        {"figure": "$1,291 a week", "noun": ["pay", "Akron"]},
+        {"figure": "$1,383", "noun": ["Akron", "buys"]},
+        {"figure": "93.4", "noun": ["Akron", "prices"]}
       ]
     },
     {
@@ -55,10 +55,7 @@
       "text": "155 metro rows match; 227 are explicitly suppressed in the QCEW source; there are no other exclusions.",
       "source": "BLS QCEW 2024 private NAICS326 by-industry file; BEA MARPP 2024, https://apps.bea.gov/regional/zip/MARPP.zip; archive footnotes and source-level checks in test_geography_checks.py",
       "assert": "D['coverage']['qcew_rows']==382 and D['coverage']['matched']==len(D['metros'])==155 and D['coverage']['excluded_by_reason']=={'source_suppressed':227}",
-      "falsified_if": "The rebuilt source values, geography, sample membership or named quantities differ. Rewrite the associated sentence and correction before publication.",
-      "counts": [
-        {"figure": "for all 155", "noun": "matched metro"}
-      ]
+      "falsified_if": "The rebuilt source values, geography, sample membership or named quantities differ. Rewrite the associated sentence and correction before publication."
     },
     {
       "id": "rw-local-inclusion",
@@ -75,9 +72,7 @@
       "assert": "(lambda M,a: len(M)==155 and sum(r['rpp']<a['rpp'] for r in M)==61 and tofixed(sorted(r['rpp'] for r in M)[len(M)//2], 1) == '94.8')(D['metros'],one(r for r in D['metros'] if r['area']=='10420'))",
       "falsified_if": "The rebuilt source values, geography, sample membership or named quantities differ. Rewrite the associated sentence and correction before publication.",
       "counts": [
-        {"figure": "Among all 155", "noun": "metro"},
-        {"figure": "61", "noun": "metro"},
-        {"figure": "94.8", "noun": "price index"}
+        {"figure": "61 of 155", "noun": "metros"}
       ]
     },
     {
@@ -88,7 +83,7 @@
       "falsified_if": "The rebuilt source values, geography, sample membership or named quantities differ. Rewrite the associated sentence and correction before publication.",
       "counts": [
         {"figure": "$1,908 a week", "noun": "Los Angeles averages"},
-        {"figure": "$1,680 after adjustment", "noun": "buys like"}
+        {"figure": "$1,680", "noun": ["buys like", "Los Angeles"]}
       ]
     },
     {

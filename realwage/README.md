@@ -1,4 +1,4 @@
-# What The Paycheck Buys
+# Lower prices lift Akron’s plastics-and-rubber pay to 8th
 
 **Does the polymer paycheck buy more in Akron than where the industry's rivals sit?**
 
@@ -13,8 +13,9 @@ the [BLS transition notice](https://www.bls.gov/cew/notices/2024/new-metropolita
 
 ```
 index.html      page shell
-styles.css      page-local chrome: figure headers, metro comparator, tint band, mobile re-layout
-app.js          charts and interaction (all derived numbers recomputed from data/realwage.json)
+styles.css      page-local chrome and the phone layout
+app.js          the four charts, redrawn from their width (every number read from data/realwage.json)
+_data/build/render_static.py (realwage_regions)  the four chart tables, written into index.html so they open without scripting
 data/realwage.json   THE DATA (76 KB). Edit the builder, not this.
 ```
 
@@ -89,10 +90,19 @@ corrected 2024 result. The history does not establish why the original author ch
 exactly 2,000 or whether the original choice preceded the old results. It is not a
 statistical reliability threshold. The page shows all-metro ranks and 1,000/5,000-job
 sensitivity beside it. Equal
-published wage values share rank. The offer comparator translates a wage using
-`wage * destination_RPP / origin_RPP`; these industry averages do not identify pay
+published wage values share rank. These industry averages do not identify pay
 for the same role, hours or person. Detailed-industry QCEW metro publication ended
 beginning Q3 2025, so this is a dated comparison, not a refreshable current-offer feed.
+
+## Layout, 12 December 2026 (no number changed)
+
+The page follows the Freight model: one opening chart of the 29 metros (the wage and what
+it buys, ranked by what it buys), then three sections: Akron's price index among all 155
+matched metros, the five metros that pay more than Akron but buy less, and Akron's two
+ranks under four job cutoffs. The metro picker and the wage-against-prices scatter are
+gone; the opening chart's table holds every metro's wage, price index and both ranks.
+The headline names the rank it reaches; the key figure (#8) lives in `claims.json`
+because the standfirst states it.
 
 ## Previous edition notes (superseded by the correction above)
 
