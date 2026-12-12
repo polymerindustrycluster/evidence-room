@@ -177,8 +177,8 @@ function rateVariant(W, H, mob) {
     /* A share is a constructed unit, so the axis title carries the READING and not the
        arithmetic: a reader who has never met a churn rate can still say what a high point
        on this line means. The formula sits in the source line below. */
-    yfmt: pcT, ylab: mob ? "Share starting or ending ↑ more"
-                         : "Share of jobs starting or ending each quarter ↑ more of the workforce moving"});
+    yfmt: pcT, ylab: mob ? "Turnover ↑ more"
+                         : "Turnover, hires and separations averaged ↑ more of the workforce moving"});
   Q.forEach((q, i) => { if (q.q === 1 && q.year % (mob ? 4 : 2) === 0)
     txt(svg, q.year, {x: xs(i), y: m.t + h + 22, "text-anchor": "middle", class: "pv-tick"}); });
 
@@ -346,8 +346,8 @@ function countyVariant(W, H, mob) {
     xlab: mob ? "Average jobs in the county" : "Average jobs in the county, last four quarters",
     /* The vertical scale is the constructed one, so it carries the direction; the
        horizontal is a plain job count and needs none. */
-    ylab: mob ? "Share starting or ending ↑ more"
-              : "Share of the county’s jobs starting or ending each quarter ↑ more movement"});
+    ylab: mob ? "Turnover ↑ more"
+              : "County turnover each quarter ↑ more movement"});
 
   /* The region on the same axis, so a county reads against the whole. Shortened on the
      narrow rendering and plated, because at 375px the long form ran back into Cuyahoga's
@@ -533,7 +533,7 @@ function peerVariant(W, _H, mob) {
      the plot edge they began 96 units in and ran 15 to 23 units past the page column at
      every width from 360 to 700; a heading that leaves the column is not a heading. */
   txt(svg, mob ? "Starting or ending, each quarter"
-               : "Jobs starting or ending per quarter, 2024 Q4–2025 Q3",
+               : "Turnover per quarter, 2024 Q4–2025 Q3",
     {x: mob ? 0 : xA0, y: m.t - 32, class: "pv-lab"});
   /* Short enough to fit the panel it heads. The long form ran 28 units past the page
      column at 1180 and above; the sentence it was trying to be lives in the subtitle. */
@@ -652,7 +652,7 @@ function ageVariant(W, mob) {
     txt(svg, pcT(v), {x: xs(v), y: m.t - 10, "text-anchor": "middle", class: "pv-tick"});
   });
   txt(svg, mob ? "Share of the band’s jobs, a quarter"
-               : "Share of the band’s own jobs starting or ending, each quarter",
+               : "Turnover in the band’s own jobs, each quarter",
     {x: mob ? 0 : m.l, y: m.t - 30, class: "pv-lab"});
 
   rows.forEach((b, i) => {
