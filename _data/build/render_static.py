@@ -445,9 +445,10 @@ def defense_regions(data: dict) -> dict[str, str]:
             f'are left out, Defense made {trim["share"]:.1f}% of the remaining awards, '
             f'{trim["gap"]:.1f} points above the US share.'),
         "polymer": (
-            f'Defense made {polymer["defense"]} of the {polymer["rows"]} Ohio awards whose title or abstract '
-            f'matched the polymer word list ({100*polymer["defense"]/polymer["rows"]:.0f}%). '
-            f'Across all fields, it made {ohio["defense"]:,} of {ohio["rows"]:,} Ohio awards ({ohio["share"]:.0f}%).'),
+            f'Of the {polymer["rows"]} Ohio awards matching the polymer word list, Defense made '
+            f'{polymer["defense"]} ({100*polymer["defense"]/polymer["rows"]:.0f}%). With so few, that share '
+            f'could lie anywhere from {polymer["interval"][0]:.0f} to '
+            f'{polymer["interval"][1]:.0f}%, which takes in the {ohio["share"]:.0f}% of all Ohio awards.'),
         "redactions": (
             f'For {redacted["us"]} Defense awards nationwide, including {redacted["ohio"]} in Ohio, '
             'the abstract held only a redaction marker. Only the title could match.'),

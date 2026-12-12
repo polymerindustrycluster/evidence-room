@@ -186,8 +186,8 @@
         "source": "SBA",
         "unchipped": "The chart or text gives the programs, places, period and source."
       },
-      "assert": "[(r['code'],r['name'],r['rows'],r['defense'],round(r['share'],1)) for r in D['states']]==[('AL', 'Alabama', 561, 425, 75.8), ('VA', 'Virginia', 1619, 1125, 69.5), ('OH', 'Ohio', 1144, 763, 66.7), ('FL', 'Florida', 905, 542, 59.9), ('NM', 'New Mexico', 293, 168, 57.3), ('TX', 'Texas', 1522, 853, 56.0), ('MA', 'Massachusetts', 2665, 1441, 54.1), ('NH', 'New Hampshire', 319, 171, 53.6), ('NJ', 'New Jersey', 486, 258, 53.1), ('CO', 'Colorado', 1289, 681, 52.8), ('IN', 'Indiana', 259, 133, 51.4), ('CA', 'California', 5418, 2732, 50.4), ('MD', 'Maryland', 1098, 550, 50.1), ('MI', 'Michigan', 509, 248, 48.7), ('PA', 'Pennsylvania', 1018, 496, 48.7), ('GA', 'Georgia', 360, 168, 46.7), ('AZ', 'Arizona', 531, 243, 45.8), ('UT', 'Utah', 347, 157, 45.2), ('TN', 'Tennessee', 234, 103, 44.0), ('CT', 'Connecticut', 298, 131, 44.0), ('NY', 'New York', 1258, 552, 43.9), ('NC', 'North Carolina', 862, 306, 35.5), ('IL', 'Illinois', 573, 199, 34.7), ('WA', 'Washington', 562, 187, 33.3), ('OR', 'Oregon', 326, 100, 30.7), ('MN', 'Minnesota', 312, 88, 28.2)] and D['ranks']=={'100':3,'200':3,'500':3}",
-      "falsified_if": "Any plotted state changes count, share or rank.",
+      "assert": "[(r['code'],r['name'],r['rows'],r['defense'],round(r['share'],1)) for r in D['states']]==[('AL', 'Alabama', 561, 425, 75.8), ('VA', 'Virginia', 1619, 1125, 69.5), ('OH', 'Ohio', 1144, 763, 66.7), ('FL', 'Florida', 905, 542, 59.9), ('NM', 'New Mexico', 293, 168, 57.3), ('TX', 'Texas', 1522, 853, 56.0), ('MA', 'Massachusetts', 2665, 1441, 54.1), ('NH', 'New Hampshire', 319, 171, 53.6), ('NJ', 'New Jersey', 486, 258, 53.1), ('CO', 'Colorado', 1289, 681, 52.8), ('IN', 'Indiana', 259, 133, 51.4), ('CA', 'California', 5418, 2732, 50.4), ('MD', 'Maryland', 1098, 550, 50.1), ('MI', 'Michigan', 509, 248, 48.7), ('PA', 'Pennsylvania', 1018, 496, 48.7), ('GA', 'Georgia', 360, 168, 46.7), ('AZ', 'Arizona', 531, 243, 45.8), ('UT', 'Utah', 347, 157, 45.2), ('TN', 'Tennessee', 234, 103, 44.0), ('CT', 'Connecticut', 298, 131, 44.0), ('NY', 'New York', 1258, 552, 43.9), ('NC', 'North Carolina', 862, 306, 35.5), ('IL', 'Illinois', 573, 199, 34.7), ('WA', 'Washington', 562, 187, 33.3), ('OR', 'Oregon', 326, 100, 30.7), ('MN', 'Minnesota', 312, 88, 28.2)] and D['ranks']=={'100':3,'200':3,'500':3} and D['ranks']=={'100': 3, '200': 3, '500': 3}",
+      "falsified_if": "Any plotted state changes count, share or rank, or Ohio leaves third at the 100, 200 or 500 cutoff.",
       "counts": [
         {
           "figure": "third of 26 states",
@@ -196,6 +196,14 @@
         {
           "figure": "at least 200, 2020–23",
           "noun": "states"
+        },
+        {
+          "figure": "also ranks third",
+          "noun": "cutoff"
+        },
+        {
+          "figure": "100 or 500",
+          "noun": "cutoff"
         }
       ]
     },
@@ -214,8 +222,8 @@
       "falsified_if": "Any matched count or redacted abstract count changes.",
       "counts": [
         {
-          "figure": "27 of the 50",
-          "noun": "Ohio awards"
+          "figure": "Defense made 27",
+          "noun": "polymer"
         },
         {
           "figure": "54%",

@@ -361,10 +361,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   .chart::after{content:none}
 }
 
-/* MOBILE REGISTER: one card per award, not a 700px table behind a sideways scroll.
-   At 375px the table's first paint was "SOURCE | PROGRA" — the two constant, least
-   informative columns, clipped mid-word, with recipient and amount off-screen. */
-@media (max-width:700px){
+/* ONE CARD PER AWARD AT EVERY WIDTH, not a 700px table behind a sideways scroll. At 375px
+   the table's first paint was "SOURCE | PROGRA", clipped mid-word; at 1440 it ran wider than
+   the text column with a pinned header row (12 December 2026). */
+@media all{
   .table-scroll{overflow-x:visible;border:0;background:none}
   .dtable{min-width:0;display:block}
   .dtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

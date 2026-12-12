@@ -88,7 +88,7 @@
   "churn": {
    "screens": 10.2,
    "words_shown": 900,
-   "words_total": 4126,
+   "words_total": 4122,
    "standfirst_words": 46,
    "type_sizes": 5,
    "text_colours": 4,
@@ -278,7 +278,7 @@
   "defense-awards": {
    "screens": 4.3,
    "words_shown": 441,
-   "words_total": 1036,
+   "words_total": 1027,
    "standfirst_words": 47,
    "type_sizes": 4,
    "text_colours": 4,

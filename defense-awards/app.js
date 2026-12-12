@@ -56,10 +56,9 @@ table("statestable", "states", "Defense share of awards", ["State", "Share"],
   d.states.map(r => [r.name, pct(r.share)]), {twin: "states", label: "all 26 states", ids: d.states.map(r => r.name)});
 
 await PV.methodology({page: "defense-awards", meta: {...d.meta,
-  definition: "One row is one award in the Small Business Innovation Research (SBIR) or Small Business Technology Transfer (STTR) program, any phase, from one department to a firm at its recorded address.",
-  method: "The national share includes Ohio, DC and territories; the state ranking leaves out DC and territories.",
+  definition: "One row is one award in the Small Business Innovation Research (SBIR) or Small Business Technology Transfer (STTR) program, any phase, to a firm at its recorded address.",
+  method: "The national share includes DC and territories; the state ranking leaves them out.",
   bases: "The award file held " + count(d.file_rows) + " rows. We left out " + d.excluded_year + ", for which it held only " + d.excluded_2024 + ".",
-  source: d.meta.source + " Dollar shares use the award amount as recorded.",
-  limitations: "The file gives no applications, win rates or reason for the Ohio gap. The polymer screen matches eleven words listed in the README; the exact " + d.polymer.confidence + "% binomial interval for the matched Ohio share is " +
-    d.polymer.interval.map(Math.round).join("–") + "%."}});
+  source: d.meta.source,
+  limitations: "The file gives no applications, win rates or reason for the Ohio gap. The polymer screen matches eleven words listed in the README."}});
 })();
