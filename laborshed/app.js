@@ -311,7 +311,7 @@ function matrixChrome(mobile) {
      phone renders none of those: it renders twelve three-way splits. A reader on a
      phone was handed the reading instructions for a figure that was not on the screen. */
   document.getElementById("matrixlede").innerHTML =
-  `Residents of the other eleven counties hold more of each county’s jobs than people living beyond the twelve, even in ${mostOutside.work_name}, where outsiders hold the most: ${pct(restOf(mostOutside))} against ${pct(mostOutside.outside_share)}.`;
+  `Residents of the other eleven hold more of each county’s jobs than people living beyond the twelve, even in ${mostOutside.work_name}, where outsiders hold the most: ${pct(restOf(mostOutside))} against ${pct(mostOutside.outside_share)}.`;
   /* DIRECTION, NOT ARITHMETIC. The subtitle used to say "each row sums to 100%", which
      is the formula; the row-is-a-whole reading is in the section lede, in words. What
      the subtitle owes the reader is what a DARK box means and what the bare numbers
@@ -1005,9 +1005,7 @@ document.getElementById("diagtable").innerHTML = tableView("dg",
 document.getElementById("diagsrc").innerHTML =
   `<p class="src">${CITE}</p>`;
 document.getElementById("fold-diag").innerHTML =
-  `<p>The share is over all the jobs in a county, including the ones held from
-   outside the twelve counties and including the ones held by residents of another
-   state. The twelve bars come to ${N(rowsTotal)} jobs on that basis; the regions chart
+  `<p>The share is over all the jobs in a county, including those held from outside the twelve counties or by residents of another state. The twelve bars come to ${N(rowsTotal)} jobs on that basis; the regions chart
    counts Ohio residents only and reaches a different total
    for the same twelve counties, which “Where the outside jobs come from” explains.</p>`;
 /* "WHAT THIS LICENSES" STOPPED A READER COLD, and the sentence under it carried three
@@ -1029,8 +1027,7 @@ document.getElementById("exttable").innerHTML = withNote(tableView("ex",
    * 100).toFixed(0)} percent of the ${N(D.totals.home_outside_pic12)} held from outside
    the twelve. The build can name a source county only when it is one of the twelve or
    one of the counties the adjacent and distant lists judge; no county crosswalk ships
-   with this page, so the rest arrive as codes and are printed as codes rather than
-   dressed up as names. ${cap(WORDS[unnamed.length - unnamedOutState.length])} of them begin
+   with this page, so the rest print as codes. ${cap(WORDS[unnamed.length - unnamedOutState.length])} of them begin
    with the ${OHIO_FIPS} that starts every Ohio county code on this page;
    ${unnamedOutState.map(r => r.fips).join(" and ")} does not, so it is a county in
    another state.`);

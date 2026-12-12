@@ -823,8 +823,9 @@ document.getElementById("vislede").innerHTML =
 document.getElementById("visfigsub").textContent =
   `Each bar counts areas. Solid is disclosed; hatching is withheld.`;
 document.getElementById("vissrc").innerHTML =
-  `<p class="src">${D.meta.source}, ${D.cross_year}.</p>
-   <details class="pv-more"><summary>What withheld areas hold</summary><p class="src">The withheld areas are not empty:
+  `<p class="src">${D.meta.source}, ${D.cross_year}.</p>`;
+document.getElementById("viscover").innerHTML =
+  `<details class="pv-more"><summary>What withheld areas hold</summary><p class="src">The withheld areas are not empty:
    ${N(V.metro.suppressed_estabs)} establishments sit in withheld metro cells and
    ${N(V.county.suppressed_estabs)} in withheld county cells, so a withheld cell is never
    a zero. Every ${FP.label} county is on the disclosed side of this chart.</p></details>`;
