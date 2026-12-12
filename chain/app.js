@@ -6,7 +6,7 @@ const N = n => n.toLocaleString("en-US");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Keep the initial HTML headline and the unfiltered interactive headline aligned. */
-const DEK = "The register lists few feedstock firms, many converters";
+const DEK = "The register lists 12 feedstock firms, 235 converters";
 
 /* ------------------------------------------------------------ vocabulary */
 const ALIAS = {
@@ -180,7 +180,7 @@ function drawChain(hits) {
     g.appendChild(lab);
 
     const sub = el("text", {class:"tiersub", x, y:CH.top-22, "text-anchor":"middle"});
-    sub.textContent = filtered ? `of ${N(base[i])}` : `expected ${Math.round(exp)}`;
+    sub.textContent = filtered ? `of ${N(base[i])}` : `expected about ${Math.round(exp)}`;
     g.appendChild(sub);
     if (thin) {
       const bm = el("text", {class:"breakmark", x, y:CH.h+6,
@@ -231,7 +231,7 @@ function drawChainBars(vals, base, expected, filtered) {
         ${expPct != null ? `<div class="cb-exp" style="left:${expPct}%"></div>` : ""}
       </div>
       <div class="cb-sub">${filtered ? `of ${N(base[i])} classified here`
-        : `expected ${Math.round(exp)}${thin ? ` &middot; ${Math.round(ratio * 100)}% of expected` : ""}`}</div>
+        : `expected about ${Math.round(exp)}${thin ? ` &middot; ${Math.round(ratio * 100)}% of expected` : ""}`}</div>
     </div>`;
   }).join("");
   box.querySelectorAll(".cbar").forEach(node => {
@@ -449,7 +449,7 @@ function headline(hits) {
        the static one was not, so a reader without JavaScript met the old universal
        ("Every company ... classified in the fourteen counties") while a reader with it met
        a bug report. Two deks, two findings, one page. */
-    sf.innerHTML = `Of <b>${N(meta.neo_total)} records</b> in the cluster’s company register with addresses in fourteen Northeast Ohio counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators; ${N(meta.unclassified)} carry no value-chain role. The register is a record inventory as of August 2026, not a count of the region’s companies.`;
+    sf.innerHTML = `Those are August 2026 records for fourteen Northeast Ohio counties in the cluster’s company register, <b>${N(meta.neo_total)}</b> in all. They count what the register holds, not every company in the region.`;
     return;
   }
   const cties = new Set(hits.map(h => h.c).filter(Boolean));
