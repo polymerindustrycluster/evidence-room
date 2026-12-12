@@ -107,7 +107,7 @@
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7)",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "breaks_if": "Revised prime contract commitments for fiscal 2019 through 2025 raise the annual average to the total of the seven grants or more, with both in 2025 dollars.",
-      "guards": "Seven grants topped an average year’s federal contracts",
+      "guards": "Grants topped two industries’ average federal contract year",
       "counts": [
         {
           "figure": "$41.4 million a year",
