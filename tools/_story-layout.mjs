@@ -18,14 +18,16 @@ export function geometry() {
   const edge = mast.getBoundingClientRect().left + parseFloat(getComputedStyle(mast).paddingLeft);
   const mb = mast.getBoundingClientRect(), mid = mb.left + mb.width / 2;
   const wrapRight = mb.right - parseFloat(getComputedStyle(mast).paddingRight);
-  /* The mark and the home link share the masthead's first line; a mark pushed over the
-     link's words is measured as the overlap of the two boxes (PR #100 review). */
+  /* The mark sits inside the home link, before its words; a mark pushed over the words is
+     measured as the overlap of the mark and the words (PR #100 review; UI review, 11 December
+     2026). */
   const home = document.querySelector(".mast .mast-home");
-  const overlap = e => { if (!home || e === home) return 0;
-    const a = e.getBoundingClientRect(), b = home.getBoundingClientRect();
+  const words = home?.querySelector("strong") || home;
+  const overlap = e => { if (!words || e.contains(words)) return 0;
+    const a = e.getBoundingClientRect(), b = words.getBoundingClientRect();
     return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
            Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)); };
-  const selectors = [".mast .wrap > *", ".mast .pv-status", "main .wrap > *", "main.wrap > *",
+  const selectors = [".mast .wrap > *", ".mast .pv-markwrap", ".mast .pv-status", "main .wrap > *", "main.wrap > *",
     ".hero .wrap > *", "footer .wrap > *", ".closer .wrap", ".chainwrap > svg", ".mapgrid svg[role=img]", ".chart svg[role=img]", ".pv-plant > *", ".pv-table > summary", ".hero-viz > *",
     ".wrap .fig-title", ".wrap .fig-sub", ".wrap .legend", ".wrap .chart", ".wrap .src"];
   const rows = [];
