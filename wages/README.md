@@ -54,6 +54,14 @@ claims.json        checks on each comparison
 `_data/build/derive_rest.py` derives the weekly comparisons from the saved QCEW pull.
 Run the checks from the repository root with `python3 _data/build/verify_claims.py wages`.
 
+## Which factories enter the comparison
+
+The opening counts use private manufacturing outside both broad industries. In the
+weekly comparison, the private manufacturing average includes both. Its median ratio
+to the all-jobs county average across the twelve counties is 1.25×. Of 51 published
+pairings, 19 of 23 chemical pairings and 4 of 28 plastics and rubber pairings beat that
+broader factory average. The six codes are 325, 3252, 3255, 326, 3261 and 3262.
+
 ## Read before quoting anything from this page
 
 - The all-jobs comparison uses each county's own all-ownership average. It supplies

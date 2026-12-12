@@ -51,19 +51,22 @@ const times = n => n.toFixed(2) + "×";
 function label(g, text, x, y, anchor = "start", bold = false) {
   return txt(g, text, {x, y, "text-anchor": anchor, "font-weight": bold ? 900 : 400});
 }
-function guide(g, x, h, name, same = false) {
-  el("line", {x1:x, x2:x, y1:25, y2:h-4, stroke:same ? "#3a4448" : "#ddd9d2",
-    "stroke-width":same ? 2 : 1}, g);
-  label(g, name, x, 15, "middle", same);
+function scaleLabels(g, x, ticks, split) {
+  for (const t of ticks)
+    label(g, t === 1 ? "Same pay" : t + "×", x(t), split && t !== 1 ? 32 : 15, "middle", t === 1);
 }
 
 sized("open", (g, w) => {
-  const h = 30 + factoryRows.length * 23;
+  const split = w < 355, top = split ? 54 : 38;
+  const last = top + (factoryRows.length - 1) * 23;
   const x = v => 76 + (v - .65) / 1.1 * (w - 88);
-  for (const t of (w < 400 ? [1, 1.5] : [.75, 1, 1.25, 1.5]))
-    guide(g, x(t), h, t === 1 ? "Same pay" : t + "×", t === 1);
+  const ticks = [.75, 1, 1.25, 1.5];
+  scaleLabels(g, x, ticks, split);
+  for (const t of ticks)
+    el("line", {x1:x(t), x2:x(t), y1:top-12, y2:last+9, stroke:t === 1 ? "#3a4448" : "#ddd9d2",
+      "stroke-width":t === 1 ? 2 : 1}, g);
   factoryRows.forEach((r, i) => {
-    const y = 39 + i * 23, a = x(r.chemicals), b = x(r.products);
+    const y = top + i * 23, a = x(r.chemicals), b = x(r.products);
     const shift = Math.abs(a - b) < 14 ? 5 : 0;
     label(g, r.name, 0, y+4);
     el("line", {x1:b, x2:a, y1:y+shift, y2:y-shift, stroke:"#bdb7ac"}, g);
@@ -73,9 +76,9 @@ sized("open", (g, w) => {
     const p = r.name + " plastics and rubber, " + times(r.products) + " other factory pay";
     hoverable(circle, c, c);
     hoverable(diamond, p, p);
-    if (r.chemicals < 1) label(g, times(r.chemicals) + " · chemicals", x(1)+9, y+4, "start", true);
+    if (r.chemicals < 1) label(g, times(r.chemicals) + " · chemicals", a, last+28, "middle", true);
   });
-  return h;
+  return last + 34;
 });
 document.getElementById("factorytable").innerHTML = tableView("open",
   "Average payroll per job divided by pay at private factories outside both groups in the same county, 2025",
@@ -97,12 +100,19 @@ const redraw = sized("prem", (g, w) => {
   const title = document.getElementById("prem-t");
   title.textContent = (overview ? "Highest and lowest pay ratios." : county + " County.") +
     " Average weekly pay relative to local jobs in 2025. " + shown.map(r => rowName(r) + " " + r.vs_local_all.toFixed(2) + " times local pay").join(". ");
-  const h = 32 + shown.length * 49, x = v => 43 + (v - .7) / 1.4 * (w - 88);
-  for (const t of [1, 1.5, 2]) guide(g, x(t), h, t === 1 ? "Same pay" : t + "×", t === 1);
+  const ticks = [.75, 1, 1.5, 2, 2.25], split = w < 410;
+  const top = split ? 77 : 60;
+  const x = v => 40 + (v - .75) / 1.5 * (w - 80);
+  scaleLabels(g, x, ticks, split);
   shown.forEach((r, i) => {
-    const y = 61 + i * 49, pos = x(r.vs_local_all);
-    const name = label(g, overview ? rowName(r) : names[r.naics], 1, y-13);
-    name.setAttribute("style", "paint-order:stroke;stroke:white;stroke-width:4");
+    const y = top + i * 49, pos = x(r.vs_local_all);
+    label(g, overview ? rowName(r) : names[r.naics], 1, y-15);
+    // Keep the scale in the mark row, clear of the name above it.
+    for (const t of ticks) {
+      if (t !== 1 && Math.abs(x(t)-pos) < 40) continue;
+      el("line", {x1:x(t), x2:x(t), y1:y-9, y2:y+10, stroke:t === 1 ? "#3a4448" : "#ddd9d2",
+        "stroke-width":t === 1 ? 2 : 1}, g);
+    }
     el("line", {x1:x(1), x2:pos, y1:y, y2:y, stroke:INK, "stroke-width":3}, g);
     const dot = el("circle", {cx:pos, cy:y, r:5, fill:INK}, g);
     const below = r.vs_local_all < 1;
@@ -110,7 +120,7 @@ const redraw = sized("prem", (g, w) => {
     const tip = rowName(r) + ", " + money(r.weekly_wage) + " per week, " + N(r.emp) + " jobs";
     hoverable(dot, tip, tip);
   });
-  return h;
+  return top + (shown.length-1)*49 + 17;
 });
 const selector = document.getElementById("csel");
 for (const name of [all, ...FP.counties]) {
@@ -127,9 +137,9 @@ for (const name of [all, ...FP.counties]) {
 }
 document.getElementById("cover-count").insertAdjacentHTML("afterend", PV.differsLink());
 document.getElementById("premtable").innerHTML = tableView("prem",
-  "All published county and industry pairs in twelve Northeast Ohio counties, 2025. Compare each weekly average with all local jobs and the same private industry nationally. Groups include subgroups, so adding jobs would count some twice.",
-  ["County and industry", "× local pay", "× US industry pay", "Weekly pay", "Jobs (overlap)"],
-  rows.map(r => [rowName(r) + (r.naics.length === 3 ? " (group)" : " (subgroup)"),
+  "Weekly pay across twelve Northeast Ohio counties, 2025, as a multiple of all local jobs and the same US private industry. Groups include their subgroups. Adding jobs double counts some workers.",
+  ["County and industry", "Local", "US", "Weekly", "Jobs"],
+  rows.map(r => [r.name + ", " + names[r.naics] + (r.naics.length === 3 ? " (group)" : ""),
     r.vs_local_all.toFixed(2), r.vs_us.toFixed(2), money(r.weekly_wage), N(r.emp)]),
   {label:"All counties and industries"});
 PV.tableTools("#premtable", {placeholder:"County or industry"});
@@ -155,10 +165,10 @@ document.getElementById("scattable").innerHTML = tableView("scat",
   ["Comparison", "Pairings"], groups, {label:"Local and national comparisons"});
 
 sized("trend", (g, w) => {
-  const x = i => 48 + (w - 96) * i / (pts.length-1);
+  const x = i => 48 + (w - 72) * i / (pts.length-1);
   const y = v => 197 - (v - 1) * 360;
   for (const t of [1, 1.2, 1.4]) {
-    el("line", {x1:42, x2:w-34, y1:y(t), y2:y(t), stroke:t === 1 ? "#3a4448" : "#ddd9d2"}, g);
+    el("line", {x1:42, x2:w-19, y1:y(t), y2:y(t), stroke:t === 1 ? "#3a4448" : "#ddd9d2"}, g);
     label(g, t + "×", 34, y(t)+4, "end");
   }
   const line = key => pts.map((p,i) => x(i) + "," + y(p[key]));
@@ -169,11 +179,11 @@ sized("trend", (g, w) => {
     const tip = p.year + " median " + p.med.toFixed(3) + "×, " + p.n + " pairings";
     hoverable(dot, tip, tip);
     if (i === 0 || p === dip || i === pts.length-1) {
-      label(g, times(p.med), x(i), y(p.med) + (p === dip ? 21 : -18), "middle", true);
-      label(g, p.year, x(i), 221, "middle");
+      label(g, times(p.med), x(i), 226, "middle", true);
+      label(g, p.year, x(i), 245, "middle");
     }
   });
-  return 228;
+  return 252;
 });
 document.getElementById("trendtable").innerHTML = tableView("trend",
   "Weekly pay relative to all jobs in each of twelve Northeast Ohio counties, 2015–2025. The low and high columns bound the middle half.",
@@ -183,9 +193,9 @@ document.getElementById("trendtable").innerHTML = tableView("trend",
 
 D.meta.as_of = manufacturing.meta.payroll_and_jobs_retrieved;
 await PV.methodology({page:"wages", meta:D.meta, definitions:
-  `The opening chart uses private annual payroll and average employment from ${manufacturing.meta.payroll_and_jobs_retrieved}.
+  `The opening chart uses private annual payroll and average jobs in mfg.json from ${manufacturing.meta.payroll_and_jobs_retrieved}.
   Subtract both industries from manufacturing payroll and jobs before dividing. Each county counts once.
-  The other charts use published average weekly pay from ${D.meta.fetched}. The comparison with all factories
+  The other charts use wages.json weekly averages from ${D.meta.fetched}. The comparison with all factories
   uses manufacturing averages downloaded on ${manufacturing.meta.baseline_retrieved}. BLS can revise earlier releases.
   The industry codes are 325 chemicals, 3252 resins, synthetic rubber and fibers, 3255 paint, coatings and adhesives,
   326 plastics and rubber, 3261 plastics products and 3262 rubber products.

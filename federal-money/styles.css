@@ -11,6 +11,9 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
 .pv-table summary,.pv-more summary {min-height:44px;align-content:center}
 .pv-table th[scope=row] {min-width:7em}
 @media (scripting:none) {
+  .text-data dl {font-size:var(--fs-4);line-height:1.5;font-variant-numeric:tabular-nums}
+  .text-data dt {font-weight:700;margin-top:10px}
+  .text-data dd {margin:0;border-bottom:1px solid var(--line);padding-bottom:8px}
   .chart,.hero-row {display:none}
 }
 @media (max-width:760px) {
@@ -29,9 +32,23 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
 .foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
 
 .hero-row {grid-template-columns:minmax(0,1fr)}
-.chart .amount {font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.chart .amount {font-weight:900}
 .tnote {max-width:var(--measure);margin:14px auto}
 #fytable .pv-table th[scope=row] {min-width:0}
-:is(#natable,#rctable,#rgtable) .pv-table th[scope=row] {min-width:10em;overflow-wrap:anywhere}
-:is(#rctable,#rgtable,#leadstable) .pv-table td:nth-child(n+3) {white-space:normal;text-align:left;min-width:5em}
-#rgtable .pv-table td:nth-child(6) {min-width:13em;overflow-wrap:anywhere}
+:is(#natable,#rctable,#rgtable) .pv-table :is(td,th) {overflow-wrap:anywhere}
+:is(#rctable,#rgtable,#leadstable) .pv-table td:nth-child(n+3) {white-space:normal;text-align:left}
+@media (min-width:701px) {
+  #rgtable .pv-table td:nth-child(6) {width:28%}
+  #rgtable .pv-table td:last-child {white-space:nowrap}
+}
+@media (max-width:700px) {
+  :is(#natable,#rctable,#rgtable) .pv-table :is(table,caption,thead,tbody) {display:block}
+  :is(#natable,#rctable,#rgtable) .pv-table thead tr {display:flex;flex-wrap:wrap}
+  :is(#natable,#rctable,#rgtable) .pv-table thead th {text-align:left;min-height:44px;padding:10px 6px;border:0}
+  :where(#natable,#rctable,#rgtable) tbody tr:where(:not([hidden])) {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--text)}
+  :is(#natable,#rctable,#rgtable) .pv-table tbody :is(td,th) {width:auto;text-align:left;border:0;white-space:normal}
+  :is(#natable,#rctable,#rgtable) .pv-table tbody th,
+  #rgtable .pv-table tbody td:nth-child(n+6) {grid-column:1/-1}
+  :is(#natable,#rctable,#rgtable) .pv-table td::before {content:attr(data-label);display:block;color:var(--muted);font-size:var(--fs-4)}
+}

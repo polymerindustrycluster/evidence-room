@@ -11,6 +11,9 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
 .pv-table summary,.pv-more summary {min-height:44px;align-content:center}
 .pv-table th[scope=row] {min-width:7em}
 @media (scripting:none) {
+  .text-data dl {font-size:var(--fs-4);line-height:1.5;font-variant-numeric:tabular-nums}
+  .text-data dt {font-weight:700;margin-top:10px}
+  .text-data dd {margin:0;border-bottom:1px solid var(--line);padding-bottom:8px}
   .chart,.legend,.csel,.verdict {display:none}
 }
 @media (max-width:760px) {
@@ -41,5 +44,10 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
 .legend i.products {width:9px;height:9px;background:#c85f0c;transform:rotate(45deg)}
 .legend i.ln {background:var(--ink)}
 .legend i.spread {background:var(--ink);opacity:.17}
-#premtable .pv-table th[scope=row] {min-width:10em}
+#premtable .pv-table th[scope=row] {min-width:0;overflow-wrap:anywhere}
+#premtable .pv-table thead th {vertical-align:bottom}
+@media (max-width:420px) {
+  #premtable .pv-table :is(td,th) {padding:8px 3px}
+  #premtable .pv-table thead th::after {display:block}
+}
 #trendtable .pv-table th[scope=row] {min-width:0}

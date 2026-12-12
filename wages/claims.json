@@ -22,23 +22,25 @@
   },
   "plant": [
     {
-      "text": "If you hire from other factories, compare your offer with their pay even when you already beat the county average.",
+      "text": "If you hire from other factories, compare pay with all local manufacturing, where 19 of 23 chemical pairings beat the average and only 4 of 28 plastics and rubber pairings did.",
       "claims": [
-        "wage-other-factories",
-        "wage-premium-count"
+        "wage-vs-mfg-split"
       ]
     },
     {
-      "text": "Before matching a weekly average, ask how many hours and which jobs it covers.",
+      "text": "Watch what plants elsewhere offer, since the median weekly pay ratio to the same US industry was 0.88× across 51 chemical, plastics and rubber pairings (NAICS 325 and 326, including 3252, 3255, 3261 and 3262).",
       "claims": [
-        "byline-data-vintage"
+        "vs-us-counterweight",
+        "industry-codes-listed"
       ]
     }
   ],
   "quote": {
-    "text": "In 2025, average chemical manufacturing pay exceeded pay in the rest of local manufacturing in ten of eleven comparable Northeast Ohio counties, while plastics and rubber pay did so in three (PIC-12, 325 and 326 vs other factories, BLS QCEW).",
+    "text": "In 2025, weekly pay beat the county average in 40 of 51 published pairings in Northeast Ohio and beat local manufacturing pay in 19 of 23 chemical pairings and 4 of 28 plastics and rubber pairings (PIC-12, NAICS 325 and 326 including 3252, 3255, 3261 and 3262, BLS QCEW).",
     "claims": [
-      "wage-other-factories"
+      "wage-premium-count",
+      "industry-codes-listed",
+      "wage-vs-mfg-split"
     ]
   },
   "claims": [
@@ -80,7 +82,7 @@
     },
     {
       "id": "wage-premium-count",
-      "text": "40 of 51 published county and industry pairings beat all local jobs on average. The rows include both industry groups and their subgroups.",
+      "text": "In 2025, 40 of the 51 published county and industry pairings in twelve Northeast Ohio counties paid more per week than all local jobs on average. This includes NAICS 325 and 326 and their subgroups.",
       "source": "BLS QCEW weekly wage, county NAICS against county all-industry; 2025 annual averages; NAICS 325 and 326",
       "assert": "len([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['vs_local_all']>1]) == 40 and len([r for r in D['w']['latest_rows'] if r.get('vs_local_all')]) == 51",
       "actual": "(len([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['vs_local_all']>1]), len([r for r in D['w']['latest_rows'] if r.get('vs_local_all')]))",
@@ -109,12 +111,12 @@
       "id": "headline-median-premium",
       "text": "The median of the 51 published county and industry average pay ratios is 1.21 times the county all-jobs average.",
       "source": "median of vs_local_all across disclosed 2025 cells; NAICS 325 and 326; BLS QCEW",
-      "assert": "abs((lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_local_all'] for r in D['w']['latest_rows'] if r.get('vs_local_all')]) - 1.208) <= 0.007",
+      "assert": "tofixed((lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_local_all'] for r in D['w']['latest_rows'] if r.get('vs_local_all')]),2)=='1.21'",
       "actual": "(lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_local_all'] for r in D['w']['latest_rows'] if r.get('vs_local_all')])",
-      "falsified_if": "The median moves outside 1.201-1.215, so the hand-typed '1.2 times' and '1.21x' no longer round from the data.",
+      "falsified_if": "The median of published ratios no longer rounds to 1.21.",
       "counts": [
         {
-          "figure": "1.21 times the all-jobs average",
+          "figure": "1.21× the all-jobs average",
           "noun": "middle ratio"
         }
       ],
@@ -128,7 +130,7 @@
     },
     {
       "id": "job-weighted-median",
-      "text": "The employment-weighted median of non-overlapping NAICS325/326 county group-average wage ratios is 1.26x. The groups cover 33,529 jobs, of which 29,081 sit in groups averaging above their county all-jobs wage. This is not the median individual wage.",
+      "text": "Weighting the county averages of NAICS 325 and 326 by their 33,529 jobs gives a median group ratio of 1.26×. This does not measure the median worker’s wage.",
       "source": "employment-weighted median of vs_local_all over the group rows (NAICS 325 and 326), 2025",
       "assert": "(lambda G: len(G) == 23 and len(set((r['area'],r['naics']) for r in G)) == len(G) and all(r['emp']>0 for r in G) and sum(r['emp'] for r in G) == 33529 and sum(r['emp'] for r in G if r['vs_local_all'] > 1) == 29081 and abs(min(r['vs_local_all'] for r in G if sum(q['emp'] for q in G if q['vs_local_all'] <= r['vs_local_all']) >= sum(q['emp'] for q in G) / 2) - 1.2597) <= 0.004)([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325', '326')])",
       "actual": "(lambda G: (len(G), sum(r['emp'] for r in G), sum(r['emp'] for r in G if r['vs_local_all'] > 1), min(r['vs_local_all'] for r in G if sum(q['emp'] for q in G if q['vs_local_all'] <= r['vs_local_all']) >= sum(q['emp'] for q in G) / 2)))([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325', '326')])",
@@ -252,7 +254,7 @@
     },
     {
       "id": "vs-us-counterweight",
-      "text": "In 44 of 51 county and industry pairings, weekly pay trailed the US average for the same private industry. The median ratio across all 51 was 0.88, about 12 percent less.",
+      "text": "In 44 of the 51 published county and industry pairings, weekly pay trailed the same US private industry. The median ratio across all 51 was 0.88×, about 12 percent less.",
       "source": "vs_us: county weekly wage / same-industry US average; 2025 annual averages; NAICS 325 and 326; BLS QCEW",
       "assert": "len([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us') and r['vs_us'] < 1]) == 44 and abs((lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_us'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us')]) - 0.881) <= 0.004",
       "actual": "(len([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us') and r['vs_us'] < 1]), (lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_us'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us')]))",
@@ -366,7 +368,7 @@
     },
     {
       "id": "every-county-one-above",
-      "text": "Every one of the twelve counties keeps at least one above-average pairing (default verdict sentence).",
+      "text": "In each of the twelve counties at least one published industry paid more per week than the average for all local jobs in 2025.",
       "source": "per-county max of vs_local_all, 2025",
       "assert": "(lambda R: len(set(r['name'] for r in R)) == 12 and all(any(r['vs_local_all'] > 1 for r in R if r['name'] == c) for c in set(r['name'] for r in R)))([r for r in D['w']['latest_rows'] if r.get('vs_local_all')])",
       "actual": "sorted((c, max(r['vs_local_all'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['name']==c)) for c in set(r['name'] for r in D['w']['latest_rows'] if r.get('vs_local_all')))",
@@ -452,13 +454,13 @@
       "text": "Including both groups in manufacturing, chemical pairings have a median pay ratio of 1.16, with 19 of 23 above factory pay. Plastics and rubber have a median of 0.87 and 4 of 28 above.",
       "source": "wages/data/wages.json latest_rows joined to wages/data/mfg.json counties",
       "assert": "(lambda R, M, fam: (lambda v: len(v) == 23 and tofixed((sorted(v)[(len(v)-1)//2] + sorted(v)[len(v)//2])/2, 2) == '1.16' and len([x for x in v if x > 1]) == 19)([r['weekly_wage'] / M['counties'][r['name']]['mfg_weekly_wage'] for r in R if r.get('vs_local_all') and r['naics'] in fam]))(D['w']['latest_rows'], D['m'], ('325','3252','3255')) and (lambda R, M, fam: (lambda v: len(v) == 28 and tofixed((sorted(v)[(len(v)-1)//2] + sorted(v)[len(v)//2])/2, 2) == '0.87' and len([x for x in v if x > 1]) == 4)([r['weekly_wage'] / M['counties'][r['name']]['mfg_weekly_wage'] for r in R if r.get('vs_local_all') and r['naics'] in fam]))(D['w']['latest_rows'], D['m'], ('326','3261','3262'))",
-      "actual": "{fam: (lambda v: (len(v), sorted(v)[len(v)//2], len([x for x in v if x > 1])))([round(r['weekly_wage'] / D['m']['counties'][r['name']]['mfg_weekly_wage'], 4) for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in c]) for fam, c in (('chem', ('325','3252','3255')), ('prod', ('326','3261','3262')))}",
-      "falsified_if": "Either family's median against county manufacturing pay moves more than 0.004 from 1.164 or 0.868, or its count above 1.0 changes. Added 2026-09-28: the headline called pay 'level' with manufacturing on the pooled 0.99x, and neither family is level.",
+      "actual": "{fam: (lambda v: (len(v), (sorted(v)[(len(v)-1)//2]+sorted(v)[len(v)//2])/2, len([x for x in v if x > 1])))([round(r['weekly_wage'] / D['m']['counties'][r['name']]['mfg_weekly_wage'], 4) for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in c]) for fam, c in (('chem', ('325','3252','3255')), ('prod', ('326','3261','3262')))}",
+      "falsified_if": "Either median pay ratio to all private manufacturing changes at two decimal places, or the number of pairings above it changes.",
       "breaks_if": "Revised figures put the middle chemical pairing at or below its county’s manufacturing pay, or the middle plastics and rubber pairing above it.",
-      "guards": "Among chemical pairings, 19 of 23 beat factory pay, with a median ratio of 1.16. Among plastics and rubber pairings, only 4 of 28 did, with a median of 0.87.",
+      "guards": "The median ratio for chemical pairings was 1.16. Plastics and rubber pairings had a median of 0.87.",
       "counts": [
         {
-          "figure": "1.16",
+          "figure": "chemical pairings was 1.16",
           "noun": "median ratio"
         },
         {
@@ -466,8 +468,8 @@
           "noun": "pairings"
         },
         {
-          "figure": "0.87",
-          "noun": "median"
+          "figure": "median of 0.87",
+          "noun": "plastics and rubber pairings"
         },
         {
           "figure": "4 of 28",
@@ -477,15 +479,15 @@
     },
     {
       "id": "wage-mfg-premium-context",
-      "text": "Manufacturing paid more on average than all jobs in each county.",
+      "text": "Private manufacturing as a whole averaged more per week than all jobs in each of the twelve counties. The median county ratio was 1.25× in 2025.",
       "source": "wages/data/mfg.json counties, mfg weekly wage over all-industry weekly wage",
-      "assert": "(lambda M: (lambda v: 1.245 <= sorted(v)[len(v)//2] <= 1.26 and len(v) == 12 and all(x > 1 for x in v))([c['mfg_weekly_wage'] / c['all_weekly_wage'] for c in M['counties'].values()]))(D['m'])",
-      "actual": "{n: round(c['mfg_weekly_wage'] / c['all_weekly_wage'], 2) for n, c in D['m']['counties'].items()}",
-      "falsified_if": "Any county's manufacturing wage drops to or below its all-jobs average, at which point 'in every one of the twelve counties' is false and the band must be rewritten before the build passes."
+      "assert": "(lambda v: len(v)==12 and min(v)>1 and tofixed((v[5]+v[6])/2,2)=='1.25')(sorted(c['mfg_weekly_wage']/c['all_weekly_wage'] for c in D['m']['counties'].values()))",
+      "actual": "(lambda v: (len(v),min(v),(v[5]+v[6])/2))(sorted(c['mfg_weekly_wage']/c['all_weekly_wage'] for c in D['m']['counties'].values()))",
+      "falsified_if": "Any county falls to or below its all-jobs average, or the median county ratio no longer rounds to 1.25."
     },
     {
       "id": "wage-mfg-overlap",
-      "text": "The broad chemical/plastics/rubber cover, NAICS325 and326, has 33,529 jobs out of 216,335 private manufacturing jobs, about one in six. The comparator includes the compared industries and does not identify other-factory pay.",
+      "text": "NAICS 325 and 326 account for 33,529 jobs out of 216,335 in private manufacturing, about one in six. The all-factory comparison includes both groups.",
       "source": "wages/data/wages.json cover against wages/data/mfg.json county mfg_emp",
       "assert": "(lambda cover, mfg: 0.14 <= cover / mfg <= 0.17 and mfg == 216335)(sum(r['emp'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325', '326')), sum(c['mfg_emp'] for c in D['m']['counties'].values()))",
       "actual": "(sum(r['emp'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325','326')), sum(c['mfg_emp'] for c in D['m']['counties'].values()))",

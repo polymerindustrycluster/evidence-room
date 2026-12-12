@@ -52,7 +52,7 @@ function sized(id, draw) {
 
 PV.figures([
   ["key", short(avgClosed), "per year in federal prime contract commitments",
-    "Seven finished fiscal years, 2025 dollars", {scope: "fed-closed-average"}]
+    "Average for seven full fiscal years", {scope: "fed-closed-average"}]
 ]);
 
 function bar(g, x, y, width, value, name, detail = usd(value)) {
@@ -62,22 +62,34 @@ function bar(g, x, y, width, value, name, detail = usd(value)) {
   txt(g, short(value), {x:x+width+6, y:y+12, class:"amount"});
 }
 
+const awards = A.award_2025_dollars;
+const awardLabel = short(awards).replace("M", " million");
 sized("fy", (g, w) => {
-  const left = 42, h = 34 + 32 * closed.length;
-  const scale = v => (w - left - 60) * v / Math.max(A.award, ...closed.map(fy => real[fy]));
-  // The two rules share a scale. Keep the bar-end amounts legible across both.
-  for (const [name, value, average] of [["Average", avgClosed, true], ["Grant", A.award, false]]) {
-    const x = left + scale(value);
-    txt(g, name + " " + short(value), {x:average ? x-15 : x+3, y:16, "text-anchor":average ? "end" : "middle", class:"amount"});
-    el("line", {x1:x, x2:x, y1:24, y2:h, stroke:average ? "#3a4448" : "#c85f0c",
-      "stroke-width":average ? 2 : 3, "stroke-dasharray":average ? "5 3" : "none"}, g);
+  const left = 38, gap = 34, top = 57;
+  const scale = v => (w - left - 59) * v / Math.max(awards, ...closed.map(fy => real[fy]));
+  const mid = left + scale((avgClosed + awards) / 2);
+  const rules = [
+    {x:left+scale(avgClosed), title:"Average", amount:short(avgClosed), dashed:true},
+    {x:left+scale(awards), title:"Awards", amount:awardLabel, dashed:false}
+  ];
+  for (const {x, title, amount, dashed} of rules) {
+    const anchor = dashed ? "end" : "start";
+    const pos = dashed ? Math.min(mid-7,x+20) : Math.max(mid+7,x-20);
+    txt(g, title, {x:pos, y:14, "text-anchor":anchor});
+    txt(g, amount, {x:pos, y:31, "text-anchor":anchor, class:"amount"});
+    // Run both reference lines through the space between rows, clear of every amount.
+    for (let i=0; i<=closed.length; i++) {
+      const y = top + i*gap;
+      el("line", {x1:x, x2:x, y1:y-16, y2:y-3, stroke:dashed ? "#3a4448" : "#c85f0c",
+        "stroke-width":dashed ? 2 : 3, "stroke-dasharray":dashed ? "5 3" : "none"}, g);
+    }
   }
   closed.forEach((fy, i) => {
-    const y = 40 + 32*i;
+    const y = top + gap*i;
     txt(g, fy, {x:0, y:y+12});
     bar(g, left, y, scale(real[fy]), real[fy], "Fiscal " + fy + " in 2025 dollars");
   });
-  return h+2;
+  return top + gap*closed.length;
 });
 
 // On narrow screens each name moves above its own bar. The amount stays at the end.
@@ -94,7 +106,7 @@ function ranked(id, rows) {
   });
 }
 const industries = {"326299":"All other rubber products", "326211":"Tires, excluding retreading",
-  "325510":"Paint and coatings", "326122":"Plastics pipe and fittings", "325998":"Other chemical preparations"};
+  "325510":"Paint and coatings", "326122":"Pipe code (includes air conditioners)", "325998":"Other chemical preparations"};
 ranked("na", codes.slice(0, 5).map(c => ({name:industries[c.code] || c.name, value:c.real})));
 const companies = {"RFD BEAUFORT INC.":"RFD Beaufort", "GOODYEAR TIRE & RUBBER COMPANY, THE":"Goodyear",
   "HDT EXPEDITIONARY SYSTEMS INC":"HDT Expeditionary Systems",
@@ -105,16 +117,21 @@ ranked("leads", A.leads.map(r => ({name:r.name, value:r.amount, detail:short(r.a
 
 function table(id, label, caption, head, rows, note) {
   const html = tableView(id, caption, head, rows, {label});
-  document.getElementById(id + "table").innerHTML = note
+  const host = document.getElementById(id + "table");
+  host.innerHTML = note
     ? html.replace("</details>", `<p class="tnote">${note}</p></details>`) : html;
+  // When wide tables stack on phones, each value keeps its own column label.
+  if (head.length > 3) {
+    for (const cell of host.querySelectorAll("tbody td")) cell.dataset.label = head[cell.cellIndex];
+  }
 }
-table("fy", "Fiscal years and the grant",
-  "Federal prime contract commitments by fiscal year. The average excludes the partial year. The grant is a separate comparison.",
+table("fy", "Fiscal years, average and awards",
+  `Net prime contract commitments by fiscal year. The lines compare the ${short(avgClosed)} annual average with ${awardLabel} in one-time Tech Hub awards, both in 2025 dollars. The average excludes partial 2026.`,
   ["Fiscal year", "2025 dollars", "Original dollars"],
-  [...fys.map(fy => [fy === PARTIAL ? fy+" (partial)" : fy, usd(real[fy]), usd(nom[fy])]),
-    ["Annual average", short(avgClosed), "—"], ["Tech Hub grant", short(A.award_2025_dollars).replace("M", " million"), usd(A.award)]],
-  `Including partial fiscal ${PARTIAL}, commitments total ${short(totalReal)} in 2025 dollars and ${short(totalNom)} at original prices.
-  Annual totals include reductions, even when a whole industry ends the year below zero.`);
+  fys.map(fy => [fy === PARTIAL ? fy+" (partial)" : fy, usd(real[fy]), usd(nom[fy])]),
+  `The seven grants totaled ${usd(A.award)} as awarded.
+  Including partial fiscal ${PARTIAL}, commitments total ${short(totalReal)} in 2025 dollars and ${short(totalNom)} at original prices.
+  Totals include reductions, even when a whole industry ends a year below zero.`);
 
 table("na", "All manufacturing categories in both groups",
   "Net commitments for chemical, plastics and rubber manufacturing, fiscal 2019 through partial 2026. The last column counts years with a reported amount.",
@@ -127,8 +144,8 @@ PV.tableTools("#natable", {placeholder:"Industry or code"});
 table("rc", "All contract recipients",
   "Prime contracts with activity in fiscal 2019 through partial 2026. Amounts cover whole contract lives, in original dollars.",
   ["Recipient", "Commitments", "Contracts", "Chief buyer", "Industry code", "Largest contract"],
-  R.recipients.map(r => [esc(Cap(r.name)), usd(r.total), r.awards, esc(r.agency), r.naics, usd(r.largest.amount)]),
-  `We combined ${R.meta.name_variants_merged} spelling variants. The count includes ${R.meta.zero_awards} contracts with zero net commitments.`);
+  R.recipients.map(r => [esc(Cap(r.name)), usd(r.total), r.awards, esc(r.agency.replace(/^Department of /, "")), r.naics, usd(r.largest.amount)]),
+  `Cabinet departments appear under their short names. We combined ${R.meta.name_variants_merged} spelling variants. The count includes ${R.meta.zero_awards} contracts with zero net commitments.`);
 PV.tableTools("#rctable", {placeholder:"Company, agency or code"});
 
 table("rg", "Contracts of $500,000 or more",
@@ -145,6 +162,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
 
 D.meta.basis = R.meta.basis;
 D.meta.sources = R.meta.source;
+D.meta.caution += " " + A.meta.caution;
 await PV.methodology({page:"federal-money", meta:D.meta, definitions:
   `We use the former PIC-12 counties of Northeast Ohio. They are ${FP.counties.join(", ")}.
   ${FP.differs.replace("the vault’s", "the older")}`});

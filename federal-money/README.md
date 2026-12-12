@@ -1,9 +1,9 @@
 # The Other Federal Money
 
-**How large is the Tech Hub award beside existing federal procurement?** Prime contracts
+**How large are the seven Tech Hub grants beside federal orders?** Prime contracts
 under chemical, plastics and rubber manufacturing codes average **$41.4 million a year in
-2025 dollars** across FY2019–FY2025 in PIC-12. The $51.0 million EDA implementation award
-is about **1.2 average years**. Finished years range from $20.5 million to $59.9 million.
+2025 dollars** across FY2019–FY2025 in PIC-12. The seven direct grants total
+$51.3 million at those prices, about **1.2 average years**. Finished years range from $20.5 million to $59.9 million.
 The average alone says little about next year’s orders.
 
 The industry-year series was refreshed on 8 September 2026. The company register retains
@@ -47,10 +47,26 @@ prices over federal fiscal years, which begin the preceding October. FY2026 is c
 at the 2025 index rather than extrapolated; it is partial and excluded from the headline
 average.
 
-The Tech Hub line is $51.0M as awarded. Restating the awards carrying FY2024 IDs produces
-$51.3M in 2025 dollars; either basis rounds to 1.2 finished-year averages. A competitive
-implementation grant and a procurement commitment differ in purpose; this comparison
-establishes scale, not additionality or economic impact.
+## Correction, 12 December 2026
+
+The opening comparison mixed the $51,001,413 face value of seven direct grants with
+contract commitments in 2025 dollars. For the chart, table and ratios, adjust the
+$9,721,802 under 2024 award IDs with the 2025 to 2024 price ratio. Leave the other
+five awards at their original values. This gives $51,257,220 in 2025 dollars.
+The earlier $8.9 million gap in fiscal 2019 should be **$8.6 million** at those prices.
+The awards and the contract obligations share one measure, dollars committed.
+They fund different activities.
+
+Sum `naics[].real` by fiscal year from 2019 through 2025. The $289,475,308 total
+gives a $41,353,615 annual mean. The grants equal 1.24 years, about 1.2.
+Two years exceeded them. Repeating the calculation in original dollars with
+`naics[].amount` and `techhub.json`’s `award` gives 1.40 years and no year above them.
+
+Fiscal 2019 totaled $59,892,432 in 2025 dollars. Subtract $51,257,220 for a difference
+of $8,635,212. Of the annual total, $21,692,819 went under code 326122, leaving
+$38,199,613 without it. The register lists an HDT air conditioner contract under
+that pipe code. Its $35,136,100 covers 2014 through 2020 in original dollars.
+The industry totals cannot isolate that contract’s share in fiscal 2019.
 
 ## Acquisition and rebuild
 
@@ -89,9 +105,8 @@ producer avoids rebuilding unrelated articles. The registry, `_data/SOURCES.json
 records the endpoints and filters.
 
 The award-register producer remains `fetch_fed_awards.py` → `derive_fed_awards.py`.
-Its original raw pull was unavailable in the source holdings used for this revision.
-The retained published register was checked internally; the complete annual acquisition
-does not independently verify that older register. A new award pull is a new source
+For the December revision we rebuilt all 6,630 contracts from the saved register pull.
+The separate annual acquisition cannot check that register. A new award pull is a new source
 vintage and must be reviewed before replacing those company amounts.
 
 ## Correction: 8 September 2026
@@ -149,9 +164,7 @@ $214.6B nominal unfiltered total. We leave that difference unassigned. Direct pa
 that nominal total. The historical September 1 correction retains its original $235.5B
 vintage; it is not the refreshed current total.
 
-The prime-contract award-type filter excludes research grants. NEO-SMART and TARDISS
-illustrate that boundary; TARDISS is not presented as a
-measured PIC-12 research award. The records cannot allocate company shares of a particular
+The prime-contract award-type filter excludes research grants. The National Science Foundation named Ohio State University on award 2330145 for TARDISS. Its address outside the twelve counties cannot locate the research. The records cannot allocate company shares of a particular
 fiscal year's total or establish who would win a future procurement.
 
 TARDISS is excluded by the prime-contract award-type filter. The former article text
