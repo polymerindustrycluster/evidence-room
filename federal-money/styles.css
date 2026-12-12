@@ -27,7 +27,6 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
 .foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
 .foot p{margin:0 0 12px}
 .foot a{color:var(--teal)}
-.foot-more{font-size:var(--fs-3);font-weight:700;color:var(--teal)}
 .foot-note{font-size:var(--fs-4);color:var(--muted)}
 .foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
 

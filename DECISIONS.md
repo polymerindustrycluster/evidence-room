@@ -655,3 +655,31 @@ The owner set one check that every story with a completed pitch must pass. A sto
 This ruling replaces the compulsory visible key figure tile of 9 December. Every listed story still has one verified key figure. When the standfirst states it, the tile goes, and the value, label and claim live in `claims.json` as `key_figure`. `tools/shots.mjs` reads it from there for the hub card and the Key figures row, and `tools/disclosure.mjs` and `tools/onestyle.mjs` accept it. `tools/_keyfigure.mjs` decides whether a standfirst states a figure. It compares the same quantity with its sign, currency, unit and any ratio, and accepts spellings the data declares in `also_printed_as`. The editor settles cases it cannot read, such as a shown tile repeated in words. A gate cannot judge whether the standfirst keeps the claim's limits, whether the closer answers the question, or whether the plant point is useful; the review does. Freight was the only page with a pitch record on 11 December. The 25 rewrites must meet the standard when they come off the pending list, one at a time.
 
 One budget ceiling rises with this change (owner, 12 December). Freight's total words rise from 1,512 to 1,642: the partner tables are now in the page itself, and the page now says how trips inside the zone count and how the margins were tested. Defense awards and Cost Scissors stay at their ceilings. Defense awards' charts sit closer together to make room for its corrections footer, and Cost Scissors' key keeps May on Ohio power's last reading in fewer words.
+
+## 2026-12-11 — One template pass from the UI review
+
+A review against Upshot, Silver Bulletin and The Pudding pages found template faults a
+reader notices on a phone. They are fixed once in `_shared/` and written into `DESIGN.md`,
+which the rewrite lanes follow.
+
+- One white masthead on every page. The mark and the name are one link home; "All stories"
+  and "Key figures" sit beside it. A mark that did nothing when clicked, and a scorecard no
+  first screen mentioned, were the faults.
+- "All stories" lands at the top of the four features, so all 24 stories follow in order
+  and none is listed twice (controller ruling: no ceiling rises).
+- Read next is generated for every story from the hub's order: the next story in its group
+  and the first story of the next group. Every story is now reachable; before, every branch
+  from the four features reached 11 of 24. Each link is the target's question.
+- Under the first chart: source, then "This finding breaks if", then the chart's table, so
+  an opened table cannot push the condition or the source out of sight.
+- Tables lose the 420 px minimum and open a long table on its first ten rows. The rest are
+  hidden whole by their place, so a sort shows a new first ten; a filter shows every match and
+  clearing it restores the reader's choice (PR review, 12 December 2026). A pinned row label
+  was tried and dropped (owner, 12 December 2026): column widths follow the visible rows, so
+  after a sort or a late render the pinned cell covered digits. Keeping the label in view on a
+  phone is a follow-up.
+- "Words on this page", "What would prove this page wrong" and the methodology are one run
+  of compact rows; the strong rule is the closer's. The challenge opens on the specific
+  tests. The methodology keeps its order, since "Reproduce this" spells out the terms the limits use.
+- The credit gives the date and the control their own line, and the control is named for
+  both checks and citation. Disclosure summaries are 44 px tall on phones.
