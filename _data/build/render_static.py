@@ -474,6 +474,23 @@ def freight_regions(data: dict) -> dict[str, str]:
     return {"partner-tables": "\n".join(tables)}
 
 
+def forty_billion_regions(data: dict) -> dict[str, str]:
+    """Forty-billion's opening chart as a table, so its twin holds every bar without scripting."""
+    f = data["figures"]
+    rows = [("Claimed contribution to GDP", "No year given", "Ohio’s polymer industry", f'{f["claim"]["value"]}+'),
+            ("GDP", f["products"]["year"], "Plastics and rubber products", f["products"]["value"]),
+            ("Manufacturing value added", f["three"]["year"], f["three"]["scope"], f["three"]["value"]),
+            ("Manufacturing value added", f["proxy"]["year"], "Products, resins and synthetics", f["proxy"]["value"]),
+            ("Revenue estimate", f["revenue"]["year"], "Ohio share of two US markets", f["revenue"]["value"])]
+    body = "".join(f'<tr><th scope="row">{html.escape(m)}</th><td>{y}</td><td>{html.escape(c)}</td><td>${v}</td></tr>'
+                   for m, y, c, v in rows)
+    return {"amounts-table": (
+        '<details class="pv-table" data-pv-for="amounts" data-pv-twin="amounts"><summary>Table view: the five figures</summary>'
+        '<div class="pv-tablewrap"><table><caption>Billions of dollars, each in its own year</caption><thead><tr>'
+        '<th scope="col">Measure</th><th scope="col">Year</th><th scope="col">Covers</th><th scope="col">Billion dollars</th>'
+        f'</tr></thead><tbody>{body}</tbody></table></div></details>')}
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -485,6 +502,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
+    out["forty-billion"] = forty_billion_regions(_load("forty-billion", "data", "forty-billion.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():
