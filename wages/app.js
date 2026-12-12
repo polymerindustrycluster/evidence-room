@@ -142,7 +142,12 @@ document.getElementById("premtable").innerHTML = tableView("prem",
   rows.map(r => [r.name + ", " + names[r.naics] + (r.naics.length === 3 ? " (group)" : ""),
     r.vs_local_all.toFixed(2), r.vs_us.toFixed(2), money(r.weekly_wage), N(r.emp)]),
   {label:"All counties and industries"});
-PV.tableTools("#premtable", {placeholder:"County or industry"});
+const {filter} = PV.tableTools("#premtable", {placeholder:"County or industry"});
+const link = document.createElement("a");
+link.download = "wages.json";
+link.href = URL.createObjectURL(new Blob([JSON.stringify(D)], {type:"application/json"}));
+link.textContent = "Download wage data";
+filter.parentElement.append(link);
 
 const groups = [
   ["Above local pay, below US industry", true, false],

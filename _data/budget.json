@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 7041,
+   "words_total": 7024,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -253,7 +253,7 @@
   "wages": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3315,
+   "words_total": 3292,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,

@@ -125,6 +125,14 @@ function table(id, label, caption, head, rows, note) {
     for (const cell of host.querySelectorAll("tbody td")) cell.dataset.label = head[cell.cellIndex];
   }
 }
+function tableTools(host, placeholder, name, source) {
+  const {filter} = PV.tableTools(host, {placeholder});
+  const link = document.createElement("a");
+  link.download = name + ".json";
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(source)], {type:"application/json"}));
+  link.textContent = `Download ${name} data`;
+  filter.parentElement.append(link);
+}
 table("fy", "Fiscal years, average and awards",
   `Net prime contract commitments by fiscal year. The lines compare the ${inMillions(avgClosed)} annual average with ${inMillions(awards)} in one-time Tech Hub awards, both in 2025 dollars. The average excludes partial 2026.`,
   ["Fiscal year", "2025 dollars", "Original dollars"],
@@ -139,14 +147,14 @@ table("na", "All manufacturing categories in both groups",
   codes.map(r => [esc(r.name), usd(r.real), usd(r.amount), r.code, r.years.size]),
   `USAspending reports ${D.naics.length} of the ${codes.length * fys.length} possible industry and year combinations.
   A missing entry does not establish zero activity.`);
-PV.tableTools("#natable", {placeholder:"Industry or code"});
+tableTools("#natable", "Industry or code", "industry", D);
 
 table("rc", "All contract recipients",
   "Prime contracts with activity in fiscal 2019 through partial 2026. Amounts cover whole contract lives, in original dollars.",
   ["Recipient", "Commitments", "Contracts", "Chief buyer", "Industry code", "Largest contract"],
   R.recipients.map(r => [esc(Cap(r.name)), usd(r.total), r.awards, esc(r.agency.replace(/^Department of /, "")), r.naics, usd(r.largest.amount)]),
   `Cabinet departments appear under their short names. We combined ${R.meta.name_variants_merged} spelling variants. The count includes ${R.meta.zero_awards} contracts with zero net commitments.`);
-PV.tableTools("#rctable", {placeholder:"Company, agency or code"});
+tableTools("#rctable", "Company, agency or code", "contract", R);
 
 table("rg", "Contracts of $500,000 or more",
   "Whole contract commitments in original dollars. Years give the period of performance. The issuing office supplied the descriptions, some incomplete.",
@@ -154,7 +162,7 @@ table("rg", "Contracts of $500,000 or more",
   R.register.map(r => [esc(Cap(r.recipient)), usd(r.amount), esc(r.sub_agency), r.naics,
     `${r.start.slice(0,4)}–${r.end.slice(0,4)}`, esc(r.what),
     `<a href="https://www.usaspending.gov/award/${encodeURIComponent(r.usaspending_id)}">USAspending</a>`]));
-PV.tableTools("#rgtable", {placeholder:"Recipient, office or purchase"});
+tableTools("#rgtable", "Recipient, office or purchase", "contract", R);
 
 table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants as awarded",
   ["Lead", "Grant", "Project"], A.leads.map(l => [esc(l.name), short(l.amount), esc(l.funds)]));

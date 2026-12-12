@@ -8,6 +8,8 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
 .pv-table :is(td,th) {padding:8px 6px}
 .pv-table td {white-space:nowrap}
 .pv-table thead th {white-space:normal}
+.pv-table th.pv-sortable {height:44px}
+.pv-tools a,.pv-differs a {display:inline-flex;align-items:center;min-height:44px}
 .pv-table summary,.pv-more summary {min-height:44px;align-content:center}
 .pv-table th[scope=row] {min-width:7em}
 @media (scripting:none) {
