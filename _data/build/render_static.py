@@ -628,6 +628,52 @@ def location_quotient_regions(data: dict) -> dict[str, str]:
     }
 
 
+def cluster_health_regions(health: dict, places: dict) -> dict[str, str]:
+    """Cluster health's five chart tables, so each holds its rows without scripting."""
+    def n(v):  # Math.round(v).toLocaleString("en-US")
+        return f"{math.floor(v + 0.5):,}"
+    def loc(v):  # toLocaleString("en-US"): at most three decimals
+        return f"{v:,.3f}".rstrip("0").rstrip(".")
+    def js(v):  # String(v), with a true minus
+        return (str(int(v)) if v == int(v) else str(v)).replace("-", "−")
+    signed = lambda v: ("−" if v < 0 else "+") + f"{abs(v):.1f}%"
+    fmt = {"n": n, "x2": lambda v: f"{v:.2f}×", "x3": lambda v: f"{v:.3f}×", "usd_m2": lambda v: f"${v / 1e6:.2f}M"}
+    def point(s, side):
+        return f'{fmt[s["fmt"]](s[side]["value"])} in {s.get("year_prefix", "")}{s[side]["year"]}'
+    def table(id_, caption, head, rows):
+        label = caption.split(". ")[0]
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {label}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    tiles = health["tiles"]
+    return {
+        "workplaces-history": table("workplaces-history", "All eleven annual observations",
+                                    ["Year", "Annual-average jobs", "Annual-average establishments"],
+                                    [(r["year"], n(r["jobs"]), n(r["establishments"])) for r in places["groups"][0]["series"]]),
+        "workplaces-comparisons": table("workplaces-comparisons", "Ohio, US, bordering states and manufacturing",
+                                        ["Geography / industry", "Jobs change, 2022–2025", "Establishments change, 2022–2025"],
+                                        [(f'{g["name"]} / {g["naics"]}', signed(g["windows"][0]["jobs_pct"]),
+                                          signed(g["windows"][0]["establishments_pct"])) for g in places["groups"]]),
+        "workplaces-county-rows": table("workplaces-county-rows", "All twelve county contributions",
+                                        ["County", "Jobs, 2022", "Jobs, 2025", "Job change", "Establishments, 2022", "Establishments, 2025"],
+                                        [(r["name"], n(r["jobs_2022"]), n(r["jobs_2025"]), js(r["jobs_change"]),
+                                          n(r["establishments_2022"]), n(r["establishments_2025"])) for r in places["counties"]]),
+        "stand-table": table("stand", "Each measure in its latest year, against the lowest and highest years of its own published run",
+                             ["Measure", "Latest", "Its lowest year", "Its highest year", "Where it sits", "Better end"],
+                             [(t["dimension"], f'{fmt[s["fmt"]](s["value"])} in {s.get("year_prefix", "")}{s["year"]}',
+                               point(s, "low"), point(s, "high"), s["rank_words"][:1].upper() + s["rank_words"][1:], s["merit_short"])
+                              for t in sorted(tiles, key=lambda t: t["standing"]["position"]) for s in [t["standing"]]]),
+        "move-table": table("move", "This year’s change against each measure’s own record of year-to-year change",
+                            ["Measure", "This year", "What it usually moves", "Furthest it has moved", "Reading"],
+                            [(t["dimension"], t["direction"]["words"], loc(t["band"]["median_prior"]), loc(t["band"]["max_prior"]),
+                              f'{t["band"]["typicals"]:.2f} times its usual move')
+                             for t in sorted(tiles, key=lambda t: -t["band"]["typicals"])]),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -643,6 +689,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["value-per-worker"] = value_per_worker_regions(_load("value-per-worker", "data", "value-added.json"))
     out["patents"] = patents_regions(_load("patents", "data", "patents.json"), _load("patents", "data", "patents-no-us-inventor.json"))
     out["location-quotient"] = location_quotient_regions(_load("location-quotient", "data", "lq.json"))
+    out["cluster-health"] = cluster_health_regions(_load("cluster-health", "data", "health.json"), _load("cluster-health", "data", "workplaces.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():
