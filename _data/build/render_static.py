@@ -553,6 +553,81 @@ def patents_regions(data: dict, grants: dict) -> dict[str, str]:
     }
 
 
+def location_quotient_regions(data: dict) -> dict[str, str]:
+    """Location quotient's chart tables, so each holds its rows without scripting; app.js
+    redraws only the trend table, when a reader picks another industry."""
+    def num(v):  # toLocaleString("en-US")
+        return f"{v:,.0f}" if v == int(v) else f"{v:,.3f}".rstrip("0")
+    def fx(v):  # app.js fx(): never a rounded-up digit, one decimal at 10 and above
+        s = f"{v:.1f}" if v >= 10 else f"{v:.2f}" if math.floor(v * 100 + 0.5) % 10 else f"{v:.1f}"
+        return s + "×"
+    def table(id_, caption, head, rows):
+        label = caption.split(". ")[0]
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {label}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    latest = data["meta"]["years"][1]
+    cnty = [a for a in data["areas"] if a["code"] not in ("39000", "US000")]
+    codes = {a["code"] for a in cnty}
+    cells = data["cells"]
+    comp = {(c["naics"], c["year"]): c for c in data["composite"]}
+    cell = {(c["name"], c["naics"], c["year"]): c for c in cells}
+    years = sorted({c["year"] for c in data["composite"]})
+
+    trend = sorted((c for c in data["composite"] if c["naics"] == "3255" and c["lq"]), key=lambda c: c["year"])
+    def nat_share(y):
+        v = [(c["emp"] / c["local_total"]) / c["lq"] for c in cells if c["year"] == y and c["naics"] == "3255"
+             and c["lq"] and c["emp"] and c["local_total"] and c["area"] in codes]
+        return sum(v) / len(v)
+    always = [a["code"] for a in cnty if all(any(c["year"] == y and c["area"] == a["code"] and c["naics"] == "3255"
+                                                 and c["lq"] for c in cells) for y in years)]
+    fixed = []
+    for y in years:
+        sel = [c for c in cells if c["year"] == y and c["naics"] == "3255" and c["area"] in always]
+        emp, tot = sum(c["emp"] for c in sel), sum(c["local_total"] for c in sel)
+        fixed.append((y, (emp / tot) / nat_share(y), emp))
+    def heat_key(a):
+        k = (cell.get((a["name"], "3255", latest)) or {}).get("lq")
+        return (0, -k) if k is not None else (1, -((cell.get((a["name"], "326", latest)) or {}).get("lq") or 0))
+    def missing(c):
+        if not c or (c.get("emp") is None and not c.get("suppressed")):
+            return "no row in the bureau’s file"
+        return "withheld" if c.get("suppressed") else "location quotient unavailable"
+    pts = [c for c in cells if c["year"] == latest and c["area"] in codes and c["lq"] and c["emp"]]
+    top = sorted(pts, key=lambda c: -c["lq"])[:12]
+    v = data["meta"]["verification"]
+    return {
+        "trend-table": table("trend", f'Concentration against the national share, by year · {trend[0]["label"]}',
+                             ["Year", "× the national share", "Jobs", "Separate sites", "Counties withheld",
+                              "Counties with no row in the bureau’s file"],
+                             [(c["year"], fx(c["lq"]), num(c["emp"]), num(c["estabs"]), c["counties_suppressed"],
+                               c["counties_no_row"]) for c in trend]),
+        "twist-table": table("twist", "Paint concentration on a fixed base and on the disclosed base, by year",
+                             ["Year", "Same five counties", "All disclosed", "Counties disclosed", "Fixed-base jobs"],
+                             [(y, fx(lq), fx(comp[("3255", y)]["lq"]), comp[("3255", y)]["counties_counted"], num(emp))
+                              for y, lq, emp in fixed]),
+        "heat-table": table("heat", f'Location quotient by county and industry, {latest} · '
+                                    f'{len(pts)} of {len(cnty) * len(data["naics"])} cells disclosed',
+                            ["County", *(n["label"].replace("&", "&amp;") for n in data["naics"])],
+                            [(a["name"], *((f'{c["lq"]:.2f}' if c and c.get("lq") is not None else missing(c))
+                                           for c in (cell.get((a["name"], n["code"], latest)) for n in data["naics"])))
+                             for a in sorted(cnty, key=heat_key)]),
+        "scatter-table": table("scatter", f"Concentration against employment, {latest}",
+                               ["County", "Industry", "× the national share", "Jobs", "Separate sites"],
+                               [(c["name"], c["label"].replace("&", "&amp;"), fx(c["lq"]), num(c["emp"]), num(c["estabs"]))
+                                for c in top]),
+        "resid-table": table("resid", "Reproduction check against the bureau’s published location quotient",
+                             ["Measure", "Value"],
+                             [("Cells checked", num(v["cells_checked"])),
+                              ("Mean absolute error", f'{v["mean_abs_residual"]:.6f}'),
+                              ("Worst error", f'{v["max_abs_residual"]:.6f}'),
+                              ("Cells withheld by BLS", num(sum(1 for c in cells if c.get("suppressed"))))]),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -567,6 +642,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["forty-billion"] = forty_billion_regions(_load("forty-billion", "data", "forty-billion.json"))
     out["value-per-worker"] = value_per_worker_regions(_load("value-per-worker", "data", "value-added.json"))
     out["patents"] = patents_regions(_load("patents", "data", "patents.json"), _load("patents", "data", "patents-no-us-inventor.json"))
+    out["location-quotient"] = location_quotient_regions(_load("location-quotient", "data", "lq.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():

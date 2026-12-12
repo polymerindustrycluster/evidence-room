@@ -45,11 +45,11 @@
     }
   },
   "location-quotient": {
-    "inputs": "b4fe1ac60df87bf67379aa8a6ee58d4a7b2ebd265a7555ce04aaedae42413aa7",
+    "inputs": "7a4f9f91c0ae9c2c25a8ff7abd93b399a758f6f9074ccd0ff226e77866e5bc13",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
-      "value": "at least 5.96×",
-      "label": "paint & coatings",
+      "value": "At least 5.96×",
+      "label": "paint’s concentration in local jobs",
       "claim": "lq-paint-latest"
     }
   },
