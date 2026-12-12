@@ -229,3 +229,7 @@ table.cov tbody tr:hover{background:#F0EDE8}
 @media (max-width: 760px){
   .foot-links{grid-template-columns:1fr}
 }
+/* phone tap targets: chips, the CSV button, company links and two shared-library controls */
+@media (max-width: 760px) {
+  .chips button, .reshead button, .card h3 a, .pv-credit-when button, .pv-method-note a { display: inline-flex; align-items: center; min-height: 44px; }
+}
