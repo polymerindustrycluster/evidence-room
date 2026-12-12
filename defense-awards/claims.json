@@ -10,7 +10,7 @@
   },
   "plant": [
     {
-      "text": "These records count awards, not applications: they show which department funded Ohio firms, not your odds of winning.",
+      "text": "These records count awards, not applications, so they cannot give your odds of winning.",
       "claims": [
         "defense-share"
       ]
@@ -58,8 +58,8 @@
           "noun": "nationally"
         },
         {
-          "figure": "Pooled, the gap was 15.8 points",
-          "noun": "gap"
+          "figure": "led by 15.8 points in award counts",
+          "noun": "Ohio"
         },
         {
           "figure": "without Ohio’s five most-awarded",
@@ -131,11 +131,11 @@
         },
         {
           "figure": "271 awards",
-          "noun": "left out"
+          "noun": "Without"
         },
         {
           "figure": "63.3%",
-          "noun": "remaining awards"
+          "noun": "the rest"
         },
         {
           "figure": "12.4 points above",

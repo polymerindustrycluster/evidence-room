@@ -437,21 +437,19 @@ def defense_regions(data: dict) -> dict[str, str]:
     paragraphs = {
         "totals": (
             f'Defense made {ohio["defense"]:,} of {ohio["rows"]:,} Ohio awards and '
-            f'{us["defense"]:,} of {us["rows"]:,} US awards. In Ohio it awarded '
-            f'${ohio["defense_dollars"]/1e6:.1f} million of ${ohio["dollars"]/1e6:.1f} million. '
-            f'Nationwide it awarded ${us["defense_dollars"]/1e9:.2f} billion of ${us["dollars"]/1e9:.2f} billion.'),
+            f'{us["defense"]:,} of {us["rows"]:,} US awards. It awarded '
+            f'${ohio["defense_dollars"]/1e6:.1f} million of ${ohio["dollars"]/1e6:.1f} million in Ohio '
+            f'and ${us["defense_dollars"]/1e9:.2f} billion of ${us["dollars"]/1e9:.2f} billion nationwide.'),
         "trimmed": (
-            f'When Ohio’s {trim["firms_removed"]} most-awarded firms and their {trim["removed"]} awards '
-            f'are left out, Defense made {trim["share"]:.1f}% of the remaining awards, '
+            f'Without Ohio’s {trim["firms_removed"]} most-awarded firms and their {trim["removed"]} awards, '
+            f'Defense made {trim["share"]:.1f}% of the rest, '
             f'{trim["gap"]:.1f} points above the US share.'),
         "polymer": (
-            f'Of the {polymer["rows"]} Ohio awards matching the polymer word list, Defense made '
-            f'{polymer["defense"]} ({100*polymer["defense"]/polymer["rows"]:.0f}%). With so few, that share '
-            f'could lie anywhere from {polymer["interval"][0]:.0f} to '
-            f'{polymer["interval"][1]:.0f}%, which takes in the {ohio["share"]:.0f}% of all Ohio awards.'),
+            f'Defense made {polymer["defense"]} of the {polymer["rows"]} Ohio awards matching the polymer word list '
+            f'({100*polymer["defense"]/polymer["rows"]:.0f}%) and {ohio["defense"]:,} of all {ohio["rows"]:,} Ohio awards ({ohio["share"]:.0f}%).'),
         "redactions": (
-            f'For {redacted["us"]} Defense awards nationwide, including {redacted["ohio"]} in Ohio, '
-            'the abstract held only a redaction marker. Only the title could match.'),
+            f'For {redacted["us"]} Defense awards nationwide, {redacted["ohio"]} in Ohio, '
+            'the abstract was redacted, so only the title could match.'),
     }
     regions = {key: f'<p id="{key}">{value}</p>' for key, value in paragraphs.items()}
     years = " ".join(f'The award-count gap was {row["gap"]:.1f} points in {year}.'

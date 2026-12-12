@@ -56,9 +56,10 @@ table("statestable", "states", "Defense share of awards", ["State", "Share"],
   d.states.map(r => [r.name, pct(r.share)]), {twin: "states", label: "all 26 states", ids: d.states.map(r => r.name)});
 
 await PV.methodology({page: "defense-awards", meta: {...d.meta,
-  definition: "One row is one award in the Small Business Innovation Research (SBIR) or Small Business Technology Transfer (STTR) program, any phase, to a firm at its recorded address.",
-  method: "The national share includes DC and territories; the state ranking leaves them out.",
-  bases: "The award file held " + count(d.file_rows) + " rows. We left out " + d.excluded_year + ", for which it held only " + d.excluded_2024 + ".",
-  source: d.meta.source,
-  limitations: "The file gives no applications, win rates or reason for the Ohio gap. The polymer screen matches eleven words listed in the README."}});
+  definition: "One row is one award, any phase, placed at the firm’s recorded address; the work may happen elsewhere.",
+  method: "The national share includes DC and territories. The five-firm test groups Ohio firm names lowercased, without punctuation.",
+  bases: "We left out " + d.excluded_year + ", for which the " + count(d.file_rows) + "-row award file held only " + d.excluded_2024 + " awards. Its yearly counts differ from the SBA directory’s by " +
+    Object.values(d.years).map(r => (r.difference > 0 ? "+" : "−") + Math.abs(r.difference)).join(", ") + " for " + Object.keys(d.years)[0] + "–" + Object.keys(d.years).at(-1).slice(2) + ".",
+  source: d.meta.source + " Dollars are award amounts as recorded.",
+  limitations: "The file gives no applications or win rates. The polymer screen matches eleven whole words, <a href=\"https://github.com/polymerindustrycluster/evidence-room/blob/main/defense-awards/README.md#two-steps-the-page-names-but-does-not-spell-out\">listed here</a>. As a model calculation, the matched share’s exact " + d.polymer.confidence + "% binomial interval is " + d.polymer.interval.map(Math.round).join("–") + "%."}});
 })();
