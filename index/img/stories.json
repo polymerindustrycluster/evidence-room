@@ -99,11 +99,11 @@
     }
   },
   "realwage": {
-    "inputs": "02878c26b0276d536d46279855c18d91d02804b841ca10055de4f51dc6e8ec7a",
+    "inputs": "be97002a3e82aabc096b9e36d0bbfee189d7fda6d6d459eb3f0ca22bfe79659c",
     "alt": "The 29 metros with at least 2,000 plastics and rubber jobs, ranked by what the 2024 average weekly wage buys at US-average prices. Akron’s $1,291 a week buys like $1,383, 8th; on the wage alone it ranks 13th.",
     "figure": {
       "value": "#8",
-      "label": "of 29 large plastics-and-rubber metros, on what 2024 average pay buys",
+      "label": "of 29 plastics-and-rubber metros, on what 2024 average pay buys",
       "claim": "rw-flip"
     }
   },
@@ -162,7 +162,7 @@
     }
   },
   "chain": {
-    "inputs": "a3806019926a9d27967573ca1c90c0511bc745334daf8105e45fc218c11f676e",
+    "inputs": "15b99bef9bb491d8dfe1b642055c6a848de5488dd23645ae6250a7b0f5f5929e",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -171,11 +171,11 @@
     }
   },
   "reach": {
-    "inputs": "19c0dff342a1f3f0a83d3074c3879a0b94dade8208d172184276619b691fb0f9",
+    "inputs": "9cb7c649f8da6fef37b3361dfd68b9bb7b7150ff74fdf94d495f30f0ac756aca",
     "alt": "Of 1,222 polymer papers naming a corresponding author, 985 name one at Akron or Case Western and 237 name one elsewhere. Another 226 name none and are left out of the count.",
     "figure": {
       "value": "81%",
-      "label": "contact here",
+      "label": "of named contacts local",
       "claim": "rch-region-leads"
     }
   },
