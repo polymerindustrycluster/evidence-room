@@ -434,7 +434,7 @@
     ],
     [
      "run order",
-     "fetch_rest.py FIRST, then fetch_chain_prices.py. The second appends the feedstock and resin links to fred.json; running fetch_rest.py after it overwrites the file and silently drops them."
+     "fetch_rest.py first, then fetch_chain_prices.py. The second appends the feedstock and resin links to fred.json; running fetch_rest.py after it overwrites the file and silently drops them."
     ]
    ],
    "pages": [
