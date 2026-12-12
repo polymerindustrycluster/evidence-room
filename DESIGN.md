@@ -99,7 +99,8 @@ start their own line.
   the claim needs, name the selection in the title, and keep the full ordered list in the table,
   where the filter finds any row. The axis keeps its real zero; a tiny bar is never lengthened.
 - A table fits the column: headers wrap, cells are tight on a phone, and no table sets a minimum
-  width wider than the screen. A table too wide anyway keeps its row label pinned while it pans.
+  width wider than the screen. A table too wide anyway pans whole; nothing is pinned over its
+  values.
   A table of more than a dozen rows opens on its first ten with a button to show every row; the
   filter and the download sit above the rows. Every row stays in the page, and the filter
   reaches any row.

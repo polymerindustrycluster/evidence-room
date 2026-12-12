@@ -672,10 +672,12 @@ which the rewrite lanes follow.
   from the four features reached 11 of 24. Each link is the target's question.
 - Under the first chart: source, then "This finding breaks if", then the chart's table, so
   an opened table cannot push the condition or the source out of sight.
-- Tables lose the 420 px minimum, pin the row label while panning, and open a long table on
-  its first ten rows. The rest are hidden whole by their place, so a sort shows a new first
-  ten; a filter shows every match and clearing it restores the reader's choice (PR review,
-  12 December 2026).
+- Tables lose the 420 px minimum and open a long table on its first ten rows. The rest are
+  hidden whole by their place, so a sort shows a new first ten; a filter shows every match and
+  clearing it restores the reader's choice (PR review, 12 December 2026). A pinned row label
+  was tried and dropped (owner, 12 December 2026): column widths follow the visible rows, so
+  after a sort or a late render the pinned cell covered digits. Keeping the label in view on a
+  phone is a follow-up.
 - "Words on this page", "What would prove this page wrong" and the methodology are one run
   of compact rows; the strong rule is the closer's. The challenge opens on the specific
   tests. The methodology keeps its order, since "Reproduce this" spells out the terms the limits use.

@@ -283,7 +283,7 @@ footer .pv-status{margin:0 auto 18px}
 .pv-table summary:hover{color:var(--hover)}
 .pv-tablewrap{overflow-x:auto;margin:10px 0 0;max-width:100%}
 details.pv-table:not([open]) .pv-tablewrap{display:none}
-.pv-table table{border-collapse:separate;border-spacing:0;width:100%}  /* each cell draws its own rule, so a pinned label keeps it while the row pans */
+.pv-table table{border-collapse:collapse;width:100%}
 .pv-table caption{text-align:left;font-size:var(--fs-4);color:var(--muted);padding:0 0 8px}
 .pv-table th,.pv-table td{padding:7px 12px;border-bottom:1px solid var(--line);
   text-align:right;font-variant-numeric:tabular-nums}
@@ -292,15 +292,9 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
 .pv-table thead th:first-child{text-align:left}
 /* PHONE TABLES (UI review, 11 December 2026): a blanket 420px minimum put every three-column
    table past a 350px column. Headers wrap and cells tighten instead; a table still too wide
-   pins its row label while it pans. A long table opens on its first ten rows; the rest are
-   hidden whole, by place, so a sort shows the new first ten. A filter shows every match and
-   hides the button until it is cleared. The pinned label column keeps its heading, and a
-   pan stops on whole columns, its right edge included, so no value sits under the label
-   (PR review, 12 December 2026; picviz.js snapTable). */
-.pv-tablewrap :is(thead tr:first-child > :first-child,th[scope=row],tbody td:first-child){position:sticky;left:0;z-index:1;
-  background:var(--bg,#fff)}
-.pv-tablewrap.pv-snap{scroll-snap-type:x mandatory}
-.pv-tablewrap.pv-snap tbody tr > :not(:first-child){scroll-snap-align:start}
+   pans whole, with nothing pinned over its values (owner, 12 December 2026). A long table
+   opens on its first ten rows; the rest are hidden whole, by place, so a sort shows the new
+   first ten. A filter shows every match and hides the button until it is cleared. */
 .pv-tablewrap.pv-short:not(.pv-filtered) tbody tr:nth-child(n+11){display:none}
 .pv-tablewrap.pv-filtered + .pv-more-rows{display:none}
 .pv-more-rows{display:block;min-height:44px;margin:4px 0 0;padding:0;font:inherit;font-size:var(--fs-4);
@@ -524,7 +518,7 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
 .band.tint{background:none}
 
 /* Table filter/sort bar for pages that ship a long register (ported with tableTools). */
-.pv-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.pv-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}  /* the gap keeps a tap on the filter off the fold's summary (12 December 2026) */
 .pv-tools label{font-size:var(--fs-4);font-weight:700;color:var(--muted)}
 .pv-tools input{flex:1 1 200px;max-width:300px;min-height:44px;box-sizing:border-box;padding:7px 10px;font:inherit;font-size:14.5px;
   border:1px solid var(--line);background:#fff;color:var(--text)}
