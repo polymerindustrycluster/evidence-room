@@ -485,10 +485,34 @@ def forty_billion_regions(data: dict) -> dict[str, str]:
     body = "".join(f'<tr><th scope="row">{html.escape(m)}</th><td>{y}</td><td>{html.escape(c)}</td><td>${v}</td></tr>'
                    for m, y, c, v in rows)
     return {"amounts-table": (
-        '<details class="pv-table" data-pv-for="amounts" data-pv-twin="amounts"><summary>Table view: the five figures</summary>'
+        '<details class="pv-table" data-pv-for="amounts"><summary>Table view: the five figures</summary>'
         '<div class="pv-tablewrap"><table><caption>Billions of dollars, each in its own year</caption><thead><tr>'
         '<th scope="col">Measure</th><th scope="col">Year</th><th scope="col">Covers</th><th scope="col">Billion dollars</th>'
         f'</tr></thead><tbody>{body}</tbody></table></div></details>')}
+
+
+def value_per_worker_regions(data: dict) -> dict[str, str]:
+    """Value per worker's two Census charts as tables, so each twin holds its rows without scripting."""
+    pct = lambda v: ("−" if v < 0 else "+") + f"{abs(v):.2f}%"
+    def table(id_, summary, caption, head, rows):
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {summary}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    years = data["years"]
+    rates = [(y, f'${r["ohio"]["6"]["HOURS"]["ohio"]:.2f}', f'${r["ohio"]["6"]["HOURS"]["us_at_ohio_mix"]:.2f}',
+              pct(r["ohio"]["6"]["HOURS"]["gap_pct"])) for y, r in years.items()]
+    gap = lambda s: pct(s["gap_low_pct"]) if s["exact"] else f'{pct(s["gap_low_pct"])} to {pct(s["gap_high_pct"])}'
+    first, last = [{s["state"]: s for s in r["hourly_rank"]["6"]["included"]} for r in years.values()]
+    states = [(name, gap(first[name]), gap(row)) for name, row in last.items()]
+    return {
+        "rates-table": table("rates", "value added per production-worker hour", "Dollars per production-worker hour, each year’s prices",
+                             ["Year", "Ohio", "US at Ohio’s mix", "Ohio against the benchmark"], rates),
+        "states-table": table("states", "each state against its benchmark", "Gap against each state’s benchmark; a range where Census withholds hours",
+                              ["State", *years], states),
+    }
 
 
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
@@ -503,6 +527,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     out["forty-billion"] = forty_billion_regions(_load("forty-billion", "data", "forty-billion.json"))
+    out["value-per-worker"] = value_per_worker_regions(_load("value-per-worker", "data", "value-added.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():
