@@ -966,6 +966,13 @@
   ],
   "federal-money": [
    {
+    "id": "2026-12-12-2",
+    "date": "2026-12-12",
+    "title": "Comparing contracts and Tech Hub grants at the same prices, federal-money",
+    "first": "We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-2",
     "date": "2026-12-11",
     "title": "The question over the contract average",
@@ -3341,7 +3348,8 @@
    "2026-08-31",
    "2026-09-11",
    "2026-10-04",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "forty-billion": [
    "2026-12-10"
@@ -3429,7 +3437,8 @@
    "2026-09-11",
    "2026-09-28",
    "2026-11-18",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ]
  }
 }

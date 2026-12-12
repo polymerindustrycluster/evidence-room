@@ -875,7 +875,7 @@ const CASES = [
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /withdrawn:still running/,
    defect: "a fiscal year called \"still running\" on a snapshot taken before it ended, false " +
            "from 30 September 2026 with every number on the page unchanged",
-   inject: s => s.replace(/Including partial FY2026 gives/, "Fiscal 2026 is still running. Including it gives")},
+   inject: s => s.replace("covers part of fiscal 2026.", "$& Fiscal 2026 is still running.")},
 
   {gate: "claims", page: "cost-scissors", file: "cost-scissors/data/gas-coverage.json",
    command: "python3", args: ["_data/build/verify_claims.py", "cost-scissors"],

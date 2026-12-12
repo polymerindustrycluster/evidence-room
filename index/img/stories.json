@@ -18,20 +18,20 @@
     }
   },
   "wages": {
-    "inputs": "fadad2fe6c04b30d0107cc122373682edfc4161d554367a37f0cf2e507f983db",
-    "alt": "County average pay ratios. One times means the same pay as manufacturing outside both industries. Both exceed it in Ashtabula, Geauga and Portage.",
+    "inputs": "26f168b962aa674a2b6e9cadbeef686ae3668b735bb3b2980141a663b77f2d7f",
+    "alt": "In 2025, chemical plants paid more per job than private factories outside both groups in 10 of 11 comparable Northeast Ohio counties. In Stark they paid 0.98× as much. Plastics and rubber plants paid more only in Ashtabula, Geauga and Portage.",
     "figure": {
       "value": "10 of 11",
-      "label": "counties: chemicals outpaid other factories",
+      "label": "counties where chemicals outpaid other factories",
       "claim": "wage-other-factories"
     }
   },
   "federal-money": {
-    "inputs": "700c561b5dfc5030ae9046344c8509c2eeac6bf993061015b7c00f0885bf7703",
-    "alt": "Federal chemical, plastics and rubber manufacturing obligations by fiscal year in 2025 dollars, with the EDA Tech Hub award drawn as a horizontal line across the bars and a dashed line at the $41.4 million average of the seven finished years, FY2019 to FY2025. Two years, 2019 and 2021, exceed the award. FY2019 reaches $59.9 million and FY2021 $55.7 million.",
+    "inputs": "adcc2b809366d43426603509b52f4d7c0c31a3cfb49f586ad659a09b79a467b4",
+    "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
       "value": "$41.4M",
-      "label": "a year the region already gets",
+      "label": "per year in federal prime contract commitments",
       "claim": "fed-closed-average"
     }
   },
