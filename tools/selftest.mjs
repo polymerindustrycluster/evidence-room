@@ -408,6 +408,13 @@ const CASES = [
 
   /* How this was made and checked, and Cite as (DECISIONS.md, 5 October 2026). */
   {gate: "disclosure", page: "peers", args: ["peers"],
+   expect: /the byline credits .*Gemini/,
+   defect: "a model credited on the byline's date line that the made-and-checked box does " +
+           "not credit (PR review, 12 December 2026)",
+   inject: s => s.replace('<span class="pv-credit-when"><span class="pv-revised">Revised',
+     '<span class="pv-credit-when">Additional reporting by Gemini (Google) &middot; <span class="pv-revised">Revised')},
+
+  {gate: "disclosure", page: "peers", args: ["peers"],
    expect: /no How this was made and checked box/,
    defect: "a page shipped without the box that says who made it, what its checks can " +
            "establish and how to cite it",
@@ -1365,6 +1372,12 @@ const CASES = [
   {gate: "centres", page: "scorecard", args: [".", "scorecard"], expect: /scorecard 1440 p\.hero-cap: left/,
    defect: "a caption pushed off the column's centre on a reference page, which keeps the one column",
    inject: s => s.replace("</head>", "<style>.hero .wrap > .hero-cap{width:488px;margin-inline:0!important}</style></head>")},
+  {gate: "centres", page: "scorecard", args: [".", "scorecard"], expect: /scorecard 1440 a\.mast-all: left/,
+   defect: "the masthead's All stories link laid across the publisher's name, hidden inside its nav (PR review, 12 December 2026)",
+   inject: s => s.replace("</head>", "<style>.mast .wrap{position:relative}.mast .mast-all{position:absolute;left:120px;top:6px}</style></head>")},
+  {gate: "columns", page: "scorecard", args: ["scorecard"], expect: /scorecard 1440 a\.mast-all: left/,
+   defect: "a masthead link wider than the text measure, hidden inside its nav (PR review, 12 December 2026)",
+   inject: s => s.replace("</head>", "<style>.mast .wrap{position:relative}.mast .mast-all{position:absolute;right:0;top:3px;width:740px}</style></head>")},
   {gate: "centres", page: "scorecard", args: [".", "scorecard"], expect: /scorecard 1440 span\.pv-markwrap: left/,
    defect: "the masthead mark moved over the home link's words, which the centred column must not excuse (PR #100 review)",
    inject: s => s.replace("</head>", "<style>.mast .pv-markwrap{transform:translateX(48px)}</style></head>")},

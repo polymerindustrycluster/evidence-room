@@ -393,9 +393,11 @@ const PV = (() => {
 
   /* A LONG TABLE OPENS SHORT (UI review, 11 December 2026): opening a 155-row table added
      ten thousand pixels between the chart and the rest of the story. When a table of more
-     than a dozen rows is first opened, its wrap is clipped after the tenth row and a button
-     shows every row, then hides them again. Clipped, not removed: the rows stay in the text
-     the page carries, and the filter above the rows lifts the clip. */
+     than a dozen rows is first opened, it shows its first ten rows and a button shows every
+     row, then hides them again. Whole rows are hidden by their place in the body, so a sort
+     shows the new first ten and no hidden link takes a Tab stop (PR review, 12 December
+     2026). A filter shows every match and hides the button; clearing it restores the
+     reader's choice. Every row stays in the page. */
   const SHORT = 10;
   function shortTable(wrap) {
     const table = wrap.querySelector("table"), body = table && table.tBodies[0];
@@ -406,8 +408,6 @@ const PV = (() => {
     btn.className = "pv-more-rows";
     const set = short => {
       wrap.classList.toggle("pv-short", short);
-      wrap.style.maxHeight = short
-        ? `${body.rows[SHORT].getBoundingClientRect().top - wrap.getBoundingClientRect().top}px` : "";
       btn.textContent = short ? "Show every row" : "Show fewer rows";
       btn.setAttribute("aria-expanded", String(!short));
     };

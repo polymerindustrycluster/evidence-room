@@ -169,11 +169,12 @@ return {async check(n, p) {
               if (!box) return null;
               const t = by?.querySelector(".pv-made-toggle"), rev = by?.querySelector(".pv-revised time");
               const cite = box.querySelector(".pv-cite"), u = cite?.querySelector("a.pv-cite-url");
-              const rest = by ? [...by.childNodes].filter(c => !(c.classList &&
-                (c.classList.contains("pv-revised") || c.classList.contains("pv-made-toggle") ||
-                 c.classList.contains("pv-credit-when")))) : [];
+              /* only the date and the control leave the byline: a credit written anywhere
+                 else in it, inside the date's line too, is compared with the box */
+              const rest = by?.cloneNode(true);
+              rest?.querySelectorAll(".pv-revised, .pv-made-toggle").forEach(e => e.remove());
               return {beside: by?.nextElementSibling === box,
-                      byLine: norm(rest.map(c => c.textContent).join("")),
+                      byLine: norm(rest?.textContent || ""),
                       boxCredit: norm(box.querySelector(".pv-made-credit")?.textContent || ""),
                       toggle: !!t && t.getAttribute("aria-controls") === box.id,
                       revised: rev ? [rev.getAttribute("datetime"), norm(rev.textContent)] : null,

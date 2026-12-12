@@ -292,11 +292,12 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
 .pv-table thead th:first-child{text-align:left}
 /* PHONE TABLES (UI review, 11 December 2026): a blanket 420px minimum put every three-column
    table past a 350px column. Headers wrap and cells tighten instead; a table still too wide
-   pins its row label while it pans. A long table opens on its first ten rows, clipped, not
-   removed, so every row stays in the page; the filter lifts the clip. */
+   pins its row label while it pans. A long table opens on its first ten rows; the rest are
+   hidden whole, by place, so a sort shows the new first ten. A filter shows every match and
+   hides the button until it is cleared. */
 .pv-tablewrap :is(th[scope=row],tbody td:first-child){position:sticky;left:0;background:var(--bg,#fff)}
-.pv-tablewrap.pv-short{overflow-y:hidden}
-.pv-tablewrap.pv-short.pv-filtered{max-height:none !important}
+.pv-tablewrap.pv-short:not(.pv-filtered) tbody tr:nth-child(n+11){display:none}
+.pv-tablewrap.pv-filtered + .pv-more-rows{display:none}
 .pv-more-rows{display:block;min-height:44px;margin:4px 0 0;padding:0;font:inherit;font-size:var(--fs-4);
   font-weight:700;color:var(--teal);background:none;border:0;cursor:pointer;text-align:left}
 .pv-more-rows:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
