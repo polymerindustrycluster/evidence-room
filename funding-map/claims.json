@@ -21,12 +21,12 @@
       "id": "hero-awards-match",
       "text": "$85.3M awarded by government, plus $21.0M partners promised to add beside it, the match and cost share. The $85.3M is the H1's key figure and the hero's first stat card; the $21.0M is the second card and the standfirst's 'promised $21.0 million more beside it'; the verdict and the closer carry $85.3M and the table foots against $85,335,784. The match is labelled 'promised, not awarded' on its own card because it is money others agreed to put in, not government money and not money spent, and reading it as awarded is what the old $106 million headline invited.",
       "source": "meta.totals.awards and meta.totals.match; awards and match; EDA, Ohio; register as of 13 August 2026",
-      "scope": {"industry": "awards and match", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio", "unchipped": "tile cut: the standfirst states this figure and one key figure leads the page"},
+      "scope": {"industry": "public awards", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio", "unchipped": "tile cut: the standfirst states this figure and one key figure leads the page"},
       "assert": "D['meta']['totals']['awards'] == 85335784 and D['meta']['totals']['match'] == 20954667 and abs(D['meta']['totals']['awards'] / 1e6 - 85.3) <= 0.05 and abs(D['meta']['totals']['match'] / 1e6 - 21.0) <= 0.05",
       "actual": "(D['meta']['totals']['awards'], D['meta']['totals']['match'])",
       "falsified_if": "Either total revises so the hand-typed $85.3M or $21.0M no longer rounds from the data.",
       "breaks_if": "A revised award or sub-award moves the $79.2 million named or the $85.3 million in signed awards.",
-      "guards": "Named recipients hold $79.2M of $85.3M signed",
+      "guards": "$79.2M of $85.3M names a recipient",
       "counts": [
         {"figure": "$85.3 million", "noun": ["awards", "three signed awards", "governments awarded", "routes"]}
       ]
@@ -145,7 +145,7 @@
       "actual": "(sum(w['amount'] for r in D['recipients'] for w in r['awards']), D['meta']['totals']['awards'] - sum(w['amount'] for r in D['recipients'] for w in r['awards']))",
       "falsified_if": "A new sub-grant executes or an award revises, so the named-recipient sum leaves $79,170,176 and $79.2M / $6.17M stop rounding from the data.",
       "counts": [
-        {"figure": "$79.2 million names a recipient", "noun": "the money actually awarded"},
+        {"figure": "account for $79.2M", "noun": "Named recipients"},
         {"figure": "$6.17M sits", "noun": "workstreams"},
         {"figure": "$79.2M has reached", "noun": "named recipient"}
       ]
@@ -158,8 +158,8 @@
       "actual": "{p['id']: p['amount'] - sum(w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == p['id']) for p in D['programs']}",
       "falsified_if": "A new Translational sub-grant executes, a workstream budget revises, or a third program stops routing all of its money to named recipients, so either balance moves or 'two Ohio workstreams' stops being the count. The display rounding is asserted beside the dollars for the same reason: if a revision makes the two parts add exactly to the balance, the closer's reconciliation sentence is describing arithmetic that no longer happens and has to come off the page.",
       "counts": [
-        {"figure": "$2.64M", "noun": "Translational R&D"},
-        {"figure": "$3.52M", "noun": "Synthe6"}
+        {"figure": "$2.64M", "noun": ["Translational R&D", "sub-grant"]},
+        {"figure": "$3.52M", "noun": ["Synthe6", "startup sub-grant", "Bounce"]}
       ]
     },
     {

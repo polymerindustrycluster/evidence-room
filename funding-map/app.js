@@ -338,8 +338,8 @@ function loadData(file) {
       `them, all but Huntsman’s; the Ohio award enters the Greater Akron Polymer ` +
       `Innovation Hub and splits into five workstreams drawn to scale against each other (${wsTxt}); the Good Jobs ` +
       `Challenge APEX award runs to regional workforce programs with the Greater Akron Chamber as grantee. Right, ` +
-      `one row per organization, each labeled with its amount and the program chips that fund it. ` +
-      `${d.recipients.filter((r) => r.awards.length > 1).length} organizations receive money from more than one ` +
+      `one row per recipient (an organization, facility or program the agreements name), each labeled with its amount and the program chips that fund it. ` +
+      `${d.recipients.filter((r) => r.awards.length > 1).length} recipients receive money from more than one ` +
       `program. Notes on the diagram mark the ${fmtSpoken(G.programs.get('oh-facility').amount)} pilot facility ` +
       `as the single largest line, the ${G.progOut.get('oh-startup').length} startup awards of ` +
       `${fmtSpoken(G.progOut.get('oh-startup')[0].award.amount)} each, and the ` +
@@ -965,9 +965,10 @@ function loadData(file) {
       root.appendChild(h('section', { class: 'card-group', style: '--grp:var(--teal-500)' }, [
         h('div', { class: 'cg-head' }, [
           h('h3', { class: 'cg-title', text: cardMode === 'amount' ? 'All recipients, largest first' : 'All recipients, A to Z' }),
-          h('span', { class: 'cg-amount', text: fmt(DATA.meta.totals.awards) })
+          /* The rows' own sum: the group lists named recipients, not the whole awarded total. */
+          h('span', { class: 'cg-amount', text: fmtHero(sorted.reduce((a, r) => a + r.total, 0)) })
         ]),
-        h('p', { class: 'cg-sub', text: `${sorted.length} organizations · bar segments show each program that funds them` }),
+        h('p', { class: 'cg-sub', text: `${sorted.length} recipients · bar segments show each program that funds them` }),
         list
       ]));
     }
@@ -1026,9 +1027,6 @@ function loadData(file) {
        data string follows verbatim, so a correction to it still propagates. */
     document.getElementById('fn-disclosure').textContent =
       'Money is paid out as the work hits agreed checkpoints. ' + DATA.meta.disclosures[0];
-    const more = document.getElementById('fn-more');
-    DATA.meta.scaleNote.concat(DATA.meta.disclosures.slice(1))
-      .forEach((t) => more.appendChild(h('p', { text: t })));
     /* Record-level provenance — which signed document each figure came from — has no slot
        in the generated methodology box (PV.methodology's meta keys are fixed in the shared
        core). It rides with the register it documents, one click away. */
@@ -1050,7 +1048,7 @@ function loadData(file) {
   /* Two small bar charts of figures the page already prints. */
   function barRows(id, rows, key, mob) {
     const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth));
-    const stack = W < 640, bh = stack ? 16 : 24, gap = stack ? 8 : 10, lw = stack ? 0 : 300, lh = stack ? 19 : 0;
+    const stack = W < 640, bh = stack ? 22 : 24, gap = stack ? 8 : 10, lw = stack ? 0 : 300, lh = stack ? 19 : 0;
     const H = 12 + rows.length * (bh + lh + gap);
     const { svg } = PV.chart(id, { W, H, m: { t: 12, r: 8, b: 8, l: 8 } });
     const mx = Math.max(...rows.map((r) => r[1]));
@@ -1072,14 +1070,15 @@ function loadData(file) {
     const t = DATA.meta.totals, named = DATA.recipients.reduce((a, r) => a + r.total, 0);
     const bal = (id) => G.programs.get(id).amount - G.progOut.get(id).reduce((a, o) => a + o.award.amount, 0);
     const s6 = bal('oh-startup'), rd = bal('oh-rd');
-    barRows('recon', [['Names a recipient', named, '#188295', fmtHero],
-      ['Synthe6 through Bounce, not yet named', s6, '#008BA8'],
-      ['Translational R&D, awaiting a sub-grant', rd, '#BDB7AC']], 'recon', mob);
+    barRows('recon', [['All three signed awards', t.awards, '#585955', fmtHero],
+      ['Names a recipient', named, '#188295', fmtHero],
+      ['Committed to Bounce, no named awards yet', s6, '#008BA8'],
+      ['Translational R&D, no sub-grant yet', rd, '#BDB7AC']], 'recon', mob);
     document.getElementById('routestable').innerHTML = PV.tableView('rt', 'Award and match by route',
       ['Route', 'Awarded', 'Match promised'], route.map(([id, n]) => [n, fmt(S[id].award), fmt(S[id].matchAmount)]));
     document.getElementById('recontable').innerHTML = PV.tableView('rc', 'Where the $85.3M stands',
-      ['Part', 'Amount'], [['Names a recipient', fmtHero(named)], ['Synthe6 through Bounce', fmt(s6)],
-        ['Translational R&D awaiting a sub-grant', fmt(rd)]]);
+      ['Part', 'Amount'], [['All three signed awards', fmtHero(t.awards)], ['Names a recipient', fmtHero(named)],
+        ['Committed to Bounce, no named awards yet', fmt(s6)], ['Translational R&D, no sub-grant yet', fmt(rd)]]);
   }
   addEventListener('resize', () => { if (DATA) drawSmallCharts(); });
 
@@ -1599,6 +1598,15 @@ function loadData(file) {
        says out loud that the bands run on a second scale. In card mode it says nothing:
        there is no left-to-right and no band column, and the note above the first group
        already gives the card reading. */
+    /* The scale fold describes the view on screen: the diagram's ribbons, or the cards. */
+    const more = document.getElementById('fn-more');
+    if (more && more.dataset.mode !== mode) {
+      more.dataset.mode = mode;
+      more.textContent = '';
+      (mode === 'diagram' ? DATA.meta.scaleNote
+        : ['Each card is one award line, or one cohort of identical awards. Every bar runs on a track of the same length, drawn against the largest single award, so lengths compare across cards and groups; in the sorted views a bar’s segments are the programs that fund that recipient. Each card prints its amount.'])
+        .concat(DATA.meta.disclosures.slice(1)).forEach((t) => more.appendChild(h('p', { text: t })));
+    }
     const sub = document.querySelector('.fig-sub-mode');
     if (sub) sub.textContent = mode === 'diagram'
       ? 'Left to right: each award, the machine it runs through, then who receives the money. ' +

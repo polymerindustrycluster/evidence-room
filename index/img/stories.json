@@ -135,8 +135,8 @@
     }
   },
   "funding-map": {
-    "inputs": "5523b93274381c25a6957845c53dce96be409d99c1e5be687eb853c36a8388f1",
-    "alt": "Every organization named so far as receiving this money, one row each, ordered by size. Nine of the twenty-one clear a million dollars and hold ninety-six percent of the $79.2 million named; twelve get under a million each, $2.9 million between them. The longest single row is the polymer pilot facility at $18.5 million.",
+    "inputs": "4c401200eae1dc0645b9d157995e411f1492ce2cc7d19a6bc6252c7b9723c9eb",
+    "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
       "label": "Awarded by government",

@@ -422,3 +422,17 @@ no new code). The breakdown chart (`#recon`) moved up into "Follow one dollar", 
 answers; "Every award, in full" is now a band holding the table. The "Arrange" buttons are
 built once and kept across renders, so focus and the access check survive a re-sort. The
 pitch record is `pitch.json`.
+
+### Fix round, 12 December 2026
+
+The headline is now "$79.2M of $85.3M names a recipient", and a recipient is
+defined beside the opening chart as whatever a signed agreement names: an organization, a
+facility or a program. The opening chart is the reconciliation (`#recon`): all three signed
+awards, the part that names a recipient, the $3.52M already committed to Bounce Innovation
+Hub for Synthe6 with no named awards yet, and the $2.64M of Translational R&D with no
+sub-grant yet. The standfirst separates those two balances; it no longer says nine
+organizations hold most of the money or that the rest awaits a recipient. The concentration
+strip (`#open`) moved down into "Follow one dollar". The sorted card views total their own
+rows ($79.2M), every card bar runs on a track of the same length with no minimum width, the
+scale fold describes the cards when cards are on screen, and every control is at least 44px
+tall.

@@ -1766,6 +1766,13 @@
   ],
   "occupations": [
    {
+    "id": "2026-12-12-4",
+    "date": "2026-12-12",
+    "title": "Occupation group, wage ratios and a missing survey error, occupations",
+    "first": "The page called occupation code 51-4072 \"molding-machine setters\".",
+    "pages": 2
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3205,6 +3212,13 @@
    }
   ],
   "wages": [
+   {
+    "id": "2026-12-12-4",
+    "date": "2026-12-12",
+    "title": "Occupation group, wage ratios and a missing survey error, occupations",
+    "first": "The page called occupation code 51-4072 \"molding-machine setters\".",
+    "pages": 2
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
