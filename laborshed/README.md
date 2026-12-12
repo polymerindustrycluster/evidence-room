@@ -4,8 +4,8 @@
 Northeast Ohio problem or a definition of what a metro is?**
 
 Source: LEHD LODES8 origin-destination, 2022 (2019 baseline for the pandemic test),
-segment JT00 (all jobs), Ohio main + aux; peer benchmark reads 397 counties in 73
-single-state peer metros the same way.
+segment JT00 (all jobs), Ohio main + aux; peer benchmark reads 397 counties in single-state metros the same way,
+selected one county at a time on jobs located there (the 60,000-job rule selects the peer regions).
 
 **What a row is:** one (home county, work county) count of JOBS — not people, not
 commuters. A two-job worker appears twice. The home end is a residence on file, not

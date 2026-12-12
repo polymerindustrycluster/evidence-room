@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "4485f8bace865dff67c88050c502e89158d6312f6104a381aaefbce64c67aa3a",
+    "inputs": "75a68d6606ea0e46458ac4e1926849c7e3f1cbd140b4282bc322848fe5e14fc4",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "0e5c27775f1dbcec87b3db0850faec630890290d739b50c9119fc44c065433e3",
+    "inputs": "106ce562b18839bbd8a9341fe8a6eb1419fd22a3a47c69b3ea22b862d8fa50f1",
     "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the twelve together hold 87.8 percent of every job there.",
     "figure": {
       "value": "87.8%",

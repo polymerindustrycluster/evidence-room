@@ -31,6 +31,14 @@ const SEQ = [tealA(.12), tealA(.3), tealA(.45), tealA(.65), "#188295", "#0C6473"
 const D = await PV.data("laborshed.json");
 const FP = PV.footprint(D.meta);
 const M = D.matrix, ORDER = D.order;
+/* ONE ROUNDING. The builder stores shares already rounded to four places, so printing them
+   at one decimal rounded twice: Wayne's 10,685 outside jobs of 47,389 printed 22.6%, not
+   22.5%. Every share is recomputed here from the integer counts and rounded once, by pct(). */
+M.forEach(r => {
+  r.cells.forEach(c => { c.share = c.jobs / r.jobs_total; });
+  r.outside_share = r.outside / r.jobs_total;
+  r.in_county = r.cells.find(c => c.diagonal).jobs / r.jobs_total;
+});
 const B = await PV.data("bench.json");
 const pct = v => (v * 100).toFixed(1) + "%";
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
@@ -175,10 +183,8 @@ function verdict() {
     return;
   }
   const r = M.find(x => x.work_name === SEL);
-  const p = B.pairs.find(x => x.name === SEL);
-  v.innerHTML = `<b>${SEL}:</b> ${pct(r.in_county)} of the jobs in ${SEL} are held by
-    people who live there, and ${pct(p.res_own)} of ${SEL} residents’ jobs sit inside
-    the county. ${N(r.outside)} of its jobs are held from outside the twelve counties.`;
+  v.innerHTML = `<b>${SEL}:</b> ${pct(r.in_county)} of the ${N(r.jobs_total)} jobs in ${SEL} are held by
+    people who live there. ${N(r.outside)} of its jobs are held from outside the twelve counties.`;
 }
 {
   const host = document.getElementById("csel");
@@ -311,7 +317,7 @@ function matrixChrome(mobile) {
      phone renders none of those: it renders twelve three-way splits. A reader on a
      phone was handed the reading instructions for a figure that was not on the screen. */
   document.getElementById("matrixlede").innerHTML =
-  `Residents of the other eleven hold more of each county’s jobs than people living beyond the twelve, even in ${mostOutside.work_name}, where outsiders hold the most: ${pct(restOf(mostOutside))} against ${pct(mostOutside.outside_share)}.`;
+  `Residents of the other eleven hold more of each county’s jobs than people living beyond the twelve, even in ${mostOutside.work_name}, where outsiders hold the largest share, about ${Math.round(mostOutside.outside_share * 100)}% against ${pct(restOf(mostOutside))} from the other eleven.`;
   /* DIRECTION, NOT ARITHMETIC. The subtitle used to say "each row sums to 100%", which
      is the formula; the row-is-a-whole reading is in the section lede, in words. What
      the subtitle owes the reader is what a DARK box means and what the bare numbers
@@ -565,7 +571,7 @@ function drawDiagMobile() {
     "the line is 70%; no county reaches it");
 }
 document.getElementById("diagfigtitle").textContent =
-  `No county fills ${CEIL_PCT}% of its jobs with its own residents`;
+  `No county’s own residents held ${CEIL_PCT}% of its jobs`;
 
 /* --------------------------------------------------- 3. adjacent vs distant */
 /* BOTH BUCKETS NAME THEIR MEMBERS, AND BOTH LISTS COME FROM THE DATA.
@@ -729,11 +735,12 @@ function drawBenchDesktop() {
   /* Threshold rules share one hue (var(--hover)); the two medians get their series
      inks. The gap between the medians is the claim, so it is drawn as a labeled
      bracket rather than left for the reader to subtract. */
-  el("line", {x1: xs(bm.peer_median), y1: 70, x2: xs(bm.peer_median), y2: band + 82,
+  /* The rules stop under the dots, above the county names, so no rule crosses a name. */
+  el("line", {x1: xs(bm.peer_median), y1: 70, x2: xs(bm.peer_median), y2: band + 28,
     stroke: INK, "stroke-width": 1.5, "stroke-dasharray": "4 4"}, svg);
-  el("line", {x1: xs(bm.pic12_median), y1: 70, x2: xs(bm.pic12_median), y2: band + 82,
+  el("line", {x1: xs(bm.pic12_median), y1: 70, x2: xs(bm.pic12_median), y2: band + 28,
     stroke: CAT[0], "stroke-width": 1.5, "stroke-dasharray": "4 4"}, svg);
-  el("line", {x1: xs(CEIL), y1: 78, x2: xs(CEIL), y2: band + 82,
+  el("line", {x1: xs(CEIL), y1: 78, x2: xs(CEIL), y2: band + 28,
     stroke: "var(--hover)", "stroke-width": 1.5, "stroke-dasharray": "4 4"}, svg);
   txt(svg, "peer median", {x: xs(bm.peer_median) - 6, y: 88, "text-anchor": "end",
     class: "pv-axlab", fill: INK});
@@ -774,15 +781,17 @@ function drawBenchDesktop() {
   ordered.forEach(r => {
     const g = el("g", dimRow(r.name) ? {opacity: .25} : {}, svg);
     const x = xs(r.own_share_work), y = band + 44 + r._row * 17;
-    el("line", {x1: x, y1: band + 24, x2: r._x, y2: y - 10, stroke: CAT[0],
-      "stroke-width": 1}, g);
+    /* An elbow: down from the dot, across in the gap above the first row, then down to
+       the name, so a leader never slants through a neighbor's name. */
+    el("path", {d: `M${x},${band + 24} V${band + 30} H${r._x} V${y - 11}`, fill: "none",
+      stroke: CAT[0], "stroke-width": 1}, g);
     el("circle", {cx: x, cy: band + 19, r: 5, fill: CAT[0], stroke: "var(--paper)",
       "stroke-width": 2}, g);
     txt(g, r.name, {x: r._x, y, "text-anchor": "middle", class: "pv-labq"});
     hoverable(el("circle", {cx: x, cy: band + 19, r: 11, fill: "transparent"}, g),
       `<b>${r.name}</b><br><span class="v">${pct(r.own_share_work)}</span> of its jobs are
        held by its own residents<br>higher than <span class="v">${pct(r.percentile)}</span>
-       of the ${bm.n_peer_counties} peer metro counties`,
+       of the ${bm.n_peer_counties} comparison counties`,
       `${r.name}: ${pct(r.own_share_work)}, percentile ${pct(r.percentile)}`);
   });
 }
@@ -1000,14 +1009,14 @@ document.getElementById("diagtable").innerHTML = tableView("dg",
   "In-county share of jobs, 2022",
   ["County", "Jobs", "Held by own residents", "From elsewhere in PIC-12",
    "From outside PIC-12"],
-  diagRows.map(r => [r.work_name, N(r.jobs_total), pct(r.in_county),
-    pct(1 - r.in_county - r.outside_share), pct(r.outside_share)]));
+  [[`${REGION_ROW.work_name} (every pair)`, N(REGION_ROW.jobs_total), pct(REGION_ROW.in_county), "—",
+    pct(D.totals.home_outside_pic12 / D.totals.jobs_worked_in_pic12)],
+   ...diagRows.map(r => [r.work_name, N(r.jobs_total), pct(r.in_county),
+    pct(1 - r.in_county - r.outside_share), pct(r.outside_share)])]);
 document.getElementById("diagsrc").innerHTML =
   `<p class="src">${CITE}</p>`;
 document.getElementById("fold-diag").innerHTML =
-  `<p>The share is over all the jobs in a county, including those held from outside the twelve counties or by residents of another state. The twelve bars come to ${N(rowsTotal)} jobs on that basis; the regions chart
-   counts Ohio residents only and reaches a different total
-   for the same twelve counties, which “Where the outside jobs come from” explains.</p>`;
+  `<p>Each share counts covered jobs in every industry, including those held by residents of another state. The county bars and table use the ${N(4000)} largest pairs, so the twelve come to ${N(rowsTotal)} jobs, ${N(TAIL)} short; every missing job is held by someone living outside the twelve. The regions chart counts Ohio residents only.</p>`;
 /* "WHAT THIS LICENSES" STOPPED A READER COLD, and the sentence under it carried three
    ideas and a nested quotation. Plain heading, and the claim is broken into the
    sentences it was always three of. */
@@ -1015,8 +1024,10 @@ document.getElementById("fold-diag").innerHTML =
 document.getElementById("exttable").innerHTML = withNote(tableView("ex",
   "Largest external sources of PIC-12 jobs",
   ["Home county", "Type", "2019", "2022", "Change"],
-  E.top.map(r => [placeName(r), r.kind, N(r.jobs_2019), N(r.jobs_2022),
-    r.jobs_2019 ? (((r.jobs_2022 / r.jobs_2019 - 1) * 100).toFixed(0).replace(/^-?0$/, "0").replace(/^-/, "\u2212") + "%") : "n/a"])),
+  [...["adjacent", "distant", "other"].map(k => [({adjacent: "All adjacent counties", distant: "All distant metros", other: "All other counties (largest pairs)"})[k], "group total",
+      N(E["2019"][k]), N(E["2022"][k]), (((E["2022"][k] / E["2019"][k] - 1) * 100).toFixed(0)) + "%"]),
+   ...E.top.map(r => [placeName(r), r.kind, N(r.jobs_2019), N(r.jobs_2022),
+    r.jobs_2019 ? (((r.jobs_2022 / r.jobs_2019 - 1) * 100).toFixed(0).replace(/^-?0$/, "0").replace(/^-/, "\u2212") + "%") : "n/a"])]),
   /* THE GAP IS NAMED HERE BECAUSE IT CANNOT BE CLOSED HERE. A reader who wanted to know
      where these people live met a five-digit code in the one table about exactly that.
      No county crosswalk ships with this page, so the honest move is to say what the code
@@ -1036,7 +1047,7 @@ document.getElementById("exttable").innerHTML = withNote(tableView("ex",
    way keeps this figure honest under a screenshot without spending the caveat budget
    twice on one explanation. */
 document.getElementById("extsrc").innerHTML =
-  `<p class="src">${CITE} The same file for 2019 supplies the baseline. The bars total ${N(ext22Total)}, ${N(TAIL)} short of jobs held by outside residents.</p>`;
+  `<p class="src">${CITE} The same file for 2019 supplies the baseline. Adjacent and distant bars count every job; other counties come from the ${N(4000)} largest county pairs, so the 2022 bars total ${N(ext22Total)}, ${N(TAIL)} short of all jobs held by outside residents.</p>`;
 document.getElementById("fold-ext-split").innerHTML =
   `<p>${D.meta.split_is_judgment}
    The two are never summed. Adjacent means a county close enough that a daily drive is plausible, distant an Ohio metro roughly two hours away.</p>`;
@@ -1053,15 +1064,13 @@ document.getElementById("benchtable").innerHTML = withNote(tableView("bm",
   `${B.meta.source}
    ${BASES}
    On this basis the twelve counties hold ${N(JOBS_OHIO)} jobs, not the ${N(JOBS_ALL)}
-   the charts above them count.`);
+   the charts above them count. All ${bm.n_peer_counties} comparison values are in <a href="data/bench.json">bench.json</a>.`);
 /* The visible line says what the peer rule MEANS; "containment" and "in-state basis"
    are the register's words, and both still print in full in the methods box. */
 document.getElementById("benchsrc").innerHTML =
   `<p class="src">${BCITE}</p>`;
 document.getElementById("fold-bench").innerHTML =
-  `<p>Only metros inside a single state are compared, since the files count just
-   the jobs held by residents of that state. Metros whose residents hold fewer than
-   60,000 jobs are left out.</p>`;
+  `<p>The comparison counties are every county in a single-state metro, outside the twelve, with enough jobs located in it to measure; <a href="https://github.com/polymerindustrycluster/evidence-room/blob/main/_data/build/fetch_lodes_peers.py">the build script</a> holds the filter. The 60,000-job rule selects the peer regions below, not these counties.</p>`;
 /* "PERCENTAGE POINTS" IS SIZED AT ITS ONLY USE. A reader who knows the phrase is not
    deliberately "3.5%" still has no feel for whether 3.5 of them is a lot. */
 document.getElementById("benchreading").innerHTML =
@@ -1076,9 +1085,7 @@ document.getElementById("regionstable").innerHTML = withNote(tableView("rg",
    "Held by residents of the region"],
   R.map(r => [r.name, r.counties, N(r.jobs_located), pct(r.region_share_work)])),
   `${B.meta.source} Every qualifying region is shown; none was dropped after the numbers
-   were seen. The job counts here are the in-state ones: PIC-12 reads ${N(JOBS_OHIO)}
-   rather than the ${N(JOBS_ALL)} the earlier charts print for the same twelve counties,
-   the difference being ${N(OUT_OF_STATE)} jobs held by residents of other states.`);
+   were seen.`);
 document.getElementById("regionssrc").innerHTML =
   `<p class="src">${BCITE} More counties means more of the work is
    inside the region for arithmetic reasons alone, so read each bar against its own
@@ -1112,8 +1119,7 @@ document.getElementById("regionsmargin").textContent =
    display type. Guarded by ls-two-pic12-totals. */
 document.getElementById("fold-ext-pull").innerHTML =
   `<p>Outside residents held ${N(D.totals.home_outside_pic12)} jobs in 2022, or ${importedPct} percent before rounding. The regions chart
-   near the end of this page counts only the jobs held by Ohio residents, so that PIC-12
-   and every peer region are measured the same way, and the same twelve counties come to
+   near the end of this page counts only the jobs held by Ohio residents, and the same twelve counties come to
    ${N(JOBS_OHIO)} jobs there: ${N(OUT_OF_STATE)} fewer, all of them workers living in
    another state. Their outside shares are not
    complements of each other either, because they share a numerator and not a
@@ -1123,14 +1129,9 @@ document.getElementById("fold-ext-pull").innerHTML =
    ${N(D.totals.home_outside_pic12)} held from outside is ${N(OUTSIDE_OHIO)} Ohio
    residents living beyond the twelve, which is ${importedPctOhio} percent on the
    narrower basis, plus the ${N(OUT_OF_STATE)} that basis leaves out.</p>
-   <p>${pct(1 - summit.in_county)} of ${summit.work_name} County’s jobs are held by people living elsewhere. These all-industry totals cannot isolate polymer jobs.</p>
-   <p><b>And a small residual under both.</b> Both totals count
-   every home-county-to-work-county pair in the
-   file. The charts are drawn from its largest 4,000 pairs, so adding up the twelve
-   county totals, or the three bars in the chart above, lands ${N(TAIL)} jobs short of
-   these figures either way: one job in every
-   ${N(Math.round(JOBS_ALL / TAIL))}, in home counties that send a
-   handful of people each.</p>`;
+   <p>${pct(1 - summit.in_county)} of ${summit.work_name} County’s jobs are held by people living elsewhere.</p>
+   <p><b>And a small residual under both.</b> The county bars, the matrix and the other-counties bars use the file’s largest ${N(4000)} pairs, so they land ${N(TAIL)} jobs short of
+   these figures: one job in every ${N(Math.round(JOBS_ALL / TAIL))}.</p>`;
 
 document.getElementById("closersub").innerHTML =
   `The counts cover every industry and record where workers live, not how they travel.`;
@@ -1205,7 +1206,7 @@ Object.assign(D.meta, {sources: B.meta.source,
   peer_rule: B.meta.peer_rule
     .replace("falsely high containment", "a falsely high share of work kept inside")
     .replace("Metros under 60,000 resident jobs",
-             "Metros whose own residents hold fewer than 60,000 jobs"),
+             "Peer regions whose own residents hold fewer than 60,000 jobs"),
   size_control: B.meta.size_control,
   not_a_commute: D.meta.not_a_commute.replace("The home end is",
     "The home county on a job record is"),
@@ -1232,4 +1233,11 @@ try {
    PV.methodology({...}) and an Object.assign wrapper made this page read as publishing no
    provenance at all. A null registry is the same as passing none; the box loads its own. */
 await PV.methodology({page: "laborshed", meta: D.meta, registry: REGISTRY});
+/* No count of assertions on this page: the count is not a finding, and each change to the
+   claims would print a new number. Done here so the shared box, and every other page, stay put. */
+const checked = [...document.querySelectorAll("h3")].find(h => h.textContent === "How we checked it");
+const count = checked && checked.nextElementSibling.querySelector("b");
+if (!count) throw new Error("laborshed: the method box no longer prints its assertion count in <b>");
+count.nextSibling.textContent = count.nextSibling.textContent.replace(/^\s+/, "");
+count.remove();
 })();

@@ -8,7 +8,7 @@
   "quote": {"text": "In 2022, across all industries and counting workers from any state, no county in PIC-12 had 70 percent of its jobs held by its own residents, Ashtabula the highest at 68.5 percent, while PIC-12 residents held 87.8 percent of every job in PIC-12 (Census LEHD LODES8).", "claims": ["ls-extremes", "ls-no-county-is-a-market", "ls-region-is-a-market"]},
   "key_figure": {"value": "87.8%", "label": "jobs held by PIC-12 residents", "claim": "ls-region-is-a-market"},
   "glossary": {"terms": ["LODES", "PIC-12"]},
-  "plant": [{"text": "Plan on hiring across county lines: counting jobs in every industry, no county among the twelve has 70 percent of its jobs held by its own residents.", "claims": ["ls-no-county-is-a-market", "ls-not-the-cluster"]}, {"text": "Expect to recruit from the twelve counties together: PIC-12 residents hold 87.8 percent of every job in PIC-12, counting workers from any state.", "claims": ["ls-region-is-a-market"]}],
+  "plant": [{"text": "Plan on hiring across county lines: counting covered jobs in every industry and workers from any state, no county among the twelve had 70 percent of its jobs held by its own residents.", "claims": ["ls-no-county-is-a-market", "ls-not-the-cluster"]}, {"text": "Expect to recruit from the twelve counties together: PIC-12 residents hold 87.8 percent of every job in PIC-12, counting workers from any state.", "claims": ["ls-region-is-a-market"]}],
   "claims": [
     {
       "id": "ls-no-county-is-a-market",
@@ -23,9 +23,9 @@
     },
     {
       "id": "ls-neighbors-beat-outside",
-      "text": "In every one of the twelve counties, residents of the other eleven hold a larger share of the county's jobs than people living outside the twelve; the closest case is Wayne, where outsiders hold the largest share of any county, 22.6 percent, against 25.1 percent from the other eleven (matrix section heading and lede).",
+      "text": "In every one of the twelve counties, residents of the other eleven hold a larger share of the county's jobs than people living outside the twelve; the closest case is Wayne, where outsiders hold the largest share of any county, about 23 percent, against 25.1 percent from the other eleven (matrix section heading and lede). Shares are computed once from job counts, on the 4,000 largest home-work county pairs.",
       "source": "derived: laborshed.json matrix, in_county and outside_share per work county, all jobs, any state",
-      "assert": "all(1 - r['in_county'] - r['outside_share'] > r['outside_share'] for r in D['ls']['matrix']) and max(D['ls']['matrix'], key=lambda r: r['outside_share'])['work_name'] == 'Wayne' and tofixed(max(r['outside_share'] for r in D['ls']['matrix']) * 100, 1) == '22.6' and tofixed((1 - [r for r in D['ls']['matrix'] if r['work_name'] == 'Wayne'][0]['in_county'] - [r for r in D['ls']['matrix'] if r['work_name'] == 'Wayne'][0]['outside_share']) * 100, 1) == '25.1'",
+      "assert": "all(1 - r['in_county'] - r['outside_share'] > r['outside_share'] for r in D['ls']['matrix']) and max(D['ls']['matrix'], key=lambda r: r['outside_share'])['work_name'] == 'Wayne' and (lambda w: w['outside'] == 10685 and w['jobs_total'] == 47389 and tofixed(w['outside'] / w['jobs_total'] * 100, 1) == '22.5' and round(w['outside'] / w['jobs_total'] * 100) == 23 and tofixed((w['jobs_total'] - w['outside'] - [c for c in w['cells'] if c['diagonal']][0]['jobs']) / w['jobs_total'] * 100, 1) == '25.1')([r for r in D['ls']['matrix'] if r['work_name'] == 'Wayne'][0])",
       "actual": "[(r['work_name'], round(1 - r['in_county'] - r['outside_share'], 4), r['outside_share']) for r in D['ls']['matrix']]",
       "falsified_if": "Any county draws a share from outside the twelve at least as large as from the other eleven, or Wayne stops being the county with the largest outside share, or either Wayne share moves off its rounded value."
     },
@@ -121,8 +121,8 @@
     },
     {
       "id": "ls-county-pattern-is-national",
-      "text": "95.2 percent of the 397 counties in peer metropolitan areas are also below 70 percent, so the county-level pattern is not specific to Northeast Ohio (H2 'Ninety-five percent', the benchmark pull-quote band, closer, and the benchmark chart's 'about 5% of peers clear it', which is 100 minus this share).",
-      "source": "LEHD LODES8 2022, 397 counties in 73 single-state peer metros, in-state basis both sides",
+      "text": "95.2 percent of the 397 comparison counties in single-state metropolitan areas are also below 70 percent, so the county-level pattern is not specific to Northeast Ohio (H2 'Ninety-five percent', the benchmark pull-quote band, closer, and the benchmark chart's 'about 5% of peers clear it', which is 100 minus this share).",
+      "source": "LEHD LODES8 2022, 397 counties in single-state metros, measured one county at a time and selected on jobs located there (fetch_lodes_peers.py); PIC-12 counties excluded; in-state basis both sides",
       "assert": "(lambda v: 0.945 <= len([x for x in v if x < 0.70]) / len(v) < 0.955 and 100 - int(tofixed(len([x for x in v if x < 0.70]) / len(v) * 100, 0)) == 5)(D['b']['benchmark']['peer_values'])",
       "actual": "(lambda v: (len([x for x in v if x < 0.70]), len(v), D['b']['benchmark']['n_peer_counties'], tofixed(len([x for x in v if x < 0.70]) / len(v) * 100, 1), 100 - int(tofixed(len([x for x in v if x < 0.70]) / len(v) * 100, 0))))(D['b']['benchmark']['peer_values'])",
       "falsified_if": "The share leaves the band that rounds to 95 percent, or its complement stops rounding to the 5 percent the chart annotation prints. RE-BASED 2026-08-28: the ceiling moved from 69 to 70, so this now COUNTS the 397 shipped peer values rather than reading the pre-computed share_below_69 field, which would have printed 94.7 under a line labelled 70. TIGHTENED 2026-08-27: the old bound (> 0.90) allowed 0.92 to pass while the H2 said 'Ninety-five percent'. If this drops, the county-level framing becomes a regional finding again and the hero must change back.",

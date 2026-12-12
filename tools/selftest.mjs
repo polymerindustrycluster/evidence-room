@@ -1378,7 +1378,8 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static seconds region is stale/,
    defect: "a hand-edited second-story headline differs from the story",
-   inject: s => s.replace("<h3>No county holds this labor market alone", "<h3>One county holds this labor market alone")},
+   /* found by the card's slug, not its headline, so a new headline cannot strand the fixture */
+   inject: s => s.replace(/(data-slug="laborshed"[^>]*>[\s\S]*?<h3>)[^<]+/, "$1One county holds this labor market alone")},
 
   {gate: "consistency", page: "chain", file: "chain/app.js",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -1396,7 +1397,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[plant\] peers#3\s+prints 95, which none of its automatically checked claims/,
    defect: "an If you run a plant here sentence printing a figure its claim does not state",
-   inject: s => s.replace("average of about 59 people a site", "average of about 95 people a site")},
+   inject: s => s.replace("average of about 59 jobs a site", "average of about 95 jobs a site")},
 
   {gate: "consistency", page: "peers", file: "peers/claims.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -1421,7 +1422,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] peers\s+the static plant region is stale/,
    defect: "the no-script If you run a plant here box drifting from claims.json plant",
-   inject: s => s.replace("about 59 people a site, which", "about 60 people a site, which")},
+   inject: s => s.replace("about 59 jobs a site, which", "about 60 jobs a site, which")},
 
   {gate: "disclosure", page: "peers", args: ["peers"],
    expect: /claims\.json declares If you run a plant here and 0 such boxes render/,

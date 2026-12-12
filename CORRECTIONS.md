@@ -11,6 +11,18 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Double rounding and the comparison counties, *laborshed*
+
+**Correction, 12 December 2026:** The table showed Stark 8.8% and Wayne 22.6% from double rounding; the counts give 8.9% and 22.5%. Every share on the page is now computed once from job counts. The page also said the 397 comparison counties sat in 73 peer metros. They come from every single-state metro, chosen one county at a time on the jobs located there; the 73 peer regions are a separate set. No finding changes.
+
+Affected pages: *laborshed*.
+
+## 2026-12-12 — Jobs, not people, and two chart descriptions, *peers*
+
+**Correction, 12 December 2026:** The page said Akron averages about 59 people a site. The count is jobs, and one person can hold more than one. The scatter's description placed Akron in a shaded upper-right region; the chart draws dashed lines, and the hatching marks where withheld metros could be. The trend's description said Los Angeles declines steadily; it rose in 2022 and 2023 and ends 2024 below its 2015 level. No figure changes.
+
+Affected pages: *peers*.
+
 ## 2026-12-12 — Comparing contracts and Tech Hub grants at the same prices, *federal-money*
 
 **Correction, 12 December 2026:** We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value. We now use 2025 dollars for both. The [calculation](federal-money/README.md#correction-12-december-2026) shows how the adjustment changes the gap.

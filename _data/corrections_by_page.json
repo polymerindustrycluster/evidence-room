@@ -1503,6 +1503,13 @@
   ],
   "laborshed": [
    {
+    "id": "2026-12-12-4",
+    "date": "2026-12-12",
+    "title": "Double rounding and the comparison counties, laborshed",
+    "first": "The table showed Stark 8.8% and Wayne 22.6% from double rounding; the counts give 8.9% and 22.5%.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -1930,6 +1937,13 @@
    }
   ],
   "peers": [
+   {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "Jobs, not people, and two chart descriptions, peers",
+    "first": "The page said Akron averages about 59 people a site.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

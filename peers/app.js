@@ -150,7 +150,7 @@ const picShare = picEmp / S.subject_emp;
 
 /* The key figure (#1) lives in claims.json key_figure: the standfirst states the rank, so no tile. */
 document.getElementById("picnote").innerHTML =
-  `<p class="body">The twelve PIC counties held ${N(picEmp)} of those jobs, ${pctf(picShare, 1)} of Ohio&rsquo;s ${N(S.subject_emp)}. A county total, not a sum of metros.</p>` + PV.differsLink();
+  `<p class="body">The twelve PIC counties held ${N(picEmp)} of Ohio&rsquo;s ${N(S.subject_emp)} plastics and rubber jobs, ${pctf(picShare, 1)}. A county total, not a sum of metros.</p>` + PV.differsLink();
 
 /* ------------------------------------------------------------- 1. states */
 function drawStates() { MOBILE.matches ? statesMobile() : statesDesktop(); }
@@ -318,9 +318,9 @@ function scatterDesktop() {
      appeared to hold two x-axis titles and a first-time reader read the axes backwards.
      Each line now names its own direction before it says anything else, which is the one
      phrasing that cannot be mapped to the wrong axis. */
-  txt(svg, "up = plastics fills a bigger slice of that metro’s job base than of the country’s",
+  txt(svg, "up = plastics and rubber fill a bigger slice of that metro’s job base than of the country’s",
     {x: m.l, y: m.t + h + 42, class: "pv-labq"});
-  txt(svg, "right = more jobs, on a square-root scale, so twice as far right is four times as many",
+  txt(svg, "right = more plastics and rubber jobs, on a square-root scale, so twice as far right is four times as many",
     {x: m.l, y: m.t + h + 62, class: "pv-labq"});
   SC.forEach(p => {
     const big = p.area === AKRON || p.area === CLE;
@@ -423,12 +423,17 @@ function drawFound(svg, xs, ys, r) {
   const g = el("g", {}, svg);
   el("circle", {cx: xs(FOUND.emp), cy: ys(FOUND.lq), r, fill: "none", stroke: INK,
     "stroke-width": 2.5}, g);
-  if (FOUND.area !== AKRON && FOUND.area !== CLE) {
-    const flip = xs(FOUND.emp) > 0.72 * (svg.viewBox.baseVal.width);
-    plated(g, shortName(FOUND.name), xs(FOUND.emp) + (flip ? -r - 5 : r + 5),
-      ys(FOUND.lq) + 5, {cls: "pv-lab", fs: 7.4, anchor: flip ? "end" : "start",
-      fill: INK});
-  }
+  const name = shortName(FOUND.name);
+  const others = [...svg.querySelectorAll("text")];
+  if (FOUND.area === AKRON || FOUND.area === CLE || others.some(t => t.textContent === name)) return;
+  const flip = xs(FOUND.emp) > 0.72 * (svg.viewBox.baseVal.width);
+  const label = plated(g, name, xs(FOUND.emp) + (flip ? -r - 5 : r + 5),
+    ys(FOUND.lq) + 5, {cls: "pv-lab", fs: 7.4, anchor: flip ? "end" : "start", fill: INK});
+  /* A label that would sit over another name is dropped: the ring and the live result
+     below the search box still identify the metro. */
+  const a = label.getBBox(), hit = b => a.x < b.x + b.width && b.x < a.x + a.width &&
+    a.y < b.y + b.height && b.y < a.y + a.height;
+  if (others.some(t => hit(t.getBBox()))) { label.previousSibling.remove(); label.remove(); }
 }
 
 function verdict() {
@@ -452,7 +457,7 @@ function verdict() {
     return;
   }
   const p = FOUND;
-  v.innerHTML = `<b>${p.name}</b>: ${N(p.emp)} jobs, and plastics fills
+  v.innerHTML = `<b>${p.name}</b>: ${N(p.emp)} plastics and rubber jobs in ${D.cross_year}, and the industry fills
     ${p.lq.toFixed(2)}× as much of its job base as of the country&rsquo;s.
     <b>${ord(rankOf(p.area))} of ${M.of_disclosed}</b> disclosed metros on jobs, across
     ${N(p.estabs)} establishments. ${quadSet.has(p.area)
@@ -693,11 +698,17 @@ function trendMobile() {
     txt(svg, v, {x: xs(v), y: yearY, "text-anchor": "middle", class: "pv-tick"}));
   trendLines(svg, xs, ys, true);
   clevelandGhost(svg, xs, ys, true);
+  /* End labels top to bottom, each at least one line below the last, so a comparison
+     metro that ends near Akron never sits on Akron's label. */
   const p = peers.find(x => x.area === picked);
-  if (p) plated(svg, `${shortName(p.name)} · ${short(last(p))}`, m.l + w - 2,
-    ys(last(p)) - 8, {cls: "pv-lab", fs: 7.8, anchor: "end", fill: INK});
-  plated(svg, `Akron · ${short(last(tAkron))}`, m.l + w - 2, ys(last(tAkron)) + 18,
-    {cls: "pv-lab", fs: 7.8, anchor: "end", fill: CAT[1]});
+  const endLabs = [...(p ? [{s: `${shortName(p.name)} · ${short(last(p))}`, y: ys(last(p)), fill: INK}] : []),
+    {s: `Akron · ${short(last(tAkron))}`, y: ys(last(tAkron)), fill: CAT[1]}].sort((a, b) => a.y - b.y);
+  let prevY = -Infinity;
+  endLabs.forEach((e, i) => {
+    const y = Math.max(endLabs.length > 1 && !i ? e.y - 8 : e.y + 18, prevY + 20);
+    plated(svg, e.s, m.l + w - 2, y, {cls: "pv-lab", fs: 7.8, anchor: "end", fill: e.fill});
+    prevY = y;
+  });
   plated(svg, `Los Angeles down ${laPct.toFixed(1)}% since ${YRS[0]}`, m.l + 4,
     ys(emp(tLA, YRS[5])) + 34, {cls: "pv-lab", fs: 7.6, fill: INK});
   const unitY = yearY + lead(svg, "pv-tick", "pv-labq");
@@ -837,10 +848,10 @@ document.getElementById("vistable").innerHTML = tableView("v",
             N(v.suppressed_estabs)]; }));
 
 document.getElementById("trendlede").innerHTML =
-  `Los Angeles, the largest disclosed metro, shed <b>${N(laDrop)} plastics and rubber jobs</b> since ${YRS[0]}, a ${laPct.toFixed(1)}% fall. Akron stayed within ${N(akSwing)} jobs of its starting point, reaching its low of ${N(last(tAkron))} in ${YRS.at(-1)}. Of the ${TR.length} qualifying metros, ${grew} gained jobs.`;
+  `Los Angeles, the largest disclosed metro, shed <b>${N(laDrop)} plastics and rubber jobs</b> since ${YRS[0]}, a ${laPct.toFixed(1)}% fall. Akron stayed within ${N(akSwing)} jobs of its starting point, reaching its low of ${N(last(tAkron))} in ${YRS.at(-1)}. Of the ${TR.length} metros in the ${D.cross_year} top 30 that publish at least eight years, ${grew} gained jobs; the last table lists all ${TR.length}.`;
 if (last(tAkron) >= first(tAkron)) throw new Error("peers: the trend title says Akron did not gain");
 document.getElementById("trendfig").textContent =
-  `${grew} of the ${TR.length} large metros gained jobs; Akron did not`;
+  `Akron beside the largest disclosed metros, ${YRS[0]}–${YRS.at(-1)}`;
 document.getElementById("trendfigsub").textContent =
   `Akron is orange, your comparison metro dark teal. Lines bridge withheld years.`;
 document.getElementById("trendsrc").innerHTML =
@@ -887,8 +898,7 @@ await PV.methodology({
     method: plasticsRank.meta.method,
     suppression: "BLS withholds a figure when publishing it could identify an employer. " +
       "Employment is withheld far more often than establishment counts, so a ranking built " +
-      "on employment alone systematically omits the largest metros. " +
-      "Outside the plastics-only section, any rank stated from this file is a rank among disclosed areas and has to say so.",
+      "on employment alone systematically omits the largest metros.",
     geography: "Counties and metro areas are separate geographies in this file and their " +
       "figures do not sum into one another, so the twelve-county total is never added to " +
       "the metro counts and no figure on this page mixes the two levels.",
