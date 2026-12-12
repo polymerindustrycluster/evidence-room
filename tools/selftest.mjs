@@ -335,6 +335,17 @@ const CASES = [
    defect: "a tip clipped to a strip, its digits cut away (Astra refute of PR #101)",
    expect: /tooltip FAIL at 390x844.*a clip-path on the tip/,
    inject: s => s + "\n.pv-tip{clip-path:inset(0 0 80% 0)}"},
+  {gate: "footers", page: "accountability", file: "_shared/picviz.js", args: ["accountability"],
+   defect: "a footer's newest note read from any date in its text, so a commitment due 30 September 2029 hid six log notes (Astra refute of PR #101, round 2)",
+   expect: /accountability +FAIL +the 2026-12-03 note .* is not in the footer/,
+   inject: s => s.replace(/function newestFooterDate\(sec\) \{[\s\S]*?\n  \}\n/, `function newestFooterDate(sec) {
+    const M = "January|February|March|April|May|June|July|August|September|October|November|December";
+    const iso = (y, m, d) => \`\${y}-\${String(MONTHS.indexOf(m) + 1).padStart(2, "0")}-\${String(d).padStart(2, "0")}\`;
+    const dates = [];
+    for (const m of sec.textContent.matchAll(new RegExp(\`\\\\b(\\\\d{1,2}) (\${M}) (\\\\d{4})\`, "g"))) dates.push(iso(m[3], m[2], m[1]));
+    return dates.sort().pop() || "";
+  }
+`)},
   standardCase("no \"If you run a plant here\" box, as live Freight shipped (owner, 11 December 2026)",
     /plant: no visible "If you run a plant here" box/, {plant: false}),
   standardCase("a plant box that is there but hidden", /plant: no visible "If you run a plant here" box/, {plantStyle: "display:none"}),
@@ -544,12 +555,13 @@ const CASES = [
    defect: "NEO-14 naming the chain register's PIC-12+2 counties",
    inject: s => s.replace("PIC-12+2 · Aug 2026", "NEO-14 includes Columbiana and Tuscarawas · Aug 2026")},
 
-  {gate: "style", page: "accountability", args: ["accountability"], expect: /correction-newer-folded: Correction, 2 November 2026/,
+  {gate: "style", page: "accountability", args: ["accountability"], expect: /correction-newer-folded: Correction, 13 December 2026/,
    defect: "a superseded note shown alone while the newer notes fold under Earlier corrections " +
            "(accountability showed its 29 September note and folded the 2 November one, PR #100)",
-   /* A dated note placed above the newest moves the newest into the fold. */
-   inject: s => s.replace("<h2>Corrections</h2>", "<h2>Corrections</h2>\n      <p>Correction, " +
-     "29 September 2026. Was: an older note. Is: shown first.</p>")},
+   /* A newer note placed below the first moves into the fold. It is newer than every log note,
+      so the log adds none above it (footers now merge the log, PR #101). */
+   inject: s => s.replace("counts moved back a year. No number changed.</p>", "$&\n      <p>Correction, " +
+     "13 December 2026. Was: a newer note. Is: folded.</p>")},
 
   {gate: "style", page: "peers", args: ["peers"],
    defect: "a bare acronym on first reference: AP's define-on-first-reference law, the " +
