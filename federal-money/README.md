@@ -3,8 +3,8 @@
 **How large is the Tech Hub award beside existing federal procurement?** Prime contracts
 under chemical, plastics and rubber manufacturing codes average **$41.4 million a year in
 2025 dollars** across FY2019–FY2025 in PIC-12. The $51.0 million EDA implementation award
-is about **1.2 average years**. Finished years range from $20.5 million to $59.9 million;
-the average does not establish recurring demand or forecast the next year.
+is about **1.2 average years**. Finished years range from $20.5 million to $59.9 million.
+The average alone says little about next year’s orders.
 
 The industry-year series was refreshed on 8 September 2026. The company register retains
 its separately dated 31 August 2026 snapshot.
@@ -14,15 +14,18 @@ its separately dated 31 August 2026 snapshot.
 - `data/federal.json`: one signed transaction-obligation total per fiscal year and
   industry code. The primary NAICS rows and contracting comparator both use prime
   contract award types A–D, reported place of performance in PIC-12, FY2019–FY2026.
-  All 325*/326* categories are retained after exhaustive category pagination.
+  The seven-year average omits partial FY2026. Including it moves all other rubber
+  products ahead of tires. Together they account for 58% through partial FY2026.
 - `data/awards.json`: a prime award's **whole-life obligation**, including obligations
   outside the FY2019–FY2026 activity window. Its $329.5M, 6,630 contracts and 193 companies
   describe the earlier award-register snapshot. They are never added to the annual series.
 - `data/techhub.json`: seven EDA implementation awards reaggregated from
   `funding-map/data/funding.json`, totaling $51,001,413; $7.2M partner match is excluded.
 - `claims.json`: runnable guards for the quantities the article prints.
-- `app.js`: desktop and phone charts; all 37 industry categories remain visible and the
-  full table carries Census names. `index.html` carries the argument and dated correction.
+- `app.js` draws bars for the seven finished years, the five largest industries,
+  the five largest recipients and all seven grant leads. The tables include all 37
+  industries, all 193 recipients and the 73 contracts of $500,000 or more.
+  Industry and recipient rankings use different periods and prices.
 
 An obligation is a commitment, not an outlay. The transaction series keeps negative
 de-obligations, which reduce the sum. Zero amounts and an absent category row are distinct.
@@ -110,38 +113,18 @@ accounting for about 71% of the $26.5M regional decline. Excluding all-other rub
 reduces the finished-year mean to $29.8M (1.7 award-years); excluding tires too gives
 $18.1M (2.8 years). These are sensitivity checks, not alternate definitions of the headline.
 
-## Added 12 September 2026: the FY2025 rise is one customer
+## What changed in fiscal 2025
 
-The same concentration runs the other way at the end of the series, and the article now
-says so. The flow rises from $25.0M in FY2024 to $41.2M in FY2025 in 2025 dollars, a gain
-of $16.2M, while tire manufacturing alone rises $18.3M across those two years. The gain in
-one industry code therefore exceeds the gain in the whole series, and excluding tires the
-flow falls from $12.2M to $10.2M. On the separately dated whole-life award register, 99% of
-tire-code dollars belong to Goodyear, all of its contract dollars were placed by the
-Department of Defense, and its largest award names a Foreign Military Sales case for Israel.
-The paragraph stops there: the yearly series cannot split one year among firms, so the page
-says tire-coded contracts carried more than the whole rise and everything else fell, and
-does not say the rise was one buyer's. A lane-level check in the private workshop found the
-FY2024 and FY2025 tire dollars to be one recipient's Army delivery orders under those
-Foreign Military Sales cases; that finding is not published here because no public data file
-on this page carries the fiscal-year lane, and a claim without a guard is not printed.
-Guards: `fed-2025-tire-swing`, `fed-2025-ex-tire-falls`, `fed-tire-code-one-company`.
+In 2025 dollars, prime contract commitments rose from $25.0M in fiscal 2024
+to $41.2M in fiscal 2025. The gain for tires alone was $18.3M, more than the
+$16.2M increase across both industry groups. Excluding tires, commitments
+fell from $12.2M to $10.2M. Compute the differences before rounding.
 
-No published number changed and no correction is owed. The paragraph adds context the
-series always contained and the article had not stated. Two limits are carried in the
-prose itself. The fiscal-year series and the whole-life register are different time bases
-and are never summed, so the paragraph names which basis each figure comes from. And a
-Foreign Military Sales order is recorded here because its place of performance is reported
-in these counties; that is a reported field, not an observation of where the work happened,
-which the band's own note already states.
-
-The finding came from a bounded probe of buyer and product-service-code lanes in the
-private workshop repository, which tested whether repeat federal purchasing offers a
-plausible entry point for a small manufacturer. It concluded that the three most recurrent
-lanes are each one incumbent's business and that the accessible-demand framing does not
-survive its own kill conditions. That probe's narrower finding is what this section
-records; its lane-level tables are not published here, and every figure above is recomputed
-from the two data files this page already ships.
+The separate whole-contract register attributes about 99% of tire dollars to
+Goodyear. Its largest contract names a Foreign Military Sales case for Israel.
+The place of performance field records where the contractor reported the work.
+The register cannot attribute the fiscal 2025 increase to a company or buyer.
+See `fed-2025-tire-swing`, `fed-2025-ex-tire-falls` and `fed-tire-code-one-company`.
 
 ## Correction: 4 October 2026
 
@@ -162,8 +145,7 @@ manufacturing work is about one dollar in every 29. Both sides use the same awar
 The separately acquired all-type county context is $238.3B in 2025 dollars. It includes
 grants, loans, direct payments and other assistance as well as contracts. Its six separately
 queried award groups leave an **unresolved $8.5M nominal remainder**, about 0.004% of the
-$214.6B nominal unfiltered total. The remainder is stated in the methodology and is not
-assigned to a guessed category. Direct payments and other assistance are about 85% of
+$214.6B nominal unfiltered total. We leave that difference unassigned. Direct payments and other assistance are about 85% of
 that nominal total. The historical September 1 correction retains its original $235.5B
 vintage; it is not the refreshed current total.
 
@@ -185,13 +167,12 @@ principal purpose of the supplies or services acquired. A recipient's identity d
 not determine the contract code, and its address does not establish manufacturing
 activity in PIC-12. The producer and rebuilt metadata now state these limits.
 
-## W4 reader furniture, 2026-10-07
+## Key figure
 
-The eyebrow is the hub's question, "What do federal contracts bring in?" (until 11 December 2026 "How big is the Tech Hub award?", which put the award's name over the contract average). The hero cards carry no
-scope chip and the page has no quote yet: every card sits in a row with no spare height, so
-a chip would push the first chart past its cold-open ceiling, and the quote needs a claim
-that carries a chip (John to decide). The "Words on this page" block and "If you run a plant
-here" are declared in claims.json (`glossary`, `plant`).
+“What do federal contracts bring in?” asks about the $41.4 million annual average
+in 2025 dollars for fiscal 2019–2025. The $51.0 million figure belongs to the
+one-time grant as awarded. The first chart uses separate labels for each and
+the text version preserves both.
 
 ## Preview and release checks
 

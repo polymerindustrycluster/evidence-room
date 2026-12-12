@@ -1,89 +1,34 @@
-/* federal-money — page-local additions only. House anatomy (.mast/.hero/.band/.closer)
-   and the shared column system stay untouched so the layout gates keep applying. This
-   file adds: per-figure chrome, a quieter definition line in the hero, the award-recipient
-   ladder (the page's one register change), band-tint pacing, and the per-form mobile
-   re-layout override. */
-
-/* Byline block: genre furniture that the standfirst does not replace. Capped at
-   --measure so it stays on the one text rail rather than opening a second one
-   (page-design § the column system) — and centred, not zero-margined.
-   `margin:18px 0 0` here would be the one-rail bug wearing a different hat: the shorthand
-   at (0,2,0) beats pic-viz's `.hero .wrap > *{margin-left:auto}` at the same specificity
-   because it loads later, so the block sat at the measure WIDTH but flush against the
-   figure's left edge — a second rail, 151px out, under a headline that was on the first.
-   Rendered and measured, because centres.mjs does not sample .byline and columns.mjs
-   never reads left edges. Colour is a shade above the sibling pages' byline grey: at
-   #9FC4CA on the hero ink this is 3.7:1, under the 4.5 floor for 13px text. */
-.hero .byline{margin:18px auto 0;max-width:var(--measure);font-size:13px;line-height:1.55;
-  letter-spacing:.01em;color:#BEDCE1}
-
-/* Footer: the site furniture that says the story ended and the page belongs to
-   something. Distinct ground from the closer above it, so the boundary is visible. */
-.foot{color:var(--muted);padding:44px 0 52px;font-size:var(--fs-4)}
-.foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
-.foot-k{margin:0;font-size:var(--fs-4);
-  font-weight:900;color:var(--muted)}
-.foot-links{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;
-  grid-template-columns:repeat(3,minmax(0,1fr))}
-.foot-links a{display:block;color:var(--teal);font-weight:900;text-decoration:none;
-  border-top:2px solid #1A8A9E;padding-top:9px}
-.foot-links a:hover{color:var(--teal)}
-.foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
-.foot-cta{margin:28px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
-.foot-cta b{color:var(--text);font-weight:700}
-/* #7FA7AF on this ground is 4.4:1, a hair under the 4.5 floor for 13px type. */
-.foot-id{margin:14px 0 0;font-size:var(--fs-4);color:var(--muted)}
-.foot-id a{color:var(--teal)}
-
-/* The caveat BEAT — the strongest objection and the answer to it — is editorial narrative
-   in body register, so it is set below the lede and above the apparatus, not inside a
-   second callout box. Page-design allows one .note per page and this page spends it on
-   "where the work is recorded". */
-p.beat{margin:24px auto 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.6;
-  color:var(--text)}
-
-/* Detail that used to sit visible under each chart, moved inside the figure's own
-   table disclosure. Caption scale, one weight: this is depth, not the disclosure. */
-
-/* Figure chrome: every chart carries its own claim-title + how-to-read line, so the H2
-   does section work instead of doubling as the chart title (chart-craft.md). */
-.fig-title{margin:30px 0 0;font-size:var(--fs-3);font-weight:900;
-  line-height:1.3;max-width:var(--measure);color:var(--text)}
-.fig-sub{margin:6px 0 0;font-size:var(--fs-4);color:var(--muted);max-width:var(--measure)}
-.fig-title + .fig-sub + .chart{margin-top:16px}
-
-/* The definition sits beside the first chart, where the word is first used, at caption
-   weight: jargon translation, not part of the argument, and not a second dek. */
-.deffn{margin:16px 0 0;max-width:var(--measure);font-size:var(--fs-3);line-height:1.5;
-  color:var(--muted)}
-.deffn dfn{font-style:normal}
-.deffn b{color:var(--teal)}
-
-/* Pacing: alternate band grounds so the scroll reads as a wave, not a loop. */
-.band.tint{}
-
-/* The award ladder — the page's register change: seven named awards at display weight,
-   which is the one place on the page where the money has a face. */
-.leads{margin:26px 0 0;max-width:var(--figure);border-top:1px solid var(--line)}
-.lead{display:flex;gap:24px;align-items:baseline;padding:14px 0;
-  border-bottom:1px solid var(--line)}
-.lead .amt{font-size:var(--fs-2);font-weight:900;line-height:1;
-  color:var(--teal);font-variant-numeric:tabular-nums;min-width:104px}
-.lead .who{font-size:var(--fs-3);font-weight:900;color:var(--text);min-width:210px}
-.lead .what{font-size:var(--fs-4);color:var(--muted);flex:1}
-.lead .bar{display:block;height:5px;background:var(--ink);opacity:.28;margin:8px 0 0}
-
-@media (max-width:760px){
-  /* Every chart on this page re-lays itself out per form below 760px (horizontal rows,
-     labels above marks), so the shared sideways-scroll fallback is switched off. The
-     evidence belongs in the first paint, not behind a pan (chart-craft § mobile). */
-  .chart{overflow-x:visible;padding-bottom:0}
-  .chart svg{min-width:0}
-  .chart::after{content:none}
-  .fig-title{font-size:var(--fs-3);margin-top:24px}
-  .lead{display:block;padding:13px 0}
-  .lead .amt{font-size:var(--fs-3)}
-  .lead .who{display:block;margin:3px 0 0}
-  .lead .what{display:block;margin:2px 0 0}
-  .foot-links{grid-template-columns:1fr}
+.chart svg text {fill:var(--text);font-family:Lato,sans-serif;font-size:13px;font-variant-numeric:tabular-nums}
+.fig-title {margin:28px 0 0;font-weight:900;line-height:1.3}
+.fig-sub,.byline,.tnote {font-size:var(--fs-4);line-height:1.5;color:var(--muted)}
+.fig-sub {margin:8px 0 0}
+body:not(.hub) .hero .wrap > .chart {margin-top:16px}
+.hero .fig-title {margin-top:18px}
+.pv-table table {min-width:0}
+.pv-table :is(td,th) {padding:8px 6px}
+.pv-table td {white-space:nowrap}
+.pv-table thead th {white-space:normal}
+.pv-table summary,.pv-more summary {min-height:44px;align-content:center}
+.pv-table th[scope=row] {min-width:7em}
+@media (max-width:760px) {
+  .chart.narrow {overflow-x:visible;padding-bottom:0}
+  .chart.narrow::after {content:none}
+  .chart.narrow svg {min-width:0}
+  .pv-table :is(td,th) {padding:8px 4px}
 }
+.foot{border-top:1px solid var(--line);padding:34px 0 40px;
+  font-size:var(--fs-4);line-height:1.6;color:var(--text)}
+.foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
+.foot p{margin:0 0 12px}
+.foot a{color:var(--teal)}
+.foot-more{font-size:var(--fs-3);font-weight:700;color:var(--teal)}
+.foot-note{font-size:var(--fs-4);color:var(--muted)}
+.foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
+
+.hero-row {grid-template-columns:minmax(0,1fr)}
+.chart .amount {font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.tnote {max-width:var(--measure);margin:14px auto}
+#fytable .pv-table th[scope=row] {min-width:0}
+:is(#natable,#rctable,#rgtable) .pv-table th[scope=row] {min-width:10em;overflow-wrap:anywhere}
+:is(#rctable,#rgtable,#leadstable) .pv-table td:nth-child(n+3) {white-space:normal;text-align:left;min-width:5em}
+#rgtable .pv-table td:nth-child(6) {min-width:13em;overflow-wrap:anywhere}

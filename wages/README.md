@@ -1,7 +1,19 @@
-# Does The Cluster Pay Better
+# Where factory pay was higher
 
-**Chemical, plastics and rubber industry averages exceed all-jobs pay, but are level
-with manufacturing.**
+In 2025, chemical manufacturing paid more per job than private manufacturing outside
+both industry groups in 10 of 11 comparable Northeast Ohio counties. Plastics and rubber
+products did so in three. Trumbull has no published chemical payroll in the data.
+
+To reproduce the comparison, start with each county’s private manufacturing totals
+(NAICS 31–33) in `data/mfg.json`. Subtract both chemicals (325) and plastics and rubber
+products (326) from annual wages and from annual average employment. Divide the remaining
+payroll by the remaining jobs. Compare each group’s own payroll per job with that figure.
+This calculation uses the payroll and jobs retrieved on 18 November 2026.
+
+The later charts use published average weekly pay in `data/wages.json`. The separate
+check that includes both groups in factory pay uses the August manufacturing averages
+in `data/mfg.json`. In Ashtabula and Portage, the earlier all-jobs average differs
+from the September release by a dollar. The charts keep each release’s own denominators.
 
 Revision, 2026-09-12: the 2025 annual averages were re-read from the bureau on 11 September
 2026 after the first publication was found to have been revised. The job totals on this page
@@ -28,21 +40,19 @@ Portage, Stark, Summit, Trumbull, Wayne).
 covered job — not a salary and not per person
 
 ```
-index.html      page shell
-styles.css      page-local chrome: figure headers, county selector, stat band, byline, footer, mobile re-layout
-app.js          charts and interaction (all derived numbers recomputed from data/wages.json)
-data/wages.json    THE DATA (130 KB). Edit the builder, not this.
-shots/          desktop.png, mobile.png
+index.html         story, chart descriptions and sources
+styles.css         figures, tables, county selector and footer
+app.js             comparisons, charts and county lookup
+data/wages.json    county and national concentrations, wages and jobs
+data/mfg.json      manufacturing averages, payroll and jobs
+claims.json        checks on each comparison
 ```
 
 ## Rebuild the data
 
-```
-cd ../_data/build
-python derive_rest.py
-```
-
-Raw pulls live beside that script so a derivation can be re-run without re-fetching.
+`_data/build/fetch_mfg_baseline.py` supplies the private payroll and employment rows.
+`_data/build/derive_rest.py` derives the weekly comparisons from the saved QCEW pull.
+Run the checks from the repository root with `python3 _data/build/verify_claims.py wages`.
 
 ## Read before quoting anything from this page
 
@@ -56,46 +66,29 @@ Raw pulls live beside that script so a derivation can be re-run without re-fetch
 - **Parent/child overlap:** the data ship industry families (325 chemical mfg, 326 plastics &
   rubber) alongside their disclosed sub-industries (3252, 3255, 3261, 3262), so a county can
   appear at both levels and the 51 cells are not 51 separate places. Counted at each
-  county's finest disclosed level, the tally is 27 of 35 above — **77%, against 78% for the
-  headline 40 of 51**, both divided out on the page rather than described. Those 27 cover
-  20,464 of the 26,403 jobs in the deduplicated set. The reconciliation is published twice:
-  in hero card 1's detail line, beside the headline it corrects, and in full in the
-  methodology box.
-- The national comparison (`vs_us`) is the counterweight, not a footnote: 44 of 51 cells pay
-  below the same industry's U.S. average (median 0.88×).
+  county’s finest disclosed level, 27 of 35 pay above the county average, or 77%.
+  Across all published pairings, 40 of 51 do, or 78%. The finer cut drops jobs
+  where only some subgroups have published figures.
+- Weekly pay fell short of the national private average for the same industry in
+  44 of 51 cases. The median ratio across all 51 was 0.88×.
 
-## Human scale: what was and was not reported
+## What a paycheck comparison tells us
 
-The human-scale beat is carried at **rung 3** — the concrete translated vignette in "What it
-means in a paycheck" ($2,474/wk ≈ $129,000/yr in a county averaging ~$62,000; the $853/wk
-Stark cell on 30 jobs). No person is quoted, and none is invented.
+The weekly chart puts Lake County chemical jobs at $2,474 a week and Stark
+County rubber product jobs at $853 a week. The latter average covers only
+30 jobs. The annual equivalents in the Lake example multiply weekly averages
+by 52 and round to the nearest thousand dollars. No interviews underlie
+these figures. They cannot tell a worker what a particular plant would offer.
 
-**Interview ask, drafted and not yet made.** If this page gets a reporting pass, the call is:
+## Reading the figures
 
-- *Who:* an HR or plant manager at a Lake County chemical plant and one at a Stark County
-  rubber-products shop (the top and bottom cells on the chart), plus one county workforce
-  board director.
-- *Three questions:* (1) What does an entry operator earn on day one, and what does the same
-  job pay after five years? (2) How much of the weekly average is overtime or shift premium
-  rather than base rate? (3) When you lose a hire, who do you lose them to — another plant,
-  or a different industry in the same county?
-- *Where it slots in:* one quote in the paycheck band, immediately after the Lake/Stark
-  contrast, answering question 2 — the caveat the whole page rests on.
-
-Status: **ready-to-ship at rung 3.** Nothing here characterises a named firm or person, so
-the reporting requirement is the aspiration, not the gate.
-
-## Design decisions recorded
-
-- **One typeface, deliberately.** The page runs a single sans with hierarchy from weight and
-  size. The house voice across this site is `newsroom` (quiet type, restrained palette, no
-  display face), so this is the register choice rather than a missing display face. Revisit
-  it site-wide or not at all — a display face on one page of thirteen reads as a different
-  publication.
-- **Products-side hue is page-local.** Marks, legend and stat rule use `#8F4008` rather than
-  the shared `#C85F0C`. The shared pair is near-isoluminant with the chemistry teal (L* 52.2
-  vs 53.3), so the two families collapsed to one gray in grayscale and the legend showed two
-  identical swatches. Same hue, same semantic job, luminance moved 16 points.
+Circles mark chemical pay and diamonds mark plastics and rubber pay. Shape keeps
+the groups distinct in grayscale. The weekly pay chart opens with the three highest
+and three lowest ratios. Choosing a county shows its published rows. The full table
+includes weekly pay, both comparisons and the overlapping job counts.
+The national comparison groups the same rows by which averages they exceed.
+The last chart gives each pairing one vote. Its shaded band contains the middle half,
+using the quartile position `p × (n + 1)` and linear interpolation.
 
 ## Revision log
 
@@ -172,17 +165,17 @@ the reporting requirement is the aspiration, not the gate.
   prose per the house syntax ban. **Byline date is hand-set and must be re-set at each
   revision** (claim `byline-date`).
 
-## W4 reader furniture, 2026-10-07
+## Key figure
 
-The eyebrow is the hub's question, "What does the work pay?". The four hero cards sit below
-the first chart, so each carries its claim's scope chip (the 2025 vintage is named in each
-claim's `source`). The standfirst's closing 33,529 total links to the hub's job-count table
-directly below it. The how-we-checked box carries the `quote`; the "Words on this page" block
-and "If you run a plant here" are declared in claims.json.
+The standfirst states the county count. The hub and Key figures read the same
+quantity from `key_figure` in `claims.json`. The link beside the job count explains
+why other pages use different industry lists.
 
 ## Run and publish
 
 ```
-cd .. && python -m http.server 8899     # http://localhost:8899/wages/
-node ../tools/bundle.mjs wages          # → ../dist/wages.html
+cd ..
+node tools/bundle.mjs wages
+node tools/standard.mjs wages
+node tools/pitch.mjs wages
 ```

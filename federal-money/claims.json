@@ -18,26 +18,25 @@
   },
   "plant": [
     {
-      "text": "Federal buying is a recurring market for this industry here, beside the grant: chemical, plastics and rubber prime contracting averaged $41.4M a year over the seven finished fiscal years, FY2019–FY2025, in 2025 dollars, against the $51.0M Tech Hub award.",
-      "claims": [
-        "fed-closed-average",
-        "fed-award-total"
-      ]
-    },
-    {
-      "text": "If you sell to the federal government, expect the Department of Defense to be the buyer: it placed 92 cents of every award dollar.",
+      "text": "If you sell to federal agencies, check the buying office on past orders. The Department of Defense accounted for 92 cents of every dollar in the whole-contract records.",
       "claims": [
         "fed-dod-share"
       ]
     },
     {
-      "text": "Plan for big swings from year to year: finished fiscal years range from $20.5M to $59.9M in 2025 dollars.",
+      "text": "Before you count on repeat orders, look at the lean year. Annual commitments across these industries fell as low as $20.5M in 2025 dollars.",
       "claims": [
         "fed-closed-range"
       ]
     }
   ],
-  "quote": {"text": "Federal prime contracts in chemical, plastics and rubber manufacturing (NAICS 325 and 326) performed in the PIC-12 counties averaged $41.4M a year over FY2019–2025 in 2025 dollars, so the $51.0M Tech Hub award is about 1.2 years of that flow (USAspending).", "claims": ["fed-closed-average", "fed-award-total"]},
+  "quote": {
+    "text": "The $51.0M Tech Hub grant as awarded equals about 1.2 years of federal prime contract commitments for chemical, plastics and rubber manufacturing at reported work sites in twelve Northeast Ohio counties. Commitments averaged $41.4M a year in 2025 dollars (NAICS 325 and 326, PIC-12, FY2019–2025, USAspending).",
+    "claims": [
+      "fed-closed-average",
+      "fed-award-total"
+    ]
+  },
   "claims": [
     {
       "id": "fed-annual-rate",
@@ -47,7 +46,10 @@
       "actual": "sum(r['real'] for r in D['f']['naics'])/8",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "$39.2 million", "noun": "yearly figure"}
+        {
+          "figure": "$39.2 million",
+          "noun": "average"
+        }
       ]
     },
     {
@@ -58,7 +60,10 @@
       "actual": "D['h']['award']/(sum(r['real'] for r in D['f']['naics'])/8)",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "1.3 years", "noun": "award"}
+        {
+          "figure": "1.3 years",
+          "noun": "award"
+        }
       ]
     },
     {
@@ -69,7 +74,10 @@
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2019)-D['h']['award'],D['h']['award']-sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2022))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "$8.9 million", "noun": "award"}
+        {
+          "figure": "$8.9 million",
+          "noun": "grant"
+        }
       ]
     },
     {
@@ -80,61 +88,86 @@
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2019),sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2021))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "reaches $59.9 million", "noun": "FY2019"},
-        {"figure": "$55.7 million", "noun": "FY2021"}
+        {
+          "figure": "led at $59.9 million",
+          "noun": "Fiscal 2019"
+        },
+        {
+          "figure": "$55.7 million",
+          "noun": "fiscal 2021"
+        }
       ]
     },
     {
       "id": "fed-closed-average",
-      "text": "The seven finished fiscal years, FY2019–FY2025, average $41.4M in 2025 dollars; the award is 1.2 average years.",
+      "text": "The $51.0M Tech Hub grant as awarded equals about 1.2 years of federal prime contract commitments in chemical, plastics and rubber manufacturing at reported work sites in twelve Northeast Ohio counties. Those commitments averaged $41.4M a year in 2025 dollars over FY2019–2025.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations; NAICS 325 and 326",
-      "scope": {"industry": "NAICS 325 and 326", "place": "PIC-12", "period": "FY2019–2025", "source": "USAspending"},
-      "assert": "tofixed((sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7)/1e6, 1) == '41.4' and tofixed(D['h']['award']/(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7), 1) == '1.2'",
+      "scope": {
+        "industry": "NAICS 325 and 326",
+        "place": "PIC-12",
+        "period": "FY2019–2025",
+        "source": "USAspending"
+      },
+      "assert": "(tofixed((sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7)/1e6, 1) == '41.4' and tofixed(D['h']['award']/(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7), 1) == '1.2') and (D['h']['award']==51001413 and {r['fy'] for r in D['f']['naics'] if r['fy']!=2026}==set(range(2019,2026)) and D['h']['award']>sum(r['real'] for r in D['f']['naics'] if r['fy']!=2026)/7)",
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7)",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
-      "breaks_if": "Late or revised contract records move the 2019 to 2025 average off about $41 million.",
-      "guards": "Two industries’ local federal contracts averaged $41.4M annually",
+      "breaks_if": "Revised commitments for fiscal 2019 through 2025 raise the annual average to the size of the grant or more.",
+      "guards": "The $51M grant tops an average year’s contracts",
       "counts": [
-        {"figure": "averaged $41.4 million a year", "noun": "fiscal 2019 to 2025"},
-        {"figure": "runs about $41.4 million a year", "noun": "routine flow"},
-        {"figure": "about 1.2 years of what already arrives", "noun": "Tech Hub money"}
+        {
+          "figure": "$41.4 million a year",
+          "noun": "committed"
+        },
+        {
+          "figure": "about 1.2 years",
+          "noun": "contract commitments"
+        }
       ]
     },
     {
       "id": "fed-closed-range",
-      "text": "Finished fiscal years range from $20.5M to $59.9M in 2025 dollars.",
+      "text": "Finished fiscal years ranged from $20.5M to $59.9M in 2025 dollars. Commitments in the lowest year were less than half the Tech Hub grant as awarded.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations",
-      "assert": "tofixed(min(sum(r['real'] for r in D['f']['naics'] if r['fy']==y) for y in range(2019,2026))/1e6, 1) == '20.5' and tofixed(max(sum(r['real'] for r in D['f']['naics'] if r['fy']==y) for y in range(2019,2026))/1e6, 1) == '59.9'",
+      "assert": "tofixed(min(sum(r['real'] for r in D['f']['naics'] if r['fy']==y) for y in range(2019,2026))/1e6, 1) == '20.5' and tofixed(max(sum(r['real'] for r in D['f']['naics'] if r['fy']==y) for y in range(2019,2026))/1e6, 1) == '59.9' and 2*min(sum(r['real'] for r in D['f']['naics'] if r['fy']==y) for y in range(2019,2026))<D['h']['award']",
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2023),sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2019))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "ranged from $20.5 million to $59.9 million", "noun": "Those years"}
+        {
+          "figure": "ranged from $20.5 million to $59.9 million",
+          "noun": "commitments"
+        }
       ]
     },
     {
       "id": "fed-scope-label",
-      "text": "Every total on this page sums all 325* and 326* codes: all chemical manufacturing, drugs (3254) and farm chemicals (3253) included, plus plastics and rubber. That is wider than the cluster register (3252, 3255, 326), so the page labels these totals chemical, plastics and rubber manufacturing, never polymer, in the H1, both chart descriptions, the industry-chart subtitle and the prose that names the flow.",
+      "text": "The industry figures include chemical, plastics and rubber manufacturing, NAICS 325 and 326. Chemical manufacturing includes drugs and agricultural chemicals.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; _data/SOURCES.json qcew register 3252 + 3255 + 326",
       "assert": "all(r['code'][:3] in ('325','326') for r in D['f']['naics']) and {'3253','3254'} <= set(r['code'][:4] for r in D['f']['naics']) and sum(r['real'] for r in D['f']['naics'] if r['code'][:4] not in ('3252','3255') and r['code'][:3] != '326') > 0",
       "actual": "(sorted(set(r['code'][:4] for r in D['f']['naics'])), sum(r['real'] for r in D['f']['naics'] if r['code'][:4] not in ('3252','3255') and r['code'][:3] != '326'))",
       "falsified_if": "The rows stop including codes outside the register (the label could then narrow), or any printed site of a 325*/326* total loses the chemical, plastics and rubber manufacturing label. The 4 October 2026 correction retired 'polymer industry', 'Federal polymer obligations', 'polymer-coded work' and 'polymer flow' on these totals; reintroducing any of them at a bound site fails here because the label noun leaves the figure's window.",
       "counts": [
-        {"figure": "obligations by fiscal year", "noun": "chemical plastics and rubber manufacturing"},
-        {"figure": "obligations by six-digit industry code", "noun": "chemical plastics and rubber manufacturing"},
-        {"figure": "one dollar in every 29", "noun": "chemical plastics and rubber manufacturing"},
-        {"figure": "from $12.2 million to $10.2 million", "noun": "chemical plastics and rubber manufacturing"}
+        {
+          "figure": "one dollar in every 29",
+          "noun": "prime contracts"
+        },
+        {
+          "figure": "from $12.2 million to $10.2 million",
+          "noun": "commitments"
+        }
       ]
     },
     {
       "id": "fed-reference-line-basis",
-      "text": "The fiscal-year chart's dashed reference line is the seven finished-year average, $41.4M (FY2019–FY2025), the basis of the headline and the 1.2-year ratio. The eight-year average with partial FY2026, $39.2M, is a named secondary basis and is not drawn. The figure note and the chart's text alternative both say which line is drawn.",
+      "text": "The dashed line marks the annual mean of $41.4M in 2025 dollars over the seven finished years. It excludes partial fiscal 2026.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations",
       "assert": "max(r['fy'] for r in D['f']['naics']) == 2026 and tofixed(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / len(set(r['fy'] for r in D['f']['naics'] if r['fy'] != 2026)) / 1e6, 1) == '41.4' and len(set(r['fy'] for r in D['f']['naics'] if r['fy'] != 2026)) == 7 and tofixed(sum(r['real'] for r in D['f']['naics']) / 8 / 1e6, 1) == '39.2'",
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7, sum(r['real'] for r in D['f']['naics']) / 8)",
       "falsified_if": "Either average moves off its printed rounded value, or the figure note or the chart's text alternative stops naming the seven finished years as the drawn line. Until 4 October 2026 the dashed line was the eight-year mean while the headline used the seven-year one; the old note ('The dashed line averages all eight bars') fails the first binding. The line itself is drawn in app.js, which no claim reads: the drawn label is guarded by the withdrawn phrasing 'eight-year average' in _data/withdrawn.json when present.",
       "counts": [
-        {"figure": "dashed line is the $41.4 million", "noun": "seven finished years"},
-        {"figure": "dashed line at the $41.4 million", "noun": "seven finished years"}
+        {
+          "figure": "$41.4 million average",
+          "noun": "seven finished years"
+        }
       ]
     },
     {
@@ -145,7 +178,10 @@
       "actual": "[r for r in D['f']['naics'] if r['fy']==2023 and r['code']=='326211']",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "to $1.2 million in FY2023", "noun": "Tire manufacturing"}
+        {
+          "figure": "to $1.2 million in FY2023",
+          "noun": "Tire commitments"
+        }
       ]
     },
     {
@@ -158,15 +194,15 @@
     },
     {
       "id": "fed-top-naics",
-      "text": "All other rubber products leads, followed by tires.",
+      "text": "Tires led through FY2025. All other rubber products led through partial FY2026 at $98.2M in 2025 dollars, followed by tires at $85.2M.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations",
-      "assert": "[r[0] for r in sorted({c: sum(r['real'] for r in D['f']['naics'] if r['code']==c) for c in set(r['code'] for r in D['f']['naics'])}.items(), key=lambda t: -t[1])[:2]]==['326299','326211']",
+      "assert": "([r[0] for r in sorted({c: sum(r['real'] for r in D['f']['naics'] if r['code']==c) for c in set(r['code'] for r in D['f']['naics'])}.items(), key=lambda t: -t[1])[:2]]==['326299','326211']) and (max({c:sum(r['real'] for r in D['f']['naics'] if r['code']==c and r['fy']<2026) for c in set(r['code'] for r in D['f']['naics'])}.items(),key=lambda pair:pair[1])[0]=='326211' and [tofixed(sum(r['real'] for r in D['f']['naics'] if r['code']==code)/1e6,1) for code in ('326299','326211')]==['98.2','85.2'])",
       "actual": "sorted({c: sum(r['real'] for r in D['f']['naics'] if r['code']==c) for c in set(r['code'] for r in D['f']['naics'])}.items(), key=lambda t: -t[1])[:2]",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage."
     },
     {
       "id": "fed-toptwo-share",
-      "text": "The two rubber-product codes hold 58% of the eight-year total.",
+      "text": "The two rubber categories account for 58% of net commitments in 2025 dollars from fiscal 2019 through partial 2026.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations",
       "assert": "tofixed(sum(r[1] for r in sorted({c: sum(r['real'] for r in D['f']['naics'] if r['code']==c) for c in set(r['code'] for r in D['f']['naics'])}.items(), key=lambda t: -t[1])[:2])/sum(r['real'] for r in D['f']['naics'])*100, 0) == '58'",
       "actual": "sum(r[1] for r in sorted({c: sum(r['real'] for r in D['f']['naics'] if r['code']==c) for c in set(r['code'] for r in D['f']['naics'])}.items(), key=lambda t: -t[1])[:2])/sum(r['real'] for r in D['f']['naics'])",
@@ -180,10 +216,22 @@
       "actual": "((sum(r['real'] for r in D['f']['naics'] if r['fy']!=2026 and r['code'] not in ('326299',))/7),(sum(r['real'] for r in D['f']['naics'] if r['fy']!=2026 and r['code'] not in ('326299','326211'))/7))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "$29.8 million", "noun": "flow"},
-        {"figure": "1.7 years", "noun": "award"},
-        {"figure": "$18.1 million", "noun": "flow"},
-        {"figure": "2.8 years", "noun": "award"}
+        {
+          "figure": "$29.8 million",
+          "noun": "commitments"
+        },
+        {
+          "figure": "1.7 years",
+          "noun": "award"
+        },
+        {
+          "figure": "$18.1 million",
+          "noun": "commitments"
+        },
+        {
+          "figure": "2.8 years",
+          "noun": "award"
+        }
       ]
     },
     {
@@ -202,7 +250,10 @@
       "actual": "(sum(r['real'] for r in D['f']['contracts']['counties']),sum(r['real'] for r in D['f']['contracts']['naics']),sum(r['real'] for r in D['f']['contracts']['counties'])/sum(r['real'] for r in D['f']['contracts']['naics']))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "one dollar in every 29", "noun": "manufacturing work"}
+        {
+          "figure": "one dollar in every 29",
+          "noun": "prime contracts"
+        }
       ]
     },
     {
@@ -221,7 +272,10 @@
       "actual": "D['h']['award_2025_dollars']",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "$51.3 million", "noun": "2025 dollars"}
+        {
+          "figure": "$51.3 million",
+          "noun": "2025 dollars"
+        }
       ]
     },
     {
@@ -232,10 +286,22 @@
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy']==2022 and r['code']=='326211')-sum(r['real'] for r in D['f']['naics'] if r['fy']==2023 and r['code']=='326211'),sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2022)-sum(r['real'] for r in D['f']['naics'] if r['fy'] == 2023))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "$20.2 million in FY2022", "noun": "Tire manufacturing"},
-        {"figure": "$18.9 million", "noun": "reduction"},
-        {"figure": "about 71%", "noun": "decline"},
-        {"figure": "$26.5 million", "noun": "decline"}
+        {
+          "figure": "$20.2 million in FY2022",
+          "noun": "Tire commitments"
+        },
+        {
+          "figure": "$18.9 million",
+          "noun": "reduction"
+        },
+        {
+          "figure": "about 71%",
+          "noun": "decline"
+        },
+        {
+          "figure": "$26.5 million",
+          "noun": "decline"
+        }
       ]
     },
     {
@@ -279,11 +345,26 @@
       "falsified_if": "The funding map restates the award, an eighth lead is added, or the copy step drifts from its source. The sum-equals-total half is the real guard: it fails the moment the seven amounts on this page stop being what the award line is drawn from. The rounded-sum half is the arithmetic guard: the seven figures the ladder prints add to $51.1M while the unrounded seven add to exactly the $51.0M award line, and the source line under the ladder now says both, so this fails the moment the printed column stops totalling 51.1. The agency half guards the deck, which expands EDA in full at first contact. The name-and-amount halves guard the two leads the Band 3 lede names in prose, $11.1M to BioVerde at the top and $2.7M to the Greater Akron Chamber at the bottom, so neither can be restated or reordered without this failing. The bottom lead is pinned to its exact 2,650,000 rather than a rounded value: the page's formatter published it as $2.6M until this run, because 2.65 sits a hair below the binary midpoint and toFixed rounded it down.",
       "official_check": "The $7.2M partner match is deliberately excluded from the award line. It is not federal money and adding it would inflate the ratio the page is built on.",
       "counts": [
-        {"figure": "The $51.0 million Tech Hub award", "noun": "competitive grant"},
-        {"figure": "seven named polymer projects", "noun": "Economic Development Administration"},
-        {"figure": "$11.1 million", "noun": "BioVerde"},
-        {"figure": "$2.7 million", "noun": ["smallest", "Greater Akron Chamber"]},
-        {"figure": "$51.0M line", "noun": "Seven named awards"}
+        {
+          "figure": "$51.0 million grant",
+          "noun": [
+            "awards",
+            "exceeded",
+            "commitments"
+          ]
+        },
+        {
+          "figure": "seven Sustainable Polymers Tech Hub projects",
+          "noun": "Economic Development Administration"
+        },
+        {
+          "figure": "$11.1 million",
+          "noun": "BioVerde"
+        },
+        {
+          "figure": "$2.7 million",
+          "noun": "Greater Akron Chamber"
+        }
       ]
     },
     {
@@ -303,21 +384,33 @@
       "actual": "(D['h']['match'], D['h']['award'], sum(l['amount'] for l in D['h']['leads']))",
       "falsified_if": "The match is restated off $7.2M, or the seven award amounts stop summing to the award line, which is the test that the match is genuinely outside it. The figure used to appear once, in grey type under the award ladder; it now sits in the Band 3 lede because a chamber audience cares what the region put up, and a figure in body register needs a guard that the same figure in a source note did not.",
       "counts": [
-        {"figure": "$7.2 million", "noun": "partner match"}
+        {
+          "figure": "$7.2 million",
+          "noun": "partner contributions"
+        }
       ]
     },
     {
       "id": "fed-awards-complete",
-      "text": "The preserved award-lifetime register records 6,630 contracts from its original 67-page pull. This is an earlier, separately dated derived snapshot; the original raw responses were not available for this rebuild.",
+      "text": "The 31 August 2026 register includes 6,630 prime contracts and 193 companies. Of those contracts, 73 reach $500,000 and 6,557 fall below.",
       "source": "awards.json internal reconciliation; fetch_fed_awards.py asserts hasNext exhaustion and a 4,000-row probe floor at fetch time",
       "assert": "D['a']['meta']['award_count'] == D['a']['meta']['register']['count'] + D['a']['meta']['below_floor']['count'] and len(D['a']['register']) == D['a']['meta']['register']['count'] == 73 and D['a']['meta']['below_floor']['count'] == 6557 and abs(D['a']['meta']['register']['total'] + D['a']['meta']['below_floor']['total'] - D['a']['meta']['total']) < 2 and len(D['a']['recipients']) == D['a']['meta']['recipient_count'] == 193 and abs(sum(r['total'] for r in D['a']['recipients']) - D['a']['meta']['total']) < len(D['a']['recipients'])",
       "actual": "(D['a']['meta']['award_count'], D['a']['meta']['register'], D['a']['meta']['below_floor'], len(D['a']['recipients']), sum(r['total'] for r in D['a']['recipients']))",
       "falsified_if": "A refetch changes any count, or the three views stop partitioning the one total (tolerance is rounding only: under $2 on the register split, under a dollar per row on the recipient re-sum). This claim exists because this repository has shipped silently truncated pulls before: the category pull's own registry entry records a 100-row cap it cannot see past, and the probe for THIS pull stopped at 4,000 rows looking complete.",
       "official_check": "Recomputed published views agree internally. Current fiscal-year acquisition receipts do not establish this older award register's completeness.",
       "counts": [
-        {"figure": "193 companies", "noun": "snapshot"},
-        {"figure": "6,557", "noun": "awards"},
-        {"figure": "all 73", "noun": "contracts"}
+        {
+          "figure": "193 companies",
+          "noun": "snapshot"
+        },
+        {
+          "figure": "6,557",
+          "noun": "awards"
+        },
+        {
+          "figure": "all 73",
+          "noun": "contracts"
+        }
       ]
     },
     {
@@ -328,8 +421,10 @@
       "actual": "[(a['agency'], tofixed(a['total'] / D['a']['meta']['total'] * 100, 0), a['awards']) for a in D['a']['agencies'][:3]]",
       "falsified_if": "A refetch moves the share off a rounded 92, another agency overtakes Defense, or the award count changes. The share is 91.7 unrounded, so a genuine drift of half a point flips the printed figure to 91 and fails here before it reaches a reader.",
       "counts": [
-        {"figure": "92 cents of every dollar", "noun": "Department of Defense"},
-        {"figure": "92 percent", "noun": "buyer"}
+        {
+          "figure": "92 cents of every dollar",
+          "noun": "Department of Defense"
+        }
       ]
     },
     {
@@ -341,17 +436,30 @@
       "falsified_if": "Another company overtakes RFD Beaufort, its total is restated off a printed $104.1M, an award files under a different code (the naics_share test fails below 99.9%), or the register rows stop carrying the raft and escape-suit descriptions the lede and the Band 2 payoff are written from. The description tests are the guard on the words 'life rafts and escape suits': the page says what the company sells because the contracting record says it, not from outside knowledge.",
       "official_check": "In the raw pull, $53.4M of RFD's rows say life raft and $50.7M say submarine escape; the lede orders the products raft-first to match. The company also holds one mobile shoot house and one cylinder order; 'almost entirely' in the H2 covers the 99.1%, not 100%.",
       "counts": [
-        {"figure": "$104.1 million", "noun": "RFD Beaufort"}
+        {
+          "figure": "$104.1 million",
+          "noun": "RFD Beaufort"
+        }
       ]
     },
     {
       "id": "fed-leftovers-resolved",
-      "text": "THE PAYOFF ON BAND 2'S ADMITTED OPACITY. On the award basis the leftovers code 326299 holds $105.1M, and 99% of it is RFD Beaufort. The same code's in-window total on the industry chart is $98.2M in 2025 dollars: two windows on one ledger, reconciled in words in the company table's note, never added. The tire code 326211 resolves the same way: 99% Goodyear.",
+      "text": "Whole contracts in all other rubber products total $105.1M in original dollars. RFD Beaufort holds 99% of that category. The annual series shows $98.2M for the category in 2025 dollars through partial FY2026. Never add these amounts.",
       "source": "awards.json codes view against the federal.json 326299 rows the industry chart draws",
       "assert": "D['a']['codes'][0]['naics'] == '326299' and tofixed(D['a']['codes'][0]['total'] / 1e5, 0) == '1051' and tofixed(D['a']['codes'][0]['top']['share'] * 100, 0) == '99' and 'RFD' in D['a']['codes'][0]['top']['name'] and tofixed(sum(r['real'] for r in D['f']['naics'] if r['code'] == '326299') / 1e5, 0) == '982' and tofixed(one(c['top']['share'] for c in D['a']['codes'] if c['naics'] == '326211') * 100, 0) == '99' and 'GOODYEAR' in one(c['top']['name'] for c in D['a']['codes'] if c['naics'] == '326211')",
       "actual": "(D['a']['codes'][0], sum(r['real'] for r in D['f']['naics'] if r['code'] == '326299'))",
       "falsified_if": "326299 stops being the largest code on the award basis, either concentration share moves off a rounded 99 (the chart's right-rail annotation prints both), the award-basis total stops printing as $105.1M, or the category-basis figure the reconciliation note prints stops being $98.2M. Both bases appear in one sentence of the table note, which is exactly where a drifted number would ship as a wrong published figure.",
-      "official_check": "The 2026-08 version of this page called the top industry bar 'a category defined by what it is not' and could go no further; the README carried recipient names as a known gap. This claim is that gap closing: the opacity was an artifact of the category endpoint, not of the world."
+      "official_check": "The 2026-08 version of this page called the top industry bar 'a category defined by what it is not' and could go no further; the README carried recipient names as a known gap. This claim is that gap closing: the opacity was an artifact of the category endpoint, not of the world.",
+      "counts": [
+        {
+          "figure": "$105.1M",
+          "noun": "rubber products"
+        },
+        {
+          "figure": "99 cents",
+          "noun": "RFD Beaufort"
+        }
+      ]
     },
     {
       "id": "fed-two-company-share",
@@ -362,9 +470,21 @@
       "falsified_if": "The pair's share moves off a rounded 56 (the figure title and the mobile chart's headline both print it), the ranking reorders, Goodyear's total leaves a printed $79.0M, or its register rows stop naming Israel and Foreign Military Sales, which is what licenses the lede's 'some sold on to allies' clause. The 35-award count is the merged figure: the ledger spells this company two ways and the derive folds them, so a count of 33 here means the merge silently broke.",
       "official_check": "55.6% unrounded. On the category basis the parallel figure is fed-toptwo-share's 58% of eight-year dollars held by two CODES; the echo in the two figure titles is deliberate and the two shares are on different bases, which each title states.",
       "counts": [
-        {"figure": "$79.0 million", "noun": "Goodyear"},
-        {"figure": "56% of the contract dollars", "noun": "Two companies"},
-        {"figure": "56 percent of the $329.5 million total", "noun": "two together"}
+        {
+          "figure": "$79.0 million",
+          "noun": "Goodyear"
+        },
+        {
+          "figure": "56% of the $329.5M",
+          "noun": "companies"
+        },
+        {
+          "figure": "56 percent of the $329.5 million",
+          "noun": [
+            "two together",
+            "Together"
+          ]
+        }
       ]
     },
     {
@@ -376,7 +496,10 @@
       "falsified_if": "The register stops carrying exactly three HDT rows, the largest stops being that one 2014 award, either date moves, the transfer clause leaves the description, or the single award stops being 90 percent of the company total. The Band 3 lede printed '$39 million of field air conditioners' with no scope clause until 1 September 2026, which invited a reader to hear eight years of recurring purchases. It is one 2014 buy carried into an eight-year window by the whole-life basis this section states two paragraphs earlier, and the one() calls fail rather than average if a refetch splits the row.",
       "official_check": "The transfer clause is the ledger's own wording, not an inference. The $39.0M total is on the whole-life award basis and is never summed with the category view.",
       "counts": [
-        {"figure": "$35.1 million", "noun": "single award"}
+        {
+          "figure": "$35.1 million",
+          "noun": "contract"
+        }
       ]
     },
     {
@@ -388,14 +511,34 @@
       "falsified_if": "Any printed figure in the long-tail beat drifts: the median, the counts, or the three companies' totals at the $0.1M rounding the prose uses. The one() calls are load-bearing: each name must match exactly one recipient row, so if a future refetch splits Airgas back into its two ledger spellings, this claim errors rather than silently halving the order count the page prints.",
       "official_check": "III Williams' $1.0M is $998,442 unrounded; the beat says 'a combined $1.0 million', which is the same rounding rule as every other figure on the page. The 69 percent is naics_share on code 326220, hoses and belting: the beat called the company 'one belting supplier' until 1 September 2026, which promoted a census code into a description of a trade. Its own line items are belts, hose assemblies, tube fittings, adapters and seals, and 31 percent of its dollars file outside the belting code entirely. The firm is in Chardon, Geauga County, on the award record. The 271 zero-dollar awards are contract vehicles with nothing obligated yet, stated in the company table's note, and a zero here is the ledger's own zero rather than a withheld cell.",
       "counts": [
-        {"figure": "$1,500", "noun": "middle one"},
-        {"figure": "$23.4 million", "noun": "Sherwin-Williams"},
-        {"figure": "2,049", "noun": "paint orders"},
-        {"figure": "$16.0 million", "noun": "Airgas"},
-        {"figure": "2,134", "noun": "orders"},
-        {"figure": "479 times", "noun": "III Williams"},
-        {"figure": "$1.0 million", "noun": "combined"},
-        {"figure": "Sixty-nine percent", "noun": "belting code"}
+        {
+          "figure": "$1,500",
+          "noun": "middle one"
+        },
+        {
+          "figure": "$23.4 million",
+          "noun": "Sherwin-Williams"
+        },
+        {
+          "figure": "2,049",
+          "noun": "orders"
+        },
+        {
+          "figure": "$16.0 million",
+          "noun": "Airgas"
+        },
+        {
+          "figure": "2,134",
+          "noun": "orders"
+        },
+        {
+          "figure": "479 times",
+          "noun": "III Williams"
+        },
+        {
+          "figure": "$1.0 million",
+          "noun": "combined"
+        }
       ]
     },
     {
@@ -406,8 +549,17 @@
       "actual": "(D['a']['meta']['total'],sum(r['amount'] for r in D['f']['naics']))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
-        {"figure": "6,630", "noun": "prime contracts"},
-        {"figure": "$329.5 million across all prime contracts", "noun": "share"}
+        {
+          "figure": "6,630",
+          "noun": "prime contracts"
+        },
+        {
+          "figure": "$329.5 million",
+          "noun": [
+            "accounted",
+            "held"
+          ]
+        }
       ]
     },
     {
@@ -418,10 +570,22 @@
       "actual": "D['f']['research_awards']",
       "falsified_if": "Either public NSF record changes the named dollar basis or TARDISS end date. The extracted values retain each record's source URL.",
       "counts": [
-        {"figure": "$15.0 million", "noun": "estimated"},
-        {"figure": "$7.5 million", "noun": "obligated"},
-        {"figure": "$26.0 million", "noun": "estimated"},
-        {"figure": "$13.7 million", "noun": "obligated"}
+        {
+          "figure": "$15.0 million",
+          "noun": "estimated"
+        },
+        {
+          "figure": "$7.5 million",
+          "noun": "obligated"
+        },
+        {
+          "figure": "$26.0 million",
+          "noun": "estimated"
+        },
+        {
+          "figure": "$13.7 million",
+          "noun": "obligated"
+        }
       ]
     },
     {
@@ -432,9 +596,18 @@
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy']==2024), sum(r['real'] for r in D['f']['naics'] if r['fy']==2025), sum(r['real'] for r in D['f']['naics'] if r['fy']==2024 and r['code']=='326211'), sum(r['real'] for r in D['f']['naics'] if r['fy']==2025 and r['code']=='326211'))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage. The paragraph's argument is that one industry code gained more than the whole flow did; if that ordering reverses, the sentence is wrong even when both figures round as printed.",
       "counts": [
-        {"figure": "from $25.0 million to $41.2 million", "noun": "fiscal 2024"},
-        {"figure": "$18.3 million", "noun": "Tire manufacturing"},
-        {"figure": "$16.2 million", "noun": "flow"}
+        {
+          "figure": "from $25.0 million to $41.2 million",
+          "noun": "commitments"
+        },
+        {
+          "figure": "$18.3 million",
+          "noun": "Tire manufacturing"
+        },
+        {
+          "figure": "$16.2 million",
+          "noun": "recovery"
+        }
       ]
     },
     {
@@ -445,7 +618,10 @@
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy']==2024 and r['code']!='326211'), sum(r['real'] for r in D['f']['naics'] if r['fy']==2025 and r['code']!='326211'), 1-sum(r['real'] for r in D['f']['naics'] if r['fy']==2025 and r['code']!='326211')/sum(r['real'] for r in D['f']['naics'] if r['fy']==2024 and r['code']!='326211'))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage. The direction is load-bearing: if the ex-tire flow stops falling, the paragraph must not say the rest of the flow fell.",
       "counts": [
-        {"figure": "from $12.2 million to $10.2 million", "noun": "manufacturing"}
+        {
+          "figure": "from $12.2 million to $10.2 million",
+          "noun": "commitments"
+        }
       ]
     },
     {

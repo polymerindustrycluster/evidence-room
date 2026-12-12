@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Chemicals Outpaid Other Factories More Often Than Plastics/Rubber</title>
+<title>Chemicals outpaid other factories in ten Ohio counties</title>
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -24,97 +24,67 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>What does the work pay?</p>
-    <h1>Chemicals outpaid other factories more often than plastics/rubber</h1>
-    <p class="stand">In 2025, average chemical manufacturing pay beat pay at the rest of local manufacturing in ten of eleven comparable Northeast Ohio counties; plastics and rubber pay did so in three. Each figure is an annual average from federal payroll records.</p>
+    <h1>Chemicals outpaid other factories in ten Ohio counties</h1>
+    <p class="stand">In 2025, chemical plants paid more per job than other factories in 10 of 11 comparable Northeast Ohio counties. Plastics and rubber plants competing for workers did so in three.</p>
     <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-11">11 December 2026</time>. <span data-pv-corr-sum>15 corrections since publication. Headline wording last changed 10 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/wages/index.html">repository history</a>). See them in the <a href="../corrections/?page=wages">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-12">12 December 2026</time>. <span data-pv-corr-sum>15 corrections since publication. Headline wording last changed 10 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/wages/index.html">repository history</a>). See them in the <a href="../corrections/?page=wages">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>325 and 326 vs other factories · PIC-12 · 2025 · BLS QCEW</li><li>NAICS 325 and 326 · PIC-12 · 2025 annual avg · BLS QCEW</li></ul>
-<p><b>This finding breaks if:</b> Revised county payrolls tie or reverse the two counts of counties where each industry beats other factories.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Chemicals Outpaid Other Factories More Often Than Plastics/Rubber</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-11">11 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/wages/">https://polymerindustrycluster.github.io/evidence-room/wages/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>This finding breaks if:</b> Revised payroll or job counts move a county across the equal-pay line or allow a comparison in Trumbull.</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Chemicals outpaid other factories in ten Ohio counties</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-12">12 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/wages/">https://polymerindustrycluster.github.io/evidence-room/wages/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
-    <p class="fig-sub">Average pay relative to the county’s other factories · 2025. One times means the same pay as manufacturing outside both industries.</p>
-    <div class="legend">
-      <span><i style="background:var(--ink)"></i> Chemicals</span>
-      <span><i style="background:var(--c2)"></i> Plastics and rubber</span>
-    </div>
-    <div class="chart"><svg id="open" role="img" aria-labelledby="open-t"><title id="open-t">County average pay ratios. One times means the same pay as manufacturing outside both industries. Both exceed it in Ashtabula, Geauga and Portage.</title></svg></div>
+    <p class="fig-title">Chemicals paid more in ten, plastics and rubber in three</p>
+    <p class="fig-sub">Average pay per job compared with other private factories in the county, excluding both groups, 2025</p>
+    <div class="legend"><span><i class="chem"></i>Chemicals</span><span><i class="products"></i>Plastics and rubber</span></div>
+    <div class="chart narrow"><svg id="open" role="img" aria-labelledby="open-t"><title id="open-t">In 2025, chemical plants paid more per job than private factories outside both groups in 10 of 11 comparable Northeast Ohio counties. In Stark they paid 0.98× as much. Plastics and rubber plants paid more only in Ashtabula, Geauga and Portage.</title></svg></div>
+    <p class="src">Bureau of Labor Statistics · <a href="https://www.bls.gov/cew/">QCEW</a> · Northeast Ohio, 2025. Trumbull lacks a public figure for chemicals.</p>
+    <p class="body">Only Ashtabula, Geauga and Portage saw plastics and rubber pay beat other factories. In Stark, chemical plants paid 0.98× what other factories paid per job. Plastics and rubber plants fell further behind. Yet both paid more than the average job in Stark.</p>
     <div id="factorytable"></div>
-    <p class="src">Private establishments in PIC’s former twelve-county region. The comparison excludes both industries from other factory pay. Trumbull lacks a disclosed chemical figure. Source: BLS annual county payroll and average jobs for 2025, retrieved 18 November 2026.</p>
   </div>
 </section>
-
-<section><div class="wrap"><div class="hero-row" id="figs"></div>
-  <details class="pv-more"><summary>Against all local manufacturing</summary>
-    <p>Against the county manufacturing average, chemicals generally pay more and plastics and rubber less. Chemical pairings paid a median 1.16&times; the county manufacturing average. Pay was higher in 19 of 23 chemical pairings. Plastics and rubber pairings paid a median 0.87&times;, 4 of 28 above.</p>
-    <p>The middle county-industry average is 0.99 times its county’s manufacturing average, compared with 1.21 times the all-jobs average.</p>
-    <p>BLS QCEW annual averages, 2025: private manufacturing (NAICS 31-33)
-      weekly wage by county against the county’s all-industry average. The broad chemical/plastics/rubber cover is about one manufacturing job in six
-      across the twelve counties and is included in this comparator.</p>
-    <p>Of the same 51 pairings, 23 of the 51 paid above the manufacturing average. Manufacturing itself out-paid the all-jobs average in all twelve counties, by a median 1.25&times;.</p><p>Same census and year; both industry wages use private ownership,
-      while the all-jobs county average includes public and private ownership. Fetched 2026-08-30. The figures do
-      not isolate pay at other factories or control for occupations, hours or worker mix.</p></details>
+<section class="beat"><div class="wrap">
+  <h2>Factory pay beat the local average in every county</h2>
+  <p class="lede">Factories also compete for workers with stores, schools and hospitals. We compared each industry’s weekly pay with the average for all jobs in its county, public and private. Lake County chemicals count as one pairing, Lake County rubber products as another.</p>
+  <p class="fig-title">40 of 51 county and industry pairings beat local pay</p>
+  <p class="fig-sub">Weekly pay as a multiple of the county average. Broad groups include their subgroups, so some jobs appear twice.</p>
+  <div class="csel" id="csel" role="group" aria-label="Show weekly pay by county" aria-describedby="verdict"></div>
+  <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+  <div class="chart narrow"><svg id="prem" role="img" aria-labelledby="prem-t"><title id="prem-t">Lake County chemicals paid more than twice the county average. Stark rubber products had the lowest ratio to local pay.</title></svg></div>
+  <p class="src">BLS QCEW · twelve Northeast Ohio counties, 2025. The Stark rubber products average of $853 a week covers 30 jobs.</p>
+  <p class="body">In Lake County, chemical jobs averaged $2,474 a week, about $129,000 over a year. Jobs making rubber products, part of the plastics and rubber group, averaged $1,028 a week, about $53,000. The county average came to about $62,000 a year.</p>
+  <div id="premtable"></div>
+  <details class="pv-more"><summary>How much does counting subgroups matter?</summary>
+    <p id="cover-count">The broad groups alone cover 33,529 jobs. Lake’s chemical average includes all chemical manufacturing. BLS identifies 248 of its 1,676 jobs in paint, coatings and adhesives but gives no separate local figure for resins.</p>
+    <p>Keeping only the most detailed figures available in each county leaves 27 of 35 pairings above the local average, or 77% compared with 78% before. This drops jobs where BLS publishes only some parts of a group.</p>
+    <p>Across the full list the median chemical pairing paid 1.35 times the local average. The median for plastics and rubber was 1.01 times. All eleven below-average pairings came from plastics and rubber.</p>
+  </details>
+  <details class="pv-more"><summary>What if the factory average includes both groups?</summary>
+    <p>Start with the same 51 pairings. The middle ratio was 1.21 times the all-jobs average. Against all private factories in the county it was 0.99 times, with 23 of the 51 pairings above average.</p>
+    <p>Among chemical pairings, 19 of 23 beat factory pay, with a median ratio of 1.16. Among plastics and rubber pairings, only 4 of 28 did, with a median of 0.87. Pooling the two hides that split.</p>
+  </details>
 </div></section>
-
-<section class="beat">
-  <div class="wrap">
-    <h2>Where polymer pay beats the town, and where it doesn&rsquo;t</h2>
-    <p class="lede">Forty of 51 published pairings beat their county’s all-jobs average, including overlapping subgroups. At each county’s finest industry detail, 27 of 35 do. Against county pay, chemistry-side pairings paid a median 1.35&times; and plastics-and-rubber 1.01&times;.</p>
-    <p class="body" id="famnote"></p>
-    <div class="csel" id="csel" role="group" aria-label="Highlight one county" aria-describedby="verdict"></div>
-    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
-    <p class="fig-title">Lake County chemicals paid 2.09&times; the county average and Stark County rubber products 0.77&times;</p>
-    <p class="fig-sub">Right of 1.0&times;, pay exceeds the county average. Bigger dots mean more jobs.</p>
-    <div class="legend">
-      <span><i style="background:var(--ink)"></i> Chemistry side: chemicals, resin, paint</span>
-      <span><i style="background:var(--c2)"></i> Products side: plastics &amp; rubber</span>
-    </div>
-    <div class="chart"><svg id="prem" role="img" aria-labelledby="prem-t">
-      <title id="prem-t">Wage premium against the local all-industry average, by county
-        and industry, 2025. Chemistry-side pairings cluster at the top, plastics and
-        rubber at the bottom.</title></svg></div>
-    <div id="premtable"></div>
-    <div id="premsrc"></div>
-    <details class="pv-more"><summary>How the pairings are counted</summary><p id="cover-count">The broad cover contains 33,529 jobs counted once.</p><p id="ratio-note"></p></details>
-    <p class="body">Lake County chemical manufacturing averaged $2,474 a week, about $129,000 a year, against a county average of about $62,000. Rubber-products work there averaged $1,028 a week, about $53,000.</p>
-    <details class="pv-more"><summary>The two ends of the chart</summary><p>The chemical average includes all chemical manufacturing: 248 of its 1,676 jobs are published as paint, and BLS does not break out the rest. The lowest pairing, Stark County rubber products at $853 a week, about $44,000, covers 30 jobs.</p></details>
-    <details class="pv-more"><summary>Why chemistry pays more</summary><p>One plausible explanation: chemicals, resin and paint are capital-intensive, continuous processes, while molding and extrusion compete with other light manufacturers for labor.</p></details>
-  </div>
-</section>
-
-<section class="beat">
-  <div class="wrap">
-    <h2>The same jobs trail their own industries nationally</h2>
-    <p class="lede">In 44 of 51 pairings, pay trailed the industry nationally, typically by about 12 percent (0.88&times;).</p>
-    <p class="fig-title">33 of 51 pairings beat their town while trailing their
-      industry</p>
-    <p class="fig-sub">Dots to the right of 1.0&times; beat the county average. Dots above 1.0&times; beat their industry nationally. Bigger dots mean more jobs.</p>
-    <div class="chart"><svg id="scat" role="img" aria-labelledby="scat-t">
-      <title id="scat-t">Scatter of each pairing&rsquo;s local wage premium against its
-        national same-industry ratio. Most pairings sit above the local line but below
-        the national one.</title></svg></div>
-    <div id="scattable"></div>
-    <div id="scatsrc"></div>
-  </div>
-</section>
-
-<section class="beat">
-  <div class="wrap">
-    <h2>A decade on, the premium has held</h2>
-    <p class="lede">Since 2015 the middle pairing has paid between 1.12&times; and 1.25&times; its county’s average wage, ending at 1.21&times; against 1.20&times; at the start.</p>
-    <p class="fig-title">Polymer pay held near a fifth above the county average</p>
-    <p class="fig-sub">The line marks the middle pairing, the band the middle half.</p>
-    <div class="chart narrow"><svg id="trend" role="img" aria-labelledby="trend-t">
-      <title id="trend-t">Median polymer wage premium over the local average by year,
-        2015 to 2025, with the interquartile range of pairings shaded behind the
-        line.</title></svg></div>
-    <div id="trendtable"></div>
-    <p class="src" id="trendsrc"></p>
-  </div>
-</section>
-
+<section class="beat"><div class="wrap">
+  <h2>Pay usually trailed the same industry nationally</h2>
+  <p class="lede">A worker willing to move could look at what the same industry paid across the US. By that measure, local pay fell short in 44 of the 51 pairings. Across all 51, the middle pairing paid about 12 percent less.</p>
+  <p class="fig-title">33 of 51 pairings beat local pay but trailed their industry nationally</p>
+  <p class="fig-sub">Each bar counts county and industry pairings, including subgroups.</p>
+  <div class="chart narrow"><svg id="scat" role="img" aria-labelledby="scat-t"><title id="scat-t">In 2025, most published county and industry pairings in twelve Northeast Ohio counties beat the local all-jobs average while trailing the national industry average. Seven beat both averages and eleven fell below both.</title></svg></div>
+  <p class="src">BLS QCEW · twelve Northeast Ohio counties and the US, 2025</p>
+  <div id="scattable"></div>
+  <p class="body">Weekly pay depends on hours and the mix of occupations. Two plants could pay their operators the same hourly rate and report different averages if one ran more overtime.</p>
+</div></section>
+<section class="beat"><div class="wrap">
+  <h2>The local pay gap narrowed, then grew again</h2>
+  <p class="lede">Even at its low in 2023, the middle pairing paid about 1.12 times the county average for all jobs. By 2025 it was back near its 2015 level.</p>
+  <p class="fig-title">The middle pairing stayed above local pay every year</p>
+  <p class="fig-sub">Weekly pay divided by the average for all jobs in the same county</p>
+  <div class="legend"><span><i class="ln"></i>Median pay ratio</span><span><i class="spread"></i>Middle half of pairings</span></div>
+  <div class="chart narrow"><svg id="trend" role="img" aria-labelledby="trend-t"><title id="trend-t">From 2015 to 2025, the median weekly pay ratio across published pairings in twelve Northeast Ohio counties fell to its lowest point in 2023 and recovered to 1.21 times the local average in 2025.</title></svg></div>
+  <p class="src">BLS QCEW · twelve Northeast Ohio counties, 2015–2025. BLS published between 48 and 58 pairings each year. The workers and industries can change.</p>
+  <div id="trendtable"></div>
+</div></section>
 <section class="band pv-words-band"><div class="wrap">
     <!-- pv:static words -->
 <details class="pv-words"><summary>Words on this page</summary><ul>
@@ -129,26 +99,17 @@
 </ul></details>
     <!-- /pv:static -->
   </div></section>
-
-<section class="closer">
-  <div class="wrap">
-    <p>The premium is real against these towns, and a discount against these
-      industries.</p>
-    <p class="sub" id="closersub"></p>
-  </div>
-</section>
-
+<section class="closer"><div class="wrap">
+  <p>A plastics or rubber plant can beat the average wage in town and still trail other factories. For chemical plants, that happened in just one place, Stark County.</p>
+</div></section>
 <!-- pv:static plant -->
 <section class="pv-plant-band"><div class="wrap"><aside class="pv-plant" aria-labelledby="pv-plant-h">
 <h2 id="pv-plant-h">If you run a plant here</h2>
-<ul><li data-claims="wage-premium-count wage-vs-mfg-split">Your local pay benchmark usually sits above the town’s: in 40 of the 51 pairings of a county and an industry that BLS can publish, polymer pay beats the county’s all-industry average, while against its manufacturing average 19 of 23 chemistry-side pairings pay more and only 4 of 28 plastics and rubber pairings do.</li><li data-claims="vs-us-counterweight">Your pay also competes with your industry elsewhere in the country, where it is usually higher: across chemical, plastics and rubber manufacturing (NAICS 325 and 326, including their four-digit subcodes), 44 of the 51 pairings pay less than the same industry pays nationally, the typical one about 12 percent less.</li><li data-claims="products-side-median chem-side-median">If you run a plastics or rubber plant, expect pay near your county’s average job rather than the chemical plants’ premium: plastics-and-rubber pairings come out at a median 1.01×, chemistry-side pairings at 1.35×.</li></ul>
+<ul><li data-claims="wage-other-factories wage-premium-count">If you recruit from other factories, compare your pay with theirs first. In Stark, both industries beat the county average and still trailed other factories.</li><li data-claims="byline-data-vintage">Check the hourly rate and the shift before you use an industry average to set an offer. Weekly pay also reflects hours and the mix of jobs.</li></ul>
 </aside>
 <noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">In 2025, average chemical manufacturing pay exceeded pay in the rest of local manufacturing in ten of eleven comparable Northeast Ohio counties, while plastics and rubber pay did so in three (PIC-12, 325 and 326 vs other factories, BLS QCEW).</span>”</p></noscript></div></section>
 <!-- /pv:static -->
-
-</main>
-<footer class="foot">
-  <div class="wrap">
+</main><footer class="foot"><div class="wrap">
     <div id="footcorr" class="foot-note">
       <h2>Corrections</h2>
       <p><b>Correction, November 2, 2026:</b> the plant box and the Quote this
@@ -179,21 +140,5 @@
       <details class="pv-more"><summary>What changed</summary><p>These aggregate data cannot identify the median worker’s pay.
       The broad chemical/plastics/rubber cover and manufacturing comparison now lead.</p></details>
     </div>
-
-    <p class="foot-lede">Choose a county in the all-jobs comparison to see which local industries pay above the county average.</p>
-    <p class="foot-k">Read next</p>
-    <ul class="foot-links">
-      <li><a href="../realwage/">What the pay buys</a>
-        <span>Akron&rsquo;s plastics and rubber pay against other metros, after local prices.</span></li>
-      <li><a href="../occupations/">Who does the work</a>
-        <span>The occupations inside those averages, and what each one pays.</span></li>
-    </ul>
-    <p class="foot-id"><a href="../index/">The PIC Evidence Room</a> &middot; Polymer
-      Industry Cluster, Greater Akron Chamber</p>
-  </div>
-</footer>
-
-<script src="../_shared/picviz.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+  <p class="foot-more">Read next · <a href="../realwage/">What does the pay buy?</a></p><p class="foot-id">Polymer Industry Cluster · <a href="../index/">Evidence room</a></p></div></footer>
+<script src="../_shared/picviz.js"></script><script src="app.js"></script></body></html>
