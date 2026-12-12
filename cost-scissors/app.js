@@ -796,8 +796,8 @@ document.getElementById("realsrc").innerHTML =
 {
   /* a series that stops before the others names its own last month (Ohio power ends in May) */
   const latest = lineSeries.map(s => s.points.at(-1).date).sort().at(-1);
-  const endOf = s => s.points.at(-1).index.toFixed(0) +
-    (s.points.at(-1).date < latest ? ` in ${mon3(s.points.at(-1).date)}` : "");
+  const endOf = ({points}) => { const p = points.at(-1);   // the year only when it is not the latest month's
+    return p.index.toFixed(0) + (p.date >= latest ? "" : ` in ${p.date.slice(0, 4) === latest.slice(0, 4) ? M3[+p.date.slice(5, 7) - 1] : mon3(p.date)}`); };
   const ctx = lineSeries.filter(s => !STORY.has(s.label))
     .sort((a, b) => b.points.at(-1).index - a.points.at(-1).index);
   document.getElementById("lineskey").innerHTML = [
@@ -806,7 +806,7 @@ document.getElementById("realsrc").innerHTML =
      `Resin &middot; what parts makers buy, ending at ${endOf(resinMfg)}`],
     [STAGE.product.c, 4,
      `Products &middot; what they sell, ending at ${endOf(prodMfg)}`],
-    [GRAY, 1, "For context, in gray: " +
+    [GRAY, 1, "In gray: " +
       ctx.map(s => `${SHORT[s.label]} ${endOf(s)}`).join(" &middot; ")]
   ].map(([c, hgt, s]) =>
     `<span><i class="ln" style="background:${c};height:${hgt}px"></i> ${s}</span>`)

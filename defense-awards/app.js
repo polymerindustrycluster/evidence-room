@@ -17,7 +17,7 @@ function chart(id, draw) {
 }
 chart("lead", (g, w) => {
   [["Award counts", "share"], ["Award dollars", "dollar_share"]].forEach(([label, key], i) => {
-    const top = 14 + i*78;
+    const top = 14 + i*70;
     PV.txt(g, label, {x: 0, y: top, "font-weight":"bold"});
     for (const [j, [name, row]] of [["Ohio", d.ohio], ["US", d.us]].entries()) {
       const y = top + 23 + j*22;
@@ -34,7 +34,7 @@ function dots(id, rows, max) {
   title.textContent += ". " + rows.map(r => r.label + " " + r.unit).join(". ");
   chart(id, (g, w) => {
     rows.forEach(({label, value, unit}, i) => {
-      const y = 16+i*(id === "annual" ? 29 : 24);
+      const y = 16+i*(id === "annual" ? 24 : 16);
       const left = id === "annual" ? 45 : 110;
       const right = w-64;
       const ohio = label === "Ohio";

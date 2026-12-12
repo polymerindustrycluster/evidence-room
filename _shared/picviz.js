@@ -814,14 +814,23 @@ const PV = (() => {
   /* The note's first sentence is quoted from CORRECTIONS.md as written (data-verbatim):
      an old entry predates rules the style gate holds page prose to. */
   /* The newest date a footer's own notes carry, as YYYY-MM-DD, or "" when none can be read.
-     Hand-written footers date a note "5 October 2026", "September 28, 2026" or in a <time>. */
+     Only each note's heading counts: "Correction, 5 October 2026", "September 28, 2026", a
+     <time> in its bold lead, or an entry's .when. A date later in a note's text, such as a
+     commitment due 30 September 2029 on Accountability, is not when the note was written
+     (Astra refute of PR #101, round 2). */
   function newestFooterDate(sec) {
     const M = "January|February|March|April|May|June|July|August|September|October|November|December";
     const iso = (y, m, d) => `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-    const dates = [...sec.querySelectorAll("time[datetime]")].map(t => t.getAttribute("datetime").slice(0, 10));
-    const t = sec.textContent;
-    for (const m of t.matchAll(new RegExp(`\\b(\\d{1,2}) (${M}) (\\d{4})`, "g"))) dates.push(iso(m[3], m[2], m[1]));
-    for (const m of t.matchAll(new RegExp(`\\b(${M}) (\\d{1,2}), (\\d{4})`, "g"))) dates.push(iso(m[3], m[1], m[2]));
+    const fold = sec.querySelector(":scope > details.pv-earlier");
+    const notes = [...sec.children, ...(fold ? fold.children : [])].filter(e => e.matches("p, .entry"));
+    const dates = [];
+    for (const n of notes) {
+      const t = n.querySelector(":scope > b:first-child time[datetime], :scope > time[datetime]");
+      if (t) { dates.push(t.getAttribute("datetime").slice(0, 10)); continue; }
+      const head = (n.querySelector(".when") || n).textContent.replace(/\s+/g, " ").trim().slice(0, 48);
+      const m = head.match(new RegExp(`\\b(\\d{1,2}) (${M}) (\\d{4})`)) || head.match(new RegExp(`\\b(${M}) (\\d{1,2}), (\\d{4})`));
+      if (m) dates.push(/^\d/.test(m[1]) ? iso(m[3], m[2], m[1]) : iso(m[3], m[1], m[2]));
+    }
     return dates.sort().pop() || "";
   }
   /* The footer's corrections from the log: every note on a footer with none, and on a footer

@@ -86,6 +86,7 @@ const GATES = [
   ["pitch",       "node",   ["tools/pitch.mjs"],             "every listed story keeps a pitch record whose headline is its h1"],
   ["standard",    "node",   ["tools/standard.mjs"],          "every story off the pending list passes the owner's standard"],
   ["tooltip",     "node",   ["tools/tooltip.mjs"],           "the shared tooltip stays inside the viewport"],
+  ["footers",     "node",   ["tools/footers.mjs"],           "every footer carries the corrections the log gives it"],
   ["style",       "node",   ["tools/style.mjs"],             "house style law in rendered prose"],
   ["coldopen",    "node",   ["tools/coldopen.mjs"],          "evidence in the first screen, ratcheted"],
   ["figures",     "node",   ["tools/figures.mjs"],           "cross-page figure registry"],
