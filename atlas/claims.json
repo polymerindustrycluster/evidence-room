@@ -1,7 +1,7 @@
 {
   "kicker": true,
   "quote": {
-    "text": "Three US institutions, UMass Lowell, Ferris State and the University of Akron, conferred 7,401 of the 20,052 polymer-coded degrees and certificates in federal education records from 1991 to 2023 (IPEDS).",
+    "text": "UMass Lowell, Ferris State and the University of Akron conferred 7,401 of the 20,052 degrees and certificates filed under polymer subject codes in US federal records from 1991 to 2023 (IPEDS).",
     "claims": [
       "atlas-top-three"
     ]
@@ -72,7 +72,7 @@
     {
       "id": "atlas-top-three",
       "text": "Headline, standfirst and opening chart: the three deepest records are the University of Massachusetts Lowell, Ferris State University in Big Rapids, Michigan, and the University of Akron, and between them they hold 7,401 of the record's 20,052 polymer-coded completions (degrees and certificates together), 36.9%, more than a third and less than half. Headline rebuilt 12 December 2026 from '41 institutions recorded a polymer award in 2023' to lead with this share; no figure changed.",
-      "source": "atlas/data/viz-data.json dots and off_projection, total_awards",
+      "source": "IPEDS completions under the polymer subject codes, 1991–2023, summed per institution record: atlas/data/viz-data.json dots and off_projection, total_awards",
       "assert": "(lambda t, A: [d['city'] for d in t] == ['Lowell', 'Big Rapids', 'Akron'] and 'Massachusetts-Lowell' in t[0]['name'] and 'Ferris State' in t[1]['name'] and 'Akron' in t[2]['name'] and sum(d['total_awards'] for d in t) == 7401 and A == 20052 and round(100 * 7401 / 20052, 1) == 36.9 and sum(d['total_awards'] for d in t) * 3 > A and sum(d['total_awards'] for d in t) * 2 < A)(sorted((D['dots'] + D['off_projection']), key=lambda d: -d['total_awards'])[:3], sum(d['total_awards'] for d in (D['dots'] + D['off_projection'])))",
       "actual": "([(d['name'], d['city'], d['total_awards']) for d in sorted((D['dots'] + D['off_projection']), key=lambda d: -d['total_awards'])[:3]], sum(d['total_awards'] for d in (D['dots'] + D['off_projection'])))",
       "falsified_if": "A restated year changes the order of the top three, moves any of them out of Lowell, Big Rapids or Akron, or takes their combined share below a third. The upper bound is asserted too: if the three ever passed half the record, 'more than a third' would be understating it and the standfirst would have to be rewritten rather than left technically true.",
@@ -94,6 +94,14 @@
           ]
         }
       ]
+    },
+    {
+      "id": "atlas-top-twelve-active",
+      "text": "First beat's chart title: all 12 of the largest institution records still reported a polymer-coded award in 2023.",
+      "source": "atlas/data/viz-data.json dots and off_projection, total_awards and active_programs",
+      "assert": "all(d['active_programs'] > 0 for d in sorted(D['dots'] + D['off_projection'], key=lambda d: -d['total_awards'])[:12])",
+      "actual": "[(d['name'], d['active_programs']) for d in sorted(D['dots'] + D['off_projection'], key=lambda d: -d['total_awards'])[:12]]",
+      "falsified_if": "A record among the twelve largest files no polymer-coded award in a new year's data."
     },
     {
       "id": "atlas-half-small",

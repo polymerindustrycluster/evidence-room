@@ -71,7 +71,6 @@ const Cap = s => s === s.toUpperCase()
   : s;
 const yrs = r => r.first_year === r.last_year ? `${r.first_year}` : `${r.first_year}–${r.last_year}`;
 const still = r => r.active_programs > 0;
-const pct = v => (v * 100).toFixed(1) + "%";
 /* The table prints the postal abbreviation but must answer to the state’s name: the filter
    searches rendered text, and "Ohio" is what a reader types when the cell says "OH". The
    name rides along visually hidden, which also gives a screen reader the full word. */

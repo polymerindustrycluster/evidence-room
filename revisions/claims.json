@@ -57,7 +57,7 @@
     {
       "id": "rev-counts",
       "text": "259 of 273 monthly readings, pooled across the three indexes (91 months each), were later changed; the other 14 have only one version on record (standfirst, chart-1 source line, closer, key figure).",
-      "source": "count of periods with a later value, against every (series, month) in the vintage record",
+      "source": "count of periods with a later value, against every (series, month) in the vintage record; ALFRED vintages of the three PPI series, Jan 2019–Jul 2026",
       "assert": "len(D['periods']) == 259 and len(set((r['series'], r['date']) for r in D['all'])) == 273",
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])), len(set((r['series'], r['date']) for r in D['all'])) - len(D['periods']))",
       "falsified_if": "Any refetch: a new reference month, or a first revision landing on one of the 14 unrevised months, moves either count. Both numbers are printed as exact counts in the standfirst, so either change makes the sentence wrong.",

@@ -439,7 +439,8 @@ function drawLinesDesktop() {
       stroke: st.stroke, "stroke-width": 1, opacity: st.op}, svg);
     el("line", dashed({x1: m.l + w + 4, y1: e.y, x2: m.l + w + 18, y2: e.y,
       stroke: st.stroke, "stroke-width": st.wd, opacity: st.op}, st), svg);
-    txt(svg, `${s.points.at(-1).index.toFixed(0)} ${SHORT[s.label]}`,
+    const lp = s.points.at(-1), early = lp.date < lineSeries.map(x => x.points.at(-1).date).sort().at(-1);
+    txt(svg, `${lp.index.toFixed(0)} ${early ? `${TINY[s.label]} (${M3[+lp.date.slice(5, 7) - 1]})` : SHORT[s.label]}`,
       {x: m.l + w + 24, y: e.y + 4, class: "pv-labq", fill: st.lab});
   });
   /* Annotations last, so no series paints over them (house smell list). */
@@ -565,7 +566,7 @@ function drawLinesMobile() {
   plated(svg, `Aug 2022: gas at ${gp.index.toFixed(0)}`, {x: xs(gp.date) - 7,
     y: ys(gp.index) + 8, "text-anchor": "end", class: "pv-lab",
     fill: STAGE.feedstock.c}, 8);
-  plated(svg, "nearly triple 2019", {x: xs(gp.date) - 7, y: ys(gp.index) + 23,
+  plated(svg, "nearly triple Jan 2019", {x: xs(gp.date) - 7, y: ys(gp.index) + 23,
     "text-anchor": "end", class: "pv-labq"}, 7.4);
   /* The tall magenta stroke at the right edge. Desktop names it; mobile used to drop the
      annotation and leave an unexplained spike as the last thing on the chart, which is
@@ -800,9 +801,10 @@ document.getElementById("realtable").innerHTML = tableView("rl", "Index level in
   const sample = s => { const st = lineStyle(s);
     return `<svg class="ln-s" width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="${st.stroke}" stroke-width="${st.wd}"${st.dash ? ` stroke-dasharray="${st.dash}"` : ""}/></svg>`; };
   /* Products, resin, gas and crude are named at their line ends at both widths; the key
-     names the three grey dashed lines the phone leaves unlabelled. */
+     names the three grey dashed lines the phone leaves unlabelled, each with its end value. */
   document.getElementById("lineskey").innerHTML = lineSeries.filter(s => !STORY.has(s.label) && s !== crude)
-    .map(s => `<span>${sample(s)} ${SHORT[s.label]}</span>`).join("");
+    .map(s => { const p = s.points.at(-1), early = p.date < prodMfg.points.at(-1).date;
+      return `<span>${sample(s)} ${TINY[s.label]}, ${p.index.toFixed(0)}${early ? ` in ${M3[+p.date.slice(5, 7) - 1]}` : ""}</span>`; }).join("");
 }
 
 /* -------------------------------------------------------- tables + source lines */

@@ -70,7 +70,7 @@
   "atlas": {
    "screens": 7.5,
    "words_shown": 890,
-   "words_total": 5876,
+   "words_total": 5874,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -118,8 +118,8 @@
   },
   "cost-scissors": {
    "screens": 10.2,
-   "words_shown": 991,
-   "words_total": 3419,
+   "words_shown": 988,
+   "words_total": 3416,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
