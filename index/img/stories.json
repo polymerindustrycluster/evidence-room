@@ -99,20 +99,20 @@
     }
   },
   "realwage": {
-    "inputs": "d983830cc97820b34cfeed204aa2f8f81cab532ad3837be74396f2313625a0f7",
+    "inputs": "5a24957d049010317f4a64fa78b6a2a55bac45dce40b05d2866bfca5d256aabf",
     "alt": "The 29 metros with at least 2,000 plastics and rubber jobs, ranked by what the 2024 average weekly wage buys at US-average prices. Akron’s $1,291 a week buys like $1,383, 8th; on the wage alone it ranks 13th.",
     "figure": {
       "value": "#8",
-      "label": "of 29 metros with 2,000+ plastics and rubber jobs, on what the 2024 average weekly wage buys",
+      "label": "of 29 metros with 2,000+ plastics and rubber jobs, on what pay buys",
       "claim": "rw-flip"
     }
   },
   "programs": {
-    "inputs": "a13f91d33245e6e2ca57da6d0c80145b361c6dd0d329ec62176aa88a2ca310ae",
-    "alt": "Share of programs still conferring in 2023: polymer technician, the peer-trades control, and polymer degrees.",
+    "inputs": "37a61abf601f9a6f6ea90f2d4b8293b6d1130ca9ec68ab3634a84e20e2851db4",
+    "alt": "Among programs with more than ten lifetime completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades (3,185 of 6,648).",
     "figure": {
       "value": "27%",
-      "label": "of substantive technician programs active in 2023",
+      "label": "of US polymer technician programs past ten completions reported one in 2023",
       "claim": "prog-spine-hollowing"
     }
   },
