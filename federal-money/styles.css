@@ -10,6 +10,9 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
 .pv-table thead th {white-space:normal}
 .pv-table summary,.pv-more summary {min-height:44px;align-content:center}
 .pv-table th[scope=row] {min-width:7em}
+@media (scripting:none) {
+  .chart,.hero-row {display:none}
+}
 @media (max-width:760px) {
   .chart.narrow {overflow-x:visible;padding-bottom:0}
   .chart.narrow::after {content:none}
