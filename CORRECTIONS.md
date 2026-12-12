@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Comparing contracts and Tech Hub grants at the same prices, *federal-money*
+
+**Correction, 12 December 2026:** We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value. We now use 2025 dollars for both. The [calculation](federal-money/README.md#correction-12-december-2026) shows how the adjustment changes the gap.
+
+Affected pages: *federal-money*.
+
 ## 2026-12-12 — How the freight gap was tested, *freight*
 
 **Correction, 12 December 2026:** The page said the finding would break if either count in the national freight model reversed the dollar gap. The model is a separate check: if it disagreed, the survey and the model would disagree, and that alone would not overturn the survey. The page also used overlapping 90% ranges to settle whether the weights differ, which ranges alone cannot do; it now tests the margin of each gap itself. It compared tons for the top destination without saying that destination ranks first by value, and it credited the two model totals to the model, when this page sums the model's records. The estimates stand: $5.8 billion more left the zone than arrived, and the weight gap is inside its margin.

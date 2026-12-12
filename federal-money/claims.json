@@ -31,7 +31,7 @@
     }
   ],
   "quote": {
-    "text": "In 2025 dollars the seven Tech Hub grants total $51.3 million, about 1.2 years of federal prime contract commitments for chemical, plastics and rubber manufacturing at reported work sites in twelve Northeast Ohio counties, based on a $41.4M annual average (NAICS 325 and 326, PIC-12, FY2019–2025, USAspending).",
+    "text": "In 2025 dollars the seven Tech Hub grants total $51.3 million, about 1.2 years of federal prime contract commitments for chemical, plastics and rubber manufacturing at reported work sites in twelve Northeast Ohio counties, based on a $41.4M annual average (NAICS 325–326, PIC-12, FY2019–2025, USAspending).",
     "claims": [
       "fed-closed-average",
       "fed-award-total",
@@ -96,9 +96,9 @@
     {
       "id": "fed-closed-average",
       "text": "In 2025 dollars the seven Tech Hub grants total $51.3 million, about 1.2 years of federal prime contract commitments in chemical, plastics and rubber manufacturing at reported work sites in twelve Northeast Ohio counties. Those commitments averaged $41.4M a year in 2025 dollars over FY2019–2025.",
-      "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations; NAICS 325 and 326; federal-money/data/techhub.json, EDA notices of award",
+      "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations; NAICS 325–326; federal-money/data/techhub.json, EDA notices of award",
       "scope": {
-        "industry": "NAICS 325 and 326",
+        "industry": "325–326",
         "place": "PIC-12",
         "period": "FY2019–2025 (2025 dollars)",
         "source": "USAspending"
@@ -107,7 +107,7 @@
       "actual": "(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7)",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "breaks_if": "Revised prime contract commitments for fiscal 2019 through 2025 raise the annual average to the total of the seven grants or more, with both in 2025 dollars.",
-      "guards": "Seven grants topped an average year’s federal orders",
+      "guards": "Seven grants topped an average year’s federal contracts",
       "counts": [
         {
           "figure": "$41.4 million a year",
@@ -341,7 +341,7 @@
       "official_check": "The seven direct awards sum to $51,001,413 before adjusting the two 2024 amounts. Exclude the $7.2M match on both price bases.",
       "counts": [
         {
-          "figure": "$51.0 million",
+          "figure": "totaled $51.0 million",
           "noun": "awards"
         },
         {

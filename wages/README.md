@@ -15,6 +15,10 @@ check that includes both groups in factory pay uses the August manufacturing ave
 in `data/mfg.json`. In Ashtabula and Portage, the earlier all-jobs average differs
 from the September release by a dollar. The charts keep each release’s own denominators.
 
+For the share of private manufacturing jobs, sum `mfg_emp` across the twelve counties
+in `data/mfg.json`. The two broad groups in `data/wages.json` cover 33,529 of those
+216,335 jobs, about one in six. Count each broad group once in each county.
+
 Revision, 2026-09-12: the 2025 annual averages were re-read from the bureau on 11 September
 2026 after the first publication was found to have been revised. The job totals on this page
 moved by one to three jobs each, and no printed ratio moved. The entry in CORRECTIONS.md

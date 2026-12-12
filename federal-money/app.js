@@ -63,14 +63,14 @@ function bar(g, x, y, width, value, name, detail = usd(value)) {
 }
 
 const awards = A.award_2025_dollars;
-const awardLabel = short(awards).replace("M", " million");
+const inMillions = v => short(v).replace("M", " million");
 sized("fy", (g, w) => {
   const left = 38, gap = 34, top = 57;
   const scale = v => (w - left - 59) * v / Math.max(awards, ...closed.map(fy => real[fy]));
   const mid = left + scale((avgClosed + awards) / 2);
   const rules = [
-    {x:left+scale(avgClosed), title:"Average", amount:short(avgClosed), dashed:true},
-    {x:left+scale(awards), title:"Awards", amount:awardLabel, dashed:false}
+    {x:left+scale(avgClosed), title:"Average", amount:inMillions(avgClosed), dashed:true},
+    {x:left+scale(awards), title:"Awards", amount:inMillions(awards), dashed:false}
   ];
   for (const {x, title, amount, dashed} of rules) {
     const anchor = dashed ? "end" : "start";
@@ -126,7 +126,7 @@ function table(id, label, caption, head, rows, note) {
   }
 }
 table("fy", "Fiscal years, average and awards",
-  `Net prime contract commitments by fiscal year. The lines compare the ${short(avgClosed)} annual average with ${awardLabel} in one-time Tech Hub awards, both in 2025 dollars. The average excludes partial 2026.`,
+  `Net prime contract commitments by fiscal year. The lines compare the ${inMillions(avgClosed)} annual average with ${inMillions(awards)} in one-time Tech Hub awards, both in 2025 dollars. The average excludes partial 2026.`,
   ["Fiscal year", "2025 dollars", "Original dollars"],
   fys.map(fy => [fy === PARTIAL ? fy+" (partial)" : fy, usd(real[fy]), usd(nom[fy])]),
   `The seven grants totaled ${usd(A.award)} as awarded.
