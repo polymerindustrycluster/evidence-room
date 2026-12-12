@@ -1193,6 +1193,35 @@ const PV = (() => {
       <details class="pv-method-fold">
       <summary><h2>Methodology, limits, and who to argue with</h2></summary>
       <div class="pv-method-grid">
+        ${(() => {
+          /* REPRODUCE THIS. An audit on 2026-08-17 found only three of twenty datasets
+             published a source URL and none published its industry or programme codes — so
+             every page asserted reproducibility it did not provide. Naming "BLS QCEW"
+             without naming NAICS 3252 tells a reader where to start, not what was done.
+             The registry is _data/SOURCES.json, extracted from the fetch scripts rather
+             than written from memory, and rendered here so it cannot drift from them. */
+          if (!keys.length) return "";
+          return `<details class="pv-repro">
+            <summary><h3>Reproduce this</h3></summary>
+            <p class="pv-method-note">The desk draws on these records. Selections and source notes span the site.${o.page === "funding-map" && keys.includes("usaspending_award_lookup")
+              ? " Here the USAspending award lookup cross-checks the signed federal notices." : ""}</p>
+            ${keys.map(k => {
+              const src = R.sources[k]; if (!src) return "";
+              const f = Object.entries(src.filters || {})
+                .map(([kk, vv]) => `<dt>${kk}</dt><dd>${vv}</dd>`).join("");
+              return `<div class="pv-src">
+                <h4>${src.name}</h4>
+                ${src.role ? `<p class="pv-method-note"><b>${src.role}</b></p>` : ""}
+                <p class="pv-method-note">${src.agency}${src.key_required
+                  ? " &middot; free API key required" : ""}</p>
+                ${src.url ? `<p class="mono pv-endpoint">${src.url}</p>` : ""}
+                ${src.docs ? `<p class="pv-method-note"><a href="${src.docs}">Documentation</a></p>` : ""}
+                ${f ? `<dl class="pv-filters">${f}</dl>` : ""}
+                ${src.script ? `<p class="pv-method-note">${scriptCredit(src)}</p>` : ""}
+              </div>`;
+            }).join("")}
+          </details>`;
+        })()}
         <div>
           <h3>Data sources</h3>
           ${footprintPending(m.footprint, o.page)}
@@ -1235,35 +1264,6 @@ const PV = (() => {
             what an organisation reported, never what it knows about itself. If a page names
             yours and has it wrong, use either link below to reach the desk. We date and publish corrections.</p>
         </div>
-        ${(() => {
-          /* REPRODUCE THIS. An audit on 2026-08-17 found only three of twenty datasets
-             published a source URL and none published its industry or programme codes — so
-             every page asserted reproducibility it did not provide. Naming "BLS QCEW"
-             without naming NAICS 3252 tells a reader where to start, not what was done.
-             The registry is _data/SOURCES.json, extracted from the fetch scripts rather
-             than written from memory, and rendered here so it cannot drift from them. */
-          if (!keys.length) return "";
-          return `<details class="pv-repro">
-            <summary><h3>Reproduce this</h3></summary>
-            <p class="pv-method-note">The desk draws on these records. Selections and source notes span the site.${o.page === "funding-map" && keys.includes("usaspending_award_lookup")
-              ? " Here the USAspending award lookup cross-checks the signed federal notices." : ""}</p>
-            ${keys.map(k => {
-              const src = R.sources[k]; if (!src) return "";
-              const f = Object.entries(src.filters || {})
-                .map(([kk, vv]) => `<dt>${kk}</dt><dd>${vv}</dd>`).join("");
-              return `<div class="pv-src">
-                <h4>${src.name}</h4>
-                ${src.role ? `<p class="pv-method-note"><b>${src.role}</b></p>` : ""}
-                <p class="pv-method-note">${src.agency}${src.key_required
-                  ? " &middot; free API key required" : ""}</p>
-                ${src.url ? `<p class="mono pv-endpoint">${src.url}</p>` : ""}
-                ${src.docs ? `<p class="pv-method-note"><a href="${src.docs}">Documentation</a></p>` : ""}
-                ${f ? `<dl class="pv-filters">${f}</dl>` : ""}
-                ${src.script ? `<p class="pv-method-note">${scriptCredit(src)}</p>` : ""}
-              </div>`;
-            }).join("")}
-          </details>`;
-        })()}
       </div>
       </details>
       <p class="pv-method-line">To report an error, write to <a href="mailto:${contact}"><b>${contact}</b></a> or <a

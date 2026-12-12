@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "2e89d281e027f3431047b006a0ce84666e55456bfdcfa0c7ac2500415aba500e",
+    "inputs": "308f1f74664f715f66bf9085254314ffbdc7ceeb3a7152431bae10e06a7aa58d",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "96431ecdbad7ff37f60a3ebfdbd5c213ec3d1cf8609ae62d5ca484f891665876",
+    "inputs": "4063d9f6d8d680b1c4c77ed390dd3edda5d75e2737a504c8bc13ad88dcf279bb",
     "alt": "Ranked bars of each county’s jobs held by its own residents. Four counties, including Summit, fall below half.",
     "figure": {
       "value": "87.8%",
@@ -18,7 +18,7 @@
     }
   },
   "wages": {
-    "inputs": "65f7d936bcb028eee4c7d94d538da15911cee1b6a309d87311c17c8e3a19a022",
+    "inputs": "64e612e114085bafb3c49ab7843850bfcc07c2a90d143b6ab3ab9656689f8d1a",
     "alt": "County average pay ratios. One times means the same pay as manufacturing outside both industries. Both exceed it in Ashtabula, Geauga and Portage.",
     "figure": {
       "value": "10 of 11",
@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "ab2e53c1bec4fd8a000726d6f315418ca76095af50cf16af70c1c709ece6a60e",
+    "inputs": "54d5a6de606a6de8e712e8ba469789525c2d36759ed3fef90c547ce915765753",
     "alt": "Federal chemical, plastics and rubber manufacturing obligations by fiscal year in 2025 dollars, with the EDA Tech Hub award drawn as a horizontal line across the bars and a dashed line at the $41.4 million average of the seven finished years, FY2019 to FY2025. Two years, 2019 and 2021, exceed the award. FY2019 reaches $59.9 million and FY2021 $55.7 million.",
     "figure": {
       "value": "$41.4M",
@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "dda9aad57c41075c0fdb084cdd3f1be25ba9eda79c1adfa5e976b25646b01bab",
+    "inputs": "ef246ec38029a08cdf8edd1d8752e7e7060d6d1279c99df2c9b4b8101d8e3db2",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "−10.3%",
@@ -45,7 +45,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "db737615764447e83d629c575b70fd0c21f6333a8616404213bc24a5925b5185",
+    "inputs": "7a4b18ab01ad09c92e15e26645f56e5b54a002a5b59e986aaecea996b6f8317e",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
       "value": "at least 5.96×",
@@ -54,7 +54,7 @@
     }
   },
   "forty-billion": {
-    "inputs": "2362d7757ef8fa2283f47548ee7a91be1024beb3de5ab5ce616d0e2330319f14",
+    "inputs": "0034b8ff5e01c344c479da309d27f5255fecae110d1c27efdef7ca1a15d34f48",
     "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Undated · Claimed GDP · $40+B. 2017 · GDP, products · $6.03B. 2012 · Manufacturing value added · $10.29B. Products, resins, synthetic rubber and custom compounding. 2016 · Manufacturing value added · $11.911B. Products, broader resins and synthetics. 2020 · Separate revenue estimate · $42.3B",
     "figure": {
       "value": "$6.03B",
@@ -63,7 +63,7 @@
     }
   },
   "value-per-worker": {
-    "inputs": "9513230a2b06e80805e8d4061a6b849e67d070ee9ef8501924f193d374c46037",
+    "inputs": "f6d42468413c56b80922276b3bd037892246fd4c83546d5cd2129ca4e663ebb1",
     "alt": "Ohio trails the national benchmark for its industry mix in both 2017 and 2022.",
     "figure": {
       "value": "About 6%",
@@ -72,7 +72,7 @@
     }
   },
   "patents": {
-    "inputs": "e3d50c0ec30e04dbf08555df02454597501204e8aec022d7d3af3204e3a69a67",
+    "inputs": "df3fa1c29bd2720b9519a80d53ff2bcb55577cda5b5915b46e672e2fa9351952",
     "alt": "Line chart of patent applications indexed to 2015, on a vertical scale cropped to the lines and not starting at zero, with a dashed rule at the 2015 level of 100. American all-technology filings end 2023 at 98.4 and Ohio’s at 87.5; American polymer filings end at 78.2 and Ohio’s at 75.2, the two polymer lines falling together far below the other pair.",
     "figure": {
       "value": "22%",
@@ -81,7 +81,7 @@
     }
   },
   "churn": {
-    "inputs": "14f93c19350c22def8a9b8187bf073c0ccc9cc137eaa650f921b41f51a2e214b",
+    "inputs": "2460743eb9a1213f4de9a6e209b7cecbe0df1141504a1deb2d0546f3913f2d49",
     "alt": "Quarterly hires and separations in plastics and rubber manufacturing across twelve counties, hires drawn up from zero and separations down as negative jobs, with their sum as a net line that stays close to the zero axis.",
     "figure": {
       "value": "10.8%",
@@ -90,7 +90,7 @@
     }
   },
   "occupations": {
-    "inputs": "5c747b74313c0900cb092cb9e4fcf673350e9f4f91c15c7e27451f26f5e215ec",
+    "inputs": "d2a743f312b3e5afa22f4ae0e794f366a8c52ef5e5360d8056ad09a4d74edb33",
     "alt": "The fourteen largest occupations in plastics and rubber manufacturing by share of the industry’s national employment. The largest, molding-machine setters, holds more of the industry than every engineer and scientist occupation combined.",
     "figure": {
       "value": "58.7%",
@@ -99,7 +99,7 @@
     }
   },
   "realwage": {
-    "inputs": "cc7c37ccd1927d1696b0d2abc2a8d4cb9d2d4313e1b394fdea5d2dd329385965",
+    "inputs": "8b5a2f907bb0b6c64ebd0aad8fdd6d1ba7d31e378340dbb4d27ce4580b5d1c05",
     "alt": "Each of 29 matched metros drawn twice, by average weekly wage and its purchasing power. Akron ranks 13th and 8th, above both medians.",
     "figure": {
       "value": "#8",
@@ -108,7 +108,7 @@
     }
   },
   "programs": {
-    "inputs": "2276c141d6c6c17ef7c489cb01a314f80942b9e46464fae82881bbf2c8d9960c",
+    "inputs": "f283c7b23a39eb0b3c36e74058bc12d327c798b3a6cc2547b511eff6b64b0715",
     "alt": "Share of programs still conferring in 2023: polymer technician, the peer-trades control, and polymer degrees.",
     "figure": {
       "value": "27%",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "61757c8eb664000f77f721fe3ea55dbe7d3363db1a28354622eae9e5b64b8d11",
+    "inputs": "3b7af31e1e5cc9f4ecd0928808acdc8282c253c9dd239e6fd0f4922d58324ec9",
     "alt": "Every institution record drawn as one tick, placed by the size of its lifetime polymer record. Most are small and recorded no polymer-coded award in 2023; three records, at Lowell, Big Rapids and Akron, are far larger than everything else.",
     "figure": {
       "value": "147",
@@ -126,7 +126,7 @@
     }
   },
   "defense-awards": {
-    "inputs": "1d35e129d38c7fd63daf4fc807bd6123790f552a83af5b42337dc6ce07adaf89",
+    "inputs": "98257b29d2ccb8a38818ff65fd4ce92c7ae480b7a0272dcc8525d0159cda7aca",
     "alt": "Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "6108df60a6f7d2908ea48fac1c777aa6075c04c3bd0f72427d100ad70fbe4842",
+    "inputs": "0378a350c8e61615438bb43e397b2d3476f6558a528597dd151b52db243a6c12",
     "alt": "Every organization named so far as receiving this money, one row each, ordered by size. Nine of the twenty-one clear a million dollars and hold ninety-six percent of the $79.2 million named; twelve get under a million each, $2.9 million between them. The longest single row is the polymer pilot facility at $18.5 million.",
     "figure": {
       "value": "$85.3M",
@@ -144,7 +144,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "ce2d7168d0a84d7733ac3582d681dc821502a5b64e8e0313b7f667083f4b065d",
+    "inputs": "ffc85606f5de95c000575fcd470cfaafb853dc5382e109ad126eef44d7890795",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices climbed to about 40% above their 2019 base and stayed there.",
     "figure": {
       "value": "+40%",
@@ -153,7 +153,7 @@
     }
   },
   "freight": {
-    "inputs": "02a7dd441de2b88b3e3ea42a58c796e4e74f391f0ea6e62af93a43edb08f8b2f",
+    "inputs": "eb3b6d565ce3ca31ed256dac4ab7833ba82ecdabe31855cf142c2d890d61a82f",
     "alt": "The whole range for plastics and rubber shipped from the zone lies above the range for shipments to it.",
     "figure": {
       "value": "$5.8 billion",
@@ -162,7 +162,7 @@
     }
   },
   "chain": {
-    "inputs": "c44136420475216a58d967db8c3fde2903a54f1ff2ab3f90ef2c3e9af4965c52",
+    "inputs": "b5e858c829fc3243505cb40967ce7a104508e6f22c86d1837cfc5f1feddd2bc0",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -171,7 +171,7 @@
     }
   },
   "reach": {
-    "inputs": "9e5b27efd337f4eea730f7e32b5b64e1e4e5f7ffd7cb5d7a2275e11dee4e3f97",
+    "inputs": "5e154be94da54eb80513a3e234de98b44a4317c2adb8ded82f880404082cc182",
     "alt": "All 1,448 works drawn as one bar split three ways: 985 with a corresponding author here, 237 with one elsewhere, 226 naming no corresponding author.",
     "figure": {
       "value": "81%",
@@ -180,7 +180,7 @@
     }
   },
   "collaboration": {
-    "inputs": "5272afc95ef9eb166c70124c8c149e6c72d686beca43164dcd4eb259d77c91f3",
+    "inputs": "1d31ea130fb9d9b5e0bbe0b1cbd05b6e4f03d9918609e01733d9df9658508e2b",
     "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
     "figure": {
       "value": "8 of 208",
@@ -189,7 +189,7 @@
     }
   },
   "revisions": {
-    "inputs": "874eecb4195a986bdb9c106d221c9bcd7e87411559412048fbcca49a7a12449b",
+    "inputs": "54838957d619799ce6cedfd2e3b58425119be99d5ea5c7d5fb70a6c7aa35d9a7",
     "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
     "figure": {
       "value": "95%",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "78437f982720cc4d2019ee7ba15d859423a9fa76fedd27bdc9c3cd2f806fe219",
+    "inputs": "c30b038609839f3412d20c713ce0d5a361b226e90fa159f52dfa2610d0107931",
     "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
     "figure": {
       "value": "55",
@@ -207,7 +207,7 @@
     }
   },
   "timeline": {
-    "inputs": "4599a790d0ace7942bc3de5b7843aa600a56c39a398d009d8887549f060299c2",
+    "inputs": "748ad6c5a21d18c5cc4847589f7d2c154389edfa374c4ee431781862e6a58ed9",
     "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
     "figure": {
       "value": "66",

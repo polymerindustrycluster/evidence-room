@@ -151,7 +151,7 @@ dfn b{font-weight:900}
    footers, and it takes a full row of the flex masthead rather than squeezing beside it. */
 .pv-status{flex-basis:100%;margin:8px 0 0;padding:7px 12px;background:#FFF4D6;color:#26333A;
   border-left:4px solid #C85F0C;font-size:14px;line-height:1.45;max-width:var(--measure)}
-.mast .pv-status{margin:-6px 0 0;padding:5px 12px}  /* the row gap above is 16px */
+.mast .pv-status{margin:0 0 6px;padding:5px 12px}  /* clear of the 44px home link above */
 .pv-status b{font-weight:900;color:#26333A}
 footer .pv-status{margin:0 auto 18px}
 
@@ -754,11 +754,11 @@ main > :not(.pv-words-band,.pv-breaks-all,.pv-method) + section:is(.pv-words-ban
 .pv-method-fold > summary h2::after,.pv-method-fold[open] > summary h2::after{content:none}
 .pv-method .wrap > .pv-method-line{margin-top:8px}
 
-/* Every disclosure summary is a 44px target on a phone, the padding inside it (UI review,
-   11 December 2026). :is() lifts this over the single-class summary rules above. */
+/* Every disclosure summary is at least a 44px target on a phone; a summary that wraps is
+   taller already and gains nothing (UI review, 11 December 2026). :is() lifts this over the
+   single-class summary rules above. */
 @media (max-width:760px){
-  :is(details[open],details:not([open])) > summary{min-height:44px;box-sizing:border-box;
-    padding-block:max(0px,calc((44px - 1lh) / 2))}
+  :is(details[open],details:not([open])) > summary{min-height:44px;box-sizing:border-box}
 }
 
 /* The credit: author and AI credit on one line, the date and the control on the next; the

@@ -122,8 +122,9 @@ the text sits on the left. The masthead centres on the same line as the story.
   box, "What would prove this page wrong", "Words on this page", "Checks and citation", a chart's
   table and a fold inside a fold do not count.
 - Methodology, sources, limits and "Reproduce this". One line stays shown saying what is
-  inside and how to report an error, with any attribution a data licence requires. Inside, the
-  limits come first, then the sources and the reproducible detail.
+  inside and how to report an error, with any attribution a data licence requires. Inside,
+  "Reproduce this" and the sources come first, then what one row is, then the limits, so every
+  term is spelled out before a limit uses it.
 - "Words on this page", "What would prove this page wrong" and the methodology are one run of
   compact ruled rows at body size, with no heavy rule between them; the strong rule belongs to
   the closer. "What would prove this page wrong" opens on the specific tests, the headline's

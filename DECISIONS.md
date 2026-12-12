@@ -663,6 +663,6 @@ which the rewrite lanes follow.
   its first ten rows, clipped rather than removed; the filter lifts the clip.
 - "Words on this page", "What would prove this page wrong" and the methodology are one run
   of compact rows; the strong rule is the closer's. The challenge opens on the specific
-  tests; limits lead the methodology.
+  tests. The methodology keeps its order, since "Reproduce this" spells out the terms the limits use.
 - The credit gives the date and the control their own line, and the control is named for
   both checks and citation. Disclosure summaries are 44 px tall on phones.

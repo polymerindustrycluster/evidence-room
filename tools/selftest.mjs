@@ -385,7 +385,7 @@ const CASES = [
    inject: s => s.replace("</body>", '<script>setTimeout(() => document.querySelector(".hero .wrap")' +
      '.appendChild(document.querySelector(".pv-breaks")), 300)</script></body>')},
 
-  {gate: "breaksif", page: "peers", args: ["peers"],
+  {gate: "breaksif", page: "wages", args: ["wages"],
    expect: /a source line sits below the breaks-if line/,
    defect: "the first chart's source line below the breaks-if line, where opening the chart's " +
            "table pushes it out of sight (UI review, 11 December 2026)",
