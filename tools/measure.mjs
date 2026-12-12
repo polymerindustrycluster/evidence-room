@@ -1,5 +1,4 @@
 /* Check expanded prose and the plant box against the desktop text column. */
-import {CONVERTED} from "./_mode.mjs";
 import {readFileSync, readdirSync} from "fs";
 import {resolve, dirname} from "path";
 import {fileURLToPath, pathToFileURL} from "url";
@@ -24,15 +23,13 @@ for (const name of pages) {
   await p.waitForTimeout(1200);
   await p.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true));
   await p.waitForTimeout(300);
-  const {measure: MEASURE, edge, mid, plant} = await p.evaluate(cls => {
+  const {measure: MEASURE, mid, plant} = await p.evaluate(() => {
     const mast = document.querySelector(".mast .wrap"), box = document.querySelector(".pv-plant");
     if (document.querySelector("footer.foot")) {
       if (!mast) throw new Error("No masthead wrap");
       const m = mast.getBoundingClientRect();
-      /* a converted page (tools/_mode.mjs) centres its column: prose shares the masthead's centre */
-      if (document.body.classList.contains(cls)) return {measure:678, mid:m.left + m.width / 2, plant:box?.getBoundingClientRect().width};
-      return {measure:678, edge:m.left + parseFloat(getComputedStyle(mast).paddingLeft),
-        plant:box?.getBoundingClientRect().width};
+      /* every page centres its column: prose shares the masthead's centre */
+      return {measure:678, mid:m.left + m.width / 2, plant:box?.getBoundingClientRect().width};
     }
     const probe = document.createElement("div");
     probe.style.width = "var(--measure)";
@@ -40,7 +37,7 @@ for (const name of pages) {
     const measure = probe.getBoundingClientRect().width;
     probe.remove();
     return {measure};
-  }, CONVERTED);
+  });
   if (plant !== undefined && Math.abs(plant - MEASURE) > 2) {
     console.log(`OFF-MEASURE ${name} plant box at ${plant}px, expected ${MEASURE}px`);
     fail++;
@@ -70,7 +67,7 @@ for (const name of pages) {
   const railCounts = new Map();
   rows.forEach(r => { if (Math.abs(r.w - MEASURE) <= TOL)
     railCounts.set(r.left, (railCounts.get(r.left) || 0) + 1); });
-  const RAIL = edge ?? [...railCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const RAIL = [...railCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
   for (const row of rows) {
     checked++;
     const excuse = row.keys.find(k => allow[k] && (allow[k].includes("*") || allow[k].includes(name)));

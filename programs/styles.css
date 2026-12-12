@@ -16,4 +16,4 @@
 .hero-row .figv .n{font-size:var(--fs-2)}
 .chart-heading{font-size:var(--fs-3)}
 
-body.pv-v2 .pv-method .wrap > .pv-attrib{margin-inline:auto}
+body .pv-method .wrap > .pv-attrib{margin-inline:auto}

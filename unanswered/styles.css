@@ -1,7 +1,11 @@
-#groups svg { min-width: 0; width: min(100%, 390px); display: block; }
+#groups svg { min-width: 0; width: min(100%, 390px); display: block; margin-inline: auto; }
 #groups text { font-family: inherit; font-size: 13px; fill: var(--text); }
 #questions details { border-top: 1px solid var(--line); padding: .8rem 0; max-width: 678px; }
 #questions summary { cursor: pointer; font-weight: 700; }
 #questions p { max-width: 678px; }
 #questions .src { margin: .5rem 0; }
 #groups::after { content: none; }
+
+/* The opening's second paragraph takes the template's alignment: centred, left on a phone. */
+.hero .wrap > .stand + p{text-align:center}
+@media (max-width:640px){ .hero .wrap > .stand + p{text-align:left} }

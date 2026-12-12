@@ -17,7 +17,7 @@
 import {readFileSync, readdirSync, existsSync} from "fs";
 import {pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
-import {CONVERTED} from "./_mode.mjs";
+import {storyOpening} from "./_mode.mjs";
 
 const CFG = JSON.parse(readFileSync("_data/coldopen.json", "utf8"));
 const LIMIT = CFG.limit;
@@ -36,7 +36,7 @@ for (const n of list) {
   const p = await b.newPage({viewport: {width: 1440, height: 900}});
   await p.goto(pathToFileURL(process.cwd() + "/dist/" + n + ".html").href);
   await p.waitForTimeout(1000);
-  const {top, hidden, opening} = await p.evaluate(cls => {
+  const {top, hidden, opening} = await p.evaluate(story => {
     const c = [...document.querySelectorAll("svg")].find(s => {
       const bx = s.getBoundingClientRect();
       return bx.width > 200 && bx.height > 80 && !s.closest(".mast");
@@ -57,11 +57,11 @@ for (const n of list) {
       if (ok) hidden.push(`${kids.length}x <${tag.toLowerCase()}> in ` +
         `.${(el.getAttribute("class") || el.tagName).split(" ")[0]}`);
     });
-    /* A CONVERTED PAGE (tools/_mode.mjs) opens on its best chart, inside the opening and on
-       white, not in a dark panel (DECISIONS.md, 9 December 2026). */
+    /* A STORY (tools/_mode.mjs) opens on its best chart, inside the opening and on white,
+       not in a dark panel (DECISIONS.md, 9 December 2026). */
     const opening = [];
-    if (document.body.classList.contains(cls)) {
-      if (!document.querySelector("main .hero")) opening.push("converted page has no main .hero");
+    if (story) {
+      if (!document.querySelector("main .hero")) opening.push("story page has no main .hero");
       else if (!c || !c.closest(".hero")) opening.push("the first chart is not in the opening");
       for (let e = c; e && c; e = e.parentElement) {
         const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
@@ -73,7 +73,7 @@ for (const n of list) {
     }
     return {top: c ? Math.round(c.getBoundingClientRect().top + scrollY) : null,
             hidden: [...new Set(hidden)], opening};
-  }, CONVERTED);
+  }, storyOpening(n));
   const room = n === "index" || n === "key-figures";
   const roomEvidence = async () => p.evaluate(n => {
     // The hub leads with a drawn chart that has a description; Key figures with its first data row.

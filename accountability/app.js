@@ -28,7 +28,8 @@
  */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, chart, figures, INK, GRAY, CAT} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, chart, figures, INK, CAT} = PV;
+const GRAY = "#BDB7AC";   // the axis token: PV.GRAY is not a colour token (tools/onestyle.mjs)
 
 const D = await PV.data("accountability.json");
 const MOBILE = matchMedia("(max-width: 760px)");
@@ -155,7 +156,7 @@ function attribRow(g, i, geo, opts) {
   const barY = y + opts.barTop, bh = opts.bh;
   if (prev)
     el("rect", {x: m.l, y: barY, width: xs(prev.amount) - m.l, height: bh,
-      fill: "#E7E2D8", rx: 3}, g);
+      fill: "#E4E0D8", rx: 3}, g);
   el("rect", {x: m.l, y: barY, width: Math.max(3, xs(s.amount) - m.l), height: bh,
     fill: INK, rx: 3}, g);
   return {s, prev, y, barY, bh};
@@ -242,7 +243,7 @@ function attribDesktop() {
      recipients" label; beside the value there is nothing to collide with. */
   const last = m.t + 3 * rowH;
   txt(svg, `${pct1(A.share_of_awarded * 100)} of the ${usd(S.awarded)} awarded`,
-    {x: xs(STG[3].amount) + 118, y: last + 56, class: "pv-labq", fill: "#8C4325"});
+    {x: xs(STG[3].amount) + 118, y: last + 56, class: "pv-labq", fill: "#3A4448"});
 
   /* The detached match bar. A gap, a rule, its own label, and never a segment of the
      staged total above it. */
@@ -293,7 +294,7 @@ function attribMobile() {
       {x: m.l, y: y + VAL, class: "pv-labq"});
     if (i === 3)
       txt(svg, `${pct1(A.share_of_awarded * 100)} of the awards`,
-        {x: m.l, y: barY + 36, class: "pv-labq", fill: "#8C4325"});
+        {x: m.l, y: barY + 36, class: "pv-labq", fill: "#3A4448"});
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
       `<b>${esc(s.label)}</b><br><span class="v">${usd(s.amount)}</span>`,
       `${s.label}: ${usd(s.amount)}`);
@@ -339,8 +340,8 @@ function hatch(svg, id) {
   const defs = el("defs", {}, svg);
   const p = el("pattern", {id, width: 7, height: 7, patternUnits: "userSpaceOnUse",
     patternTransform: "rotate(45)"}, defs);
-  el("rect", {width: 7, height: 7, fill: "#DCE9EB"}, p);
-  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#7FA8B0", "stroke-width": 2.4}, p);
+  el("rect", {width: 7, height: 7, fill: "#FAF9F7"}, p);
+  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#008BA8", "stroke-width": 2.4}, p);
 }
 
 function stageDesktop() {
@@ -380,7 +381,7 @@ function stageDesktop() {
     class: "pv-labq"});
   txt(svg, `Hatched: ${pct1(AGG.share_of_assigned)} of this bar names a building and a `
     + `programme rather than a company.`,
-    {x: m.l, y: y + 84, class: "pv-labq", fill: "#3A6A72"});
+    {x: m.l, y: y + 84, class: "pv-labq", fill: "#0C6473"});
   txt(svg, "Dashed: " + S.gaps.map(g => `${g.name} holds ${short(g.gap)}`).join(", ")
     + ", both inside the state grant.",
     {x: m.l, y: y + 102, class: "pv-labq"});
@@ -393,7 +394,7 @@ function stageDesktop() {
   const OL = S.outlays;
   txt(svg, "Paid out to recipients", {x: m.l, y: y + 13, class: "pv-lab"});
   txt(svg, "published for the federal lines only", {x: m.l, y: y + 31, class: "pv-labq"});
-  el("rect", {x: m.l, y: y + 38, width: w, height: 28, fill: "none", stroke: "#9A9284",
+  el("rect", {x: m.l, y: y + 38, width: w, height: 28, fill: "none", stroke: "#6A716D",
     "stroke-width": 2, "stroke-dasharray": "7 5", rx: 3}, svg);
   el("rect", {x: m.l, y: y + 38, width: Math.max(3, xs(OL.paid) - m.l), height: 28,
     fill: INK, rx: 3}, svg);
@@ -462,7 +463,7 @@ function stageMobile() {
   txt(svg, `${usd(OL.paid)}, ${pct1(OL.share)} of ${OL.lines} federal lines`,
     {x: m.l, y: b + MOBLEAD, class: "pv-labq"});
   const outY = b + BAR;
-  el("rect", {x: m.l, y: outY, width: w, height: 22, fill: "none", stroke: "#9A9284",
+  el("rect", {x: m.l, y: outY, width: w, height: 22, fill: "none", stroke: "#6A716D",
     "stroke-width": 2, "stroke-dasharray": "7 5", rx: 3}, svg);
   el("rect", {x: m.l, y: outY, width: Math.max(3, xs(OL.paid) - m.l), height: 22,
     fill: INK, rx: 3}, svg);

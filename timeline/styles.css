@@ -248,4 +248,4 @@
 }
 
 /* Folds that hold a wide table keep the figure width. */
-body.pv-v2 main details.pv-more.wide .tablewrap{width:var(--figure);max-width:var(--figure);margin-inline:calc((100% - var(--figure)) / 2)}
+body main details.pv-more.wide .tablewrap{width:var(--figure);max-width:var(--figure);margin-inline:calc((100% - var(--figure)) / 2)}

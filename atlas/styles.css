@@ -24,4 +24,4 @@
   .foot-links{grid-template-columns:1fr}
 }
 
-body.pv-v2 .pv-method .wrap > .pv-attrib{margin-inline:auto}
+body .pv-method .wrap > .pv-attrib{margin-inline:auto}

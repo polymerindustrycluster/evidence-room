@@ -16,6 +16,7 @@
  */
 import {readdirSync} from "fs";
 import {render, isMain} from "./_sweep.mjs";
+import {storyOpening} from "./_mode.mjs";
 
 /* ONE WIDTH IS NOT A TEST, AND THE INTERIOR IS NOT INTERPOLATION. This gate checked
    1440 only, so every collision found by hand during the 2026-08-28 rebuild was invisible
@@ -32,11 +33,7 @@ export const SWEEP = [360, 390, 430, 480, 560, 640, 700, 768, 820, 900, 1024, 11
    14-width sweep is paid for once rather than twice (tools/sweeps.mjs). */
 export function probe() {
     const MIN = 3;                                  // px of overlap worth reporting
-    const out = {textOverText: [], pastAxis: [], outside: [], unseen: []};
-    /* A CONVERTED PAGE WITH NOTHING TO PROBE FAILS (spec 161, 11.5). "pv-v2" is CONVERTED in
-       tools/_mode.mjs, written out because the sweep evaluates this function without arguments. */
-    if (document.body.classList.contains("pv-v2") && !document.querySelector(".chart svg"))
-      out.unseen.push("converted page has no .chart svg, so no chart was probed");
+    const out = {textOverText: [], pastAxis: [], outside: []};
     document.querySelectorAll(".chart svg").forEach((svg, si) => {
       // data-pv-plated marks a label drawn on its own backing rect — it covers what is
       // under it deliberately, which is the documented fix for a caption that must sit
@@ -174,7 +171,7 @@ export function probe() {
     });
     const uniq = a => [...new Set(a)];
     return {textOverText: uniq(out.textOverText), pastAxis: uniq(out.pastAxis),
-            outside: uniq(out.outside), unseen: out.unseen};
+            outside: uniq(out.outside), charts: document.querySelectorAll(".chart svg").length};
 }
 
 /* One page's verdict from its per-width results, in the lines this gate has always
@@ -185,17 +182,20 @@ export function report(n, results, sweep) {
  const WIDTHS = results.map(x => x.W);
  for (const {W, r} of results) {
   const issues = [];
+  /* A STORY WITH NOTHING TO PROBE FAILS (spec 161, 11.5). Decided here, where the page's
+     name and so its kind (tools/_mode.mjs) are known. */
+  const unseen = storyOpening(n) && !r.charts ? ["story page has no .chart svg, so no chart was probed"] : [];
   if (r.pastAxis.length) issues.push(`${r.pastAxis.length} past-axis`);
   if (r.textOverText.length) issues.push(`${r.textOverText.length} text-collisions`);
   if (r.outside.length) issues.push(`${r.outside.length} outside-box`);
-  if (r.unseen?.length) issues.push("nothing probed");
+  if (unseen.length) issues.push("nothing probed");
   if (issues.length) {
-    const all = [...(r.unseen || []), ...r.pastAxis, ...r.textOverText, ...r.outside];
+    const all = [...unseen, ...r.pastAxis, ...r.textOverText, ...r.outside];
     found.push({W, issues, detail: all.slice(0, 12), elided: Math.max(0, all.length - 12)});
   }
   if (!sweep) {
     lines.push(`${n.padEnd(18)} ${issues.length ? "FAIL  " + issues.join(", ") : "OK"}`);
-    [...(r.unseen || []), ...r.pastAxis, ...r.textOverText, ...r.outside].forEach(m => lines.push("      " + m));
+    [...unseen, ...r.pastAxis, ...r.textOverText, ...r.outside].forEach(m => lines.push("      " + m));
   }
  }
  if (sweep) {
