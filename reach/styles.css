@@ -1,17 +1,20 @@
-/* Footer: .foot-id/.foot-links are promoted (_shared/pic-viz.css) and already fit the
-   dark ground; .foot itself, .foot-k, and the reason text under each link were never
-   promoted, so they stay local here. */
-.foot{color:var(--muted);padding:44px 0 52px;font-size:var(--fs-4)}
+.chart svg { display: block; width: 100%; }
+svg text { fill: var(--text); font: 13px Lato, sans-serif; }
+.hero .wrap > p, .band .wrap > p { max-width: var(--measure); margin-inline: auto; }
+.hero .wrap > p:not(.stand, .eyebrow, .byline), .band .wrap > p { margin-block: 12px; }
+.foot{border-top:1px solid var(--line);padding:34px 0 40px;
+  font-size:var(--fs-4);line-height:1.6;color:var(--text)}
 .foot .wrap > *{max-width:var(--measure);margin-left:auto;margin-right:auto}
-.foot-k{margin:0;font-size:var(--fs-4);
-  font-weight:900;color:var(--muted)}
-.foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
-@media (max-width: 760px){
-  .foot-links{grid-template-columns:1fr}
-}
-
+.foot p{margin:0 0 12px}
+.foot a{color:var(--teal)}
+.foot-note{font-size:var(--fs-4);color:var(--muted)}
+.foot-cta{margin:28px 0 0;padding-top:18px}
+.foot-cta b{color:var(--text);font-weight:700}
+.foot-id{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-4);color:var(--muted)}
 @media (max-width:760px){
   .chart{overflow-x:visible;padding-bottom:0}
   .chart svg{min-width:0}
   .chart::after{content:none}
 }
+/* phone tap targets for two shared-library controls */
+@media (max-width: 760px) { .pv-credit-when button, .pv-method-note a { display: inline-flex; align-items: center; min-height: 44px; } }

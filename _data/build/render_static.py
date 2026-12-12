@@ -552,6 +552,37 @@ def programs_regions(data: dict) -> dict[str, str]:
     }
 
 
+def reach_regions(data: dict) -> dict[str, str]:
+    """Reach's chart tables, so each chart's table opens without scripting."""
+    from decimal import Decimal, ROUND_HALF_UP
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    pct = lambda a, b: f"{Decimal(100 * a / b).quantize(Decimal('1'), ROUND_HALF_UP)}%"
+    times = lambda v: f"{Decimal(str(v)).quantize(Decimal('0.01'), ROUND_HALF_UP)}×"
+
+    def table(chart, caption, head, rows):
+        body = "".join("<tr>" + "".join((f'<th scope="row">{html.escape(str(c))}</th>' if i == 0 else f"<td>{html.escape(str(c))}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{chart}"><summary>Table view: {caption}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div></details>")
+
+    T, top = data["totals"], data["top"]
+    return {
+        "open-table": table("open", "polymer papers by where the corresponding author works", ["Papers", "Count"],
+            [["Contact at Akron or Case Western", whole(T["led"])], ["Contact elsewhere", whole(T["joined"])],
+             ["No contact named, left out of the 1,222", whole(T["no_corresponding"])]]),
+        "map-table": table("map", "the forty largest partner institutions",
+            ["Institution", "Country", "City", "Contact here", "Contact elsewhere", "Shared papers"],
+            [[r["name"], r.get("country") or "—", r.get("city") or "—", r["led"], r["joined"], r["total"]] for r in top]),
+        "dir-table": table("dir", "the 14 largest partners, by where the contact works",
+            ["Institution", "Contact here", "Contact elsewhere", "Share with the contact here"],
+            [[r["name"], r["led"], r["joined"], pct(r["led"], r["led"] + r["joined"])] for r in top[:14]]),
+        "impact-table": table("impact", "citations against the world average, by place among the papers",
+            ["Place among the papers", "Citations against world average"],
+            [[lab, times(v)] for lab, v in zip(["10th percentile", "25th percentile", "Median", "75th percentile", "90th percentile"], data["fwci_deciles"])]),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -565,6 +596,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     out["realwage"] = realwage_regions(_load("realwage", "data", "realwage.json"))
     out["programs"] = programs_regions(_load("programs", "data", "viz-data.json"))
+    out["reach"] = reach_regions(_load("reach", "data", "reach.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():
