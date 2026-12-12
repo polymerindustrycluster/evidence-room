@@ -452,10 +452,10 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
                      "cards": cards, "lead": lead, "seconds": seconds},
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
-    for slug, markup in readnext_regions(groups).items():
-        out.setdefault(slug, {})["readnext"] = markup
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
+    for slug, markup in readnext_regions(groups).items():
+        out.setdefault(slug, {})["readnext"] = markup
     for a in sorted(os.listdir(WEB)):
         cp = os.path.join(WEB, a, "claims.json")
         if a.startswith(("_", ".")) or not os.path.isfile(cp):
