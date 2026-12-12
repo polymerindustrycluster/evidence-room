@@ -15,7 +15,7 @@
   },
   "plant": [
     {
-      "text": "Compare your plant’s value added, not its sales, with GDP: sales include the materials you bought.",
+      "text": "Compare value added, not sales, with GDP: sales include bought materials.",
       "claims": [
         "revenue",
         "state-gdp"
@@ -48,12 +48,12 @@
           "noun": "GDP"
         },
         {
-          "figure": "$10.29 billion",
-          "noun": "manufacturing value added"
+          "figure": "$10.29",
+          "noun": "Manufacturing value added"
         },
         {
           "figure": "$11.911 billion",
-          "noun": "products"
+          "noun": ["products", "manufacturing value added"]
         },
         {
           "figure": "Footnote 23",
@@ -73,7 +73,7 @@
           "noun": "jobs"
         },
         {
-          "figure": "covers 996",
+          "figure": "at 996",
           "noun": "workplaces"
         },
         {
@@ -111,7 +111,7 @@
         },
         {
           "figure": "$42.3 billion for",
-          "noun": "revenue estimate"
+          "noun": ["revenue estimate", "is revenue"]
         }
       ]
     },

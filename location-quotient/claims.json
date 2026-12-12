@@ -3,7 +3,7 @@
   "data": "lq.json",
   "kicker": true,
   "quote": {
-    "text": "In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.96 times the national share of local jobs across the twelve PIC-12 counties, a floor because only the 7 disclosed PIC-12 counties are counted and the bureau withholds paint in the other 5 (BLS QCEW, annual average).",
+    "text": "In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.96 times the national share of local jobs across the twelve PIC-12 counties, a floor because the bureau withholds paint jobs in 5 of the 12 counties while all twelve counties’ jobs stay in the base (BLS QCEW, annual average).",
     "claims": [
       "lq-paint-latest",
       "lq-paint-suppression"
@@ -28,7 +28,7 @@
   "key_figure": {"value": "At least 5.96×", "label": "paint’s concentration in local jobs", "claim": "lq-paint-latest"},
   "plant": [
     {
-      "text": "Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor that counts only the 7 disclosed counties, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.",
+      "text": "Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor because seven of the twelve counties report paint jobs while all twelve count in the base, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.",
       "claims": [
         "lq-paint-latest",
         "lq-cuyahoga-paint",
@@ -60,7 +60,7 @@
       "breaks_if": "Revised county figures put paint below 5.96× its national share.",
       "guards": "At least 5.96×: paint leads Northeast Ohio’s cluster",
       "counts": [
-        {"figure": "5.96 times", "noun": "national share"},
+        {"figure": "5.96 times", "noun": ["national share", "national job share"]},
         {"figure": "That 5.96× is summed", "noun": "across the seven counties"}
       ],
       "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025", "source": "BLS QCEW", "unchipped": "The key figure is stated in the standfirst, which names the industry, the twelve counties and the year; the scope prints in the page's no-script list of what the headline figures cover."}

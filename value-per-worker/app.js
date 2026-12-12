@@ -52,7 +52,9 @@ const states = document.getElementById("states");
     " and " + k1.ohio.rank_low + "th of " + k1.ohio.of + " in " + y1 +
     " by value added per production-worker hour against each state’s benchmark. " +
     k1.included.map(r => r.state + " " + y0 + " " + range(by0[r.state]) + ", " + y1 + " " + range(r)).join(". ");
-  const H = 40 + k1.included.length * 22;
+  /* Each year on its own track, 11px apart, so the two marks never overlap; ranges to scale,
+     and a range too short to draw gets a diamond keyed below (PR #104 review). */
+  const ROW = 30, TOP = 64, H = TOP + k1.included.length * ROW;
   svg.style.height = H + "px";
   plot(svg, H, (g, w) => {
     const all = [...k0.included, ...k1.included].flatMap(r => [r.gap_low_pct, r.gap_high_pct]);
@@ -63,18 +65,23 @@ const states = document.getElementById("states");
     const lx = Math.min(w / 2, 190);
     PV.el("circle", {cx: lx + 6, cy: 10, r: 4, fill: teal}, g);
     PV.txt(g, y1 + ", Ohio " + k1.ohio.rank_low + "th of " + k1.ohio.of, {x: lx + 14, y: 14});
-    PV.el("line", {x1: x(0), x2: x(0), y1: 26, y2: H, stroke: "#bdb7ac"}, g);
-    PV.txt(g, "0%", {x: x(0), y: 36, "text-anchor": "middle"});
+    const diamond = (cx, cy, stroke, parent) => PV.el("path", {d: `M${cx},${cy - 5}L${cx + 5},${cy}L${cx},${cy + 5}L${cx - 5},${cy}Z`,
+      fill: "#ffffff", stroke, "stroke-width": 1.5}, parent);
+    diamond(6, 30, GREY, g);
+    PV.txt(g, "a range too narrow to draw at this scale; the table prints it", {x: 14, y: 34});
+    PV.txt(g, "0%", {x: x(0), y: 52, "text-anchor": "middle"});
+    PV.el("line", {x1: x(0), x2: x(0), y1: 57, y2: H, stroke: "#bdb7ac"}, g);
     k1.included.forEach((r, i) => {
-      const y = 56 + i * 22, ohio = r.state === "Ohio", line = PV.el("g", {class: ohio ? "ohio" : "peer"}, g);
+      const y = TOP + 18 + i * ROW, ohio = r.state === "Ohio", line = PV.el("g", {class: ohio ? "ohio" : "peer"}, g);
       PV.txt(line, r.state, {x: 1, y});
       const mark = (q, hollow) => {
+        const cy = y - (hollow ? 15 : 4), stroke = hollow ? GREY : teal;
         if (!q.exact) {
-          let x1 = x(q.gap_low_pct), x2 = x(q.gap_high_pct);
-          if (x2 - x1 < 3) { if (q.gap_high_pct <= 0) x1 = x2 - 3; else x2 = x1 + 3; }
-          PV.el("line", {x1, x2, y1: y - (hollow ? 8 : 2), y2: y - (hollow ? 8 : 2), stroke: hollow ? GREY : teal, "stroke-width": 4}, line);
-        } else PV.el("circle", {cx: x(q.gap_low_pct), cy: y - (hollow ? 8 : 2), r: 4, fill: hollow ? "#ffffff" : teal,
-          stroke: hollow ? GREY : teal, "stroke-width": 1.5}, line);
+          const x1 = x(q.gap_low_pct), x2 = x(q.gap_high_pct);
+          if (x2 - x1 < 3) diamond((x1 + x2) / 2, cy, stroke, line);
+          else PV.el("line", {x1, x2, y1: cy, y2: cy, stroke, "stroke-width": 4}, line);
+        } else PV.el("circle", {cx: x(q.gap_low_pct), cy, r: 4, fill: hollow ? "#ffffff" : teal,
+          stroke, "stroke-width": 1.5}, line);
       };
       mark(by0[r.state], true);
       mark(r, false);

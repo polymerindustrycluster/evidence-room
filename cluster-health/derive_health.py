@@ -581,9 +581,9 @@ tiles = [
             "pct": round((balanced[LATEST] / balanced[LATEST - 1] - 1) * 100, 1),
             "words": (f"down {abs(round(balanced[LATEST] - balanced[LATEST - 1])):,} jobs, "
                       f"{abs(round((balanced[LATEST] / balanced[LATEST - 1] - 1) * 100, 1))} "
-                      f"percent, on the county figures published in both years"),
+                      f"percent, on the county figures published in every year since {YEARS[0]}"),
             "short_move": f"down {abs(round(balanced[LATEST] - balanced[LATEST - 1])):,} jobs",
-            "of": "on the county figures published in both years",
+            "of": f"on the county figures published in every year since {YEARS[0]}",
             "raw": round(disclosed[LATEST] - disclosed[LATEST - 1]),
             "streak": falling,
         },
@@ -618,7 +618,7 @@ tiles = [
                          f"{abs(round(drivers_sum)):,}, "
                          f"which is the change across every county published this year. "
                          f"The {abs(round(balanced[LATEST] - balanced[LATEST - 1])):,} "
-                         f"above is measured on the smaller set published in both years, "
+                         f"above is measured on the smaller set published in every year since {YEARS[0]}, "
                          f"so the two differ and the three do not sum to it."),
     },
     {
@@ -669,15 +669,15 @@ tiles = [
                   f"times the country’s concentration is what makes these counties worth "
                   f"a buyer’s flight, and it is what ties local payroll to one industry’s "
                   f"cycle. " + (
-                  f"The published reading fell this year and the fall is the bureau’s "
-                  f"rather than the region’s: {_swap_phrase()}, and a county that goes "
+                  f"The published reading fell this year, and changing coverage accounts "
+                  f"for most of the fall: {_swap_phrase()}, and a county that goes "
                   f"withheld takes its jobs out of the top of the ratio while its whole "
                   f"workforce stays in the bottom. Both balanced readings rose. On the "
                   f"{WORDS[len(d_prev & d_now)]} counties published in both years the "
                   f"composite went {pair[LATEST - 1]:.2f}× to {pair[LATEST]:.2f}×, and on "
                   f"the {WORDS[len(fixed_counties)]} published in every year it reached "
-                  f"{fixed_now:.2f}×, the highest of the {WORDS[len(lq_years)]}. Nothing "
-                  f"here moved a step toward looking like the country."
+                  f"{fixed_now:.2f}×, the highest of the {WORDS[len(lq_years)]}. What "
+                  f"happened in the withheld counties is unknown."
                   if artefact else
                   f"On the {WORDS[len(fixed_counties)]} counties published in every year, "
                   f"the only basis a move can be read off, it went {fixed_prev:.2f}× to "
@@ -1043,8 +1043,9 @@ health = {
         "suppression": ("A county figure the bureau withholds is never a zero. Three of "
                         "the five measures are built from one figure per county per "
                         "industry, and the set the bureau publishes changes year to year, "
-                        "so for those three the movement is judged on the figures present "
-                        "in every year rather than on the raw total."),
+                        "so jobs and paint concentration are judged on the counties published "
+                        "in every year, not on the raw total. The wage median uses every pair "
+                        "published in each year, so it can move when coverage changes."),
         "scope": ("The three industries counted here are the census codes for resin and "
                   "synthetic rubber (3252), paint and coatings (3255) and plastics and "
                   "rubber products (326). The wider chemicals code 325 sweeps in "
@@ -1053,11 +1054,12 @@ health = {
                   "contracting series uses the broader NAICS 325 and 326 scope, not the "
                   "three-industry employment register."),
         "not": ("This page carries no measure of output, productivity, exports, private "
-                "investment or company formation, because no page in this room ships one "
-                "yet. Five measures are not the health of an economy."),
+                "investment or company formation. Five measures are not the health of an "
+                "economy."),
         "geography": ("Every employment, wage and contracting figure is on the twelve "
-                      "counties PIC treats as its region. The degree completions are three named universities and "
-                      "the openings estimate beside them is a state projection for an "
+                      "counties PIC used as its region until 3 November 2026. Polymer degrees come from two "
+                      "universities, Akron and Case Western; Kent State adds materials degrees only. "
+                      "The openings estimate beside the degrees is a state projection for an "
                       "eighteen-county region: they are printed side by side and never "
                       "divided into one another."),
         "fetched": max(lq["meta"]["fetched"], occ["meta"]["fetched"], fm["meta"]["asOf"], fed["meta"]["fetched"]),

@@ -302,7 +302,7 @@ function drawStandMobile() {
 
 const SS = D.standing_summary;
 document.getElementById("standlede").innerHTML =
-  `On county-industry figures published every year, three-industry jobs hit an eleven-year low. The median county-industry wage ratio peaked below national parity.`;
+  `From here the page widens to three industries, resin, paint and plastics and rubber, counted on the county figures published every year since 2015. On that basis, jobs hit an eleven-year low. The median county-industry wage ratio peaked below national parity.`;
 
 
 document.getElementById("standsrc").innerHTML =
@@ -588,15 +588,14 @@ const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
   if (h) {
     const p = document.createElement("p");
     p.className = "pv-method-note";
-    p.textContent = `Coverage: the ${FP.words} counties PIC treats as its region ` +
+    p.textContent = `Coverage: the ${FP.words} counties PIC used as its region until 3 November 2026 ` +
       `(${FP.counties.join(", ")}), all in Northeast Ohio. A different fourteen-county ` +
       `definition of the region, used by some other sources, shares ten of these: it adds ` +
       `Crawford, Huron, Richland and Tuscarawas and leaves out Ashtabula and Trumbull. ` +
-      `The two never reconcile, and this page does not mix them. The degree ` +
-      `completions are three named universities, and the openings ` +
-      `estimate printed beside them is a state projection for an eighteen-county region; ` +
-      `they are shown side by side and never divided into one another. ` +
-      `It now names the two counties the wider definition leaves out.`;
+      `The two never reconcile, and this page does not mix them. Polymer degrees come ` +
+      `from two universities, Akron and Case Western; Kent State adds materials degrees only. ` +
+      `The openings estimate printed beside the degrees is a state projection for an ` +
+      `eighteen-county region; they are shown side by side and never divided into one another.`;
     h.parentNode.appendChild(p);
   }
 }

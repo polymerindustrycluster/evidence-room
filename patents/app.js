@@ -79,9 +79,9 @@ function drawIdx() {
   if (!mob) {
   const ax = xs(2020.4);
   const ay = ys((idx(LAST, "us_inv") + idx(LAST, "ohio_all")) / 2);
-  txt(svg, "American polymer fell;", {x: ax, y: ay - 8,
+  txt(svg, "US polymer filings fell much", {x: ax, y: ay - 8,
     "text-anchor": "middle", class: "pv-lab", fill: OHIO});
-  txt(svg, "American patenting did not", {x: ax, y: ay + 10,
+  txt(svg, "faster than filings overall", {x: ax, y: ay + 10,
     "text-anchor": "middle", class: "pv-labq"});
   }
 
@@ -129,7 +129,7 @@ function drawBars() {
   });
 
   /* Annotations last (house smell list); the subtitle names the complete years. In the top margin, clear of every bar. */
-  txt(svg, "the lag, not a collapse", {x: m.l + w, y: m.t - 10, "text-anchor": "end", class: "pv-lab", fill: WARN});
+  txt(svg, "still being published", {x: m.l + w, y: m.t - 10, "text-anchor": "end", class: "pv-lab", fill: WARN});
 
 }
 

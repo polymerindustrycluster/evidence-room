@@ -19,17 +19,17 @@
 
 <main id="main-content" tabindex="-1">
 <!-- pv:static nojs -->
-<noscript><div class="wrap pv-nojs"><p>This page’s charts and tables need JavaScript; the figures below are the text version.</p></div></noscript>
+<noscript><div class="wrap pv-nojs"><p>To see this page’s charts you need JavaScript; the figures below are the text version.</p></div></noscript>
 <!-- /pv:static -->
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>Which industry is most concentrated?</p>
     <h1>At least 5.96&times;: paint leads Northeast Ohio&rsquo;s cluster</h1>
-    <p class="stand">In 2025, paint, coating and adhesive makers held at least 5.96 times their national share of jobs in twelve Northeast Ohio counties: a floor, counting 4,257 disclosed jobs. Rubber products reached at least 2.44 times.</p>
+    <p class="stand">In 2025, paint, coating and adhesive makers held at least 5.96 times their national job share. Seven counties reported paint jobs, but all twelve count in the base. Rubber products reached at least 2.44 times.</p>
     <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-12">12 December 2026</time>. <span data-pv-corr-sum>20 corrections since publication. Headline wording last changed 10 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/location-quotient/index.html">repository history</a>). See them in the <a href="../corrections/?page=location-quotient">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-12">12 December 2026</time>. <span data-pv-corr-sum>21 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/location-quotient/index.html">repository history</a>). See them in the <a href="../corrections/?page=location-quotient">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>NAICS 3255 · PIC-12 · 2025 · BLS QCEW</li><li>NAICS 3262 · PIC-12 · 2025 · BLS QCEW</li><li>NAICS 3255 · PIC-12 · 2025 annual avg · BLS QCEW</li><li>NAICS 3252, 3255, 326 · PIC-12 · 2025 annual avg · BLS QCEW</li></ul>
 <p><b>This finding breaks if:</b> Revised county figures put paint below 5.96× its national share.</p>
 <p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Paint leads Northeast Ohio’s polymer cluster</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-12">12 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/location-quotient/">https://polymerindustrycluster.github.io/evidence-room/location-quotient/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
@@ -53,7 +53,7 @@
     <h2>Paint leads the three cluster industries, and has every year since 2015</h2>
     <p class="lede">Paint stayed above 5.4&times; for eleven years, more than double the next line.
       Ohio is concentrated in paint at 3.78&times;.</p>
-    <p class="pickhint" id="pickhint">Choose an industry.</p>
+    <p class="pickhint" id="pickhint" hidden>Choose an industry.</p>
     <div class="picker" id="picker" role="group" aria-labelledby="pickhint" aria-controls="trendsrc"></div>
     <p class="fig-title" id="trendtitle"></p>
     <p class="fig-sub">At 1.0&times;, job shares match. Withheld jobs make the readings floors.</p>
@@ -120,18 +120,17 @@
 
 <section class="beat">
   <div class="wrap">
-    <h2>The highest concentrations sit on the fewest jobs</h2>
+    <h2>Geauga resin has the top ratio; Cuyahoga paint has the jobs</h2>
     <p class="lede" id="scatterlede"></p>
     <p class="fig-title" id="scattertitle"></p>
     <p class="fig-sub">Higher dots mean greater concentration. Twice as far right means four times as many jobs.</p>
     <div class="legend" id="scatterkey"></div>
     <div class="chart"><svg id="scatter" role="img" aria-labelledby="scatter-t">
-      <title id="scatter-t">Concentration against employment for every disclosed county
-        and industry in the latest year. The largest ratios sit on the smallest job
-        counts.</title></svg></div>
+      <title id="scatter-t">Concentration against employment for every disclosed county and industry in the latest year. Geauga resin has the highest ratio, 22.7 times the national share on 491 jobs; Cuyahoga paint reaches 11.2 times on 3,256 jobs.</title></svg></div>
     <div id="scattertable"><!-- pv:static scatter-table -->
-<details class="pv-table" data-pv-for="scatter"><summary>Table view: Concentration against employment, 2025</summary><div class="pv-tablewrap"><table><caption>Concentration against employment, 2025</caption><thead><tr><th scope="col">County</th><th scope="col">Industry</th><th scope="col">× the national share</th><th scope="col">Jobs</th><th scope="col">Separate sites</th></tr></thead><tbody><tr><th scope="row">Geauga</th><td>Resin, synthetic rubber &amp; fibers</td><td>22.7×</td><td>491</td><td>7</td></tr><tr><th scope="row">Portage</th><td>Rubber products</td><td>15.1×</td><td>688</td><td>11</td></tr><tr><th scope="row">Geauga</th><td>Plastics products</td><td>12.1×</td><td>1,636</td><td>21</td></tr><tr><th scope="row">Geauga</th><td>Plastics &amp; rubber products</td><td>11.3×</td><td>1,865</td><td>27</td></tr><tr><th scope="row">Cuyahoga</th><td>Paint, coating &amp; adhesive</td><td>11.2×</td><td>3,256</td><td>39</td></tr><tr><th scope="row">Portage</th><td>Plastics &amp; rubber products</td><td>11.1×</td><td>2,829</td><td>39</td></tr><tr><th scope="row">Ashtabula</th><td>Plastics &amp; rubber products</td><td>10.3×</td><td>1,352</td><td>20</td></tr><tr><th scope="row">Portage</th><td>Plastics products</td><td>10.2×</td><td>2,140</td><td>28</td></tr><tr><th scope="row">Medina</th><td>Rubber products</td><td>9.06×</td><td>461</td><td>9</td></tr><tr><th scope="row">Geauga</th><td>Rubber products</td><td>7.78×</td><td>230</td><td>6</td></tr><tr><th scope="row">Geauga</th><td>Paint, coating &amp; adhesive</td><td>6.48×</td><td>100</td><td>3</td></tr><tr><th scope="row">Summit</th><td>Rubber products</td><td>6.4×</td><td>1,338</td><td>28</td></tr></tbody></table></div></details>
+<details class="pv-table" data-pv-for="scatter"><summary>Table view: Concentration against employment, 2025: the 12 highest of 51 disclosed readings</summary><div class="pv-tablewrap"><table><caption>Concentration against employment, 2025: the 12 highest of 51 disclosed readings</caption><thead><tr><th scope="col">County</th><th scope="col">Industry</th><th scope="col">× the national share</th><th scope="col">Jobs</th><th scope="col">Separate sites</th></tr></thead><tbody><tr><th scope="row">Geauga</th><td>Resin, synthetic rubber &amp; fibers</td><td>22.7×</td><td>491</td><td>7</td></tr><tr><th scope="row">Portage</th><td>Rubber products</td><td>15.1×</td><td>688</td><td>11</td></tr><tr><th scope="row">Geauga</th><td>Plastics products</td><td>12.1×</td><td>1,636</td><td>21</td></tr><tr><th scope="row">Geauga</th><td>Plastics &amp; rubber products</td><td>11.3×</td><td>1,865</td><td>27</td></tr><tr><th scope="row">Cuyahoga</th><td>Paint, coating &amp; adhesive</td><td>11.2×</td><td>3,256</td><td>39</td></tr><tr><th scope="row">Portage</th><td>Plastics &amp; rubber products</td><td>11.1×</td><td>2,829</td><td>39</td></tr><tr><th scope="row">Ashtabula</th><td>Plastics &amp; rubber products</td><td>10.3×</td><td>1,352</td><td>20</td></tr><tr><th scope="row">Portage</th><td>Plastics products</td><td>10.2×</td><td>2,140</td><td>28</td></tr><tr><th scope="row">Medina</th><td>Rubber products</td><td>9.06×</td><td>461</td><td>9</td></tr><tr><th scope="row">Geauga</th><td>Rubber products</td><td>7.78×</td><td>230</td><td>6</td></tr><tr><th scope="row">Geauga</th><td>Paint, coating &amp; adhesive</td><td>6.48×</td><td>100</td><td>3</td></tr><tr><th scope="row">Summit</th><td>Rubber products</td><td>6.4×</td><td>1,338</td><td>28</td></tr></tbody></table></div></details>
 <!-- /pv:static --></div>
+    <p class="src">All 51 disclosed readings are in the county grid&rsquo;s table above and in the page&rsquo;s <a href="data/lq.json">data file</a>.</p>
     <div id="scattersrc"></div>
   </div>
 </section>
@@ -174,9 +173,9 @@
 <!-- pv:static plant -->
 <section class="pv-plant-band"><div class="wrap"><aside class="pv-plant" aria-labelledby="pv-plant-h">
 <h2 id="pv-plant-h">If you run a plant here</h2>
-<ul><li data-claims="lq-paint-latest lq-cuyahoga-paint lq-paint-suppression">Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor that counts only the 7 disclosed counties, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.</li><li data-claims="lq-rubber-latest lq-paint-suppression">Count rubber as a local strength too: rubber products, the industry Akron is named for, runs at least 2.44× the national share of local jobs, a floor because the bureau withholds some counties’ rubber jobs.</li><li data-claims="lq-paint-suppression">Expect gaps if you benchmark paint jobs county by county: paint is withheld in 5 of the 12 counties in the latest year.</li></ul>
+<ul><li data-claims="lq-paint-latest lq-cuyahoga-paint lq-paint-suppression">Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor because seven of the twelve counties report paint jobs while all twelve count in the base, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.</li><li data-claims="lq-rubber-latest lq-paint-suppression">Count rubber as a local strength too: rubber products, the industry Akron is named for, runs at least 2.44× the national share of local jobs, a floor because the bureau withholds some counties’ rubber jobs.</li><li data-claims="lq-paint-suppression">Expect gaps if you benchmark paint jobs county by county: paint is withheld in 5 of the 12 counties in the latest year.</li></ul>
 </aside>
-<noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.96 times the national share of local jobs across the twelve PIC-12 counties, a floor because only the 7 disclosed PIC-12 counties are counted and the bureau withholds paint in the other 5 (BLS QCEW, annual average).</span>”</p></noscript></div></section>
+<noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.96 times the national share of local jobs across the twelve PIC-12 counties, a floor because the bureau withholds paint jobs in 5 of the 12 counties while all twelve counties’ jobs stay in the base (BLS QCEW, annual average).</span>”</p></noscript></div></section>
 <!-- /pv:static -->
 
 </main>

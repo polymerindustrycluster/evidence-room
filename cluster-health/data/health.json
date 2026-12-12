@@ -7,10 +7,10 @@
   "definition": "How far a measure usually moves is worked out the same way for all five. Take the measure’s own published history, compute the change between every consecutive pair of years, hold out the latest one, and compare it against the median and the largest of the earlier changes. A move at or below the median is an ordinary year for that measure, which by construction about half of years are; a move larger than every earlier one has no precedent in the series.",
   "baseline": "Each tile states the baseline it is read against and why that one. PIC has set no target for any of these five measures, so no tile reports distance from a target. What each tile does report instead is where the level sits in the same measure’s own published range, which end of that range is the better one for the region where there is one, and how far this year’s step was by that measure’s own history. The five are never added into a score, because that would need weights nobody has set.",
   "caution": "What is measured here is how far a published series has moved between years. That is not the same as how far a future revision will move the year just published, which this repository has measured for exactly three producer-price indexes (the prices factories charge for their output), on the revisions page, and for none of the employment, degree or spending series here. Federal contracting retains signed obligations, including de-obligations. Calendar-year CPI approximates fiscal-year prices; the 2025 index uses eleven published months because October is unavailable, and FY2026 uses that same index.",
-  "suppression": "A county figure the bureau withholds is never a zero. Three of the five measures are built from one figure per county per industry, and the set the bureau publishes changes year to year, so for those three the movement is judged on the figures present in every year rather than on the raw total.",
+  "suppression": "A county figure the bureau withholds is never a zero. Three of the five measures are built from one figure per county per industry, and the set the bureau publishes changes year to year, so jobs and paint concentration are judged on the counties published in every year, not on the raw total. The wage median uses every pair published in each year, so it can move when coverage changes.",
   "scope": "The three industries counted here are the census codes for resin and synthetic rubber (3252), paint and coatings (3255) and plastics and rubber products (326). The wider chemicals code 325 sweeps in pharmaceuticals, agricultural chemicals and industrial gas, about 60 percent of its own figure, and is context rather than cluster. The contracting series uses the broader NAICS 325 and 326 scope, not the three-industry employment register.",
-  "not": "This page carries no measure of output, productivity, exports, private investment or company formation, because no page in this room ships one yet. Five measures are not the health of an economy.",
-  "geography": "Every employment, wage and contracting figure is on the twelve counties PIC treats as its region. The degree completions are three named universities and the openings estimate beside them is a state projection for an eighteen-county region: they are printed side by side and never divided into one another.",
+  "not": "This page carries no measure of output, productivity, exports, private investment or company formation. Five measures are not the health of an economy.",
+  "geography": "Every employment, wage and contracting figure is on the twelve counties PIC used as its region until 3 November 2026. Polymer degrees come from two universities, Akron and Case Western; Kent State adds materials degrees only. The openings estimate beside the degrees is a state projection for an eighteen-county region: they are printed side by side and never divided into one another.",
   "fetched": "2026-09-11",
   "footprint": {
    "key": "pic12",
@@ -478,9 +478,9 @@
    "direction": {
     "value": -800,
     "pct": -3.3,
-    "words": "down 800 jobs, 3.3 percent, on the county figures published in both years",
+    "words": "down 800 jobs, 3.3 percent, on the county figures published in every year since 2015",
     "short_move": "down 800 jobs",
-    "of": "on the county figures published in both years",
+    "of": "on the county figures published in every year since 2015",
     "raw": -754,
     "streak": 3
    },
@@ -574,7 +574,7 @@
      "note": "a county came back into disclosure, from four counties to five, so this rise is partly the bureau publishing more"
     }
    ],
-   "drivers_note": "Add these three and you get a fall of 754, which is the change across every county published this year. The 800 above is measured on the smaller set published in both years, so the two differ and the three do not sum to it."
+   "drivers_note": "Add these three and you get a fall of 754, which is the change across every county published this year. The 800 above is measured on the smaller set published in every year since 2015, so the two differ and the three do not sum to it."
   },
   {
    "id": "concentration",
@@ -603,7 +603,7 @@
     "note": "Two readings for 2025, on two bases, both correct. 5.96× is every county the bureau published; 7.68× is the five counties it published in every one of the eleven years. The second is higher because it drops counties whose paint and coatings jobs are withheld while their whole workforce still counts. They are readings on different geographies and neither is a correction of the other."
    },
    "reading": "Paint and coatings is the most concentrated of the three: these twelve counties hold about six times the share of it that the country does. Plastics and rubber, the industries the region is known for, run 2.32 times.",
-   "means": "A high share cuts both ways. Six times the country’s concentration is what makes these counties worth a buyer’s flight, and it is what ties local payroll to one industry’s cycle. The published reading fell this year and the fall is the bureau’s rather than the region’s: Lorain (465 jobs at 11.16 times the national share) left the published set and Geauga (100 jobs at 6.48 times) entered it, and a county that goes withheld takes its jobs out of the top of the ratio while its whole workforce stays in the bottom. Both balanced readings rose. On the six counties published in both years the composite went 5.76× to 5.82×, and on the five published in every year it reached 7.68×, the highest of the eleven. Nothing here moved a step toward looking like the country.",
+   "means": "A high share cuts both ways. Six times the country’s concentration is what makes these counties worth a buyer’s flight, and it is what ties local payroll to one industry’s cycle. The published reading fell this year, and changing coverage accounts for most of the fall: Lorain (465 jobs at 11.16 times the national share) left the published set and Geauga (100 jobs at 6.48 times) entered it, and a county that goes withheld takes its jobs out of the top of the ratio while its whole workforce stays in the bottom. Both balanced readings rose. On the six counties published in both years the composite went 5.76× to 5.82×, and on the five published in every year it reached 7.68×, the highest of the eleven. What happened in the withheld counties is unknown.",
    "standing": {
     "value": 7.677381,
     "year": 2025,

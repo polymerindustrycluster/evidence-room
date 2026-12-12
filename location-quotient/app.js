@@ -363,6 +363,7 @@ document.getElementById("regkey").innerHTML =
   `<b>Core</b> counts resin, paint, and plastics and rubber products. <b>Detail</b> splits the last group into plastics and rubber. <b>Context</b> shows chemical manufacturing for comparison.`;
 
 const picker = document.getElementById("picker");
+document.getElementById("pickhint").hidden = false;   // only once the buttons exist (no-script readers get none)
 picker.innerHTML = D.naics.map(n =>
   `<button class="pick reg-${n.register}" type="button" data-n="${n.code}"
      aria-pressed="${n.code === picked}">${n.label}<span class="reg">${n.register}</span></button>`)
@@ -375,7 +376,7 @@ picker.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => 
 }));
 
 /* -------------------------------------------------------------- 1. the trend */
-const SHORT = {"325": "Chemicals", "3252": "Resin", "3255": "Paint", "326": "All plastics",
+const SHORT = {"325": "Chemicals", "3252": "Resin", "3255": "Paint", "326": "Plastics & rubber",
                "3261": "Plastics prod.", "3262": "Rubber prod."};
 const trendGeom = () => {
   const vals = D.composite.filter(c => c.lq).map(c => c.lq);
@@ -509,15 +510,13 @@ function drawTrendMobile() {
   /* The takeaway sits above the plot, in the first paint. */
   txt(svg, `Paint runs above every line here,`, {x: m.l - 2, y: 30, class: "pv-lab"});
   txt(svg, `and has every year since ${FIRST}.`, {x: m.l - 2, y: 50, class: "pv-lab"});
-  txt(svg, `Higher means more concentrated here.`, {x: m.l - 2, y: 70, class: "pv-labq"});
+  txt(svg, `Above 1.0×, more concentrated than the nation.`, {x: m.l - 2, y: 70, class: "pv-labq"});
 
   /* Plated, and labelled by what crossing it means — the phone build printed a bare
      "1.0× national share" straight onto the rule it names, which both blurred the glyphs
      and gave the value without the direction. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.3}, svg);
-  plated(svg, "1.0× · above it, more concentrated", m.l + 3, ys(1) - 6, "pv-labq",
-    "var(--hover)", 7.0);
 
   NAICS.forEach(code => {
     const s = seriesOf(code);
@@ -540,7 +539,9 @@ function drawTrendMobile() {
     const s = seriesOf(code);
     if (!s.length) return;
     const last = s.at(-1);
-    plated(svg, `${fx(last.lq)} ${SHORT[code]}`, m.l + w - 3, ys(last.lq) - 7,
+    /* Below the end when the line came down into it, so the label never sits on the line. */
+    const fell = s.slice(-3).some(c => c.lq > last.lq);
+    plated(svg, `${fx(last.lq)} ${SHORT[code]}`, m.l + w - 3, ys(last.lq) + (fell ? 17 : -7),
       "pv-lab", code === picked ? INK : "var(--pv-muted)", 7.6, "end");
   });
   /* The unnamed series get one range label, parked at the foot of the plot rather than
@@ -713,12 +714,11 @@ function twistCopy() {
      held still are ${alwaysOn.map(a => a.name).join(", ")}, a subset of ${FP.label} chosen
      because the bureau discloses paint there in every year, and not a second footprint.</p>`;
   document.getElementById("fixednote").innerHTML =
-    `<b>Derived from the same county figures as the chart above, not from a second file.</b> The
-     national paint share each year is recovered from any disclosed county
-     (share = jobs ÷ county total ÷ that county&rsquo;s published location quotient), and
-     all disclosed counties agree on it to seven figures, which is the check that this
-     inversion is the bureau&rsquo;s own arithmetic rather than a reconstruction. The
-     fixed-base line is then the summed jobs of the ${word(alwaysOn.length)} always
+    `<b>Derived from the chart’s own county figures, not a second file.</b> The
+     national paint share each year is estimated from the disclosed counties: for each, jobs ÷
+     county total ÷ that county&rsquo;s computed location quotient, averaged across them. The
+     computed quotient is rounded to four decimals, so the county estimates differ slightly.
+     The fixed-base line is then the summed jobs of the ${word(alwaysOn.length)} always
      disclosed counties over their summed county totals, divided by that share.
      ${entrants.length
        ? `${entrants.map(a => a.name).join(" and ")} entered the disclosed set in ${LATEST}
@@ -1052,6 +1052,15 @@ const bigAbove10 = [...pts].filter(p => p.lq >= 10).sort((a, b) => b.emp - a.emp
 const topLQ = [...pts].sort((a, b) => b.lq - a.lq);
 const bigBase = [...pts].sort((a, b) => b.emp - a.emp)[0];
 
+/* A callout in the empty upper right, two lines anchored to the plot's right edge, with a
+   leader straight down to its dot, so the words never sit on other marks (PR #104 review). */
+function callout(svg, p, xs, ys, right, y, cls, fs) {
+  plated(svg, `${p.name} ${WORD[p.naics]},`, right, y, cls, SUBJECT, fs, "end");
+  plated(svg, `${fx(p.lq)} on ${N(p.emp)} jobs`, right, y + 16, cls, SUBJECT, fs, "end");
+  el("line", {x1: xs(p.emp), y1: y + 22, x2: xs(p.emp), y2: ys(p.lq) - 8, stroke: SUBJECT,
+    "stroke-width": 1}, svg);
+}
+
 function drawScatter() { MOBILE.matches ? drawScatterMobile() : drawScatterDesktop(); }
 
 function drawScatterDesktop() {
@@ -1084,15 +1093,20 @@ function drawScatterDesktop() {
      annotation on this chart is now drawn after every mark. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.5}, svg);
-  plated(svg, "1.0× · above it, more concentrated here", m.l + 8, ys(1) - 9, "pv-lab",
-    "var(--hover)", 7.3);
+  /* The parity key sits in the top margin, off the plot: on the rule it covered dots. */
+  /* Right-aligned so it clears the y-axis label at the top left. */
+  const key = txt(svg, "1.0×: the same share as the nation",
+    {x: m.l + w, y: m.t - 13, "text-anchor": "end", class: "pv-lab", fill: "var(--hover)"});
+  const kx = m.l + w - key.getComputedTextLength() - 8;
+  el("line", {x1: kx - 28, y1: m.t - 18, x2: kx, y2: m.t - 18, stroke: "var(--hover)",
+    "stroke-width": 1.5}, svg);
   /* Words, not codes, and only where a point carries the argument. */
   const label = (p, dx, dy, anchor) =>
     plated(svg, wordLabel(p), xs(p.emp) + dx, ys(p.lq) + dy, "pv-lab",
       p.naics === "3255" ? SUBJECT : "var(--pv-ink)", 7.3, anchor);
   label(topLQ[0], 13, 5);
   label(topLQ[1], 13, 5);
-  label(bigAbove10, -13, 5, "end");
+  callout(svg, bigAbove10, xs, ys, m.l + w, ys(maxL * .78), "pv-lab", 7.3);
   /* THE RIGHT-HAND LABEL, MOVED OFF ITS NEIGHBOUR AND STACKED OVER ITS OWN DOT. Set on
      one line 13 units above the point it names, this 39-character string ran left across
      a third of the plot and its plate closed on Summit's plastics and rubber dot at
@@ -1111,7 +1125,7 @@ function drawScatterDesktop() {
 }
 
 function drawScatterMobile() {
-  const W = 375, H = 410, m = {t: 74, r: 12, b: 62, l: 40};
+  const W = 375, H = 410, m = {t: 74, r: 22, b: 62, l: 40};
   const {svg} = PV.chart("scatter", {W, H});
   const w = W - m.l - m.r, h = H - m.t - m.b;
   const {maxE, maxL} = scatGeom();
@@ -1121,9 +1135,10 @@ function drawScatterMobile() {
     xt: [0, 500, 2000].filter(v => v < maxE).concat(maxE),
     yt: ticks(0, maxL, 4), xfmt: N, yfmt: v => v.toFixed(0) + "×",
     xlab: "more jobs →", ylab: ""});
-  txt(svg, "The biggest ratios sit on the", {x: m.l - 2, y: 26, class: "pv-lab"});
-  txt(svg, "smallest job counts.", {x: m.l - 2, y: 46, class: "pv-lab"});
-  txt(svg, "higher: more concentrated here", {x: m.l - 2, y: 64, class: "pv-labq"});
+  txt(svg, `The top ratio sits on ${N(topLQ[0].emp)} jobs;`, {x: m.l - 2, y: 26, class: "pv-lab"});
+  txt(svg, `Cuyahoga paint has ${N(cuyPaint.emp)}.`, {x: m.l - 2, y: 46, class: "pv-lab"});
+  el("line", {x1: m.l, y1: 59, x2: m.l + 22, y2: 59, stroke: "var(--hover)", "stroke-width": 1.3}, svg);
+  txt(svg, "1.0×: same share as the nation", {x: m.l + 28, y: 64, class: "pv-labq", fill: "var(--hover)"});
   pts.forEach(p => hoverable(
     el("circle", {cx: xs(p.emp), cy: ys(p.lq), r: 5,
       fill: p.naics === "3255" ? SUBJECT : CONTEXT,
@@ -1135,15 +1150,10 @@ function drawScatterMobile() {
     xs(topLQ[0].emp) + 10, ys(topLQ[0].lq) + 5, "pv-labq", "var(--pv-ink)", 7.2);
   plated(svg, `on ${N(topLQ[0].emp)} jobs`, xs(topLQ[0].emp) + 10,
     ys(topLQ[0].lq) + 21, "pv-labq", "var(--pv-muted)", 7.2);
-  plated(svg, `${bigAbove10.name} ${SHORT[bigAbove10.naics].toLowerCase()},`,
-    xs(bigAbove10.emp) - 10, ys(bigAbove10.lq) - 4, "pv-labq", SUBJECT, 7.2, "end");
-  plated(svg, `${fx(bigAbove10.lq)} on ${N(bigAbove10.emp)} jobs`, xs(bigAbove10.emp) - 10,
-    ys(bigAbove10.lq) + 12, "pv-labq", SUBJECT, 7.2, "end");
+  callout(svg, bigAbove10, xs, ys, m.l + w, ys(maxL * .78), "pv-labq", 7.2);
   /* Annotation last here too, for the reason given in the desktop variant. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.3}, svg);
-  plated(svg, "1.0× · above it, more concentrated", m.l + 3, ys(1) - 6, "pv-labq",
-    "var(--hover)", 7.2);
 }
 
 function scatterCopy() {
@@ -1176,13 +1186,11 @@ document.getElementById("defnote").innerHTML =
   `<b>Which denominator, and how we know.</b> ${D.meta.definition} The intuitive
    alternative, private employment over private employment, is wrong by 0.16 on average
    across these same ${N(D.meta.verification.cells_checked)} cells, and by as much as 1.44
-   at the worst of them: Geauga County resin in 2025, which the bureau&rsquo;s basis puts at
-   22.70&times; and the intuitive one at 21.27&times;. This check is the tripwire: if BLS changes
-   its method, or ours drifts, the divergence shows up here before it reaches a funder.
-   Team NEO, a regional development organization in Northeast Ohio, published 2.69&times; using Lightcast data. That is one number for one year with no
-   decomposition and no way for anyone outside the licence to check it. The components are
-   free, which is why this page can rank six industries and eleven years against each
-   other and that figure cannot.`;
+   at the worst: Geauga County resin in 2025, which the bureau&rsquo;s basis puts at
+   22.70&times; and the intuitive one at 21.27&times;.
+   Team NEO, a regional development organization in Northeast Ohio, published 2.69&times; using Lightcast data: one number for one year, behind a licence. The free
+   components let this page rank three industries, show two components and one wider
+   comparison across eleven years.`;
 
 
 /* THE DOWNGRADE, RECORDED. An earlier build of this page called Cuyahoga's paint cell the

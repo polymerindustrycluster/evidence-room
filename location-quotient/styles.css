@@ -47,7 +47,7 @@
 .pickhint{margin:18px 0 0;max-width:var(--measure);font-size:var(--fs-4);color:var(--muted)}
 .picker{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0;max-width:var(--figure)}
 .pick{border:1px solid var(--line);color:var(--text);font:inherit;
-  font-size:var(--fs-4);padding:8px 14px;cursor:pointer;transition:all .14s;min-height:38px;
+  font-size:var(--fs-4);padding:8px 14px;cursor:pointer;transition:all .14s;min-height:44px;box-sizing:border-box;
   display:inline-flex;align-items:baseline;gap:9px;}
 .pick[aria-pressed=true]{box-shadow:none}
 .pick:hover{border-color:var(--hover);color:var(--teal)}

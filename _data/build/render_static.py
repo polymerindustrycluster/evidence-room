@@ -162,8 +162,8 @@ def nojs_html(page: str) -> str:
         return ('<noscript><div class="wrap pv-nojs">'
                 "<p>This page\u2019s charts and how-we-checked box need JavaScript; the figures below are the text version, and its partner tables work without it.</p>"
                 f"{status}</div></noscript>")
-    if page in ("value-per-worker", "forty-billion"):
-        charts = "charts" if page == "value-per-worker" else "chart"
+    if page in ("value-per-worker", "forty-billion", "patents", "location-quotient", "cluster-health"):
+        charts = "chart" if page == "forty-billion" else "charts"
         return ('<noscript><div class="wrap pv-nojs">'
                 f"<p>To see this page’s {charts} you need JavaScript; the figures below are the text version.</p>"
                 f"{status}</div></noscript>")
@@ -486,7 +486,7 @@ def forty_billion_regions(data: dict) -> dict[str, str]:
                    for m, y, c, v in rows)
     return {"amounts-table": (
         '<details class="pv-table" data-pv-for="amounts"><summary>Table view: the five figures</summary>'
-        '<div class="pv-tablewrap"><table><caption>Billions of dollars, each in its own year</caption><thead><tr>'
+        '<div class="pv-tablewrap"><table><caption>Billions of dollars</caption><thead><tr>'
         '<th scope="col">Measure</th><th scope="col">Year</th><th scope="col">Covers</th><th scope="col">Billion dollars</th>'
         f'</tr></thead><tbody>{body}</tbody></table></div></details>')}
 
@@ -615,7 +615,7 @@ def location_quotient_regions(data: dict) -> dict[str, str]:
                             [(a["name"], *((f'{c["lq"]:.2f}' if c and c.get("lq") is not None else missing(c))
                                            for c in (cell.get((a["name"], n["code"], latest)) for n in data["naics"])))
                              for a in sorted(cnty, key=heat_key)]),
-        "scatter-table": table("scatter", f"Concentration against employment, {latest}",
+        "scatter-table": table("scatter", f"Concentration against employment, {latest}: the 12 highest of {len(pts)} disclosed readings",
                                ["County", "Industry", "× the national share", "Jobs", "Separate sites"],
                                [(c["name"], c["label"].replace("&", "&amp;"), fx(c["lq"]), num(c["emp"]), num(c["estabs"]))
                                 for c in top]),

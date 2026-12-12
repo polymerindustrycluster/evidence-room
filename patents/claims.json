@@ -46,7 +46,7 @@
       "actual": "[(r['year'], r['ohio']) for r in D['p']['rows'] if r['complete']]",
       "falsified_if": "A refetch moves either endpoint, which late-publishing applications genuinely can do for recent years: the USPTO record itself back-fills. The fetch stamps its read date for exactly this reason.",
       "breaks_if": "Late-published applications raise Ohio’s 2023 count above 342, which the patent office record can do for recent years.",
-      "guards": "Ohio filed 342 polymer patent applications in 2023, the last complete filing year, down a quarter from 455 in 2015.",
+      "guards": "Ohio filed 342 polymer patent applications in 2023, down a quarter from 455 in 2015.",
       "counts": [
         {
           "figure": "filed 342 polymer patent applications",
@@ -58,7 +58,8 @@
             "Ohio polymer patent applications",
             "Ohio’s polymer filings",
             "patent applications",
-            "down a quarter"
+            "down a quarter",
+            "Ohio polymer applications"
           ]
         },
         {
@@ -85,8 +86,8 @@
       "guards": "Ohio’s polymer patent filings fell with the nation’s",
       "counts": [
         {
-          "figure": "fell 22 percent nationwide",
-          "noun": "American inventor"
+          "figure": "polymer fell 22 percent",
+          "noun": "US inventor"
         },
         {
           "figure": "fell 12.5 percent",
@@ -98,29 +99,40 @@
         },
         {
           "figure": "78.2",
-          "noun": "American polymer filings"
+          "noun": [
+            "American polymer filings",
+            "US polymer"
+          ]
         },
         {
           "figure": "98.4",
           "noun": [
             "all technologies",
             "nation’s",
-            "all-technology"
+            "all-technology",
+            "US all classes"
           ]
         },
         {
           "figure": "75.2",
-          "noun": "Ohio’s"
+          "noun": [
+            "Ohio’s",
+            "Ohio polymer"
+          ]
         },
         {
           "figure": "87.5",
-          "noun": "Ohio’s"
+          "noun": [
+            "Ohio’s",
+            "Ohio all classes"
+          ]
         },
         {
           "figure": "fell 22 percent",
           "noun": [
             "American polymer filings",
-            "American inventor"
+            "American inventor",
+            "US inventor"
           ]
         }
       ],
