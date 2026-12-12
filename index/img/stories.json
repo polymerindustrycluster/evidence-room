@@ -144,7 +144,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "04ef773a71fa831ae6cd09c773a93c418c72a5083353c1602e9f5a4c5f8f8220",
+    "inputs": "e11e433ea47703579ebd98218c9ca480225d62e08c984c3181a5e7553f4a47ec",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices climbed to about 40% above their 2019 base and stayed there.",
     "figure": {
       "value": "40%",

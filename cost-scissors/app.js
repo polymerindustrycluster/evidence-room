@@ -565,7 +565,7 @@ function drawLinesMobile() {
   plated(svg, `Aug 2022: gas at ${gp.index.toFixed(0)}`, {x: xs(gp.date) - 7,
     y: ys(gp.index) + 8, "text-anchor": "end", class: "pv-lab",
     fill: STAGE.feedstock.c}, 8);
-  plated(svg, "nearly triple its 2019 price", {x: xs(gp.date) - 7, y: ys(gp.index) + 23,
+  plated(svg, "nearly triple 2019", {x: xs(gp.date) - 7, y: ys(gp.index) + 23,
     "text-anchor": "end", class: "pv-labq"}, 7.4);
   /* The tall magenta stroke at the right edge. Desktop names it; mobile used to drop the
      annotation and leave an unexplained spike as the last thing on the chart, which is
