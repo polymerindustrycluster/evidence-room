@@ -66,7 +66,9 @@ const all = groups.flatMap(([, rows]) => rows);
 const maxV = Math.max(...all.map(r => r.value_millions)), maxW = Math.max(...all.map(r => r.weight_thousand_short_tons));
 sized("partners", (g, w) => {
   /* Wide: the name in its own column. Narrow: the name on its own line above the bars. */
-  const narrow = w < 560, nameW = narrow ? 0 : 200, gap = narrow ? 22 : 12, col = (w - nameW - gap) / 2, numW = 34;
+  /* the name column is as wide as the widest name at this width's type size */
+  const nameMax = Math.max(...all.map(r => { const t = PV.txt(g, short(r), {class: "pv-tick"}), x = t.getBBox().width; t.remove(); return x; }));
+  const narrow = w < 560, nameW = narrow ? 0 : Math.ceil(nameMax) + 14, gap = narrow ? 22 : 12, col = (w - nameW - gap) / 2, numW = 34;
   const rowH = narrow ? 40 : 24, barY = narrow ? 21 : 5, xV = nameW, xW = nameW + col + gap;
   PV.txt(g, "Dollars, $ million", {x: xV, y: 14, class: "pv-tick", fill: GREY});
   PV.txt(g, narrow ? "Weight, thousand" : "Weight, thousand short tons", {x: xW, y: 14, class: "pv-tick", fill: GREY});
