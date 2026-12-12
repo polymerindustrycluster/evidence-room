@@ -189,12 +189,12 @@
     }
   },
   "revisions": {
-    "inputs": "fde290d18ad7b14501279d6771cadd271baf06b5f7db28869478828ec1a50193",
-    "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
+    "inputs": "a831af01530752952c3dda7aeec3b0764b3c78674bfeabd7622402f030a7a4f8",
+    "alt": "Of 259 revised monthly readings, half moved less than 0.15 percent from their first published value, against an ordinary month-to-month price move of 0.34 percent. 137 were revised up and 121 down; the largest total revision was minus 1.41 percent.",
     "figure": {
-      "value": "95%",
-      "label": "were revised",
-      "claim": "rev-share"
+      "value": "259 of 273",
+      "label": "monthly readings revised",
+      "claim": "rev-counts"
     }
   },
   "sources": {

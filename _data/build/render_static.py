@@ -495,6 +495,22 @@ def collaboration_regions(data: dict) -> dict[str, str]:
     }
 
 
+def revisions_regions(data: dict) -> dict[str, str]:
+    """Revisions' table of every revised reading, so the fold under the panels holds its rows without scripting."""
+    short = {"WPU06": "Chemicals and allied products", "WPU072": "Plastic products",
+             "PCU326326": "Plastics and rubber plants"}
+    months = "January February March April May June July August September October November December".split()
+    sign = lambda v: ("+" if v > 0 else "\u2212" if v < 0 else "") + f"{abs(v):.3f}%"
+    rows = sorted(data["periods"], key=lambda r: -abs(r["pct"]))
+    body = "\n".join(f'<tr><th scope="row">{months[int(r["date"][5:7]) - 1]} {r["date"][:4]}</th> <td>{short[r["series"]]}</td> '
+                     f'<td>{r["first"]}</td> <td>{r["latest"]}</td> <td>{sign(r["pct"])}</td> <td>{r["revisions"]}</td></tr>'
+                     for r in rows)
+    cap = "Every revised reading, largest move first"
+    head = "".join(f'<th scope="col">{h}</th>' for h in ["Month", "Series", "First published", "Latest", "Change", "Revisions"])
+    return {"rev-table": f'<noscript><details class="pv-table"><summary>Table view: {cap}</summary><div class="pv-tablewrap"><table>'
+                         f"<caption>{cap}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>"}
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -506,6 +522,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
+    out["revisions"] = revisions_regions(_load("revisions", "data", "revisions.json"))
     out["collaboration"] = collaboration_regions(_load("collaboration", "data", "collaboration.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
