@@ -126,7 +126,7 @@
     }
   },
   "defense-awards": {
-    "inputs": "37fd3cadb0c5c662ba1f0bec95d7df23b16eadf0acc6ff7ca17fd1765be08ca6",
+    "inputs": "fd5ce068f27094d8f215406e11e843fb98960f50432782c62f2fd706716945f7",
     "alt": "Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
@@ -144,7 +144,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "2767621625de636ecf2d53161c637f95d3adb6de9d59ca57a44aff2128b3730f",
+    "inputs": "fa40df1873d26fb2044f84d94c2c1c711721379727d280208bee241734aa3340",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices climbed to about 40% above their 2019 base and stayed there.",
     "figure": {
       "value": "+40%",

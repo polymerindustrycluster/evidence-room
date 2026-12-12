@@ -118,8 +118,8 @@
   },
   "cost-scissors": {
    "screens": 10.2,
-   "words_shown": 1054,
-   "words_total": 3489,
+   "words_shown": 1051,
+   "words_total": 3486,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -276,7 +276,7 @@
    "method_closed": true
   },
   "defense-awards": {
-   "screens": 4.6,
+   "screens": 4.3,
    "words_shown": 441,
    "words_total": 1064,
    "standfirst_words": 47,
@@ -1048,20 +1048,6 @@
    "from": 42,
    "to": 44,
    "decision": "2026-12-09"
-  },
-  {
-   "page": "cost-scissors",
-   "measure": "words_shown",
-   "from": 1051,
-   "to": 1054,
-   "decision": "2026-12-11"
-  },
-  {
-   "page": "defense-awards",
-   "measure": "screens",
-   "from": 4.3,
-   "to": 4.6,
-   "decision": "2026-12-11"
   },
   {
    "page": "freight",
