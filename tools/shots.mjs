@@ -19,6 +19,7 @@ import {fileURLToPath, pathToFileURL} from "url";
 
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
+import {dataKey} from "./_keyfigure.mjs";
 
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SHOTS = resolve(WEB, "shots");
@@ -108,6 +109,10 @@ async function thumbs(names) {
           });
           return {chartIndex, alt, figures};
         });
+        /* a page whose standfirst states its key figure keeps it in claims.json key_figure, not as a tile (tools/_keyfigure.mjs) */
+        const data = dataKey(slug);
+        if (data && figures.length) throw new Error(`claims.json key_figure and ${figures.length} key figure tile(s): keep one`);
+        if (data) figures.push({value: data.value, label: data.label, claim: data.claim});
         if (figures.length !== 1 || !figures[0].value || !figures[0].label)
           throw new Error(`expected one marked key figure with a value and label, found ${figures.length}`);
         if (!alt || chartIndex < 0) throw new Error("first chart needs a description");

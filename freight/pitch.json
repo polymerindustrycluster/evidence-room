@@ -1,6 +1,6 @@
 {
-  "reader": "A county official or development director in Northeast Ohio asking what the region's plastics and rubber industry sends out and takes in.",
-  "stakes": "A county asking whether this industry sends out more than it takes in gets a yes by value: in 2022 about $5.8 billion more plastics and rubber left the Cleveland–Akron–Canton freight zone than arrived.",
+  "reader": "A county official or development director in Northeast Ohio planning freight capacity for plastics and rubber goods moving into and out of the Cleveland–Akron–Canton freight zone.",
+  "stakes": "A planner sizing outbound freight for plastics and rubber goods learns that more dollars leave the zone than arrive but not that more weight does: in 2022 about $5.8 billion more by value left the Cleveland–Akron–Canton freight zone, and the survey could not tell which way more tons moved.",
   "idea": "About the same tonnage of plastics and rubber was shipped from the zone as to it, but shipments from it were worth about $16.4 billion and shipments to it about $10.6 billion, a gap a second count shrinks but keeps.",
   "headline": "Cleveland–Akron–Canton ships out more plastics and rubber dollars"
 }
