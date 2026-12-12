@@ -16,3 +16,5 @@ svg text { fill: var(--text); font: 13px Lato, sans-serif; }
   .chart svg{min-width:0}
   .chart::after{content:none}
 }
+/* phone tap targets for two shared-library controls */
+@media (max-width: 760px) { .pv-credit-when button, .pv-method-note a { display: inline-flex; align-items: center; min-height: 44px; } }

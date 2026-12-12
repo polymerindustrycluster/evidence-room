@@ -1,4 +1,4 @@
-# Lower prices lift Akron’s plastics-and-rubber pay to 8th
+# Lower prices put Akron’s plastics-and-rubber pay 8th
 
 **Does the polymer paycheck buy more in Akron than where the industry's rivals sit?**
 

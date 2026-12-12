@@ -476,8 +476,10 @@ def freight_regions(data: dict) -> dict[str, str]:
 
 def realwage_regions(data: dict) -> dict[str, str]:
     """Realwage's chart tables, so each chart's table opens without scripting."""
+    from decimal import Decimal, ROUND_HALF_UP
     whole = lambda v: f"{math.floor(v + 0.5):,}"
     usd = lambda v: "$" + whole(v)
+    idx = lambda v: str(Decimal(str(v)).quantize(Decimal("0.1"), ROUND_HALF_UP))  # 92.55 prints 92.6, not 92.5
     name = lambda r: r["name"].replace("'", "’").split(" (")[0]
 
     def table(chart, caption, head, rows):
@@ -498,10 +500,10 @@ def realwage_regions(data: dict) -> dict[str, str]:
     return {
         "open-table": table("open", "the 29 metros, ranked by what the wage buys",
             ["Metro", "Average weekly wage", "Price index", "What it buys", "Rank on wage", "Rank on what it buys"],
-            [[name(r), usd(r["nominal"]), f'{r["rpp"]:.1f}', usd(r["real"]), r["big_rank_nominal"], r["big_rank_real"]]
+            [[name(r), usd(r["nominal"]), idx(r["rpp"]), usd(r["real"]), r["big_rank_nominal"], r["big_rank_real"]]
              for r in sorted(big, key=lambda r: r["big_rank_real"])]),
         "prices-table": table("strip", "price index of every matched metro, lowest first",
-            ["Metro", "Price index"], [[name(r), f'{r["rpp"]:.1f}'] for r in sorted(metros, key=lambda r: r["rpp"])]),
+            ["Metro", "Price index"], [[name(r), idx(r["rpp"])] for r in sorted(metros, key=lambda r: r["rpp"])]),
         "flips-table": table("flips", "Akron and the five metros that pay more but buy less",
             ["Metro", "Average weekly wage", "What it buys"],
             [[name(r), usd(r["nominal"]), usd(r["real"])] for r in [ak] + sorted(flips, key=lambda r: -r["real"])]),
