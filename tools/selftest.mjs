@@ -1403,7 +1403,7 @@ const CASES = [
      s => s.replace('<svg id="c2"', '<svg id="c2" style="display:none"')],
     ["onestyle", ["v2-story"], /tiles: div\.figv in the opening/, "a number tile back in the opening",
      s => s.replace('<p class="byline">', '<div class="figv"><div class="n">+40%</div></div><p class="byline">')],
-    ["onestyle", ["v2-story"], /tiles: 2 marked key figures/, "a second key figure",
+    ["onestyle", ["v2-story"], /tiles: 2 key figure tiles \(\.figv\.key\) and no claims\.json key_figure/, "a second key figure",
      s => s.replace("</main>", '<div class="figv key"><div class="n">9</div></div></main>')],
     ["onestyle", ["v2-story"], /dark: svg#c1/, "a section chart on a dark ground",
      s => s.replace("</head>", "<style>#c1{background:#052E36}</style></head>")],
