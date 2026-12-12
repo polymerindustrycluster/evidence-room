@@ -98,7 +98,7 @@ const T = D.totals;
 const pctf = v => (v * 100).toFixed(0) + "%";
 
 PV.figures([
-  ["key", pctf(T.led_share), "contact here", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author name one at either university`, {scope: "rch-region-leads"}]
+  ["key", pctf(T.led_share), "of named contacts local", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author name one at either university`, {scope: "rch-region-leads"}]
 ]);
 
 /* --------------------------------------------------------------------- 1. the map */
@@ -186,7 +186,7 @@ const drawMap = () => {
      contact here <span class="v">${p.l}</span> · contact elsewhere <span class="v">${p.j}</span>`,
     `${p.n}: ${p.t} papers`));
 
-  txt(svg, `${N(D.map.length)} institutions with two or more shared papers`,
+  txt(svg, `${N(D.map.length)} partners with a usable location`,
     {x: m.l, y: m.t + h + 34, class: "pv-axlab"});
 
   /* ALL of them, and the count is computed. This read `D.quarantined[0]` beside the
@@ -199,10 +199,7 @@ const drawMap = () => {
   const qCN = Q.filter(x => x.country === "CN");
   document.getElementById("mapsrc").innerHTML =
     `     <details class="pv-more"><summary>How the partners are bounded</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
-     An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. <b>The map has no benchmark and does not claim the network
-     is unusually large</b>: no comparable region was measured the same way, so read
-     it as a description of where the work goes, not as a ranking.
-     ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} works between them:
+     An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} works between them:
      ${Q.map(x => `${x.name} (${x.country}, ${x.total})`).join("; ")}. Every one is a
      library, an archive or a school credited with CORRESPONDING authorship on polymer
      chemistry, which is the signature of an affiliation parser matching the wrong string

@@ -43,7 +43,10 @@
         },
         {
           "figure": "266",
-          "noun": ["partners", "institutions"]
+          "noun": [
+            "partners",
+            "institutions"
+          ]
         },
         {
           "figure": "50 countries",
@@ -98,11 +101,17 @@
       "counts": [
         {
           "figure": "985 of the 1,222",
-          "noun": ["corresponding author", "papers"]
+          "noun": [
+            "corresponding author",
+            "papers"
+          ]
         },
         {
           "figure": "985 of 1,222 papers",
-          "noun": ["corresponding author", "contact"]
+          "noun": [
+            "corresponding author",
+            "contact"
+          ]
         },
         {
           "figure": "237",
@@ -110,7 +119,34 @@
         },
         {
           "figure": "226",
-          "noun": ["no corresponding author", "name none", "no contact named"]
+          "noun": [
+            "no corresponding author",
+            "name none",
+            "no contact named"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rch-top-partners-contact",
+      "text": "Of the 14 partners with the most shared papers, 11 had more shared papers with the contact at Akron or Case Western than elsewhere; two split evenly and one leaned elsewhere (direction-beat heading).",
+      "source": "reach.json top, the 40 partners with the most shared papers sorted by total; the chart draws the first 14; OpenAlex works 2015–2024 in subfield 2507, Polymers and Plastics",
+      "scope": {
+        "industry": "polymers",
+        "place": "Akron and Case Western",
+        "period": "2015–2024",
+        "source": "OpenAlex"
+      },
+      "assert": "len(D['top']) >= 14 and D['top'] == sorted(D['top'], key=lambda x: -x['total']) and sum(1 for x in D['top'][:14] if x['led'] > x['joined']) == 11",
+      "actual": "[(x['name'], x['led'], x['joined']) for x in D['top'][:14]]",
+      "falsified_if": "A fresh pull changes which partners make the 14 largest, or how many of them have more shared papers with the contact here than elsewhere; the heading is typed, so this assert is its only guard.",
+      "counts": [
+        {
+          "figure": "11 of the 14",
+          "noun": [
+            "largest partners",
+            "partners"
+          ]
         }
       ]
     },
