@@ -90,11 +90,11 @@
     }
   },
   "occupations": {
-    "inputs": "76cba593d075dd80906887c05e4ddc107ff89a51061a4898c91d32eda9d4bc94",
-    "alt": "The fourteen largest occupations in plastics and rubber manufacturing by share of the industry’s national employment. The largest, molding-machine setters, holds more of the industry than every engineer and scientist occupation combined.",
+    "inputs": "7911466c3bddbe645e18622d2cffbd34d6b762a617a1803ea58ca9bed4352bb3",
+    "alt": "A bar puts production occupations at no less than 58.7% of the industry’s national jobs, past the half mark. Below it, the fourteen largest occupations by share of those jobs. The largest, molding and casting workers, holds more of the industry than all engineers, scientists and technicians combined.",
     "figure": {
       "value": "58.7%",
-      "label": "jobs in itemized production occupations",
+      "label": "of all industry jobs: itemized production occupations",
       "claim": "occ-fourteen-share"
     }
   },

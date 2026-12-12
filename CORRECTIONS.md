@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Occupation group, wage ratios and a missing survey error, *occupations*
+
+**Correction, 12 December 2026:** The page called occupation code 51-4072 "molding-machine setters". The code pools molding, coremaking and casting machine setters, operators and tenders in metal and plastic, and every figure the page gives for it, including the 10.9% share, the 51% of the occupation in this industry and the Akron pay medians, belongs to that whole group; the page now calls it "molding and casting workers". The plant box said a plant's setters "are paid close to the national rate"; the metro figures are all-industry survey medians, so the box now offers them as a benchmark. Five metro-to-US wage ratios were rounded twice: Akron maintenance and repair workers read 1.03× and are 1.04×, and Akron cutting and press machine workers read 0.97× and are 0.98×; Canton-Massillon's chemical equipment operators (0.82×, now 0.83×), assemblers and fabricators (1.04×, now 1.05×) and packaging machine operators (0.89×, now 0.88×) now show their dollar medians beside the US figure without a ratio. The wage table showed a 0.0% survey error for tire builders, whose wages no metro publishes; it now says withheld.
+
+Affected pages: *occupations*.
+
 ## 2026-12-12 — Rounding in the turnover tables, *churn*
 
 **Correction, 12 December 2026:** Four entries in the turnover tables were rounded twice, first in the stored rate and then for display. The 2015Q1 rate read 8.6% and is 8.5%; the 2023Q2 rate read 11.7% and is 11.6%; the year to 2025Q2 read 9.6% and is 9.7%; and the 2013Q2 gap between the separation and hire rates read −0.3 points and is −0.2. The page now computes each rate from the hire, separation and job counts and rounds once. The 10.8% average and the 9.6% for the latest four quarters do not change.

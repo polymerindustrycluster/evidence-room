@@ -381,6 +381,13 @@
   ],
   "churn": [
    {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "Rounding in the turnover tables, churn",
+    "first": "Four entries in the turnover tables were rounded twice, first in the stored rate and then for display.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",

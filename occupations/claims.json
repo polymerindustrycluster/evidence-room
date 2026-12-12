@@ -2,7 +2,7 @@
   "hero": "occ-standfirst",
   "data": "viz-data.json",
   "kicker": true,
-  "key_figure": {"value": "58.7%", "label": "jobs in itemized production occupations", "claim": "occ-fourteen-share"},
+  "key_figure": {"value": "58.7%", "label": "of all industry jobs: itemized production occupations", "claim": "occ-fourteen-share"},
   "quote": {
     "text": "In 2024, molding and casting machine setters, operators and tenders held 10.9% of the 725,100 US jobs in plastics and rubber products manufacturing (NAICS 326), about one in nine (BLS National Employment Matrix).",
     "claims": ["occ-hero-figures"]
@@ -15,7 +15,7 @@
     }
   },
   "plant": [
-    {"text": "Your molding-machine setters are paid close to the national rate: the metro Akron median is $41,260, thirty dollars over the national $41,230.", "claims": ["occ-vignette-setter"]},
+    {"text": "As a benchmark for molding and casting workers, metro Akron’s all-industry median is $41,260, thirty dollars over the national $41,230.", "claims": ["occ-vignette-setter"]},
     {"text": "A chemical engineer’s national median pay, $121,860, is about $16,200 a year above metro Akron’s $105,660 before any adjustment for local prices, so expect that gap to come up when you recruit from outside the region.", "claims": ["occ-vignette-engineer"]}
   ],
   "claims": [
@@ -27,9 +27,9 @@
       "actual": "(lambda s: (s['pct_of_industry'], s['pct_of_occupation']))(one(m for m in D['mix'] if m['soc'] == '51-4072'))",
       "falsified_if": "The industry's share of the occupation leaves 47.5-54.9%, at which point 'half' becomes 'about half' or a different fraction; or the setters' share of the industry leaves the 10.4-11.8% band that rounds to one job in nine, which the stat card computes rather than states. Both move with each matrix release.",
       "breaks_if": "A new national staffing release puts the industry’s share of molding-machine setters well away from half.",
-      "guards": "Half the nation’s molding-machine setters work in plastics and rubber manufacturing.",
+      "guards": "Half the nation’s molding and casting workers are employed in plastics and rubber manufacturing.",
       "counts": [
-        {"figure": "Half the nation’s molding-machine setters", "noun": "plastics and rubber manufacturing"}
+        {"figure": "Half the nation’s molding and casting workers", "noun": "plastics and rubber manufacturing"}
       ]
     },
     {
@@ -40,7 +40,7 @@
       "actual": "(D['mix_totals']['production_share_pct'], {a: v['degree_median_ratio'] for a, v in D['pay_totals']['ratio_by_metro'].items()})",
       "falsified_if": "Production occupations fall to half or less of the industry ('runs mostly on floor work' fails), any of the four metros' degree-group median wage ratio reaches 1.0 ('under the national rate' fails), or the wage file stops publishing one of the four metros, at which point 'all four' is a claim about a set the page no longer shows.",
       "breaks_if": "A new national staffing release puts production work at half or less of the industry’s jobs.",
-      "guards": "Production dominates US polymer jobs",
+      "guards": "Production dominates US plastics and rubber manufacturing",
       "counts": null
     },
     {

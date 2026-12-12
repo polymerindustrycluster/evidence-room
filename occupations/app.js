@@ -66,7 +66,7 @@ const short = a => M.metros[a].short;
 
 /* Row labels are presentation, not data: the federal titles run to eleven words. */
 const SHORT = {
-  "51-4072": "Molding machine setters", "51-2090": "Assemblers and fabricators",
+  "51-4072": "Molding and casting workers", "51-2090": "Assemblers and fabricators",
   "51-1011": "Production supervisors", "51-9061": "Inspectors and testers",
   "51-4021": "Extruding machine setters", "53-7062": "Laborers and material movers",
   "51-9041": "Forming and pressing machine setters", "53-7064": "Packers, hand",
@@ -107,6 +107,10 @@ const GROUPS = [
   {key: "hs", label: "High-school jobs", rows: D.pay.filter(r => grp(r.soc) === "hs").sort(byMedian)},
 ];
 const payRows = GROUPS.flatMap(G => G.rows);
+/* Ratios from the dollars, rounded once at display: the stored field is already rounded to thousandths. */
+payRows.forEach(r => Object.values(r.metros).forEach(c => {
+  if (!c.absent && r.national && r.national.median) c.median_vs_us = c.median / r.national.median;
+}));
 const paySoc = Object.fromEntries(payRows.map(r => [r.soc, r]));
 
 /* ---------------------------------------------------- the staffing mix, ordered and summed
@@ -183,27 +187,33 @@ function drawMix() { drawMixMobile(); }
 
 function drawMixMobile() {
   const rows = MIX;
-  const m = {t: 126, r: 12, b: 44, l: 12}, W = colW("mix"), rowH = 42;
+  const m = {t: 200, r: 12, b: 44, l: 12}, W = colW("mix"), rowH = 42;
   const H = m.t + rows.length * rowH + m.b;
   const {svg} = chart("mix", {W, H});
   const w = W - m.l - m.r;
   const maxV = Math.max(...rows.map(r => r.pct_of_industry)) * 1.18;
   const xs = v => m.l + (v / maxV) * w;
-  const ES = D.mix_totals.eng_sci_share_pct;
+  const ES = D.mix_totals.eng_sci_share_pct, PS = D.mix_totals.production_share_pct;
   const past = rows.filter(r => r.pct_of_industry > ES).length;
   /* THE SCOPE LINE COMES FIRST ON THE PHONE, because the phone's first paint of this chart
-     is the reader's first paint of any chart, and the number in the right-hand column is the
-     one the hero already showed them. */
-  txt(svg, "these figures count the whole country",
-    {x: m.l, y: m.t - 100, class: "pv-lab"});
+     is the reader's first paint of any chart. The production floor against half comes next:
+     it is the headline's test, and the fourteen rows below are a different set of jobs. */
+  txt(svg, "these figures count the whole country", {x: m.l, y: 20, class: "pv-lab"});
+  txt(svg, `production work: at least ${pct(PS)} of all jobs`, {x: m.l, y: 44, class: "pv-labq"});
+  const xp = v => m.l + v / 100 * w;
+  el("rect", {x: m.l, y: 52, width: w, height: 12, fill: GRAY, opacity: .35, rx: 3}, svg);
+  el("rect", {x: m.l, y: 52, width: xp(PS) - m.l, height: 12, fill: MUTED, rx: 3}, svg);
+  el("line", {x1: xp(50), y1: 52, x2: xp(50), y2: 64, stroke: "var(--paper)", "stroke-width": 2}, svg);
+  el("line", {x1: xp(50), y1: 64, x2: xp(50), y2: 70, stroke: INK, "stroke-width": 1.5}, svg);
+  txt(svg, "half", {x: xp(50), y: 82, "text-anchor": "middle", class: "pv-labq"});
+  txt(svg, `below: the ${WORDS[rows.length] || rows.length} largest, ${pct(topShare)} of all jobs`,
+    {x: m.l, y: 106, class: "pv-labq"});
   txt(svg, `rule: all engineers, scientists and technicians, ${pct(ES)}`,
-    {x: m.l, y: m.t - 78, class: "pv-labq"});
+    {x: m.l, y: 128, class: "pv-labq"});
   txt(svg, `${WORDS[past] || past} occupations outweigh them on their own`,
-    {x: m.l, y: m.t - 60, class: "pv-labq"});
-  txt(svg, "right of each row: of all US workers", {x: m.l, y: m.t - 32,
-    class: "pv-labq"});
-  txt(svg, "in the job, the share in this industry", {x: m.l, y: m.t - 14,
-    class: "pv-labq"});
+    {x: m.l, y: 146, class: "pv-labq"});
+  txt(svg, "right: of all US workers in the job, the", {x: m.l, y: 168, class: "pv-labq"});
+  txt(svg, "share in this industry; dark bar, two-fifths or more", {x: m.l, y: 186, class: "pv-labq"});
   rows.forEach((r, i) => {
     const g = el("g", dimMix(r.soc) ? {opacity: .18} : {}, svg);
     const y = m.t + i * rowH;
@@ -260,7 +270,7 @@ function drawMixMobile() {
      industry across the country, not inside Ohio.</p></details>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
-    `At national staffing shares, twelve PIC counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding-machine setters and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
+    `At national staffing shares, twelve PIC counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
 }
 
 /* ------------------------------------------------------------ 2. what it pays */
@@ -427,7 +437,7 @@ function drawPayDesktopish(desktop) {
       });
       const cells = AREAS.map(a => {
         const c = r.metros[a];
-        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${x(c.median_vs_us)}, survey error ${c.mean_rse}%)`}`;
+        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${a === "10420" ? x(c.median_vs_us) + ", " : ""}survey error ${c.mean_rse}%)`}`;
       }).join("<br>");
       const p = r.projection;
       hoverable(el("rect", {x: 0, y: desktop ? y - rowH / 2 : y, width: W, height: rowH,
@@ -475,6 +485,7 @@ const LEVEL = AREAS.flatMap(a => levelRows(a).map(r => [a, r]));
    error above 10%" beside a column that shows each occupation's WIDEST metro only, so
    exactly one of the two was visible and a reader checking the sentence could not close it.
    Derived and named here, from the same cells the table prints. */
+const OVERLAP = payRows.filter(r => { const n = AREAS.filter(a => r.metros[a].absent).length; return n > 1 && n < AREAS.length; });
 const HIGH_RSE = AREAS.flatMap(a => payRows
   .filter(r => !r.metros[a].absent && r.metros[a].mean_rse > D.pay_totals.high_rse_threshold_pct)
   .map(r => [a, r]))
@@ -508,34 +519,39 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
        before the methodology box, forty screens down, spelled them out. A column header is
        prose and gets the same first-contact translation as a sentence. */
     ["Occupation", "Schooling band", "United States", ...AREAS.map(a => short(a)),
-     "Widest survey error in any metro", "Projected openings a year, NE Ohio 2022–32"],
+     "Widest survey error on the mean wage, any metro", "Projected openings a year, NE Ohio 2022–32"],
     payRows.map(r => [r.occupation,
       {deg: "Degree", mid: "In between", hs: "High school"}[grp(r.soc)],
       money(r.national && r.national.median),
-      ...AREAS.map(a => r.metros[a].absent ? "withheld" : `${money(r.metros[a].median)} (${x(r.metros[a].median_vs_us)})`),
-      pct(Math.max(...AREAS.filter(a => !r.metros[a].absent).map(a => r.metros[a].mean_rse), 0)),
+      /* Only Akron, the drawn column, carries its ratio; the others sit beside the US dollars. */
+      ...AREAS.map(a => r.metros[a].absent ? "withheld"
+        : a === "10420" ? `${money(r.metros[a].median)} (${x(r.metros[a].median_vs_us)})` : money(r.metros[a].median)),
+      AREAS.every(a => r.metros[a].absent) ? "withheld"
+        : pct(Math.max(...AREAS.filter(a => !r.metros[a].absent).map(a => r.metros[a].mean_rse))),
       r.projection ? N(r.projection.openings_annual) : "—"])),
-    `The metro areas neither sit inside the twelve Polymer Industry Cluster counties nor
-     cover them exactly, so the columns sit side by side and are never summed.
+    `The metro areas do not match the twelve Polymer Industry Cluster counties, so the
+     columns are never summed.
      ${Cap(WORDS[D.pay_totals.absent_everywhere.length] || String(D.pay_totals.absent_everywhere.length))}
      occupation is withheld in all four metros, and the rest of the gap between
-     ${T.occupations} and each metro&rsquo;s published count is withheld in that metro
-     alone: ${AREAS.map(a => `${short(a)} ${T.disclosed[a]}`).join(", ")}.
+     ${T.occupations} and each metro&rsquo;s published count is withheld metro by metro:
+     ${AREAS.map(a => `${short(a)} ${T.disclosed[a]}`).join(", ")}. Some of those gaps
+     overlap: ${Object.entries(Object.groupBy(OVERLAP, r => AREAS.filter(a => r.metros[a].absent).map(short).join(" and ")))
+       .map(([where, rs]) => { const n = rs.map(r => r.occupation.toLowerCase());
+         return `${n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n.at(-1) : n[0]} are withheld in ${where}`; }).join("; ")}.
      ${Cap(WORDS[HIGH_RSE.length] || String(HIGH_RSE.length))} metro figures carry a survey error
      (the relative standard error, the sampling error as a share of the estimate) above
      ${T.high_rse_threshold_pct}% of the average wage, wide enough to move them:
      ${HIGH_RSE.map(([a, r]) => `${name(r)} in ${short(a)} (${pct(r.metros[a].mean_rse)})`).join(" and ")}.
      The column above carries only each occupation&rsquo;s widest metro, so
      ${WORDS[HIGH_RSE.length - HIGH_RSE_SHOWN] || HIGH_RSE.length - HIGH_RSE_SHOWN} of them
-     is not visible there. Being paid above the national median means exactly that, a higher
-     figure in dollars: ${WORDS[narrowLeads.length] || narrowLeads.length} of the metro
-     figures clear their national median by under $100, which on a survey estimate is a tally
-     entry and not a ranking, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
+     is not visible there. ${Cap(WORDS[narrowLeads.length] || String(narrowLeads.length))} of the metro
+     figures clear their national median by under $100, a tally entry on a survey estimate
+     rather than a ranking, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
      the dollar and count as neither
      (${LEVEL.map(([a, r]) => `${name(r)} in ${short(a)}`).join(", ")}). Projected
      openings are Ohio Department of Job and Family Services 2022&ndash;2032 modelled paths
      with no confidence band, for the eighteen-county JobsOhio Northeast region, which
-     contains all twelve counties and more. What a dollar buys in each metro is the
+     contains all twelve counties. What a dollar buys in each metro is the
      <a href="../realwage/">real-wage page</a>&rsquo;s question.`);
   document.getElementById("paysrc").innerHTML =
     `Occupational Employment and Wage Statistics, May 2024.`;
