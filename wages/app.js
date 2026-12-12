@@ -169,7 +169,7 @@ sized("trend", (g, w) => {
     const tip = p.year + " median " + p.med.toFixed(3) + "×, " + p.n + " pairings";
     hoverable(dot, tip, tip);
     if (i === 0 || p === dip || i === pts.length-1) {
-      label(g, times(p.med), x(i), y(p.med) + (p === dip ? 21 : -12), "middle", true);
+      label(g, times(p.med), x(i), y(p.med) + (p === dip ? 21 : -18), "middle", true);
       label(g, p.year, x(i), 221, "middle");
     }
   });

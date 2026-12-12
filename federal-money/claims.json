@@ -18,20 +18,20 @@
   },
   "plant": [
     {
-      "text": "If you sell to federal agencies, check the buying office on past orders. The Department of Defense accounted for 92 cents of every dollar in the whole-contract records.",
+      "text": "Check past buyers before you bid, since the Department of Defense committed 92 cents of every dollar across whole contracts.",
       "claims": [
         "fed-dod-share"
       ]
     },
     {
-      "text": "Before you count on repeat orders, look at the lean year. Annual commitments across these industries fell as low as $20.5M in 2025 dollars.",
+      "text": "Allow for lean years when you plan staffing, as annual commitments in these industries fell as low as $20.5M in 2025 dollars.",
       "claims": [
         "fed-closed-range"
       ]
     }
   ],
   "quote": {
-    "text": "The $51.0M Tech Hub grant as awarded equals about 1.2 years of federal prime contract commitments for chemical, plastics and rubber manufacturing at reported work sites in twelve Northeast Ohio counties. Commitments averaged $41.4M a year in 2025 dollars (NAICS 325 and 326, PIC-12, FY2019–2025, USAspending).",
+    "text": "The $51.0M Tech Hub grant as awarded equals about 1.2 years of federal prime contract commitments for chemical, plastics and rubber manufacturing at reported work sites in twelve Northeast Ohio counties, based on an average of $41.4M a year in 2025 dollars (NAICS 325 and 326, PIC-12, FY2019–2025, USAspending).",
     "claims": [
       "fed-closed-average",
       "fed-award-total"

@@ -22,14 +22,14 @@
   },
   "plant": [
     {
-      "text": "If you recruit from other factories, compare your pay with theirs first. In Stark, both industries beat the county average and still trailed other factories.",
+      "text": "If you hire from other factories, compare your offer with their pay even when you already beat the county average.",
       "claims": [
         "wage-other-factories",
         "wage-premium-count"
       ]
     },
     {
-      "text": "Check the hourly rate and the shift before you use an industry average to set an offer. Weekly pay also reflects hours and the mix of jobs.",
+      "text": "Before matching a weekly average, ask how many hours and which jobs it covers.",
       "claims": [
         "byline-data-vintage"
       ]
@@ -86,7 +86,7 @@
       "actual": "(len([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['vs_local_all']>1]), len([r for r in D['w']['latest_rows'] if r.get('vs_local_all')]))",
       "falsified_if": "A QCEW revision or disclosure change flips any cell across 1.0x or changes the 51-pairing denominator.",
       "breaks_if": "Revised figures leave half or fewer pairings paying above their county’s average job.",
-      "guards": "40 of 51 county and industry pairings beat local pay",
+      "guards": "40 of 51 pairings beat the county average",
       "counts": [
         {
           "figure": "40 of 51",
