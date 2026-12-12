@@ -511,6 +511,45 @@ def realwage_regions(data: dict) -> dict[str, str]:
     }
 
 
+def programs_regions(data: dict) -> dict[str, str]:
+    """Programs' chart tables, so each chart's table opens without scripting."""
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    cap = lambda s: re.sub(r"\bIncorporated\b", "", re.sub(r"\b[a-z]", lambda m: m.group(0).upper(), s.lower())).strip() if s == s.upper() else s
+
+    def table(chart, caption, head, rows):
+        body = "".join("<tr>" + "".join((f'<th scope="row">{html.escape(str(c))}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return ((f'<details class="pv-table" data-pv-for="{chart}">' if chart else '<details class="pv-table">')
+                + f'<summary>Table view: {caption}</summary><div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div></details>")
+
+    L, B = data["layers"], data["base"]
+    years = lambda rows: [[y, whole(v)] for y, v in rows]
+    return {
+        "spine-table": table("spine", "programs past ten lifetime completions that reported one in 2023",
+            ["Group", "Programs", "Reported in 2023", "Share"],
+            [[name, whole(L[k]["ever"]), whole(L[k]["still"]), f'{round(L[k]["survive_pct"])}%'] for name, k in
+             (("Polymer technician programs", "technician"), ("Six peer trades", "control"), ("Polymer degree programs", "degree"))]),
+        "series-table": table("series", "US polymer completions per year, 1991–2023", ["Year", "Completions"],
+            years((r["year"], r["awards"]) for r in data["series"])),
+        "base-table": table("base", f'all {B["ever"]} technician records since 1991, by size and years of filing',
+            ["Measure", "Records", "Share"],
+            [["Ten or fewer lifetime completions", B["le10_awards"], f'{B["le10_awards_pct"]}%'],
+             ["Five years of filing or less", B["le5_years"], f'{B["le5_years_pct"]}%'],
+             ["Both at once", B["both"], f'{B["both_pct"]}%']])
+            + table(None, f'Ohio’s {data["ohio"]["tech_ever"]} technician records, largest first',
+            ["Institution", "Award", "Years filed", "Lifetime completions", "Status in the record"],
+            [[cap(r["institution"]), r["award"], f'{r["first_year"]}–{r["last_year"]}', whole(r["total_awards"]), r["status"]]
+             for r in data["ohio"]["programs"]]),
+        "working-table": table("working", f'all {len(data["top_tech"])} technician programs with 100+ lifetime completions',
+            ["Institution", "State", "Award", "Years filed", "Lifetime completions", "Status in the record"],
+            [[cap(r["institution"]), r["state"], r["award"], f'{r["first_year"]}–{r["last_year"]}', whole(r["total_awards"]), r["status"]]
+             for r in data["top_tech"]]),
+        "ua-table": table("ua", "University of Akron polymer completions per year", ["Year", "Completions"],
+            years((int(y), v) for y, v in data["ua"]["series"].items())),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -523,6 +562,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     out["realwage"] = realwage_regions(_load("realwage", "data", "realwage.json"))
+    out["programs"] = programs_regions(_load("programs", "data", "viz-data.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():

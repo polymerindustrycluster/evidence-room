@@ -197,9 +197,9 @@
    "method_closed": true
   },
   "programs": {
-   "screens": 10.4,
-   "words_shown": 1111,
-   "words_total": 4404,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 3120,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
