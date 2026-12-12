@@ -78,6 +78,7 @@ a{color:var(--teal)}
 @media (min-width:901px) and (max-width:1015px){
   #chain{display:none}
   .chainwrap #chainbars{display:block}
+  .hero .legend .key svg{display:none}
 }
 
 /* Small screens get a stacked bar reading of the same numbers. Scaling the wide
@@ -118,9 +119,10 @@ a{color:var(--teal)}
 .hero .legend,.hero .legend b{color:inherit}
 .hero .legend{padding-bottom:0}
 .legend b{color:var(--text);font-weight:700}
-.hero .key svg{flex:none}
-.key{display:inline-flex;align-items:center;gap:8px}
-.key i{width:26px;height:11px;display:block;border-radius:1px}
+/* Scoped to the legend: a bare .key also matched the key-figure tile (.figv.key). */
+.legend .key{display:block;margin:4px 0}
+.legend .key i,.legend .key svg{display:inline-block;vertical-align:middle;margin-right:8px}
+.legend .key i{width:26px;height:11px;border-radius:1px}
 
 /* ------------------------------------------------------------------- bands */
 .band{padding:64px 0}
@@ -144,8 +146,9 @@ a{color:var(--teal)}
   /* the immediate parent must scroll, or min-width pushes the whole page sideways */
   .mapgrid > div:has(#map){overflow-x:auto;overscroll-behavior-x:contain}
   #map{min-width:660px}
-  /* the role chart draws to its column; the shared 900px minimum would zoom and clip it */
+  /* the role chart draws to its column, so it needs neither the 900px zoom nor the pan hint */
   #roles{min-width:0}
+  .chart:has(> #roles)::after{content:none}
 }
 .county{stroke:#fff;stroke-width:1.2;cursor:pointer;transition:opacity .14s}
 .county:hover{opacity:.78}
@@ -211,6 +214,7 @@ table.cov tbody tr:hover{background:#F0EDE8}
   .band{padding:46px 0}
   #chain{display:none}
   #chainbars{display:block}
+  .hero .legend .key svg{display:none}  /* the bars mark "expected" with a tick, not a dashed line */
   .legend{padding-top:16px}
   .hero .stand{font-size:var(--fs-3)}
   .chips{gap:6px}
