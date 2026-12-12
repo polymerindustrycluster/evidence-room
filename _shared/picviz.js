@@ -413,6 +413,7 @@ const PV = (() => {
     btn.className = "pv-more-rows";
     const set = short => {
       wrap.classList.toggle("pv-short", short);
+      snapTable(wrap);
       btn.textContent = short ? "Show every row" : "Show fewer rows";
       btn.setAttribute("aria-expanded", String(!short));
     };
@@ -425,8 +426,28 @@ const PV = (() => {
     set(true);
     return btn;
   }
+  /* A PAN STOPS ON WHOLE COLUMNS (PR review, 12 December 2026): the pinned label column
+     covered the first digits of whatever column a pan left under it. The wrap snaps each
+     column's start to the label's right edge, and pads its right edge so the last stop is a
+     column start too. Measured again whenever the visible rows or the width change. */
+  function snapTable(wrap) {
+    const t = wrap.querySelector("table"), row = t && [...t.tBodies[0]?.rows || []].find(r => r.getClientRects().length);
+    wrap.style.paddingRight = "";
+    const over = wrap.scrollWidth - wrap.clientWidth;
+    wrap.classList.toggle("pv-snap", !!row && over > 1);
+    if (!row || over <= 1) return;
+    const pin = row.cells[0].offsetWidth;
+    wrap.style.scrollPaddingInlineStart = `${pin}px`;
+    const stop = [...row.cells].slice(1).map(c => c.offsetLeft - pin).find(x => x >= over - 0.5);
+    if (stop !== undefined && stop > over) wrap.style.paddingRight = `${stop - over}px`;
+  }
+  const snapAll = () => document.querySelectorAll(".pv-tablewrap").forEach(w => w.getClientRects().length && snapTable(w));
+  let snapTimer = 0;
+  addEventListener("resize", () => { clearTimeout(snapTimer); snapTimer = setTimeout(snapAll, 150); });
+  addEventListener("load", () => { snapAll(); document.fonts?.ready.then(snapAll); });
   document.addEventListener("toggle", e => {
-    if (e.target.open) e.target.querySelectorAll?.(".pv-tablewrap").forEach(shortTable);
+    if (!e.target.open) return;
+    e.target.querySelectorAll?.(".pv-tablewrap").forEach(w => { shortTable(w); snapTable(w); });
   }, true);
 
   /* ---------------------------------------------------------------- ceremony
@@ -1457,7 +1478,8 @@ const PV = (() => {
         if (hit) shown++;
       });
       count.textContent = q ? `${shown} of ${rows.length} rows` : `${rows.length} rows`;
-      root.querySelector(".pv-tablewrap")?.classList.toggle("pv-filtered", !!q);
+      const w = root.querySelector(".pv-tablewrap");
+      if (w) { w.classList.toggle("pv-filtered", !!q); if (w.getClientRects().length) snapTable(w); }
     };
     input.addEventListener("input", applyFilter);
     applyFilter();
