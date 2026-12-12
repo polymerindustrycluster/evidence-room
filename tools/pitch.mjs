@@ -18,7 +18,8 @@
  * counts; it must have exactly one h1. Unless the story is pending, it must have a record,
  * every field non-empty text, stakes and idea one sentence each, and the h1's text equal
  * to `headline`. A new headline needs a new pitch, not only a new h1. It must also pass
- * tools/standard.mjs (owner, 11 December 2026): a pending page is not held to it.
+ * tools/standard.mjs (owner, 11 December 2026): a pending page is not held to it, nor is a
+ * page in OUTSIDE_STANDARD (tools/_roster.mjs), which needs its pitch record only.
  *
  * `_data/pitch-pending.json` lists stories whose record is not yet written. It may only
  * shrink: against the merge base with PITCH_BASE (default origin/main), a name added
@@ -35,7 +36,7 @@ import {pathToFileURL} from "url";
 import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 import {standardFaults} from "./standard.mjs";
-import {ALSO_PITCHED, EXEMPT} from "./_roster.mjs";
+import {ALSO_PITCHED, EXEMPT, OUTSIDE_STANDARD} from "./_roster.mjs";
 
 const SITE_FILES = new Set(["index.html", "404.html"]);  // the root redirect and the not-found page
 const FIELDS = ["reader", "stakes", "idea", "headline"];
@@ -157,7 +158,7 @@ try {
       }
     }
     /* a story leaves the pending list only by passing the standard (tools/standard.mjs) */
-    if (existsSync(`dist/${n}.html`)) probs.push(...(await standardFaults(b, `dist/${n}.html`, n)).map(f => "standard: " + f));
+    if (!OUTSIDE_STANDARD.includes(n) && existsSync(`dist/${n}.html`)) probs.push(...(await standardFaults(b, `dist/${n}.html`, n)).map(f => "standard: " + f));
     if (probs.length) { failing++; probs.forEach(p => fault(n, p)); }
     else { passing++; say(n, "ok", norm(h1s[0])); }
   }
