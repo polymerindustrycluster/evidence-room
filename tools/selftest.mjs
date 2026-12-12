@@ -669,9 +669,10 @@ const CASES = [
      serialises one differently would refuse every note on the site; this fails first, and
      names the cause, instead of five live exemptions flipping at once. */
   {gate: "style", page: "collaboration", args: ["collaboration"], exempt: true,
-   expect: /passed as a dated correction note[\s\S]*collaboration: withdrawn:joint work: \S*rrection, 28 September 2026: Joint work rose/,
+   expect: /passed as a dated correction note[\s\S]*collaboration: withdrawn:joint work: \S*rrection, 10 December 2026: Joint work rose/,
    defect: "a bare dated correction note, which must exempt the phrase it corrects",
-   inject: s => s.replace("<h2>Corrections</h2>", '<h2>Corrections</h2><p>Correction, 28 September 2026: Joint work rose.</p>')},
+   /* dated after the page's newest note, so the footer stays newest first */
+   inject: s => s.replace("<h2>Corrections</h2>", '<h2>Corrections</h2><p>Correction, 10 December 2026: Joint work rose.</p>')},
 
   {gate: "style", page: "reach", args: ["reach"], expect: /correction-outside-footer/,
    defect: "a correction left under a story heading",
