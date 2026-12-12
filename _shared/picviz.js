@@ -800,7 +800,7 @@ const PV = (() => {
        never strands the control after a dot (UI review, 11 December 2026). */
     by.insertAdjacentHTML("beforeend", ` <span class="pv-credit-when"><span class="pv-revised">Revised
       <time datetime="${rec.revised}">${shortDate(rec.revised)}</time></span> &middot; <button type="button"
-      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">How we checked and how to cite</button></span>`);
+      class="pv-made-toggle" aria-expanded="false" aria-controls="${id}">Checks and citation</button></span>`);
     const box = document.createElement("div");
     box.className = "pv-made";
     box.id = id;
@@ -1200,10 +1200,48 @@ const PV = (() => {
       <details class="pv-method-fold">
       <summary><h2>Methodology, limits, and who to argue with</h2></summary>
       <div class="pv-method-grid">
+        <div>
+          <h3>Data sources</h3>
+          ${footprintPending(m.footprint, o.page)}
+          ${sources.length ? `<ul>${li(sources)}</ul>`
+            : `<p>${o.sourcesNote || "Named on each page this one links to."}</p>`}
+          ${m.fetched ? `<p class="pv-method-note">Retrieved ${m.fetched}.</p>` : ""}
+        </div>
+        ${m.row || o.definitions || method.length ? `<div>
+          <h3>What one row is, and how it was computed</h3>
+          ${m.row ? `<p>${m.row}</p>` : ""}
+          ${o.definitions ? `<p>${o.definitions}</p>` : ""}
+          ${method.length ? `<ul>${li(method)}</ul>` : ""}
+        </div>` : ""}
         ${limits.length ? `<div>
           <h3>Limitations</h3>
           <ul>${li(limits)}</ul>
         </div>` : ""}
+        <div>
+          <h3>How we checked it</h3>
+          <p>${list.length
+            ? `<b>${list.length}</b> sentences on this page carry a written condition tying
+               each one to its data. The checks run ${auto.length} registered assertions against
+               the shipped files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
+            : (o.noClaimsNote || "This page makes no numeric claim of its own: every " +
+               "figure on it is carried by the page it links to, and is checked there.")}
+            What the checks have missed is dated in <a href="../corrections/">the
+            corrections log</a>.</p>
+          <p>Analysis and graphics by <b>Claude (Anthropic)</b>; <b>John Swanson</b> is
+            responsible for what this page says. The method page sets out
+            <a href="${o.page === "sources" ? "#sec-checks" : "../sources/#sec-checks"}">what
+            these checks catch and what they miss</a>.</p>
+        </div>
+        <div>
+          <h3>Corrections</h3>
+          <p>The most useful error report names the sentence and what you think it fails
+            against.</p>
+          <p><b>Nobody named on this site was contacted before it was published.</b>
+            Organisations and the people named here are described from public records and from records the cluster holds. Each page’s source list says which. None has been offered a right of reply. That is a real
+            limitation of this work rather than an oversight of wording: a filing describes
+            what an organisation reported, never what it knows about itself. If a page names
+            yours and has it wrong, use either link below to reach the desk. We date and publish corrections.</p>
+        </div>
         ${(() => {
           /* REPRODUCE THIS. An audit on 2026-08-17 found only three of twenty datasets
              published a source URL and none published its industry or programme codes — so
@@ -1233,44 +1271,6 @@ const PV = (() => {
             }).join("")}
           </details>`;
         })()}
-        <div>
-          <h3>Data sources</h3>
-          ${footprintPending(m.footprint, o.page)}
-          ${sources.length ? `<ul>${li(sources)}</ul>`
-            : `<p>${o.sourcesNote || "Named on each page this one links to."}</p>`}
-          ${m.fetched ? `<p class="pv-method-note">Retrieved ${m.fetched}.</p>` : ""}
-        </div>
-        ${m.row || o.definitions || method.length ? `<div>
-          <h3>What one row is, and how it was computed</h3>
-          ${m.row ? `<p>${m.row}</p>` : ""}
-          ${o.definitions ? `<p>${o.definitions}</p>` : ""}
-          ${method.length ? `<ul>${li(method)}</ul>` : ""}
-        </div>` : ""}
-        <div>
-          <h3>How we checked it</h3>
-          <p>${list.length
-            ? `<b>${list.length}</b> sentences on this page carry a written condition tying
-               each one to its data. The checks run ${auto.length} registered assertions against
-               the shipped files. This is a consistency check, not a check against the world.${manualReviewNote(manual.length)}`
-            : (o.noClaimsNote || "This page makes no numeric claim of its own: every " +
-               "figure on it is carried by the page it links to, and is checked there.")}
-            What the checks have missed is dated in <a href="../corrections/">the
-            corrections log</a>.</p>
-          <p>Analysis and graphics by <b>Claude (Anthropic)</b>; <b>John Swanson</b> is
-            responsible for what this page says. The method page sets out
-            <a href="${o.page === "sources" ? "#sec-checks" : "../sources/#sec-checks"}">what
-            these checks catch and what they miss</a>.</p>
-        </div>
-        <div>
-          <h3>Corrections</h3>
-          <p>The most useful error report names the sentence and what you think it fails
-            against.</p>
-          <p><b>Nobody named on this site was contacted before it was published.</b>
-            Organisations and the people named here are described from public records and from records the cluster holds. Each page’s source list says which. None has been offered a right of reply. That is a real
-            limitation of this work rather than an oversight of wording: a filing describes
-            what an organisation reported, never what it knows about itself. If a page names
-            yours and has it wrong, use either link below to reach the desk. We date and publish corrections.</p>
-        </div>
       </div>
       </details>
       <p class="pv-method-line">To report an error, write to <a href="mailto:${contact}"><b>${contact}</b></a> or <a

@@ -85,7 +85,7 @@ second comparison goes after the chart. A reader who starts at a section heading
 the marks its lede describes without scrolling past more than the heading, lede and title.
 
 **The credit** is one line where it fits: byline, AI credit, "Revised <date>", and one control,
-"How we checked and how to cite", that holds the checks, the corrections count and "Cite as".
+"Checks and citation", that holds the checks, the corrections count and "Cite as".
 Each role wraps as a unit and the date never breaks. On a narrow screen the date and the control
 start their own line.
 
@@ -121,7 +121,7 @@ the text sits on the left. The masthead centres on the same line as the story.
 **Folded, closed until the reader opens it**
 
 - At most five story folds, each named for what it opens. No fold called "More". The method
-  box, "What would prove this page wrong", "Words on this page", "How we checked", a chart's
+  box, "What would prove this page wrong", "Words on this page", "Checks and citation", a chart's
   table and a fold inside a fold do not count.
 - Methodology, sources, limits and "Reproduce this". One line stays shown saying what is
   inside and how to report an error, with any attribution a data licence requires. Inside, the
