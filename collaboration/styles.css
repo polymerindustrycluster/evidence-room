@@ -1,3 +1,12 @@
+.chart svg { display: block; width: 100%; }
+svg text { fill: var(--text); font: 13px Lato, sans-serif; }
+.hero .wrap > p, .band .wrap > p { max-width: var(--measure); margin-inline: auto; }
+.hero .wrap > p:not(.stand, .eyebrow, .byline), .band .wrap > p { margin-block: 12px; }
+@media (max-width:760px){
+  .chart{overflow-x:visible;padding-bottom:0}
+  .chart svg{min-width:0}
+  .chart::after{content:none}
+}
 /* Footer: .foot-id/.foot-links are promoted (_shared/pic-viz.css) and already fit the
    dark ground; .foot itself, .foot-k, and the reason text under each link were never
    promoted, so they stay local here. */
@@ -8,10 +17,4 @@
 .foot-links span{display:block;margin-top:4px;color:var(--muted);font-size:var(--fs-4)}
 @media (max-width: 760px){
   .foot-links{grid-template-columns:1fr}
-}
-
-@media (max-width:760px){
-  .chart{overflow-x:visible;padding-bottom:0}
-  .chart svg{min-width:0}
-  .chart::after{content:none}
 }

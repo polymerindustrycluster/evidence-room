@@ -180,12 +180,12 @@
     }
   },
   "collaboration": {
-    "inputs": "a249c94e1ca4c79ade1803f05eb1afe0afd8aa1f58821f103ef46fe07e9e6393",
-    "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
+    "inputs": "d0fbb3eb043f4b21a2f5ba49b152f65d17079af14c1f77e4baffd8d468a49d92",
+    "alt": "Each year from 2012 to 2025, papers naming both the University of Akron and Case Western Reserve. Papers naming both peaked at 29 in 2018, came back to 22 in 2020, fell four years running to two papers in 2024 and rose to six papers in 2025.",
     "figure": {
-      "value": "8 of 208",
-      "label": "papers naming both classified in polymers",
-      "claim": "col-rarely-about-polymers"
+      "value": "six",
+      "label": "papers naming both in 2025, down from 29 in 2018",
+      "claim": "col-thinning-is-real"
     }
   },
   "revisions": {

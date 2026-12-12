@@ -474,6 +474,27 @@ def freight_regions(data: dict) -> dict[str, str]:
     return {"partner-tables": "\n".join(tables)}
 
 
+def collaboration_regions(data: dict) -> dict[str, str]:
+    """Collaboration's three chart tables, so each fold holds its rows without scripting."""
+    def table(caption, head, rows):
+        body = "\n".join("<tr>" + " ".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                          for i, c in enumerate(r)) + "</tr>" for r in rows)
+        cols = "".join(f'<th scope="col">{h}</th>' for h in head)
+        return (f'<noscript><details class="pv-table"><summary>Table view: {caption}</summary><div class="pv-tablewrap"><table>'
+                f"<caption>{caption}</caption><thead><tr>{cols}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>")
+    s, a = data["series"], data["joint_awards"]
+    return {
+        "joint-table": table("Papers naming both universities, per year, 2012–2025",
+                             ["Year", "Naming both", "Polymers and plastics", "Biomaterials"],
+                             [[r["year"], r["joint"], r["polymer"], r["bio"]] for r in s]),
+        "control-table": table("Each university’s own papers and papers naming both, 2012–2025",
+                               ["Year", "Akron papers", "Case Western papers", "Naming both", "Per 1,000 of Akron’s"],
+                               [[r["year"], f'{r["akron"]:,}', f'{r["cwru"]:,}', r["joint"], r["per_1k_akron"]] for r in s]),
+        "awards-table": table("Joint NSF projects, 2012–2025", ["Start", "Award IDs", "Title", "Amount"],
+                              [[r["start"], r["id"], html.escape(" ".join(r["title"].split())), f'${r["amount"]:,}'] for r in a]),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -485,6 +506,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
+    out["collaboration"] = collaboration_regions(_load("collaboration", "data", "collaboration.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():
