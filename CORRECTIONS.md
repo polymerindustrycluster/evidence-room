@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Two price indexes in the metro picker, *realwage*
+
+**Correction, 12 December 2026:** The metro picker showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.
+
+Affected pages: *realwage*.
+
 ## 2026-12-12 — Comparing contracts and Tech Hub grants at the same prices, *federal-money*
 
 **Correction, 12 December 2026:** We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value. We now use 2025 dollars for both. The [calculation](federal-money/README.md#correction-12-december-2026) shows how the adjustment changes the gap.

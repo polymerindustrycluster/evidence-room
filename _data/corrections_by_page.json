@@ -2288,6 +2288,13 @@
   ],
   "realwage": [
    {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "Two price indexes in the metro picker, realwage",
+    "first": "The metro picker showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",

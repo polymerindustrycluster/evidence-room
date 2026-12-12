@@ -4,7 +4,7 @@
   "text": "Among US polymer technician programs (polymer CIP codes) with more than ten lifetime completions, 20 of 73 reported a completion in 2023, or 27%, against 48% for polymer degrees and for six peer trades (IPEDS).",
   "claims": ["prog-spine-hollowing"]
  },
- "key_figure": {"value": "27%", "label": "of US polymer technician programs past ten completions reported one in 2023", "claim": "prog-spine-hollowing"},
+ "key_figure": {"value": "27%", "label": "of US polymer technician programs past ten lifetime completions reported one in 2023", "claim": "prog-spine-hollowing"},
  "glossary": {
   "terms": ["IPEDS", "CIP", "completion"],
   "notes": {
