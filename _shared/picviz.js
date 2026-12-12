@@ -819,8 +819,8 @@ const PV = (() => {
     const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
     if (!sec.querySelector("h2")) sec.insertAdjacentHTML("beforeend", "<h2>Corrections</h2>");
     for (const e of list) {
-      const shared = e.pages > 1 ? ` This note is shared with ${e.pages - 1} other page${e.pages === 2 ? "" : "s"}.` : "";
-      sec.insertAdjacentHTML("beforeend", `<p><b>Correction, ${longDate(e.date)}:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
+      const shared = e.pages > 1 ? " This note is shared with other pages." : "";
+      sec.insertAdjacentHTML("beforeend", `<p><b>Correction, <time datetime="${e.date}">${longDate(e.date)}</time>:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
         `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`);
     }
     foldEarlierCorrections();
