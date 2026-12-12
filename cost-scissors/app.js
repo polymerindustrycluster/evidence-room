@@ -156,18 +156,8 @@ const INFL = (CPI[CPIL] / CPIB - 1) * 100;
     `Every price above is in cash. Consumer prices rose ${INFL.toFixed(1)}% from the ${D.deflator.base_year} annual average to the ${CPIL} mean of eleven published months (October unavailable). Carrying that factor into 2026 is an approximation, with no known error direction. Under it, resin is roughly back to 100 (${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash), and the gap between products and resin scales from ${sp(last.v)} to ${sp(last.v / defl(last.date))} points, changing neither its sign nor its shape.`;
 }
 
-/* ------------------------------------------------------------------- hero stats
-   Plain reading leads; the technical figure is the sub-line. Each card also says which
-   way is GOOD, which is a separate obligation from which way is up: a naive reader can
-   read "+40%" perfectly and still not know whether it is the page's good news or its
-   bad news, and on this page the honest answer is that it depends on the seat. The
-   fourth card is the page's hardest number and gets the whole sub-line for its plain
-   reading, because this is where a reader meets it first — five screens before the
-   section that explains it. */
-PV.figures([
-  ["key", vsB(prodMfg.now.index), "finished polymer products",
-   `against January 2019, a cash record in ${monF(prodMfg.now.date)}`, {scope: "cs-product-forty"}]
-]);
+/* The page's key figure, products about 40% above January 2019, is stated in the standfirst
+   and recorded as claims.json key_figure, so no tile repeats it here (DESIGN.md item 4). */
 
 /* ------------------------------------------------------------- the reconciliation
    The page's second-most-prominent number could not be reproduced from any pair of
@@ -444,6 +434,9 @@ function drawLinesDesktop() {
     /* A rule at the series' own stroke weight AND its own dash, in front of its end
        label: the label is then bound to its line by thickness and pattern as well as by
        hue, which is the binding that survives grayscale. */
+    const y0 = ys(s.points.at(-1).index);
+    if (Math.abs(e.y - y0) > 1) el("line", {x1: m.l + w + 1, y1: y0, x2: m.l + w + 4, y2: e.y,
+      stroke: st.stroke, "stroke-width": 1, opacity: st.op}, svg);
     el("line", dashed({x1: m.l + w + 4, y1: e.y, x2: m.l + w + 18, y2: e.y,
       stroke: st.stroke, "stroke-width": st.wd, opacity: st.op}, st), svg);
     txt(svg, `${s.points.at(-1).index.toFixed(0)} ${SHORT[s.label]}`,
@@ -498,9 +491,21 @@ function drawLinesDesktop() {
     }).filter(Boolean).join("<br>"), mon(d)));
 }
 
+/* The four named phone lines: products, resin, gas and crude, each labelled in a column
+   right of the plot so no label covers a line's end (Astra UI/UX review #8, 11 December
+   2026). The column is as wide as its widest measured label. */
+const NAME = {[gas.label]: "gas", [resinMfg.label]: "resin",
+              [prodMfg.label]: "products", [crude.label]: "crude"};
 function drawLinesMobile() {
-  const W = 375, H = 310, m = {t: 42, r: 16, b: 42, l: 30};
+  const W = 375, H = 310;
   const {svg} = PV.chart("lines", {W, H});
+  const named = [prodMfg, resinMfg, gas, crude];
+  const endText = s => `${s.points.at(-1).index.toFixed(0)} ${NAME[s.label]}`;
+  const labW = Math.max(...named.map(s => {
+    const n = txt(svg, endText(s), {x: 0, y: -50, class: "pv-lab"});
+    const wd = n.getComputedTextLength ? n.getComputedTextLength() : 8 * endText(s).length;
+    n.remove(); return wd; }));
+  const SAMPLE = 12, m = {t: 42, r: 6 + SAMPLE + 4 + Math.ceil(labW) + 2, b: 42, l: 30};
   const w = W - m.l - m.r, h = H - m.t - m.b;
   const all = lineSeries.flatMap(s => s.points);
   const dates = [...new Set(all.map(p => p.date))].sort();
@@ -541,21 +546,19 @@ function drawLinesMobile() {
   });
   plated(svg, "100 = the Jan 2019 price", {x: m.l + 4, y: ys(100) + 14,
     class: "pv-labq"}, 7.6);
-  /* End labels for the three chain links, plus crude. Crude is one of the four named
-     characters in the opening paragraph and in the ladder lede, and the re-layout used
-     to drop it into an anonymous gray squiggle among four others — a series the prose
-     leads with may not be untraceable on the width most readers use. The remaining gray
-     lines are named, with the value each ends at, in the key below the chart. */
-  const marked = [prodMfg, resinMfg, gas, crude].map(s => ({s,
-    y: ys(s.points.at(-1).index)})).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < marked.length; i++)
-    if (marked[i].y - marked[i - 1].y < 15) marked[i].y = marked[i - 1].y + 15;
-  const NAME = {[gas.label]: "gas", [resinMfg.label]: "resin",
-                [prodMfg.label]: "products", [crude.label]: "crude oil"};
-  marked.forEach(({s, y}) => plated(svg,
-    `${s.points.at(-1).index.toFixed(0)} ${NAME[s.label]}`,
-    {x: m.l + w - 2, y: y + 4, "text-anchor": "end", class: "pv-lab",
-     fill: s === crude ? "var(--pv-muted)" : STAGE[s.stage].c}, 8));
+  /* End labels in the column right of the plot: a short leader from the line's last point
+     to its label row, a stroke sample at the series' own weight and dash, then the label. */
+  const LAB = face(svg, "pv-lab"), step = LAB.up + LAB.down + 1;
+  const marked = named.map(s => ({s, y0: ys(s.points.at(-1).index)})).sort((a, b) => a.y0 - b.y0);
+  marked.forEach((e, i) => { e.y = i && e.y0 - marked[i - 1].y < step ? marked[i - 1].y + step : e.y0; });
+  const cx = m.l + w + 6;
+  marked.forEach(({s, y0, y}) => {
+    const st = lineStyle(s), sw = Math.max(.9, st.wd * .78);
+    el("line", {x1: m.l + w, y1: y0, x2: cx, y2: y, stroke: st.stroke, "stroke-width": 1, opacity: st.op}, svg);
+    el("line", dashed({x1: cx, y1: y, x2: cx + SAMPLE, y2: y, stroke: st.stroke, "stroke-width": sw, opacity: st.op}, st), svg);
+    txt(svg, endText(s), {x: cx + SAMPLE + 4, y: y + (LAB.up - LAB.down) / 2, class: "pv-lab",
+      fill: s === crude ? "var(--pv-muted)" : STAGE[s.stage].c});
+  });
   const gp = gas.peak;
   el("circle", {cx: xs(gp.date), cy: ys(gp.index), r: 3.5, fill: STAGE.feedstock.c,
     stroke: "var(--paper)", "stroke-width": 1.2}, svg);
@@ -781,8 +784,8 @@ function drawReal() {
   svg.setAttribute("viewBox", `0 0 ${W} ${Math.ceil(REAL.length * groupH - 18)}`);
 }
 document.getElementById("realsrc").innerHTML =
-  `<p class="src">FRED (BLS producer price indexes), July 2026 against January 2019; inflation from the BLS consumer price index (${D.deflator.index}).</p>` +
-  tableView("rl", "Index level in July 2026, in cash and after inflation (January 2019 = 100)",
+  `<p class="src">FRED (BLS producer price indexes), July 2026 against January 2019; inflation from the BLS consumer price index (${D.deflator.index}).</p>`;
+document.getElementById("realtable").innerHTML = tableView("rl", "Index level in July 2026, in cash and after inflation (January 2019 = 100)",
     ["Series", "In cash", "After inflation"],
     REAL.map(([s, name]) => [name, s.now.index.toFixed(0), realNow(s).toFixed(0)]));
 
@@ -794,23 +797,12 @@ document.getElementById("realsrc").innerHTML =
    a name at either width without hovering. Swatch heights carry the chart's weight
    ladder, so the key decodes the same way the plot does when hue is unavailable. */
 {
-  /* a series that stops before the others names its own last month (Ohio power ends in May) */
-  const latest = lineSeries.map(s => s.points.at(-1).date).sort().at(-1);
-  const endOf = ({points}) => { const p = points.at(-1);   // the year only when it is not the latest month's
-    return p.index.toFixed(0) + (p.date >= latest ? "" : ` in ${p.date.slice(0, 4) === latest.slice(0, 4) ? M3[+p.date.slice(5, 7) - 1] : mon3(p.date)}`); };
-  const ctx = lineSeries.filter(s => !STORY.has(s.label))
-    .sort((a, b) => b.points.at(-1).index - a.points.at(-1).index);
-  document.getElementById("lineskey").innerHTML = [
-    [STAGE.feedstock.c, 2, `Feedstock &middot; Henry Hub gas, ending at ${endOf(gas)}`],
-    [STAGE.resin.c, 3,
-     `Resin &middot; what parts makers buy, ending at ${endOf(resinMfg)}`],
-    [STAGE.product.c, 4,
-     `Products &middot; what they sell, ending at ${endOf(prodMfg)}`],
-    [GRAY, 1, "In gray: " +
-      ctx.map(s => `${SHORT[s.label]} ${endOf(s)}`).join(" &middot; ")]
-  ].map(([c, hgt, s]) =>
-    `<span><i class="ln" style="background:${c};height:${hgt}px"></i> ${s}</span>`)
-   .join("");
+  const sample = s => { const st = lineStyle(s);
+    return `<svg class="ln-s" width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="${st.stroke}" stroke-width="${st.wd}"${st.dash ? ` stroke-dasharray="${st.dash}"` : ""}/></svg>`; };
+  /* Products, resin, gas and crude are named at their line ends at both widths; the key
+     names the three grey dashed lines the phone leaves unlabelled. */
+  document.getElementById("lineskey").innerHTML = lineSeries.filter(s => !STORY.has(s.label) && s !== crude)
+    .map(s => `<span>${sample(s)} ${SHORT[s.label]}</span>`).join("");
 }
 
 /* -------------------------------------------------------- tables + source lines */
@@ -827,9 +819,9 @@ document.getElementById("realsrc").innerHTML =
 const both = s => `${SHORT[s.label]} (${s.label})`;
 document.getElementById("laddertable").innerHTML = tableView("ld",
   "Peak, current level and share of the rise given back, by stage (January 2019 = 100)",
-  ["Series", "Stage", "Peak", "Peak month", "Latest", "Latest month", "Rise given back"],
+  ["Series", "Stage", "Peak", "Peak month", "Latest", "Latest month", "Share of the rise"],
   rows.map(s => [both(s), STAGE[s.stage].n, s.peak.index.toFixed(1), mon(s.peak.date),
-    s.now.index.toFixed(1), mon(s.now.date), pct(s.retraced)]));
+    s.now.index.toFixed(1), mon(s.now.date), pct(s.retraced) + " given back"]));
 /* The formula comes back to the figure it governs. It was moved to the methodology box
    to stop the source line saying things the caption already said, but the caption states
    the READING and never the rule, and the rule then sat five screens below the chart it

@@ -144,11 +144,11 @@
     }
   },
   "cost-scissors": {
-    "inputs": "8ee8ac08036aa46e69c9a44730646ab8800c83066559e0bca7835930c783506d",
+    "inputs": "04ef773a71fa831ae6cd09c773a93c418c72a5083353c1602e9f5a4c5f8f8220",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices climbed to about 40% above their 2019 base and stayed there.",
     "figure": {
-      "value": "+40%",
-      "label": "finished polymer products",
+      "value": "40%",
+      "label": "products above January 2019, July 2026",
       "claim": "cs-product-forty"
     }
   },
