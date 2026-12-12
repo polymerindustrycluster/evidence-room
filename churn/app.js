@@ -49,8 +49,9 @@ const pcT = v => { const p = v * 100;
 /* Signed points: + for gains, TRUE MINUS for losses. JS stringifies negatives with an
    ASCII hyphen a third the width of the digits; every other negative on this page
    already used \u2212 and these two ticks were the leak (found 2026-08-31). */
-const ptsT = v => (v > 0 ? "+" : "") + (Number.isInteger(v) ? v : v.toFixed(1))
-  .toString().replace(/^-/, "\u2212");
+/* A value that rounds to zero prints as 0, never as −0.0. */
+const ptsT = v => (v = Math.abs(v) < 0.05 ? 0 : v, (v > 0 ? "+" : "") + (Number.isInteger(v) ? v : v.toFixed(1))
+  .toString().replace(/^-/, "\u2212"));
 /* Two decimals, for the one quantity on this page that lives between 0.06 and 0.90 of a
    point. ptsT would print 0.058 as +0.1, which is a rounding lie of nearly double. */
 const pts2 = v => (v > 0 ? "+" : "") + v.toFixed(2).replace(/^-/, "\u2212");
@@ -877,8 +878,8 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
     <p>Across the period ${N(tHires)} jobs started and ${N(tSeps)} ended, so the region
       replaced about ${replMult.toFixed(1)} times its own opening workforce, with
       ${N(tNet)} more starts than ends: about ${N((tHires + tSeps) / tNet)} events for each one
-      of that margin. Quarterly, starts ran from ${netMin.net < 0 ? "−" : ""}${N(Math.abs(netMin.net))} in
-      ${label(netMin)} to +${N(netMax.net)} in ${label(netMax)} against ends; at
+      of that margin. Quarter by quarter, starts minus ends ran from ${netMin.net < 0 ? "−" : ""}${N(Math.abs(netMin.net))} in
+      ${label(netMin)} to +${N(netMax.net)} in ${label(netMax)}; at
       ${label(clash.q)} the ledger ran ${N(Math.abs(clash.q.net))} jobs ${clash.q.net < 0 ? "short" : "over"}
       while the headcount ${clash.d >= 0 ? "rose" : "fell"} ${N(Math.abs(clash.d))}. The beginning-of-quarter count reads ${N(first.emp)} in
       ${label(first)} against ${N(last.emp)} in ${label(last)}: the Census publishes the
@@ -970,10 +971,9 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
         replacement demand. It is not a floor for a reason this series does record:
         separations exceed hires.</li>
     </ul>
-    <p><b>The plant illustration.</b> At the 55-quarter average the same 150-person plant
-      would hire about ${N(150 * meanChurn * 4)} a year rather than ${N(RET.plant.replacement_hires)}.
-      Under the age assumption below, about ${N(RET.plant.from_age)} of its ${N(RET.plant.replacement_hires)}
-      would replace people reaching 65.</p>
+    <p><b>The plant illustration.</b> At the 55-quarter average the same plant would hire
+      about ${N(150 * meanChurn * 4)} a year. If everyone turning 65 retired and was replaced,
+      about ${N(RET.plant.from_age)} of its ${N(RET.plant.replacement_hires)} hires would replace them.</p>
     <p><b>The age estimate, stated as arithmetic.</b> ${N(RET.avg_jobs_5564)} of the
       region&rsquo;s ${N(RET.avg_jobs)} jobs are held by someone 55 to 64. Spread evenly
       over ten single-year cohorts, ${N(RET.annual)} of them reach 65 a year, which is

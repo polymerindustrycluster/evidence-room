@@ -486,6 +486,9 @@ const LEVEL = AREAS.flatMap(a => levelRows(a).map(r => [a, r]));
    exactly one of the two was visible and a reader checking the sentence could not close it.
    Derived and named here, from the same cells the table prints. */
 const OVERLAP = payRows.filter(r => { const n = AREAS.filter(a => r.metros[a].absent).length; return n > 1 && n < AREAS.length; });
+/* Plain grouping, not Object.groupBy: older Safari lacks it. */
+const OVERLAP_BY = {};
+for (const r of OVERLAP) (OVERLAP_BY[AREAS.filter(a => r.metros[a].absent).map(short).join(" and ")] ??= []).push(r);
 const HIGH_RSE = AREAS.flatMap(a => payRows
   .filter(r => !r.metros[a].absent && r.metros[a].mean_rse > D.pay_totals.high_rse_threshold_pct)
   .map(r => [a, r]))
@@ -535,7 +538,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
      occupation is withheld in all four metros, and the rest of the gap between
      ${T.occupations} and each metro&rsquo;s published count is withheld metro by metro:
      ${AREAS.map(a => `${short(a)} ${T.disclosed[a]}`).join(", ")}. Some of those gaps
-     overlap: ${Object.entries(Object.groupBy(OVERLAP, r => AREAS.filter(a => r.metros[a].absent).map(short).join(" and ")))
+     overlap: ${Object.entries(OVERLAP_BY)
        .map(([where, rs]) => { const n = rs.map(r => r.occupation.toLowerCase());
          return `${n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n.at(-1) : n[0]} are withheld in ${where}`; }).join("; ")}.
      ${Cap(WORDS[HIGH_RSE.length] || String(HIGH_RSE.length))} metro figures carry a survey error
