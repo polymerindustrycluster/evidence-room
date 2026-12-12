@@ -129,7 +129,7 @@ LODES counts beside it.
 
 ## W4 reader furniture, 2026-10-07
 
-The eyebrow is the hub’s question, “Where do a county’s workers live?”. The 68.5% and 30.8%
+The eyebrow is the hub’s question, “Where do county workers live?”. The 68.5% and 30.8%
 cards carry scope chips from `ls-extremes`, and its source field names the LODES 2022 vintage
 and “all industries”. The 48.4% and 61,708 cards set the height of their rows, so a chip there
 would push the first chart 19px past the 1561px ceiling; they have none. The how-we-checked
