@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — How the freight gap was tested, *freight*
+
+**Correction, 12 December 2026:** The page said the finding would break if either count in the national freight model reversed the dollar gap. The model is a separate check: if it disagreed, the survey and the model would disagree, and that alone would not overturn the survey. The page also used overlapping 90% ranges to settle whether the weights differ, which ranges alone cannot do; it now tests the margin of each gap itself. It compared tons for the top destination without saying that destination ranks first by value, and it credited the two model totals to the model, when this page sums the model's records. The estimates stand: $5.8 billion more left the zone than arrived, and the weight gap is inside its margin.
+
+Affected pages: *freight*.
+
 ## 2026-12-11 — The question over the contract average
 
 **Correction, 11 December 2026:** Federal money's question read “How big is the Tech Hub award?”, and the hub and Key figures printed it over $41.4M. That figure is the region's yearly average of federal contracts, not the award, which is $51.0M. The question now reads “What do federal contracts bring in?”. No figure changes.
@@ -21,7 +27,7 @@ Affected pages: *federal-money, index, key-figures*.
 
 **Correction, 11 December 2026:** The method box said how many sentences on the page carry a written condition tying each one to its data. That number counted claim records, not sentences. One record can cover several sentences, and some records test a statement the page does not print. The box now gives only the number of registered assertions the checks run. No figure changes.
 
-Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, defense-awards, federal-money, forty-billion, freight, funding-map, index, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
+Affected pages: *accountability, atlas, chain, churn, cluster-health, collaboration, cost-scissors, defense-awards, federal-money, forty-billion, freight, funding-map, laborshed, location-quotient, occupations, patents, peers, programs, reach, realwage, revisions, scorecard, sources, timeline, unanswered, value-per-worker, wages*.
 
 ## 2026-12-05 — Scope of the NAICS 326 entry, *peers*
 

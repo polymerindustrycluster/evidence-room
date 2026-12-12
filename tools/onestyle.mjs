@@ -27,6 +27,7 @@ import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 import {kind, storyOpening} from "./_mode.mjs";
 import {readTiles, dataKey, keyFaults} from "./_keyfigure.mjs";
+import {installVisible} from "./_visible.mjs";
 
 /* Every colour token the shared sheet declares, as lowercase six-digit hex. */
 const css = readFileSync("_shared/pic-viz.css", "utf8");
@@ -140,6 +141,7 @@ try {
     if (story) {
       let data = null;
       try { data = dataKey(page); } catch (e) { r.push("tiles: " + e.message); }
+      await tab.evaluate(installVisible);
       r.push(...keyFaults(await tab.evaluate(readTiles), data).map(f => "tiles: " + f));
     }
     // printed, so an exemption fixture can show what the page it let through rendered

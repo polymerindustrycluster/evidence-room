@@ -813,16 +813,37 @@ const PV = (() => {
      other pages; foldEarlierCorrections() then folds all but the newest. */
   /* The note's first sentence is quoted from CORRECTIONS.md as written (data-verbatim):
      an old entry predates rules the style gate holds page prose to. */
+  /* The newest date a footer's own notes carry, as YYYY-MM-DD, or "" when none can be read.
+     Hand-written footers date a note "5 October 2026", "September 28, 2026" or in a <time>. */
+  function newestFooterDate(sec) {
+    const M = "January|February|March|April|May|June|July|August|September|October|November|December";
+    const iso = (y, m, d) => `${y}-${String(MONTHS.indexOf(m) + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const dates = [...sec.querySelectorAll("time[datetime]")].map(t => t.getAttribute("datetime").slice(0, 10));
+    const t = sec.textContent;
+    for (const m of t.matchAll(new RegExp(`\\b(\\d{1,2}) (${M}) (\\d{4})`, "g"))) dates.push(iso(m[3], m[2], m[1]));
+    for (const m of t.matchAll(new RegExp(`\\b(${M}) (\\d{1,2}), (\\d{4})`, "g"))) dates.push(iso(m[3], m[1], m[2]));
+    return dates.sort().pop() || "";
+  }
+  /* The footer's corrections from the log: every note on a footer with none, and on a footer
+     with its own notes, each log note dated after the newest of them and not already quoted
+     there (Astra refute of PR #101: 28 of 31 new notes never reached a footer). Newest first,
+     after the heading; the newest stays in view and the rest fold under "Earlier corrections". */
   function footerFromLog(list, page) {
     const sec = document.getElementById("footcorr");
-    if (!sec || !list.length || sec.querySelector("p, .entry")) return null;
+    if (!sec || !list.length) return null;
     const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    if (!sec.querySelector("h2")) sec.insertAdjacentHTML("beforeend", "<h2>Corrections</h2>");
-    for (const e of list) {
+    const own = sec.querySelector("p, .entry") ? newestFooterDate(sec) : "";
+    const said = sec.textContent.replace(/\s+/g, " ");
+    const add = list.filter(e => e.date > own && !(e.first && said.includes(e.first.replace(/\s+/g, " ").slice(0, 80))))
+      .sort((a, b) => b.date.localeCompare(a.date));
+    if (!add.length) return null;
+    let h = sec.querySelector(":scope > h2");
+    if (!h) { sec.insertAdjacentHTML("afterbegin", "<h2>Corrections</h2>"); h = sec.querySelector(":scope > h2"); }
+    h.insertAdjacentHTML("afterend", add.map(e => {
       const shared = e.pages > 1 ? " This note is shared with other pages." : "";
-      sec.insertAdjacentHTML("beforeend", `<p><b>Correction, <time datetime="${e.date}">${longDate(e.date)}</time>:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
-        `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`);
-    }
+      return `<p><b>Correction, <time datetime="${e.date}">${longDate(e.date)}</time>:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
+        `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`;
+    }).join(""));
     foldEarlierCorrections();
     return sec;
   }

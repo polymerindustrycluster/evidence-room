@@ -158,6 +158,10 @@ def nojs_html(page: str) -> str:
                 f"{status}</div></noscript>")
     if page in ("index", "key-figures"):
         return "<!-- All figures and links are available without JavaScript. -->"
+    if page == "freight":   # its partner tables are static HTML (freight_regions), so only the charts and method box need scripting
+        return ('<noscript><div class="wrap pv-nojs">'
+                "<p>This page\u2019s charts and how-we-checked box need JavaScript; the figures below are the text version, and its partner tables work without it.</p>"
+                f"{status}</div></noscript>")
     if page in ("value-per-worker", "forty-billion"):
         charts = "charts" if page == "value-per-worker" else "chart"
         return ('<noscript><div class="wrap pv-nojs">'

@@ -1,6 +1,6 @@
 /* Run tools/standard.mjs on a small site built from tools/fixtures/standard.json: each page's
    options go to tools/fixtures/_story-page.mjs, or `html` gives the page outright; `data` is its
-   claims.json key_figure. The roster is the pages listed, plus the two pitched pages with no card. */
+   claims.json key_figure, whose claim states the value unless `claimText` says otherwise. The roster is the pages listed, plus the two pitched pages with no card. */
 import {spawnSync} from "node:child_process";
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
@@ -15,7 +15,8 @@ try {
   put("index/story-order.json", JSON.stringify({Stories: Object.fromEntries(Object.keys(fx.pages).map(s => [s, "x"]))}));
   for (const [slug, o] of Object.entries(fx.pages)) {
     put(`${slug}/pitch.json`, "{}");
-    if (o.data) put(`${slug}/claims.json`, JSON.stringify({claims: [], key_figure: o.data}));
+    if (o.data) put(`${slug}/claims.json`, JSON.stringify({key_figure: o.data,
+      claims: [{id: o.data.claim, text: o.claimText ?? `The figure is ${o.data.value}.`}]}));
     put(`dist/${slug}.html`, o.html ?? storyPage(o));
   }
   const run = spawnSync(process.execPath, [resolve("tools/standard.mjs"), ...(fx.args || [])], {cwd, encoding: "utf8"});

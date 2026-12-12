@@ -161,7 +161,7 @@
    "method_closed": true
   },
   "location-quotient": {
-   "screens": 10.3,
+   "screens": 10,
    "words_shown": 900,
    "words_total": 3776,
    "standfirst_words": 50,
@@ -264,7 +264,7 @@
    "text_colours": 4,
    "words_total": 2514,
    "words_shown": 532,
-   "screens": 4.7
+   "screens": 4.5
   },
   "forty-billion": {
    "screens": 3.7,
@@ -1068,13 +1068,6 @@
    "measure": "words_total",
    "from": 1512,
    "to": 1642,
-   "decision": "2026-12-11"
-  },
-  {
-   "page": "unanswered",
-   "measure": "screens",
-   "from": 4.5,
-   "to": 4.7,
    "decision": "2026-12-11"
   }
  ]

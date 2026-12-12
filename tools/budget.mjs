@@ -8,6 +8,7 @@ import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 import {kind, storyOpening} from "./_mode.mjs";
 import {countWords} from "./_words.mjs";
+import {installVisible} from "./_visible.mjs";
 
 const CONFIG = "_data/budget.json";
 const source = readFileSync(CONFIG, "utf8");
@@ -52,8 +53,9 @@ function measure(story) {
     screens: Number((document.documentElement.scrollHeight / innerHeight).toFixed(1)),
     words_shown: wordsShown,
     words_total: wordsTotal,
-    /* counted in Node by tools/_words.mjs, the one standfirst count (owner, 11 December 2026) */
-    standfirst_words: [...main.querySelectorAll(".hero .stand")].map(s => s.textContent).join(" "),
+    /* the words a reader sees (tools/_visible.mjs), counted in Node by tools/_words.mjs, the one
+       standfirst count (owner, 11 December 2026) */
+    standfirst_words: [...main.querySelectorAll(".hero .stand")].map(s => globalThis.__vis.text(s)).join(" "),
     type_sizes: sizes.size,
     text_colours: colours.size,
     method_closed: !!grids.length && grids.every(grid => grid.closest(hidden)),
@@ -78,6 +80,7 @@ try {
     try {
       tab = await browser.newPage({viewport: cfg.viewport});
       await gotoReady(tab, pathToFileURL(bundle).href);
+      await tab.evaluate(installVisible);
       const m = await tab.evaluate(measure, storyOpening(page));
       measurements.set(page, {...m, standfirst_words: countWords(m.standfirst_words)});
     } catch (e) {
