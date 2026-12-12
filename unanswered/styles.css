@@ -1,6 +1,6 @@
 #groups svg { min-width: 0; width: min(100%, 390px); display: block; margin-inline: auto; }
 #groups text { font-family: inherit; font-size: 13px; fill: var(--text); }
-#questions details { border-top: 1px solid var(--line); padding: .8rem 0; max-width: 678px; }
+#questions details { border-top: 1px solid var(--line); padding: .5rem 0; max-width: 678px; }  /* .5rem: the 44px phone summaries supply the rest (12 December 2026) */
 #questions summary { cursor: pointer; font-weight: 700; }
 #questions p { max-width: 678px; }
 #questions .src { margin: .5rem 0; }
