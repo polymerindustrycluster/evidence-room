@@ -270,7 +270,7 @@ return {async check(n, p) {
   }
   if (r.method && !r.method.includes("Claude (Anthropic)"))
     probs.push("methodology box drops the disclosure");
-  if (/carry a written condition/.test(r.method) && !r.method.includes(SCOPE))
+  if (/carry a written condition|registered assertions/.test(r.method) && !r.method.includes(SCOPE))
     probs.push("methodology box prints its check count without saying what the checks cannot do");
   const over = r.text.match(OVERCLAIM);
   if (over) probs.push(`claims a check would prove a sentence wrong: "${over[0]}"`);

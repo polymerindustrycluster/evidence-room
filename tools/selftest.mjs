@@ -1269,7 +1269,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[kicker\] federal-money\s+kicker reads .* the Key figures page asks 'Where does federal money go\?'/,
    defect: "a numbers Question drifting from the story's eyebrow",
-   inject: s => s.replace("How big is the Tech Hub award?", "Where does federal money go?")},
+   inject: s => s.replace("What do federal contracts bring in?", "Where does federal money go?")},
 
   // The hub's story count, read the way verify.mjs reads it, so a new story does not break this fixture.
   {gate: "verify", page: "index", args: ["index"], expect: (n => new RegExp(`nojs:${n - 1} of ${n} expected hub entries render`))(
