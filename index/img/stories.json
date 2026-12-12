@@ -126,11 +126,11 @@
     }
   },
   "defense-awards": {
-    "inputs": "7a307e4ca6eaeca9c5549e230879223311ba476f5bc0e2826d64d2d03b109b6c",
-    "alt": "Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
+    "inputs": "afcea8d88659ba4e671690e907c912beb7fd41a02027a545a22057dbf275713f",
+    "alt": "Defense made 66.7% of SBIR and STTR awards to Ohio firms in 2020–23 and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
-      "label": "of Ohio awards came from Defense",
+      "label": "of SBIR and STTR awards to Ohio firms came from Defense",
       "claim": "defense-share"
     }
   },
