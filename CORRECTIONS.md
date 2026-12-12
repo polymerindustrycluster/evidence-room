@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-11 — The question over the contract average
+
+**Correction, 11 December 2026:** Federal money's question read “How big is the Tech Hub award?”, and the hub and Key figures printed it over $41.4M. That figure is the region's yearly average of federal contracts, not the award, which is $51.0M. The question now reads “What do federal contracts bring in?”. No figure changes.
+
+Affected pages: *federal-money, index, key-figures*.
+
 ## 2026-12-11 — What the method box counted
 
 **Correction, 11 December 2026:** The method box said how many sentences on the page carry a written condition tying each one to its data. That number counted claim records, not sentences. One record can cover several sentences, and some records test a statement the page does not print. The box now gives only the number of registered assertions the checks run. No figure changes.

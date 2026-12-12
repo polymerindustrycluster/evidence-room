@@ -23,6 +23,9 @@ it present and leaves it alone. verify_consistency.py [static] fails a page whos
 missing, empty or differs from what this file would write now, so editing _data/glossary.json,
 _data/jobcounts.json or a page's glossary declaration without re-running this fails the build.
 
+    <!-- pv:static partner-tables -->  ...  <!-- /pv:static --> freight/index.html: the
+                                                           partner tables in the chart's fold
+
     <!-- pv:static nojs -->  ...  <!-- /pv:static -->       every page with a claims.json:
                                                            directly after <main>
     <!-- pv:static nojs-byline -->  ...  <!-- /pv:static --> the same pages: directly after
@@ -47,6 +50,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import subprocess
@@ -421,6 +425,21 @@ def defense_regions(data: dict) -> dict[str, str]:
     return regions
 
 
+def freight_regions(data: dict) -> dict[str, str]:
+    """Freight's partner tables, so the fold under the partner chart holds its rows without scripting."""
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    tables = []
+    for side, label in (("arrives", "Largest domestic sources of shipments to the zone"),
+                        ("leaves", "Largest domestic destinations of shipments from the zone")):
+        rows = "".join(f'<tr><th scope="row">{html.escape(r["name"])}</th><td>{whole(r["value_millions"])}</td>'
+                       f'<td>{whole(r["weight_thousand_short_tons"])}</td></tr>'
+                       for r in data["framework"]["top_domestic_partners"][side])
+        tables.append(f'<table class="freight-table"><caption>{label}</caption><thead><tr><th scope="col">Freight zone</th>'
+                      f'<th scope="col">$&nbsp;million</th><th scope="col">Thousand short tons</th></tr></thead>'
+                      f'<tbody>{rows}</tbody></table>')
+    return {"partner-tables": "\n".join(tables)}
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -431,6 +450,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
                      "cards": cards, "lead": lead, "seconds": seconds},
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
+    out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for a in sorted(os.listdir(WEB)):

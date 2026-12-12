@@ -85,6 +85,7 @@ const GATES = [
   ["breaksif",    "node",   ["tools/breaksif.mjs"],          "every listed story says what would prove its headline wrong"],
   ["pitch",       "node",   ["tools/pitch.mjs"],             "every listed story keeps a pitch record whose headline is its h1"],
   ["standard",    "node",   ["tools/standard.mjs"],          "every story off the pending list passes the owner's standard"],
+  ["tooltip",     "node",   ["tools/tooltip.mjs"],           "the shared tooltip stays inside the viewport"],
   ["style",       "node",   ["tools/style.mjs"],             "house style law in rendered prose"],
   ["coldopen",    "node",   ["tools/coldopen.mjs"],          "evidence in the first screen, ratcheted"],
   ["figures",     "node",   ["tools/figures.mjs"],           "cross-page figure registry"],

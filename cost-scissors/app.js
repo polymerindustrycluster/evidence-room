@@ -582,10 +582,15 @@ function drawLinesMobile() {
     plated(svg, `under 100 by ${mon3(gone.date)}`, {x: xs(wd) - 6, y: ly + 15,
       "text-anchor": "end", class: "pv-labq"}, 6.6);
   }
-  hoverable(el("rect", {x: m.l, y: m.t, width: w, height: h, fill: "transparent"}, svg),
-    `<b>${mon(dates.at(-1))}</b><br>` + lineSeries.map(s =>
-      `${TINY[s.label]} <span class="v">${s.points.at(-1).index.toFixed(0)}</span>`)
-      .join("<br>"), "latest values");
+  /* One tap target per month, as on desktop: a single "latest values" target headed every
+     series' last reading with the last month of any series, so May's power reading sat
+     under July (Astra UI/UX review, 11 December 2026). */
+  dates.forEach(d => hoverable(el("rect", {x: xs(d) - w / dates.length / 2, y: m.t,
+    width: Math.max(2, w / dates.length), height: h, fill: "transparent"}, svg),
+    `<b>${mon(d)}</b><br>` + lineSeries.map(s => {
+      const p = s.points.find(x => x.date === d);
+      return p ? `${TINY[s.label]} <span class="v">${p.index.toFixed(0)}</span>` : "";
+    }).filter(Boolean).join("<br>"), mon(d)));
 }
 
 /* ------------------------------------------------------------ 3. the spread */
@@ -789,7 +794,10 @@ document.getElementById("realsrc").innerHTML =
    a name at either width without hovering. Swatch heights carry the chart's weight
    ladder, so the key decodes the same way the plot does when hue is unavailable. */
 {
-  const endOf = s => s.points.at(-1).index.toFixed(0);
+  /* a series that stops before the others names its own last month (Ohio power ends in May) */
+  const latest = lineSeries.map(s => s.points.at(-1).date).sort().at(-1);
+  const endOf = s => s.points.at(-1).index.toFixed(0) +
+    (s.points.at(-1).date < latest ? ` in ${mon3(s.points.at(-1).date)}` : "");
   const ctx = lineSeries.filter(s => !STORY.has(s.label))
     .sort((a, b) => b.points.at(-1).index - a.points.at(-1).index);
   document.getElementById("lineskey").innerHTML = [

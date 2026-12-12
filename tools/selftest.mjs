@@ -319,6 +319,10 @@ const CASES = [
            "(the gallery before 2026-09-29)",
    inject: s => s.replace(/(data-slug="chain"[^>]*>[\s\S]*?) · <span class="prototype">Prototype<\/span>/, "$1")},
 
+  {gate: "tooltip", page: "shared-tooltip", file: "_shared/picviz.js", args: [],
+   defect: "a tip flipped left of a tap near a phone's right edge and never clamped, so its digits ran off screen (68.5% read 8.5%)",
+   expect: /tooltip FAIL at 390x844.*tip clipped/,
+   inject: s => s.replace(/\n    x = Math\.max\(8, Math\.min\(x, vw - r\.width - 8\)\);/, "")},
   standardCase("no \"If you run a plant here\" box, as live Freight shipped (owner, 11 December 2026)",
     /plant: no visible "If you run a plant here" box/, {plant: false}),
   standardCase("a plant box that is there but hidden", /plant: no visible "If you run a plant here" box/, {plantStyle: "display:none"}),

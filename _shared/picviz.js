@@ -69,6 +69,11 @@ const PV = (() => {
     let x = ev.clientX + 14, y = ev.clientY - r.height - 12;
     if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
     if (y < 8) y = ev.clientY + 18;
+    /* Flipping left alone pushed a wide tip off a phone's left edge and cut its digits
+       (68.5% read 8.5%): keep the whole box on screen. */
+    const vw = document.documentElement.clientWidth || innerWidth;
+    x = Math.max(8, Math.min(x, vw - r.width - 8));
+    y = Math.max(8, Math.min(y, innerHeight - r.height - 8));
     t.style.left = x + "px"; t.style.top = y + "px";
   }
   const hideTip = () => tip && tip.classList.remove("on");
@@ -811,6 +816,8 @@ const PV = (() => {
      its footer. When #footcorr holds no correction paragraph, the page's log entries go there,
      newest first, each with its date and first sentence, saying when the note is shared with
      other pages; foldEarlierCorrections() then folds all but the newest. */
+  /* The note's first sentence is quoted from CORRECTIONS.md as written (data-verbatim):
+     an old entry predates rules the style gate holds page prose to. */
   function footerFromLog(list, page) {
     const sec = document.getElementById("footcorr");
     if (!sec || !list.length || sec.querySelector("p, .entry")) return null;
@@ -818,7 +825,7 @@ const PV = (() => {
     if (!sec.querySelector("h2")) sec.insertAdjacentHTML("beforeend", "<h2>Corrections</h2>");
     for (const e of list) {
       const shared = e.pages > 1 ? ` This note is shared with ${e.pages - 1} other page${e.pages === 2 ? "" : "s"}.` : "";
-      sec.insertAdjacentHTML("beforeend", `<p><b>Correction, ${longDate(e.date)}:</b> ${esc(e.first || e.title || "")}${shared} ` +
+      sec.insertAdjacentHTML("beforeend", `<p><b>Correction, ${longDate(e.date)}:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
         `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`);
     }
     foldEarlierCorrections();

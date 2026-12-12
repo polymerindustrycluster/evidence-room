@@ -201,11 +201,19 @@ def _boundary_ok(text, start, end, figure):
     return True
 
 
+# A bare count followed by a month and year is the day of a date, not the count: a page
+# revised on 11 December printed "Revised 11 December 2026" beside "11 research contributions".
+DAY_OF = re.compile(r"\s(January|February|March|April|May|June|July|August|September|October|"
+                    r"November|December)\s\d{4}\b")
+
+
 def find_figure(text, figure):
     """Every whole-token occurrence of `figure` in `text`, as (start, end) spans."""
-    check = _numeric_span_ok if NUMERIC_FIGURE.match(figure) else _boundary_ok
+    numeric = NUMERIC_FIGURE.match(figure)
+    check = _numeric_span_ok if numeric else _boundary_ok
     return [(m.start(), m.end()) for m in re.finditer(re.escape(figure), text)
-            if check(text, m.start(), m.end(), figure)]
+            if check(text, m.start(), m.end(), figure)
+            and not (numeric and DAY_OF.match(text, m.end()))]
 
 
 def noun_nearby(tokens, start, end, stems, window=8):
