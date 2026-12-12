@@ -252,3 +252,6 @@
 
 /* Folds that hold a wide table keep the figure width. */
 body main details.pv-more.wide .tablewrap{width:var(--figure);max-width:var(--figure);margin-inline:calc((100% - var(--figure)) / 2)}
+/* phone tap targets: 44 px (DESIGN.md, Tap targets) */
+.chip,.linkish{min-height:44px}
+.linkish{display:inline-flex;align-items:center}

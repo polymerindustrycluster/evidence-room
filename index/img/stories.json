@@ -198,8 +198,8 @@
     }
   },
   "sources": {
-    "inputs": "fe665bafd3776eb9ee3ba57b3be41833476df0aaf008c520f2527cc102148921",
-    "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
+    "inputs": "0ca63e8228575420ffea4b6dc7960e3bc347c6b37d3b48a01fa3630ad6d014f1",
+    "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "55",
       "label": "sources behind every page here",
@@ -207,7 +207,7 @@
     }
   },
   "timeline": {
-    "inputs": "1383823e6c7d49142e48763dd9b73f12d71b817df711ab8973ee76ca51ef6d68",
+    "inputs": "2ad383d30b9b1fc5813cd2550d7b03866f647609145c5bdc26a2290c28e742f1",
     "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
       "value": "67",

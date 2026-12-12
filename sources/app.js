@@ -28,7 +28,6 @@
  * figure now fails the claims gate instead of silently re-rendering a paragraph nobody
  * re-read. WHAT STAYS HERE: the charts, the generated tables, the register, the gaps and
  * the localisation list, which are machine inventories a person should never retype, and
- * countRecipes(), which counts the recipe sections rather than asserting a number.
  *
  * EVERY CHART IS DRAWN INTO A VIEWBOX MEASURED FROM ITS OWN CONTAINER, so the render
  * scale is exactly 1 and a 14-unit label is 14 real pixels at every width. The house
@@ -108,6 +107,40 @@ const measure = (svg, s, a) => {
    Two readings are called out and they are called out for opposite reasons: the worked
    case the recipe below lands on, and the largest reading on the page, which rests on
    fewer than five hundred jobs and is the small-base warning made visible. */
+/* ------------------------------------------------------------------ opening chart
+   The headline's check: the bureau's published 3.27 beside this page's rebuild on the
+   bureau's basis and on private jobs throughout, each worked from the four components in
+   registry.json, on one axis from zero with 1.0 marked. Values sit at the bar ends. */
+function drawCheck() {
+  const host = document.getElementById("lqcheck");
+  if (!host) return;
+  const W = Math.round(host.getBoundingClientRect().width);
+  if (!W) return;
+  const B = D.lq.basis;
+  const nat = B.national_industry_private;
+  const rows = [
+    ["Published by the bureau", D.lq.worked.lq.toFixed(2), D.lq.worked.lq, INK],
+    ["Rebuilt on the bureau’s basis", null,
+      (B.local_industry_private / B.local_all_industry_all_ownerships) / (nat / B.national_all_industry_all_ownerships), INK],
+    ["Rebuilt on private jobs throughout", null,
+      (B.local_industry_private / B.local_all_industry_private) / (nat / B.national_all_industry_private), "#656661"]];
+  const max = 4, numW = 52, rowH = 46, top = 6, x = v => (W - numW) * v / max;
+  const H = top + rows.length * rowH + 18;
+  const {svg} = chart("lqcheck", {W, H});
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.style.height = H + "px";
+  rows.forEach(([name, shown, v, fill], i) => {
+    const y = top + i * rowH;
+    txt(svg, name, {x: 0, y: y + 14, "font-size": 14, fill: "#141A1C"});
+    el("rect", {x: 0, y: y + 22, width: x(v), height: 14, fill}, svg);
+    txt(svg, shown || v.toFixed(3), {x: x(v) + 6, y: y + 34, "font-size": 14, "font-weight": 700, fill: "#141A1C"});
+  });
+  const base = top + rows.length * rowH;
+  // the 1.0 mark crosses each bar only, never the row labels above them
+  rows.forEach((r, i) => el("line", {x1: x(1), x2: x(1), y1: top + i * rowH + 20, y2: top + i * rowH + 38, stroke: "#995480", "stroke-width": 2}, svg));
+  txt(svg, "1.0", {x: x(1), y: base + 14, "text-anchor": "middle", "font-size": 13, fill: "#585955"});
+}
+
 function drawStrip() {
   const host = document.getElementById("lqstrip");
   if (!host) return;
@@ -569,14 +602,6 @@ function drawAwards() {
     </table></div>`;
 }
 
-/* The standfirst counts the recipes rather than asserting a number, so shipping the next
-   one from ROADMAP.md updates the opening without anybody remembering to. */
-function countRecipes() {
-  const n = document.querySelectorAll("section[data-recipe]").length;
-  const el = document.getElementById("nrecipes");
-  if (el && n) el.textContent = `${Word(n)} worked question${n === 1 ? "" : "s"}`;
-}
-
 /* ------------------------------------------------------------------ section nav */
 /* Built from the sections themselves, so a section added to this page appears in the
    nav without anybody remembering to add it, and one removed cannot leave a link to
@@ -686,13 +711,12 @@ function drawGaps() {
 
 /* --------------------------------------------------------------------- assemble */
 drawTax();
-countRecipes();
 drawSwaps();
 drawAwards();
 drawRegistry();
 drawGaps();
 
-function drawAll() { drawStrip(); drawTree(); drawHide(); drawDeps(); }
+function drawAll() { drawCheck(); drawStrip(); drawTree(); drawHide(); drawDeps(); }
 drawAll();
 /* MEASURE THE FACE THAT WILL PAINT (the peers/app.js helper, same reasons). Lato ships with
    font-display:swap, so the first draw measures in the fallback. The page draws at once,
@@ -729,7 +753,7 @@ const onFonts = redraw => {
 };
 /* Not drawTree: it rebuilds the table and its controls, and a font arriving must not clear a
    reader's filter or sort. */
-onFonts(() => { drawStrip(); drawHide(); drawDeps(); });
+onFonts(() => { drawCheck(); drawStrip(); drawHide(); drawDeps(); });
 
 /* One redraw per frame. A resize event fires dozens of times a second and each of these
    re-measures four containers. */
