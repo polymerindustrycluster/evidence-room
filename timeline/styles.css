@@ -255,3 +255,4 @@ body main details.pv-more.wide .tablewrap{width:var(--figure);max-width:var(--fi
 /* phone tap targets: 44 px (DESIGN.md, Tap targets) */
 .chip,.linkish{min-height:44px}
 .linkish{display:inline-flex;align-items:center}
+.byline .pv-made-toggle{display:inline-block;padding:13px 0;margin:-13px 0}

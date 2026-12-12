@@ -168,7 +168,7 @@
    "source": "timeline.json events, in-window shown universe as app.js builds it, delivered only, against the date of the implementation-grant row",
    "assert": "(lambda ins, g: len(ins) == 67 and len([e for e in ins if e['date'] >= g]) == 61 and one(e for e in D['t']['events'] if e['date'] == g and '51M implementation grant' in e['title']) is not None)([e for e in D['t']['events'] if e['date'] >= '2023-01-01' and e['delivered'] and e.get('show')], '2024-07-02')",
    "actual": "(lambda ins: (len(ins), len([e for e in ins if e['date'] >= '2024-07-02'])))([e for e in D['t']['events'] if e['date'] >= '2023-01-01' and e['delivered'] and e.get('show')])",
-   "falsified_if": "Enough delivered rows dated before July 2024 join the record that the share after the grant is no longer nearly all, or the grant row's date moves."
+   "falsified_if": "Enough delivered rows dated before July 2024 join the record that the share from the grant onward is no longer nearly all, or the grant row's date moves."
   },
   {
    "id": "tl-sched-split",
