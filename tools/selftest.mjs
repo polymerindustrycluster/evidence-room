@@ -970,8 +970,8 @@ const CASES = [
            "(41 institutions printed as '41 recorded polymer awards', 2026-09-28)",
    /* Dropping "headcount" from beside churn's 17,725 reproduces the atlas shape: a true
       number, now missing the word it counts. */
-   inject: s => s.replace("The headcount fell by 719, to 17,725.",
-                          "The total fell by 719, to 17,725.")},
+   inject: s => s.replace("by the headcount at the start of each quarter, 17,725",
+                          "by the total at the start of each quarter, 17,725")},
 
   /* A date is not a figure: timeline binds 11 to "research contributions", and the
      generated "Revised 11 December 2026" line read as a second, unbound 11. */

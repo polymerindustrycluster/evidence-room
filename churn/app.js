@@ -159,203 +159,9 @@ function placeLabels(items, lh) {
   return items;
 }
 
-/* ============================================================ 1. the flows */
-/* The narrow rendering draws YEARS, so its how-to-read line and its text alternative are
-   written for years. A subtitle that says "quarterly" over annual bars, and an alt text
-   promising a net line the phone chart does not draw, are the same defect as a title that
-   names marks the reader cannot see. Both are set per rendering, here, so a breakpoint
-   change re-writes them with the chart. */
-function drawFlow() {
-  const mob = MOBILE.matches;
-  /* SEASONALLY ADJUSTED is a term of art, and this is its first appearance on the page,
-     so it is translated here and used bare everywhere after. The translation was
-     BACKWARDS until 2026-09-01: it told the reader the winter and summer swing had been
-     taken out of a series that is not adjusted at all. The swing is still in the
-     quarterly bars, which is why every trend on this page is read off a four-quarter
-     average rather than off adjacent quarters. */
-  /* NAICS 326 is spelled out HERE, not only in the source line under the chart. This
-     caption is the code's first appearance in reading order, and a bare classification
-     number above a chart is a term of art the reader has to carry until the small grey
-     type below finally translates it. */
-  document.getElementById("flowsub").textContent = mob
-    ? `Hires above zero, separations below. The pale last bar covers only three published quarters.`
-    : `Quarterly hires above zero, separations below. The net line adds the bars. The usual seasonal swing is still in the bars.`;
-  document.getElementById("flow-t").textContent = mob
-    ? `Hires and separations in plastics and rubber manufacturing across ${FP.words} ` +
-      `counties, totalled by year, hires drawn up from zero and separations down as ` +
-      `negative jobs. The two sides are close to mirror images in every year.`
-    : `Quarterly hires and separations in plastics and rubber manufacturing across ` +
-      `${FP.words} counties, hires drawn up from zero and separations down as negative ` +
-      `jobs, with their sum as a net line that stays close to the zero axis.`;
-  mob ? flowMobile() : flowDesktop();
-}
-
-function flowDesktop() {
-  /* Left margin is 64 rather than 48 because the lower half of the axis is SIGNED (see
-     the tick loop): "−4,000" is a character wider than "4,000", and at 48 the minus sign
-     was drawn at a negative x. */
-  const {svg, W, H, m, w, h} = PV.chart("flow",
-    {W: 1100, H: 500, m: {t: 92, r: 96, b: 66, l: 64}});
-  const maxF = Math.max(...Q.map(q => Math.max(q.hires, q.seps)));
-  const xs = i => m.l + (i / (Q.length - 1)) * w;
-  const cy = m.t + h / 2;
-  const ys = v => cy - (v / maxF) * (h / 2);
-  const bw = Math.max(3, w / Q.length - 3);
-  const iLow = Q.indexOf(lowHire), iTop = Q.indexOf(topHire);
-
-  /* The event band goes down FIRST, under the bars. Drawn as two panels that stop short
-     of the zero axis, because a single full-height rect reads to collide.mjs as a bar
-     running through its own axis. Annotation text goes on LAST. */
-  [[m.t, cy - 1], [cy + 1, m.t + h]].forEach(([y0, y1]) =>
-    el("rect", {x: xs(iLow) - bw, y: y0, width: xs(iTop) - xs(iLow) + 2 * bw,
-      height: y1 - y0, fill: "rgba(12,100,115,.07)"}, svg));
-
-  /* THE LOWER HALF CARRIES ITS SIGN. This axis ran 4,000 / 2,000 / 0 / 2,000 / 4,000 with
-     no minus anywhere, and the NET LINE is drawn on it. So a point 155 units below zero
-     was ambiguous by construction: on the bars, below the line meant "separations", a
-     positive magnitude mirrored downward; on the net line it meant "minus 155". One axis
-     cannot mean both. Signing it settles the question in the direction that makes the
-     chart's own arithmetic close: ends are plotted as negative jobs, starts as positive,
-     and the net line is then literally the height of the two bars added. A reader who
-     traces the line below zero now reads a loss, which is what it is. */
-  ticks(0, maxF, 3).forEach(v => {
-    [1, -1].forEach(sgn => {
-      if (v === 0 && sgn < 0) return;
-      const y = cy - sgn * (v / maxF) * (h / 2);
-      el("line", {x1: m.l, y1: y, x2: m.l + w, y2: y, stroke: "var(--pv-grid)",
-        "stroke-width": 1}, svg);
-      txt(svg, (sgn < 0 ? "−" : "") + N(v), {x: m.l - 10, y: y + 4,
-        "text-anchor": "end", class: "pv-tick"});
-    });
-  });
-  Q.forEach((q, i) => {
-    if (q.q !== 1 || q.year % 2) return;
-    txt(svg, q.year, {x: xs(i), y: m.t + h + 22, "text-anchor": "middle", class: "pv-tick"});
-  });
-  PV.axlab(svg, "Jobs per quarter: starts positive, ends negative, net is the two added",
-    {x: m.l, y: m.t - 62});
-  txt(svg, "hires", {x: m.l + w + 10, y: ys(maxF * .55), class: "pv-lab", fill: INK});
-  txt(svg, "separations", {x: m.l + w + 10, y: ys(-maxF * .55), class: "pv-lab",
-    fill: CAT[1]});
-
-  Q.forEach((q, i) => {
-    const x = xs(i) - bw / 2;
-    el("rect", {x, y: ys(q.hires), width: bw, height: cy - ys(q.hires), fill: HIRE,
-      rx: 2}, svg);
-    el("rect", {x, y: cy + 1, width: bw, height: cy - ys(q.seps), fill: CAT[1], rx: 2}, svg);
-  });
-  el("line", {x1: m.l, y1: cy, x2: m.l + w, y2: cy, stroke: "var(--pv-axis)",
-    "stroke-width": 1.5}, svg);
-
-  // net as a line on the SAME unit (jobs per quarter) — no second scale
-  el("path", {d: "M" + Q.map((q, i) => `${xs(i)},${ys(q.net)}`).join("L"), fill: "none",
-    stroke: INK, "stroke-width": 2}, svg);
-  txt(svg, "net", {x: m.l + w + 10, y: ys(last.net) + 4, class: "pv-lab"});
-
-  Q.forEach((q, i) => hoverable(
-    el("rect", {x: xs(i) - bw / 2 - 1, y: m.t, width: bw + 2, height: h, fill: "transparent"},
-      svg),
-    /* The tooltip is where the two measures sit closest together, so it is where each
-       one has to name itself. "net +X · N jobs" put a flow and a stock in one line with
-       nothing to tell them apart. */
-    `<b>${label(q)}</b><br><span class="v">${N(q.hires)}</span> hires<br>
-     <span class="v">${N(q.seps)}</span> separations<br>
-     net flow <span class="v">${q.net >= 0 ? "+" : "−"}${N(Math.abs(q.net))}</span><br>
-     <span class="v">${N(q.emp)}</span> jobs counted at quarter start, a separate estimate
-     ${q.counties < FP.n ? `<br>not published for ${FP.n - q.counties} of ${FP.n} counties` : ""}`,
-    `${label(q)}: ${N(q.hires)} hires, ${N(q.seps)} separations`));
-
-  /* Annotations last, in the top margin. TWO targets, so two treatments: the quarter-
-     specific line is centred over the 2020Q2 bar pair and dropped onto it by a leader;
-     the wave line is not leadered at all, because the shaded band under it already IS
-     its target. The single leader they used to share landed at the midpoint of the band,
-     two bars right of the quarter the bold text names. */
-  const xLow = xs(iLow);
-  txt(svg, `${label(lowHire)}: hiring froze at ${N(lowHire.hires)} while ${N(lowHire.seps)} jobs ended`,
-    {x: xLow, y: m.t - 42, "text-anchor": "middle", class: "pv-lab"});
-  /* The shaded span is named here rather than left as an unlabeled grey rectangle a
-     reader has to infer from the line above it. */
-  txt(svg, `shaded: the freeze, then a two-year rehiring wave peaking at ` +
-    `${N(topHire.hires)} hires in ${label(topHire)}`,
-    {x: m.l + w, y: m.t - 22, "text-anchor": "end", class: "pv-labq"});
-  /* Leader last and short, so it drops from under the wave line straight onto the bar
-     pair rather than crossing it. */
-  el("line", {x1: xLow, y1: m.t - 11, x2: xLow, y2: m.t, stroke: "var(--pv-axis)",
-    "stroke-width": 1}, svg);
-}
-
-/* Mobile: quarters aggregate to years. Fourteen bars fit 375px; 55 do not, and a
-   sideways-scroll hint is not a mobile design. This is an editorial change to the
-   rendering, flagged in the figure's own source line. */
-const YEARS = (() => {
-  const m = new Map();
-  Q.forEach(q => {
-    const y = m.get(q.year) || {year: q.year, hires: 0, seps: 0, n: 0};
-    y.hires += q.hires; y.seps += q.seps; y.n++; m.set(q.year, y);
-  });
-  return [...m.values()].sort((a, b) => a.year - b.year);
-})();
-const partial = YEARS.filter(y => y.n < 4);
-
-function flowMobile() {
-  const W = colW("flow"), H = 392, m = {t: 76, r: 12, b: 54, l: 42};
-  const {svg} = PV.chart("flow", {W, H});
-  const w = W - m.l - m.r, h = H - m.t - m.b;
-  const maxF = Math.max(...YEARS.map(y => Math.max(y.hires, y.seps)));
-  const step = w / YEARS.length;
-  const xs = i => m.l + step * (i + 0.5);
-  const cy = m.t + h / 2;
-  const ys = v => cy - (v / maxF) * (h / 2);
-  const bw = step - 5;
-
-  ticks(0, maxF, 3).forEach(v => {
-    [1, -1].forEach(sgn => {
-      if (v === 0 && sgn < 0) return;
-      const y = cy - sgn * (v / maxF) * (h / 2);
-      el("line", {x1: m.l, y1: y, x2: m.l + w, y2: y, stroke: "var(--pv-grid)",
-        "stroke-width": 1}, svg);
-      /* Signed for the same reason as the wide rendering, and to the same convention, so
-         a reader who meets both forms meets one chart. This form draws no net line, but
-         an unsigned mirror here and a signed one at 761px is two charts. */
-      txt(svg, v ? (sgn < 0 ? "−" : "") + v / 1000 + "k" : "0", {x: m.l - 8, y: y + 5,
-        "text-anchor": "end", class: "pv-tick"});
-    });
-  });
-  /* Short enough to fit 358 units of phone column. The full reading ("ends are plotted as
-     negative jobs") is in this rendering's own subtitle; an axis title that runs off the
-     plot edge says nothing at all. */
-  PV.axlab(svg, "Jobs per year, ends negative", {x: m.l, y: m.t - 50});
-  YEARS.forEach((y, i) => {
-    const x = xs(i) - bw / 2;
-    const dim = y.n < 4 ? .55 : 1;
-    el("rect", {x, y: ys(y.hires), width: bw, height: cy - ys(y.hires), fill: HIRE,
-      rx: 2, opacity: dim}, svg);
-    el("rect", {x, y: cy + 1, width: bw, height: cy - ys(y.seps), fill: CAT[1], rx: 2,
-      opacity: dim}, svg);
-    if (y.year % 3 === 0 || i === YEARS.length - 1)
-      txt(svg, "’" + String(y.year).slice(2), {x: xs(i), y: m.t + h + 22,
-        "text-anchor": "middle", class: "pv-tick"});
-    hoverable(el("rect", {x: xs(i) - step / 2, y: m.t, width: step, height: h,
-      fill: "transparent"}, svg),
-      `<b>${y.year}</b><br><span class="v">${N(y.hires)}</span> hires<br>
-       <span class="v">${N(y.seps)}</span> separations${y.n < 4
-        ? `<br>${y.n} of 4 quarters published` : ""}`,
-      `${y.year}: ${N(y.hires)} hires, ${N(y.seps)} separations`);
-  });
-  el("line", {x1: m.l, y1: cy, x2: m.l + w, y2: cy, stroke: "var(--pv-axis)",
-    "stroke-width": 1.5}, svg);
-  txt(svg, "hires", {x: m.l + 2, y: m.t - 8, class: "pv-lab", fill: INK});
-  txt(svg, "separations", {x: m.l + w, y: m.t + h + 44, "text-anchor": "end",
-    class: "pv-lab", fill: CAT[1]});
-  const s = `2020 to 2022: the rehiring wave`;
-  txt(svg, s, {x: m.l + w, y: m.t - 8, "text-anchor": "end", class: "pv-labq"});
-  if (partial.length) txt(svg, `’${String(partial[0].year).slice(2)} is ${partial[0].n} quarters`,
-    {x: m.l + w, y: m.t - 28, "text-anchor": "end", class: "pv-labq"});
-}
-
 /* ============================================================== 2. the rate */
-function drawRate() { MOBILE.matches ? rateVariant(colW("rate"), 320, true)
-                                     : rateVariant(1100, 372, false); }
+/* every width draws the column layout: charts keep the text column (DESIGN.md) */
+function drawRate() { rateVariant(colW("rate"), 320, true); }
 
 function rateVariant(W, H, mob) {
   const m = mob ? {t: 54, r: 16, b: 52, l: 42} : {t: 52, r: 176, b: 60, l: 44};
@@ -373,14 +179,12 @@ function rateVariant(W, H, mob) {
   Q.forEach((q, i) => { if (q.q === 1 && q.year % (mob ? 4 : 2) === 0)
     txt(svg, q.year, {x: xs(i), y: m.t + h + 22, "text-anchor": "middle", class: "pv-tick"}); });
 
-  /* The 2012 baseline, labeled by what CROSSING it means rather than by its value and
-     its own name. "8.5%: the 2012 four-quarter average" told a reader what the line was
-     and left them to work out that above it is busier. */
-  el("line", {x1: m.l, y1: ys(base12), x2: m.l + w, y2: ys(base12), stroke: "var(--hover)",
+  /* The headline's measure, drawn: the average of all 55 quarters, labelled in the clear
+     band above the 2010s, left of the 2022 spike. */
+  el("line", {x1: m.l, y1: ys(meanChurn), x2: m.l + w, y2: ys(meanChurn), stroke: "var(--hover)",
     "stroke-width": 1.5, "stroke-dasharray": "5 4"}, svg);
-  txt(svg, mob ? `above this line, busier than 2012’s ${pc1(base12)}`
-               : `above this line, more moving than in 2012 (${pc1(base12)})`,
-    {x: m.l + 4, y: ys(base12) + 18, class: "pv-labq", fill: "var(--hover)"});
+  txt(svg, `${pc1(meanChurn)} average`,
+    {x: m.l + 4, y: ys(meanChurn) - 30, class: "pv-labq", fill: "var(--hover)"});
 
   el("path", {d: "M" + Q.map((q, i) => `${xs(i)},${ys(q.churn_rate)}`).join("L"),
     fill: "none", stroke: GRAY, "stroke-width": 1.5}, svg);
@@ -426,33 +230,6 @@ function rateVariant(W, H, mob) {
       "text-anchor": mob ? "middle" : "start"});
   }
 
-  /* The endpoint gap: the section's claim, drawn. A 1.1-point gap is 13px tall on an
-     axis that has to hold an 18% spike, so it is bracketed and labeled outside the plot
-     rather than arrowed inside it. */
-  const yA = ys(base12), yB = ys(recent4);
-  if (mob) {
-    /* Inside the plot, in the empty band under the series — the top margin belongs to the
-       axis label, and a caption printed over it is how the first mobile pass failed. The
-       label is bracketed to the line's last point and dropped to the clear band on a
-       leader; unanchored, it read as a caption that happened to land in the plot. */
-    const xE = m.l + w;
-    el("path", {d: `M${xE - 5},${yB} h5 V${yA} h-5`, fill: "none", stroke: "var(--pv-ink)",
-      "stroke-width": 1.4}, svg);
-    el("line", {x1: xE, y1: yA + 2, x2: xE, y2: m.t + h - 58, stroke: "var(--pv-ink)",
-      "stroke-width": 1}, svg);
-    txt(svg, `still ${gapPts.toFixed(1)} points above 2012`,
-      {x: xE, y: m.t + h - 44, "text-anchor": "end", class: "pv-lab"});
-    txt(svg, `${pc1(recent4)} latest, ${pc1(base12)} in 2012`,
-      {x: xE, y: m.t + h - 26, "text-anchor": "end", class: "pv-labq"});
-  } else {
-    const bx = m.l + w + 10;
-    el("path", {d: `M${bx - 5},${yB} h5 V${yA} h-5`, fill: "none", stroke: "var(--pv-ink)",
-      "stroke-width": 1.4}, svg);
-    txt(svg, `still ${gapPts.toFixed(1)} points`, {x: bx + 8, y: (yA + yB) / 2 - 2,
-      class: "pv-lab"});
-    txt(svg, "above 2012", {x: bx + 8, y: (yA + yB) / 2 + 15, class: "pv-lab"});
-    txt(svg, `${pc1(recent4)} latest`, {x: bx + 8, y: (yA + yB) / 2 + 33, class: "pv-labq"});
-  }
 }
 
 /* THE PHONE COLUMN, MEASURED. Every mobile variant here was authored against a 375px
@@ -468,8 +245,8 @@ const colW = id => {
 };
 
 /* ================================================== 3. which side moved */
-function drawSplit() { MOBILE.matches ? splitVariant(colW("split"), 330, true)
-                                      : splitVariant(1100, 400, false); }
+/* every width draws the column layout: charts keep the text column (DESIGN.md) */
+function drawSplit() { splitVariant(colW("split"), 330, true); }
 
 function splitVariant(W, H, mob) {
   const m = mob ? {t: 50, r: 16, b: 54, l: 40} : {t: 54, r: 200, b: 62, l: 46};
@@ -510,12 +287,6 @@ function splitVariant(W, H, mob) {
     svg);
   el("line", {x1: m.l, y1: y0, x2: m.l + w, y2: y0, stroke: "var(--pv-axis)",
     "stroke-width": 1.5}, svg);
-  {
-    const s = "even: hires equal separations";
-    plate(svg, s, m.l + 4, y0 - 8, mob ? 7.8 : 7.1);
-    txt(svg, s, {x: m.l + 4, y: y0 - 8, class: "pv-labq"});
-  }
-
   Q.forEach((q, i) => { if (spread[i] == null) return;
     hoverable(el("rect", {x: xs(i) - w / Q.length / 2, y: m.t, width: w / Q.length,
       height: h, fill: "transparent"}, svg),
@@ -546,8 +317,8 @@ function splitVariant(W, H, mob) {
 }
 
 /* ============================================================= 4. by county */
-function drawCounty() { MOBILE.matches ? countyVariant(colW("county"), 460, true)
-                                       : countyVariant(1100, 520, false); }
+/* every width draws the column layout: charts keep the text column (DESIGN.md) */
+function drawCounty() { countyVariant(colW("county"), 460, true); }
 
 function countyVariant(W, H, mob) {
   const m = mob ? {t: 44, r: 16, b: 66, l: 44} : {t: 56, r: 66, b: 74, l: 58};
@@ -727,8 +498,8 @@ const BELOW_OHIO = PWINS.filter(([, w]) => {
   return me.churn_rate < oh.churn_rate;
 }).length;
 
-function drawPeer() { MOBILE.matches ? peerVariant(colW("peer"), 0, true)
-                                     : peerVariant(1100, 0, false); }
+/* every width draws the column layout: charts keep the text column (DESIGN.md) */
+function drawPeer() { peerVariant(colW("peer"), 0, true); }
 
 function peerVariant(W, _H, mob) {
   const rowH = mob ? 30 : 34;
@@ -845,8 +616,8 @@ const bandChurn = b => (b.hire_rate + b.sep_rate) / 2;
 const ATOP = AGE.bands.find(b => b.band === LAD.top);
 const ABOT = AGE.bands.find(b => b.band === LAD.bottom);
 
-function drawAge() { MOBILE.matches ? ageVariant(colW("age"), true)
-                                    : ageVariant(1100, false); }
+/* every width draws the column layout: charts keep the text column (DESIGN.md) */
+function drawAge() { ageVariant(colW("age"), true); }
 
 function ageVariant(W, mob) {
   /* THE TEENAGE BAND IS OFF THIS SCALE, ON PURPOSE AND IN WRITING. It starts 74.7% of its
@@ -936,26 +707,6 @@ function ageVariant(W, mob) {
      reading context as the chart and sits directly above it. */
 }
 
-/* ============================================ 5. what it is on a shop floor */
-const FLOOR = 150;
-const perYr = hc => hc * meanChurn * 4;            // replacement hires in a year
-const perYrNow = hc => hc * recent4 * 4;
-
-/* The section head and its lede are static in index.html: the default 150-person case is
-   a single-vintage sentence guarded by churn-shop-floor, so it is markup, not output. */
-
-function calc() {
-  const raw = Number(document.getElementById("hc").value);
-  const hc = Number.isFinite(raw) ? Math.min(20000, Math.max(1, Math.round(raw))) : FLOOR;
-  /* Current rate leads, whole-series average follows. Leading with 10.8% put the
-     highest and least current of the page's three churn figures in front of a reader who
-     was already holding three. */
-  document.getElementById("calcout").innerHTML =
-    `At ${pc1(recent4)}, about <b>${N(perYrNow(hc))} replacement hires a year</b> and about ${N(perYrNow(hc))} departures. At the ${Q.length}-quarter average of ${pc1(meanChurn)}, about ${N(perYr(hc))} of each. Both estimates apply the region’s rate to your payroll.`;
-}
-document.getElementById("hc").addEventListener("input", calc);
-calc();
-
 /* ================================ tables, source lines, and the one note box
 
    CAVEAT INK. Each figure gets one source line and at most one limitation sentence,
@@ -1014,36 +765,8 @@ document.getElementById("agesrc").textContent =
   `${pc1(AOLDB.share_lo)} to ${pc1(AOLDB.share_hi)}, and the two do not overlap, so the ` +
   `rise survives the worst reading of the withheld cells.`;
 
-document.getElementById("flowtable").innerHTML = tableView("f",
-  "Quarterly hires, separations, the net flow of the two, and the separately counted headcount",
-  ["Quarter", "Hires", "Separations", "Net flow", "Jobs at quarter start", "Counties"],
-  Q.map(q => [label(q), N(q.hires), N(q.seps),
-    (q.net >= 0 ? "+" : "−") + N(Math.abs(q.net)), N(q.emp), q.counties]));
-/* The reconciliation, in prose, immediately under the table and above the source line.
-   It is derived end to end: the example quarter is the widest gap between the two
-   measures in the series, not a quarter somebody liked. */
-document.getElementById("flowreconcile").innerHTML =
-  `The Census counts hires and separations through the quarter and jobs at its start. These separate estimates point opposite ways in ${clashes.length} of the
-   ${pairs.length} quarter-to-quarter comparisons. The widest
-   gap of all is ${label(clash.q)}, where the ledger ran
-   ${N(Math.abs(clash.q.net))} jobs short while the headcount rose ${N(clash.d)} into the
-   next quarter. Across the whole series the
-   ledger reads ${tNet >= 0 ? "+" : "−"}${N(Math.abs(tNet))} and the headcount reads
-   ${N(stockFall)} fewer jobs, about ${stockPct.toFixed(0)}% down.`;
-/* The limitation is stated in terms a reader can act on, and the qualifier it carries
-   now also rides on the hero stat card, where +168 is first met. A number quoted three
-   times as a jobs gain and corrected once in grey type two screens below is a number
-   that will be quoted wrong. */
-document.getElementById("flowsrc").textContent =
-  `Source: ${D.meta.source}, NAICS ${NAICS}, ${FP.label} counties summed, ` +
-  `${D.meta.span[0]} to ${D.meta.span[1]}. The job count reads ${N(first.emp)} in ` +
-  `${label(first)} against ${N(last.emp)} in ${label(last)}. Aligning the flows to the ` +
-  `same ${pairs.length} quarters those two readings bracket still leaves them apart: ` +
-  `${netAligned >= 0 ? "+" : "−"}${N(Math.abs(netAligned))} on the ledger against ` +
-  `${N(stockFall)} fewer jobs on the count, so the mismatch is not an end effect.`;
-/* The job-count link (W4) follows the first line under a chart that prints 17,725; after
-   the standfirst it would push the first chart past its cold-open ceiling. */
-document.getElementById("flow-headcount").insertAdjacentHTML("afterend", PV.differsLink());
+/* The job-count link (W4) follows the sentence that prints the 17,725 headcount. */
+document.getElementById("headcount").insertAdjacentHTML("afterend", PV.differsLink());
 
 /* The measure and its direction now sit on the axis, and the dashed line names itself, so
    the subtitle keeps only what the eye cannot get from the plot: which line is which, and
@@ -1055,9 +778,8 @@ document.getElementById("ratesub").textContent =
   `${D.meta.span[0]} to ${D.meta.span[1]}.`;
 document.getElementById("ratetable").innerHTML = tableView("r",
   "Churn rate by quarter, and the same share averaged over a year",
-  ["Quarter", "Churn rate", "Averaged over a year", "Jobs"],
-  Q.map((q, i) => [label(q), pc1(q.churn_rate), rChurn[i] == null ? "—" : pc1(rChurn[i]),
-    N(q.emp)]));
+  ["Quarter", "Churn rate", "Averaged over a year"],
+  Q.map((q, i) => [label(q), pc1(q.churn_rate), rChurn[i] == null ? "—" : pc1(rChurn[i])]));
 /* The arithmetic the lede used to open with lives here instead: a reader who wants the
    formula can find it, and a reader who wants the reading gets it on the axis. */
 document.getElementById("ratesrc").textContent =
@@ -1098,7 +820,7 @@ document.getElementById("countysrc").textContent =
 
 
 /* ---------------------------------------------------------------- assemble */
-function drawAll() { drawPeer(); drawFlow(); drawRate(); drawSplit(); drawCounty(); drawAge(); }
+function drawAll() { drawPeer(); drawRate(); drawSplit(); drawCounty(); drawAge(); }
 drawAll();
 /* MEASURE THE FACE THAT WILL PAINT (the peers/app.js helper, same reasons). Lato ships with
    font-display:swap, so the first draw measures in the fallback. The page draws at once,
@@ -1148,14 +870,13 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
 const meth = await PV.methodology({page: "churn", meta: D.meta});
 meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
   <details class="fold">
-    <summary><h3>Notes behind the four figures</h3></summary>
+    <summary><h3>Notes behind the figures</h3></summary>
     <p>Across the period ${N(tHires)} jobs started and ${N(tSeps)} ended, so the region
       replaced about ${replMult.toFixed(1)} times its own opening workforce to finish with
       ${N(tNet)} more. The beginning-of-quarter count reads ${N(first.emp)} in
       ${label(first)} against ${N(last.emp)} in ${label(last)}: the Census publishes the
       headcount and the flows as separate estimates and they do not add up to one another,
-      which is why the net drawn on the flow chart is a ledger of flows rather
-      than the change in the stock.</p>
+      so their net is a ledger of flows rather than the change in the stock.</p>
     <p><b>Which of the two answers whether employment grew.</b> The headcount does. It is
       a count of jobs on a day, so a fall in it is fewer jobs; ${N(stockFall)} fewer here,
       about ${stockPct.toFixed(1)}% of the ${label(first)} level. The flow ledger answers
@@ -1172,10 +893,9 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       same industry are separate estimates with separate reference periods. Neither
       series here is seasonally adjusted, so the quarterly swing is real movement in the
       data and every trend on this page is read off a four-quarter average.</p>
-    <p>Every published quarter carries all ${FP.words} counties, so no bar on the flow
-      chart is a floor. ${last.year}Q4 is absent rather than zero: the Census has not
-      published it. Below 760px the flow chart aggregates quarters into years, which
-      changes the shape of the chart and none of its values, and carries its own title.</p>
+    <p>Every published quarter carries all ${FP.words} counties, so no quarterly figure
+      here is a floor. ${last.year}Q4 is absent rather than zero: the Census has not
+      published it.</p>
     <p><b>${FP.label}</b> is the earlier ${FP.words}-county region used for the local totals on this page. PIC&rsquo;s
       internal files also carry a different fourteen-county definition called NEO-14, which
       adds Crawford, Huron, Richland and Tuscarawas and leaves out Ashtabula and Trumbull. The
@@ -1197,7 +917,7 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
   </details>
   <details class="fold">
     <summary><h3>Why the earlier county peer comparison came down</h3></summary>
-    <p>The comparison at the top of this page is against whole states. An earlier version
+    <p>The comparison with six states is against whole states. An earlier version
       ended with a different one: six COUNTIES picked off a national ranking of payroll
       records, with Greenville County, South Carolina shown as holding its workers nearly
       twice as well. That one was removed rather than fixed, for three reasons, and the
@@ -1227,7 +947,7 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       says whether an employer kept anyone.</p>
   </details>
   <details class="fold">
-    <summary><h3>What the comparison at the top is, and three it still is not</h3></summary>
+    <summary><h3>What the state comparison is, and three it still is not</h3></summary>
     <p>It is <span class="mono">industry=326</span> on <span class="mono">for=state:</span>
       for seven states, unadjusted, over ${PW.quarters[0]} to ${PW.quarters.at(-1)}: the
       identical request the county pull makes with the geography changed. The six states

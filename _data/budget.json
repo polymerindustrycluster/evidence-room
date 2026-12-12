@@ -87,8 +87,8 @@
   },
   "churn": {
    "screens": 10.2,
-   "words_shown": 936,
-   "words_total": 5055,
+   "words_shown": 900,
+   "words_total": 4126,
    "standfirst_words": 46,
    "type_sizes": 5,
    "text_colours": 4,

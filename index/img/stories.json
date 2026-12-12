@@ -81,11 +81,11 @@
     }
   },
   "churn": {
-    "inputs": "08bf1c4180f26ad30c3568866c49c1d8aede250e9303b9068e9142d4c5f20cc4",
-    "alt": "Quarterly hires and separations in plastics and rubber manufacturing across twelve counties, hires drawn up from zero and separations down as negative jobs, with their sum as a net line that stays close to the zero axis.",
+    "inputs": "f7126fe6b458250829a1c2ed6eaf5049d61915d4c850b8d6f7cb77b72b6743b9",
+    "alt": "Quarterly turnover in plastics and rubber manufacturing across twelve counties, 2012Q1 to 2025Q3, with its yearly average and a dashed line at the 10.8% average of all 55 quarters. The yearly average peaks at 16.7% in 2022 and falls in every quarter after it, to 9.6%.",
     "figure": {
       "value": "10.8%",
-      "label": "average quarterly turnover",
+      "label": "average quarterly turnover, 2012–2025",
       "claim": "churn-average-rate"
     }
   },
