@@ -360,3 +360,15 @@ applies it to the shipped files, `derive_occupations.py` applies it at load, and
 `quarantine_patch.py` now refuses to touch a corrected file. **Still uncorrected:** the
 programs page draws a 1991–2023 national and Ohio series from the same mirror and carries
 the same three mis-dated years and the same missing collection year.
+
+## Rebuild to the house standard, 12 December 2026
+
+Headline "Production dominates US polymer jobs" (provisional; the alternative is the degree
+story, led by the University of Akron's 62% of the selected polymer degrees). The standfirst
+leads with the US production share and keeps "at least": the itemized rows set a floor. It
+names the pooled occupation (molding and casting machine setters, operators and tenders)
+rather than "molding-machine setters", and the quote does the same. The 58.7% tile is gone
+because the standfirst states it; `key_figure` carries it to the hub. The closer no longer
+draws a training conclusion and no longer ties Akron pay to the headline; the plant point
+about graduates is cut. Every chart draws its column layout at the column's width, so the
+wide 1,100-unit layouts are deleted.
