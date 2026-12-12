@@ -28,6 +28,10 @@
  * and CSS generated content are not text nodes, so they never enter.
  *
  * The correction summary counts log entries. Its numbers do not describe story figures.
+ * A <time> holds a date (the generated Revised and version lines): a page revised on the
+ * 11th printed an 11 that a figure bound to 11 read as its own (11 December 2026). Its
+ * digits are masked, not its words dropped, so the words around it keep their distance
+ * from a figure (PR #100 review: dropping them let "41 awards" pass on atlas).
  *
  * FRESHNESS. Each entry records the sha256 of the bundle it was read from. verify_nouns.py
  * recomputes it and FAILS a page whose dump is missing or was read from a different
@@ -72,7 +76,7 @@ for (const n of list) {
     while ((t = w.nextNode())) {
       const el = t.parentElement;
       if (el && el.closest(SKIP)) continue;
-      out.push(t.textContent);
+      out.push(el?.closest("time") ? t.textContent.replace(/\d/g, "#") : t.textContent);
     }
     return out.join(" ").replace(/[\s ]+/g, " ").trim();
   });

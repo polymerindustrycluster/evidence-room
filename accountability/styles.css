@@ -183,7 +183,7 @@
 .goalrow .g-b{margin:8px 0 0;font-size:var(--fs-4);line-height:1.55;color:var(--text);
   max-width:var(--measure)}
 .goalrow .g-cell{display:inline-block;margin:10px 0 0;padding:4px 10px;
-  border:1px dashed #9A9284;border-radius:11px;font-size:var(--fs-4);font-weight:700;
+  border:1px dashed #6A716D;border-radius:11px;font-size:var(--fs-4);font-weight:700;
   color:var(--muted);}
 
 /* ------------------------------------------------------------------------ band F lists

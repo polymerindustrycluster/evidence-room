@@ -68,7 +68,7 @@ try {
     ["Annual data slices", "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm"],
     ["Recount the withheld cells", "https://github.com/polymerindustrycluster/evidence-room/blob/main/_data/build/derive_unanswered_withheld_cells.py"],
   ]);
-  assert.match(await page.locator(".byline").textContent(), /Newest data retrieved 5 December 2026/);
+  assert.match(await page.locator(".pv-made .dateline").textContent(), /Newest data retrieved 5 December 2026/);
   console.log("Rendered U16 copy, credits, reproduction links and 16 entries and squares match");
 } finally {
   await browser.close();

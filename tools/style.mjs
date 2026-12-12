@@ -505,6 +505,23 @@ return {async check(n, p, b) {
     if (story) {
       const mount = document.querySelector("footer.foot #footcorr");
       if (!mount) out.push(["correction-footer-missing", "no footer mount"]);
+      /* NEWEST FIRST (DESIGN.md: the newest note stays in view). picviz folds every note
+         after the first under "Earlier corrections", so a footer in source order showed a
+         superseded 29 September note alone and folded the 30 September correction that
+         replaced it (PR #100 review, 11 December 2026). Each note's first date is its own. */
+      const fold = mount?.querySelector(":scope > details.pv-earlier");
+      if (fold) {
+        const MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        // Only a note that opens "Correction, <date>" carries a date of its own; a "What
+        // changed" fold belongs to the note above it. Both house date orders are read.
+        const day = e => { const t = e.textContent.replace(/\s+/g, " ").trim();
+          const m = t.match(/^Correction,? (?:(\d{1,2}) ([A-Z][a-z]+)|([A-Z][a-z]+) (\d{1,2}),) (20\d\d)/);
+          return m ? +m[5] * 10000 + (MON.indexOf(m[2] || m[3]) + 1) * 100 + +(m[1] || m[4]) : 0; };
+        const shown = Math.max(0, ...[...mount.children].filter(e => e !== fold && !e.matches("h2,h3")).map(day));
+        for (const e of fold.children)
+          if (e.localName !== "summary" && day(e) > shown)
+            out.push(["correction-newer-folded", e.textContent.replace(/\s+/g, " ").trim().slice(0, 70)]);
+      }
       for (const el of document.querySelectorAll("p,li,dd,figcaption,blockquote,aside,div,section,span,b,strong")) {
         if (mount?.contains(el) || el.closest("[data-verbatim],noscript")) continue;
         const text = el.textContent.trim();

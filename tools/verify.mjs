@@ -11,7 +11,7 @@
    one colour (an image or gradient under the text) is reported as unmeasured and fails.
    Until 5 October 2026 .eyebrow was exempt, the brand lime at 4.12:1 on --ink, pending
    John's call; he made it (lighten the lime on the hero only), so nothing is exempt now. */
-import {CONVERTED, OPENING, lacks} from "./_mode.mjs";
+import {OPENING, lacks, storyOpening} from "./_mode.mjs";
 import {readdirSync, existsSync, readFileSync, realpathSync, statSync} from "fs";
 import {spawnSync} from "child_process";
 import {resolve, dirname, sep} from "path";
@@ -292,9 +292,9 @@ for (const name of names) {
     if (pc.bad.length) out.push(`${tag}:contrast-rendered ${pc.bad.length} under AA: ${pc.bad.slice(0, 3).join(", ")}`);
     if (pc.unmeasured.length) out.push(`${tag}:contrast-rendered UNMEASURED ${pc.unmeasured.slice(0, 3).join(", ")}`);
     if (tag === "1440") out.push(`svg=${r.svgs} tables=${r.tables} hero-text=${r.contrast.n} hero-text-rendered=${pc.n}`);
-    /* the contrast checks read .mast and .hero: a converted page without .hero would measure the masthead alone */
-    if (tag === "1440") for (const sel of await page.evaluate(lacks, [[OPENING.hero, OPENING.h1, OPENING.stand], CONVERTED]))
-      out.push(`${tag}:converted page has no ${sel}`);
+    /* the contrast checks read .mast and .hero: a story without .hero would measure the masthead alone */
+    if (tag === "1440" && storyOpening(name)) for (const sel of await page.evaluate(lacks, [OPENING.hero, OPENING.h1, OPENING.stand]))
+      out.push(`${tag}:story page has no ${sel}`);
     const oo = await openOverflow(page);
     if (oo.over > 1) out.push(`${tag}:overflow-open ${oo.over}px (${oo.who}) with every disclosure open`);
     await page.close();

@@ -95,8 +95,9 @@ test("shared probes keep independent findings and reject state contamination", a
 });
 
 test("the extracted alt-text probe still catches its own missing-description defect", async () => {
+  // An unlisted slug is a story page, so the sample carries the story opening's main .chart svg.
   await withPage(async p => {
-    await gotoReady(p, html('<figure><svg role="img" width="300" height="200"><title>This chart describes the measured employment in eight industries.</title><text x="20" y="30">8</text></svg></figure>'));
+    await gotoReady(p, html('<main><figure class="chart"><svg role="img" width="300" height="200"><title>This chart describes the measured employment in eight industries.</title><text x="20" y="30">8</text></svg></figure></main>'));
     const clean = alttext(["sample"], {log() {}});
     await clean.check("sample", p);
     assert.equal(clean.finish(), 0);

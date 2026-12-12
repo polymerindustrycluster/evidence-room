@@ -1,11 +1,11 @@
-/* EVERY NUMBER ON A CONVERTED PAGE WAS ON THE PAGE BEFORE (spec 161, sections 6 and 11.11).
+/* EVERY NUMBER ON A REDESIGNED PAGE WAS ON THE PAGE BEFORE (spec 161, sections 6 and 11.11).
  *
  *   node tools/numbers.mjs check [names...]       compare dist/<name>.html with the frozen dump
  *   node tools/numbers.mjs dump --out=DIR [names...]   write the dump (run from a clean checkout)
  *
  * The frozen dump in _data/numbers-frozen/ was taken once, from a clean checkout at the commit
  * its MANIFEST.json names, never from the live site: a check against the live site would pass
- * in silence once a converted page deployed. Both modes read the same text the same way: the
+ * in silence once a redesigned page deployed. Both modes read the same text the same way: the
  * text of <main> and <footer> with every fold and the how-we-checked box open, every SVG <text>,
  * <title> and <desc>, the page <title>, and every aria-label and alt, at 390 x 844 and 1440 x 900.
  *

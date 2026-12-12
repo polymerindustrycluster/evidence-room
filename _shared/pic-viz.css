@@ -28,7 +28,7 @@
   src:url("fonts/lato-900-latin-ext.woff2") format("woff2");
   unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 
-/* Fraunces, the headline face of the 9 December template (body.pv-v2 only; DECISIONS.md,
+/* Fraunces, the headline face of the 9 December template (DECISIONS.md,
    9 December 2026). SIL Open Font License 1.1: _shared/fonts/OFL-Fraunces.txt. Variable weight,
    latin, 37 KB. To change the face back, change --display below. */
 @font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;
@@ -158,14 +158,8 @@ footer .pv-status{margin:0 auto 18px}
 /* Tightened 2026-08-18: at 52/42 the hero plus stat row ran ~1,100px on the longest pages
    and the first chart arrived at 1,300px — a laptop saw a dark screen with a headline and
    four numbers and no evidence. Editorial pages put a chart above the fold. */
-/* White ground since December 2026 (DESIGN.md): the hero's text sits on the page, and the
-   one filled box on a story is .hero-viz below, whose marks are drawn for a dark ground. */
+/* White ground since December 2026 (DESIGN.md): the hero's text and chart sit on the page. */
 .hero{color:var(--text);padding:44px 0 0;position:relative}
-/* The glow stays, but not behind the eyebrow: over it the 12px lime fell to 3.78:1
-   (accountability at 390), under the 4.5:1 its size needs. A mask clears the glow from
-   the eyebrow's band, the hero's top padding plus two lines, and brings it back in full
-   by the headline. tools/verify.mjs measures the rendered pixels behind the text, so the
-   glow cannot creep back over it unseen (John's decision, 5 October 2026). */
 .hero .wrap{position:relative}
 .eyebrow{margin:0 0 8px;font-size:var(--fs-4);font-weight:700;color:var(--muted)}
 /* The stat row used to be exempt from the figure cap "because four stats need the full
@@ -367,7 +361,7 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
 .pv-method-fold[open] > summary h2::after{content:" \2212"}
 .pv-method-fold > summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .pv-method-line{margin:12px 0 0;max-width:var(--measure);font-size:var(--fs-4);color:var(--muted)}
-.pv-method .wrap > .pv-attrib{margin:16px 0 0;max-width:var(--measure)}
+.pv-method .wrap > .pv-attrib{margin:16px auto 0;max-width:var(--measure)}
 /* A FLOW, not a grid. These panels are wildly uneven — a two-line source list next to a
    six-line note on what was checked — and a row grid aligns every panel in a row to the
    tallest one, so the short panels sat above holes the height of the longest. Multi-column
@@ -475,22 +469,11 @@ details.pv-table:not([open]) .pv-tablewrap{display:none}
 .pv-method-grid{margin-left:auto;margin-right:auto}
 
 @media (min-width:761px){
-  body:has(footer.foot){   /* both layouts: the tokens; the layout below is the old one only */
+  body:has(footer.foot){   /* the column's widths; the template below lays the column out */
     --measure:678px;
     --figure:min(980px, calc(100vw - 64px));
     --figure-narrow:var(--measure);
   }
-  body:has(footer.foot):where(:not(.pv-v2)) .wrap{
-    /* The wrap contains chart ink. Its end padding leaves one text column for normal flow. */
-    width:calc(var(--figure) + 64px);max-width:100%;margin-inline:auto;
-    padding-inline:32px calc(var(--figure) - var(--measure) + 32px);
-  }
-  body:has(footer.foot):where(:not(.pv-v2)) .closer .wrap{width:var(--measure);padding-inline:0;margin-inline:max(32px, calc((100% - 980px) / 2)) 0}
-  body:has(footer.foot):where(:not(.pv-v2)) :is(main,footer,.hero) .wrap > *{margin-inline:0}
-  body:has(footer.foot):where(:not(.pv-v2)) .wrap > .chart:not(.narrow),
-  body:has(footer.foot):where(:not(.pv-v2)) .wide-table:is(.board,.tablewrap,.table-scroll),
-  body:has(footer.foot):where(:not(.pv-v2)) .wide-table .pv-tablewrap{width:var(--figure);max-width:var(--figure)}
-  body:has(footer.foot):where(:not(.pv-v2)) .hero .hero-viz{width:100%;margin-inline:0}
 }
 
 /* ------------------------------------------------------- FIGURE CHROME, PROMOTED
@@ -563,17 +546,6 @@ th.pv-sortable[aria-sort="descending"]::after{content:" ↓";opacity:1;color:var
    promoted pages used the class unstyled: a convention defined per page is a convention
    only the page it was invented on gets right (same lesson as .fig-title). The realwage
    values are canonical; scorecard's 24px top margin was the only divergence and it loses. */
-/* THE ONE FILLED BOX (DESIGN.md): its marks are drawn for a dark ground. */
-/* The panel is the measure plus its 18px padding on each side, set 18px outboard, so the
-   chart and any caption inside it start and stop on the page's text rail. One expression
-   serves centred pages and left-rail (story.css) pages: there the measure fills the wrap. */
-.hero .wrap > .hero-viz{width:calc(var(--measure) + 36px);max-width:none;background:var(--panel);
-  margin:24px 0 0 calc((100% - var(--measure)) / 2 - 18px);color:#fff;padding:18px 18px 10px}
-/* text a page writes on the panel is white, the panel's one text colour; an opened table
-   view keeps its own light ground */
-.hero .wrap > .hero-viz :is(p,span,b,a,summary):not(.pv-tablewrap *){color:#fff}
-.hero-viz > *, .hero-viz .pv-table > summary{max-width:100%;margin-inline:0}
-.hero-viz svg{width:100%;height:auto;display:block;overflow:visible}
 
 /* Table-drawer notes, promoted 2026-09-01: five pages defined .tnote in three dialects,
  * and every one left-aligned it (margin:...0...) so drawer prose sat on the FIGURE rail
@@ -684,88 +656,87 @@ details.pv-more > *{--measure:100%;margin-left:0;margin-right:0}
 @media (min-width:641px){ .hero-row:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:640px){ .hero-row{grid-template-columns:1fr;gap:16px 0} }
 
-/* ===================================================== THE 9 DECEMBER TEMPLATE (body.pv-v2)
- * DESIGN.md and DECISIONS.md, 9 December 2026. A story opts in with one class on the body element, and
- * every rule below is scoped to that class, so a page without it renders as it did. The
- * gates read the same class (tools/_mode.mjs) and hold a converted page to these rules.
+/* ===================================================== THE 9 DECEMBER TEMPLATE
+ * DESIGN.md and DECISIONS.md, 9 and 11 December 2026. One layout for every page but the hub,
+ * which has its own sheet (index/styles.css); the rules keep the specificity of one class.
+ * Which rules a gate holds a page to follows from its kind (tools/_mode.mjs).
  *
  * One centred column: text 678 px, the opening chart and any wide chart 980 px, on one centre.
  * Type: four sizes on a phone (34, 21, 17, 13) and five on a desktop (56, 28, 21, 18, 13);
  * the standfirst shares the section heading's size on a phone, so a page keeps to its
  * ceiling of five (the owner's ruling, "keep 5; fit the look"). Three text colours: ink for
  * headings, charcoal for text, teal for links. Fraunces for headlines, behind --display. */
-body.pv-v2{
+body:not(.hub){
   --head:#141A1C; --body:#585955; --text:var(--body); --muted:var(--body);
   --display:Fraunces,Georgia,serif; --display-weight:640; --display-track:-.02em;
   --fs-1:56px; --fs-2:28px; --fs-stand:21px; --fs-3:18px; --fs-4:13px;
   color:var(--text);
 }
-@media (max-width:640px){ body.pv-v2{--fs-1:34px; --fs-2:21px; --fs-stand:var(--fs-2); --fs-3:17px} }
-body.pv-v2 :is(h1,h2,h3,.fig-title){color:var(--head)}
-body.pv-v2 main :is(h1,h2){font-family:var(--display);font-weight:var(--display-weight);
+@media (max-width:640px){ body:not(.hub){--fs-1:34px; --fs-2:21px; --fs-stand:var(--fs-2); --fs-3:17px} }
+body:not(.hub) :is(h1,h2,h3,.fig-title){color:var(--head)}
+body:not(.hub) main :is(h1,h2){font-family:var(--display);font-weight:var(--display-weight);
   letter-spacing:var(--display-track);text-wrap:balance}
 
 /* the masthead: white, the colour mark, the name in sentence case */
-body.pv-v2 .mast{background:#fff;color:var(--head);border-bottom:1px solid var(--line)}
-body.pv-v2 .mast :is(.mast-home,.mast-all,span){color:var(--head)}
-body.pv-v2 .mast strong{text-transform:none;letter-spacing:0;font-size:14px}
-body.pv-v2 .mast .mast-all{font-size:13px}
-body.pv-v2 .pv-mark #path3{fill:#964182 !important}
-body.pv-v2 .pv-mark :is(#path2,#path4,#path5){fill:#50524F !important}
-body.pv-v2 .pv-mark #path6{fill:#ABD920 !important}
-body.pv-v2 .pv-mark #path7{fill:#E65235 !important}
-body.pv-v2 .pv-mark #path8{fill:#F8A02F !important}
-body.pv-v2 .pv-mark #path9{fill:#7AD3D5 !important}
-body.pv-v2 .pv-mark #path10{fill:#388BA1 !important}
+body:not(.hub) .mast{background:#fff;color:var(--head);border-bottom:1px solid var(--line)}
+body:not(.hub) .mast :is(.mast-home,.mast-all,span){color:var(--head)}
+body:not(.hub) .mast strong{text-transform:none;letter-spacing:0;font-size:14px}
+body:not(.hub) .mast .mast-all{font-size:13px}
+body:not(.hub) .pv-mark #path3{fill:#964182 !important}
+body:not(.hub) .pv-mark :is(#path2,#path4,#path5){fill:#50524F !important}
+body:not(.hub) .pv-mark #path6{fill:#ABD920 !important}
+body:not(.hub) .pv-mark #path7{fill:#E65235 !important}
+body:not(.hub) .pv-mark #path8{fill:#F8A02F !important}
+body:not(.hub) .pv-mark #path9{fill:#7AD3D5 !important}
+body:not(.hub) .pv-mark #path10{fill:#388BA1 !important}
 
 /* the column: every block takes the text measure on the page's centre; a wide chart or table
    takes the figure width on the same centre */
-body.pv-v2 :is(main,footer) .wrap > *{max-width:var(--measure);margin-inline:auto}
-body.pv-v2 :is(main,footer) .wrap > :is(.chart:not(.narrow),.wide-table:is(.board,.tablewrap,.table-scroll)){max-width:var(--figure)}
+body:not(.hub) :is(main,footer) .wrap > *{max-width:var(--measure);margin-inline:auto}
+body:not(.hub) :is(main,footer) .wrap > :is(.chart:not(.narrow),.wide-table:is(.board,.tablewrap,.table-scroll)){max-width:var(--figure)}
 @media (min-width:761px){
-  body.pv-v2 .closer .wrap{max-width:var(--measure);padding-inline:0}
+  body:not(.hub) .closer .wrap{max-width:var(--measure);padding-inline:0}
   /* a table twin under a text-width block breaks out to the figure width, evenly on both sides */
-  body.pv-v2 .wide-table:not(.board,.tablewrap,.table-scroll) .pv-tablewrap{width:var(--figure);max-width:var(--figure);
+  body:not(.hub) .wide-table:not(.board,.tablewrap,.table-scroll) .pv-tablewrap{width:var(--figure);max-width:var(--figure);
     margin-inline:calc((100% - var(--figure)) / 2)}
 }
 
 /* the opening: question, headline, standfirst, credit, then the best chart on white */
-body.pv-v2 .hero{padding:48px 0 0;background:none}
-body.pv-v2 .hero::before,body.pv-v2 .hero::after{content:none}
-body.pv-v2 .hero .wrap > :is(.eyebrow,h1,.stand,.byline,.pv-made){text-align:center}
-body.pv-v2 .hero .eyebrow{font-weight:400;margin-bottom:10px}
-body.pv-v2 .hero h1{font-size:var(--fs-1);line-height:1.05}
-body.pv-v2 .hero h1 em{color:inherit}
-body.pv-v2 .hero .stand{font-size:var(--fs-stand);line-height:1.45;margin-top:20px}
-body.pv-v2 .hero .wrap > .byline{margin-top:16px}
-body.pv-v2 .byline b{color:var(--head)}
-body.pv-v2 .hero .chart{margin-top:36px}
+body:not(.hub) .hero{padding:48px 0 0;background:none}
+body:not(.hub) .hero .wrap > :is(.eyebrow,h1,.stand,.byline,.pv-made){text-align:center}
+body:not(.hub) .hero .eyebrow{font-weight:400;margin-bottom:10px}
+body:not(.hub) .hero h1{font-size:var(--fs-1);line-height:1.05}
+body:not(.hub) .hero h1 em{color:inherit}
+body:not(.hub) .hero .stand{font-size:var(--fs-stand);line-height:1.45;margin-top:20px}
+body:not(.hub) .hero .wrap > .byline{margin-top:16px}
+body:not(.hub) .byline b{color:var(--head)}
+body:not(.hub) .hero .chart{margin-top:36px}
 @media (max-width:640px){
-  body.pv-v2 .hero{padding-top:28px}
-  body.pv-v2 .hero .wrap > :is(.eyebrow,h1,.stand,.byline,.pv-made){text-align:left}
+  body:not(.hub) .hero{padding-top:28px}
+  body:not(.hub) .hero .wrap > :is(.eyebrow,h1,.stand,.byline,.pv-made){text-align:left}
 }
 
 /* sections: a heading that states a finding, its prose, one chart */
-body.pv-v2 section.beat{padding:72px 0 0}
-body.pv-v2 section.beat h2{font-size:var(--fs-2);line-height:1.15;margin-bottom:14px}
-body.pv-v2 :is(.lede,.body){font-size:var(--fs-3);line-height:1.6;margin-top:14px}
-body.pv-v2 .fig-title{font-size:var(--fs-3)}
-@media (max-width:640px){ body.pv-v2 section.beat{padding-top:52px} }
+body:not(.hub) section.beat{padding:72px 0 0}
+body:not(.hub) section.beat h2{font-size:var(--fs-2);line-height:1.15;margin-bottom:14px}
+body:not(.hub) :is(.lede,.body){font-size:var(--fs-3);line-height:1.6;margin-top:14px}
+body:not(.hub) .fig-title{font-size:var(--fs-3)}
+@media (max-width:640px){ body:not(.hub) section.beat{padding-top:52px} }
 
 /* "This finding breaks if": a rule above, a hairline below */
-body.pv-v2 .wrap > .pv-breaks{margin:28px auto 30px;padding:14px 0;font-size:var(--fs-3);
+body:not(.hub) .wrap > .pv-breaks{margin:28px auto 30px;padding:14px 0;font-size:var(--fs-3);
   border-top:2px solid var(--head);border-bottom:1px solid var(--line)}
 
 /* the fold list: each story fold one ruled row, named for what it opens */
-body.pv-v2 main details.pv-more{border-bottom:1px solid var(--line);padding:12px 0;margin-top:0}
-body.pv-v2 main details.pv-more > summary{font-size:var(--fs-3)}
+body:not(.hub) main details.pv-more{border-bottom:1px solid var(--line);padding:12px 0;margin-top:0}
+body:not(.hub) main details.pv-more > summary{font-size:var(--fs-3)}
 
 /* chart text: sentence case, as every other label */
-body.pv-v2 .pv-axlab{text-transform:none;letter-spacing:0}
+body:not(.hub) .pv-axlab{text-transform:none;letter-spacing:0}
 
 /* the footer: dated corrections first, the newest shown and the rest under one link */
-body.pv-v2 footer .wrap{border-top:1px solid var(--line);padding-top:26px}
-body.pv-v2 #footcorr details.pv-earlier > summary{font-size:var(--fs-4)}
+body:not(.hub) footer .wrap{border-top:1px solid var(--line);padding-top:26px}
+body:not(.hub) #footcorr details.pv-earlier > summary{font-size:var(--fs-4)}
 
 /* THE FOLDS BEFORE THE CLOSER ARE ONE RUN OF ROWS (UI review, 11 December 2026): the
    methodology heading took a finding's size and three bands of padding sat between the last

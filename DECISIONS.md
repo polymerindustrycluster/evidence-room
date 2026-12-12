@@ -6,6 +6,19 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-11 — One layout; a page's kind replaces the class test (the owner's spec, item 11.16)
+
+The old layout and the switch are gone. Every page but the hub takes the 9 December template
+(white masthead, Fraunces headlines, the centred column, the template's type and colour); the hub
+keeps its own sheet. The reference pages and Key figures take the type and the column, not the
+story structure: no sections, key figure or headline length. Scorecard's opening chart left its
+dark panel for white. The class `pv-v2` is retired from every page.
+
+What replaced the class test: `tools/_mode.mjs` names each page's kind by slug (hub, story,
+Key figures, reference; an unlisted slug is a story), and the gates hold the story opening to
+every story and to sources, which the owner held to it on 10 December. A gate reads the kind
+from the page's name, never from the page.
+
 ## 2026-12-11 — Scorecard and Accountability need pitch records too; four pages are exempt by name (the owner)
 
 Scorecard and Accountability have no hub card, but readers act on their claims, so the owner

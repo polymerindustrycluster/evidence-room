@@ -126,14 +126,13 @@ const TAL = D.talent;
    columns and they are the reason the table exists. This strip only has to put the
    coverage shape in the first screen and hand the reader on.
 
-   COLOUR ON THE DARK HERO. The site's chart inks are mixed for #FAF9F7 paper and cannot
-   be reused here: INK is #0C6473, which IS this ground, and the dark half of the SEQ
-   ramp measures under 3:1 against it. So this strip draws in lightened hero inks — a
-   near-white fill, a white dashed outline, a white wash — and the group letters take a
-   lightened lime, #CFE85C at 4.97:1, where the page's own --lime (#B8D637) reaches only
-   4.12:1 and would fail the 4.5:1 floor for body-size text. */
-const O_FILL = "#EAF3F4", O_EDGE = "rgba(255,255,255,.66)", O_CTX = "rgba(255,255,255,.30)",
-      O_LIME = "#CFE85C", O_MUTE = "#CDE6EA";
+   COLOUR ON WHITE (DECISIONS.md, 11 December 2026: the page takes the one template, and no
+   chart sits on a dark ground). Every ink is a colour token in _shared/pic-viz.css: computed
+   squares and the finding in teal ink, the vault outline in the same ink, dashed, context in
+   the axis grey the table below uses for the same rows, labels in heading ink, the key and
+   the context tally in the muted axis ink. */
+const O_FILL = "#0C6473", O_EDGE = "#0C6473", O_CTX = "#BDB7AC",
+      O_LIME = "#0C6473", O_MUTE = "#6A716D", O_HEAD = "#141A1C";
 
 /* Each row carries the group's WHOLE title, not its first word. The shorthand this strip
    replaces printed group B as "Federal", and group B's entire finding is that the money
@@ -193,7 +192,7 @@ function drawOpen() {
              : `${C.public} of the ${C.accountable} rows PIC answers for compute from `
                + `a public record`,
     {x: m.l, y: M ? 20 : 19, "font-size": M ? 15 : 16, "font-weight": M ? 700 : 900,
-     fill: "#fff"});
+     fill: O_HEAD});
   /* Shorter on the phone: the long form ran 42 units past a 360px column. */
   txt(svg, M ? `Membership and revenue: all ${C.vault_in_a} rows blank.`
              : `The ${C.vault_in_a} rows on membership and revenue are all blank.`,
@@ -207,10 +206,10 @@ function drawOpen() {
     const top = TOP[i], label = top + (M ? 12 : 20), tally = top + (M ? 34 : 20);
     txt(svg, g.key, {x: m.l, y: label, "font-size": 15, "font-weight": 900, fill: O_LIME});
     txt(svg, g.title, {x: m.l + (M ? 16 : 18), y: label, "font-size": 15,
-      "font-weight": 700, fill: "#fff"});
+      "font-weight": 700, fill: O_HEAD});
     txt(svg, g.tally, {x: m.l + w, y: tally, "text-anchor": "end",
       "font-size": 15, "font-weight": 700, fill: g.key === "D" ? O_MUTE
-        : g.tally.startsWith("0 ") ? O_LIME : "#fff"});
+        : g.tally.startsWith("0 ") ? O_LIME : O_HEAD});
     g.cells.forEach((s, j) =>
       openCell(svg, s, SX + j * CELL, top + (M ? 20 : 3), SQ));
   });
@@ -219,7 +218,7 @@ function drawOpen() {
      the regional economy, not PIC's performance, and this page exists partly to refuse
      the averaging of the two. */
   el("line", {x1: m.l, y1: RULE, x2: m.l + w, y2: RULE,
-    stroke: "rgba(255,255,255,.24)", "stroke-width": 1}, svg);
+    stroke: "#DDD9D2", "stroke-width": 1}, svg);
 
   /* The key, so the strip reads cold from its own labels. Three items on one row at 700
      units; stacked on the phone, where one row of three overruns the column. The advance
@@ -355,8 +354,8 @@ function hatch(svg, id) {
   const defs = el("defs", {}, svg);
   const p = el("pattern", {id, width: 7, height: 7, patternUnits: "userSpaceOnUse",
     patternTransform: "rotate(45)"}, defs);
-  el("rect", {width: 7, height: 7, fill: "#EFEAE2"}, p);
-  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#9A9284", "stroke-width": 2.6}, p);
+  el("rect", {width: 7, height: 7, fill: "#FAF9F7"}, p);
+  el("line", {x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#BDB7AC", "stroke-width": 2.6}, p);
 }
 
 const maxAward = Math.max(...DEL.sources.map(s => s.award));
@@ -379,7 +378,7 @@ function deliveryDesktop() {
       fill: INK, rx: 3}, svg);
     if (s.unassigned > 0)
       el("rect", {x: xs(s.assigned), y, width: xs(s.award) - xs(s.assigned), height: bh,
-        fill: "url(#schatch)", stroke: "#9A9284", "stroke-width": 1,
+        fill: "url(#schatch)", stroke: "#6A716D", "stroke-width": 1,
         "stroke-dasharray": "4 3", rx: 3}, svg);
   });
 
@@ -394,7 +393,7 @@ function deliveryDesktop() {
     /* The status line is written by derive_scorecard.py so sc-executed can read it. */
     txt(svg, s.label,
       {x: xs(s.award) + 14, y: y + 29, class: "pv-labq",
-       fill: s.unassigned ? "#7A7263" : "var(--pv-muted)"});
+       fill: s.unassigned ? "#3A4448" : "var(--pv-muted)"});
   });
 
   /* No leader line to the Ohio hatch. The first version drew one and it crossed the EDA
@@ -489,7 +488,7 @@ function deliveryMobile() {
       height: barH, fill: INK, rx: 3}, svg);
     if (s.unassigned > 0)
       el("rect", {x: xs(s.assigned), y: y + barY, width: xs(s.award) - xs(s.assigned),
-        height: barH, fill: "url(#schatch)", stroke: "#9A9284", "stroke-width": 1,
+        height: barH, fill: "url(#schatch)", stroke: "#6A716D", "stroke-width": 1,
         "stroke-dasharray": "4 3", rx: 3}, svg);
     txt(svg, s.short, {x: m.l, y: y + nameY, class: "pv-lab"});
     txt(svg, amt, {x: stack ? m.l : m.l + nw + GAP, y: y + amtY, class: "pv-labq"});
