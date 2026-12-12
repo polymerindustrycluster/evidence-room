@@ -99,11 +99,11 @@
     }
   },
   "realwage": {
-    "inputs": "eba7b6b334b4e25029c91cbb1cf999c85849651734d386ca8fa9adc9180fdd37",
-    "alt": "Each of 29 matched metros drawn twice, by average weekly wage and its purchasing power. Akron ranks 13th and 8th, above both medians.",
+    "inputs": "d983830cc97820b34cfeed204aa2f8f81cab532ad3837be74396f2313625a0f7",
+    "alt": "The 29 metros with at least 2,000 plastics and rubber jobs, ranked by what the 2024 average weekly wage buys at US-average prices. Akron’s $1,291 a week buys like $1,383, 8th; on the wage alone it ranks 13th.",
     "figure": {
       "value": "#8",
-      "label": "of 29 polymer metros, on what the pay buys",
+      "label": "of 29 metros with 2,000+ plastics and rubber jobs, on what the 2024 average weekly wage buys",
       "claim": "rw-flip"
     }
   },
