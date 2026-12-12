@@ -1175,6 +1175,13 @@
   ],
   "funding-map": [
    {
+    "id": "2026-12-12-5",
+    "date": "2026-12-12",
+    "title": "What a recipient is, and the sorted total, funding-map",
+    "first": "The page counted its twenty-one recipients as organizations.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -1769,8 +1776,8 @@
     "id": "2026-12-12-4",
     "date": "2026-12-12",
     "title": "Occupation group, wage ratios and a missing survey error, occupations",
-    "first": "The page called occupation code 51-4072 \"molding-machine setters\".",
-    "pages": 2
+    "first": "The page called one occupation group \"molding-machine setters\".",
+    "pages": 1
    },
    {
     "id": "2026-12-11-1",
@@ -3212,13 +3219,6 @@
    }
   ],
   "wages": [
-   {
-    "id": "2026-12-12-4",
-    "date": "2026-12-12",
-    "title": "Occupation group, wage ratios and a missing survey error, occupations",
-    "first": "The page called occupation code 51-4072 \"molding-machine setters\".",
-    "pages": 2
-   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

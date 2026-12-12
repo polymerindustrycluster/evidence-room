@@ -21,13 +21,13 @@
   },
   "plant": [
     {
-      "text": "At a 150-person plant that holds its payroll steady and refills every departure, the region’s 9.6% turnover for 2024Q4–2025Q3 comes to about fourteen hires a quarter, or about 58 a year. That is what the plant hires, not what training programs must supply.",
+      "text": "At a 150-person plant that holds its payroll steady and refills every departure, the region’s 9.6% turnover for 2024Q4–2025Q3 comes to about fourteen hires a quarter, or about 58 a year: what the plant hires, not what training programs must supply.",
       "claims": [
         "churn-shop-floor"
       ]
     },
     {
-      "text": "Count retirements in your own records: if everyone reaching 65 retired and every one of those jobs were refilled, age would account for about 400 of the region’s 6,626 hires in those four quarters. That 400 is not a floor: the region recorded 7,157 separations against those hires, so some departures were not refilled.",
+      "text": "Count retirements in your own records: if everyone reaching 65 retired and every one of those jobs were refilled, age would account for about 400 of the region’s 6,626 hires in those four quarters, which is not a floor, since the region recorded 7,157 separations against those hires.",
       "claims": [
         "churn-pipeline-floor"
       ]
@@ -409,7 +409,7 @@
     },
     {
       "id": "churn-shop-floor",
-      "text": "At a 150-person plant, the current 9.6% quarterly churn is about fourteen hires and fourteen departures a quarter, five of each in a month, and about 58 replacement hires a year; the 55-quarter average of 10.8% is sixteen and sixteen, and about 65 a year.",
+      "text": "At a 150-person plant, the current 9.6% quarterly churn (2024Q4–2025Q3) is about fourteen hires and fourteen departures a quarter, five of each in a month, and about 58 replacement hires a year; the 55-quarter average of 10.8% is sixteen and sixteen, and about 65 a year.",
       "source": "derived: the recent four-quarter churn rate applied to a 150-person plant",
       "assert": "tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4, 0) == '14' and tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4 / 3, 0) == '5' and tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4 * 4, 0) == '58' and tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters']) / len(D['ch']['quarters']), 0) == '16' and tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters']) / len(D['ch']['quarters']) / 3, 0) == '5' and tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters']) / len(D['ch']['quarters']) * 4, 0) == '65'",
       "actual": "(tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4, 0), tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4 / 3, 0), tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4 * 4, 0), tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters']) / len(D['ch']['quarters']), 0), tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters']) / len(D['ch']['quarters']) / 3, 0), tofixed(150 * sum(q['churn_rate'] for q in D['ch']['quarters']) / len(D['ch']['quarters']) * 4, 0))",

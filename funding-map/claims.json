@@ -20,7 +20,7 @@
     {
       "id": "hero-awards-match",
       "text": "$85.3M awarded by government, plus $21.0M partners promised to add beside it, the match and cost share. The $85.3M is the H1's key figure and the hero's first stat card; the $21.0M is the second card and the standfirst's 'promised $21.0 million more beside it'; the verdict and the closer carry $85.3M and the table foots against $85,335,784. The match is labelled 'promised, not awarded' on its own card because it is money others agreed to put in, not government money and not money spent, and reading it as awarded is what the old $106 million headline invited.",
-      "source": "meta.totals.awards and meta.totals.match; awards and match; EDA, Ohio; register as of 13 August 2026",
+      "source": "meta.totals.awards and meta.totals.match; public awards; EDA, Ohio; register as of 13 August 2026",
       "scope": {"industry": "public awards", "place": "Greater Akron", "period": "to Aug 2026", "source": "EDA, Ohio", "unchipped": "tile cut: the standfirst states this figure and one key figure leads the page"},
       "assert": "D['meta']['totals']['awards'] == 85335784 and D['meta']['totals']['match'] == 20954667 and abs(D['meta']['totals']['awards'] / 1e6 - 85.3) <= 0.05 and abs(D['meta']['totals']['match'] / 1e6 - 21.0) <= 0.05",
       "actual": "(D['meta']['totals']['awards'], D['meta']['totals']['match'])",
