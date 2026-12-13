@@ -68,13 +68,13 @@ const short = a => M.metros[a].short;
 const SHORT = {
   "51-4072": "Molding and casting workers", "51-2090": "Assemblers and fabricators",
   "51-1011": "Production supervisors", "51-9061": "Inspectors and testers",
-  "51-4021": "Extruding machine setters, operators, tenders", "53-7062": "Laborers and material movers",
-  "51-9041": "Forming and pressing setters, operators, tenders", "53-7064": "Packers, hand",
+  "51-4021": "Extruding machine workers", "53-7062": "Laborers and material movers",
+  "51-9041": "Forming and pressing machine workers", "53-7064": "Packers, hand",
   "51-9197": "Tire builders", "49-9041": "Industrial machinery mechanics",
   "49-9071": "Maintenance and repair workers", "43-5071": "Shipping and receiving clerks",
-  "17-2112": "Industrial engineers", "51-4031": "Cutting and press setters, operators, tenders",
-  "51-4081": "Multiple machine tool setters, operators, tenders", "51-9111": "Packaging machine operators, tenders",
-  "51-9011": "Chemical equipment operators, tenders", "51-9023": "Mixing and blending setters, operators, tenders",
+  "17-2112": "Industrial engineers", "51-4031": "Cutting and press machine workers",
+  "51-4081": "Multiple machine tool workers", "51-9111": "Packaging machine operators, tenders",
+  "51-9011": "Chemical equipment operators, tenders", "51-9023": "Mixing and blending machine workers",
   "11-3051": "Industrial production managers", "17-2041": "Chemical engineers",
   "17-2131": "Materials engineers", "19-2031": "Chemists", "19-2032": "Materials scientists",
   "17-2141": "Mechanical engineers", "17-3026": "Industrial engineering technicians",
@@ -268,7 +268,7 @@ function drawMixMobile() {
     `<p class="src">Source: BLS National Employment Matrix, 2024 base, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
-    `At national staffing shares, twelve PIC counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
+    `At national staffing shares, twelve Northeast Ohio counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
 }
 
 /* ------------------------------------------------------------ 2. what it pays */
