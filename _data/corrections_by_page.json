@@ -1931,6 +1931,13 @@
   ],
   "peers": [
    {
+    "id": "2026-12-12-5",
+    "date": "2026-12-12",
+    "title": "Ties in the metro ranking, peers",
+    "first": "The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-12-4",
     "date": "2026-12-12",
     "title": "Jobs, not people, and two chart descriptions, peers",

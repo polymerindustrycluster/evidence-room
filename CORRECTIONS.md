@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Ties in the metro ranking, *peers*
+
+**Correction, 12 December 2026:** The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks. Lima was 60th. Only 58 metros had more than its 793 jobs, so Lima and Kalamazoo share 59th; the finder now says tied, and the table and CSV share places in the same way. Other ties are at 716, 197, 169 and 159 jobs. We also moved the Cleveland note on the trend chart, which covered the lines of other metros.
+
+Affected pages: *peers*.
+
 ## 2026-12-12 — Jobs, not people, and two chart descriptions, *peers*
 
 **Correction, 12 December 2026:** The page said Akron averages about 59 people a site. The count is jobs, and one person can hold more than one. The scatter's description placed Akron in a shaded upper-right region; the chart draws dashed lines, and the hatching marks where withheld metros could be. The trend's description said Los Angeles declines steadily; it rose in 2022 and 2023 and ends 2024 below its 2015 level. No figure changes.
