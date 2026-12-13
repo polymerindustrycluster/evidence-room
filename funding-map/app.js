@@ -34,6 +34,11 @@ function loadData(file) {
   }
   function fmtHero(n) { return '$' + (n / 1e6).toFixed(1) + 'M'; }
   function fmtFull(n) { return '$' + n.toLocaleString('en-US'); }
+  // For screen readers, spelled out rather than abbreviated.
+  function fmtSpoken(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + ' million dollars';
+    return Math.round(n / 1000).toLocaleString('en-US') + ' thousand dollars';
+  }
 
   function index(data) {
     const sources = new Map(data.sources.map((s) => [s.id, s]));
@@ -209,7 +214,7 @@ function loadData(file) {
         rows.push({ source: so.short, program: p.name,
           recipient: `${numword(outs.length, true)} ` +
             `${p.chip.charAt(0) + p.chip.slice(1).toLowerCase()} cohort companies`,
-          amount: amts.reduce((a, v) => a + v, 0),
+          amount: amts.reduce((a, v) => a + v, 0), each: amts[0],
           note: `${fmtFull(amts[0])} each in one-time cash: ${names.join(', ')}.` });
       } else {
         outs.forEach(({ recipient, award }) => rows.push({ source: so.short, program: p.name,
@@ -227,7 +232,8 @@ function loadData(file) {
     rows.forEach((r) => {
       const kids = [
         h('th', { class: 't-rcp', scope: 'row', text: r.recipient }),
-        h('td', { class: 'num', text: fmt(r.amount) }),
+        h('td', { class: 'num' }, [h('span', { 'aria-hidden': 'true', text: fmt(r.amount) }),
+          h('span', { class: 'sr-only', text: fmtSpoken(r.amount) + (r.each ? `, ${fmtSpoken(r.each)} each` : '') })]),
         h('td', { class: 't-by' }, [
           h('span', { class: 't-prog', text: r.program }),
           h('span', { class: 't-src', text: r.source })
