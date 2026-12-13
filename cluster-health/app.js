@@ -302,7 +302,7 @@ function drawStandMobile() {
 
 const SS = D.standing_summary;
 document.getElementById("standlede").innerHTML =
-  `From here the page widens to three industries, resin, paint and plastics and rubber, counted on the county figures published every year since 2015. On that basis, jobs hit an eleven-year low. The median county-industry wage ratio peaked below national parity.`;
+  `The page now counts three industries, adding resin and paint. Jobs on county figures published every year since 2015 hit an eleven-year low. The median county-industry wage ratio, on every figure published each year, peaked below national parity.`;
 
 
 document.getElementById("standsrc").innerHTML =

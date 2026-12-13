@@ -1,6 +1,6 @@
 {
  "hero": "workplaces-recent-contrast",
- "key_figure": {"value": "10.3%", "label": "fewer plastics and rubber jobs", "claim": "workplaces-recent-contrast"},
+ "key_figure": {"value": "10.3%", "label": "fewer private plastics and rubber jobs", "claim": "workplaces-recent-contrast"},
  "_note": "This page restates a number from every page it links to, so every claim here re-runs against THAT PAGE'S OWN shipped data file and then checks the derived file this page renders from against the same recomputation. A correction upstream fails this page's gate instead of leaving a stale tile behind, and a derive script that was not re-run fails it too. The pattern is index/claims.json's; the paths climb out of cluster-health/data/ on purpose.",
  "data": {
   "h": "health.json",
