@@ -231,7 +231,7 @@ const MOBILE = window.innerWidth < 600;
   const ANCHORS = [
     {name: "University of Massachusetts-Lowell", label: "Lowell", dx: 0, dy: -26, at: "middle"},
     {name: "Ferris State University", label: "Big Rapids", dx: 0, dy: -20, at: "middle"},
-    {name: "University of Akron Main Campus", label: "Akron", dx: 19, dy: 4, at: "start"},
+    {name: "University of Akron Main Campus", label: "Akron", dx: 0, dy: 24, at: "middle"},  /* below, so it never covers the Rutgers diamond */
   ];
   ANCHORS.forEach(a => {
     const d = D.dots.find(x => x.name === a.name);
