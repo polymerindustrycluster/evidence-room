@@ -16,6 +16,11 @@ page, the figure, and what you think it should be.
 **Correction, 13 December 2026:** The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”. Both predicted a direction. Ohio’s polymer filings were 455 in 2015 and 342 in 2023. The 2024 count of 325 is still filling and cannot show direction. Both now say so.
 
 Affected pages: *patents*.
+## 2026-12-12 — Ties in the metro ranking, *peers*
+
+**Correction, 12 December 2026:** The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks. Lima was 60th. Only 58 metros had more than its 793 jobs, so Lima and Kalamazoo share 59th; the finder now says tied, and the table and CSV share places in the same way. Other ties are at 716, 197, 169 and 159 jobs.
+
+Affected pages: *peers*.
 ## 2026-12-12 — Two price indexes in the price strip and table, *realwage*
 
 **Correction, 12 December 2026:** The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.
