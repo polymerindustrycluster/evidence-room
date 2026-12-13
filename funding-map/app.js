@@ -232,8 +232,8 @@ function loadData(file) {
     rows.forEach((r) => {
       const kids = [
         h('th', { class: 't-rcp', scope: 'row', text: r.recipient }),
-        h('td', { class: 'num' }, [h('span', { 'aria-hidden': 'true', text: fmt(r.amount) }),
-          h('span', { class: 'sr-only', text: fmtSpoken(r.amount) + (r.each ? `, ${fmtSpoken(r.each)} each` : '') })]),
+        h('td', { class: 'num' }, [h('span', { text: fmt(r.amount) }),
+          h('span', { class: 'sr-only', text: r.each ? `${fmtFull(r.amount)} in all, ${fmtSpoken(r.each)} each` : fmtSpoken(r.amount) })]),
         h('td', { class: 't-by' }, [
           h('span', { class: 't-prog', text: r.program }),
           h('span', { class: 't-src', text: r.source })

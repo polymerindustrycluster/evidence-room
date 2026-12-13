@@ -129,9 +129,10 @@ const scripted = (page, patterns) => {
   return out;
 };
 
-/* Deep-link states read as well as the default page (see the loop). One recipient on the
-   standard evidence and the one whose execution is not verified. */
-const STATES = {"funding-map": ["#recipient/bioverde", "#recipient/huntsman"]};
+/* Deep-link states read as well as the default page (see the loop). funding-map's two
+   recipient panels went with its diagram on 13 December 2026; their prose now renders in the
+   default state (the award table), so no page lists a state today. */
+const STATES = {};
 
 let bad = 0, total = 0, links = 0;
 const exempt = [], debts = [], records = [];

@@ -436,3 +436,23 @@ strip (`#open`) moved down into "Follow one dollar". The sorted card views total
 rows ($79.2M), every card bar runs on a track of the same length with no minimum width, the
 scale fold describes the cards when cards are on screen, and every control is at least 44px
 tall.
+
+## Short shape, 13 December 2026 (append-only)
+
+The page is now a short story for one reader: a plant owner, startup founder or partner
+asking how much of the signed money is still open. It runs: the hero's four-bar
+reconciliation; the two Ohio lines that hold the $6.17M not yet named; the three routes;
+the 21 recipients as a strip and a table of all 19 award lines; methods, closer, plant box.
+
+Cut: the money-flow diagram and its phone cards, the finder, the legend, the detail panel
+and its `#recipient/`, `#program/` and `#source/` deep links, the vignettes band, and the
+table's show-ten control. Nothing links to those hashes. `app.js` fell from 1,767 lines to
+about 440; the sections above that describe the diagram, the reveal and the panel are
+history.
+
+Every figure the old page printed stays one tap away: in the table, the routes chart's
+table view, the reconciliation fold, or two CSVs. `pic-funding-map-<date>.csv` holds one
+row per award line; `pic-funding-map-recipients-<date>.csv` holds the 21 recipient totals
+the finder printed, with its basis ("for its own work" for the Chamber). Both open with "#"
+basis lines, and every row carries source, period, place and unit. Table amounts carry a
+spoken form for screen readers, as the diagram's buttons did.

@@ -747,3 +747,14 @@ contract figure. The standfirst states 1.2 years, so the tile goes and the figur
 `claims.json` under the same claim. The 193 recipients, the 73 contracts of $500,000 or more,
 the grants and the figures the longer page printed are CSV downloads on the page. No figure was
 withdrawn.
+
+## 2026-12-13 — Funding Map in the short shape
+
+Funding Map now answers one question for a plant owner, startup founder or partner: how much of
+the $85.3M signed is still open, and which line to watch. It keeps its headline and the
+four-bar reconciliation, adds a short section on the two Ohio lines that hold the $6.17M not
+yet named, and keeps the routes chart and the strip of 21 recipients. The money-flow diagram
+(3.8 phone screens, about 30 buttons), its finder and detail panel go: every figure they
+printed is in the award table, which now shows all 19 rows, or in two CSVs, one per award line
+and one of the 21 recipient totals the finder printed, each row with its source, period, place
+and unit. The table's show-ten control was a fold and goes. No figure was withdrawn.

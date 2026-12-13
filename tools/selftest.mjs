@@ -954,9 +954,10 @@ const CASES = [
 
   {gate: "style", page: "funding-map", args: ["funding-map"], expect: /case-mangled:uSA/,
    defect: "a data string lowercased at its first letter to sit mid-sentence, printing " +
-           "\"uSAspending\" in a recipient panel only a deep link opens (PR #43, 2026-10-04)",
-   inject: s => s.replace("Public record: ${ev.publicRecord}. ",
-     "Public record: ${ev.publicRecord.charAt(0).toLowerCase() + ev.publicRecord.slice(1)}. ")},
+           "\"uSAspending\" in a recipient panel only a deep link opens (PR #43, 2026-10-04); " +
+           "re-anchored 13 Dec 2026 on the award table's Huntsman note when the panel was cut",
+   inject: s => s.replace("no record in USAspending, the federal spending database.",
+     "no record in uSAspending, the federal spending database.")},
 
   {gate: "alttext", page: "wages", args: ["wages"],
    defect: "a chart shipped with no accessible description at all",
@@ -1112,20 +1113,17 @@ const CASES = [
    inject: s => s.replace("line-height:1.5;color:var(--muted)}", "line-height:1.5;color:#9CC4CA}")},
 
   /* From the Codex review of PR #44 (4 October 2026). */
-  {gate: "access", page: "funding-map", args: ["funding-map"], expect: /390: chart #viz takes \d+ Tab stops/,
+  {gate: "access", page: "funding-map", args: ["funding-map"], expect: /390: chart #open takes \d+ Tab stops/,
    defect: "the phone form of a chart left with every recipient card a Tab stop, which a " +
-           "1440-only walk passed",
-   inject: s => s.replace("PV.rove(viz, 'button.rcard, button.rname');", "")},
+           "1440-only walk passed; re-anchored 13 Dec 2026 on the recipient strip's marks when " +
+           "the card view was cut",
+   inject: s => s.replace("add('circle', { cx: x, cy: y, r: M ? 2.4 : 2.6, fill: MARK });",
+     "add('circle', { cx: x, cy: y, r: M ? 2.4 : 2.6, fill: MARK, tabindex: 0 });")},
 
   {gate: "access", page: "peers", args: ["peers"], expect: /drops focus to <body>/,
    defect: "a search that redraws the scatter after the reader has Tabbed onto a dot, dropping " +
            "them on <body>",
    inject: s => s.replace('"#scatter [aria-label]"', '"#scatter [aria-label=none]"')},
-
-  {gate: "access", page: "funding-map", args: ["funding-map"], expect: /after Escape closed what it opened/,
-   defect: "the finder's status still calling a panel open after Escape closed it",
-   inject: s => s.replace("    if (status) status.textContent = '';\n    if (push && location.hash)",
-                          "    if (push && location.hash)")},
 
   {gate: "onestyle", page: "timeline", args: ["timeline"], expect: /unseen: img/,
    defect: "a large image outside the named archive photographs on a story, which no gate can inspect",

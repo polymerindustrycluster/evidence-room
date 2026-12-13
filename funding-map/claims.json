@@ -39,7 +39,7 @@
       "actual": "[(s['id'], s['award'], s['matchAmount']) for s in D['sources']]",
       "falsified_if": "Any of the six figures revises, so a hand-typed tile or machine kicker no longer matches its award, or the Ohio match is credited to the state again. The label half was added on 1 September 2026: the machine card read 'The state promised $10.42M in cost share', and every public record of the award, including the Governor's office announcement of 5 September 2024, describes about $10.4 million matched by LOCAL PARTNERS. The figure was right and the promiser was wrong, which is the kind of error a figure-only guard cannot see. [2026-09-28: the standfirst and the second stat card still said 'partners and the state promised' the $21.0 million after the machine card was fixed. Both now credit partners only; the Ohio match stays pinned to its 'local partner match' label here.]",
       "counts": [
-        {"figure": "$31.25M grant", "noun": "state"},
+        {"figure": "$31.25M", "noun": ["state", "Ohio Innovation Hub"]},
         {"figure": "$7.16M", "noun": ["Partners promised", "partner match"]},
         {"figure": "$10.42M", "noun": ["Local partners", "local partner match"]},
         {"figure": "$3.08M federal", "noun": "Good Jobs Challenge"},
@@ -96,7 +96,7 @@
     },
     {
       "id": "bioverde-largest-eda",
-      "text": "Largest federal check: BioVerde, $11.12M, for bio-based butadiene, glossed on the page as the building block of synthetic rubber (machine 1 fact). BioVerde also holds a $25,000 Synthe6 cohort award, so its ORGANIZATION total is $11,147,386, which the finder renders as $11.15M and the panel prints in full. That $25,000 is the whole of the gap a reader found between 'BioVerde · $11.15M' in the finder and $11,122,386 in the register, and it is now named in both places: the finder option says 'across two awards' and the register lede works the example through. Six organizations hold more than one award; BioVerde is the largest of them, which is how the generated sentence picks it.",
+      "text": "Largest federal check: BioVerde, $11.12M, for bio-based butadiene, glossed on the page as the building block of synthetic rubber (machine 1 fact). BioVerde also holds a $25,000 Synthe6 cohort award, so its ORGANIZATION total is $11,147,386, which the finder renders as $11.15M and the panel prints in full. That $25,000 is the whole of the gap a reader found between 'BioVerde · $11.15M' in the finder and $11,122,386 in the register, and it is now named in both places: the finder option says 'across two awards' and the register lede works the example through. Six organizations hold more than one award; BioVerde is the largest of them, which is how the generated sentence picks it. [13 Dec 2026, short shape: the finder and machine fact went; the award table row and the row-unit line carry the $11,122,386 and the $25,000, and the recipient-totals CSV the $11.15M.]",
       "source": "eda-direct awards ranked by amount; recipients[].awards[] totals",
       "assert": "(lambda rows: sorted(rows, key=lambda x: -x[1])[0] == ('BioVerde', 11122386))([(r['name'], w['amount']) for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct']) and 'butadiene' in one(w for r in D['recipients'] if r['name'] == 'BioVerde' for w in r['awards'] if w['programId'] == 'eda-direct')['funds'].lower() and (lambda multi: len(multi) == 6 and (lambda ex: ex['name'] == 'BioVerde' and sum(w['amount'] for w in ex['awards']) == 11147386 and len(ex['awards']) == 2 and sorted(w['amount'] for w in ex['awards']) == [25000, 11122386])(sorted(multi, key=lambda r: -sum(w['amount'] for w in r['awards']))[0]))([r for r in D['recipients'] if len(r['awards']) > 1])",
       "actual": "[(r['name'], [w['amount'] for w in r['awards']]) for r in D['recipients'] if len(r['awards']) > 1]",
@@ -107,7 +107,7 @@
     },
     {
       "id": "facility-largest-line",
-      "text": "The single largest line on the map is the $18.52M pilot facility, a building (A1 annotation, machine 2 sentence, the verdict, the closer's 'a building rather than a company', and the card view's shared-maximum note).",
+      "text": "The single largest line on the map is the $18.52M pilot facility, a building (A1 annotation, machine 2 sentence, the verdict, the closer's 'a building rather than a company', and the card view's shared-maximum note). [13 Dec 2026, short shape: the Ohio route card, the strip's top label and the first table row.]",
       "source": "maximum single award across all recipients; oh-facility program amount",
       "assert": "max(w['amount'] for r in D['recipients'] for w in r['awards']) == 18521985 and one(p for p in D['programs'] if p['id'] == 'oh-facility')['amount'] == 18521985 and max(p['amount'] for p in D['programs'] if p['sourceId'] == 'ohio') == 18521985",
       "actual": "sorted([w['amount'] for r in D['recipients'] for w in r['awards']])[-3:]",
@@ -119,7 +119,7 @@
     },
     {
       "id": "synthe6-cohort",
-      "text": "Nine startups share $225K in cash, $25K each (A2 annotation, startup group sub-line, machine 2's fourteen organizations).",
+      "text": "Nine startups share $225K in cash, $25K each (A2 annotation, startup group sub-line, machine 2's fourteen organizations). [13 Dec 2026, short shape: the open-lines section and the table's cohort row.]",
       "source": "oh-startup awards",
       "assert": "(lambda ws: len(ws) == 9 and set(ws) == {25000} and sum(ws) == 225000)([w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'oh-startup'])",
       "actual": "[w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'oh-startup']",
@@ -127,7 +127,7 @@
     },
     {
       "id": "eda-seven-51m",
-      "text": "The seven federal leads hold $51.00M (A2 annotation line two; machine 1's kicker and sentence).",
+      "text": "The seven federal leads hold $51.00M (A2 annotation line two; machine 1's kicker and sentence). [13 Dec 2026, short shape: the EDA route card and the routes chart.]",
       "source": "sum of eda-direct awards",
       "assert": "(lambda ws: len(ws) == 7 and sum(ws) == 51001413)([w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct'])",
       "actual": "(len([w for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct']), sum(w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct'))",
@@ -164,7 +164,7 @@
     },
     {
       "id": "concentration-half",
-      "text": "More than half of the $85.3M awarded sits with the seven Tech Hub project leads (verdict sentence, which now prints the denominator because half of $85.3M and half of $79.2M are different sentences).",
+      "text": "More than half of the $85.3M awarded sits with the seven Tech Hub project leads (verdict sentence, which now prints the denominator because half of $85.3M and half of $79.2M are different sentences). [13 Dec 2026, short shape: the verdict sentence went with the diagram; the claim is kept as a check on the data.]",
       "source": "eda-direct sum over meta.totals.awards",
       "assert": "(lambda e, t: e > 0.55 * t)(sum(w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct'), D['meta']['totals']['awards'])",
       "actual": "sum(w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct') / D['meta']['totals']['awards']",
@@ -172,7 +172,7 @@
     },
     {
       "id": "rd-executed-rider",
-      "text": "$3.35M executed so far in seven Translational R&D sub-grants (band rider; reconciliation note keeps the full figure).",
+      "text": "$3.35M executed so far in seven Translational R&D sub-grants (band rider; reconciliation note keeps the full figure). [13 Dec 2026, short shape: the page prints the full $3,349,892 in the open-lines section.]",
       "source": "sum of oh-rd sub-awards",
       "assert": "(lambda ws: len(ws) == 7 and sum(ws) == 3349892 and abs(sum(ws) / 1e6 - 3.35) <= 0.005)([w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'oh-rd'])",
       "actual": "(len([w for r in D['recipients'] for w in r['awards'] if w['programId'] == 'oh-rd']), sum(w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'oh-rd'))",
@@ -180,7 +180,7 @@
     },
     {
       "id": "recipients-count",
-      "text": "Three machines, twenty-one recipients (figure title; meta description's 'seven programs, twenty-one recipients').",
+      "text": "Three machines, twenty-one recipients (figure title; meta description's 'seven programs, twenty-one recipients'). [13 Dec 2026, short shape: the recipients section heading 'Nine of 21 recipients' and the strip.]",
       "source": "len(recipients), len(programs)",
       "assert": "len(D['recipients']) == 21 and len(D['programs']) == 7",
       "actual": "(len(D['recipients']), len(D['programs']))",
@@ -188,7 +188,7 @@
     },
     {
       "id": "company-facing-fourteen",
-      "text": "Two of the Ohio hub's five slices reach companies directly, Translational R&D and Synthe6, and they have reached fourteen organizations so far (machine 2 fact). Both are glossed there, and the 'so far' is load-bearing: the same two slices still hold the $6.17M that has reached nobody.",
+      "text": "Two of the Ohio hub's five slices reach companies directly, Translational R&D and Synthe6, and they have reached fourteen organizations so far (machine 2 fact). Both are glossed there, and the 'so far' is load-bearing: the same two slices still hold the $6.17M that has reached nobody. [13 Dec 2026, short shape: the machine-2 fact went; the plant box keeps 'one of the two that reach companies directly'.]",
       "source": "distinct recipients holding an oh-rd or oh-startup award",
       "assert": "len(set(r['id'] for r in D['recipients'] for w in r['awards'] if w['programId'] in ('oh-rd', 'oh-startup'))) == 14",
       "actual": "sorted(set(r['id'] for r in D['recipients'] for w in r['awards'] if w['programId'] in ('oh-rd', 'oh-startup')))",
@@ -211,7 +211,7 @@
     },
     {
       "id": "chamber-two-bases",
-      "text": "The Greater Akron Chamber's $4.15M in the recipient finder is the money for its own work, $2,650,000 of the Tech Hub award and $1,499,515 of the Ohio grant; it is also the grantee that signs for all $3,084,371 of APEX, booked under Regional workforce programs, and grantee of record on the whole $31,250,000 Ohio grant. Its panel states both counts with their bases.",
+      "text": "The Greater Akron Chamber's $4.15M in the recipient finder is the money for its own work, $2,650,000 of the Tech Hub award and $1,499,515 of the Ohio grant; it is also the grantee that signs for all $3,084,371 of APEX, booked under Regional workforce programs, and grantee of record on the whole $31,250,000 Ohio grant. Its panel states both counts with their bases. [13 Dec 2026, short shape: the finder and panel went with the diagram. The $4.15M and its 'for its own work' basis now sit in the recipient-totals CSV.]",
       "source": "funding.json recipients greater-akron-chamber (awards, basis, grantee) and regional-workforce; sources apex and ohio; provenance (Ohio grantee of record, confirmed by PIC 30 September 2026)",
       "assert": "(lambda c, w: [(a['programId'], a['amount']) for a in c['awards']] == [('eda-direct', 2650000), ('oh-gov', 1499515)] and c['basis'] == 'for its own work' and all(f in c['grantee'] for f in ('$4.15M', '$3,084,371', '$31,250,000', '$1,499,515', 'Regional workforce programs', 'not added together')) and one(a for a in w['awards'] if a['programId'] == 'apex-workforce')['amount'] == 3084371 and w['name'] == 'Regional workforce programs' and one(x for x in D['sources'] if x['id'] == 'apex')['award'] == 3084371 and one(x for x in D['sources'] if x['id'] == 'ohio')['award'] == 31250000 and any('grantee of record is the Greater Akron Chamber' in t for t in D['meta']['provenance']) and not any(r.get('basis') or r.get('grantee') for r in D['recipients'] if r is not c))(one(r for r in D['recipients'] if r['id'] == 'greater-akron-chamber'), one(r for r in D['recipients'] if r['id'] == 'regional-workforce'))",
       "actual": "(lambda c: (c['awards'], c.get('basis'), c.get('grantee')))(one(r for r in D['recipients'] if r['id'] == 'greater-akron-chamber'))",
@@ -229,7 +229,7 @@
     },
     {
       "id": "flexsys-award",
-      "text": "Flexsys holds $10.09M for a safer anti-degradant, a 6PPD alternative (vignette kicker and body).",
+      "text": "Flexsys holds $10.09M for a safer anti-degradant, a 6PPD alternative (vignette kicker and body). [13 Dec 2026, short shape: the vignettes band went; the recipients section lede carries it.]",
       "source": "flexsys award in funding.json",
       "assert": "(lambda w: w['amount'] == 10093286 and '6PPD' in w['funds'])(one(w for r in D['recipients'] if r['id'] == 'flexsys' for w in r['awards']))",
       "actual": "one(w for r in D['recipients'] if r['id'] == 'flexsys' for w in r['awards'])",
@@ -240,7 +240,7 @@
     },
     {
       "id": "fullcircle-award",
-      "text": "Full Circle Technologies holds $4.70M, the only recycling project among the Tech Hub's seven implementation awards (vignette). The page calls that inner level implementation awards throughout, so award names one level only.",
+      "text": "Full Circle Technologies holds $4.70M, the only recycling project among the Tech Hub's seven implementation awards (vignette). The page calls that inner level implementation awards throughout, so award names one level only. [13 Dec 2026, short shape: the recipients section lede.]",
       "source": "eda-direct awards' funds strings",
       "assert": "(lambda ws: len([w for w in ws if 'ecycling' in w['funds']]) == 1 and one(w for w in ws if 'ecycling' in w['funds'])['amount'] == 4702500)([w for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct' and w.get('funds')])",
       "actual": "[(w['funds'], w['amount']) for r in D['recipients'] for w in r['awards'] if w['programId'] == 'eda-direct']",
@@ -259,28 +259,28 @@
     },
     {
       "id": "sixppd-coho",
-      "text": "6PPD-quinone, a breakdown product of the widely used tire anti-degradant 6PPD, was identified in a 2021 Science paper as the chemical killing coho salmon in urban Pacific Northwest streams (Flexsys vignette).",
+      "text": "6PPD-quinone, a breakdown product of the widely used tire anti-degradant 6PPD, was identified in a 2021 Science paper as the chemical killing coho salmon in urban Pacific Northwest streams (Flexsys vignette). [13 Dec 2026, short shape: the recipients section lede.]",
       "verify": "manual",
       "source": "Tian et al., Science 371(6525):185-189, print 2021-01-08, https://doi.org/10.1126/science.abd6951 (PMID 33273063); https://www.epa.gov/chemical-research/6ppd-quinone . DOI and abstract rechecked 2026-09-10; EPA rechecked 2026-09-11. Widespread use does not establish a precise share of tires.",
       "falsified_if": "The 6PPD-quinone attribution is retracted or materially revised, or 6PPD stops being the industry-standard tire anti-degradant."
     },
     {
       "id": "tire-thermoset",
-      "text": "A tire’s vulcanized rubber cannot simply be melted and remolded like a thermoplastic bottle (Full Circle vignette).",
+      "text": "A tire’s vulcanized rubber cannot simply be melted and remolded like a thermoplastic bottle (Full Circle vignette). [13 Dec 2026, short shape: the recipients section lede.]",
       "verify": "manual",
       "source": "Kumar et al., Advances in recycling of waste vulcanized rubber products via different sustainable approaches, Materials Advances 2024, 5, 7584–7600, https://doi.org/10.1039/D4MA00379A . Reviewed 2026-09-10. The crosslinked network prevents simple thermoplastic remelting; this does not rule out devulcanization or other recycling methods, and makes no claim about the rubber mass share of a tire.",
       "falsified_if": "A materials reviewer disputes the thermoset characterization as stated."
     },
     {
       "id": "disbursement-not-public",
-      "text": "Every detail panel states that disbursement to date is not public on this page (panel disclosure line).",
+      "text": "The page states that its figures are awarded or committed, not money spent: the standfirst's 'Signed is not spent', the source line under the routes and the disclosure line under the award table. [13 Dec 2026, short shape: the detail panels that carried this line went with the diagram.]",
       "verify": "manual",
       "source": "funding-map/README.md sub-award disclosure ruling: disbursement figures are internal and must not be published here; award-level federal outlays exist on USAspending.gov but are not shipped with this page.",
       "falsified_if": "The disclosure ruling changes and outlay figures are added to the page, at which point the panels must show them instead of the line."
     },
     {
       "id": "table-cohort-fold",
-      "text": "The award register ranks nineteen rows and shows the ten largest until the reader opens the rest; the nine equal Synthe6 cohort awards fold into one of those rows, and the CSV below the lede still carries all twenty-seven award lines (register lede, the 'Show all 19 rows' control, the folded row's own label).",
+      "text": "The award table shows all nineteen rows; the nine equal Synthe6 cohort awards share one row that names each company, and the award-line CSV carries all twenty-seven award lines (table title 'All 19 award lines', the row-unit line, the folded row's own label). [13 Dec 2026, short shape: the show-ten-then-show-all control was a fold and went.]",
       "source": "recipients[].awards[]: every award line, with the oh-startup lines summed into one display row",
       "assert": "len([w for r in D['recipients'] for w in r['awards']]) == 27 and (lambda rows: len(rows) == 19 and sorted(rows, reverse=True)[9] > sorted(rows, reverse=True)[10])([w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] != 'oh-startup'] + [sum(w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'oh-startup')])",
       "actual": "(len([w for r in D['recipients'] for w in r['awards']]), sorted([w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] != 'oh-startup'] + [sum(w['amount'] for r in D['recipients'] for w in r['awards'] if w['programId'] == 'oh-startup')], reverse=True)[8:12])",
@@ -288,7 +288,7 @@
     },
     {
       "id": "huntsman-evidence-travels",
-      "text": "Huntsman's $5,970,805, ED25HDQ0G0009, carries its evidence state wherever the amount is shown: its recipient panel reads 'Execution: not verified', its register row says the signed notice is held and execution is not verified for want of a USAspending record, and the CSV carries Document, Public record and Execution columns. Every other federal line reads as recorded in USAspending, and every state line as an executed agreement with no public record. All three surfaces read one resolved object per award (program evidence, overridden by the award's own), so they cannot disagree; cluster-health's Capital tile reads the same fields (claim capital-unverified-travels there).",
+      "text": "Huntsman's $5,970,805, ED25HDQ0G0009, carries its evidence state wherever the amount is shown: its recipient panel reads 'Execution: not verified', its register row says the signed notice is held and execution is not verified for want of a USAspending record, and the CSV carries Document, Public record and Execution columns. Every other federal line reads as recorded in USAspending, and every state line as an executed agreement with no public record. All three surfaces read one resolved object per award (program evidence, overridden by the award's own), so they cannot disagree; cluster-health's Capital tile reads the same fields (claim capital-unverified-travels there). [13 Dec 2026, short shape: the recipient panel went with the diagram. The award table row now carries the note ('Signed notice held; execution not verified: no record in USAspending'), and the award-line CSV keeps the Document, Public record and Execution columns.]",
       "source": "programs[].evidence and recipients[].awards[].evidence, against meta.outlays.no_record",
       "assert": "(lambda nr, ev, fed: [w['awardId'] for w in fed if ev(w)['execution'] == 'Not verified'] == [nr] and one(w for w in fed if w.get('awardId') == nr)['amount'] == 5970805 and 'outlay' not in one(w for w in fed if w.get('awardId') == nr) and all('outlay' in w and ev(w)['execution'] == 'Obligation recorded in USAspending' for w in fed if w.get('awardId') != nr) and all(ev(w).get(k) for r in D['recipients'] for w in r['awards'] for k in ('document', 'publicRecord', 'execution')) and sum(1 for r in D['recipients'] for w in r['awards'] if ev(w)['execution'] == 'Not verified') == 1)(D['meta']['outlays']['no_record']['awardId'], (lambda w: {**one(p for p in D['programs'] if p['id'] == w['programId']).get('evidence', {}), **w.get('evidence', {})}), [w for r in D['recipients'] for w in r['awards'] if w['programId'] in ('eda-direct', 'apex-workforce')])",
       "actual": "[(w.get('awardId'), (lambda w: {**one(p for p in D['programs'] if p['id'] == w['programId']).get('evidence', {}), **w.get('evidence', {})})(w)['execution']) for w in [w for r in D['recipients'] for w in r['awards'] if w['programId'] in ('eda-direct', 'apex-workforce')]]",
