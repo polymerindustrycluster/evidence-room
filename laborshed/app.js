@@ -339,7 +339,7 @@ document.getElementById("topsrc").innerHTML =
      `Built from the ${N(PAIRS)} largest home-work county pairs in each year. Rows name the largest home counties; the group rows add up all of them.`,
      "Adjacent and distant are this page’s judgment about distance, not a field the Census publishes. Codes are county FIPS codes where the data gives no name.",
      D.meta.baseline,
-     "Rows of kind subtotal add up other rows of this file and are not part of any group row. Each names its rows. Both year columns are summed."],
+     "Rows of kind subtotal add up other rows of this file and are not part of any group row. Each names its rows. Only the 2022 column is summed."],
     ["home county or group", "kind", `jobs ${base}`, `jobs ${yr}`, "change in jobs", "change (%)"],
     (() => {
       const groups = ["adjacent", "distant", "other"].map(k => [`all ${k} counties`, "group", X[base][k], X[yr][k]]);
@@ -347,13 +347,13 @@ document.getElementById("topsrc").innerHTML =
       const sum = rows => [0, 1].map(i => rows.reduce((a, r) => a + r[2 + i], 0));
       const codeOnly = X.top.filter(t => t.name === t.fips).map(t => [t.name, t.kind, t.jobs_2019, t.jobs_2022]);
       const top4 = k => named.filter(r => r[1] === k).slice(0, 4);
-      const sub = (label, rows) => [`subtotal: ${label}`, "subtotal", ...sum(rows)];
+      const sub = (label, rows) => [`subtotal: ${label}`, "subtotal", "", sum(rows)[1]];
       return [...groups, ...named,
         sub(`the ${codeOnly.length} rows that carry a county code and no place name`, codeOnly),
         sub(`the four largest rows of kind adjacent (${top4("adjacent").map(r => r[0]).join(", ")})`, top4("adjacent")),
         sub(`the four largest rows of kind distant (${top4("distant").map(r => r[0]).join(", ")})`, top4("distant")),
         sub("the three group rows (adjacent, distant, other)", groups)]
-        .map(([n, k, a, b]) => [n, k, a, b, b - a, p1((b - a) / a)]);
+        .map(([n, k, a, b]) => a === "" ? [n, k, a, b, "", ""] : [n, k, a, b, b - a, p1((b - a) / a)]);
     })());
   offer("csv-both", `laborshed-both-directions-${yr}.csv`,
     [`Each county measured both ways, ${yr}: the jobs located in it, and the jobs held by its residents in the job files for Ohio, Pennsylvania, Michigan, West Virginia, Indiana, Kentucky and New York. Census job records: LEHD LODES8 origin-destination, ${yr}.`,
