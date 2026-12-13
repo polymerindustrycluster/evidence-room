@@ -1,14 +1,29 @@
 {
  "meta": {
   "status": "PUBLISHED",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 130
+  "n_entries": 131
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-13-1",
+   "date": "2026-12-13",
+   "heading": "2026-12-13 — Three wordings and one ratio on the dashboard, *cluster-health*",
+   "label": "",
+   "title_html": "Three wordings and one ratio on the dashboard, <em>cluster-health</em>",
+   "pages": [
+    "cluster-health"
+   ],
+   "html": "<p><b>Correction, 13 December 2026:</b> Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held. The Capital ratio now compares awards and contracts both in 2025 dollars. The 11 September re-read skipped the five peer states.</p><p>Affected pages: <em>cluster-health</em>.</p>",
+   "flags": {
+    "cluster-health": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-12-14",
    "date": "2026-12-12",
