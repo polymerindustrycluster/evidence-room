@@ -236,13 +236,14 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
      ["whole-contract register: recipients", R.meta.recipient_count, "count, after combining spelling variants"],
      ["whole-contract register: spelling variants combined", R.meta.name_variants_merged, "count"],
      ["whole-contract register: contracts with zero net commitments", R.meta.zero_awards, "count"],
-     ["whole-contract register: contracts of $500,000 or more", R.meta.register.count, "count"],
-     ["whole-contract register: contracts below $500,000", R.meta.below_floor.count, "count"],
+     ["whole-contract register: floor for listing a contract, dollars", R.meta.register_floor, "original dollars"],
+     ["whole-contract register: contracts at or above the floor", R.meta.register.count, "count"],
+     ["whole-contract register: contracts below the floor", R.meta.below_floor.count, "count"],
      ["whole-contract register: Department of Defense share (%)", p1(dod.total / R.meta.total), "original dollars"],
      ["whole-contract register: RFD Beaufort and Goodyear share (%)", p1((R.recipients[0].total + R.recipients[1].total) / R.meta.total), "original dollars"],
      ...R.codes.slice(0, 2).map(c => [`whole-contract register: ${c.name.toLowerCase()}, dollars`, c.total, "original dollars"]),
      ...R.codes.slice(0, 2).map(c => [`whole-contract register: largest recipient’s share of ${c.name.toLowerCase()} (%)`, p1(c.top.share), "original dollars"]),
-     ["whole-contract register: contracts below $500,000, median dollars", R.meta.below_floor.median, "original dollars"],
+     ["whole-contract register: contracts below the floor, median dollars", R.meta.below_floor.median, "original dollars"],
      ["CPI-U 2025 index", D.cpi["2025"], "BLS CUUR0000SA0, mean of eleven published months"]]);
 }
 
