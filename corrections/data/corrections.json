@@ -1,14 +1,29 @@
 {
  "meta": {
   "status": "PUBLISHED",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 130
+  "n_entries": 131
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-13-1",
+   "date": "2026-12-13",
+   "heading": "2026-12-13 — Wordings about dates, gaps and the newest input, *timeline*",
+   "label": "",
+   "title_html": "Wordings about dates, gaps and the newest input, <em>timeline</em>",
+   "pages": [
+    "timeline"
+   ],
+   "html": "<p><b>Correction, 13 December 2026:</b> The page said a scheduled date is what the award record says is due. PIC announced two of them, and a project schedule sets another. It dated its newest input 14 August; the NSF award row was retrieved 29 August, and the date now shows it. It said the two longest heritage spans ran past the last row’s date; two other spans do, but the longest, to 2010, does not. A row recorded to the quarter was described as year-only; it is placed mid-quarter. Six 2026 project dates recorded only to the year are placed midway between the 13 August cut-off and the end of the year, not mid-year, and the next-dates list now shows only dates with an exact day. Five span rows no longer carry a year-only note. A quiet period meant nothing was published; it means no qualifying event appears in this record. Eighteen scheduled dates are in the record, but with a workstream off the chart can show fewer hollow dots, so the title and caption now give 18 as the full-record total.</p><p>Affected pages: <em>timeline</em>.</p>",
+   "flags": {
+    "timeline": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-12-14",
    "date": "2026-12-12",
