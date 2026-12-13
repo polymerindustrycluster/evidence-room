@@ -388,6 +388,20 @@
   ],
   "churn": [
    {
+    "id": "2026-12-13-5",
+    "date": "2026-12-13",
+    "title": "Peer chart heading, churn",
+    "first": "The heading over the peer bars read “Starting or ending, each quarter”.",
+    "pages": 1
+   },
+   {
+    "id": "2026-12-13-4",
+    "date": "2026-12-13",
+    "title": "Turnover wording, county job counts and the peer rank, churn",
+    "first": "Four wordings on the churn page were wrong.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-12-8",
     "date": "2026-12-12",
     "title": "Rounding in the turnover tables, churn",
@@ -537,14 +551,14 @@
   ],
   "cluster-health": [
    {
-    "id": "2026-12-13-5",
+    "id": "2026-12-13-7",
     "date": "2026-12-13",
     "title": "Which file the 11 September date belongs to, cluster-health",
     "first": "The method note gave the 11 September date to the by-industry extract.",
     "pages": 2
    },
    {
-    "id": "2026-12-13-4",
+    "id": "2026-12-13-6",
     "date": "2026-12-13",
     "title": "Three wordings and one ratio on the dashboard, cluster-health",
     "first": "Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held.",
@@ -2015,7 +2029,7 @@
   ],
   "peers": [
    {
-    "id": "2026-12-13-5",
+    "id": "2026-12-13-7",
     "date": "2026-12-13",
     "title": "Which file the 11 September date belongs to, cluster-health",
     "first": "The method note gave the 11 September date to the by-industry extract.",

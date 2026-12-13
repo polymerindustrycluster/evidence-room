@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 136
+  "n_entries": 138
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-13-5",
+   "id": "2026-12-13-7",
    "date": "2026-12-13",
    "heading": "2026-12-13 — Which file the 11 September date belongs to, *cluster-health*",
    "label": "",
@@ -27,7 +27,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-13-4",
+   "id": "2026-12-13-6",
    "date": "2026-12-13",
    "heading": "2026-12-13 — Three wordings and one ratio on the dashboard, *cluster-health*",
    "label": "",
@@ -38,6 +38,36 @@
    "html": "<p><b>Correction, 13 December 2026:</b> Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held. The Capital ratio now compares awards and contracts both in 2025 dollars. The 11 September re-read skipped the five peer states.</p><p>Affected pages: <em>cluster-health</em>.</p>",
    "flags": {
     "cluster-health": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-13-5",
+   "date": "2026-12-13",
+   "heading": "2026-12-13 — Peer chart heading, *churn*",
+   "label": "",
+   "title_html": "Peer chart heading, <em>churn</em>",
+   "pages": [
+    "churn"
+   ],
+   "html": "<p><b>Correction, 13 December 2026:</b> The heading over the peer bars read “Starting or ending, each quarter”. The bars show turnover, the average of the share of jobs starting and the share ending, so 9.6% for this region is not the share that start or end. The heading now reads “Turnover, average per quarter”. Hires and separations together would be 19.2% of opening jobs.</p><p>Affected pages: <em>churn</em>.</p>",
+   "flags": {
+    "churn": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-13-4",
+   "date": "2026-12-13",
+   "heading": "2026-12-13 — Turnover wording, county job counts and the peer rank, *churn*",
+   "label": "",
+   "title_html": "Turnover wording, county job counts and the peer rank, <em>churn</em>",
+   "pages": [
+    "churn"
+   ],
+   "html": "<p><b>Correction, 13 December 2026:</b> Four wordings on the churn page were wrong. The 19-to-21 band was said to start or end a third of its jobs; turnover averages the starting and ending shares, 37.1% and 30.0%, so the band turns over a third, 33.6%. The county axis and table column said average jobs; they are each county’s peak jobs, which total 18,474 against 17,943 average jobs in the quarterly series. The peer note ranked the region only by its place in the list; it now gives the rank on turnover and on the gap.</p><p>Affected pages: <em>churn</em>.</p>",
+   "flags": {
+    "churn": {}
    },
    "after_html": ""
   },
