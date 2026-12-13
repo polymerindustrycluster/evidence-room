@@ -1,5 +1,6 @@
 {
   "hero": "fed-closed-average",
+  "key_figure": {"value": "1.2 years", "label": "of average contracts in seven grants", "claim": "fed-closed-average"},
   "data": {
     "f": "federal.json",
     "h": "techhub.json",
