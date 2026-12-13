@@ -1131,7 +1131,7 @@ const CASES = [
    inject: s => s.replace("</main>", '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="400" height="200" alt=""></main>')},
 
   /* From the review round of 5 October 2026. */
-  {gate: "access", page: "chain", args: ["chain"], expect: /pressing Monomer[^;]* drops focus to <body>/,
+  {gate: "access", page: "chain", args: ["chain"], expect: /pressing Feedstock[^;]* drops focus to <body>/,
    defect: "a stage or county press that redraws the ribbon and the map and drops the keyboard " +
            "reader on <body>",
    inject: s => s.replace("  renderAll();\n  if (key && !a.isConnected) {", "  renderAll();\n  if (false) {")},

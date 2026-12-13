@@ -1,4 +1,4 @@
-# Local contacts dominate two universities’ polymer papers
+# Two universities’ contact-naming polymer papers: 81% local
 
 **Who does the region bring in, and who brings the region in?**
 

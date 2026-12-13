@@ -2,6 +2,8 @@
 "use strict";
 const DATA = await PV.data("chain-data.json");
 const {meta, tiers, enablers, counties, companies, geo} = DATA;
+// The headline's words where the reader meets the counts; the data file says Monomer and Fabrication.
+for (const t of tiers) t.label = {monomer: "Feedstock", fabricate: "Converters"}[t.key] || t.label;
 const N = n => n.toLocaleString("en-US");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
