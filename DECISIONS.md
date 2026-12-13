@@ -747,3 +747,13 @@ contract figure. The standfirst states 1.2 years, so the tile goes and the figur
 `claims.json` under the same claim. The 193 recipients, the 73 contracts of $500,000 or more,
 the grants and the figures the longer page printed are CSV downloads on the page. No figure was
 withdrawn.
+
+## 13 December 2026: Laborshed downloads carry five subtotal rows
+
+The "From outside the twelve" download gains four rows of kind subtotal: the 12 rows with a county
+code and no place name (31,433 jobs in 2022), the four largest adjacent rows (36,913), the four
+largest distant rows (50,248) and the three group rows added together (208,338, which is 2,552
+short of the 210,890 jobs held from outside). The "Totals" download gains Ohio residents living
+beyond the twelve: 178,263 jobs, 10.5% of the 1,702,542 jobs held by Ohio residents, found as
+1,702,542 less 1,524,279. Each row names the rows it adds or subtracts. Subtotal rows are not part
+of any group row. No prose, chart or data file changed.
