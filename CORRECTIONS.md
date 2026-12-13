@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Cuyahoga label and the CSV button without scripts, *chain*
+
+**Correction, 13 December 2026:** The Cuyahoga county label on the map still touched the lake shore at phone and desktop widths; it now sits lower, on land. On screens 760 pixels wide or less the “Copy these rows as CSV” button showed even without scripts, where it does nothing; it now stays hidden until scripts load. No figure changes.
+
+Affected pages: *chain*.
+
 ## 2026-12-13 — Stage totals, the Cuyahoga label and the no-script page, *chain*
 
 **Correction, 13 December 2026:** The chain note said the six stages sum to more than the 710 regional records. They hold 476 assignments on 430 records, because a company can sit at more than one stage. The Cuyahoga label sat on the lake edge, where its white text was hard to read; it now sits on land. With scripts off, the page showed empty county, record and exclusion controls; it now hides them and links the data file that holds the held-out names and county counts.

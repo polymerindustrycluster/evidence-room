@@ -260,6 +260,13 @@
   ],
   "chain": [
    {
+    "id": "2026-12-13-5",
+    "date": "2026-12-13",
+    "title": "Cuyahoga label and the CSV button without scripts, chain",
+    "first": "The Cuyahoga county label on the map still touched the lake shore at phone and desktop widths; it now sits lower, on land.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-4",
     "date": "2026-12-13",
     "title": "Stage totals, the Cuyahoga label and the no-script page, chain",

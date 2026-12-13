@@ -314,7 +314,7 @@ function drawMap(hits) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
     });
     mapSvg.appendChild(path);
-    if (r.name === "Cuyahoga") cy += 22 * n; // the vertex mean sits on the lake edge; move the label onto land
+    if (r.name === "Cuyahoga") cy += 26 * n; // the vertex mean sits on the lake edge; move the label onto land
     const t = el("text", {class:"clab", x:(cx/n).toFixed(0), y:(cy/n).toFixed(0),
       "text-anchor":"middle", fill: ink(val)});
     t.textContent = r.name;
