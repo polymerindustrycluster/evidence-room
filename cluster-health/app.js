@@ -208,22 +208,22 @@ function drawWorkplaces() {
       step: {source: `${QCEW}, location quotients`, period: step, place: `${P12} against the US`},
     },
     "Job quality": {
-      level: {source: `${QCEW}, average weekly wages, ${REG}`, period: String(y1), place: `${P12}, against each county’s all-industry average and the US average for the same industry`, money: "average weekly wage, current dollars"},
+      level: {source: `${QCEW}, average weekly wages, ${REG}`, period: String(y1), place: `${P12}, against each county’s all-industry average and the US average for the same industry`, money: "average weekly wage"},
       fixed: {source: `${QCEW}, average weekly wages, ${REG}`, period: span(y0, y1), place: `${P12} against the US average for the same industry`},
       step: {source: `${QCEW}, average weekly wages, ${REG}`, period: step, place: `${P12} against the US average for the same industry`},
     },
     "Talent supply": {
-      polymer: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: String(c1), place: "the two universities", unit: "degrees"},
-      both: {source: "IPEDS completions: polymer programs at the University of Akron and Case Western; materials programs at Case Western and Kent State", period: span(c0, c1), place: "the three universities", unit: "degrees"},
-      materials: {source: "IPEDS completions, materials programs at Case Western and Kent State", period: String(c1), place: "the two universities", unit: "degrees"},
+      polymer: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: String(c1), place: "the University of Akron and Case Western", unit: "degrees"},
+      both: {source: "IPEDS completions: polymer programs at the University of Akron and Case Western; materials programs at Case Western and Kent State", period: span(c0, c1), place: "the University of Akron, Case Western and Kent State", unit: "degrees"},
+      materials: {source: "IPEDS completions, materials programs at Case Western and Kent State", period: String(c1), place: "Case Western and Kent State", unit: "degrees"},
       openings: {source: "Ohio Department of Job and Family Services long-term occupation projections, annual openings for materials engineers (SOC 17-2131) and chemical engineers (SOC 17-2041)", period: "2022–2032 projection", place: "the eighteen-county JobsOhio Northeast projection region, a larger area that contains the twelve counties", unit: "openings a year"},
-      fixed: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: span(c0, c1), place: "the two universities", unit: "degrees"},
-      step: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: `${c1 - 1} to ${c1}, against the 2016 high`, place: "the two universities", unit: "degrees"},
+      fixed: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: span(c0, c1), place: "the University of Akron and Case Western", unit: "degrees"},
+      step: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: `${c1 - 1} to ${c1}, against the 2016 high`, place: "the University of Akron and Case Western", unit: "degrees"},
     },
     Capital: {
-      awards: {source: "Signed federal Notices of Award, via the funding map; the USAspending award lookup for the one award with no record there", period: `awards on record to ${D.asof.funding_asof}`, place: "recipients named in the awards", money: "face value as signed"},
-      contracts: {source: "USAspending prime-contract obligations (types A–D), NAICS 325 and 326", period: `FY${f1 - 1} to FY${f1}`, place: `place of performance in ${P12}`, money: "2025 dollars"},
-      average: {source: "USAspending prime-contract obligations (types A–D), NAICS 325 and 326", period: `FY${f0}–FY${f1}, the closed fiscal years`, place: `place of performance in ${P12}`, money: "2025 dollars"},
+      awards: {source: "Signed federal Notices of Award, as listed on the funding map", period: `awards on record to ${D.asof.funding_asof}`, place: "recipients named in the awards", money: "face value as signed"},
+      contracts: {source: "USAspending prime-contract obligations, NAICS 325 and 326", period: `FY${f1 - 1} to FY${f1}`, place: `place of performance in ${P12}`, money: "2025 dollars"},
+      average: {source: "USAspending prime-contract obligations, NAICS 325 and 326", period: `FY${f0}–FY${f1}, the closed fiscal years`, place: `place of performance in ${P12}`, money: "2025 dollars"},
       ratio: {source: "Signed federal Notices of Award (in 2025 dollars) against USAspending prime-contract obligations", period: `awards on record to ${D.asof.funding_asof}; obligations FY${f0}–FY${f1}`, place: `${P12}`, money: "2025 dollars"},
       mixed: {source: "Signed federal Notices of Award (face value) and USAspending prime-contract obligations (2025 dollars); the sentence says which", period: `awards on record to ${D.asof.funding_asof}; obligations through FY${f1 + 1}, partial`, place: `${P12}`},
     },
@@ -233,7 +233,7 @@ function drawWorkplaces() {
   const PARTS = {
     Scale: {value: S.level, reading: S.level, blind: S.level, means: S.fixed, basis: S.fixed, direction: {...S.fixed, period: step},
       unusual: S.fixed, move: S.fixed, baseline: S.step, drivers_note: S.step, asof: S.level, question: S.level,
-      driver: () => S.driver},
+      driver: () => before => before.endsWith(". ") ? {...S.driver, period: String(y1)} : S.driver},
     Distinctiveness: {value: Di.level, reading: Di.level, blind: Di.level, means: Di.step,
       basis: Di.fixed, direction: {...Di.fixed, period: step}, unusual: Di.fixed, move: Di.fixed, baseline: Di.level, drivers_note: Di.level,
       asof: Di.level, question: Di.level, driver: () => Di.level},
@@ -246,7 +246,8 @@ function drawWorkplaces() {
       asof: {...Ta.both, period: String(c1)}, question: Ta.polymer,
       driver: d => /^Polymer/.test(d.label) ? {...Ta.polymer, period: `${c1}, against the ${c1 - 2}–${c1} average`}
         : /^Materials/.test(d.label) ? Ta.materials : Ta.openings},
-    Capital: {value: Ca.awards, reading: Ca.awards, blind: Ca.mixed,
+    Capital: {value: Ca.awards,
+      reading: before => /of the $/.test(before) ? {...Ca.awards, source: "Federal awards listed on the funding map, the announced total"} : Ca.awards, blind: Ca.mixed,
       means: before => /printed beside it/.test(before) ? Ca.contracts : Ca.awards, basis: Ca.average,
       direction: Ca.contracts, unusual: Ca.average, move: Ca.average, baseline: Ca.average, drivers_note: Ca.mixed,
       asof: {...Ca.average, period: `FY${f0}–FY${f1 + 1}; FY${f1 + 1} partial`}, question: Ca.awards,
@@ -280,7 +281,7 @@ function drawWorkplaces() {
     `The $${(HS.largest_award / 1e6).toFixed(1)} million award to ${HS.largest_award_name} is the largest of the ${WORDS[D.federal_awards.leads.length]}, which average $${(HS.mean_award / 1e6).toFixed(1)} million each.`,
     Ca.awards);
   add("Talent supply", "lag", `Polymer degrees lag the job figures by ${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years: ${D.asof.ipeds_year} against ${D.asof.qcew_year}.`,
-    {source: "IPEDS completions against BLS QCEW", period: `${D.asof.ipeds_year} and ${D.asof.qcew_year}`, place: "the two universities; the twelve counties"});
+    {source: "IPEDS completions against BLS QCEW", period: `${D.asof.ipeds_year} and ${D.asof.qcew_year}`, place: "the University of Akron and Case Western; the twelve counties"});
   const [p24, p25] = D.pay_series.slice(-2);
   add("Job quality", "latest move", `In ${p25.year} the median county-industry wage ratio against its national industry moved ${(p25.ratio - p24.ratio).toFixed(3)}, from ${p24.ratio.toFixed(3)} to ${p25.ratio.toFixed(3)} times that rate.`,
     J.step);
@@ -292,7 +293,7 @@ function drawWorkplaces() {
     {source: `${QCEW}, ${REG}`, period: "2022–2025", place: `${P12}, county figures published in every year; the US`, unit: "jobs"});
   const text = [
     q("# Five measures of the twelve-county polymer cluster, as the Polymer Industry Cluster Evidence Room printed them. One row per figure."),
-    q("# Each row gives the figure, the sentence that carried it, and that figure’s own source, period, place and unit. Rows from one tile can rest on different sources."),
+    q("# Each row gives the figure, the sentence that carried it, and that figure’s own source, period, place and unit. Rows from one measure can rest on different sources."),
     ["measure", "part", "figure", "text", "source", "period", "place", "unit"].map(q).join(","),
     ...rows.map(r => r.map(q).join(","))].join("\n") + "\n";
   const a = document.getElementById("csv-measures");
