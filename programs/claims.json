@@ -1,18 +1,18 @@
 {
  "kicker": true,
  "quote": {
-  "text": "Among US polymer technician programs (polymer CIP codes) with more than ten lifetime completions, 20 of 73 reported a completion in 2023, or 27%, against 48% for polymer degrees and for six peer trades (IPEDS).",
+  "text": "Among US polymer technician programs (polymer CIP codes) with more than ten recorded completions, 20 of 73 reported a completion in 2023, or 27%, against 48% for polymer degrees and for six peer trades combined (IPEDS).",
   "claims": ["prog-spine-hollowing"]
  },
- "key_figure": {"value": "27%", "label": "of US polymer technician programs past ten lifetime completions reported one in 2023", "claim": "prog-spine-hollowing"},
+ "key_figure": {"value": "27%", "label": "of US polymer technician programs past ten recorded completions reported one in 2023", "claim": "prog-spine-hollowing"},
  "glossary": {
   "terms": ["IPEDS", "CIP", "completion"],
   "notes": {
-   "completion": "A program on this page is active if it reported one in 2023."
+   "completion": "A program is established if its records show more than ten completions, a floor because 2022 is missing, and active if it reported one in 2023."
   }
  },
  "plant": [
-  {"text": "Before you count on a local polymer program for hires, check that it still confers: counting degree and technician programs together, Ohio has held 22 with more than ten lifetime completions, and 11 were still conferring in 2023, a different 22 from the technician records in the Ohio table.", "claims": ["prog-states-ohio"]},
+  {"text": "Before you count on a local polymer program for hires, check that it still confers: counting degree and technician programs together, Ohio has held 22 with more than ten recorded completions, and 11 were still conferring in 2023, a different 22 from the technician records in the Ohio table.", "claims": ["prog-states-ohio"]},
   {"text": "Expect most new polymer graduates from Akron to hold graduate degrees: of its 44 completions in the selected codes in 2023, 42 were graduate degrees, master’s or doctorates.", "claims": ["prog-ua-collapse"]}
  ],
  "hero": "prog-spine-hollowing",
@@ -27,7 +27,7 @@
    "falsified_if": "Any named numerator or denominator changes, or the technician share ceases to be lower than either comparator. All three must retain the greater-than-ten threshold, positive final-year completion test, certificate canonicalisation and the same years (the mirror's, without 2022: adding C2023_A per program can only raise every numerator and denominator here, so the shares can move either way). These administrative-record shares do not establish a causal difference or stability.",
    "breaks_if": "Revised filings put technician programs level with, or above, degrees or peer trades.",
    "guards": "27% of established polymer-technician programs reported 2023 completions",
-   "counts": [{"figure": "Of 73 US polymer technician programs", "noun": "more than ten lifetime completions"}, {"figure": "20, or 27%,", "noun": "reported a completion"}, {"figure": "each reached 48%", "noun": "Polymer degree programs"}],
+   "counts": [{"figure": "Of 73 US polymer technician programs", "noun": "more than ten recorded completions"}, {"figure": "20, or 27%,", "noun": "reported one"}, {"figure": "reached 48%", "noun": "Polymer degree programs"}],
    "scope": {"industry": "polymer CIP codes", "place": "US", "period": "2023", "source": "IPEDS", "unchipped": "The standfirst states the key figure, so it has no tile to carry a chip; the standfirst and the opening chart's source line carry the scope."}
   },
   {
