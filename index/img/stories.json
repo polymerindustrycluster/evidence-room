@@ -144,11 +144,11 @@
     }
   },
   "cost-scissors": {
-    "inputs": "5c15d8f2823539665d7910344747e3f6c4aca01b600290f74e4c909fe8c5c4df",
+    "inputs": "c3fdb75b98acf7567c5bbc789c7f39a3607060470f459c83c87eca734647a6d0",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices kept their gains and reached about 40% above their 2019 base in July 2026, their highest month.",
     "figure": {
       "value": "40%",
-      "label": "products above January 2019, July 2026",
+      "label": "above 2019, July 2026",
       "claim": "cs-product-forty"
     }
   },
@@ -180,20 +180,20 @@
     }
   },
   "collaboration": {
-    "inputs": "cb0d46d7dab135826bb37bdc2b951e32cfd0a1e93001ed88b6432650800a798c",
+    "inputs": "1f59ae3b8d4e165050fc5036425a7fbac47b7b1e258ba8f1d0508b388d60810b",
     "alt": "Each year from 2012 to 2025, papers naming both the University of Akron and Case Western Reserve. Papers naming both peaked at 29 in 2018, came back to 22 in 2020, fell four years running to two papers in 2024 and rose to six papers in 2025.",
     "figure": {
       "value": "six",
-      "label": "papers naming both in 2025, down from 29 in 2018",
+      "label": "papers naming both, 2025",
       "claim": "col-thinning-is-real"
     }
   },
   "revisions": {
-    "inputs": "8ffe0023e94b5b31dcc03bf7b949e5f160dc163bcb3b9c7751eef5e69c8d263d",
+    "inputs": "6da767df69cddfe4b1d731f7696706848d329cf9eb97abcf4dc95b0808d7126d",
     "alt": "Of 259 revised monthly readings, half moved less than 0.15 percent from their first published value, against an ordinary month-to-month price move of 0.34 percent. 137 were revised up, 121 down and one ended with no net change; the largest total revision was minus 1.41 percent.",
     "figure": {
       "value": "259 of 273",
-      "label": "monthly readings revised",
+      "label": "readings revised",
       "claim": "rev-counts"
     }
   },
