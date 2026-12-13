@@ -927,7 +927,7 @@ const CASES = [
   {gate: "style", page: "laborshed", args: ["laborshed"], expect: /bare-first-reference:LODES/,
    defect: "an acronym left unexpanded in a source line, passed for weeks by a silent debt entry " +
            "(laborshed's LODES, F§15, 2026-10-04)",
-   inject: s => s.replace("the Census Bureau’s Origin-Destination Employment Statistics (LODES), which", "the Census Bureau’s LODES, which")},
+   inject: s => s.replace("the Census Bureau’s Origin-Destination Employment Statistics (LODES):", "the Census Bureau’s LODES:")},
 
   {gate: "claims", page: "patents", file: "patents/data/patents-no-us-inventor.json",
    command: "python3", args: ["_data/build/verify_claims.py", "patents"],
