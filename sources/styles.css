@@ -66,7 +66,7 @@
 .steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 30px}
 @media (min-width:761px){
   /* The table belongs to the numbered step but uses the story's edge. */
-  .steps #edalist{margin-left:-52px;width:var(--measure)}
+  .steps #edalist,.steps .chart.reflow,.steps .chart.reflow + .src{margin-left:-52px;width:var(--measure)}
 }
 .steps > li::before{content:counter(step);position:absolute;left:0;top:1px;
   width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
@@ -265,3 +265,5 @@ section[id]{scroll-margin-top:56px}
 /* An INTERNAL page's link carries its status (DECISIONS.md, 2026-10-04). */
 .status-tag{display:inline-block;border:1px solid currentColor;padding:0 5px;font-size:var(--fs-4);
   font-weight:700;line-height:1.4;white-space:nowrap}
+/* phone tap targets: 44 px (DESIGN.md, Tap targets); the negative margin keeps the byline line height */
+.byline .pv-made-toggle{display:inline-block;padding:13px 0;margin:-13px 0}

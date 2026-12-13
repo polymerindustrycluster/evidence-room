@@ -186,11 +186,17 @@ def nojs_byline_html(page: str, spec: dict, corr: dict, title: str, url: str) ->
             if moved else "Headline unchanged.") +
             f' See them in the <a href="../corrections/?page={page}">corrections log</a>.</span>')
     out[0] += "</p>"
-    scopes = list(dict.fromkeys(" \u00b7 ".join(c["scope"][k] for k in ("industry", "place", "period", "source"))
-                                for c in spec.get("claims") or [] if c.get("scope")))
+    def line(sc): return " \u00b7 ".join(sc[k] for k in ("industry", "place", "period", "source"))
+    scoped = [c["scope"] for c in spec.get("claims") or [] if c.get("scope")]
+    # A scope with `label` belongs to another figure on the page, not the headline, so it prints under its label.
+    scopes = list(dict.fromkeys(line(sc) for sc in scoped if not sc.get("label")))
+    others = list(dict.fromkeys(f'{sc["label"]}: {line(sc)}' for sc in scoped if sc.get("label")))
     if scopes:
         out.append("<p>What the headline figures cover:</p><ul>" +
                    "".join(f"<li>{x}</li>" for x in scopes) + "</ul>")
+    if others:
+        out.append("<p>Other figures on this page:</p><ul>" +
+                   "".join(f"<li>{x}</li>" for x in others) + "</ul>")
     hero = next((c for c in spec.get("claims") or [] if c["id"] == spec.get("hero")), None)
     if hero and hero.get("breaks_if") and hero.get("guards"):
         out.append(f'<p><b>This finding breaks if:</b> {hero["breaks_if"]}</p>')
