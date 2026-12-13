@@ -162,7 +162,7 @@
     }
   },
   "chain": {
-    "inputs": "402971069506bdb50aca3073266ce92d1edaa959a40b3afcb38314aa1cac6066",
+    "inputs": "576a364401dbcfe3b58cc17bbd75e1920d2494785b57cdde35dd4bfc23fe8929",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -171,11 +171,11 @@
     }
   },
   "reach": {
-    "inputs": "9cb7c649f8da6fef37b3361dfd68b9bb7b7150ff74fdf94d495f30f0ac756aca",
-    "alt": "Of 1,222 polymer papers naming a corresponding author, 985 name one at Akron or Case Western and 237 name one elsewhere. Another 226 name none and are left out of the count.",
+    "inputs": "56c425c3870823c25033e45f446b6e2c0ecdd4e33cba2d9f7c1275e9d51e4fd1",
+    "alt": "Of 1,222 polymer papers naming a corresponding author, 985 name one at Akron or Case Western and 237 name none there. Another 226 name none and are left out of the count.",
     "figure": {
       "value": "81%",
-      "label": "of named contacts local",
+      "label": "of contact-naming papers list a local one",
       "claim": "rch-region-leads"
     }
   },

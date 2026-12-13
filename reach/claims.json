@@ -3,7 +3,7 @@
   "data": "reach.json",
   "kicker": true,
   "quote": {
-    "text": "Between 2015 and 2024, 985 of the 1,222 papers classified in polymers at Akron and Case Western that name a corresponding author named one at either university (OpenAlex).",
+    "text": "Between 2015 and 2024, 985 of the 1,222 papers classified in polymers at Akron or Case Western that name a corresponding author named one at either university (OpenAlex).",
     "claims": [
       "rch-region-leads"
     ]
@@ -60,7 +60,7 @@
       "source": "reach.json totals.partners (every co-authoring institution in the pull), totals.partners_shown and totals.quarantined (derive_reach.py splits the first into the second and the quarantine list); OpenAlex works 2015–2024 in subfield 2507, Polymers and Plastics",
       "scope": {
         "industry": "polymers",
-        "place": "Akron and Case Western",
+        "place": "Akron or Case Western",
         "period": "2015–2024",
         "source": "OpenAlex",
         "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."
@@ -89,7 +89,7 @@
       "source": "as above; is_corresponding, populated on about 84 percent of the corpus; OpenAlex works 2015–2024 in subfield 2507, Polymers and Plastics",
       "scope": {
         "industry": "polymers",
-        "place": "Akron and Case Western",
+        "place": "Akron or Case Western",
         "period": "2015–2024",
         "source": "OpenAlex"
       },
@@ -97,7 +97,7 @@
       "actual": "(D['totals']['led'], D['totals']['joined'], D['totals']['no_corresponding'], D['totals']['led_share'], tofixed(D['totals']['led_share'] * 100, 0))",
       "falsified_if": "Any of the four counts moves. Pinned to exact values rather than a band, since 'led' is a raw tally of papers with a local corresponding author -- including papers with no outside institution -- and a rounded fraction like 'four in five' invited readers to assume it measured leadership within collaborations only. The 226 papers with no corresponding author flagged are excluded from the denominator and must stay excluded rather than assigned. Extended 2026-09-28 (round 4): the page prints led_share, not the counts, so a led_share that disagrees with led / attributable, or that rounds to anything but 81, fails it.",
       "breaks_if": "A fresh pull finds half or fewer of the papers naming a corresponding author name one at Akron or Case Western.",
-      "guards": "Local contacts dominate Akron–Case Western polymer papers",
+      "guards": "Local contacts dominate two universities’ polymer papers",
       "counts": [
         {
           "figure": "985 of the 1,222",
@@ -115,7 +115,10 @@
         },
         {
           "figure": "237",
-          "noun": "elsewhere"
+          "noun": [
+            "none there",
+            "No local contact"
+          ]
         },
         {
           "figure": "226",
@@ -133,7 +136,7 @@
       "source": "reach.json top, the 40 partners with the most shared papers sorted by total; the chart draws the first 14; OpenAlex works 2015–2024 in subfield 2507, Polymers and Plastics",
       "scope": {
         "industry": "polymers",
-        "place": "Akron and Case Western",
+        "place": "Akron or Case Western",
         "period": "2015–2024",
         "source": "OpenAlex",
         "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."
@@ -157,7 +160,7 @@
       "source": "OpenAlex citation_normalized_percentile, field- and age-normalized; OpenAlex works 2015–2024 in subfield 2507, Polymers and Plastics",
       "scope": {
         "industry": "polymers",
-        "place": "Akron and Case Western",
+        "place": "Akron or Case Western",
         "period": "2015–2024",
         "source": "OpenAlex",
         "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."

@@ -24,7 +24,7 @@ a regional filter. Application counts do not measure market demand or production
 
 The headline now names the two register counts, 12 raw-material and feedstock records against 235
 converters, instead of "few" and "many". The standfirst says what the counts cover, a closer
-states the comparison with the register's records outside the fourteen counties, and the stage
+compares feedstock's share of stage assignments with its share in the rest of the register, and the stage
 labels read "expected about 22", since each expected count is a rescaled share rounded for
 display while the percentages use the unrounded value.
 

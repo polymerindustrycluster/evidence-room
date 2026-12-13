@@ -1,4 +1,4 @@
-# Local contacts dominate Akron–Case Western polymer papers
+# Local contacts dominate two universities’ polymer papers
 
 **Who does the region bring in, and who brings the region in?**
 

@@ -75,7 +75,7 @@ const onFonts = redraw => {
 {
   const T = D.totals, svg = document.getElementById("open"), g = el("g", {}, svg);
   const rows = [["Contact at Akron or Case Western", T.led, "#0c6473", 700],
-                ["Contact elsewhere", T.joined, "#656661", 400],
+                ["No local contact", T.joined, "#656661", 400],
                 ["No contact named, left out of the 1,222", T.no_corresponding, "#e4e0d8", 400]];
   const run = () => {
     g.replaceChildren();
@@ -98,7 +98,7 @@ const T = D.totals;
 const pctf = v => (v * 100).toFixed(0) + "%";
 
 PV.figures([
-  ["key", pctf(T.led_share), "of named contacts local", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author name one at either university`, {scope: "rch-region-leads"}]
+  ["key", pctf(T.led_share), "of contact-naming papers list a local one", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author name one at either university`, {scope: "rch-region-leads"}]
 ]);
 
 /* --------------------------------------------------------------------- 1. the map */

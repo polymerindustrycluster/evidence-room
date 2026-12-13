@@ -571,7 +571,7 @@ def reach_regions(data: dict) -> dict[str, str]:
     T, top = data["totals"], data["top"]
     return {
         "open-table": table("open", "polymer papers by where the corresponding author works", ["Papers", "Count"],
-            [["Contact at Akron or Case Western", whole(T["led"])], ["Contact elsewhere", whole(T["joined"])],
+            [["Contact at Akron or Case Western", whole(T["led"])], ["No local contact", whole(T["joined"])],
              ["No contact named, left out of the 1,222", whole(T["no_corresponding"])]]),
         "map-table": table("map", "the forty largest partner institutions",
             ["Institution", "Country", "City", "Contact here", "Contact elsewhere", "Shared papers"],

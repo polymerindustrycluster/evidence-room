@@ -449,7 +449,7 @@ function headline(hits) {
        the static one was not, so a reader without JavaScript met the old universal
        ("Every company ... classified in the fourteen counties") while a reader with it met
        a bug report. Two deks, two findings, one page. */
-    sf.innerHTML = `Those are August 2026 records for fourteen Northeast Ohio counties in the cluster’s company register, <b>${N(meta.neo_total)}</b> in all. They count what the register holds, not every company in the region.`;
+    sf.innerHTML = `Those are August 2026 records with addresses in fourteen Northeast Ohio counties, <b>${N(meta.neo_total)}</b> in all, ${N(meta.unclassified)} with no value-chain role. They count the cluster’s register, not every company.`;
     return;
   }
   const cties = new Set(hits.map(h => h.c).filter(Boolean));
