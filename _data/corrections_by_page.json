@@ -388,14 +388,14 @@
   ],
   "churn": [
    {
-    "id": "2026-12-13-4",
+    "id": "2026-12-13-5",
     "date": "2026-12-13",
     "title": "Peer chart heading, churn",
     "first": "The heading over the peer bars read “Starting or ending, each quarter”.",
     "pages": 1
    },
    {
-    "id": "2026-12-13-3",
+    "id": "2026-12-13-4",
     "date": "2026-12-13",
     "title": "Turnover wording, county job counts and the peer rank, churn",
     "first": "Four wordings on the churn page were wrong.",
@@ -1914,6 +1914,13 @@
    }
   ],
   "patents": [
+   {
+    "id": "2026-12-13-3",
+    "date": "2026-12-13",
+    "title": "What the unfinished 2024 count shows, patents",
+    "first": "The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-11",
     "date": "2026-12-12",

@@ -22,6 +22,11 @@ Affected pages: *churn*.
 **Correction, 13 December 2026:** Four wordings on the churn page were wrong. The 19-to-21 band was said to start or end a third of its jobs; turnover averages the starting and ending shares, 37.1% and 30.0%, so the band turns over a third, 33.6%. The county axis and table column said average jobs; they are each county’s peak jobs, which total 18,474 against 17,943 average jobs in the quarterly series. The peer note ranked the region only by its place in the list; it now gives the rank on turnover and on the gap.
 
 Affected pages: *churn*.
+## 2026-12-13 — What the unfinished 2024 count shows, *patents*
+
+**Correction, 13 December 2026:** The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”. Both predicted a direction. Ohio’s polymer filings were 455 in 2015 and 342 in 2023. The 2024 count of 325 is still filling and cannot show direction. Both now say so.
+
+Affected pages: *patents*.
 ## 2026-12-13 — Resin’s climb on the trend chart, *location-quotient*
 
 **Correction, 13 December 2026:** The text under the trend chart called resin one of “the greys”. Resin is the teal line when a reader selects it. The text now says resin climbed fastest among non-paint lines. We also moved two labels that covered data: the 1.0× key sat across the resin line, and the 2015 reading covered paint’s 2017 mark. No figure changes.
