@@ -8,10 +8,9 @@
     "claims": ["occ-hero-figures"]
   },
   "glossary": {
-    "terms": ["National Employment Matrix", "O*NET", "IPEDS", "median", "metro area", "QCEW"],
+    "terms": ["National Employment Matrix", "O*NET", "IPEDS", "median", "metro area"],
     "notes": {
-      "National Employment Matrix": "It has no regional cut, so every staffing share on this page counts the whole country.",
-      "QCEW": "This page uses it once, for the twelve-county staffing estimate."
+      "National Employment Matrix": "It has no regional cut, so every staffing share on this page counts the whole country."
     }
   },
   "plant": [

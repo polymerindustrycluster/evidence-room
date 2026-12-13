@@ -73,8 +73,8 @@ const SHORT = {
   "51-9197": "Tire builders", "49-9041": "Industrial machinery mechanics",
   "49-9071": "Maintenance and repair workers", "43-5071": "Shipping and receiving clerks",
   "17-2112": "Industrial engineers", "51-4031": "Cutting and press machine workers",
-  "51-4081": "Multiple machine tool workers", "51-9111": "Packaging machine operators, tenders",
-  "51-9011": "Chemical equipment operators, tenders", "51-9023": "Mixing and blending machine workers",
+  "51-4081": "Multiple machine tool workers", "51-9111": "Packaging machine operators",
+  "51-9011": "Chemical equipment operators", "51-9023": "Mixing and blending machine workers",
   "11-3051": "Industrial production managers", "17-2041": "Chemical engineers",
   "17-2131": "Materials engineers", "19-2031": "Chemists", "19-2032": "Materials scientists",
   "17-2141": "Mechanical engineers", "17-3026": "Industrial engineering technicians",
@@ -207,7 +207,7 @@ function drawMixMobile() {
   txt(svg, "half", {x: xp(50), y: 82, "text-anchor": "middle", class: "pv-labq"});
   txt(svg, `below: the ${WORDS[rows.length] || rows.length} largest, ${pct(topShare)} of all jobs`,
     {x: m.l, y: 106, class: "pv-labq"});
-  txt(svg, `rule: all engineers, scientists and technicians, ${pct(ES)}`,
+  txt(svg, `line: all engineers, scientists and technicians, ${pct(ES)}`,
     {x: m.l, y: 128, class: "pv-labq"});
   txt(svg, `${WORDS[past] || past} occupations outweigh them on their own`,
     {x: m.l, y: 146, class: "pv-labq"});
@@ -262,10 +262,10 @@ function drawMixMobile() {
     `One row is one detailed occupation employed in the industry, from the Employment
      Projections matrix for industry 326000 on a 2024 base. The ${rows.length} shown hold
      ${N(MIX_EMP_K * 1000)} of the industry’s
-     ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. The job counts give ${pct(topShare)}. Production occupations BLS itemizes account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
+     ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. Production occupations BLS itemizes account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
      together are ${pct(D.mix_totals.eng_sci_share_pct)}. Four of the fourteen fall outside the high-school-majority group. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
   document.getElementById("mixsrc").innerHTML =
-    `<p class="src">Source: Bureau of Labor Statistics (BLS) National Employment Matrix, 2024 base, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p>`;
+    `<p class="src">Source: Bureau of Labor Statistics (BLS) National Employment Matrix, its count of each job in each industry, 2024, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
     `At national staffing shares, twelve Northeast Ohio counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
@@ -554,7 +554,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
      contains all twelve counties. What a dollar buys in each metro is the
      <a href="../realwage/">real-wage page</a>&rsquo;s question.`);
   document.getElementById("paysrc").innerHTML =
-    `Pay: Occupational Employment and Wage Statistics, May 2024. Schooling: O*NET (version 30.3).`;
+    `Pay: the bureau&rsquo;s survey of employers&rsquo; pay (Occupational Employment and Wage Statistics), May 2024. Schooling: O*NET.`;
 }
 
 /* -------------------------------------------------------- 3. what schooling */
@@ -595,14 +595,10 @@ const eduName = r => onetCode(r) === r.soc ? name(r)
      5 for the most, with the two lowest steps reported as one band. The survey offers
      twelve levels of education and the four columns here are runs of those twelve: levels
      1 to 2 are high school or less, 3 to 5 some college or associate, 6 to 7
-     bachelor&rsquo;s, 8 to 12 graduate. Each row&rsquo;s four shares add to 100%, give or take rounding; a degree job is one whose bachelor&rsquo;s and graduate shares together pass 50%. The last column names the single most-reported
-     level, so it prints one of the twelve and says which of the four columns holds it.
-     Where one federal occupation code holds several database
-     occupations, the row is the equal-weight mean of them; where the database files the work under a different code from the federal
-     one, the occupation column names both. ${ET.ba_plus_majority.length} of the ${ET.n} occupations have a
+     bachelor&rsquo;s, 8 to 12 graduate. Each row&rsquo;s four shares add to 100%, give or take rounding; a degree job is one whose bachelor&rsquo;s and graduate shares together pass 50%. Where one federal occupation code holds several database
+     occupations, the row is the equal-weight mean of them. ${ET.ba_plus_majority.length} of the ${ET.n} occupations have a
      bachelor&rsquo;s-or-higher majority; ${ET.hs_majority.length} have a
-     high-school-or-less majority. None of it is regional. The licence for this database is
-     in the page footer.`);
+     high-school-or-less majority.`);
 }
 
 /* ------------------------------------------------- 4. where degrees are conferred
@@ -667,9 +663,9 @@ function drawTrendAt(W, phone) {
      is 59 and half of 179 is 90. The average it is actually half of now appears, here and
      in the series annotation, so the arithmetic closes on the figure itself. */
   const rlab = phone
-    ? ["under this rule:", "half the", `${EARLY[0]}–${EARLY[EARLY.length - 1]}`,
+    ? ["under this line:", "half the", `${EARLY[0]}–${EARLY[EARLY.length - 1]}`,
        `average of ${Math.round(earlyMean)},`, `so ${Math.round(halfEarly)} a year`]
-    : ["under this rule:", `half the ${EARLY[0]}–${EARLY[EARLY.length - 1]}`,
+    : ["under this line:", `half the ${EARLY[0]}–${EARLY[EARLY.length - 1]}`,
        `average of ${Math.round(earlyMean)},`, `so ${Math.round(halfEarly)} a year`];
   /* 19px, not 17: the step was tuned against the fallback face. Shipping Lato
      (2026-08-31) raised the glyph box just past 17px and consecutive lines kissed at
@@ -698,11 +694,11 @@ function drawTrendAt(W, phone) {
     `Polymer programs are polymer engineering 14.3201 and polymer chemistry 40.0507;
      materials programs are 14.1801 and 40.1001. The polymer mean for
      ${EARLY[0]}&ndash;${EARLY[EARLY.length - 1]} is ${earlyMean.toFixed(2)} degrees a year
-     and the rule on the chart is half of it, ${halfEarly.toFixed(2)}, which the label
+     and the line on the chart is half of it, ${halfEarly.toFixed(2)}, which the label
      rounds to ${Math.round(halfEarly)}. A program recoded to a different federal
-     program code would leave these counts without leaving the region. The record shows polymer programs conferring between 118 and 179 degrees annually through 2020, then 54 in 2021, 62 in 2022 and 63 in 2023. Each later year fell below half the 142-a-year polymer average. A program recode could change the count. Youngstown State, in Mahoning County, confers one to four doctorates in most years under code 40.1001, against 20 to 34 materials degrees in the three-institution file. Its 2022 count is missing.`);
+     program code would leave these counts without leaving the region. The record shows polymer programs conferring between 118 and 179 degrees annually through 2020, then 54 in 2021, 62 in 2022 and 63 in 2023. Each later year fell below half the 142-a-year polymer average. Youngstown State, in Mahoning County, confers one to four doctorates in most years under code 40.1001, against 20 to 34 materials degrees in the three-institution file. Its 2022 count is missing.`);
   document.getElementById("trendsrc").innerHTML =
-    `<p class="src">Integrated Postsecondary Education Data System completions.</p><details class="pv-more"><summary>Counts and gaps</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
+    `<p class="src">Source: IPEDS, the federal record of degrees colleges award (it calls them completions), via the Urban Institute&rsquo;s Education Data Portal.</p><details class="pv-more"><summary>Counts and gaps</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
      available when this page was built, so the fall rests on ${WORDS[LATE.length] || LATE.length}
      observed years. The 2020 and 2021 counts are the mirror&rsquo;s, filed a year late;
      2022, which the mirror never served, is read from the NCES completions files.</p></details>`;
