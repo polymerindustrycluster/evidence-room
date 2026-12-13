@@ -1652,6 +1652,13 @@
   ],
   "location-quotient": [
    {
+    "id": "2026-12-13-2",
+    "date": "2026-12-13",
+    "title": "Resin’s climb on the trend chart, location-quotient",
+    "first": "The text under the trend chart called resin one of “the greys”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-12-12",
     "date": "2026-12-12",
     "title": "Labels, method and the paint fall, location-quotient",
@@ -1893,6 +1900,13 @@
    }
   ],
   "patents": [
+   {
+    "id": "2026-12-13-3",
+    "date": "2026-12-13",
+    "title": "What the unfinished 2024 count shows, patents",
+    "first": "The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-11",
     "date": "2026-12-12",
@@ -2278,7 +2292,7 @@
   ],
   "reach": [
    {
-    "id": "2026-12-13-2",
+    "id": "2026-12-13-4",
     "date": "2026-12-13",
     "title": "What the four set-aside partners are, reach",
     "first": "The note on the four institutions set aside from the map said each was a library, archive or school credited with corresponding authorship on polymer chemistry.",

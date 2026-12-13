@@ -24,7 +24,7 @@
       ]
     },
     {
-      "text": "If you look to Ohio inventors for polymer technology, expect fewer new filings than in 2015: Ohio’s polymer filings were 342 in 2023, against 455.",
+      "text": "Ohio’s polymer filings fell from 455 in 2015 to 342 in 2023; the next year’s count, 325, is still filling and shows no direction.",
       "claims": [
         "pat-hero-fall"
       ]
@@ -40,9 +40,9 @@
   "claims": [
     {
       "id": "pat-hero-fall",
-      "text": "Ohio filed 342 polymer patent applications in 2023, the last complete filing year, down a quarter from Ohio’s polymer filings of 455 in 2015 and in step with the American field's fall (second hero card; bars chart; closer). 'Complete' is the fetch script's hand-set LAST_COMPLETE = 2023, a margin past the eighteen-month lag, not a computed rule: 2024's lag ran out on 30 June 2026, two months before the read, and it is still flagged as filling. The page states the cutoff as a hand-set margin (fig-sub, bars subtitle, table label 'still filling (after cutoff)'); until 2026-11-01 it implied the lag alone defined completeness.",
+      "text": "Ohio filed 342 polymer patent applications in 2023, the last complete filing year, down a quarter from Ohio’s polymer filings of 455 in 2015 and in step with the American field's fall (second hero card; bars chart; closer). 'Complete' is the fetch script's hand-set LAST_COMPLETE = 2023, a margin past the eighteen-month lag, not a computed rule: 2024's lag ran out on 30 June 2026, two months before the read, and it is still flagged as filling. The page states the cutoff as a hand-set margin (fig-sub, bars subtitle, table label 'still filling (after cutoff)'); until 2026-11-01 it implied the lag alone defined completeness. The plant box also prints 2024's count, 325, which is still filling and shows no direction.",
       "source": "patents/data/patents.json rows, complete years; CPC C08; USPTO",
-      "assert": "(lambda C: C[0]['year'] == 2015 and C[-1]['year'] == 2023 and C[0]['ohio'] == 455 and C[-1]['ohio'] == 342 and 0.24 <= 1 - C[-1]['ohio'] / C[0]['ohio'] <= 0.26)([r for r in D['p']['rows'] if r['complete']]) and D['p']['meta']['last_complete_year'] == 2023 and [r['year'] for r in D['p']['rows'] if not r['complete']][0] == 2024",
+      "assert": "(lambda C: C[0]['year'] == 2015 and C[-1]['year'] == 2023 and C[0]['ohio'] == 455 and C[-1]['ohio'] == 342 and 0.24 <= 1 - C[-1]['ohio'] / C[0]['ohio'] <= 0.26)([r for r in D['p']['rows'] if r['complete']]) and D['p']['meta']['last_complete_year'] == 2023 and [r['year'] for r in D['p']['rows'] if not r['complete']][0] == 2024 and [r['ohio'] for r in D['p']['rows'] if r['year'] == 2024][0] == 325",
       "actual": "[(r['year'], r['ohio']) for r in D['p']['rows'] if r['complete']]",
       "falsified_if": "A refetch moves either endpoint, which late-publishing applications genuinely can do for recent years: the USPTO record itself back-fills. The fetch stamps its read date for exactly this reason.",
       "breaks_if": "Late-published applications raise Ohio’s 2023 count above 342, which the patent office record can do for recent years.",
