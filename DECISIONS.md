@@ -748,7 +748,7 @@ contract figure. The standfirst states 1.2 years, so the tile goes and the figur
 the grants and the figures the longer page printed are CSV downloads on the page. No figure was
 withdrawn.
 
-## 13 December 2026: Laborshed downloads carry five subtotal rows
+## 2026-12-13 — Laborshed downloads carry five subtotal rows
 
 The "From outside the twelve" download gains four rows of kind subtotal: the 12 rows with a county
 code and no place name (31,433 jobs in 2022), the four largest adjacent rows (36,913), the four
