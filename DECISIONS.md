@@ -758,6 +758,17 @@ beyond the twelve: 178,263 jobs, 10.5% of the 1,702,542 jobs held by Ohio reside
 1,702,542 less 1,524,279. Each row names the rows it adds or subtracts. Subtotal rows sum the 2022 column only and leave the 2019, change and change (%) cells empty. Subtotal rows are not part
 of any group row. No prose, chart or data file changed.
 
+## 2026-12-13 — Funding Map in the short shape
+
+Funding Map now answers one question for a plant owner, startup founder or partner: how much of
+the $85.3M signed is still open, and which line to watch. It keeps its headline and the
+four-bar reconciliation, adds a short section on the two Ohio lines that hold the $6.17M not
+yet named, and keeps the routes chart and the strip of 21 recipients. The money-flow diagram
+(3.8 phone screens, about 30 buttons), its finder and detail panel go: every figure they
+printed is in the award table, which now shows all 19 rows, or in two CSVs, one per award line
+and one of the 21 recipient totals the finder printed, each row with its source, period, place
+and unit. The table's show-ten control was a fold and goes. No figure was withdrawn.
+
 ## 2026-12-13 — The one-tap check runs before fact-check
 
 Run the one-tap review gate by hand against the revision the rewrite started
