@@ -17,6 +17,24 @@ page, the figure, and what you think it should be.
 
 Affected pages: *realwage*.
 
+## 2026-12-12 — What a recipient is, and the sorted total, *funding-map*
+
+**Correction, 12 December 2026:** The page counted its twenty-one recipients as organizations. Two of the nine largest are not organizations: the Polymer Pilot Facility and regional workforce training. The page now says a recipient is the final organization, facility or program on an award line, never a go-between such as Bounce Innovation Hub, which runs Synthe6. On phones, the cards sorted by amount or by name printed $85.34M above twenty-one rows that add to $79.2M; the total now sums its rows. The chart also called the $3.52M committed to Bounce Innovation Hub for Synthe6 "not yet named"; it is already in a signed sub-grant with no named awards yet, unlike the $2.64M of Translational R&D, which has no sub-grant yet. On narrow screens the scale note described the diagram's ribbons and bands, and the Ohio Innovation Hub panel described bands the cards do not draw; both now describe the cards.
+
+Affected pages: *funding-map*.
+
+## 2026-12-12 — Occupation group, wage ratios and a missing survey error, *occupations*
+
+**Correction, 12 December 2026:** The page called one occupation group "molding-machine setters". The group pools molding, coremaking and casting machine setters, operators and tenders in metal and plastic, and every figure the page gives for it, including the 10.9% share, the 51% of the occupation in this industry and the Akron pay medians, belongs to that whole group; the page now calls it "molding and casting workers". The plant box said a plant's setters "are paid close to the national rate"; the metro figures are all-industry survey medians, so the box now offers them as a benchmark. Five metro-to-US wage ratios were rounded twice: Akron maintenance and repair workers read 1.03× and are 1.04×, and Akron cutting and press machine workers read 0.97× and are 0.98×; Canton-Massillon's chemical equipment operators (0.82×, now 0.83×), assemblers and fabricators (1.04×, now 1.05×) and packaging machine operators (0.89×, now 0.88×) now show their dollar medians beside the US figure without a ratio. For the same reason the summary over the middle schooling band read Akron 6% under the nation; it is 7% under. The wage table showed a 0.0% survey error for tire builders, whose pay no metro publishes; it now says withheld.
+
+Affected pages: *occupations*.
+
+## 2026-12-12 — Rounding in the turnover tables, *churn*
+
+**Correction, 12 December 2026:** Four entries in the turnover tables were rounded twice, first in the stored rate and then for display. The 2015Q1 rate read 8.6% and is 8.5%; the 2023Q2 rate read 11.7% and is 11.6%; the year to 2025Q2 read 9.6% and is 9.7%; and the 2013Q2 gap between the separation and hire rates read −0.3 points and is −0.2. The page now computes each rate from the hire, separation and job counts and rounds once. The 10.8% average and the 9.6% for the latest four quarters do not change.
+
+Affected pages: *churn*.
+
 ## 2026-12-12 — The missing 2022 cohort and two map descriptions, *atlas*
 
 **Correction, 12 December 2026:** The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record. The record behind this page lacks the 2022 cohort, which the federal mirror skipped (see the 4 December 2026 entry on the mirror), so the share is of 1991 to 2023 without 2022; the standfirst, quote, tip and key figure now say so. The map’s description covered each institution record, though Puerto Rico’s is off the map, and the method said one dot is one institution, though a few schools hold two records. Both now say so. No figure changed.

@@ -2,8 +2,9 @@
   "hero": "occ-standfirst",
   "data": "viz-data.json",
   "kicker": true,
+  "key_figure": {"value": "58.7%", "label": "of all jobs: itemized production occupations", "claim": "occ-fourteen-share"},
   "quote": {
-    "text": "In 2024, 10.9% of the 725,100 US jobs in plastics and rubber products manufacturing (NAICS 326) were held by molding-machine setters, about one in nine (BLS National Employment Matrix).",
+    "text": "In 2024, molding and casting machine setters, operators and tenders held 10.9% of the 725,100 US jobs in plastics and rubber products manufacturing (NAICS 326), about one in nine (BLS National Employment Matrix).",
     "claims": ["occ-hero-figures"]
   },
   "glossary": {
@@ -14,9 +15,8 @@
     }
   },
   "plant": [
-    {"text": "Your molding-machine setters are paid close to the national rate: the metro Akron median is $41,260, thirty dollars over the national $41,230.", "claims": ["occ-vignette-setter"]},
-    {"text": "A chemical engineer’s national median pay, $121,860, is about $16,200 a year above metro Akron’s $105,660 before any adjustment for local prices, so expect that gap to come up when you recruit from outside the region.", "claims": ["occ-vignette-engineer"]},
-    {"text": "Plan on a small flow of new polymer graduates from the selected Akron and Case Western programs: they conferred 63 degrees in 2023, against an average of 142 a year in 2014–2020.", "claims": ["occ-pipeline-halved"]}
+    {"text": "As a benchmark for molding and casting workers, metro Akron’s all-industry median is $41,260, thirty dollars over the national $41,230.", "claims": ["occ-vignette-setter"]},
+    {"text": "A chemical engineer’s national median pay, $121,860, is about $16,200 a year above metro Akron’s $105,660 before any adjustment for local prices, so expect that gap to come up when you recruit from outside the region.", "claims": ["occ-vignette-engineer"]}
   ],
   "claims": [
     {
@@ -27,9 +27,9 @@
       "actual": "(lambda s: (s['pct_of_industry'], s['pct_of_occupation']))(one(m for m in D['mix'] if m['soc'] == '51-4072'))",
       "falsified_if": "The industry's share of the occupation leaves 47.5-54.9%, at which point 'half' becomes 'about half' or a different fraction; or the setters' share of the industry leaves the 10.4-11.8% band that rounds to one job in nine, which the stat card computes rather than states. Both move with each matrix release.",
       "breaks_if": "A new national staffing release puts the industry’s share of molding-machine setters well away from half.",
-      "guards": "Half the nation’s molding-machine setters work in plastics and rubber manufacturing.",
+      "guards": "Half the nation’s molding and casting workers are employed in plastics and rubber manufacturing.",
       "counts": [
-        {"figure": "Half the nation’s molding-machine setters", "noun": "plastics and rubber manufacturing"}
+        {"figure": "Half the nation’s molding and casting workers", "noun": "plastics and rubber manufacturing"}
       ]
     },
     {
@@ -40,10 +40,8 @@
       "actual": "(D['mix_totals']['production_share_pct'], {a: v['degree_median_ratio'] for a, v in D['pay_totals']['ratio_by_metro'].items()})",
       "falsified_if": "Production occupations fall to half or less of the industry ('runs mostly on floor work' fails), any of the four metros' degree-group median wage ratio reaches 1.0 ('under the national rate' fails), or the wage file stops publishing one of the four metros, at which point 'all four' is a claim about a set the page no longer shows.",
       "breaks_if": "A new national staffing release puts production work at half or less of the industry’s jobs.",
-      "guards": "Production jobs dominate polymer manufacturing.",
-      "counts": [
-        {"figure": "four Northeast Ohio metros", "noun": "degree occupations"}
-      ]
+      "guards": "US plastics-and-rubber jobs are at least 58.7% production",
+      "counts": null
     },
     {
       "id": "occ-hero-figures",
@@ -56,7 +54,7 @@
     },
     {
       "id": "occ-fourteen-share",
-      "scope": {"industry": "itemized jobs, NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix"},
+      "scope": {"industry": "itemized jobs, NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix", "unchipped": "tile cut: the standfirst states this figure"},
       "text": "The fourteen LARGEST occupations are 60% of the industry, and most of them are on the floor (staffing h2). The fourteen shown hold 432,200 of the industry's 725,100 jobs, which is 59.6%; the shares printed on the bars sum to 59.4% because each is rounded to a tenth of a point, and the table note prints both with the reason they differ. Itemized production occupations account for 58.7%.",
       "source": "BLS National Employment Matrix, industry 326000, 2024 base; itemized jobs, NAICS 326; BLS Employment Matrix",
       "assert": "len(D['mix']) == 14 and abs(pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']) - 59.6) < 0.05 and tofixed(pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']), 0) == '60' and abs(sum(m['pct_of_industry'] for m in D['mix']) - 59.4) < 0.005 and abs(pct(sum(m['emp_2024_k'] for m in D['mix']), D['mix_totals']['industry_emp_2024_k']) - sum(m['pct_of_industry'] for m in D['mix'])) > 0.1 and D['mix_totals']['production_share_pct'] == 58.7 and sum(1 for m in D['mix'] if m['soc'].startswith('51-')) >= 8 and len([m for m in D['mix'] if m['soc'] not in D['education_totals']['hs_majority']]) == 4",
@@ -248,18 +246,7 @@
       "assert": "D['mix_totals']['production_share_pct'] > 50 and tofixed(D['pay_totals']['ratio_by_metro']['10420']['hs_median_ratio'], 2) == '0.97' and tofixed((1 - D['pay_totals']['ratio_by_metro']['10420']['hs_median_ratio']) * 100, 0) == '3' and tofixed(D['pay_totals']['ratio_by_metro']['10420']['degree_median_ratio'], 2) == '0.93' and tofixed((1 - D['pay_totals']['ratio_by_metro']['10420']['degree_median_ratio']) * 100, 0) == '7' and all(v['degree_median_ratio'] < 1 for v in D['pay_totals']['ratio_by_metro'].values()) and D['program_totals']['polymer_awards_latest'] == 63 and (lambda E: min(E) == 118 and max(E) == 179)(series(D['programs'], 'polymer', 2014, 2020)) and (lambda E, R: (sum(R) / len(R)) / (sum(E) / len(E)) <= 0.5 and len(R) == 3)(series(D['programs'], 'polymer', 2014, 2020), series(D['programs'], 'polymer', 2021, 2023)) and math.floor((sum(series(D['programs'], 'polymer', 2014, 2020)) / len(series(D['programs'], 'polymer', 2014, 2020))) + 0.5) == 142",
       "actual": "(D['mix_totals']['production_share_pct'], D['pay_totals']['ratio_by_metro']['10420'], D['program_totals']['polymer_awards_latest'], [sum(p['by_year'].get(str(y), 0) for p in D['programs'] if p['group'] == 'polymer') for y in range(2014, 2021)], [sum(p['by_year'].get(str(y), 0) for p in D['programs'] if p['group'] == 'polymer') for y in (2021, 2022, 2023)])",
       "falsified_if": "The national production share falls to half or less; Akron’s group median wage ratios stop rounding to 0.97/0.93 and gaps to 3%/7%; any metro degree-group ratio reaches1; or the selected program counts move from63 and142, or their recent three-year mean rises above half the earlier mean. These conditions check the quantities, not recruiting geography, migration or a worker shortage.",
-      "counts": [
-        {
-          "figure": "3%",
-          "noun": [
-            "nominal"
-          ]
-        },
-        {"figure": "0.97× and 0.93×", "noun": "degree occupation"},
-        {"figure": "7% below it", "noun": "degree occupation"},
-        {"figure": "conferred 63", "noun": "degree"},
-        {"figure": "an average of 142 a year", "noun": "degree"}
-      ]
+      "counts": null
     },
     {
       "id": "occ-trend-half-rule",

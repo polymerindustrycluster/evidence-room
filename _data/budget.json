@@ -87,8 +87,8 @@
   },
   "churn": {
    "screens": 10.2,
-   "words_shown": 936,
-   "words_total": 5055,
+   "words_shown": 900,
+   "words_total": 4099,
    "standfirst_words": 46,
    "type_sizes": 5,
    "text_colours": 4,
@@ -136,8 +136,8 @@
   },
   "funding-map": {
    "screens": 13.1,
-   "words_shown": 1143,
-   "words_total": 3470,
+   "words_shown": 1088,
+   "words_total": 3388,
    "standfirst_words": 47,
    "type_sizes": 5,
    "text_colours": 4,
@@ -146,7 +146,7 @@
   "index": {
    "screens": 6,
    "words_shown": 700,
-   "words_total": 458,
+   "words_total": 457,
    "standfirst_words": 0,
    "type_sizes": 5,
    "text_colours": 4
@@ -170,9 +170,9 @@
    "method_closed": true
   },
   "occupations": {
-   "screens": 11.9,
+   "screens": 11.6,
    "words_shown": 900,
-   "words_total": 5858,
+   "words_total": 5715,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -278,7 +278,7 @@
   "defense-awards": {
    "screens": 4.3,
    "words_shown": 441,
-   "words_total": 1038,
+   "words_total": 1020,
    "standfirst_words": 47,
    "type_sizes": 4,
    "text_colours": 4,

@@ -51,7 +51,8 @@ function loadData(file) {
   let lastFocusEl = null;
   let currentMode = null;        // 'diagram' | 'cards'
   let lastW = 0;                 // last width we laid out for
-  let cardMode = 'program';      // 'program' | 'amount' | 'name'
+  let cardMode = 'program';
+  let viewMode = 'diagram';      // set by render(): 'diagram' | 'cards'      // 'program' | 'amount' | 'name'
 
   const viz = document.getElementById('viz');
   const panel = document.getElementById('panel');
@@ -338,8 +339,8 @@ function loadData(file) {
       `them, all but Huntsman’s; the Ohio award enters the Greater Akron Polymer ` +
       `Innovation Hub and splits into five workstreams drawn to scale against each other (${wsTxt}); the Good Jobs ` +
       `Challenge APEX award runs to regional workforce programs with the Greater Akron Chamber as grantee. Right, ` +
-      `one row per organization, each labeled with its amount and the program chips that fund it. ` +
-      `${d.recipients.filter((r) => r.awards.length > 1).length} organizations receive money from more than one ` +
+      `one row per recipient (an organization, facility or program the agreements name), each labeled with its amount and the program chips that fund it. ` +
+      `${d.recipients.filter((r) => r.awards.length > 1).length} recipients receive money from more than one ` +
       `program. Notes on the diagram mark the ${fmtSpoken(G.programs.get('oh-facility').amount)} pilot facility ` +
       `as the single largest line, the ${G.progOut.get('oh-startup').length} startup awards of ` +
       `${fmtSpoken(G.progOut.get('oh-startup')[0].award.amount)} each, and the ` +
@@ -849,19 +850,23 @@ function loadData(file) {
 
   /* ---------------------------------------------------------------- 4 cards */
 
+  let segEl = null;
   function renderCards() {
     const d = DATA;
     const root = h('div', { class: 'cards' });
 
-    const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Arrange recipients' });
-    [['program', 'By program'], ['amount', 'By amount'], ['name', 'A–Z']].forEach(([k, lab]) => {
-      seg.appendChild(h('button', { type: 'button', text: lab, 'aria-pressed': String(cardMode === k),
-        /* render() rebuilds the cards and this button with them; hand focus to its
-           successor, or a keyboard reader is dropped on <body> (tools/access.mjs) */
-        onclick: () => { cardMode = k; render();
-          const b = [...viz.querySelectorAll('.seg button')].find((x) => x.textContent === lab);
-          if (b) b.focus({ preventScroll: true }); } }));
-    });
+    /* One button group for the page's life: render() rebuilds the cards around it, so the
+       control a keyboard reader pressed is the control that keeps focus (tools/access.mjs). */
+    if (!segEl) {
+      segEl = h('div', { class: 'seg', role: 'group', 'aria-label': 'Arrange recipients' });
+      [['program', 'By program'], ['amount', 'By amount'], ['name', 'A–Z']].forEach(([k, lab]) => {
+        const b = h('button', { type: 'button', text: lab, 'data-k': k,
+          onclick: () => { cardMode = k; render(); b.focus({ preventScroll: true }); } });
+        segEl.appendChild(b);
+      });
+    }
+    segEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(cardMode === b.dataset.k)));
+    const seg = segEl;
     root.appendChild(h('div', { class: 'sortbar' }, [
       h('span', { class: 'sortbar-label', text: 'Arrange' }), seg
     ]));
@@ -961,9 +966,10 @@ function loadData(file) {
       root.appendChild(h('section', { class: 'card-group', style: '--grp:var(--teal-500)' }, [
         h('div', { class: 'cg-head' }, [
           h('h3', { class: 'cg-title', text: cardMode === 'amount' ? 'All recipients, largest first' : 'All recipients, A to Z' }),
-          h('span', { class: 'cg-amount', text: fmt(DATA.meta.totals.awards) })
+          /* The rows' own sum: the group lists named recipients, not the whole awarded total. */
+          h('span', { class: 'cg-amount', text: fmtHero(sorted.reduce((a, r) => a + r.total, 0)) })
         ]),
-        h('p', { class: 'cg-sub', text: `${sorted.length} organizations · bar segments show each program that funds them` }),
+        h('p', { class: 'cg-sub', text: `${sorted.length} recipients · bar segments show each program that funds them` }),
         list
       ]));
     }
@@ -1022,9 +1028,6 @@ function loadData(file) {
        data string follows verbatim, so a correction to it still propagates. */
     document.getElementById('fn-disclosure').textContent =
       'Money is paid out as the work hits agreed checkpoints. ' + DATA.meta.disclosures[0];
-    const more = document.getElementById('fn-more');
-    DATA.meta.scaleNote.concat(DATA.meta.disclosures.slice(1))
-      .forEach((t) => more.appendChild(h('p', { text: t })));
     /* Record-level provenance — which signed document each figure came from — has no slot
        in the generated methodology box (PV.methodology's meta keys are fixed in the shared
        core). It rides with the register it documents, one click away. */
@@ -1046,7 +1049,7 @@ function loadData(file) {
   /* Two small bar charts of figures the page already prints. */
   function barRows(id, rows, key, mob) {
     const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth));
-    const stack = W < 640, bh = stack ? 16 : 24, gap = stack ? 8 : 10, lw = stack ? 0 : 300, lh = stack ? 19 : 0;
+    const stack = W < 640, bh = stack ? 22 : 24, gap = stack ? 8 : 10, lw = stack ? 0 : 300, lh = stack ? 19 : 0;
     const H = 12 + rows.length * (bh + lh + gap);
     const { svg } = PV.chart(id, { W, H, m: { t: 12, r: 8, b: 8, l: 8 } });
     const mx = Math.max(...rows.map((r) => r[1]));
@@ -1068,25 +1071,20 @@ function loadData(file) {
     const t = DATA.meta.totals, named = DATA.recipients.reduce((a, r) => a + r.total, 0);
     const bal = (id) => G.programs.get(id).amount - G.progOut.get(id).reduce((a, o) => a + o.award.amount, 0);
     const s6 = bal('oh-startup'), rd = bal('oh-rd');
-    barRows('recon', [['Names a recipient', named, '#188295', fmtHero],
-      ['Synthe6 through Bounce, not yet named', s6, '#008BA8'],
-      ['Translational R&D, awaiting a sub-grant', rd, '#BDB7AC']], 'recon', mob);
+    barRows('recon', [['All three signed awards', t.awards, '#585955', fmtHero],
+      ['Names a recipient', named, '#188295', fmtHero],
+      ['Committed to Bounce, no named awards yet', s6, '#008BA8'],
+      ['Translational R&D, no sub-grant yet', rd, '#BDB7AC']], 'recon', mob);
     document.getElementById('routestable').innerHTML = PV.tableView('rt', 'Award and match by route',
       ['Route', 'Awarded', 'Match promised'], route.map(([id, n]) => [n, fmt(S[id].award), fmt(S[id].matchAmount)]));
     document.getElementById('recontable').innerHTML = PV.tableView('rc', 'Where the $85.3M stands',
-      ['Part', 'Amount'], [['Names a recipient', fmtHero(named)], ['Synthe6 through Bounce', fmt(s6)],
-        ['Translational R&D awaiting a sub-grant', fmt(rd)]]);
+      ['Part', 'Amount'], [['All three signed awards', fmtHero(t.awards)], ['Names a recipient', fmtHero(named)],
+        ['Committed to Bounce, no named awards yet', fmt(s6)], ['Translational R&D, no sub-grant yet', fmt(rd)]]);
   }
   addEventListener('resize', () => { if (DATA) drawSmallCharts(); });
 
   function renderHero() {
     drawSmallCharts();
-    const t = DATA.meta.totals;
-    const named = DATA.recipients.reduce((a, r) => a + r.total, 0);
-    PV.figures([
-      ['key', `<span id="hero-count" data-value="${t.awards}">${fmtHero(t.awards)}</span>`,
-        'Awarded by government', 'the three signed awards this page follows', {scope: "hero-awards-match"}],
-    ]);
   }
 
   /* The generated "How we did this" band, in the house position: after the last story
@@ -1108,7 +1106,7 @@ function loadData(file) {
         caution: ns[0], excludes: ns[1], not_the_cluster: ns[2], note: ns[3],
         award_level_note: ns[4],
         publicOnly: 'This is the public money PIC helped win, not all public money reaching polymer work in the region. A program PIC was not part of does not appear here, and its absence is not evidence it does not exist.',
-        not: 'Recipients are named as the award names them. Where an award passes through one organization to others, only the named recipient appears.',
+        not: 'A recipient is the final organization, facility or program on an award line, never a go-between such as Bounce Innovation Hub, which runs Synthe6.',
         scope: 'No comparison with the other eleven funded EDA Tech Hubs is drawn here, because their award data is not shipped with this page. Every comparison on the page is internal to these three awards.'
       }
     });
@@ -1244,7 +1242,7 @@ function loadData(file) {
       const big = ex.awards.slice().sort((a, b) => b.amount - a.amount)[0];
       const rest = ex.awards.filter((w) => w !== big);
       unit.textContent =
-        ` ${numword(multi.length, true)} organizations hold multiple awards. ` +
+        ` ${numword(multi.length, true)} recipients have multiple awards. ` +
         /* Curly, not straight: tools/style.mjs asserts the house apostrophe against the
            rendered page, and a template literal is the easiest place to lose it. */
         `${ex.name}’s ${fmt(ex.total)} in the finder includes its ${fmtFull(big.amount)} table row and a ` +
@@ -1366,7 +1364,9 @@ function loadData(file) {
       body.appendChild(totalBlock(so.award, `awarded · ${fmtFull(so.award)}`));
       body.appendChild(h('p', { class: 'panel-note',
         text: `Plus ${fmt(so.matchAmount)} in ${so.matchLabel} (${fmtFull(so.matchAmount)}), committed alongside the award.` }));
-      body.appendChild(h('p', { class: 'panel-note', style: 'margin-top:14px', text: so.note }));
+      /* The band sentence describes the diagram; the cards draw no bands. */
+      body.appendChild(h('p', { class: 'panel-note', style: 'margin-top:14px', text: viewMode === 'cards'
+        ? so.note.split(/(?<=\.) /).filter((t) => !/\bbands?\b/.test(t)).join(' ') : so.note }));
       const progs = G.srcPrograms.get(id);
       body.appendChild(h('p', { class: 'panel-h', text: progs.length > 1
         ? `Five workstreams, shares of the ${fmt(so.award)} award` : 'Program' }));
@@ -1454,31 +1454,6 @@ function loadData(file) {
       g.style.animationDelay = (260 + i * 26) + 'ms';
     });
     setTimeout(() => { revealDone = true; root.classList.remove('reveal'); root.classList.add('static'); }, REVEAL_MS);
-  }
-
-  /* Animates the hero's KEY figure, which is the awarded money now rather than the total
-     secured. The id moved with it; a node id naming a quantity the card no longer shows is
-     the next reader's wrong turn. */
-  function countUp() {
-    const node = document.getElementById('hero-count');
-    const target = Number(node.dataset.value);
-    if (reduceMotion.matches) { node.textContent = fmtHero(target); return; }
-    let ran = false;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting || ran) return;
-        ran = true; io.disconnect();
-        const t0 = performance.now(), dur = 900;
-        const step = (t) => {
-          const k = Math.min(1, (t - t0) / dur);
-          const e2 = 1 - Math.pow(1 - k, 3);
-          node.textContent = fmtHero(target * e2);
-          if (k < 1) requestAnimationFrame(step); else node.textContent = fmtHero(target);
-        };
-        requestAnimationFrame(step);
-      });
-    }, { threshold: 0.4 });
-    io.observe(node);
   }
 
   /* ------------------------------------------------------------- cold open */
@@ -1615,6 +1590,7 @@ function loadData(file) {
     const W = Math.round(viz.getBoundingClientRect().width);
     if (!W) return;
     const mode = W < CARD_BREAKPOINT ? 'cards' : 'diagram';
+    viewMode = mode;
     const first = currentMode === null;
     currentMode = mode;
     lastW = W;
@@ -1626,6 +1602,15 @@ function loadData(file) {
        says out loud that the bands run on a second scale. In card mode it says nothing:
        there is no left-to-right and no band column, and the note above the first group
        already gives the card reading. */
+    /* The scale fold describes the view on screen: the diagram's ribbons, or the cards. */
+    const more = document.getElementById('fn-more');
+    if (more && more.dataset.mode !== mode) {
+      more.dataset.mode = mode;
+      more.textContent = '';
+      (mode === 'diagram' ? DATA.meta.scaleNote
+        : ['By program, each card is one award line or cohort of identical awards; by amount and A to Z, one recipient’s total, split by funding program. Every bar runs on a same-length track drawn against the largest amount. Each card prints its amount.'])
+        .concat(DATA.meta.disclosures.slice(1)).forEach((t) => more.appendChild(h('p', { text: t })));
+    }
     const sub = document.querySelector('.fig-sub-mode');
     if (sub) sub.textContent = mode === 'diagram'
       ? 'Left to right: each award, the machine it runs through, then who receives the money. ' +
@@ -1759,7 +1744,6 @@ function loadData(file) {
     renderTable();
     renderLegend();
     buildCsv();
-    countUp();
     await renderMethods();
 
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) { /* measure anyway */ } }
