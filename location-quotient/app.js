@@ -405,7 +405,7 @@ function drawTrendDesktop() {
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.5}, svg);
   /* The reference line is labelled by what CROSSING it means, not by its value alone. */
-  txt(svg, "1.0× · above it, more concentrated here", {x: m.l + 8, y: ys(1) - 8,
+  txt(svg, "1.0× · above it, more concentrated here", {x: m.l + 8, y: ys(1) + 22,
     class: "pv-lab", fill: "var(--hover)"});
 
   /* Right-hand direct labels, nudged apart, with a leader where one had to move.
@@ -655,7 +655,7 @@ function drawTwistDesktop() {
   plated(svg, `${drop.name} withheld`, xs(LATEST) - 12, (y0 + y1) / 2 - 4, "pv-labq",
     "var(--hover)", 6.9, "end");
   plated(svg, `${fx(fixedThen.lq)} in ${FIRST}`, xs(fixedThen.year) + 8,
-    ys(fixedThen.lq) - 12, "pv-labq", SUBJECT, 6.9);
+    ys(fixedThen.lq) + 30, "pv-labq", SUBJECT, 6.9);
 }
 
 function drawTwistMobile() {
