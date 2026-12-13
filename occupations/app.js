@@ -543,13 +543,12 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
          return `${n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n.at(-1) : n[0]} are withheld in ${where}`; }).join("; ")}.
      ${Cap(WORDS[HIGH_RSE.length] || String(HIGH_RSE.length))} metro figures carry a survey error
      (the relative standard error, the sampling error as a share of the estimate) above
-     ${T.high_rse_threshold_pct}% of the average wage, wide enough to move them:
+     ${T.high_rse_threshold_pct}% of the average wage:
      ${HIGH_RSE.map(([a, r]) => `${name(r)} in ${short(a)} (${pct(r.metros[a].mean_rse)})`).join(" and ")}.
      The column above carries only each occupation&rsquo;s widest metro, so
      ${WORDS[HIGH_RSE.length - HIGH_RSE_SHOWN] || HIGH_RSE.length - HIGH_RSE_SHOWN} of them
-     is not visible there. ${Cap(WORDS[narrowLeads.length] || String(narrowLeads.length))} of the metro
-     figures clear their national median by under $100, a tally entry on a survey estimate
-     rather than a ranking, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
+     is hidden. ${Cap(WORDS[narrowLeads.length] || String(narrowLeads.length))} of the metro
+     figures clear their national median by under $100, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
      the dollar and count as neither
      (${LEVEL.map(([a, r]) => `${name(r)} in ${short(a)}`).join(", ")}). Projected
      openings are Ohio Department of Job and Family Services 2022&ndash;2032 modelled paths
