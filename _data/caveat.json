@@ -20,7 +20,7 @@
  "limit": 45,
  "ceilings": {
   "reach": 318,
-  "atlas": 101,
+  "atlas": 65,
   "cluster-health": 178,
   "collaboration": 156,
   "timeline": 38,

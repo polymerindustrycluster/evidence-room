@@ -181,17 +181,6 @@ const short = s => Cap(s)
     [["Reported a polymer-coded award", N(T.active)], ["No polymer-coded award", N(ALL.length - T.active)]]);
 }
 
-/* The fold under the strip: why the two counts are never divided. */
-{
-  const solo = D.states_list.filter(s => s.ever === 1).length;
-  const realStates = D.states_list.filter(s => s.state !== "DC" && s.state !== "PR").length;
-  document.getElementById("tilesmore").innerHTML =
-    `<p>The ${N(T.ever)} records span 33 years and include colleges shut for decades, while the
-      ${N(T.active)} is one year. Dividing the two is not a survival rate: survival on this record
-      is measured program by program and above a size threshold, on the programs page.</p>
-     <p>The records sit in ${N(T.states)} places: ${realStates} states, the District of Columbia and
-      Puerto Rico. ${solo} of the ${N(T.states)} hold exactly one record.</p>`;
-}
 
 const COL = Math.round(document.querySelector("#map").parentElement.getBoundingClientRect().width) || 728;
 const MOBILE = window.innerWidth < 600;
@@ -225,47 +214,19 @@ const MOBILE = window.innerWidth < 600;
       (still(d) ? "still conferring in 2023" : "no polymer-coded award in 2023"));
   });
   D.invisible.forEach(d => {
-    const s = 7;
+    /* sized in page pixels, so the four stay findable on a phone, where S shrinks the frame */
+    const s = Math.max(7, 6 / S);
     const node = el("path", {d: `M${d.x},${d.y - s}L${d.x + s},${d.y}L${d.x},${d.y + s}L${d.x - s},${d.y}Z`,
-      fill: "var(--paper)", stroke: INK, "stroke-width": 2.2}, g);
+      fill: "var(--paper)", stroke: INK, "stroke-width": Math.max(2.2, 1.8 / S)}, g);
     hoverable(node,
       `<b>${d.name}</b><br>${d.city}, ${d.state}<br>Documented polymer or materials teaching
        <b>absent from this selected census</b>. No completions count is included here;
        the diamond does not identify its federal filing code.`,
       `${d.name}: documented teaching absent from this census`);
   });
-  const focusRing = el("circle", {r: 14, fill: "none", stroke: INK,
-    "stroke-width": 3, "pointer-events": "none", visibility: "hidden"}, g);
-  const picker = document.getElementById("map-institution");
-  const choices = [...ALL].sort((a, b) => Cap(a.name).localeCompare(Cap(b.name)));
-  choices.forEach((d, i) => {
-    const option = document.createElement("option");
-    option.value = String(i);
-    option.textContent = `${Cap(d.name)} (${d.city}, ${d.state})`;
-    picker.appendChild(option);
-  });
-  picker.addEventListener("change", () => {
-    const d = picker.value === "" ? null : choices[Number(picker.value)];
-    const detail = document.getElementById("map-selection");
-    if (!d) {
-      focusRing.setAttribute("visibility", "hidden");
-      detail.textContent = "Choose a name to read its location, recorded completions and 2023 reporting status.";
-      return;
-    }
-    const placed = Number.isFinite(d.x) && Number.isFinite(d.y);
-    detail.textContent = `${Cap(d.name)}, ${d.city}, ${d.state}: ${N(d.total_awards)} recorded completions, ${yrs(d)}. ` +
-      (still(d) ? "Reported a polymer-coded completion in 2023." : `No polymer-coded completion in 2023; last reported ${d.last_year}.`) +
-      (placed ? " Its location is ringed on the map." : " Outside the map projection; included in the directory.");
-    focusRing.setAttribute("visibility", placed ? "visible" : "hidden");
-    if (placed) {
-      focusRing.setAttribute("cx", d.x);
-      focusRing.setAttribute("cy", d.y);
-      focusRing.setAttribute("r", r(d.total_awards) + 7);
-    }
-  });
   /* THREE ANCHORS, NOT 147 (LAYOUT-SPEC rule 6). The three places the hero names are the
      three a reader should be able to find without hovering; everything else is the hover
-     and the register. Drawn outside the scaled group so the type is true page pixels, with
+     and the records CSV. Drawn outside the scaled group so the type is true page pixels, with
      a paper-colored halo because a map label sits over ink it does not own. */
   const ANCHORS = [
     {name: "University of Massachusetts-Lowell", label: "Lowell", dx: 0, dy: -26, at: "middle"},
@@ -292,56 +253,55 @@ document.getElementById("statestable").innerHTML = tableView("st",
   "Institution records by state, DC and Puerto Rico, 1991–2023", ["State, DC or Puerto Rico", "Records ever", "Reported in 2023"],
   D.states_list.map(s => [STATE[s.state] || s.state, s.ever, s.active]));
 
-/* ------------------------------------------------------- the register (appendix)
-   THE DIRECTORY IS THE POINT OF THIS PAGE, so its table is a directory and not a
-   transcript of a chart: the institution name links out, and a reader can sort and filter
-   147 rows instead of reading them. What it links to is bounded by what the record holds.
-   IPEDS carries no program-level URLs, so the name goes to the institution’s own site (the
-   140 the directory publishes) and a second column goes to that institution’s page in the
-   federal record, which lists its programs by code. Nothing here is a guessed deep link. */
+/* EVERY NUMBER ONE TAP AWAY (owner, 13 December 2026; DESIGN.md "Every number stays"). The
+   147-row register left the page for this records file, built from the same data file, with
+   "#" lines that state its basis; the counts the cut folds printed go in the totals file. */
 {
-  const site = d => d.url
-    ? `<a href="${d.url}" target="_blank" rel="noopener">${Cap(d.name)}</a>`
-    : Cap(d.name);
-  const record = d => d.navigator
-    ? `<a href="${d.navigator}" target="_blank" rel="noopener">federal record</a>` : "&ndash;";
-  /* THE FORENSICS LIVE HERE, NOT UNDER THE MAP. Until 2026-09-01 the map's source line
-     carried all of this and ran to 257 words, roughly six times the house budget for
-     apparatus under one figure, which a scored rubric named the page's severity-5 defect.
-     None of it is deleted: it is beside the rows it is about, which is also where a reader
-     who wants to check an institution actually is. */
-  /* offp is declared in the map block above and is not in scope here. The first version
-     of this move referenced it anyway, the page threw "offp is not defined", and the
-     whole register lede — including the closure repair — silently rendered as nothing.
-     A gate would not have caught it; loading the page did. */
-  const offp = D.off_projection[0];
-  document.getElementById("dirlede").innerHTML =
-    `The directory includes
-     ${Cap(offp.name)} (${offp.city}, PR; ${N(offp.total_awards)} completions, last in
-     ${offp.last_year}; the university is open).`;
-  document.getElementById("maptable").innerHTML = tableView("map",
-    "The full directory: every institution record, largest first",
-    ["Institution", "City", "State", "Programs", "Levels", "Years", "Lifetime completions",
-     "Polymer-coded award 2023", "Programs by code"],
-    [...ALL].sort((a, b) => b.total_awards - a.total_awards)
-      .map(d => [site(d), d.city, stateCell(d.state), d.programs, d.levels.split(",").join(", "),
-        yrs(d), N(d.total_awards), still(d) ? `yes (${d.active_programs})` : "no",
-        record(d)]));
-  PV.tableTools("#maptable", {placeholder: "institution, city, state…"});
-  document.getElementById("dirsrc").innerHTML =
-    `Institution names link to the institution&rsquo;s own site wherever the federal
-     directory publishes one (140 of ${N(T.ever)}), and the last column links that
-     institution&rsquo;s page in the federal record, which lists its programs by code.
-     <b>There are no program-level links because the record holds none.</b>`;
+  const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const offer = (id, file, notes, head, rows) => {
+    const text = [...notes.map(n => q("# " + n)), head.map(q).join(","),
+      ...rows.map(r => r.map(v => typeof v === "number" ? v : q(v)).join(","))].join("\n") + "\n";
+    const a = document.getElementById(id);
+    a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
+    a.download = file;
+  };
+  const SRC = "IPEDS completions under the three polymer subject codes (CIP 14.3201, 15.0607, 40.0507), via the Urban Institute Education Data Portal, accessed 21 August 2026, corrected 1 September 2026.";
+  const SPAN = "Completions are summed 1991 to 2023 without 2022, which the federal mirror skipped.";
+  offer("csv-records", "atlas-institution-records-1991-2023.csv",
+    [`Every federal institution record with a polymer-coded completion, 1991 to 2023. ${SRC}`,
+     `${SPAN} A record is one federal identifier (unitid); a few schools hold two.`,
+     "Reported in 2023 means at least one completion under those codes in 2023; it is not a status for the institution.",
+     "Coordinates come from the IPEDS directory, or a city centre where the record left it before 2009."],
+    ["unitid", "institution", "city", "state", "programs", "programs reporting in 2023", "award levels",
+     "polymer subject titles", "first year", "last year", "lifetime completions", "reported in 2023",
+     "latitude", "longitude", "coordinate source", "website", "federal record"],
+    [...ALL].sort((a, b) => b.total_awards - a.total_awards).map(d => [d.unitid, Cap(d.name), d.city, d.state,
+      d.programs, d.active_programs, d.levels.split(",").join(", "), d.cip_titles.split(",").join("; "),
+      d.first_year, d.last_year, d.total_awards, still(d) ? "yes" : "no", d.lat, d.lon, d.coord_source,
+      d.url || "", d.navigator || ""]));
+  const states = D.states_list.filter(s => s.state !== "DC" && s.state !== "PR").length;
+  const REC = "institution records, 1991 to 2023 without 2022";
+  offer("csv-totals", "atlas-totals-1991-2023.csv",
+    [`Totals for the institution records on this page. ${SRC}`, SPAN],
+    ["measure", "value", "basis"],
+    [["institution records", ALL.length, REC],
+     ["records that reported a polymer-coded award in 2023", T.active, "institution records; the single year 2023"],
+     ["records with no polymer-coded award in 2023", ALL.length - T.active, "institution records; the single year 2023"],
+     ["years in the span", 2023 - 1991 + 1, "1991 to 2023; 2022 is missing"],
+     ["lifetime completions, all records", awardsAll, REC],
+     ["lifetime completions, the three largest records", awards3, REC],
+     ["share held by the three largest records (%)", (100 * awards3 / awardsAll).toFixed(1), REC],
+     ["places holding records", T.states, `${states} states, the District of Columbia and Puerto Rico`],
+     ["places holding exactly one record", D.states_list.filter(s => s.ever === 1).length, "states, DC and Puerto Rico"],
+     ["records in the eight Great Lakes states", ALL.filter(d => ["OH", "MI", "IN", "IL", "WI", "PA", "NY", "MN"].includes(d.state)).length, "OH, MI, IN, IL, WI, PA, NY, MN"],
+     ["records with a website in the federal directory", ALL.filter(d => d.url).length, REC],
+     ["records placed at a city centre", ALL.filter(d => d.coord_source.startsWith("hand")).length, "records that left the federal directory before 2009"]]);
 }
 
 /* closer */
 {
   document.getElementById("closersub").innerHTML =
     `The deepest record is ${Cap(D.top.name)}&rsquo;s ${N(D.top.total_awards)} completions.`;
-  /* Controls and the directory need scripting, so they ship hidden and appear here. */
-  for (const n of document.querySelectorAll("label.map-picker, #map-institution, #map-selection, .appendix"))
-    n.hidden = false;
 }
 
 /* THE PAGE’S OWN CORRECTIONS, standing together on the page where the error was made
@@ -384,12 +344,5 @@ PV.whatWeGotWrong([
 ]);
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
-const method = await PV.methodology({page: "atlas", meta: D.meta});
-
-/* THE APPENDIX GOES BEFORE THE METHODOLOGY, NOT AFTER IT. picviz.js inserts the methodology
-   block immediately after the closer, which is right for a page whose reference matter is
-   only that block; this page also carries the register, and LAYOUT-SPEC rule 8 orders the
-   tail story, closer, appendix, methodology. Same move, same reason, as laborshed. */
-const appendix = document.querySelector(".appendix");
-if (method && appendix) method.parentNode.insertBefore(appendix, method);
+await PV.methodology({page: "atlas", meta: D.meta});
 })();
