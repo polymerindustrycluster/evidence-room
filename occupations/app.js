@@ -595,7 +595,7 @@ const eduName = r => onetCode(r) === r.soc ? name(r)
      5 for the most, with the two lowest steps reported as one band. The survey offers
      twelve levels of education and the four columns here are runs of those twelve: levels
      1 to 2 are high school or less, 3 to 5 some college or associate, 6 to 7
-     bachelor&rsquo;s, 8 to 12 graduate. The last column names the single most-reported
+     bachelor&rsquo;s, 8 to 12 graduate. Each row&rsquo;s four shares add to 100%, give or take rounding; a degree job is one whose bachelor&rsquo;s and graduate shares together pass 50%. The last column names the single most-reported
      level, so it prints one of the twelve and says which of the four columns holds it.
      Where one federal occupation code holds several database
      occupations, the row is the equal-weight mean of them, and the chart&rsquo;s hover
