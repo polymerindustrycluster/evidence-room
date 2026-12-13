@@ -139,7 +139,7 @@
   ],
   "atlas": [
    {
-    "id": "2026-12-12-5",
+    "id": "2026-12-12-6",
     "date": "2026-12-12",
     "title": "The missing 2022 cohort and two map descriptions, atlas",
     "first": "The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record.",
@@ -815,7 +815,7 @@
   ],
   "cost-scissors": [
    {
-    "id": "2026-12-12-3",
+    "id": "2026-12-12-4",
     "date": "2026-12-12",
     "title": "A plateau label, a cash-only line and two descriptions, cost-scissors",
     "first": "A label on the opening chart said finished products plateaued near +40% from early 2024 and never came back down.",
@@ -1945,6 +1945,13 @@
   ],
   "peers": [
    {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "Jobs, not people, and two chart descriptions, peers",
+    "first": "The page said Akron averages about 59 people a site.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -2395,7 +2402,7 @@
   ],
   "revisions": [
    {
-    "id": "2026-12-12-4",
+    "id": "2026-12-12-5",
     "date": "2026-12-12",
     "title": "Single-version tooltips, panel medians and calendar months, revisions",
     "first": "Tooltips called readings with one version on record “never revised”; one version proves no such thing, and they now say “one version on record”.",

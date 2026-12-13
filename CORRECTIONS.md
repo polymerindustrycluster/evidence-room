@@ -29,6 +29,12 @@ Affected pages: *revisions*.
 
 Affected pages: *cost-scissors*.
 
+## 2026-12-12 — Jobs, not people, and two chart descriptions, *peers*
+
+**Correction, 12 December 2026:** The page said Akron averages about 59 people a site. The count is jobs, and one person can hold more than one. The scatter's description placed Akron in a shaded upper-right region; the chart draws dashed lines, and the hatching marks where withheld metros could be. The trend's description said Los Angeles declines steadily; it rose in 2022 and 2023 and ends 2024 below its 2015 level. No figure changes.
+
+Affected pages: *peers*.
+
 ## 2026-12-12 — Comparing contracts and Tech Hub grants at the same prices, *federal-money*
 
 **Correction, 12 December 2026:** We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value. We now use 2025 dollars for both. The [calculation](federal-money/README.md#correction-12-december-2026) shows how the adjustment changes the gap.
