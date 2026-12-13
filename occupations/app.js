@@ -442,9 +442,9 @@ function drawPayDesktopish(desktop) {
       const p = r.projection;
       hoverable(el("rect", {x: 0, y: desktop ? y - rowH / 2 : y, width: W, height: rowH,
         fill: "transparent"}, g),
-        `<b>${r.occupation}</b><br>US median <span class="v">${money(nat)}</span><br>${cells}
+        `<b>${name(r)}</b><br>US median <span class="v">${money(nat)}</span><br>${cells}
          ${p ? `<br>projected openings, NE Ohio 2022&ndash;32: <span class="v">${N(p.openings_annual)}</span> a year` : ""}`,
-        `${r.occupation}: US median ${money(nat)}; ` + AREAS.map(a => `${short(a)} ${r.metros[a].absent ? "withheld" : money(r.metros[a].median)}`).join(", "));
+        `${name(r)}: US median ${money(nat)}; ` + AREAS.map(a => `${short(a)} ${r.metros[a].absent ? "withheld" : money(r.metros[a].median)}`).join(", "));
     });
     /* The scale, repeated under each group at both widths, so no group of dots is ever
        read without one. */
@@ -523,7 +523,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
        prose and gets the same first-contact translation as a sentence. */
     ["Occupation", "Schooling band", "United States", ...AREAS.map(a => short(a)),
      "Widest survey error on the mean wage, any metro", "Projected openings a year, NE Ohio 2022–32"],
-    payRows.map(r => [r.occupation,
+    payRows.map(r => [name(r),
       {deg: "Degree", mid: "In between", hs: "High school"}[grp(r.soc)],
       money(r.national && r.national.median),
       /* Only Akron, the drawn column, carries its ratio; the others sit beside the US dollars. */
@@ -539,7 +539,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
      ${T.occupations} and each metro&rsquo;s published count is withheld metro by metro:
      ${AREAS.map(a => `${short(a)} ${T.disclosed[a]}`).join(", ")}. Some of those gaps
      overlap: ${Object.entries(OVERLAP_BY)
-       .map(([where, rs]) => { const n = rs.map(r => r.occupation.toLowerCase());
+       .map(([where, rs]) => { const n = rs.map(r => name(r).toLowerCase());
          return `${n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n.at(-1) : n[0]} are withheld in ${where}`; }).join("; ")}.
      ${Cap(WORDS[HIGH_RSE.length] || String(HIGH_RSE.length))} metro figures carry a survey error
      (the relative standard error, the sampling error as a share of the estimate) above
@@ -603,8 +603,8 @@ const degreeMark = (g, r, xs, y, bh) => {
   if (start < 99.95) el("line", {x1: xs(start), y1: y - 3, x2: xs(start), y2: y + bh + 3,
     stroke: INK, "stroke-width": 1.6}, g);
 };
-const eduName = r => onetCode(r) === r.soc ? r.occupation
-  : `${r.occupation} (${r.onet_title} in the database, ${r.join.replace("O*NET ", "")})`;
+const eduName = r => onetCode(r) === r.soc ? name(r)
+  : `${name(r)} (${r.onet_title} in the database, ${r.join.replace("O*NET ", "")})`;
 
 function drawEdu() { drawEduMobile(); }
 
@@ -642,8 +642,8 @@ function drawEduMobile() {
     });
     degreeMark(g, r, xs, y + 18, 14);
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, g),
-      `<b>${r.occupation}</b><br>${BINS.map(([k, l]) => `${l}: <span class="v">${pct(r.bins[k])}</span>`).join("<br>")}`,
-      `${r.occupation}: ${BINS.map(([k, l]) => `${l} ${pct(r.bins[k])}`).join(", ")}`);
+      `<b>${name(r)}</b><br>${BINS.map(([k, l]) => `${l}: <span class="v">${pct(r.bins[k])}</span>`).join("<br>")}`,
+      `${name(r)}: ${BINS.map(([k, l]) => `${l} ${pct(r.bins[k])}`).join(", ")}`);
   });
   const ax = el("g", {}, svg);
   [0, 50, 100].forEach(v => txt(ax, v + "%", {x: Math.min(xs(v), W - 16), y: H - m.b + 18,

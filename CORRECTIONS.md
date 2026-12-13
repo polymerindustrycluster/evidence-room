@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Occupation names in pay and schooling tips and tables, *occupations*
+
+**Correction, 13 December 2026:** The tips and tables for pay and schooling still named some occupations by part of their federal title. For molding and casting, the $41,230 US median, the $41,260 Akron median and the 87.3% with a high school education or less cover all setters, operators and tenders in the occupation, not setters alone. Those tips and tables now use the same names as the charts. Our note above said all seven relabelled occupations cover setters; five do, and two (chemical equipment, packaging machine) cover operators and tenders only. No figure changes.
+
+Affected pages: *occupations*.
+
 ## 2026-12-13 — Occupation labels that named setters alone, *occupations*
 
 **Correction, 13 December 2026:** Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters. Each covers setters, operators and tenders, and the labels now say so. The survey-error note on the metro pay line now says it is the mean’s survey error. No figure changes.
