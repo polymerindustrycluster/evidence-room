@@ -320,7 +320,7 @@ document.getElementById("topsrc").innerHTML =
   const p1 = v => (v * 100).toFixed(1);
   const offer = (id, file, notes, head, rows) => {
     const text = [...notes.map(n => q("# " + n)), head.map(q).join(","),
-      ...rows.map(r => r.map(v => typeof v === "number" || /^\d+(\.\d+)?$/.test(v) ? v : q(v)).join(","))].join("\n") + "\n";
+      ...rows.map(r => r.map(v => typeof v === "number" || /^-?\d+(\.\d+)?$/.test(v) ? v : q(v)).join(","))].join("\n") + "\n";
     const a = document.getElementById(id);
     a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
     a.download = file;
@@ -339,29 +339,39 @@ document.getElementById("topsrc").innerHTML =
      `Built from the ${N(PAIRS)} largest home-work county pairs in each year. Rows name the largest home counties; the group rows add up all of them.`,
      "Adjacent and distant are this page’s judgment about distance, not a field the Census publishes. Codes are county FIPS codes where the data gives no name.",
      D.meta.baseline],
-    ["home county or group", "kind", `jobs ${base}`, `jobs ${yr}`],
+    ["home county or group", "kind", `jobs ${base}`, `jobs ${yr}`, "change in jobs", "change (%)"],
     [...["adjacent", "distant", "other"].map(k => [`all ${k} counties`, "group", X[base][k], X[yr][k]]),
-     ...X.top.map(t => [t.name, t.kind, t.jobs_2019, t.jobs_2022])]);
+     ...X.top.map(t => [t.name, t.kind, t.jobs_2019, t.jobs_2022])]
+      .map(([n, k, a, b]) => [n, k, a, b, b - a, p1((b - a) / a)]));
   offer("csv-both", `laborshed-both-directions-${yr}.csv`,
-    [`Each county measured both ways, ${yr}: the jobs located in it, and the jobs held by its residents wherever they work. ${B.meta.source}`,
+    [`Each county measured both ways, ${yr}: the jobs located in it, and the jobs held by its residents in the job files for Ohio, Pennsylvania, Michigan, West Virginia, Indiana, Kentucky and New York. Census job records: LEHD LODES8 origin-destination, ${yr}.`,
      `Jobs located use the ${N(PAIRS)} largest home-work county pairs. Shares are as stored in the data, to two decimals of a percent.`],
     ["county", "jobs located in the county", "share held by its own residents (%)",
      "jobs held by its residents", "share of residents’ jobs in their own county (%)",
      "share of residents’ jobs in the twelve (%)"],
     B.pairs.map(r => [r.name, r.work_jobs, p2(r.work_own), r.res_jobs, p2(r.res_own), p2(r.res_region)]));
-  const bm = B.benchmark, R = r => [r.name, r.metro || "", r.kind, r.counties, r.resident_jobs,
-    p2(r.own_share), p2(r.region_share), r.jobs_located, p2(r.own_share_work), p2(r.region_share_work)];
-  offer("csv-peers", `laborshed-peers-and-regions-${yr}.csv`,
-    [`Other metros and the twelve counties measured the same way, ${yr}, counting only workers who live in the same state as the job. Census job records: LEHD LODES8 origin-destination, ${yr}.`,
-     `Peer counties: ${bm.n_peer_counties} counties in ${bm.n_peer_metros} single-state metros with at least 60,000 resident jobs; the data gives their shares but not their names.`,
-     "A region’s share rises with the number of counties in it, so compare regions of similar size, not as a ranking.",
-     "Shares are as stored in the data, to two decimals of a percent."],
-    ["place", "metro", "kind", "counties", "jobs held by residents",
-     "share of residents’ jobs in their own county (%)", "share of residents’ jobs in the region (%)",
-     "jobs located", "share of located jobs held by residents of the same county (%)",
-     "share of located jobs held by residents of the region (%)"],
-    [...B.regions.map(R), ...bm.pic12_counties.map(R),
-     ...[...bm.peer_values].sort((x, y) => x - y).map(v => ["peer county", "", "peer metro county", 1, "", "", "", "", p2(v), ""])]);
+  /* THE PEER COMPARISON IS RETIRED, NOT REPUBLISHED (DECISIONS.md, 13 December 2026): its
+     peer values and region results are not offered. The twelve counties' in-state shares and
+     their percentiles are, with that basis named. */
+  const T = D.totals, ohio = B.benchmark.pic12_counties;
+  const jobsOhio = ohio.reduce((a, r) => a + r.jobs_located, 0);
+  const ANY = "workers living in any state; every home-work county pair";
+  offer("csv-totals", `laborshed-totals-${yr}.csv`,
+    [`Totals for the twelve counties, ${yr}, and each county’s share counted on Ohio residents only. ${CITE}`,
+     "Each row names its basis. Shares from counts are rounded once; stored shares are printed as stored."],
+    ["measure", "value", "basis"],
+    [["jobs located in the twelve counties", T.jobs_worked_in_pic12, ANY],
+     ["jobs held by residents of the twelve", T.home_inside_pic12, ANY],
+     ["share held by residents of the twelve (%)", p1(T.home_inside_pic12 / T.jobs_worked_in_pic12), ANY],
+     ["jobs held by people living outside the twelve", T.home_outside_pic12, ANY],
+     ["share held by people living outside the twelve (%)", p1(T.home_outside_pic12 / T.jobs_worked_in_pic12), ANY],
+     ["jobs located in the twelve counties, counting only Ohio residents", jobsOhio, "workers living in Ohio"],
+     ["jobs held by residents of other states", T.jobs_worked_in_pic12 - jobsOhio, "the any-state total less the Ohio-only total"],
+     ["jobs in the largest home-work county pairs", rowsTotal, `the ${N(PAIRS)} largest pairs`],
+     ["jobs left out of the largest pairs, all held from outside the twelve", TAIL, ANY],
+     ...ohio.flatMap(r => [
+       [`${r.name}: share of its jobs held by its own residents (%)`, p2(r.own_share_work), "workers living in Ohio; share as stored"],
+       [`${r.name}: share of the retired comparison’s peer counties it is higher than (%)`, (r.percentile * 100).toFixed(1), "workers living in the same state; peer counties are those of the retired peer comparison"]])]);
 }
 
 /* --------------------------------------------------------------------- assemble */
