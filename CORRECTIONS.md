@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Jobs, not people, and two chart descriptions, *peers*
+
+**Correction, 12 December 2026:** The page said Akron averages about 59 people a site. The count is jobs, and one person can hold more than one. The scatter's description placed Akron in a shaded upper-right region; the chart draws dashed lines, and the hatching marks where withheld metros could be. The trend's description said Los Angeles declines steadily; it rose in 2022 and 2023 and ends 2024 below its 2015 level. No figure changes.
+
+Affected pages: *peers*.
+
 ## 2026-12-12 — When the 66 events start, *timeline*
 
 **Correction, 12 December 2026:** The page said 66 events were delivered in the 34 months after the Tech Hub designation. The 66 count from designation day and include the designation itself, so one of them falls on the day, not after it. The page now says from designation day. No count changes.
