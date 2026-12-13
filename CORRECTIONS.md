@@ -17,6 +17,12 @@ page, the figure, and what you think it should be.
 
 Affected pages: *peers*.
 
+## 2026-12-12 — When the 66 events start, *timeline*
+
+**Correction, 12 December 2026:** The page said 66 events were delivered in the 34 months after the Tech Hub designation. The 66 count from designation day and include the designation itself, so one of them falls on the day, not after it. The page now says from designation day. No count changes.
+
+Affected pages: *timeline*.
+
 ## 2026-12-12 — Comparing contracts and Tech Hub grants at the same prices, *federal-money*
 
 **Correction, 12 December 2026:** We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value. We now use 2025 dollars for both. The [calculation](federal-money/README.md#correction-12-december-2026) shows how the adjustment changes the gap.

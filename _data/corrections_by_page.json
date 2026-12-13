@@ -1931,7 +1931,7 @@
   ],
   "peers": [
    {
-    "id": "2026-12-12-3",
+    "id": "2026-12-12-4",
     "date": "2026-12-12",
     "title": "Jobs, not people, and two chart descriptions, peers",
     "first": "The page said Akron averages about 59 people a site.",
@@ -2969,6 +2969,13 @@
   ],
   "timeline": [
    {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "When the 66 events start, timeline",
+    "first": "The page said 66 events were delivered in the 34 months after the Tech Hub designation.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3426,12 +3433,14 @@
    "2026-09-29"
   ],
   "sources": [
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "timeline": [
    "2026-08-19",
    "2026-08-27",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "unanswered": [],
   "value-per-worker": [
