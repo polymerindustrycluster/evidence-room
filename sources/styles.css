@@ -66,7 +66,7 @@
 .steps > li{counter-increment:step;position:relative;padding:0 0 0 52px;margin:0 0 30px}
 @media (min-width:761px){
   /* The table belongs to the numbered step but uses the story's edge. */
-  .steps #edalist{margin-left:-52px;width:var(--measure)}
+  .steps #edalist,.steps .chart.reflow,.steps .chart.reflow + .src{margin-left:-52px;width:var(--measure)}
 }
 .steps > li::before{content:counter(step);position:absolute;left:0;top:1px;
   width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;
@@ -243,7 +243,7 @@
     max-width:calc(var(--figure) + 64px);overflow-x:auto;scrollbar-width:none}
   .docbar ol::-webkit-scrollbar{display:none}
   .docbar li{flex:0 0 auto}
-  .docbar a{display:block;padding:11px 10px;font-size:var(--fs-4);line-height:1.2;
+  .docbar a{display:block;padding:11px 10px;min-height:44px;box-sizing:border-box;font-size:var(--fs-4);line-height:1.2;
     white-space:nowrap;color:var(--teal);text-decoration:none;font-weight:700;
     border-bottom:2px solid transparent}
   .docbar a[aria-current]{color:var(--teal);border-bottom-color:var(--ink)}

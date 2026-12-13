@@ -1128,8 +1128,9 @@
    "awardDate": "2026-07-13",
    "periodStart": "2026-08-01",
    "periodEnd": "2036-07-31",
-   "amountSource": "NSF award record 2532460, api.nsf.gov/services/v1/awards.json, retrieved 29 August 2026: NSF Engines Type 2 cooperative agreement to Case Western Reserve University, estimatedTotalAmt 14999983, fundsObligatedAmt 7499984 (FY2026), award date 07/13/2026, period 08/01/2026 to 07/31/2036. The estimated total matches the obligation the federal money page reports for this award from USAspending, to the dollar.",
-   "amountNote": "This is the award: a ten-year cooperative agreement, 1 August 2026 to 31 July 2036. NSF Engines Type 2 is publicly described with a much larger ten-year program ceiling contingent on renewals; no source here ties that ceiling to this award, so this page does not print it as this award\u2019s value. Reading the ceiling as the award is what put a figure ten times too large on this event until 29 August 2026."
+   "amountSource": "NSF award record 2532460, api.nsf.gov/services/v1/awards.json, retrieved 29 August 2026: NSF Engines Type 2 cooperative agreement to Case Western Reserve University, estimatedTotalAmt 14999983, fundsObligatedAmt 7499984 (FY2026), award date 07/13/2026, period 08/01/2026 to 07/31/2036.",
+   "amountRetrieved": "2026-08-29",
+   "amountNote": "This is the award: a ten-year cooperative agreement, 1 August 2026 to 31 July 2036. Both figures are NSF\u2019s: its estimate of the total and its FY2026 obligation. The awardee also describes a larger ten-year ceiling for this same award, phased and contingent on milestones, which the Sources page explains; this page does not print the ceiling as the award\u2019s value. Reading the ceiling as the award is what put a figure ten times too large on this event until 29 August 2026."
   },
   {
    "id": "E206",

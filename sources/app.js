@@ -68,7 +68,7 @@ figures([
   /* NOT "public datasets": two of the fourteen are internal records nobody can fetch,
      which the page itself says four sections down. A card that rounds that away is the
      page contradicting itself above the fold. */
-  ["key", String(T.n_sources), "sources behind every page here",
+  ["", String(T.n_sources), "sources behind every page here",
    `${Word(T.n_public)} public. ${Word(T.n_key_required)} need a free key.
     ${Word(T.n_no_endpoint)} have no endpoint at all`, {scope: "src-register-size"}],
 ]);

@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Scheduled dates, date placement, the NSF award and gaps, *timeline*
+
+**Correction, 12 December 2026:** Several notes on this page claimed more than its record shows. The scheduled-date note called most of the ten dates due in 2026 first-year award milestones; three are PIC’s own calendar and seven are 2026 milestones of projects that began in late 2024. Panels for dates known only to a quarter, a span or the rest of 2026 said "placed mid-year"; each now says where its dot sits, and the list of next dates now takes only dates recorded to the day. The NSF award note said its total matched a USAspending figure; both its figures are NSF’s own, and the page’s newest retrieval date now counts the NSF record read on 29 August 2026. The methods placed two context rows in the heritage strip and ranked its spans; the strip draws a separate register and the ranking is gone. A quiet stretch was said to mean nothing was published; it means no qualifying event is in the record. Without scripts the page promised tables and counts it could not show; it now says what needs scripts. No count changes.
+
+Affected pages: *timeline*.
+
 ## 2026-12-12 — When the 66 events start, *timeline*
 
 **Correction, 12 December 2026:** The page said 66 events were delivered in the 34 months after the Tech Hub designation. The 66 count from designation day and include the designation itself, so one of them falls on the day, not after it. The page now says from designation day. No count changes.

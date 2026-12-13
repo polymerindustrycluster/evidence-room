@@ -1,6 +1,9 @@
 /* Prefer the JSON the bundler inlined; fall back to fetch when the folder is served
    directly. One call site, both modes — the source tree and the published artifact never
    diverge, and a bundled page needs no network at all. */
+/* Controls, tables and lists the script fills stay hidden on a page without scripts. */
+document.querySelectorAll('[data-js]').forEach(function (n) { n.hidden = false; });
+
 function loadData(file) {
   var tag = document.querySelector(
     'script[type="application/json"][data-pv-file="' + file + '"]');
@@ -126,9 +129,15 @@ function loadData(file) {
     if (e.datePrecision === 'month') return `${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
     return e.dateDisplay;
   }
+  /* Each note says where the dot actually sits: a span at its start, a quarter or month at
+     its middle, and a year at mid-year unless the row was placed elsewhere (the 2026 work
+     milestones sit midway through what was left of 2026 after the cut-off). */
   const precNote = (e) => e.datePrecision === 'day' ? null
     : e.datePrecision === 'month' ? 'Recorded to the month; placed mid-month.'
-    : 'Recorded to the year only; placed mid-year.';
+    : e.datePrecision === 'quarter' ? 'Recorded to a quarter; placed mid-quarter.'
+    : e.datePrecision === 'era' ? 'Recorded as a span; placed at its start.'
+    : e.date.slice(5) === '07-01' ? 'Recorded to the year only; placed mid-year.'
+    : 'Recorded to the year only; placed midway through what was left of the year after the 13 August 2026 cut-off.';
 
   const visible = (e) => !offLane.has(e.laneKey) && !(e.horizon && offHz.has(e.horizon));
 
@@ -151,6 +160,10 @@ function loadData(file) {
   /* ----------------------------------------------------------- 3 render */
 
   function render() {
+    /* The figure title counts the hollow dots a reader can see, so a filter cannot leave it
+       promising dots that are hidden. */
+    const vf = document.getElementById('viz-fwd');
+    if (vf) vf.textContent = String(IN.filter((e) => visible(e) && !e.delivered).length);
     const w = viz.clientWidth;
     if (!w) return;
     const want = w < CARD_BREAKPOINT ? 'cards' : 'diagram';
@@ -670,9 +683,10 @@ function loadData(file) {
       const vx = (yr) => x0 + ((yr - V.from + 1) / (V.to - V.from + 1)) * eraW;
       svg.appendChild(el('rect', { class: 'era-band void', x: x0, y: yTop, width: eraW,
         height: yBot - yTop }));
-      svg.appendChild(el('line', { class: 'void-edge', x1: x0, x2: x0, y1: yTop, y2: yBot }));
-      svg.appendChild(el('line', { class: 'void-edge', x1: x0 + eraW, x2: x0 + eraW,
-        y1: yTop, y2: yBot }));
+      // the dashed edges break around the two-line note below, which is wider than the block
+      const gy0 = rows[0].y + rows[0].h + 10, gy1 = rows[0].y + rows[0].h + 50;
+      [x0, x0 + eraW].forEach((ex) => [[yTop, gy0], [gy1, yBot]].forEach(([a, b]) =>
+        svg.appendChild(el('line', { class: 'void-edge', x1: ex, x2: ex, y1: a, y2: b }))));
       svg.appendChild(el('text', { class: 'era-lab', x: x0 + eraW / 2, y: L.top - 20,
         'text-anchor': 'middle' }, V.label));
       // the rows that run in, each on its own row's line, ending at the year it stops
@@ -914,7 +928,7 @@ function loadData(file) {
       h('div', {}, [h('dt', { text: 'Register row' }), h('dd', { text: `${e.id} · labeled ${e.label.toLowerCase()}` })]),
     ]));
     panel.appendChild(h('p', { class: 'p-note p-one', text: e.oneLiner }));
-    if (e.datePrecision === 'range') panel.appendChild(h('p', { class: 'p-note',
+    if (e.datePrecision === 'range' || (e.endYear && e.endYear > e.year)) panel.appendChild(h('p', { class: 'p-note',
       text: 'Recorded as a span of years; the mark sits at its first year.' }));
     else if (e.datePrecision === 'year') panel.appendChild(h('p', { class: 'p-note',
       text: 'Recorded to the year only; placed mid-year.' }));
@@ -1078,7 +1092,7 @@ function loadData(file) {
     if (e.amountNote) panel.appendChild(h('p', { class: 'p-note', text: e.amountNote }));
     if (e.amountSource) panel.appendChild(h('p', { class: 'p-note', text: e.amountSource }));
     if (!e.delivered) panel.appendChild(h('p', { class: 'p-note',
-      text: 'This is a scheduled date drawn from the award or project record. It is not work already done.' }));
+      text: 'This is a scheduled date from PIC’s calendar or a project plan. It is not work already done.' }));
     panel.hidden = false; scrim.hidden = false;
     panel.querySelector('.p-close').focus();
   }
@@ -1219,8 +1233,7 @@ function loadData(file) {
       nsfFig.textContent =
         ` The award is $${nsfRow.amount.toLocaleString('en-US')} as its ${nsfRow.amountBasis}, ` +
         `of which $${nsfRow.obligated.toLocaleString('en-US')} is ${nsfRow.obligatedBasis}, ` +
-        `on NSF award record ${nsfRow.awardId}. That total matches, to the dollar, what ` +
-        `the federal money page reports for this award from USAspending. The date here is ` +
+        `on NSF award record ${nsfRow.awardId}; both figures are NSF’s. The date here is ` +
         `the date of public record; the award record’s own date is ` +
         `${showDate({ date: nsfRow.awardDate, datePrecision: 'day' })}, and the agreement ` +
         `runs to ${showDate({ date: nsfRow.periodEnd, datePrecision: 'day' })}.`;
@@ -1255,11 +1268,11 @@ function loadData(file) {
     // The one sentence that holds 68 and 69 together, written from the rows themselves.
     const rec = document.getElementById('cad-reconcile');
     if (rec) {
-      rec.textContent = gapRows.length === 1
-        ? `The two counts differ by one row: ${showDate(gapRows[0])}, ` +
-          `${gapRows[0].title}, which lands after the window opens and before the designation.`
-        : `The two counts differ by the ${gapRows.length} rows dated between 1 January 2023 ` +
-          `and the designation: ` + gapRows.map((e) => `${showDate(e)}, ${e.title}`).join('; ') + '.';
+      rec.textContent = `Of the ${sinceOpen} delivered events counted from 1 January 2023, ${since} date ` +
+        `from the ${DESIG_LBL} designation day on. The comparison with the years before uses only ` +
+        `those ${since}, a subset of the delivered bars. ` + (gapRows.length === 1
+        ? `The one row between is ${showDate(gapRows[0])}, ${gapRows[0].title}.`
+        : `The ${gapRows.length} rows between are ` + gapRows.map((e) => `${showDate(e)}, ${e.title}`).join('; ') + '.');
     }
 
     // Scheduled dates by when they fall due: the two counts the lede names, drawn.
@@ -1290,7 +1303,7 @@ function loadData(file) {
     // The next three scheduled dates, straight from the record.
     const watch = document.getElementById('watch');
     if (watch) {
-      IN.filter((e) => !e.delivered && e.date > NOW_ISO)
+      IN.filter((e) => !e.delivered && e.datePrecision === 'day' && e.date > NOW_ISO)
         .sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 3)
         .forEach((e) => watch.appendChild(h('li', {}, [
           h('b', { text: showDate(e) }),
@@ -1322,8 +1335,10 @@ function loadData(file) {
       status: d.meta.status,
       /* The masthead date is the newest input the page reads (John's rule, 2026-09-30):
          the heritage register, 14 August, is newer than the operating record, 13 August.
-         Both dates are stated in this box; the 13 August NOW below is the record's cut-off. */
-      fetched: longDate([d.meta.asOf, HER.meta.asOf].sort().pop()),
+         Both dates are stated in this box; the 13 August NOW below is the record's cut-off.
+         Nested retrievals count too (DECISIONS.md): a row's amountRetrieved, such as the NSF
+         award record read on 29 August, is newer than both registers. */
+      fetched: longDate([d.meta.asOf, HER.meta.asOf, ...d.events.map((e) => e.amountRetrieved).filter(Boolean)].sort().pop()),
       source: d.meta.source +
         ` Of those ${d.events.length}, ${nCal} fall inside the 2023 to 2029 calendar window and are ` +
         `drawn there: ${sinceOpen} delivered and ` +
@@ -1348,44 +1363,38 @@ function loadData(file) {
         'same size: color is the workstream, and a hollow ring with a center pip is a scheduled date. ' +
         'The chips filter by how long that kind of work takes to show a result.',
       bases: 'Dates are shown at the precision they were recorded. Some events are known only to a ' +
-        'month or a year, and are placed mid-period rather than pretending to a day. An event ' +
+        'month, a quarter or a year, and are placed mid-period rather than pretending to a day; ' +
+        'the 2026 work milestones known only to their year sit midway through what was left of ' +
+        '2026 after the cut-off. An event ' +
         'recorded as a span sits at the start of that span, so the table can sort it against the ' +
         'date a reader sees.',
       stages: 'Vertical rules and named labels mark the load-bearing events; every other dot opens ' +
         'its title, date and organization on click. Within a workstream a dot sits lower only to ' +
         'clear an earlier dot: height is spacing, never rank or size.',
-      derived_note: `The year-by-year chart counts delivered public events per year from this same ` +
-        `record, and it counts two different spans that are easy to read as one. ${since} is the ` +
-        `count from the ${DESIG_LBL} designation, which is the pace comparison; ${sinceOpen} is the ` +
-        `count from 1 January 2023, when the calendar opens. The difference is the ` +
-        `${gapRows.length === 1 ? 'single row' : `${gapRows.length} rows`} dated between those two ` +
-        `dates. The 2026 bar covers 1 January to 13 August 2026 and is drawn lighter than the full ` +
-        `years beside it. The two century-scale context rows sit in the heritage strip and are not ` +
-        `counted in it.`,
-      composite_note: `The heritage strip gives every era the same space however many years it ran, ` +
+      derived_note: `The year-by-year chart counts delivered public events per calendar year: ` +
+        `${sinceOpen} from 1 January 2023, and the few rows the record kept from 2021 and 2022. The ` +
+        `pace comparison uses a subset, the ${since} from the ${DESIG_LBL} designation day on, against ` +
+        `the 34 months before it. The ${gapRows.length === 1 ? 'one row' : `${gapRows.length} rows`} ` +
+        `between 1 January 2023 and the designation ${gapRows.length === 1 ? 'is' : 'are'} in the 2023 bar ` +
+        `but not in the ${since}. The 2026 bar covers 1 January to 13 August 2026.`,
+      composite_note: `The heritage strip draws a separate register, NEO Polymer Wins. It gives every era the same space however many years it ran, ` +
         `plus a sixth block, ${V.label}, so distance across it is not years. A dot sits at its ` +
         `first year, and tapping it opens the register’s sentence and source. The sixth block ends ` +
-        `where the register’s coverage does, not where the eras happen to stop: until 2026-08-29 ` +
-        `the last era declared itself 2000 to 2019 while the block was labeled 2013 to 2023, which ` +
-        `made 2013 to 2019 unreachable and the block empty by construction rather than by evidence.`,
+        `where the register’s coverage does, not where the eras happen to stop.`,
       publicOnly: d.meta.publicOnly +
-        ' A quiet period on this timeline means nothing was published, not that nothing happened.',
+        ' A gap on this timeline means no qualifying event appears in the selected record, not that nothing happened.',
       /* An amount this page cannot source is an amount this page does not print. The
          history is kept rather than tidied away, because the shape of the error is the
          useful part. */
       excludes: 'The July 2026 NSF Engines award carried $160M on this page until 29 August 2026. ' +
-        'That figure lived nowhere but inside a typed event title, with no amount field, no ' +
-        'source and no note, and sat an order of magnitude from what the federal money page ' +
-        'reports for the same award. It was removed, and then restored as a different number ' +
-        'with a record behind it: the award’s own estimated total, and the share of it ' +
-        'obligated so far, both from the NSF award record named beside them, and the total ' +
-        'agreeing to the dollar with the USAspending figure on the federal money page. What is ' +
-        'still not printed is the NSF Engines program ceiling, which is a decade-long maximum ' +
-        'contingent on renewals; no source here ties it to this award, and reading it as the ' +
-        'award is what produced the original error. CORRECTIONS.md carries the entry.',
+        'That figure lived nowhere but inside a typed event title. It was removed, and replaced with the two fields of the NSF award ' +
+        'record: NSF’s estimate of the total and its FY2026 obligation. The awardee also describes ' +
+        'a larger ten-year ceiling for this same award, phased and contingent on milestones; the ' +
+        'Sources page explains it, and this page does not print it as the award’s value. ' +
+        'CORRECTIONS.md carries the entry.',
       scope: `The heritage dates ${hc.firstYear} to ${hc.lastYear} are the dates of the rows, not ` +
-        `the years the register covers. ${hc.spans} rows are recorded as spans, and the two longest ` +
-        `run past the last row’s date, the later of them to ${hc.lastCoveredYear}. So the record ` +
+        `the years the register covers. ${hc.spans} rows are recorded as spans, and ${V.runsIn.length} of them ` +
+        `continue past the last start year, the later to ${hc.lastCoveredYear}. So the record ` +
         `holds no NEW documented row after ${hc.lastYear}, and no documented row at all after ` +
         `${hc.lastCoveredYear}: those are two different silences and the shorter one is the real ` +
         `gap before the designation. Both are silences in the PROVEN heritage and discovery ` +
