@@ -172,7 +172,7 @@
   "occupations": {
    "screens": 11.6,
    "words_shown": 900,
-   "words_total": 5717,
+   "words_total": 5715,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -190,7 +190,7 @@
   "peers": {
    "screens": 9.4,
    "words_shown": 900,
-   "words_total": 5127,
+   "words_total": 5108,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -278,7 +278,7 @@
   "defense-awards": {
    "screens": 4.3,
    "words_shown": 441,
-   "words_total": 1023,
+   "words_total": 1020,
    "standfirst_words": 47,
    "type_sizes": 4,
    "text_colours": 4,

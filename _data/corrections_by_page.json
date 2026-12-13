@@ -381,7 +381,7 @@
   ],
   "churn": [
    {
-    "id": "2026-12-12-3",
+    "id": "2026-12-12-4",
     "date": "2026-12-12",
     "title": "Rounding in the turnover tables, churn",
     "first": "Four entries in the turnover tables were rounded twice, first in the stored rate and then for display.",
@@ -1175,7 +1175,7 @@
   ],
   "funding-map": [
    {
-    "id": "2026-12-12-5",
+    "id": "2026-12-12-6",
     "date": "2026-12-12",
     "title": "What a recipient is, and the sorted total, funding-map",
     "first": "The page counted its twenty-one recipients as organizations.",
@@ -1773,7 +1773,7 @@
   ],
   "occupations": [
    {
-    "id": "2026-12-12-4",
+    "id": "2026-12-12-5",
     "date": "2026-12-12",
     "title": "Occupation group, wage ratios and a missing survey error, occupations",
     "first": "The page called one occupation group \"molding-machine setters\".",
@@ -1951,6 +1951,13 @@
    }
   ],
   "peers": [
+   {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "Jobs, not people, and two chart descriptions, peers",
+    "first": "The page said Akron averages about 59 people a site.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

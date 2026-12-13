@@ -363,7 +363,7 @@ the same three mis-dated years and the same missing collection year.
 
 ## Rebuild to the house standard, 12 December 2026
 
-Headline "Production dominates US plastics-and-rubber manufacturing" (provisional; the alternative is the degree
+Headline "US plastics-and-rubber jobs are at least 58.7% production" (provisional; the alternative is the degree
 story, led by the University of Akron's 62% of the selected polymer degrees). The standfirst
 leads with the US production share and keeps "at least": the itemized rows set a floor. It
 names the pooled occupation (molding and casting machine setters, operators and tenders)
@@ -375,7 +375,7 @@ wide 1,100-unit layouts are deleted.
 
 ### Fix round, 12 December 2026
 
-The headline names the industry: "Production dominates US plastics-and-rubber manufacturing".
+The headline names the industry: "US plastics-and-rubber jobs are at least 58.7% production".
 The opening chart now draws the 58.7% production floor against half before the fourteen
 largest occupations, which hold 59.6% of the same 725,100 jobs; dark bars have their key back.
 SOC 51-4072 is called "molding and casting workers" throughout, because it pools molding,

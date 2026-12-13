@@ -6,12 +6,13 @@
     "text": "Ohio had more private plastics and rubber manufacturing jobs (NAICS 326) than any other state in 2024: 54,846 jobs, which is 10,248 more than second-place Texas (BLS QCEW, 2024 annual average).",
     "claims": ["oh-rank-1", "oh-jobs", "oh-lead-texas"]
   },
+  "key_figure": {"value": "#1", "also_printed_as": ["first"], "label": "Ohio, nationally", "claim": "oh-rank-1"},
   "plant": [
     {"text": "Plan for a downturn to reach further here: in Akron, plastics and rubber fills 4.69 times the national share of the local job base, so a slump in the industry touches more of the local economy than it would elsewhere.",
      "claims": ["akron-lq"]},
-    {"text": "When you compare your region with others, start from state or county figures: only 155 of 382 metros publish a plastics and rubber jobs figure, so a metro ranking leaves most places unknown.",
-     "claims": ["metro-visibility"]},
-    {"text": "Do not benchmark your plant’s headcount against Akron’s average of about 59 people a site, which is taken across 117 establishments of every size and describes no single plant.",
+    {"text": "When you compare your region with others, start from state figures: every state publishes a plastics and rubber jobs figure, while only 155 of 382 metros and 703 of 1,838 county areas do.",
+     "claims": ["oh-complete", "metro-visibility", "county-withheld"]},
+    {"text": "Do not benchmark your plant’s headcount against Akron’s average of about 59 jobs a site, which is taken across 117 establishments of every size and describes no single plant.",
      "claims": ["akron-per-site"]}
   ],
   "glossary": {
@@ -32,7 +33,7 @@
       "falsified_if": "A 2024 revision moves another state above Ohio, or BLS restates NAICS 326.",
       "breaks_if": "A 2024 revision moves another state above Ohio, or BLS redefines plastics and rubber.",
       "guards": "Ohio had the most plastics and rubber jobs",
-      "scope": {"industry": "NAICS 326", "place": "Ohio", "period": "2024 annual avg", "source": "BLS QCEW"},
+      "scope": {"industry": "NAICS 326", "place": "Ohio", "period": "2024 annual avg", "source": "BLS QCEW", "unchipped": "The standfirst names the industry, place and year, and the opening chart’s source line names the source; the template shows no key figure tile."},
       "official_check": "Rank computed directly from BLS annual_avg_emplvl; no derived quantity."
     },
     {
@@ -99,7 +100,7 @@
       "falsified_if": "A disclosed metro passes Akron's 6,910 jobs, or the disclosed count moves off 155. NOTE: this replaced a '6th to 16th' claim that bounded the rank by establishment count. That bound was INVALID — establishments do not bound employment, and a suppressed metro with fewer, larger plants can beat Akron on jobs. Never restate a national rank from this; 227 metros are suppressed and their employment is unknown, not estimated.",
       "official_check": "BLS publishes no metro employment rank. The disclosed-only qualifier is not removable — it is the claim.",
       "counts": [
-        {"figure": "occupied by seven of the 155", "noun": "disclosed metro"}
+        {"figure": "sixth of 155", "noun": "disclosed metro"}
       ]
     },
     {
@@ -144,7 +145,7 @@
       "actual": "[(p['name'], p['emp'], p['lq']) for p in sorted(D['peers']['metro_scatter'], key=lambda p: -p['emp'])[:8]]",
       "falsified_if": "Akron's job rank moves off sixth or its concentration rank moves off eighth among the 155 disclosed metros, or the disclosed count itself changes. Ranked directly against the full set rather than sliced to a top-N window sized to Akron's own rank, which is what let 'six' silently double as both 'Akron's jobs rank' and 'the size of the comparison group' before.",
       "counts": [
-        {"figure": "Among the 155", "noun": "disclosed metro"}
+        {"figure": "sixth of 155", "noun": "disclosed metro"}
       ]
     },
     {
@@ -193,7 +194,7 @@
       "actual": "D['peers']['visibility']['metro']",
       "falsified_if": "BLS changes disclosure rules, or the establishment mix shifts enough to unlock cells. The share is on the bar itself now, so a move of one metro either way that rounds the percentage off 41 falsifies the label, not only the counts.",
       "breaks_if": "BLS changes its disclosure rules, or employers shift enough that withheld metro figures can be published.",
-      "guards": "Metro rankings are incomplete: the Bureau of Labor Statistics (BLS) withholds employment in 227 of 382 metro areas.",
+      "guards": "Only state figures are complete: the Bureau of Labor Statistics (BLS) withholds employment in 227 of 382 metro areas and 1,135 of 1,838 county areas.",
       "counts": [
         {"figure": "227 of 382 metro areas", "noun": "withholds employment in"},
         {"figure": "the same 155", "noun": "metro"},
@@ -202,9 +203,9 @@
     },
     {
       "id": "county-withheld",
-      "text": "1,135 of 1,838 county areas are withheld, leaving 38% visible.",
+      "text": "1,135 of 1,838 county areas are withheld, leaving 703, or 38%, visible.",
       "source": "BLS QCEW disclosure_code, NAICS 326, 2024, county level",
-      "assert": "D['peers']['visibility']['county']['suppressed'] == 1135 and D['peers']['visibility']['county']['disclosed'] + D['peers']['visibility']['county']['suppressed'] == 1838 and tofixed(D['peers']['visibility']['county']['disclosed'] / (D['peers']['visibility']['county']['disclosed'] + D['peers']['visibility']['county']['suppressed']) * 100, 0) == '38'",
+      "assert": "D['peers']['visibility']['county']['disclosed'] == 703 and D['peers']['visibility']['county']['suppressed'] == 1135 and D['peers']['visibility']['county']['disclosed'] + D['peers']['visibility']['county']['suppressed'] == 1838 and tofixed(D['peers']['visibility']['county']['disclosed'] / (D['peers']['visibility']['county']['disclosed'] + D['peers']['visibility']['county']['suppressed']) * 100, 0) == '38'",
       "actual": "D['peers']['visibility']['county']",
       "falsified_if": "The county universe or the number of withheld county cells changes, or the visible share rounds off 38%. The share is drawn inside the bar, because the three bars are normalised to their own universes and the raw counts alone would read as one scale."
     },
@@ -275,13 +276,13 @@
     },
     {
       "id": "akron-per-site",
-      "text": "Akron's 6,910 plastics and rubber jobs sit across 117 establishments, an average of about 59 people a site, and the page says on the same line that the average is taken across sites of every size and describes no single plant.",
+      "text": "Akron's 6,910 plastics and rubber jobs sit across 117 establishments, an average of about 59 jobs a site, and the page says on the same line that the average is taken across sites of every size and describes no single plant.",
       "assert": "tofixed(one(p for p in D['peers']['metro_scatter'] if p['area'] == 'C1042')['estabs'], 0) == '117' and tofixed(one(p for p in D['peers']['metro_scatter'] if p['area'] == 'C1042')['emp'] / one(p for p in D['peers']['metro_scatter'] if p['area'] == 'C1042')['estabs'], 0) == '59'",
       "source": "BLS QCEW open data, 2024, Akron OH MSA, NAICS 326, private ownership.",
       "falsified_if": "A revision moves Akron's establishment count off 117 or the jobs-per-site average off 59 when rounded. This is an ARITHMETIC MEAN across sites of every size, not a typical plant: it is used to give the aggregate a human scale, never as evidence about any particular employer.",
       "counts": [
         {"figure": "117", "noun": "establishment"},
-        {"figure": "about 59", "noun": "people"}
+        {"figure": "about 59", "noun": "jobs"}
       ]
     },
     {

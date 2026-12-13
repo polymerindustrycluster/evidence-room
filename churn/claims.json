@@ -48,7 +48,7 @@
       "id": "churn-totals",
       "text": "111,529 hire events and 111,361 separation events across the period.",
       "source": "Census QWI, not seasonally adjusted, NAICS 326, PIC-12 counties summed; 2012 Q1–2025 Q3",
-      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012 Q1–2025 Q3", "source": "Census QWI", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."},
+      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012–2025", "source": "Census QWI", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."},
       "assert": "sum(q['hires'] for q in D['ch']['quarters']) == 111529 and sum(q['seps'] for q in D['ch']['quarters']) == 111361",
       "actual": "(sum(q['hires'] for q in D['ch']['quarters']), sum(q['seps'] for q in D['ch']['quarters']))",
       "falsified_if": "QWI re-benchmarks, which it does periodically and substantially — the most volatile series published here. UNITS: these are events, not people; one worker hired three times is three hires. Summing counties also counts a Summit-to-Stark move as one separation AND one hire, so the regional figure is inflated relative to any single-county comparison by an amount QWI cannot measure. Never write 'people'. FOOTPRINT: these are the 12 PIC-12 counties only. An earlier version published 139,180/137,727 because the derivation summed every row in qwi.json, which deliberately holds BOTH footprints — so the total was a 14-county mixture labeled PIC-12. The page no longer prints these totals (12 December 2026); the corrections log still cites this claim."
@@ -172,7 +172,7 @@
     },
     {
       "id": "churn-average-rate",
-      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012 Q1–2025 Q3", "source": "Census QWI", "unchipped": "The standfirst and the opening chart’s source line give the industry, counties, period and source."},
+      "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2012–2025", "source": "Census QWI", "unchipped": "The standfirst and the opening chart’s source line give the industry, counties, period and source."},
       "text": "The average quarter moves 10.8% of the workforce in or out: about a tenth of jobs start and about a tenth end. That average runs across the 55 published quarters, 2012 to 2025, and the last four published quarters run 9.6%.",
       "source": "Census QWI, NAICS 326, PIC-12, 2012 Q1–2025 Q3: mean of the 55 quarterly churn rates",
       "assert": "tofixed(sum(q['churn_rate'] for q in D['ch']['quarters']) / len(D['ch']['quarters']) * 100, 1) == '10.8' and len({q['year'] for q in D['ch']['quarters']}) == 14 and min(q['year'] for q in D['ch']['quarters']) == 2012 and max(q['year'] for q in D['ch']['quarters']) == 2025 and tofixed(sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4 * 100, 1) == '9.6' and 0.095 <= sum(q['hires']/q['emp'] for q in D['ch']['quarters']) / len(D['ch']['quarters']) <= 0.115 and 0.095 <= sum(q['seps']/q['emp'] for q in D['ch']['quarters']) / len(D['ch']['quarters']) <= 0.115",

@@ -40,7 +40,7 @@
       "actual": "(D['mix_totals']['production_share_pct'], {a: v['degree_median_ratio'] for a, v in D['pay_totals']['ratio_by_metro'].items()})",
       "falsified_if": "Production occupations fall to half or less of the industry ('runs mostly on floor work' fails), any of the four metros' degree-group median wage ratio reaches 1.0 ('under the national rate' fails), or the wage file stops publishing one of the four metros, at which point 'all four' is a claim about a set the page no longer shows.",
       "breaks_if": "A new national staffing release puts production work at half or less of the industry’s jobs.",
-      "guards": "Production dominates US plastics-and-rubber manufacturing",
+      "guards": "US plastics-and-rubber jobs are at least 58.7% production",
       "counts": null
     },
     {
