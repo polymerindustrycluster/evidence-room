@@ -22,6 +22,11 @@ Affected pages: *occupations*.
 **Correction, 13 December 2026:** Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters. Each covers setters, operators and tenders, and the labels now say so. The survey-error note on the metro pay line now says it is the mean’s survey error. No figure changes.
 
 Affected pages: *occupations*.
+## 2026-12-13 — What the unfinished 2024 count shows, *patents*
+
+**Correction, 13 December 2026:** The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”. Both predicted a direction. Ohio’s polymer filings were 455 in 2015 and 342 in 2023. The 2024 count of 325 is still filling and cannot show direction. Both now say so.
+
+Affected pages: *patents*.
 ## 2026-12-13 — Resin’s climb on the trend chart, *location-quotient*
 
 **Correction, 13 December 2026:** The text under the trend chart called resin one of “the greys”. Resin is the teal line when a reader selects it. The text now says resin climbed fastest among non-paint lines. We also moved two labels that covered data: the 1.0× key sat across the resin line, and the 2015 reading covered paint’s 2017 mark. No figure changes.

@@ -1808,14 +1808,14 @@
   ],
   "occupations": [
    {
-    "id": "2026-12-13-4",
+    "id": "2026-12-13-5",
     "date": "2026-12-13",
     "title": "Occupation names in pay and schooling tips and tables, occupations",
     "first": "The tips and tables for pay and schooling still named some occupations by part of their federal title.",
     "pages": 1
    },
    {
-    "id": "2026-12-13-3",
+    "id": "2026-12-13-4",
     "date": "2026-12-13",
     "title": "Occupation labels that named setters alone, occupations",
     "first": "Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters.",
@@ -1914,6 +1914,13 @@
    }
   ],
   "patents": [
+   {
+    "id": "2026-12-13-3",
+    "date": "2026-12-13",
+    "title": "What the unfinished 2024 count shows, patents",
+    "first": "The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-11",
     "date": "2026-12-12",
