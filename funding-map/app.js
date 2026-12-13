@@ -232,7 +232,7 @@ function loadData(file) {
     rows.forEach((r) => {
       const kids = [
         h('th', { class: 't-rcp', scope: 'row', text: r.recipient }),
-        h('td', { class: 'num' }, [h('span', { text: fmt(r.amount) }),
+        h('td', { class: 'num' }, [h('span', { 'aria-hidden': 'true', text: fmt(r.amount) }),
           h('span', { class: 'sr-only', text: r.each ? `${fmtFull(r.amount)} in all, ${fmtSpoken(r.each)} each` : fmtSpoken(r.amount) })]),
         h('td', { class: 't-by' }, [
           h('span', { class: 't-prog', text: r.program }),
@@ -269,7 +269,7 @@ function loadData(file) {
       document.getElementById('row-unit').textContent =
         'One row per award line; the nine equal Synthe6 awards share one. ' +
         `${numword(multi.length, true)} recipients hold more than one award: ` +
-        `${ex.name}’s ${fmt(ex.total)} is its ${fmtFull(big.amount)} row and a ` +
+        `${ex.name}’s ${fmt(ex.total)} total is its ${fmt(big.amount)} row and a ` +
         `${fmtFull(rest[0].amount)} ${rest[0].funds}.`;
     }
     const recon = document.getElementById('recon-more');
@@ -299,10 +299,10 @@ function loadData(file) {
       tableRows().map((r) => [r.source, r.program, r.recipient, r.amount, fmt(r.amount), r.awardId, r.funds,
         r.document, r.publicRecord, r.execution, PERIOD, PLACE, UNIT]));
     offer('csv-recipients', `pic-funding-map-recipients-${DATA.meta.asOf}.csv`,
-      [BASIS, 'One row is one recipient: the sum of its award lines in the other download. A recipient is the final organization, facility or program on an award line.'],
-      ['Recipient', 'Total (USD)', 'Total (display)', 'Award lines', 'Basis', 'Source', 'Period', 'Place', 'Unit'],
-      DATA.recipients.slice().sort((a, b) => b.total - a.total).map((r) => [r.name, r.total, fmt(r.total),
-        r.awards.length, r.basis || 'all its award lines',
+      [BASIS, 'One row is one recipient: the total the page printed for it, the sum of its award lines in the other download, rounded. Award lines is given where there is more than one. A recipient is the final organization, facility or program on an award line.'],
+      ['Recipient', 'Total', 'Award lines', 'Basis', 'Source', 'Period', 'Place', 'Unit'],
+      DATA.recipients.slice().sort((a, b) => b.total - a.total).map((r) => [r.name, fmt(r.total),
+        r.awards.length > 1 ? r.awards.length : '', r.basis || '',
         [...new Set(r.awards.map((w) => G.sources.get(G.programs.get(w.programId).sourceId).short))].join('; '),
         PERIOD, PLACE, UNIT]));
   }

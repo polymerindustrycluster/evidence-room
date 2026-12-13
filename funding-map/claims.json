@@ -39,7 +39,7 @@
       "actual": "[(s['id'], s['award'], s['matchAmount']) for s in D['sources']]",
       "falsified_if": "Any of the six figures revises, so a hand-typed tile or machine kicker no longer matches its award, or the Ohio match is credited to the state again. The label half was added on 1 September 2026: the machine card read 'The state promised $10.42M in cost share', and every public record of the award, including the Governor's office announcement of 5 September 2024, describes about $10.4 million matched by LOCAL PARTNERS. The figure was right and the promiser was wrong, which is the kind of error a figure-only guard cannot see. [2026-09-28: the standfirst and the second stat card still said 'partners and the state promised' the $21.0 million after the machine card was fixed. Both now credit partners only; the Ohio match stays pinned to its 'local partner match' label here.]",
       "counts": [
-        {"figure": "$31.25M", "noun": ["state", "Ohio Innovation Hub"]},
+        {"figure": "$31.25M grant", "noun": "state"},
         {"figure": "$7.16M", "noun": ["Partners promised", "partner match"]},
         {"figure": "$10.42M", "noun": ["Local partners", "local partner match"]},
         {"figure": "$3.08M federal", "noun": "Good Jobs Challenge"},
