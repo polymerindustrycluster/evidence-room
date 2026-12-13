@@ -11,6 +11,11 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Wordings about dates, gaps and the NSF award, *timeline*
+
+**Correction, 13 December 2026:** The page said a scheduled date is what the award record says is due. PIC announced two of them, and a project schedule sets another. It dated its newest input 14 August; the NSF award row was retrieved 29 August, and the date now shows it. It said the two longest heritage spans ran past the last row’s date; two other spans do, but the longest, to 2010, does not. A row recorded to the quarter was described as year-only; it is placed mid-quarter. Six 2026 project dates recorded only to the year are placed midway between the 13 August cut-off and the end of the year, not mid-year, and the next-dates list now shows only dates with an exact day. Five span rows no longer carry a year-only note. The NSF award row equated its estimated total with an obligation and credited USAspending; both amounts come from the NSF record, and the award’s contingent ten-year ceiling of $160M is not printed. A quiet period meant nothing was published; it means no qualifying event appears in this record. Eighteen scheduled dates are in the record, but with a workstream off the chart can show fewer hollow dots, so the title and caption now give 18 as the full-record total.
+
+Affected pages: *timeline*.
 ## 2026-12-12 — The missing 2022 cohort and two map descriptions, *atlas*
 
 **Correction, 12 December 2026:** The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record. The record behind this page lacks the 2022 cohort, which the federal mirror skipped (see the 4 December 2026 entry on the mirror), so the share is of 1991 to 2023 without 2022; the standfirst, quote, tip and key figure now say so. The map’s description covered each institution record, though Puerto Rico’s is off the map, and the method said one dot is one institution, though a few schools hold two records. Both now say so. No figure changed.

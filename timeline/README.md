@@ -294,9 +294,8 @@ amountSource / amountNote    the record, and what is deliberately not printed
 **Provenance:** NSF award record **2532460**, `api.nsf.gov/services/v1/awards.json`,
 retrieved **2026-08-29**. NSF Engines Type 2 cooperative agreement to Case Western Reserve
 University; `estimatedTotalAmt` 14999983, `fundsObligatedAmt` 7499984 (FY2026); award date
-07/13/2026; period 08/01/2026 to 07/31/2036. The estimated total matches, to the dollar, the
-figure the *federal-money* page already carried from USAspending, so the two pages now agree
-on one number from two independent records.
+07/13/2026; period 08/01/2026 to 07/31/2036. The *federal-money* page cites the same
+two NSF fields; the estimated total is not an obligation.
 
 **Why it was pulled first.** The reader found the same award carrying two numbers an order of
 magnitude apart: $160M here, and `$15.0 million` / `($14,999,983)` on *federal-money*. They
