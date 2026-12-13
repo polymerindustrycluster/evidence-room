@@ -388,7 +388,7 @@
   ],
   "churn": [
    {
-    "id": "2026-12-13-2",
+    "id": "2026-12-13-3",
     "date": "2026-12-13",
     "title": "Turnover wording, county job counts and the peer rank, churn",
     "first": "Four wordings on the churn page were wrong.",
@@ -1658,6 +1658,13 @@
    }
   ],
   "location-quotient": [
+   {
+    "id": "2026-12-13-2",
+    "date": "2026-12-13",
+    "title": "Resin’s climb on the trend chart, location-quotient",
+    "first": "The text under the trend chart called resin one of “the greys”.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-12",
     "date": "2026-12-12",
