@@ -152,65 +152,148 @@ function drawWorkplaces() {
 /* ---------------------------------------------------------- EVERY NUMBER ONE TAP AWAY
    (owner, 13 December 2026). What the page no longer draws, as one CSV built from the same
    data the five-measure view drew from. One row per printed figure: the figure alone in its
-   cell, with the measure, the part of the view it came from, the sentence that carried it
-   (which states its own basis), the measure's source and its data date. */
+   cell, the sentence that carried it, and that figure’s own source, period, place and unit.
+   A tile mixes sources (the Talent tile's openings are a state projection, not degrees), so
+   each part below names the source of ITS figures, never the tile's headline source. */
 {
   const q = v => `"${String(v ?? "").replace(/\s+/g, " ").trim().replace(/"/g, '""')}"`;
   const NUM = /(?<![\d.\w])−?\$?\d[\d,]*(?:\.\d+)?(?:\s?(?:percent|million|billion|%|×|M\b))?/g;
+  const NOUNS = new Set(["jobs", "degrees", "counties", "programs", "institutions", "years",
+    "awards", "organizations", "pairings", "months", "figures", "combinations"]);
+  const unitOf = (fig, before, after, m) => {
+    if (/NAICS[\d ,and]*$/.test(before)) return "industry code (NAICS)";
+    const of = (after.match(/^\s+of\s+(?:those\s+|the\s+)?[\d,]+\s+(?:county-industry\s+)?([a-z]+)/) || [])[1];
+    if (of && NOUNS.has(of)) return of;
+    if (/%|percent/.test(fig)) return "percent";
+    if (/×/.test(fig)) return "times (a ratio)";
+    if (/^−?\$/.test(fig)) return "US dollars" + (m.money ? `, ${m.money}` : "");
+    if (/^(19|20)\d\d$/.test(fig)) return "year";
+    const next = (after.match(/^\s*(?:county-industry\s+|county\s+|published\s+|disclosed\s+|polymer\s+|materials\s+|such\s+|reference\s+)*([a-z]+)/i) || [])[1];
+    if (next && NOUNS.has(next.toLowerCase())) return next.toLowerCase();
+    if (next && /^times?$/i.test(next)) return "times (a ratio)";
+    if (m.unit) return m.unit;
+    return /\./.test(fig) ? "ratio" : "count; the sentence names what is counted";
+  };
   const rows = [];
-  const QCEW = "BLS QCEW annual averages, private, NAICS 3252, 3255 and 326, the twelve counties";
-  const SOURCE = {"Scale": QCEW, "Distinctiveness": QCEW + ", against the US",
-    "Job quality": QCEW + ", against the county all-industry and US industry averages",
-    "Talent supply": "IPEDS completions, polymer programs at the University of Akron and Case Western",
-    "Capital": "USAspending prime-contract obligations, NAICS 325 and 326, place of performance, in 2025 dollars; signed federal Notices of Award"};
-  const add = (measure, part, text, source, asof) => {
+  const add = (measure, part, text, m) => {
     const plain = String(text ?? "").replace(/<[^>]+>/g, "").replace(/&rarr;|&nbsp;/g, " ")
       .replace(/&rsquo;/g, "’").replace(/&ldquo;|&rdquo;/g, "\"").replace(/\s+/g, " ").trim();
-    for (const m of plain.matchAll(NUM))
-      rows.push([measure, part, m[0].replace(/,$/, ""), plain, source, asof]);
+    for (const x of plain.matchAll(NUM)) {
+      const fig = x[0].replace(/,$/, ""), before = plain.slice(0, x.index);
+      const r = typeof m === "function" ? m(before) : m;  // one sentence can carry two sources
+      rows.push([measure, part, fig, plain, r.source, r.period, r.place,
+        unitOf(fig, before, plain.slice(x.index + x[0].length), r)]);
+    }
+  };
+
+  /* Sources, periods and places, read from the data files where they hold them. */
+  const yrs = D.register.years, y0 = yrs[0], y1 = yrs.at(-1);
+  const C = D.completions, c0 = C[0].year, c1 = C.at(-1).year;
+  const OBL = D.obligations.filter(r => !r.open), f0 = OBL[0].fy, f1 = OBL.at(-1).fy;
+  const QCEW = "BLS QCEW annual averages, private ownership";
+  const REG = "NAICS 3252, 3255 and 326";
+  const P12 = "the twelve counties (PIC-12)";
+  const span = (a, b) => `${a}–${b}`;
+  const step = `${y1 - 1} to ${y1}`;
+  const M = {
+    Scale: {
+      level: {source: `${QCEW}, ${REG}`, period: String(y1), place: `${P12}, every county figure published for ${y1}`},
+      fixed: {source: `${QCEW}, ${REG}`, period: span(y0, y1), place: `${P12}, the county figures published in every year since ${y0}`, unit: "jobs"},
+      step: {source: `${QCEW}, ${REG}`, period: step, place: P12, unit: "jobs"},
+      driver: {source: QCEW, period: step, place: P12, unit: "jobs"},
+    },
+    Distinctiveness: {
+      level: {source: `${QCEW}, location quotients (local share of private jobs against the US share)`, period: String(y1), place: `${P12} against the US`},
+      fixed: {source: `${QCEW}, location quotients`, period: span(y0, y1), place: `${P12} against the US, counties published in every year`},
+      step: {source: `${QCEW}, location quotients`, period: step, place: `${P12} against the US`},
+    },
+    "Job quality": {
+      level: {source: `${QCEW}, average weekly wages, ${REG}`, period: String(y1), place: `${P12}, against each county’s all-industry average and the US average for the same industry`, money: "average weekly wage, current dollars"},
+      fixed: {source: `${QCEW}, average weekly wages, ${REG}`, period: span(y0, y1), place: `${P12} against the US average for the same industry`},
+      step: {source: `${QCEW}, average weekly wages, ${REG}`, period: step, place: `${P12} against the US average for the same industry`},
+    },
+    "Talent supply": {
+      polymer: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: String(c1), place: "the two universities", unit: "degrees"},
+      both: {source: "IPEDS completions: polymer programs at the University of Akron and Case Western; materials programs at Case Western and Kent State", period: span(c0, c1), place: "the three universities", unit: "degrees"},
+      materials: {source: "IPEDS completions, materials programs at Case Western and Kent State", period: String(c1), place: "the two universities", unit: "degrees"},
+      openings: {source: "Ohio Department of Job and Family Services long-term occupation projections, annual openings for materials engineers (SOC 17-2131) and chemical engineers (SOC 17-2041)", period: "2022–2032 projection", place: "the eighteen-county JobsOhio Northeast projection region, a larger area that contains the twelve counties", unit: "openings a year"},
+      fixed: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: span(c0, c1), place: "the two universities", unit: "degrees"},
+      step: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: `${c1 - 1} to ${c1}, against the 2016 high`, place: "the two universities", unit: "degrees"},
+    },
+    Capital: {
+      awards: {source: "Signed federal Notices of Award, via the funding map; the USAspending award lookup for the one award with no record there", period: `awards on record to ${D.asof.funding_asof}`, place: "recipients named in the awards", money: "face value as signed"},
+      contracts: {source: "USAspending prime-contract obligations (types A–D), NAICS 325 and 326", period: `FY${f1 - 1} to FY${f1}`, place: `place of performance in ${P12}`, money: "2025 dollars"},
+      average: {source: "USAspending prime-contract obligations (types A–D), NAICS 325 and 326", period: `FY${f0}–FY${f1}, the closed fiscal years`, place: `place of performance in ${P12}`, money: "2025 dollars"},
+      ratio: {source: "Signed federal Notices of Award (in 2025 dollars) against USAspending prime-contract obligations", period: `awards on record to ${D.asof.funding_asof}; obligations FY${f0}–FY${f1}`, place: `${P12}`, money: "2025 dollars"},
+      mixed: {source: "Signed federal Notices of Award (face value) and USAspending prime-contract obligations (2025 dollars); the sentence says which", period: `awards on record to ${D.asof.funding_asof}; obligations through FY${f1 + 1}, partial`, place: `${P12}`},
+    },
+  };
+  const S = M.Scale, Di = M.Distinctiveness, J = M["Job quality"], Ta = M["Talent supply"], Ca = M.Capital;
+  /* Each tile part, and which of the definitions above its figures rest on. */
+  const PARTS = {
+    Scale: {value: S.level, reading: S.level, blind: S.level, means: S.fixed, basis: S.fixed, direction: {...S.fixed, period: step},
+      unusual: S.fixed, move: S.fixed, baseline: S.step, drivers_note: S.step, asof: S.level, question: S.level,
+      driver: () => S.driver},
+    Distinctiveness: {value: Di.level, reading: Di.level, blind: Di.level, means: Di.step,
+      basis: Di.fixed, direction: {...Di.fixed, period: step}, unusual: Di.fixed, move: Di.fixed, baseline: Di.level, drivers_note: Di.level,
+      asof: Di.level, question: Di.level, driver: () => Di.level},
+    "Job quality": {value: J.level, reading: J.level, blind: J.level, means: J.level, basis: J.fixed, direction: J.step,
+      unusual: J.fixed, move: J.fixed, baseline: J.level, drivers_note: J.level, asof: J.level, question: J.level,
+      driver: () => J.level},
+    "Talent supply": {value: Ta.polymer,
+      reading: before => /other group/.test(before) ? {...Ta.materials, period: `${c1 - 1} and ${c1}`} : {...Ta.polymer, period: `2016 and ${c1}`}, blind: Ta.both, means: Ta.polymer, basis: Ta.fixed,
+      direction: Ta.step, unusual: Ta.fixed, move: Ta.fixed, baseline: Ta.fixed, drivers_note: Ta.polymer,
+      asof: {...Ta.both, period: String(c1)}, question: Ta.polymer,
+      driver: d => /^Polymer/.test(d.label) ? {...Ta.polymer, period: `${c1}, against the ${c1 - 2}–${c1} average`}
+        : /^Materials/.test(d.label) ? Ta.materials : Ta.openings},
+    Capital: {value: Ca.awards, reading: Ca.awards, blind: Ca.mixed,
+      means: before => /printed beside it/.test(before) ? Ca.contracts : Ca.awards, basis: Ca.average,
+      direction: Ca.contracts, unusual: Ca.average, move: Ca.average, baseline: Ca.average, drivers_note: Ca.mixed,
+      asof: {...Ca.average, period: `FY${f0}–FY${f1 + 1}; FY${f1 + 1} partial`}, question: Ca.awards,
+      driver: d => /^Signed/.test(d.label) ? Ca.awards : /^Routine/.test(d.label) ? Ca.contracts : Ca.ratio},
   };
   for (const t of T) {
-    const b = SOURCE[t.dimension], a = t.vintage.as_of;
-    const add1 = (part, text) => add(t.dimension, part, text, b, a);
-    (t.value_parts || [{v: t.value, k: t.unit}]).forEach(p => add1("latest value", `${p.v} ${p.k}`));
-    add1("question", t.question);
-    add1("basis of its range and its move", t.standing.basis);
-    add1("this year", t.direction.words);
-    add1("reading", t.reading);
-    add1("what it means", t.means);
-    t.drivers.forEach(d => add1("driver: " + d.label, `${d.label}: ${d.value}. ${d.note}`));
-    add1("drivers note", t.drivers_note);
-    add1("baseline", `${t.baseline.name}. ${t.baseline.why}`);
-    add1("unusual?", verdictText(t));
-    add1("move against its usual move", `${t.band.typicals.toFixed(2)} times its usual move; the furthest it has moved is ${t.band.max_typicals.toFixed(2)} times its usual move`);
-    add1("cannot see", t.blind);
-    add1("data as of", `${t.vintage.as_of}. ${t.vintage.changes_it}`);
+    const P = PARTS[t.dimension], add1 = (part, key, text) => add(t.dimension, part, text, P[key]);
+    (t.value_parts || [{v: t.value, k: t.unit}]).forEach(p => add1("latest value", "value", `${p.v} ${p.k}`));
+    add1("question", "question", t.question);
+    add1("basis of its range and its move", "basis", t.standing.basis);
+    add1("this year", "direction", t.direction.words);
+    add1("reading", "reading", t.reading);
+    add1("what it means", "means", t.means);
+    t.drivers.forEach(d => add(t.dimension, "driver: " + d.label, `${d.label}: ${d.value}. ${d.note}`, P.driver(d)));
+    add1("drivers note", "drivers_note", t.drivers_note);
+    add1("baseline", "baseline", `${t.baseline.name}. ${t.baseline.why}`);
+    add1("unusual?", "unusual", verdictText(t));
+    add1("move against its usual move", "move", `${t.band.typicals.toFixed(2)} times its usual move; the furthest it has moved is ${t.band.max_typicals.toFixed(2)} times its usual move`);
+    add1("cannot see", "blind", t.blind);
+    add1("data as of", "asof", `${t.vintage.as_of}. ${t.vintage.changes_it}`);
   }
   const R = D.measured_revisions, HS = D.human_scale;
   add("All five", "revisions", `The archived releases cover ${R.n_periods} reference months of three producer-price indexes. The middle revision moved the published level by ${R.median_pct.toFixed(2)}% and the largest by ${R.max_pct.toFixed(2)}%. Series here with a measured revision: 0.`,
-    "Archived releases of three producer-price indexes (ALFRED)", "");
+    {source: `ALFRED archived releases of ${R.series.join("; ")}`, period: `reference months ${R.span[0].slice(0, 7)} to ${R.span[1].slice(0, 7)}`, place: "the US"});
   add("All five", "how many moved more than usual", `${WORD[moved]} of the five moved further than they usually do.`,
-    "Each measure against the median of its own earlier year-to-year moves", "");
-  add("Scale", "human scale",
-    `The ${N(HS.jobs_lost)} jobs lost across the three industries on the fixed county-industry set from 2024 to 2025 are close to the whole disclosed plastics-and-rubber payroll of ${HS.nearest_county} County, ${N(HS.nearest_county_emp)} jobs. The $${(HS.largest_award / 1e6).toFixed(1)} million award to ${HS.largest_award_name} is the largest of the ${WORDS[D.federal_awards.leads.length]}, which average $${(HS.mean_award / 1e6).toFixed(1)} million each.`,
-    "BLS QCEW annual averages; signed federal award documents", "");
+    {source: "Each measure against the median of its own earlier year-to-year moves (sources above)", period: "each measure’s latest step", place: P12});
+  add("Scale", "human scale (jobs)",
+    `The ${N(HS.jobs_lost)} jobs lost across the three industries on the fixed county-industry set from ${y1 - 1} to ${y1} are close to the whole disclosed plastics-and-rubber payroll of ${HS.nearest_county} County, ${N(HS.nearest_county_emp)} jobs.`,
+    {source: `${QCEW}; ${REG} for the jobs lost, NAICS 326 for the county payroll`, period: `${step}; the payroll in ${y1}`, place: `${P12}; ${HS.nearest_county} County`});
+  add("Capital", "human scale (awards)",
+    `The $${(HS.largest_award / 1e6).toFixed(1)} million award to ${HS.largest_award_name} is the largest of the ${WORDS[D.federal_awards.leads.length]}, which average $${(HS.mean_award / 1e6).toFixed(1)} million each.`,
+    Ca.awards);
   add("Talent supply", "lag", `Polymer degrees lag the job figures by ${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years: ${D.asof.ipeds_year} against ${D.asof.qcew_year}.`,
-    SOURCE["Talent supply"] + "; BLS QCEW", talent.vintage.as_of);
+    {source: "IPEDS completions against BLS QCEW", period: `${D.asof.ipeds_year} and ${D.asof.qcew_year}`, place: "the two universities; the twelve counties"});
   const [p24, p25] = D.pay_series.slice(-2);
   add("Job quality", "latest move", `In ${p25.year} the median county-industry wage ratio against its national industry moved ${(p25.ratio - p24.ratio).toFixed(3)}, from ${p24.ratio.toFixed(3)} to ${p25.ratio.toFixed(3)} times that rate.`,
-    SOURCE["Job quality"], pay.vintage.as_of);
+    J.step);
   const TD = await PV.data("tide.json"), us = y => TD.trend.find(r => r.year === y).us_register_emp;
   const bal = y => D.register.disclosed.find(r => r.year === y).balanced;
   const fall = (a, b) => ((a - b) / a * 100).toFixed(1);
   add("Scale", "against the nation",
     `Across plastics and rubber, resin, and paint, the 2022–2025 job count fell ${fall(bal(2022), bal(2025))} percent on the county-industry figures published in every year, against ${fall(us(2022), us(2025))} percent nationally, where it went from ${N(us(2022))} in 2022 to ${N(us(2025))} in 2025.`,
-    QCEW + ", and the US", scale.vintage.as_of);
+    {source: `${QCEW}, ${REG}`, period: "2022–2025", place: `${P12}, county figures published in every year; the US`, unit: "jobs"});
   const text = [
     q("# Five measures of the twelve-county polymer cluster, as the Polymer Industry Cluster Evidence Room printed them. One row per figure."),
-    q(`# Sources and years: BLS QCEW annual averages, ${D.register.years[0]}–${D.register.years.at(-1)} (jobs, concentration, pay); IPEDS completions, ${D.completions[0].year}–${D.completions.at(-1).year} (degrees); USAspending prime-contract obligations by fiscal year and signed federal Notices of Award (contracting). Contract obligations are in 2025 dollars; award amounts are as the sentence states them.`),
-    q("# Each row names its source and data date. The sentence in the text column states the figure's own basis and unit; a bare figure takes its unit from that sentence."),
-    q("# The figure column holds the number as printed; the text column holds the sentence it came from."),
-    ["measure", "part", "figure", "text", "source", "data as of"].map(q).join(","),
+    q("# Each row gives the figure, the sentence that carried it, and that figure’s own source, period, place and unit. Rows from one tile can rest on different sources."),
+    ["measure", "part", "figure", "text", "source", "period", "place", "unit"].map(q).join(","),
     ...rows.map(r => r.map(q).join(","))].join("\n") + "\n";
   const a = document.getElementById("csv-measures");
   a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));

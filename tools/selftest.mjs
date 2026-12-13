@@ -1198,8 +1198,9 @@ const CASES = [
 
   {gate: "style", page: "cluster-health", args: ["cluster-health"], expect: /withdrawn:fy2026 is still open/,
    defect: "\"FY2026 is still open\" on a dated snapshot, which the withdrawn pattern missed because " +
-           "its optional space compiled to a required one",
-   inject: s => s.replace("FY2026 was partial when retrieved and is left out", "FY2026 is still open and is left out")},
+           "its optional space compiled to a required one. Anchored in the five-measure table the page " +
+           "renders, not the inlined health.json, which the style gate does not read",
+   inject: s => s.replace("<td>$41.22M in FY2025</td>", "<td>$41.22M in FY2025; FY2026 is still open</td>")},
 
   {gate: "style", page: "churn", args: ["churn"], expect: /withdrawn:today:.*28 today/,
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
