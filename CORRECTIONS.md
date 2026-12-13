@@ -11,6 +11,11 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Wordings about dates, gaps and the newest input, *timeline*
+
+**Correction, 13 December 2026:** The page said a scheduled date is what the award record says is due. PIC announced two of them, and a project schedule sets another. It dated its newest input 14 August; the NSF award row was retrieved 29 August, and the date now shows it. It said the two longest heritage spans ran past the last row’s date; two other spans do, but the longest, to 2010, does not. A row recorded to the quarter was described as year-only; it is placed mid-quarter. Six 2026 project dates recorded only to the year are placed midway between the 13 August cut-off and the end of the year, not mid-year, and the next-dates list now shows only dates with an exact day. Five span rows no longer carry a year-only note. A quiet period meant nothing was published; it means no qualifying event appears in this record. Eighteen scheduled dates are in the record, but with a workstream off the chart can show fewer hollow dots, so the title and caption now give 18 as the full-record total.
+
+Affected pages: *timeline*.
 ## 2026-12-12 — County basis, region and plant wording, *cluster-health*
 
 **Correction, 12 December 2026:** The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years. They are counted on the 21 published every year since 2015. It said all three county measures use figures published every year; the wage median uses every pair published each year, so it can move when coverage changes. It said PIC still treats these twelve counties as its region, which it did until 3 November 2026. It named three universities for polymer degrees, when Kent State adds materials degrees only, and said no page here published exports or private investment, though one does. It called paint's 2025 fall purely a disclosure effect; changing coverage accounts for most of it, and what happened in the withheld counties is unknown. The plant box said workplaces each employed fewer people; the counts are regional totals, so it now says fewer jobs per workplace across the region. No figure changes.
