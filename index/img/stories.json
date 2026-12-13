@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "021870a9fed79b7aa7616b0586a73c71e5b5413bbccb593aec0df7bc21a016ca",
+    "inputs": "ffa0d8a6ce28fc4e9def21899e36c55f37b4563778bec3edf1fc542d17c6dad2",
     "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the twelve together hold 87.8 percent of the jobs there.",
     "figure": {
       "value": "87.8%",

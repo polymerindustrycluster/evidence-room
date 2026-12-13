@@ -380,7 +380,7 @@ document.getElementById("topsrc").innerHTML =
      ["jobs located in the twelve counties, counting only Ohio residents", jobsOhio, "workers living in Ohio"],
      ["jobs held by residents of other states", T.jobs_worked_in_pic12 - jobsOhio, "the any-state total less the Ohio-only total"],
      ["subtotal: jobs held by Ohio residents living beyond the twelve", jobsOhio - T.home_inside_pic12, "workers living in Ohio: the Ohio-only jobs located in the twelve counties less the jobs held by residents of the twelve"],
-     ["subtotal: share of Ohio-resident jobs held by Ohio residents living beyond the twelve (%)", p1((jobsOhio - T.home_inside_pic12) / jobsOhio), "workers living in Ohio: that subtotal divided by the Ohio-only jobs located in the twelve counties"],
+     ["share of Ohio-resident jobs held by Ohio residents living beyond the twelve (%)", p1((jobsOhio - T.home_inside_pic12) / jobsOhio), "workers living in Ohio: that subtotal divided by the Ohio-only jobs located in the twelve counties"],
      ["jobs in the largest home-work county pairs", rowsTotal, `the ${N(PAIRS)} largest pairs`],
      ["jobs left out of the largest pairs, all held from outside the twelve", TAIL, ANY],
      ...ohio.map(r => [`${r.name}: share of its jobs held by its own residents (%)`, p2(r.own_share_work), "workers living in Ohio; share as stored"])]);
