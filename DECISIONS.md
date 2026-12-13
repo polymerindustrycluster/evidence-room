@@ -768,3 +768,12 @@ yet named, and keeps the routes chart and the strip of 21 recipients. The money-
 printed is in the award table, which now shows all 19 rows, or in two CSVs, one per award line
 and one of the 21 recipient totals the finder printed, each row with its source, period, place
 and unit. The table's show-ten control was a fold and goes. No figure was withdrawn.
+
+## 2026-12-13 — The one-tap check runs before fact-check
+
+Run the one-tap review gate by hand against the revision the rewrite started
+from. It checks that numbers the old page printed stay on the page, appear in
+a table or download the page offers, or have a dated withdrawal. Each page's
+withdrawal list cites the decision for each number. The gate builds both
+revisions from Git and leaves its reports in the review checkout. Fact-check
+still has to examine new cells and what each matched number means.
