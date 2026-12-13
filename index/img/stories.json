@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "9ef1eb4395097738d6e92a98a9097d987746a08bfdf5b4773b6e9cdba069aef6",
+    "inputs": "78643f9cd9b2e810fe29cc89ce388010a0f2419a0a35d4945c6a8426e9ca520d",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "10.3%",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "9e27e525ceeb20581e088c160f2f4df5f9dea03530bb8f8ea2ceb90fed2d2dcb",
+    "inputs": "0fa9816df11c78b0e8d747f1adf62e4040c0d16e56c72257e990a379e1739d27",
     "alt": "The twelve institution records with the most polymer-coded completions from 1991 to 2023. UMass Lowell, Ferris State and the University of Akron lead; the fourth, Penn State Behrend, is just over half the size of the third.",
     "figure": {
       "value": "7,401 of the 20,052",

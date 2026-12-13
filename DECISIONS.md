@@ -721,7 +721,18 @@ Cluster Health now answers one question for an economic-development director: wa
 twelve counties' plastics and rubber job loss since 2022 local or national? It keeps its
 three jobs-and-workplaces charts. The five-measure view (standing and movement charts, five
 tiles, the stat band) leaves the page; its two tables stay, and every other figure it printed
-is in a CSV the page offers, one figure per row with its sentence, source and data date. No
+is in a CSV the page offers, one figure per row with its sentence and that figure's own source, period, place and unit. No
 figure was withdrawn. The page says "fewer jobs per workplace, not fewer workplaces" rather
 than "not closures", because the workplace count is net and openings and closures can offset.
 The kicker is now "Local slide or national one?".
+
+## 2026-12-13 — Atlas in the short shape
+
+Atlas is the third page cut to the short shape, on the owner's word of 13 December ("three
+longest, now"). Its one reader is a recruiter at a Northeast Ohio plant choosing which
+colleges to recruit polymer graduates from. The page keeps its headline, the opening chart of
+the twelve largest records, the 2023 strip and the map, and adds a section that says what the
+record misses: teaching filed under other codes. The kicker now asks where polymer credentials
+were earned, because the old one ("Where can you learn polymer science?") read as a full list
+of where to learn. The 147-row register and the map's institution picker are now a records
+CSV on the page, and the counts from the two cut folds a totals CSV. No number was withdrawn.
