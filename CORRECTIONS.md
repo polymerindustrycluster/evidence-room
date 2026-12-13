@@ -11,6 +11,27 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — County shares on part of the job records, and shares rounded twice, *laborshed*
+
+**Correction, 12 December 2026:** The page gave each county's figures as shares of all its jobs. They are built from the 4,000 largest home-work county pairs, which leave out 2,552 of the 1,735,169 jobs in the twelve counties, all held by people living outside the twelve. Summit's residents held “48.4 percent of its 265,460 jobs” on that cut; counting every pair, they held 48.3 percent of 265,792. The page now names the cut wherever it prints a county figure; the 87.8 percent held by residents of the twelve always counted every pair.
+
+Eight shares in the county table were also rounded twice, first to four places and then to one decimal (Wayne's outside share printed in two places). Rounded once from the job counts they read:
+
+| Jobs in | Held by residents of | Was | Is |
+|---|---|---:|---:|
+| Stark | Summit | 8.8% | 8.9% (13,950 of 157,552) |
+| Lake | Portage | 1.1% | 1.0% (965 of 92,241) |
+| Medina | Geauga | 0.4% | 0.3% (212 of 60,726) |
+| Trumbull | Wayne | 0.1% | 0.2% (92 of 60,121) |
+| Portage | Medina | 1.6% | 1.5% (840 of 54,258) |
+| Portage | Geauga | 2.1% | 2.2% (1,167 of 54,258) |
+| Wayne | anywhere outside the twelve | 22.6% | 22.5% (10,685 of 47,389) |
+| Trumbull | the other eleven | 32.0% | 32.1% (19,271 of 60,121) |
+
+The county selector also rounded twice: it said 39.1% of Lorain residents' jobs sat in Lorain; 55,505 of 142,148 is 39.0%. The full county table and the selector have since left the page, and its data files hold the counts.
+
+Affected pages: *laborshed*.
+
 ## 2026-12-12 — What a recipient is, and the sorted total, *funding-map*
 
 **Correction, 12 December 2026:** The page counted its twenty-one recipients as organizations. Two of the nine largest are not organizations: the Polymer Pilot Facility and regional workforce training. The page now says a recipient is the final organization, facility or program on an award line, never a go-between such as Bounce Innovation Hub, which runs Synthe6. On phones, the cards sorted by amount or by name printed $85.34M above twenty-one rows that add to $79.2M; the total now sums its rows. The chart also called the $3.52M committed to Bounce Innovation Hub for Synthe6 "not yet named"; it is already in a signed sub-grant with no named awards yet, unlike the $2.64M of Translational R&D, which has no sub-grant yet. On narrow screens the scale note described the diagram's ribbons and bands, and the Ohio Innovation Hub panel described bands the cards do not draw; both now describe the cards.

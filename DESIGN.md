@@ -196,6 +196,11 @@ A check that finds a problem should prefer a fix that removes words to one that 
 
 ## Every number stays
 
+New pages, and pages dropped from a batch, use the short shape: one question, an opening chart,
+a few short sections each with a chart, a closer and the plant box. Every number stays one tap
+away in a readable table or download (owner, 13 December 2026). A number a short page no longer
+prints goes in its chart's table or in a CSV the page offers, not in a link to the repository.
+
 A redesigned page may not print a number its page did not print before the redesign.
 `tools/numbers.mjs check` compares every number in the page's text, chart text, titles, labels
 and alt text, with its sign and unit, against `_data/numbers-frozen/`, a dump of every page at

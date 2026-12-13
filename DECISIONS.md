@@ -683,3 +683,14 @@ which the rewrite lanes follow.
   tests. The methodology keeps its order, since "Reproduce this" spells out the terms the limits use.
 - The credit gives the date and the control their own line, and the control is named for
   both checks and citation. Disclosure summaries are 44 px tall on phones.
+
+## 2026-12-13 — The short shape for new pages
+
+The owner ruled after the Laborshed pilot passed its fact-check and a cold read on a phone.
+New pages, and pages dropped from a batch, use the short shape: one question for one reader,
+an opening chart, a few short sections each with a chart, a closer and the plant box. Detail
+the page no longer prints stays one tap away in a readable table or a download. A link to
+data files in the repository does not count, because a reader cannot read them there.
+Laborshed is the first page built this way: about 1,500 words where it had about 3,400, and
+its county-to-county counts are a CSV download on the page. `DESIGN.md` ("Every number
+stays") carries the rule.

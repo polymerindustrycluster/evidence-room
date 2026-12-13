@@ -9,8 +9,8 @@
     }
   },
   "laborshed": {
-    "inputs": "2df5babe551d3cf22362398a2674f547534628c71c23746bb64156184f722483",
-    "alt": "Ranked bars of each county’s jobs held by its own residents. Four counties, including Summit, fall below half.",
+    "inputs": "39f53bbfa0a1a30c24b2b21e11d8923dbe49c3d42499fa2df97d5781c755d2a2",
+    "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the twelve together hold 87.8 percent of the jobs there.",
     "figure": {
       "value": "87.8%",
       "label": "jobs held by PIC-12 residents",
