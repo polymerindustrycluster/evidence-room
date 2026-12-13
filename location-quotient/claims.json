@@ -25,7 +25,7 @@
       "withheld": "Paint is withheld in 5 of the 12 counties in the latest year, leaving 7 readings in that column of the heatmap."
     }
   },
-  "key_figure": {"value": "At least 5.96×", "label": "paint’s concentration in local jobs", "claim": "lq-paint-latest"},
+  "key_figure": {"value": "At least 5.96×", "label": "paint’s job concentration", "claim": "lq-paint-latest"},
   "plant": [
     {
       "text": "Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor because seven of the twelve counties report paint jobs while all twelve count in the base, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.",
