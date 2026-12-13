@@ -138,22 +138,16 @@ const CPIB = CPI[D.deflator.base_year];
 const CPIL = D.deflator.latest_year;
 /* A year past the observation table carries its latest factor without extrapolation. */
 const defl = d => CPI[d.slice(0, 4) in CPI ? d.slice(0, 4) : CPIL] / CPIB;
-const realPts = s => s.points.filter(p => p.date >= s.base)
-                             .map(p => ({date: p.date, v: p.index / defl(p.date)}));
 const realNow = s => s.now.index / defl(s.now.date);
-const realPeak = s => realPts(s).reduce((a, b) => b.v > a.v ? b : a);
 /* The deflated retracement itself is NOT computed here, because nothing on the page
    prints it. It is computed inside cs-nominal-ordering-holds, which is the only place it
    is needed: as an assertion that the stage ordering survives deflation. A second
    implementation in app.js would be a number nobody reads and a check nobody runs. */
 const INFL = (CPI[CPIL] / CPIB - 1) * 100;
 {
-  const pk = realPeak(prodMfg);
-  document.getElementById("realnote").innerHTML =
-    `Under the annual inflation estimate, finished products are up about ${(realNow(prodMfg) - 100).toFixed(0)}%. Their dearest month was ${monF(pk.date)}.`;
   /* The third section's working: the deflator, and what it does to resin and to the gap. */
   document.getElementById("realmath").innerHTML =
-    `Every price above is in cash. Consumer prices rose ${INFL.toFixed(1)}% from the ${D.deflator.base_year} annual average to the ${CPIL} mean of eleven published months (October unavailable). Carrying that factor into 2026 is an approximation, with no known error direction. Under it, resin is roughly back to 100 (${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash), and the gap between products and resin scales from ${sp(last.v)} to ${sp(last.v / defl(last.date))} points, changing neither its sign nor its shape.`;
+    `The opening chart, the ladder and the gap chart are in cash. Consumer prices rose ${INFL.toFixed(1)}% from ${D.deflator.base_year} to ${CPIL} on that basis. Under it, resin is roughly back to 100 (${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash), and the gap between products and resin scales from ${sp(last.v)} to ${sp(last.v / defl(last.date))} points, changing neither its sign nor its shape.`;
 }
 
 /* The page's key figure, products about 40% above January 2019, is stated in the standfirst
@@ -255,7 +249,7 @@ function drawLadderDesktop() {
     const g = el("g", {}, svg);
     const y = m.t + i * 42 + 8, bh = 24, c = STAGE[s.stage].c;
     el("rect", {x: m.l, y, width: xs(1) - m.l, height: bh, fill: TRACK, rx: 4}, g);
-    el("rect", {x: m.l, y, width: Math.max(3, xs(s.retraced) - m.l), height: bh,
+    el("rect", {x: m.l, y, width: Math.max(0, xs(s.retraced) - m.l), height: bh,
       fill: c, rx: 4}, g);
     txt(g, SHORT[s.label], {x: m.l - 14, y: y + bh - 6, "text-anchor": "end",
       class: "pv-lab"});
@@ -342,7 +336,7 @@ function drawLadderMobile() {
       `${vsB(s.now.index)} vs 2019`, {x: m.l, y: y + subY, class: "pv-labq"});
     el("rect", {x: m.l, y: y + barY, width: xs(1) - m.l, height: bh, fill: TRACK,
       rx: 3}, g);
-    el("rect", {x: m.l, y: y + barY, width: Math.max(3, xs(s.retraced) - m.l),
+    el("rect", {x: m.l, y: y + barY, width: Math.max(0, xs(s.retraced) - m.l),
       height: bh, fill: c, rx: 3}, g);
     el("line", {x1: xs(1), y1: y + barY - 4, x2: xs(1), y2: y + barY + bh + 4,
       stroke: "var(--hover)", "stroke-width": 1.2, "stroke-dasharray": "4 3"}, g);
@@ -466,9 +460,9 @@ function drawLinesDesktop() {
     const bx = xs(ad), by = ay - 34;
     el("line", {x1: bx, y1: by + 6, x2: bx, y2: ay - 4, stroke: STAGE.product.c,
       "stroke-width": 1.2}, svg);
-    plated(svg, "products plateau near +40%", {x: bx, y: by - 12,
+    plated(svg, "products keep their gains", {x: bx, y: by - 12,
       "text-anchor": "middle", class: "pv-lab", fill: STAGE.product.c}, 8);
-    plated(svg, "and never come back down", {x: bx, y: by + 1,
+    plated(svg, "and end at their high", {x: bx, y: by + 1,
       "text-anchor": "middle", class: "pv-labq"}, 7.5);
   }
   /* The winter spike. It is the second-tallest stroke on the chart after August 2022,
@@ -495,7 +489,7 @@ function drawLinesDesktop() {
 /* The four named phone lines: products, resin, gas and crude, each labelled in a column
    right of the plot so no label covers a line's end (Astra UI/UX review #8, 11 December
    2026). The column is as wide as its widest measured label. */
-const NAME = {[gas.label]: "gas", [resinMfg.label]: "resin",
+const NAME = {[gas.label]: "Henry Hub gas", [resinMfg.label]: "resin",
               [prodMfg.label]: "products", [crude.label]: "crude"};
 function drawLinesMobile() {
   const W = 375, H = 310;
@@ -563,10 +557,10 @@ function drawLinesMobile() {
   const gp = gas.peak;
   el("circle", {cx: xs(gp.date), cy: ys(gp.index), r: 3.5, fill: STAGE.feedstock.c,
     stroke: "var(--paper)", "stroke-width": 1.2}, svg);
-  plated(svg, `Aug 2022: gas at ${gp.index.toFixed(0)}`, {x: xs(gp.date) - 7,
+  plated(svg, `Aug 2022: gas ${gp.index.toFixed(0)}`, {x: xs(gp.date) - 7,
     y: ys(gp.index) + 8, "text-anchor": "end", class: "pv-lab",
     fill: STAGE.feedstock.c}, 8);
-  plated(svg, "nearly triple Jan 2019", {x: xs(gp.date) - 7, y: ys(gp.index) + 23,
+  plated(svg, "nearly triple", {x: xs(gp.date) - 7, y: ys(gp.index) + 23,
     "text-anchor": "end", class: "pv-labq"}, 7.4);
   /* The tall magenta stroke at the right edge. Desktop names it; mobile used to drop the
      annotation and leave an unexplained spike as the last thing on the chart, which is
@@ -778,7 +772,7 @@ function drawReal() {
      ["After inflation", realNow(s) - 100, 1, realRead(realNow(s) - 100)]].forEach(([lab, v, op, read], j) => {
       const y = y0 + nameH + j * (bh + gap), mid = y + bh / 2 + (Q.up - Q.down) / 2;
       txt(svg, lab, {x: 0, y: mid, class: "pv-labq"});
-      el("rect", {x: l, y, width: Math.max(x(v) - l, 3), height: bh, fill: c, "fill-opacity": op}, svg);
+      el("rect", {x: l, y, width: Math.max(x(v) - l, 0), height: bh, fill: c, "fill-opacity": op}, svg);
       txt(svg, read, {x: Math.max(x(v), l + 3) + 8, y: mid, class: j ? "pv-lab" : "pv-labq"});
     });
   });
@@ -854,7 +848,7 @@ document.getElementById("laddermath").innerHTML =
       ...jans.map(d => {
         const p = s.points.find(x => x.date === d);
         return p ? p.index.toFixed(0) : "—";
-      })]), {label: "Index level by series"});
+      })]), {label: "Index level by series, January"});
 }
 document.getElementById("linessrc").innerHTML =
   `<p class="src">${D.meta.sources}, monthly, January 2015 to July 2026.</p>`;
@@ -879,7 +873,7 @@ document.getElementById("linessrc").innerHTML =
        /* sp(), the page's own signed formatter (true minus), was defined at the top
           and not used here — eleven table cells printed hyphen-negatives. 2026-08-31. */
        sp(p.v),
-       p.date in CH ? sp(RM[p.date] - CH[p.date]) : "—"]), {label: "Both gaps and the three index levels behind them"});
+       p.date in CH ? sp(RM[p.date] - CH[p.date]) : "—"]), {label: "Both gaps and the index levels behind them, January plus selected months"});
 }
 
 /* --------------------------------------------------------------- the spread key
@@ -901,8 +895,8 @@ document.getElementById("linessrc").innerHTML =
       ${e0(RM[last.date])} minus chemicals and allied products at ${e0(CH[last.date])},
       ${sp(comp.at(-1).v)}. The chemicals index (BLS PPI, WPU06) peaked at
       ${chem.peak.index.toFixed(1)} in ${monF(chem.peak.date)} and stands at
-      ${chem.now.index.toFixed(1)}; its level year by year is in the table under the
-      opening chart, month by month in the table below`]
+      ${chem.now.index.toFixed(1)}; its January levels are in the table under the
+      opening chart and in the table below`]
   ].map(([c, hgt, s]) =>
     `<span><i class="ln" style="background:${c};height:${hgt}px"></i> ${s}</span>`)
    .join("");

@@ -11,6 +11,24 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — The missing 2022 cohort and two map descriptions, *atlas*
+
+**Correction, 12 December 2026:** The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record. The record behind this page lacks the 2022 cohort, which the federal mirror skipped (see the 4 December 2026 entry on the mirror), so the share is of 1991 to 2023 without 2022; the standfirst, quote, tip and key figure now say so. The map’s description covered each institution record, though Puerto Rico’s is off the map, and the method said one dot is one institution, though a few schools hold two records. Both now say so. No figure changed.
+
+Affected pages: *atlas*.
+
+## 2026-12-12 — Single-version tooltips, panel medians and calendar months, *revisions*
+
+**Correction, 12 December 2026:** Tooltips called readings with one version on record “never revised”; one version proves no such thing, and they now say “one version on record”. Each panel said half its months moved under its median revision; the median counts only revised readings, so the panels now name it as the median. The method described each bar of the first chart as one reading’s change; that chart counts readings by size of change. A table row called the typical month-to-month move the median change; it is the median absolute change. The closer and a table row said revised readings stopped moving within four months and named a final value; the count is of calendar months, from the month of first publication to the end of the fourth month after it, and no value here is final. No figure changed.
+
+Affected pages: *revisions*.
+
+## 2026-12-12 — A plateau label, a cash-only line and two descriptions, *cost-scissors*
+
+**Correction, 12 December 2026:** A label on the opening chart said finished products plateaued near +40% from early 2024 and never came back down. They first reached about 40% in July 2026. The label now says products kept their gains and ended at their high. The sentence “Every price above is in cash” followed two after-inflation figures, and the method note said every plotted price was in cash beside the after-inflation bars; both now name the three charts drawn in cash. The gap chart’s description said the resin and chemicals gap unwound to zero; it ended just below zero. The revision comparison gave 0.10 percent as the median move of every published month; it is the median among the months that were revised. The give-back and inflation bars drew a sliver for a zero; they now draw none. No figure changed.
+
+Affected pages: *cost-scissors*.
+
 ## 2026-12-12 — Comparing contracts and Tech Hub grants at the same prices, *federal-money*
 
 **Correction, 12 December 2026:** We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value. We now use 2025 dollars for both. The [calculation](federal-money/README.md#correction-12-december-2026) shows how the adjustment changes the gap.

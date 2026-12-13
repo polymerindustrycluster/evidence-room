@@ -45,7 +45,7 @@ def synchronized(scissors, federal):
     result['meta']['as_of'] = max(scissors['meta']['fetched'][:10],
                                   observations['meta']['fetched'][:10])
     result['meta']['nominal'] = (
-        'Every plotted price is nominal, indexed to January 2019 without adjustment for '
+        'Every price on the line, ladder and gap charts is nominal, indexed to January 2019 without adjustment for '
         'general inflation. The real-terms paragraph uses a separate annual-CPI approximation: '
         f'the 2025 published-month mean is {100 * (factor - 1):.1f}% above the 2019 annual average. '
         f'Under this approximation, finished products are up about {product["now"]["index"] / factor - 100:.0f}% '
@@ -53,7 +53,7 @@ def synchronized(scissors, federal):
         f'{resin["now"]["index"] / factor:.0f} against {resin["now"]["index"]:.0f} in cash. '
         'The claims recompute the real peak month and the ordering: feedstock still leads '
         'resin, then product at the stage level, while resin manufacturing passes crude '
-        'within that ordering. The charts stay nominal because their retracement and '
+        'within that ordering. Those three charts stay nominal because their retracement and '
         'gap measures are defined on the nominal series. ' + caution +
         ' The complete observation table and division inputs ship under deflator.')
     return result

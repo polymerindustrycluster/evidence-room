@@ -90,5 +90,22 @@ sized("awards", (g, w) => {
 document.getElementById("awardstable").innerHTML = PV.tableView("a", "Joint NSF projects, 2012–2025",
   ["Start", "Award IDs", "Title", "Amount"], A.map(r => [r.start, r.id, r.title.replace(/\s+/g, " "), usd(r.amount)]));
 
+/* Restored from the page before the 12 December rebuild: the word-search comparison, the
+   union behind the 2025 total, and the NSF search's scale and exclusions. */
+{
+  const last = S.at(-1);
+  document.getElementById("subjmore").innerHTML =
+    `<details class="pv-more"><summary>How polymer papers are classified</summary><p>Matching the word
+     “polymer” in the text finds 24 of the papers naming both, against ${T.polymer_total} classified in polymers.
+     In ${last.year}, ${N(last.akron + last.cwru - last.joint)} distinct works named either university.</p></details>`;
+  document.getElementById("awardssrc").innerHTML =
+    `<details class="pv-more"><summary>What counts as a joint NSF project</summary><p>The search reads every NSF award
+     to either university since ${S[0].year}, with no end date: ${N(T.nsf_akron)} to Akron and ${N(T.nsf_cwru)} to Case Western.
+     It leaves out other agencies, state awards, subawards and industry contracts. Matching titles alone booked the
+     Graduate Research Fellowship Program, a block grant each university gets separately, as a $1.1 million joint
+     project across five award IDs, so only pairs NSF labels “Collaborative Research” count, and not a pair with
+     the same lead researcher.</p></details>`;
+}
+
 await PV.methodology({page: "collaboration", meta: D.meta});
 })();

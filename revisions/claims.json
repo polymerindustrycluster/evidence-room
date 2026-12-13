@@ -1,6 +1,6 @@
 {
   "quote": {
-    "text": "Of 273 monthly readings across three PPI series for US chemicals, plastics and rubber from January 2019 to July 2026, 259 were later revised, by a typical 0.15 percent among those revised, with 137 revised up and 121 down (ALFRED).",
+    "text": "Of 273 monthly readings across three PPI series for US chemicals, plastics and rubber from January 2019 to July 2026, 259 were later revised, by a typical 0.15 percent among those revised, with 137 revised up, 121 down and one with no net change (ALFRED).",
     "claims": [
       "rev-lean",
       "rev-counts",
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "text": "Check an index month again before you settle on it: in this archive, 250 of the 259 revised readings saw their last change within four months of first publication.",
+      "text": "Check an index month again before you settle on it: in this archive, 250 of the 259 revised readings saw their last change by the end of the fourth calendar month after the month of first publication.",
       "claims": [
         "rev-settle"
       ]

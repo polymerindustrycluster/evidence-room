@@ -131,7 +131,7 @@ const short = s => Cap(s)
         `<b>${Cap(d.name)}</b> (${d.city}, ${d.state})<br><span class="v">${N(d.total_awards)}</span> completions, ${yrs(d)}`,
         `${Cap(d.name)}: ${N(d.total_awards)} completions, ${yrs(d)}`);
     });
-    txt(g, phone ? `These three: ${N(awards3)} of ${N(awardsAll)}` : `These three: ${N(awards3)} of all ${N(awardsAll)} completions`,
+    txt(g, phone ? `These three: ${N(awards3)} of ${N(awardsAll)}` : `These three: ${N(awards3)} of the ${N(awardsAll)} on record`,
       {x: l, y: yAt(2) + bh + GAP / 2 + 9, class: "pv-lab", "font-weight": 700, fill: INK});
     return end + 22;
   });
@@ -150,7 +150,15 @@ const short = s => Cap(s)
 {
   const rows = [...ALL].sort((a, b) => a.total_awards - b.total_awards), max = rows[rows.length - 1].total_awards;
   sized("strip", (g, w) => {
-    const lo = 6, hi = w - 6, y = 64, x = v => lo + Math.sqrt(v / max) * (hi - lo);
+    const lo = 6, hi = w - 6, x = v => lo + Math.sqrt(v / max) * (hi - lo);
+    /* Records closer than one dot apart stack upward, so each of the 147 stays visible
+       and ties cannot hide one status under the other (PR #107 review). */
+    const P = 5, cols = new Map();
+    for (const r of [...rows].sort((a, b) => still(b) - still(a))) {
+      const k = Math.round(x(r.total_awards) / P);
+      cols.set(k, [...(cols.get(k) || []), r]);
+    }
+    const y = 30 + Math.max(...[...cols.values()].map(c => c.length)) * P;
     const kA = txt(g, "reported in 2023", {x: lo, y: 14, class: "pv-lab", "font-weight": 700, fill: INK});
     const wA = kA.getComputedTextLength ? kA.getComputedTextLength() : 120;
     const KEY2 = "no polymer-coded award in 2023";
@@ -160,9 +168,8 @@ const short = s => Cap(s)
     const inline = lo + wA + 20 + wB <= hi;
     txt(g, KEY2, {x: inline ? lo + wA + 20 : lo, y: inline ? 14 : 32, class: "pv-lab", "font-weight": 700, fill: GREY});
     const y0 = inline ? 0 : 18;
-    for (const r of rows)
-      el("line", {x1: x(r.total_awards), x2: x(r.total_awards), y1: y0 + y - 16, y2: y0 + y + 16,
-        stroke: still(r) ? INK : PALE, "stroke-width": 2}, g);
+    for (const [k, c] of cols) c.forEach((r, i) =>
+      el("circle", {cx: k * P, cy: y0 + y + 16 - i * P, r: 2.1, fill: still(r) ? INK : PALE}, g));
     el("line", {x1: lo, x2: hi, y1: y0 + y + 22, y2: y0 + y + 22, stroke: AXIS, "stroke-width": 1}, g);
     for (const v of [0, 1000, 2000])
       txt(g, N(v), {x: x(v), y: y0 + y + 38, "text-anchor": v ? "middle" : "start", class: "pv-tick", fill: GREY});
@@ -175,10 +182,16 @@ const short = s => Cap(s)
 }
 
 /* The fold under the strip: why the two counts are never divided. */
-document.getElementById("tilesmore").innerHTML =
-  `<p>The ${N(T.ever)} records span 33 years and include colleges shut for decades, while the
-    ${N(T.active)} is one year. Dividing the two is not a survival rate; survival is measured
-    program by program on the programs page.</p>`;
+{
+  const solo = D.states_list.filter(s => s.ever === 1).length;
+  const realStates = D.states_list.filter(s => s.state !== "DC" && s.state !== "PR").length;
+  document.getElementById("tilesmore").innerHTML =
+    `<p>The ${N(T.ever)} records span 33 years and include colleges shut for decades, while the
+      ${N(T.active)} is one year. Dividing the two is not a survival rate: survival on this record
+      is measured program by program and above a size threshold, on the programs page.</p>
+     <p>The records sit in ${N(T.states)} places: ${realStates} states, the District of Columbia and
+      Puerto Rico. ${solo} of the ${N(T.states)} hold exactly one record.</p>`;
+}
 
 const COL = Math.round(document.querySelector("#map").parentElement.getBoundingClientRect().width) || 728;
 const MOBILE = window.innerWidth < 600;
@@ -276,7 +289,7 @@ const MOBILE = window.innerWidth < 600;
 /* The map's table twin: institution records by state, the count the lede gives for Michigan
    and Ohio. Records, not programs: Ohio leads on programs, a different unit and page. */
 document.getElementById("statestable").innerHTML = tableView("st",
-  "Institution records by state, 1991–2023", ["State", "Records ever", "Reported in 2023"],
+  "Institution records by state, DC and Puerto Rico, 1991–2023", ["State, DC or Puerto Rico", "Records ever", "Reported in 2023"],
   D.states_list.map(s => [STATE[s.state] || s.state, s.ever, s.active]));
 
 /* ------------------------------------------------------- the register (appendix)
@@ -303,7 +316,7 @@ document.getElementById("statestable").innerHTML = tableView("st",
      A gate would not have caught it; loading the page did. */
   const offp = D.off_projection[0];
   document.getElementById("dirlede").innerHTML =
-    `Sort any column or filter by institution, city or state. The directory includes
+    `The directory includes
      ${Cap(offp.name)} (${offp.city}, PR; ${N(offp.total_awards)} completions, last in
      ${offp.last_year}; the university is open).`;
   document.getElementById("maptable").innerHTML = tableView("map",
@@ -317,17 +330,18 @@ document.getElementById("statestable").innerHTML = tableView("st",
   PV.tableTools("#maptable", {placeholder: "institution, city, state…"});
   document.getElementById("dirsrc").innerHTML =
     `Institution names link to the institution&rsquo;s own site wherever the federal
-     directory publishes one (140 of ${N(T.ever)}; the seven without a link left the
-     directory before the build&rsquo;s coordinate vintage), and the last column links that
+     directory publishes one (140 of ${N(T.ever)}), and the last column links that
      institution&rsquo;s page in the federal record, which lists its programs by code.
-     <b>There are no program-level links because the record holds none</b>: a deep link to
-     a specific programme page would be a guess.`;
+     <b>There are no program-level links because the record holds none.</b>`;
 }
 
 /* closer */
 {
   document.getElementById("closersub").innerHTML =
     `The deepest record is ${Cap(D.top.name)}&rsquo;s ${N(D.top.total_awards)} completions.`;
+  /* Controls and the directory need scripting, so they ship hidden and appear here. */
+  for (const n of document.querySelectorAll("label.map-picker, #map-institution, #map-selection, .appendix"))
+    n.hidden = false;
 }
 
 /* THE PAGE’S OWN CORRECTIONS, standing together on the page where the error was made

@@ -3,7 +3,7 @@
   "data": "collaboration.json",
   "kicker": true,
   "quote": {
-    "text": "OpenAlex lists 29 papers naming both University of Akron and Case Western Reserve in 2018 and six papers in 2025, counting all fields; of 208 such papers from 2012 to 2025, eight are in polymers, and the universities’ newest joint NSF project started in 2017.",
+    "text": "OpenAlex lists 29 papers naming both University of Akron and Case Western Reserve in 2018 and six papers in 2025, counting all fields; of 208 such papers from 2012 to 2025, eight are in polymers, and through 2025 their newest joint NSF project, counting Collaborative Research pairs with a different lead researcher at each university, started in 2017.",
     "claims": [
       "col-thinning-is-real",
       "col-standfirst-awards",
@@ -50,7 +50,7 @@
       "falsified_if": "The peak moves off 2018 or off 29 works, 2019 stops being the drop or 2020 the rebound, the run of four falls into 2024 breaks or lengthens, 2024 stops being the lowest year at two papers (or the earliest of tied lowest years, which is the one app.js walks back from), 2025 stops printing six, the controlled rate stops falling across the same four years or stops rebounding after them, or the end-of-series gap to the peak stops rounding to 63 percent. Any of those and the standfirst, the cold-open label and the closer are describing a shape the chart beneath them does not draw. The 2020 boundary is asserted in both directions because it is what makes the run FOUR rather than three or five, and a hand-set three is the error this claim was rewritten to catch. The falls are asserted on the COUNTS and again on the CONTROLLED RATE, because the closer walks the reader down the rate and the two series could diverge. NOTE the final year is the least-indexed and must not carry this claim alone: the 2018-2024 movement holds without it.",
       "counts": [
         {
-          "figure": "from 29 to six",
+          "figure": "29 to six",
           "noun": [
             "papers"
           ]
@@ -78,7 +78,7 @@
         }
       ],
       "breaks_if": "A fresh OpenAlex pull lifts the recent years back toward the 2018 peak, or the fall disappears when counted per 1,000 of Akron’s own papers.",
-      "guards": "Akron–Case Western papers fell from 29 to six",
+      "guards": "Papers naming both fell, 29 to six",
       "scope": {
         "industry": "all fields",
         "place": "Akron and Case Western",

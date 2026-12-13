@@ -511,7 +511,7 @@ def revisions_regions(data: dict) -> dict[str, str]:
                          f"<caption>{cap}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>"}
 
 
-def atlas_regions(data: dict) -> dict[str, str]:
+def atlas_regions(data: dict, registry: dict) -> dict[str, str]:
     """Atlas's three chart tables, so each fold holds its rows without scripting."""
     def table(caption, head, rows):
         body = "\n".join("<tr>" + " ".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
@@ -530,8 +530,14 @@ def atlas_regions(data: dict) -> dict[str, str]:
                              "yes" if d["active_programs"] > 0 else "no"] for d in top]),
         "status-table": table("Institution records by 2023 reporting status", ["Status in 2023", "Institution records"],
                               [["Reported a polymer-coded award", active], ["No polymer-coded award", len(rows) - active]]),
-        "states-table": table("Institution records by state, 1991–2023", ["State", "Records ever", "Reported in 2023"],
+        "states-table": table("Institution records by state, DC and Puerto Rico, 1991–2023",
+                              ["State, DC or Puerto Rico", "Records ever", "Reported in 2023"],
                               [[s["state"], s["ever"], s["active"]] for s in data["states_list"]]),
+        # The licence credit picviz prints in the methodology, for readers without scripting.
+        "attrib": "<noscript><div class=\"pv-src pv-attrib\"><h4>Required attribution</h4>" + "".join(dict.fromkeys(
+            f'<p class="pv-method-note">{html.escape(src["attribution"])}'
+            + (f' <a href="{src["licence_url"]}" rel="license">Licence</a>.' if src.get("licence_url") else "") + "</p>"
+            for src in (registry["sources"][k] for k in registry["by_artifact"]["atlas"]) if src.get("attribution"))) + "</div></noscript>",
     }
 
 
@@ -598,7 +604,7 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
     out["revisions"] = revisions_regions(_load("revisions", "data", "revisions.json"))
-    out["atlas"] = atlas_regions(_load("atlas", "data", "viz-data.json"))
+    out["atlas"] = atlas_regions(_load("atlas", "data", "viz-data.json"), _load("_data", "SOURCES.json"))
     out["cost-scissors"] = cost_scissors_regions(_load("cost-scissors", "data", "scissors.json"))
     out["collaboration"] = collaboration_regions(_load("collaboration", "data", "collaboration.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
