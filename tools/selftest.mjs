@@ -956,8 +956,8 @@ const CASES = [
    defect: "a data string lowercased at its first letter to sit mid-sentence, printing " +
            "\"uSAspending\" in a recipient panel only a deep link opens (PR #43, 2026-10-04); " +
            "re-anchored 13 Dec 2026 on the award table's Huntsman note when the panel was cut",
-   inject: s => s.replace("no record in USAspending, the federal spending database.",
-     "no record in uSAspending, the federal spending database.")},
+   inject: s => s.replace("but USAspending, the federal spending database,",
+     "but uSAspending, the federal spending database,")},
 
   {gate: "alttext", page: "wages", args: ["wages"],
    defect: "a chart shipped with no accessible description at all",

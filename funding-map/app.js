@@ -161,7 +161,7 @@ function loadData(file) {
       page: 'funding-map',
       meta: {
         status: DATA.meta.status,
-        source: 'Signed federal Notices of Award, the executed Ohio grant agreement (SBIG20251005), and executed sub-grant agreements.',
+        source: 'Signed federal Notices of Award, the signed Ohio grant agreement (SBIG20251005), and signed sub-grant agreements.',
         fetched: longDate(DATA.meta.asOf),
         /* the masthead's "Newest data retrieved": the USAspending outlay check, newer than
            the register's own date above (masthead.newest_date, 5 October 2026) */
@@ -219,7 +219,7 @@ function loadData(file) {
       } else {
         outs.forEach(({ recipient, award }) => rows.push({ source: so.short, program: p.name,
           recipient: recipient.name, amount: award.amount, note: unverified(award)
-            ? 'Signed notice held, but no public record yet shows the award took effect: no record in USAspending, the federal spending database.'
+            ? 'Signed notice held, but USAspending, the federal spending database, has no record of it yet, so it cannot show the award took effect.'
             : p.id === 'oh-gov' ? 'Governance here means running the hub: administration and program management.' : '' }));
       }
     });
