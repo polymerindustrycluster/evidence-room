@@ -135,7 +135,8 @@
         "industry": "polymers",
         "place": "Akron and Case Western",
         "period": "2015–2024",
-        "source": "OpenAlex"
+        "source": "OpenAlex",
+        "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."
       },
       "assert": "len(D['top']) >= 14 and D['top'] == sorted(D['top'], key=lambda x: -x['total']) and sum(1 for x in D['top'][:14] if x['led'] > x['joined']) == 11",
       "actual": "[(x['name'], x['led'], x['joined']) for x in D['top'][:14]]",
