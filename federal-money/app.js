@@ -65,7 +65,7 @@ sized("fy", (g, w) => {
   const mid = left + scale((avgClosed + awards) / 2);
   const rules = [
     {x:left+scale(avgClosed), title:"Average", amount:inMillions(avgClosed), dashed:true},
-    {x:left+scale(awards), title:"Awards", amount:inMillions(awards), dashed:false}
+    {x:left+scale(awards), title:"Grants", amount:inMillions(awards), dashed:false}
   ];
   for (const {x, title, amount, dashed} of rules) {
     const anchor = dashed ? "end" : "start";
@@ -232,6 +232,12 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
      ["all prime contracts in the twelve counties, all industries, 2025 dollars", allPrime, "fiscal 2019 through partial 2026, same award types and place filter"],
      ["all prime contracts for each one in these industries (ratio)", Math.round(allPrime / totalReal), "fiscal 2019 through partial 2026, 2025 dollars"],
      ["whole-contract register: total, dollars", R.meta.total, "original dollars, " + WHOLE],
+     ["whole-contract register: contracts", R.meta.award_count, "count"],
+     ["whole-contract register: recipients", R.meta.recipient_count, "count, after combining spelling variants"],
+     ["whole-contract register: spelling variants combined", R.meta.name_variants_merged, "count"],
+     ["whole-contract register: contracts with zero net commitments", R.meta.zero_awards, "count"],
+     ["whole-contract register: contracts of $500,000 or more", R.meta.register.count, "count"],
+     ["whole-contract register: contracts below $500,000", R.meta.below_floor.count, "count"],
      ["whole-contract register: Department of Defense share (%)", p1(dod.total / R.meta.total), "original dollars"],
      ["whole-contract register: RFD Beaufort and Goodyear share (%)", p1((R.recipients[0].total + R.recipients[1].total) / R.meta.total), "original dollars"],
      ...R.codes.slice(0, 2).map(c => [`whole-contract register: ${c.name.toLowerCase()}, dollars`, c.total, "original dollars"]),

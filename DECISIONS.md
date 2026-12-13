@@ -705,3 +705,14 @@ resident jobs. These are the faults that took the comparison off the page, so of
 same results as a download would repeat them. The page's other retired figures stay one tap
 away in its CSV downloads. The twelve counties' percentiles are kept, with their basis named,
 pending the owner's call.
+
+## 2026-12-13 — Federal Money asks about the grants, and its key figure follows
+
+Federal Money now uses the short shape for one reader: a Northeast Ohio board member weighing
+the Tech Hub awards against the region's recurring federal contracts. The page asks how big the
+grants are, so its key figure is the answer, 1.2 years of the fiscal 2019–2025 average, and no
+longer the $41.4 million average itself; a question about the grants should not show a yearly
+contract figure. The standfirst states 1.2 years, so the tile goes and the figure lives in
+`claims.json` under the same claim. The 193 recipients, the 73 contracts of $500,000 or more,
+the grants and the figures the longer page printed are CSV downloads on the page. No figure was
+withdrawn.
