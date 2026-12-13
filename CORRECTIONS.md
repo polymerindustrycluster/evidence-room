@@ -11,6 +11,11 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Ties in the metro ranking, *peers*
+
+**Correction, 12 December 2026:** The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks. Lima was 60th. Only 58 metros had more than its 793 jobs, so Lima and Kalamazoo share 59th; the finder now says tied, and the table and CSV share places in the same way. Other ties are at 716, 197, 169 and 159 jobs.
+
+Affected pages: *peers*.
 ## 2026-12-12 — County basis, region and plant wording, *cluster-health*
 
 **Correction, 12 December 2026:** The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years. They are counted on the 21 published every year since 2015. It said all three county measures use figures published every year; the wage median uses every pair published each year, so it can move when coverage changes. It said PIC still treats these twelve counties as its region, which it did until 3 November 2026. It named three universities for polymer degrees, when Kent State adds materials degrees only, and said no page here published exports or private investment, though one does. It called paint's 2025 fall purely a disclosure effect; changing coverage accounts for most of it, and what happened in the withheld counties is unknown. The plant box said workplaces each employed fewer people; the counts are regional totals, so it now says fewer jobs per workplace across the region. No figure changes.
