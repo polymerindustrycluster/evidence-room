@@ -271,7 +271,7 @@
     },
     {
       "id": "churn-not-occupational",
-      "text": "One rate is not everyone's rate: the 19-to-21 band starts or ends a third of its jobs a quarter, 33.6%, and the 55-to-64 band about one in twenty, 4.8%, both inside the region's 9.6%. Age is the only such split this series carries; it records no occupation at all.",
+      "text": "One rate is not everyone's rate: the 19-to-21 band turns over a third of its jobs a quarter, 33.6%, and the 55-to-64 band about one in twenty, 4.8%, both inside the region's 9.6%. Age is the only such split this series carries; it records no occupation at all.",
       "source": "derived: hire and separation rates averaged per band, against the region's own recent rate; and the shipped payload's own fields",
       "assert": "(lambda B, R: tofixed(sum(one(b for b in B if b['band'] == 'A02')[k] for k in ('hire_rate', 'sep_rate')) / 2 * 100, 1) == '33.6' and tofixed(sum(one(b for b in B if b['band'] == 'A07')[k] for k in ('hire_rate', 'sep_rate')) / 2 * 100, 1) == '4.8' and tofixed(R * 100, 1) == '9.6' and all(set(b.keys()) <= {'band', 'label', 'emp', 'hires', 'seps', 'cells', 'cells_expected', 'share', 'share_lo', 'share_hi', 'hire_rate', 'sep_rate'} for b in B) and 'occ' not in str(sorted({k for b in B for k in b})).lower())(D['b']['age']['now']['bands'], sum(q['churn_rate'] for q in D['ch']['quarters'][-4:]) / 4)",
       "counts": [

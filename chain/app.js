@@ -314,6 +314,7 @@ function drawMap(hits) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
     });
     mapSvg.appendChild(path);
+    if (r.name === "Cuyahoga") cy += 26 * n; // the vertex mean sits on the lake edge; move the label onto land
     const t = el("text", {class:"clab", x:(cx/n).toFixed(0), y:(cy/n).toFixed(0),
       "text-anchor":"middle", fill: ink(val)});
     t.textContent = r.name;
@@ -365,11 +366,11 @@ function drawMethods() {
       outside the region: ${HO.regional_site_nonregional_company.names.join(", ")}.
       <b>${HO.address_missing.n}</b> carry no address at all: ${HO.address_missing.names.map(n => n === "STERIS" ? "company STERIS" : n).join(", ")}.
       Assigning them a county would invent the missing address,
-      so their regional membership remains unresolved. Their names remain in the data for review. None of
+      so their regional membership remains unresolved. None of
       this says a company is incapable or absent from the region.`],
     ["The chain", `Six stages built from the vault’s <b>${tiers.length + enablers.length}</b>
-      value-chain roles. A company can sit at more than one stage, so the stages sum to more than the
-      <b>${N(meta.neo_total)}</b> records. The fifth stage, finished-product OEM, is the original
+      value-chain roles. A company can sit at more than one stage, so the six stages hold
+      <b>${N(tiers.reduce((a, t) => a + t.neo, 0))}</b> assignments on <b>${N(companies.filter(c => tiers.some(t => c.t.includes(t.key))).length)}</b> records. The fifth stage, finished-product OEM, is the original
       equipment manufacturer whose name goes on the object.`],
     ["The expected shape", `The dashed guide is <b>the rest of this register</b>: the
       <b>${N(meta.outside_total)}</b> records without a qualifying address in these fourteen counties,
@@ -527,6 +528,7 @@ qEl.addEventListener("keydown", e => { if (e.key === "Escape") {
 document.getElementById("qclear").addEventListener("click", () => {
   qEl.value = ""; state.q = ""; state.tier = null; state.county = null; render(); qEl.focus();
 });
+["covtable", "copycsv", "cardsbox", "methodsbox"].forEach(id => { document.getElementById(id).hidden = false; });
 document.getElementById("copycsv").addEventListener("click", async e => {
   const hits = search();
   const q = v => `"${String(v ?? "").replaceAll('"','""')}"`;

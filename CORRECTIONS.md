@@ -28,6 +28,51 @@ Affected pages: *occupations*.
 **Correction, 13 December 2026:** Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters. Each covers setters, operators and tenders, and the labels now say so. The survey-error note on the metro pay line now says it is the mean’s survey error. No figure changes.
 
 Affected pages: *occupations*.
+## 2026-12-13 — Cuyahoga label and the CSV button without scripts, *chain*
+
+**Correction, 13 December 2026:** The Cuyahoga county label on the map still touched the lake shore at phone and desktop widths; it now sits lower, on land. On screens 760 pixels wide or less the “Copy these rows as CSV” button showed even without scripts, where it does nothing; it now stays hidden until scripts load. No figure changes.
+
+Affected pages: *chain*.
+
+## 2026-12-13 — Stage totals, the Cuyahoga label and the no-script page, *chain*
+
+**Correction, 13 December 2026:** The chain note said the six stages sum to more than the 710 regional records. They hold 476 assignments on 430 records, because a company can sit at more than one stage. The Cuyahoga label sat on the lake edge, where its white text was hard to read; it now sits on land. With scripts off, the page showed empty county, record and exclusion controls; it now hides them and links the data file that holds the held-out names and county counts.
+
+Affected pages: *chain*.
+## 2026-12-13 — Map legend and ties, *reach*
+
+**Correction, 13 December 2026:** The map legend called teal dots “Contact mostly here”, but 47 of the 189 teal dots are ties, with contact here and elsewhere equally often. Teal now reads “Contact here as often or more”, and orange “Contact elsewhere more often”. 142 partners lean here, 47 tie and 77 lean elsewhere. No figure changes.
+
+Affected pages: *reach*.
+
+## 2026-12-13 — What the four set-aside partners are, *reach*
+
+**Correction, 13 December 2026:** The note on the four institutions set aside from the map said each was a library, archive or school credited with corresponding authorship on polymer chemistry. That is unverified: OpenAlex lists each on these papers, and a paper’s contact flag cannot show a partner’s role. Three of the four account for nine links on papers with a local contact. The note now says so, and calls the parser reading a mark of a wrong match, not a confirmed one.
+
+Affected pages: *reach*.
+
+## 2026-12-13 — Which file the 11 September date belongs to, *cluster-health*
+
+**Correction, 13 December 2026:** The method note gave the 11 September date to the by-industry extract. It is the date the bureau’s area files were reread for the 2025 rows of Ohio, the US and the counties; the five peers kept first release. No figure changes.
+
+Affected pages: *cluster-health*.
+
+## 2026-12-13 — Three wordings and one ratio on the dashboard, *cluster-health*
+
+**Correction, 13 December 2026:** Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held. The Capital ratio now compares awards and contracts both in 2025 dollars. The 11 September re-read skipped the five peer states.
+
+Affected pages: *cluster-health*.
+## 2026-12-13 — Peer chart heading, *churn*
+
+**Correction, 13 December 2026:** The heading over the peer bars read “Starting or ending, each quarter”. The bars show turnover, the average of the share of jobs starting and the share ending, so 9.6% for this region is not the share that start or end. The heading now reads “Turnover, average per quarter”. Hires and separations together would be 19.2% of opening jobs.
+
+Affected pages: *churn*.
+
+## 2026-12-13 — Turnover wording, county job counts and the peer rank, *churn*
+
+**Correction, 13 December 2026:** Four wordings on the churn page were wrong. The 19-to-21 band was said to start or end a third of its jobs; turnover averages the starting and ending shares, 37.1% and 30.0%, so the band turns over a third, 33.6%. The county axis and table column said average jobs; they are each county’s peak jobs, which total 18,474 against 17,943 average jobs in the quarterly series. The peer note ranked the region only by its place in the list; it now gives the rank on turnover and on the gap.
+
+Affected pages: *churn*.
 ## 2026-12-13 — What the unfinished 2024 count shows, *patents*
 
 **Correction, 13 December 2026:** The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”. Both predicted a direction. Ohio’s polymer filings were 455 in 2015 and 342 in 2023. The 2024 count of 325 is still filling and cannot show direction. Both now say so.
