@@ -11,6 +11,11 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Turnover wording, county job counts and the peer rank, *churn*
+
+**Correction, 13 December 2026:** Four wordings on the churn page were wrong. The 19-to-21 band was said to start or end a third of its jobs; turnover averages the starting and ending shares, 37.1% and 30.0%, so the band turns over a third, 33.6%. The county axis and table column said average jobs; they are each county’s peak jobs, which total 18,474 against 17,943 average jobs in the quarterly series. The peer note ranked the region only by its place in the list; it now gives the rank on turnover and on the gap.
+
+Affected pages: *churn*.
 ## 2026-12-12 — Two price indexes in the price strip and table, *realwage*
 
 **Correction, 12 December 2026:** The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.

@@ -388,6 +388,13 @@
   ],
   "churn": [
    {
+    "id": "2026-12-13-1",
+    "date": "2026-12-13",
+    "title": "Turnover wording, county job counts and the peer rank, churn",
+    "first": "Four wordings on the churn page were wrong.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-12-8",
     "date": "2026-12-12",
     "title": "Rounding in the turnover tables, churn",
