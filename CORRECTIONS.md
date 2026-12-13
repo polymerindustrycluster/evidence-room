@@ -28,6 +28,7 @@ Affected pages: *occupations*.
 **Correction, 13 December 2026:** Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters. Each covers setters, operators and tenders, and the labels now say so. The survey-error note on the metro pay line now says it is the mean’s survey error. No figure changes.
 
 Affected pages: *occupations*.
+
 ## 2026-12-13 — Cuyahoga label and the CSV button without scripts, *chain*
 
 **Correction, 13 December 2026:** The Cuyahoga county label on the map still touched the lake shore at phone and desktop widths; it now sits lower, on land. On screens 760 pixels wide or less the “Copy these rows as CSV” button showed even without scripts, where it does nothing; it now stays hidden until scripts load. No figure changes.
@@ -39,6 +40,7 @@ Affected pages: *chain*.
 **Correction, 13 December 2026:** The chain note said the six stages sum to more than the 710 regional records. They hold 476 assignments on 430 records, because a company can sit at more than one stage. The Cuyahoga label sat on the lake edge, where its white text was hard to read; it now sits on land. With scripts off, the page showed empty county, record and exclusion controls; it now hides them and links the data file that holds the held-out names and county counts.
 
 Affected pages: *chain*.
+
 ## 2026-12-13 — Map legend and ties, *reach*
 
 **Correction, 13 December 2026:** The map legend called teal dots “Contact mostly here”, but 47 of the 189 teal dots are ties, with contact here and elsewhere equally often. Teal now reads “Contact here as often or more”, and orange “Contact elsewhere more often”. 142 partners lean here, 47 tie and 77 lean elsewhere. No figure changes.
@@ -62,6 +64,7 @@ Affected pages: *cluster-health*.
 **Correction, 13 December 2026:** Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held. The Capital ratio now compares awards and contracts both in 2025 dollars. The 11 September re-read skipped the five peer states.
 
 Affected pages: *cluster-health*.
+
 ## 2026-12-13 — Peer chart heading, *churn*
 
 **Correction, 13 December 2026:** The heading over the peer bars read “Starting or ending, each quarter”. The bars show turnover, the average of the share of jobs starting and the share ending, so 9.6% for this region is not the share that start or end. The heading now reads “Turnover, average per quarter”. Hires and separations together would be 19.2% of opening jobs.
@@ -73,26 +76,52 @@ Affected pages: *churn*.
 **Correction, 13 December 2026:** Four wordings on the churn page were wrong. The 19-to-21 band was said to start or end a third of its jobs; turnover averages the starting and ending shares, 37.1% and 30.0%, so the band turns over a third, 33.6%. The county axis and table column said average jobs; they are each county’s peak jobs, which total 18,474 against 17,943 average jobs in the quarterly series. The peer note ranked the region only by its place in the list; it now gives the rank on turnover and on the gap.
 
 Affected pages: *churn*.
+
 ## 2026-12-13 — What the unfinished 2024 count shows, *patents*
 
 **Correction, 13 December 2026:** The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”. Both predicted a direction. Ohio’s polymer filings were 455 in 2015 and 342 in 2023. The 2024 count of 325 is still filling and cannot show direction. Both now say so.
 
 Affected pages: *patents*.
+
 ## 2026-12-13 — Resin’s climb on the trend chart, *location-quotient*
 
 **Correction, 13 December 2026:** The text under the trend chart called resin one of “the greys”. Resin is the teal line when a reader selects it. The text now says resin climbed fastest among non-paint lines. We also moved two labels that covered data: the 1.0× key sat across the resin line, and the 2015 reading covered paint’s 2017 mark. No figure changes.
 
 Affected pages: *location-quotient*.
+
 ## 2026-12-13 — Wordings about dates, gaps and the newest input, *timeline*
 
 **Correction, 13 December 2026:** The page said a scheduled date is what the award record says is due. PIC announced two of them, and a project schedule sets another. It dated its newest input 14 August; the NSF award row was retrieved 29 August, and the date now shows it. It said the two longest heritage spans ran past the last row’s date; two other spans do, but the longest, to 2010, does not. A row recorded to the quarter was described as year-only; it is placed mid-quarter. Six 2026 project dates recorded only to the year are placed midway between the 13 August cut-off and the end of the year, not mid-year, and the next-dates list now shows only dates with an exact day. Five span rows no longer carry a year-only note. A quiet period meant nothing was published; it means no qualifying event appears in this record. Eighteen scheduled dates are in the record, but with a workstream off the chart can show fewer hollow dots, so the title and caption now give 18 as the full-record total.
 
 Affected pages: *timeline*.
+
+## 2026-12-12 — County shares on part of the job records, and shares rounded twice, *laborshed*
+
+**Correction, 12 December 2026:** The page gave each county's figures as shares of all its jobs. They are built from the 4,000 largest home-work county pairs, which leave out 2,552 of the 1,735,169 jobs in the twelve counties, all held by people living outside the twelve. Summit's residents held “48.4 percent of its 265,460 jobs” on that cut; counting every pair, they held 48.3 percent of 265,792. The page now names the cut wherever it prints a county figure; the 87.8 percent held by residents of the twelve always counted every pair.
+
+Eight shares in the county table were also rounded twice, first to four places and then to one decimal (Wayne's outside share printed in two places). Rounded once from the job counts they read:
+
+| Jobs in | Held by residents of | Was | Is |
+|---|---|---:|---:|
+| Stark | Summit | 8.8% | 8.9% (13,950 of 157,552) |
+| Lake | Portage | 1.1% | 1.0% (965 of 92,241) |
+| Medina | Geauga | 0.4% | 0.3% (212 of 60,726) |
+| Trumbull | Wayne | 0.1% | 0.2% (92 of 60,121) |
+| Portage | Medina | 1.6% | 1.5% (840 of 54,258) |
+| Portage | Geauga | 2.1% | 2.2% (1,167 of 54,258) |
+| Wayne | anywhere outside the twelve | 22.6% | 22.5% (10,685 of 47,389) |
+| Trumbull | the other eleven | 32.0% | 32.1% (19,271 of 60,121) |
+
+The county selector also rounded twice: it said 39.1% of Lorain residents' jobs sat in Lorain; 55,505 of 142,148 is 39.0%. The full county table and the selector have since left the page, and its data files hold the counts.
+
+Affected pages: *laborshed*.
+
 ## 2026-12-12 — Ties in the metro ranking, *peers*
 
 **Correction, 12 December 2026:** The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks. Lima was 60th. Only 58 metros had more than its 793 jobs, so Lima and Kalamazoo share 59th; the finder now says tied, and the table and CSV share places in the same way. Other ties are at 716, 197, 169 and 159 jobs.
 
 Affected pages: *peers*.
+
 ## 2026-12-12 — Two price indexes in the price strip and table, *realwage*
 
 **Correction, 12 December 2026:** The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.
@@ -594,7 +623,6 @@ this page wrong" list before the methodology box that pairs each guarded sentenc
 change in the data that would make it wrong. No figure changed; this is a presentation
 change. `tools/breaksif.mjs` fails a listed story that lacks the line or the list, or whose
 list quotes a sentence the page no longer prints.
-
 
 ## 2026-10-04 — One name per county set, one status vocabulary, and who PIC is, *index, chain, sources, peers*
 
@@ -1944,7 +1972,6 @@ underlying evidence. A passing assertion suite does not establish complete sourc
 acquisition, validate every sentence or prevent upstream revisions.
 
 ---
-
 
 *Edited 2026-09-01, the day they were written: the seven newest entries below were trimmed to this register — what the page said, what it says now, what caused it. Every figure, date and name in them is unchanged. What was removed is process: how the errors were found, by what, and in what order. That belongs in the project's working notes, not in front of a reader, and it is preserved there verbatim. The five older entries from the same day were already in this register and are untouched.*
 

@@ -927,7 +927,7 @@ const CASES = [
   {gate: "style", page: "laborshed", args: ["laborshed"], expect: /bare-first-reference:LODES/,
    defect: "an acronym left unexpanded in a source line, passed for weeks by a silent debt entry " +
            "(laborshed's LODES, F§15, 2026-10-04)",
-   inject: s => s.replace("Census Origin-Destination Employment Statistics (LODES) pairs", "Census LODES pairs")},
+   inject: s => s.replace("the Census Bureau’s Origin-Destination Employment Statistics (LODES):", "the Census Bureau’s LODES:")},
 
   {gate: "claims", page: "patents", file: "patents/data/patents-no-us-inventor.json",
    command: "python3", args: ["_data/build/verify_claims.py", "patents"],
@@ -1390,7 +1390,8 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static seconds region is stale/,
    defect: "a hand-edited second-story headline differs from the story",
-   inject: s => s.replace("<h3>No county holds this labor market alone", "<h3>One county holds this labor market alone")},
+   /* found by the card's slug, not its headline, so a new headline cannot strand the fixture */
+   inject: s => s.replace(/(data-slug="laborshed"[^>]*>[\s\S]*?<h3>)[^<]+/, "$1One county holds this labor market alone")},
 
   {gate: "consistency", page: "chain", file: "chain/app.js",
    command: "python3", args: ["_data/build/verify_consistency.py"],
