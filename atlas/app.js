@@ -191,18 +191,37 @@ const MOBILE = window.innerWidth < 600;
   const S = COL / 975, TOP = 12;
   const H = Math.round(TOP + 610 * S);
   const {svg} = chart("map", {W: COL, H});
-  const g = el("g", {transform: `translate(0,${TOP}) scale(${S.toFixed(6)})`}, svg);
+  const frame = {transform: `translate(0,${TOP}) scale(${S.toFixed(6)})`};
+  /* Layers, bottom to top: basemap, place labels, diamonds, dots. Every mark sits above the
+     labels and the dots sit above the diamonds, so no label or diamond hides a dot (Astra's
+     refute of PR #128 found Shawnee State, Sinclair and IYRS hidden at 390 px). */
+  const base = el("g", frame, svg), labels = el("g", {}, svg), marks = el("g", frame, svg);
+  const g = base;
   el("path", {d: D.basemap.nation, fill: "#E4E0D8", stroke: "none"}, g);
   el("path", {d: D.basemap.states, fill: "none", stroke: "#BDB7AC", "stroke-width": 1}, g);
   const r = v => 2 + Math.sqrt(v) * 0.32;
-  /* Light (no award in 2023) dots draw first, then dark (conferring), then the diamonds
-     — the marks a reader must be able to find are never buried under the ones they
-     outnumber. */
-  const order = [...D.dots].sort((a, b) => (still(a) ? 1 : 0) - (still(b) ? 1 : 0) || b.total_awards - a.total_awards);
+  /* The diamonds draw first and offset where they would sit on a dot, with a leader to the
+     place; then the dots, largest first, so a smaller dot always sits on top of a larger one
+     and every dot keeps a visible part. */
+  const OFFSET = {"Brown University": [16, 8]};  /* page pixels, east into the sea off Rhode Island */
+  D.invisible.forEach(d => {
+    /* sized in page pixels, so the four stay findable on a phone, where S shrinks the frame */
+    const s = Math.max(7, 6 / S), [ox, oy] = (OFFSET[d.name] || [0, 0]).map(v => v / S);
+    const x = d.x + ox, y = d.y + oy;
+    if (ox || oy) el("line", {x1: d.x, y1: d.y, x2: x, y2: y, stroke: INK, "stroke-width": 1 / S}, marks);
+    const node = el("path", {d: `M${x},${y - s}L${x + s},${y}L${x},${y + s}L${x - s},${y}Z`,
+      fill: "var(--paper)", stroke: INK, "stroke-width": Math.max(2.2, 1.8 / S)}, marks);
+    hoverable(node,
+      `<b>${d.name}</b><br>${d.city}, ${d.state}<br>Documented polymer or materials teaching
+       <b>absent from this selected census</b>. No completions count is included here;
+       the diamond does not identify its federal filing code.`,
+      `${d.name}: documented teaching absent from this census`);
+  });
+  const order = [...D.dots].sort((a, b) => b.total_awards - a.total_awards);
   order.forEach(d => {
     const node = el("circle", {cx: d.x, cy: d.y, r: r(d.total_awards),
       fill: still(d) ? SEQ[5] : "#BDB7AC", "fill-opacity": still(d) ? .82 : .6,
-      stroke: "var(--paper)", "stroke-width": .8}, g);
+      stroke: "var(--paper)", "stroke-width": .8}, marks);
     hoverable(node,
       `<b>${Cap(d.name)}</b><br>${d.city}, ${d.state}<br>
        ${d.programs} program${d.programs > 1 ? "s" : ""} · ${d.levels.split(",").join(", ")}<br>
@@ -213,30 +232,21 @@ const MOBILE = window.innerWidth < 600;
       `${Cap(d.name)}, ${d.city} ${d.state}: ${N(d.total_awards)} completions, ${yrs(d)}, ` +
       (still(d) ? "still conferring in 2023" : "no polymer-coded award in 2023"));
   });
-  D.invisible.forEach(d => {
-    /* sized in page pixels, so the four stay findable on a phone, where S shrinks the frame */
-    const s = Math.max(7, 6 / S);
-    const node = el("path", {d: `M${d.x},${d.y - s}L${d.x + s},${d.y}L${d.x},${d.y + s}L${d.x - s},${d.y}Z`,
-      fill: "var(--paper)", stroke: INK, "stroke-width": Math.max(2.2, 1.8 / S)}, g);
-    hoverable(node,
-      `<b>${d.name}</b><br>${d.city}, ${d.state}<br>Documented polymer or materials teaching
-       <b>absent from this selected census</b>. No completions count is included here;
-       the diamond does not identify its federal filing code.`,
-      `${d.name}: documented teaching absent from this census`);
-  });
   /* THREE ANCHORS, NOT 147 (LAYOUT-SPEC rule 6). The three places the hero names are the
      three a reader should be able to find without hovering; everything else is the hover
      and the records CSV. Drawn outside the scaled group so the type is true page pixels, with
-     a paper-colored halo because a map label sits over ink it does not own. */
+     a paper-colored halo; the labels sit under the marks, so a dot shows over a label. */
   const ANCHORS = [
     {name: "University of Massachusetts-Lowell", label: "Lowell", dx: 0, dy: -26, at: "middle"},
     {name: "Ferris State University", label: "Big Rapids", dx: 0, dy: -20, at: "middle"},
-    {name: "University of Akron Main Campus", label: "Akron", dx: 0, dy: 24, at: "middle"},  /* below, so it never covers the Rutgers diamond */
+    {name: "University of Akron Main Campus", label: "Akron", dx: -14, dy: 4, at: "end",
+     phone: {dx: 0, dy: 24, at: "middle"}},  /* clear of the Rutgers and Chicago diamonds */
   ];
   ANCHORS.forEach(a => {
+    if (MOBILE && a.phone) a = {...a, ...a.phone};
     const d = D.dots.find(x => x.name === a.name);
     if (!d) return;
-    txt(svg, a.label, {x: d.x * S + (MOBILE ? a.dx * .5 : a.dx), y: d.y * S + TOP + a.dy, "text-anchor": a.at,
+    txt(labels, a.label, {x: d.x * S + (MOBILE ? a.dx * .5 : a.dx), y: d.y * S + TOP + a.dy, "text-anchor": a.at,
       class: "pv-lab", fill: "var(--text)", stroke: "var(--paper)", "stroke-width": 3.5,
       "paint-order": "stroke", "stroke-linejoin": "round"});
   });
