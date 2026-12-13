@@ -263,9 +263,9 @@ function drawMixMobile() {
      Projections matrix for industry 326000 on a 2024 base. The ${rows.length} shown hold
      ${N(MIX_EMP_K * 1000)} of the industry’s
      ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. The job counts give ${pct(topShare)}. Production occupations BLS itemizes account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
-     together are ${pct(D.mix_totals.eng_sci_share_pct)}. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
+     together are ${pct(D.mix_totals.eng_sci_share_pct)}. Four of the fourteen fall outside the high-school-majority group. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
   document.getElementById("mixsrc").innerHTML =
-    `<p class="src">Source: BLS National Employment Matrix, 2024 base, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p>`;
+    `<p class="src">Source: Bureau of Labor Statistics (BLS) National Employment Matrix, 2024 base, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
     `At national staffing shares, twelve Northeast Ohio counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
@@ -598,8 +598,7 @@ const eduName = r => onetCode(r) === r.soc ? name(r)
      bachelor&rsquo;s, 8 to 12 graduate. Each row&rsquo;s four shares add to 100%, give or take rounding; a degree job is one whose bachelor&rsquo;s and graduate shares together pass 50%. The last column names the single most-reported
      level, so it prints one of the twelve and says which of the four columns holds it.
      Where one federal occupation code holds several database
-     occupations, the row is the equal-weight mean of them, and the chart&rsquo;s hover
-     names which; where the database files the work under a different code from the federal
+     occupations, the row is the equal-weight mean of them; where the database files the work under a different code from the federal
      one, the occupation column names both. ${ET.ba_plus_majority.length} of the ${ET.n} occupations have a
      bachelor&rsquo;s-or-higher majority; ${ET.hs_majority.length} have a
      high-school-or-less majority. None of it is regional. The licence for this database is
