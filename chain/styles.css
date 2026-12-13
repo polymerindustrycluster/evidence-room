@@ -214,6 +214,7 @@ table.cov tbody tr:hover{background:#F0EDE8}
   .band{padding:46px 0}
   #chain{display:none}
   #chainbars{display:block}
+  .hero .wrap > .chainwrap{margin-top:4px}  /* keeps 200 px of the bars on the first phone screen */
   .hero .legend .key svg{display:none}  /* the bars mark "expected" with a tick, not a dashed line */
   .legend{padding-top:16px}
   .hero .stand{font-size:var(--fs-3)}
