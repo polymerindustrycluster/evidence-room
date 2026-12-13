@@ -67,12 +67,15 @@ function tsv(path, headings) {
   });
 }
 
-function withdrawals(path, decisions, base, strict) {
+function withdrawals(page, path, decisionsFile, base) {
   const allowed = new Map();
-  if (!path) return allowed;
+  const defaultList = join(tools, "..", "_data", "withdrawn", page + ".tsv");
+  const list = path ?? (existsSync(defaultList) ? defaultList : undefined);
+  if (!list) return allowed;
+  const decisions = read(decisionsFile);
   const headings = new Set(decisions.split(/\r?\n/).filter(l => /^## \d{4}-\d{2}-\d{2}\s/.test(l)));
-  for (const [token, reason, heading] of tsv(path, ["token", "reason", "decision"])) {
-    assert(tokenPattern.test(token) && !allowed.has(token) && (!strict || Object.hasOwn(base.numbers, token)),
+  for (const [token, reason, heading] of tsv(list, ["token", "reason", "decision"])) {
+    assert(tokenPattern.test(token) && !allowed.has(token) && Object.hasOwn(base.numbers, token),
       "bad withdrawn token: " + token);
     const exact = heading.startsWith("## ") ? heading : "## " + heading;
     assert(headings.has(exact), "withdrawal heading missing in head DECISIONS.md: " + exact);
@@ -354,9 +357,7 @@ async function check(page, options) {
     const before = build(checkout, baseCommit, temp, "base", page, env);
     const after = build(checkout, headCommit, temp, "head", page, env);
     const base = before.data, head = after.data;
-    const defaultList = join(tools, "..", "_data", "withdrawn", page + ".tsv");
-    const list = options.withdrawn ?? (existsSync(defaultList) ? defaultList : undefined);
-    const accepted = withdrawals(list, list && read(join(after.stage, "DECISIONS.md")), base, Boolean(options.withdrawn));
+    const accepted = withdrawals(page, options.withdrawn, join(after.stage, "DECISIONS.md"), base);
     const {numbers} = await import(pathToFileURL(after.numbersFile).href);
     const browser = await launch();
     try {
@@ -383,7 +384,7 @@ if (isMain(import.meta.url)) {
   let command;
   try {
     if (args.length === 1 && args[0] === "--selftest") {
-      command = async () => (await import("./_onetap-selftest.mjs")).selftest(result);
+      command = async () => (await import("./_onetap-selftest.mjs")).selftest(result, withdrawals);
     } else {
       const {values, positionals} = parseArgs({args, allowPositionals: true, options: {
         base: {type: "string"}, head: {type: "string"}, withdrawn: {type: "string"},

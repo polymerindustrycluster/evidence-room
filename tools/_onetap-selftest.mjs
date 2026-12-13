@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {numbers} from "./numbers.mjs";
 
-export function selftest(result) {
+export function selftest(result, withdrawals) {
   const widths = [390, 1440];
   const downloads = widths.flatMap(width => [
     {width, file: "totals.csv", text: "Area,Jobs,Other\nAll,1732617,8\n"},
@@ -30,6 +30,16 @@ export function selftest(result) {
     }
     assert.equal(edits, 2, "edit both viewport captures of the same CSV");
   };
+
+  const unrelated = only();
+  const localJobs = "Local commuters held 73 jobs.";
+  unrelated.base.numbers = Object.fromEntries(numbers(localJobs));
+  unrelated.evidence.contexts["73"] = [localJobs];
+  assert.equal(state(check(unrelated), "73").status, "MISSING");
+  const decisions = new URL("../DECISIONS.md", import.meta.url);
+  assert.throws(() => withdrawals("laborshed", undefined, decisions, unrelated.base),
+    /bad withdrawn token: 378/);
+  console.log("PASS stale default list: rejected 378 before it could excuse 73 local jobs");
 
   const distinctive = only("1732617");
   assert.equal(state(check(distinctive), "1732617").status, "CSV");
