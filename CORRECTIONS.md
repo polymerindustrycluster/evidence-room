@@ -11,6 +11,11 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Ties in the metro ranking, *peers*
+
+**Correction, 12 December 2026:** The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks. Lima was 60th. Only 58 metros had more than its 793 jobs, so Lima and Kalamazoo share 59th; the finder now says tied, and the table and CSV share places in the same way. Other ties are at 716, 197, 169 and 159 jobs.
+
+Affected pages: *peers*.
 ## 2026-12-12 — The missing 2022 cohort and two map descriptions, *atlas*
 
 **Correction, 12 December 2026:** The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record. The record behind this page lacks the 2022 cohort, which the federal mirror skipped (see the 4 December 2026 entry on the mirror), so the share is of 1991 to 2023 without 2022; the standfirst, quote, tip and key figure now say so. The map’s description covered each institution record, though Puerto Rico’s is off the map, and the method said one dot is one institution, though a few schools hold two records. Both now say so. No figure changed.

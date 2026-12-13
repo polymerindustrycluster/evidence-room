@@ -125,7 +125,9 @@ const plated = (parent, s, x, y, o = {}) => {
    set, so a data revision moves the sentence and the claims harness catches it. */
 const SC = D.metro_scatter;
 const ranked = [...SC].sort((a, b) => b.emp - a.emp);
-const rankOf = a => ranked.findIndex(p => p.area === a) + 1;
+/* Ties share a place: 1 + the metros with more jobs, so two metros at 793 are both 59th. */
+const rankOf = a => 1 + ranked.filter(p => p.emp > SC.find(q => q.area === a).emp).length;
+const tiedAt = a => ranked.filter(p => p.emp === SC.find(q => q.area === a).emp).length > 1;
 const akron = SC.find(p => p.area === AKRON);
 const cle = SC.find(p => p.area === CLE);
 /* The corner's two thresholds are editorial round numbers, stated on the chart and in the
@@ -459,7 +461,7 @@ function verdict() {
   const p = FOUND;
   v.innerHTML = `<b>${p.name}</b>: ${N(p.emp)} plastics and rubber jobs in ${D.cross_year}, and the industry fills
     ${p.lq.toFixed(2)}× as much of its job base as of the country&rsquo;s.
-    <b>${ord(rankOf(p.area))} of ${M.of_disclosed}</b> disclosed metros on jobs, across
+    <b>${tiedAt(p.area) ? "tied for " : ""}${ord(rankOf(p.area))} of ${M.of_disclosed}</b> disclosed metros on jobs, across
     ${N(p.estabs)} establishments. ${quadSet.has(p.area)
       ? "It is past both dashed lines, in the corner with Akron."
       : `Akron is ${ord(M.rank_emp)} on jobs, at ${akron.lq.toFixed(2)}×.`}`;
@@ -803,11 +805,11 @@ document.getElementById("metrofigsub").textContent =
   const head = ["Rank", "Metro", "Jobs", "Establishments", "Concentration (1.0× = US average)"];
   /* BLS writes "Coeur d'Alene" with a straight quote; the page prints the typographic one
      (house style), the CSV keeps the bureau's string. */
-  const rows = ranked.map((r, i) => [i + 1, r.name.replace(/'/g, "\u2019"), N(r.emp), N(r.estabs),
+  const rows = ranked.map(r => [rankOf(r.area), r.name.replace(/'/g, "\u2019"), N(r.emp), N(r.estabs),
     r.lq ? r.lq.toFixed(2) + "×" : "—"]);
   const cell = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const csv = [["rank", "area_code", "metro", "jobs", "establishments", "location_quotient"],
-    ...ranked.map((r, i) => [i + 1, r.area, r.name, r.emp, r.estabs, r.lq])]
+    ...ranked.map(r => [rankOf(r.area), r.area, r.name, r.emp, r.estabs, r.lq])]
     .map(r => r.map(cell).join(",")).join("\r\n") + "\r\n";
   const href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
   document.getElementById("scattertable").innerHTML = withNote(withNote(tableView("m",
