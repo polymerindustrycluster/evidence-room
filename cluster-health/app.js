@@ -247,7 +247,7 @@ function drawWorkplaces() {
       driver: d => /^Polymer/.test(d.label) ? {...Ta.polymer, period: `${c1}, against the ${c1 - 2}–${c1} average`}
         : /^Materials/.test(d.label) ? Ta.materials : Ta.openings},
     Capital: {value: Ca.awards,
-      reading: before => /of the $/.test(before) ? {...Ca.awards, source: "Federal awards listed on the funding map, the announced total"} : Ca.awards, blind: Ca.mixed,
+      reading: before => /of the $/.test(before) ? {...Ca.awards, source: "Federal awards listed on the funding map, the announced total", place: "every federal award on the funding map", money: "announced amounts"} : Ca.awards, blind: Ca.mixed,
       means: before => /printed beside it/.test(before) ? Ca.contracts : Ca.awards, basis: Ca.average,
       direction: Ca.contracts, unusual: Ca.average, move: Ca.average, baseline: Ca.average, drivers_note: Ca.mixed,
       asof: {...Ca.average, period: `FY${f0}–FY${f1 + 1}; FY${f1 + 1} partial`}, question: Ca.awards,
