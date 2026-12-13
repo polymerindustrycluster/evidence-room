@@ -698,7 +698,7 @@ function drawTrendAt(W, phone) {
      rounds to ${Math.round(halfEarly)}. A program recoded to a different federal
      program code would leave these counts without leaving the region. The record shows polymer programs conferring between 118 and 179 degrees annually through 2020, then 54 in 2021, 62 in 2022 and 63 in 2023. Each later year fell below half the 142-a-year polymer average. Youngstown State, in Mahoning County, confers one to four doctorates in most years under code 40.1001, against 20 to 34 materials degrees in the three-institution file. Its 2022 count is missing.`);
   document.getElementById("trendsrc").innerHTML =
-    `<p class="src">Source: IPEDS, the federal record of degrees colleges award (it calls them completions), via the Urban Institute&rsquo;s Education Data Portal.</p><details class="pv-more"><summary>Counts and gaps</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
+    `<p class="src">Source: IPEDS completions, via the Urban Institute&rsquo;s Education Data Portal.</p><details class="pv-more"><summary>Counts and gaps</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
      available when this page was built, so the fall rests on ${WORDS[LATE.length] || LATE.length}
      observed years. The 2020 and 2021 counts are the mirror&rsquo;s, filed a year late;
      2022, which the mirror never served, is read from the NCES completions files.</p></details>`;
