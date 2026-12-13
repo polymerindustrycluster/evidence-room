@@ -523,7 +523,7 @@
   ],
   "cluster-health": [
    {
-    "id": "2026-12-12-5",
+    "id": "2026-12-12-6",
     "date": "2026-12-12",
     "title": "County basis, region and plant wording, cluster-health",
     "first": "The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years.",
@@ -1624,7 +1624,7 @@
   ],
   "location-quotient": [
    {
-    "id": "2026-12-12-4",
+    "id": "2026-12-12-5",
     "date": "2026-12-12",
     "title": "Labels, method and the paint fall, location-quotient",
     "first": "The opening charts labelled plastics and rubber products “All plastics”; they now say “Plastics & rubber”.",
@@ -1859,7 +1859,7 @@
   ],
   "patents": [
    {
-    "id": "2026-12-12-3",
+    "id": "2026-12-12-4",
     "date": "2026-12-12",
     "title": "US filings overall and the newest years, patents",
     "first": "A chart note said American patenting did not fall.",
@@ -1951,6 +1951,13 @@
    }
   ],
   "peers": [
+   {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "Jobs, not people, and two chart descriptions, peers",
+    "first": "The page said Akron averages about 59 people a site.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

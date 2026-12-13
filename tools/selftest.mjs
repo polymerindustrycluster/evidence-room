@@ -1265,10 +1265,10 @@ const CASES = [
    defect: "a job-count table total that no longer matches the claim on the story it names",
    inject: s => s.replace('"total": "18,594"', '"total": "18,549"')},
 
-  {gate: "disclosure", page: "peers", args: ["peers"],
-   expect: /claim oh-rank-1 carries a scope and no scope chip renders it/,
+  {gate: "disclosure", page: "sources", args: ["sources"],
+   expect: /claim src-register-size carries a scope and no scope chip renders it/,
    defect: "a headline figure shipped without the scope chip its claim declares",
-   inject: s => s.replace(', {scope: "oh-rank-1"}]', "]")},
+   inject: s => s.replace(', {scope: "src-register-size"}]', "]")},
 
   {gate: "disclosure", page: "peers", args: ["peers"],
    expect: /claims\.json declares a quote and the how-we-checked box shows none/,
@@ -1397,13 +1397,14 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[plant\] peers#3\s+prints 95, which none of its automatically checked claims/,
    defect: "an If you run a plant here sentence printing a figure its claim does not state",
-   inject: s => s.replace("average of about 59 people a site", "average of about 95 people a site")},
+   inject: s => s.replace("average of about 59 jobs a site", "average of about 95 jobs a site")},
 
   {gate: "consistency", page: "peers", file: "peers/claims.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[plant\] peers#2\s+must name at least one claim on the page, and only claims that exist; metro-visibilty/,
    defect: "an If you run a plant here sentence bound to a claim id that does not exist",
-   inject: s => s.replace('"claims": ["metro-visibility"]', '"claims": ["metro-visibilty"]')},
+   inject: s => s.replace('"claims": ["oh-complete", "metro-visibility", "county-withheld"]',
+                          '"claims": ["oh-complete", "metro-visibilty", "county-withheld"]')},
 
   {gate: "consistency", page: "peers", file: "peers/claims.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
@@ -1421,14 +1422,14 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] peers\s+the static plant region is stale/,
    defect: "the no-script If you run a plant here box drifting from claims.json plant",
-   inject: s => s.replace("about 59 people a site, which", "about 60 people a site, which")},
+   inject: s => s.replace("about 59 jobs a site, which", "about 60 jobs a site, which")},
 
   {gate: "disclosure", page: "peers", args: ["peers"],
    expect: /claims\.json declares If you run a plant here and 0 such boxes render/,
    defect: "a declared If you run a plant here box missing from the page",
    inject: s => s.replace("    plantBox(claims);\n", "").replace(/<section class="pv-plant-band">[\s\S]*?<\/section>/, "")},
 
-  {gate: "style", page: "peers", args: ["peers"], expect: /scope-chip-form/,
+  {gate: "style", page: "sources", args: ["sources"], expect: /scope-chip-form/,
    defect: "a scope chip set as a comma list rather than the house industry · place · period · source form",
    inject: s => s.replace('[s.industry, s.place, s.period, s.source].join(" \u00b7 ")',
                           '[s.industry, s.place, s.period, s.source].join(", ")')},
