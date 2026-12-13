@@ -16,6 +16,11 @@ page, the figure, and what you think it should be.
 **Correction, 13 December 2026:** The page said a scheduled date is what the award record says is due. PIC announced two of them, and a project schedule sets another. It dated its newest input 14 August; the NSF award row was retrieved 29 August, and the date now shows it. It said the two longest heritage spans ran past the last row’s date; two other spans do, but the longest, to 2010, does not. A row recorded to the quarter was described as year-only; it is placed mid-quarter. Six 2026 project dates recorded only to the year are placed midway between the 13 August cut-off and the end of the year, not mid-year, and the next-dates list now shows only dates with an exact day. Five span rows no longer carry a year-only note. A quiet period meant nothing was published; it means no qualifying event appears in this record. Eighteen scheduled dates are in the record, but with a workstream off the chart can show fewer hollow dots, so the title and caption now give 18 as the full-record total.
 
 Affected pages: *timeline*.
+## 2026-12-12 — Ties in the metro ranking, *peers*
+
+**Correction, 12 December 2026:** The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks. Lima was 60th. Only 58 metros had more than its 793 jobs, so Lima and Kalamazoo share 59th; the finder now says tied, and the table and CSV share places in the same way. Other ties are at 716, 197, 169 and 159 jobs.
+
+Affected pages: *peers*.
 ## 2026-12-12 — Two price indexes in the price strip and table, *realwage*
 
 **Correction, 12 December 2026:** The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.
