@@ -128,6 +128,10 @@ function loadData(file) {
   }
   const precNote = (e) => e.datePrecision === 'day' ? null
     : e.datePrecision === 'month' ? 'Recorded to the month; placed mid-month.'
+    : e.datePrecision === 'quarter' ? 'Recorded to the quarter; placed mid-quarter.'
+    : e.datePrecision === 'era' ? 'Recorded as a span; the mark sits at its start.'
+    : e.date > NOW_ISO && e.date.slice(0, 4) === NOW_ISO.slice(0, 4)
+      ? 'Recorded to the year only; placed midway from the cut-off to year end.'
     : 'Recorded to the year only; placed mid-year.';
 
   const visible = (e) => !offLane.has(e.laneKey) && !(e.horizon && offHz.has(e.horizon));
@@ -295,12 +299,13 @@ function loadData(file) {
      can never leave the sentence describing dots that are hidden. */
   function promiseLines() {
     const sched = IN.filter((e) => visible(e) && !e.delivered);
+    const total = IN.filter((e) => !e.delivered).length;
     const near = sched.filter((e) => e.date < '2027-01-01').length;
     const far = sched.filter((e) => e.date >= '2027-01-01');
     const ends = far.filter((e) => /end|completion/.test(e.title.toLowerCase())).length;
     const pilot = far.some((e) => e.id === 'F29');
     return ['Right of the cut-off, the record held',
-      `${sched.length} scheduled dates, ${near} due by end-2026;`,
+      `${sched.length}${sched.length < total ? ` of the ${total}` : ''} scheduled dates, ${near} due by end-2026;`,
       `the other ${far.length}, 2027 to 2029, are ${pilot ? 'the pilot' : 'award and'}`,
       pilot ? `plant and ${ends} award clocks running out.` : 'project clocks running out.'];
   }
@@ -546,6 +551,7 @@ function loadData(file) {
     lastYear: Math.max(...HER.events.map((e) => e.year)),
     lastCoveredYear: Math.max(...HER.events.map((e) => e.endYear)),
     spans: HER.events.filter((e) => e.endYear > e.year).length,
+    pastLast: HER.events.filter((e) => e.endYear > Math.max(...HER.events.map((x) => x.year))).length,
   });
 
   /* Named labels for the load-bearing heritage events. Hand-authored strings; the
@@ -914,7 +920,7 @@ function loadData(file) {
       h('div', {}, [h('dt', { text: 'Register row' }), h('dd', { text: `${e.id} · labeled ${e.label.toLowerCase()}` })]),
     ]));
     panel.appendChild(h('p', { class: 'p-note p-one', text: e.oneLiner }));
-    if (e.datePrecision === 'range') panel.appendChild(h('p', { class: 'p-note',
+    if (e.datePrecision === 'range' || e.dateDisplay.includes('–')) panel.appendChild(h('p', { class: 'p-note',
       text: 'Recorded as a span of years; the mark sits at its first year.' }));
     else if (e.datePrecision === 'year') panel.appendChild(h('p', { class: 'p-note',
       text: 'Recorded to the year only; placed mid-year.' }));
@@ -1290,7 +1296,7 @@ function loadData(file) {
     // The next three scheduled dates, straight from the record.
     const watch = document.getElementById('watch');
     if (watch) {
-      IN.filter((e) => !e.delivered && e.date > NOW_ISO)
+      IN.filter((e) => !e.delivered && e.date > NOW_ISO && e.datePrecision === 'day')
         .sort((a, b) => a.date < b.date ? -1 : 1).slice(0, 3)
         .forEach((e) => watch.appendChild(h('li', {}, [
           h('b', { text: showDate(e) }),
@@ -1318,12 +1324,20 @@ function loadData(file) {
        ended up with a provenance block nobody else had to maintain. The meta below is an
        inline literal rather than a data file's meta block because two registers feed this
        page, and the reconciliation between them is computed here from both. */
+    /* The NSF award row names its own retrieval date in its source note; the masthead takes
+       the newest of that, the heritage register and the operating record. */
+    const nsfM = (((IN.find((e) => e.id === 'E205') || {}).amountSource) || '')
+      .match(/retrieved (\d{1,2}) (\w+) (\d{4})/);
+    const nsfMon = nsfM ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+      'September', 'October', 'November', 'December'].indexOf(nsfM[2]) + 1 : 0;
+    const nsfRetrieved = nsfMon ? `${nsfM[3]}-${String(nsfMon).padStart(2, '0')}-${nsfM[1].padStart(2, '0')}` : '';
     PV.methodology({page: 'timeline', meta: {
       status: d.meta.status,
       /* The masthead date is the newest input the page reads (John's rule, 2026-09-30):
-         the heritage register, 14 August, is newer than the operating record, 13 August.
-         Both dates are stated in this box; the 13 August NOW below is the record's cut-off. */
-      fetched: longDate([d.meta.asOf, HER.meta.asOf].sort().pop()),
+         the NSF award row, retrieved 29 August, is newer than the heritage register, 14 August,
+         and the operating record, 13 August. The two earlier dates are stated in this box; the
+         13 August NOW below is the record's cut-off. */
+      fetched: longDate([d.meta.asOf, HER.meta.asOf, nsfRetrieved].filter(Boolean).sort().pop()),
       source: d.meta.source +
         ` Of those ${d.events.length}, ${nCal} fall inside the 2023 to 2029 calendar window and are ` +
         `drawn there: ${sinceOpen} delivered and ` +
@@ -1348,7 +1362,7 @@ function loadData(file) {
         'same size: color is the workstream, and a hollow ring with a center pip is a scheduled date. ' +
         'The chips filter by how long that kind of work takes to show a result.',
       bases: 'Dates are shown at the precision they were recorded. Some events are known only to a ' +
-        'month or a year, and are placed mid-period rather than pretending to a day. An event ' +
+        'month, a quarter or a year, and are placed mid-period rather than pretending to a day. An event ' +
         'recorded as a span sits at the start of that span, so the table can sort it against the ' +
         'date a reader sees.',
       stages: 'Vertical rules and named labels mark the load-bearing events; every other dot opens ' +
@@ -1365,7 +1379,7 @@ function loadData(file) {
         `first year, and tapping it opens the register’s sentence and source. The sixth block ends ` +
         `where the register’s coverage does, not where the eras happen to stop.`,
       publicOnly: d.meta.publicOnly +
-        ' A quiet period on this timeline means nothing was published, not that nothing happened.',
+        ' A quiet period here means no qualifying event appears in this record, not that nothing happened.',
       /* An amount this page cannot source is an amount this page does not print. The
          history is kept rather than tidied away, because the shape of the error is the
          useful part. */
@@ -1380,8 +1394,8 @@ function loadData(file) {
         'contingent on renewals; no source here ties it to this award, and reading it as the ' +
         'award is what produced the original error. CORRECTIONS.md carries the entry.',
       scope: `The heritage dates ${hc.firstYear} to ${hc.lastYear} are the dates of the rows, not ` +
-        `the years the register covers. ${hc.spans} rows are recorded as spans, and the two longest ` +
-        `run past the last row’s date, the later of them to ${hc.lastCoveredYear}. So the record ` +
+        `the years the register covers. ${hc.spans} rows are recorded as spans, and ${hc.pastLast} of them ` +
+        `run past the last row’s date, the later to ${hc.lastCoveredYear}. So the record ` +
         `holds no NEW documented row after ${hc.lastYear}, and no documented row at all after ` +
         `${hc.lastCoveredYear}: those are two different silences and the shorter one is the real ` +
         `gap before the designation. Both are silences in the PROVEN heritage and discovery ` +

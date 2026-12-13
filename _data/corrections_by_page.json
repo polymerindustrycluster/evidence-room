@@ -1801,7 +1801,7 @@
   ],
   "occupations": [
    {
-    "id": "2026-12-13-1",
+    "id": "2026-12-13-2",
     "date": "2026-12-13",
     "title": "Occupation labels that named setters alone, occupations",
     "first": "Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters.",
@@ -3052,6 +3052,13 @@
    }
   ],
   "timeline": [
+   {
+    "id": "2026-12-13-1",
+    "date": "2026-12-13",
+    "title": "Wordings about dates, gaps and the newest input, timeline",
+    "first": "The page said a scheduled date is what the award record says is due.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-3",
     "date": "2026-12-12",

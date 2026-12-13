@@ -172,7 +172,7 @@
    "counts": [
     {"figure": "18 dates past the cut-off are scheduled", "noun": "not delivered"},
     {"figure": "18 dates", "noun": "scheduled"},
-    {"figure": "18 hollow dots", "noun": "wait beyond it"}
+    {"figure": "18 scheduled dates", "noun": ["wait beyond it", "Bar chart", "pilot facility"]}
    ]
   },
   {
