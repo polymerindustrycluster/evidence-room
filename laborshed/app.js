@@ -351,8 +351,8 @@ document.getElementById("topsrc").innerHTML =
      "share of residents’ jobs in the twelve (%)"],
     B.pairs.map(r => [r.name, r.work_jobs, p2(r.work_own), r.res_jobs, p2(r.res_own), p2(r.res_region)]));
   /* THE PEER COMPARISON IS RETIRED, NOT REPUBLISHED (DECISIONS.md, 13 December 2026): its
-     peer values and region results are not offered. The twelve counties' in-state shares and
-     their percentiles are, with that basis named. */
+     peer values, region results and county percentiles are not offered (DECISIONS.md, 13 December
+     2026, second entry). The twelve counties' in-state shares are, with that basis named. */
   const T = D.totals, ohio = B.benchmark.pic12_counties;
   const jobsOhio = ohio.reduce((a, r) => a + r.jobs_located, 0);
   const ANY = "workers living in any state; every home-work county pair";
@@ -369,9 +369,7 @@ document.getElementById("topsrc").innerHTML =
      ["jobs held by residents of other states", T.jobs_worked_in_pic12 - jobsOhio, "the any-state total less the Ohio-only total"],
      ["jobs in the largest home-work county pairs", rowsTotal, `the ${N(PAIRS)} largest pairs`],
      ["jobs left out of the largest pairs, all held from outside the twelve", TAIL, ANY],
-     ...ohio.flatMap(r => [
-       [`${r.name}: share of its jobs held by its own residents (%)`, p2(r.own_share_work), "workers living in Ohio; share as stored"],
-       [`${r.name}: share of the retired comparison’s peer counties it is higher than (%)`, (r.percentile * 100).toFixed(1), "workers living in the same state; peer counties are those of the retired peer comparison"]])]);
+     ...ohio.map(r => [`${r.name}: share of its jobs held by its own residents (%)`, p2(r.own_share_work), "workers living in Ohio; share as stored"])]);
 }
 
 /* --------------------------------------------------------------------- assemble */
