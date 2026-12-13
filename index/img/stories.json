@@ -108,11 +108,11 @@
     }
   },
   "programs": {
-    "inputs": "b2040a7184d7c343fdb1faac4149158518dce9722bd817eeaf6c94386b730a76",
-    "alt": "Among programs with more than ten lifetime completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades (3,185 of 6,648).",
+    "inputs": "4b26856745dfab79bd4c7458cb8a97e27a5d1bd12e0a7ee0d3c3203c5c7ac332",
+    "alt": "Among programs with more than ten recorded completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades combined (3,185 of 6,648).",
     "figure": {
       "value": "27%",
-      "label": "of US polymer technician programs past ten lifetime completions reported one in 2023",
+      "label": "of US polymer technician programs past ten recorded completions reported one in 2023",
       "claim": "prog-spine-hollowing"
     }
   },

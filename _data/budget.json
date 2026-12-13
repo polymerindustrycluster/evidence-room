@@ -199,7 +199,7 @@
   "programs": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3120,
+   "words_total": 3115,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 3250,
+   "words_total": 3240,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
