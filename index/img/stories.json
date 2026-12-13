@@ -27,11 +27,11 @@
     }
   },
   "federal-money": {
-    "inputs": "11dc398f9893d47ff6bbb07675b17460c44dee8b304478b704041f6d4de987f9",
+    "inputs": "dc72f04bcdf4570e91fc09c17b0813c7f300d070f5ef9743a294545da06ca19d",
     "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
-      "value": "$41.4M",
-      "label": "per year in federal prime contract commitments",
+      "value": "1.2 years",
+      "label": "of federal contracts: the Tech Hub grants",
       "claim": "fed-closed-average"
     }
   },

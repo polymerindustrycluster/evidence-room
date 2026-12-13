@@ -170,9 +170,7 @@
       "basis": "NSF NEO-SMART Engine, ESTIMATED TOTAL of the ten-year cooperative agreement. NSF award record 2532460 gives estimatedTotalAmt 14,999,983 and fundsObligatedAmt 7,499,984, so $15.0M is not an obligated figure and must never be printed inside an obligations frame without saying which it is. Corrected 2026-09-01; this field said 'obligated' and federal-money printed the estimate in a paragraph about obligations.",
       "observability": "public",
       "status": "agreed",
-      "pages": [
-        "federal-money"
-      ]
+      "pages": []
     },
     "neosmart_obligated": {
       "value": 7499984,
@@ -184,9 +182,7 @@
       "basis": "NSF award 2532460 fundsObligatedAmt, FY2026, read 2026-09-01",
       "observability": "public",
       "status": "agreed",
-      "pages": [
-        "federal-money"
-      ]
+      "pages": []
     },
     "neosmart_headline": {
       "value": null,

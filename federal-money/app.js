@@ -50,11 +50,6 @@ function sized(id, draw) {
   return run;
 }
 
-PV.figures([
-  ["key", short(avgClosed), "per year in federal prime contract commitments",
-    "Average for seven full fiscal years", {scope: "fed-closed-average"}]
-]);
-
 function bar(g, x, y, width, value, name, detail = usd(value)) {
   const mark = el("rect", {x, y, width, height:15, fill:INK}, g);
   const tip = name + " · " + detail;
@@ -70,7 +65,7 @@ sized("fy", (g, w) => {
   const mid = left + scale((avgClosed + awards) / 2);
   const rules = [
     {x:left+scale(avgClosed), title:"Average", amount:inMillions(avgClosed), dashed:true},
-    {x:left+scale(awards), title:"Awards", amount:inMillions(awards), dashed:false}
+    {x:left+scale(awards), title:"Grants", amount:inMillions(awards), dashed:false}
   ];
   for (const {x, title, amount, dashed} of rules) {
     const anchor = dashed ? "end" : "start";
@@ -149,23 +144,105 @@ table("na", "All manufacturing categories in both groups",
   A missing entry does not establish zero activity.`);
 tableTools("#natable", "Industry or code", "industry", D);
 
-table("rc", "All contract recipients",
+table("rc", "Five largest contract recipients",
   "Prime contracts with activity in fiscal 2019 through partial 2026. Amounts cover whole contract lives, in original dollars.",
   ["Recipient", "Commitments", "Contracts", "Chief buyer", "Industry code", "Largest contract"],
-  R.recipients.map(r => [esc(Cap(r.name)), usd(r.total), r.awards, esc(r.agency.replace(/^Department of /, "")), r.naics, usd(r.largest.amount)]),
-  `Cabinet departments appear under their short names. We combined ${R.meta.name_variants_merged} spelling variants. The count includes ${R.meta.zero_awards} contracts with zero net commitments.`);
-tableTools("#rctable", "Company, agency or code", "contract", R);
-
-table("rg", "Contracts of $500,000 or more",
-  "Whole contract commitments in original dollars. Years give the period of performance. The issuing office supplied the descriptions, some incomplete.",
-  ["Recipient", "Commitments", "Buying office", "Industry code", "Years", "Description", "Record"],
-  R.register.map(r => [esc(Cap(r.recipient)), usd(r.amount), esc(r.sub_agency), r.naics,
-    `${r.start.slice(0,4)}–${r.end.slice(0,4)}`, esc(r.what),
-    `<a href="https://www.usaspending.gov/award/${encodeURIComponent(r.usaspending_id)}">USAspending</a>`]));
-tableTools("#rgtable", "Recipient, office or purchase", "contract", R);
+  R.recipients.slice(0, 5).map(r => [esc(Cap(r.name)), usd(r.total), r.awards, esc(r.agency.replace(/^Department of /, "")), r.naics, usd(r.largest.amount)]),
+  `All ${R.meta.recipient_count} recipients are in the download below.`);
 
 table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants as awarded",
   ["Lead", "Grant", "Project"], A.leads.map(l => [esc(l.name), short(l.amount), esc(l.funds)]));
+
+/* EVERY NUMBER ONE TAP AWAY (owner, 13 December 2026). What the short page no longer prints, as
+   CSV files built from the same data, each opening with "#" lines that state its basis. Dollar
+   values are unrounded; shares are rounded once, here, to two decimals. */
+{
+  const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const offer = (id, file, notes, head, rows) => {
+    const text = [...notes.map(n => q("# " + n)), head.map(q).join(","),
+      ...rows.map(r => r.map(v => typeof v === "number" ? v : q(v)).join(","))].join("\n") + "\n";
+    const a = document.getElementById(id);
+    a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
+    a.download = file;
+  };
+  const p1 = v => Number((v * 100).toFixed(2));
+  const REG = `USAspending prime contracts (award types A–D), NAICS 325 and 326, reported place of performance in the twelve PIC-12 counties of Northeast Ohio, with activity in fiscal 2019 through partial 2026 (register retrieved 31 August 2026).`;
+  const WHOLE = "Amounts are commitments over each contract’s whole life, in original dollars, including years outside fiscal 2019–2026. Never add them to the annual series.";
+  offer("csv-recipients", "federal-money-recipients.csv",
+    [REG, WHOLE,
+     `${R.meta.recipient_count} recipients and ${R.meta.award_count} contracts; ${R.meta.name_variants_merged} spelling variants combined; ${R.meta.zero_awards} contracts with zero net commitments.`],
+    ["recipient", "commitments (dollars)", "contracts", "chief buyer", "industry code",
+     "largest contract (dollars)", "largest contract description"],
+    R.recipients.map(r => [Cap(r.name), r.total, r.awards, r.agency, r.naics, r.largest.amount, r.largest.what]));
+  offer("csv-contracts", "federal-money-contracts-500000-or-more.csv",
+    [REG, WHOLE,
+     `${R.meta.register.count} contracts reached $500,000; the ${R.meta.below_floor.count} smaller ones total ${usd(R.meta.below_floor.total)} and their median is ${usd(R.meta.below_floor.median)}. Years give the period of performance. The issuing office supplied the descriptions, some incomplete.`],
+    ["recipient", "commitments (dollars)", "agency", "buying office", "industry code",
+     "start year", "end year", "description", "USAspending record"],
+    R.register.map(r => [Cap(r.recipient), r.amount, r.agency, r.sub_agency, r.naics,
+      Number(r.start.slice(0, 4)), Number(r.end.slice(0, 4)), r.what,
+      "https://www.usaspending.gov/award/" + encodeURIComponent(r.usaspending_id)]));
+  const N = D.research_awards || [];
+  const nsf = {"2532460": "NEO-SMART Engine", "2330145": "TARDISS, natural rubber from domestic crops (Ohio State University)"};
+  offer("csv-grants", "federal-money-grants.csv",
+    [`Sustainable Polymers Tech Hub: seven EDA implementation grants, federal dollars as awarded (${usd(A.award)} in all, ${usd(A.award_2025_dollars)} in 2025 dollars after adjusting the ${usd(A.fy2024_share)} under 2024 award IDs). Partner contributions of ${usd(A.match)} are excluded.`,
+     "Two National Science Foundation awards are not among the seven and fall outside the contract totals; their rows give the foundation’s estimate and the amount obligated."],
+    ["grant", "agency", "EDA dollars as awarded", "NSF estimated total (dollars)", "NSF dollars obligated", "project", "award ID", "end date"],
+    [...A.leads.map(l => [l.name, "EDA", l.amount, "", "", l.funds, l.awardId, ""]),
+     ...N.map(r => [nsf[r.id] || r.id, "NSF", "", r.estimated_total, r.obligated, nsf[r.id] || "", r.id, r.end_date])]);
+  const yr = fy => real[fy], codeYear = (fy, code) => D.naics.filter(r => r.fy === fy && r.code === code).reduce((a, r) => a + r.real, 0);
+  const without = codes => closed.reduce((a, fy) => a + D.naics.filter(r => r.fy === fy && !codes.includes(r.code)).reduce((b, r) => b + r.real, 0), 0) / closed.length;
+  const tire = "326211", other = "326299";
+  const C = D.contracts || {};
+  const allPrime = (C.counties || []).reduce((a, r) => a + r.real, 0);
+  const ANN = "annual series, 2025 dollars";
+  const avg8 = totalReal / fys.length;
+  const dod = R.agencies.find(a => a.agency === "Department of Defense");
+  const top2 = codes.filter(c => [tire, other].includes(c.code)).reduce((a, c) => a + c.real, 0);
+  offer("csv-figures", "federal-money-more-figures.csv",
+    ["Figures from the longer version of this page. Annual series: USAspending prime contracts (A–D), NAICS 325 and 326, reported place of performance in PIC-12, net signed obligations by fiscal year, retrieved 8 September 2026, in 2025 dollars by CPI-U (2025 index from eleven months; October 2025 unpublished).",
+     "Each row names its basis. Dollar values are unrounded; shares are percent to two decimals."],
+    ["measure", "value", "basis"],
+    [["seven Tech Hub grants, 2025 dollars", A.award_2025_dollars, "2024 awards adjusted by CPI-U"],
+     ["seven Tech Hub grants, dollars as awarded", A.award, "face value"],
+     ["average per finished fiscal year, 2025 dollars", avgClosed, "fiscal 2019–2025, " + ANN],
+     ["grants in years of the average", Number((A.award_2025_dollars / avgClosed).toFixed(1)), "fiscal 2019–2025, 2025 dollars"],
+     ["grants in years of the average at original prices", Number((A.award / (closed.reduce((a, fy) => a + nom[fy], 0) / closed.length)).toFixed(1)), "fiscal 2019–2025, original dollars"],
+     ["average counting partial fiscal 2026 as a year, 2025 dollars", avg8, "fiscal 2019–2026, " + ANN],
+     ["grants in years of the average counting partial fiscal 2026", Number((A.award_2025_dollars / avg8).toFixed(1)), "fiscal 2019–2026, 2025 dollars"],
+     ["all fiscal years with partial 2026, 2025 dollars", totalReal, ANN],
+     ["all fiscal years with partial 2026, original dollars", totalNom, "annual series, original dollars"],
+     ["tires and all other rubber products, share of all fiscal years with partial 2026 (%)", p1(top2 / totalReal), ANN],
+     ["average without all other rubber products, 2025 dollars", without([other]), "fiscal 2019–2025, " + ANN],
+     ["grants in years of the average without all other rubber products", Number((A.award_2025_dollars / without([other])).toFixed(1)), "fiscal 2019–2025, 2025 dollars"],
+     ["average without both rubber industries, 2025 dollars", without([other, tire]), "fiscal 2019–2025, " + ANN],
+     ["grants in years of the average without both rubber industries", Number((A.award_2025_dollars / without([other, tire])).toFixed(1)), "fiscal 2019–2025, 2025 dollars"],
+     ["tires, fiscal 2022, 2025 dollars", codeYear(2022, tire), ANN],
+     ["tires, fiscal 2023, 2025 dollars", codeYear(2023, tire), ANN],
+     ["tires, fall from fiscal 2022 to 2023, 2025 dollars", codeYear(2022, tire) - codeYear(2023, tire), ANN],
+     ["all industries, fall from fiscal 2022 to 2023, 2025 dollars", yr(2022) - yr(2023), ANN],
+     ["tires’ share of that fall (%)", p1((codeYear(2022, tire) - codeYear(2023, tire)) / (yr(2022) - yr(2023))), ANN],
+     ["all industries, rise from fiscal 2024 to 2025, 2025 dollars", yr(2025) - yr(2024), ANN],
+     ["tires, rise from fiscal 2024 to 2025, 2025 dollars", codeYear(2025, tire) - codeYear(2024, tire), ANN],
+     ["all industries except tires, fiscal 2024, 2025 dollars", yr(2024) - codeYear(2024, tire), ANN],
+     ["all industries except tires, fiscal 2025, 2025 dollars", yr(2025) - codeYear(2025, tire), ANN],
+     ["all prime contracts in the twelve counties, all industries, 2025 dollars", allPrime, "fiscal 2019 through partial 2026, same award types and place filter"],
+     ["all prime contracts for each one in these industries (ratio)", Math.round(allPrime / totalReal), "fiscal 2019 through partial 2026, 2025 dollars"],
+     ["whole-contract register: total, dollars", R.meta.total, "original dollars, " + WHOLE],
+     ["whole-contract register: contracts", R.meta.award_count, "count"],
+     ["whole-contract register: recipients", R.meta.recipient_count, "count, after combining spelling variants"],
+     ["whole-contract register: spelling variants combined", R.meta.name_variants_merged, "count"],
+     ["whole-contract register: contracts with zero net commitments", R.meta.zero_awards, "count"],
+     ["whole-contract register: floor for listing a contract, dollars", R.meta.register_floor, "original dollars"],
+     ["whole-contract register: contracts at or above the floor", R.meta.register.count, "count"],
+     ["whole-contract register: contracts below the floor", R.meta.below_floor.count, "count"],
+     ["whole-contract register: Department of Defense share (%)", p1(dod.total / R.meta.total), "original dollars"],
+     ["whole-contract register: RFD Beaufort and Goodyear share (%)", p1((R.recipients[0].total + R.recipients[1].total) / R.meta.total), "original dollars"],
+     [`whole-contract register: ${R.codes[0].name.toLowerCase()}, dollars`, R.codes[0].total, "original dollars"],
+     ...R.codes.slice(0, 2).map(c => [`whole-contract register: largest recipient’s share of ${c.name.toLowerCase()} (%)`, p1(c.top.share), "original dollars"]),
+     ["whole-contract register: contracts below the floor, median dollars", R.meta.below_floor.median, "original dollars"],
+     ["CPI-U 2025 index", D.cpi["2025"], "BLS CUUR0000SA0, mean of eleven published months"]]);
+}
 
 
 D.meta.basis = R.meta.basis;

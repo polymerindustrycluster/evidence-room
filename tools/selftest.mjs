@@ -1348,7 +1348,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[kicker\] federal-money\s+kicker reads .* the Key figures page asks 'Where does federal money go\?'/,
    defect: "a numbers Question drifting from the story's eyebrow",
-   inject: s => s.replace("What do federal contracts bring in?", "Where does federal money go?")},
+   inject: s => s.replace("How big are Tech Hub grants?", "Where does federal money go?")},
 
   // The hub's story count, read the way verify.mjs reads it, so a new story does not break this fixture.
   {gate: "verify", page: "index", args: ["index"], expect: (n => new RegExp(`nojs:${n - 1} of ${n} expected hub entries render`))(
@@ -1425,11 +1425,12 @@ const CASES = [
    defect: "a scope chip dating its figure to a year its claim never states",
    inject: s => s.replace('"period": "2024 annual avg"', '"period": "2023 annual avg"')},
 
-  /* Re-anchored December 2026: cluster-health's claim became the key figure and has a chip. */
-  {gate: "disclosure", page: "federal-money", args: ["federal-money"],
-   expect: /claim fed-closed-average carries a scope and no scope chip renders it/,
+  /* Re-anchored December 2026: cluster-health's claim became the key figure and has a chip.
+     Re-anchored 13 December 2026: federal-money's key figure left its tile for claims.json. */
+  {gate: "disclosure", page: "reach", args: ["reach"],
+   expect: /claim rch-region-leads carries a scope and no scope chip renders it/,
    defect: "a scoped key figure whose chip is no longer drawn and which has no stated reason",
-   inject: s => s.replace(', {scope: "fed-closed-average"}', "")},
+   inject: s => s.replace(', {scope: "rch-region-leads"}', "")},
 
   {gate: "consistency", page: "peers", file: "peers/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],

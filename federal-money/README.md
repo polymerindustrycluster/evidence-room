@@ -9,6 +9,15 @@ The average alone says little about next year’s orders.
 The industry-year series was refreshed on 8 September 2026. The company register retains
 its separately dated 31 August 2026 snapshot.
 
+## Short shape, 13 December 2026
+
+The page now answers one question for one reader, a board member weighing the Tech Hub grants:
+how big are the grants beside these contracts? The 193-recipient table, the 73 contracts of
+$500,000 or more, the National Science Foundation awards and the figures the longer page printed
+in its folds are now CSV downloads on the page, built in `app.js` from the files below, each
+opening with lines that state its basis. The on-page tables keep the fiscal years, all 37
+industries, the five largest recipients and the seven grants. No figure was withdrawn.
+
 ## Sources and units
 
 - `data/federal.json`: one signed transaction-obligation total per fiscal year and
@@ -24,7 +33,8 @@ its separately dated 31 August 2026 snapshot.
 - `claims.json`: runnable guards for the quantities the article prints.
 - `app.js` draws bars for the seven finished years, the five largest industries,
   the five largest recipients and all seven grant leads. The tables include all 37
-  industries, all 193 recipients and the 73 contracts of $500,000 or more.
+  industries and the five largest recipients; all 193 recipients and the 73 contracts of
+  $500,000 or more are CSV downloads.
   Industry and recipient rankings use different periods and prices.
 
 An obligation is a commitment, not an outlay. The transaction series keeps negative

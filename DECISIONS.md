@@ -736,3 +736,14 @@ record misses: teaching filed under other codes. The kicker now asks where polym
 were earned, because the old one ("Where can you learn polymer science?") read as a full list
 of where to learn. The 147-row register and the map's institution picker are now a records
 CSV on the page, and the counts from the two cut folds a totals CSV. No number was withdrawn.
+
+## 2026-12-13 — Federal Money asks about the grants, and its key figure follows
+
+Federal Money now uses the short shape for one reader: a Northeast Ohio board member weighing
+the Tech Hub awards against the region's recurring federal contracts. The page asks how big the
+grants are, so its key figure is the answer, 1.2 years of the fiscal 2019–2025 average, and no
+longer the $41.4 million average itself; a question about the grants should not show a yearly
+contract figure. The standfirst states 1.2 years, so the tile goes and the figure lives in
+`claims.json` under the same claim. The 193 recipients, the 73 contracts of $500,000 or more,
+the grants and the figures the longer page printed are CSV downloads on the page. No figure was
+withdrawn.

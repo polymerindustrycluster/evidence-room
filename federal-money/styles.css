@@ -53,3 +53,9 @@ body:not(.hub) .hero .wrap > .chart {margin-top:16px}
   #rgtable .pv-table tbody td:nth-child(n+6) {grid-column:1/-1}
   :is(#natable,#rctable,#rgtable) .pv-table td::before {content:attr(data-label);display:block;color:var(--muted);font-size:var(--fs-4)}
 }
+
+/* The CSV download: a 44px tap target. */
+.csv{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;
+  background:var(--teal);color:#fff;font-weight:700;text-decoration:none}
+.csv:hover{background:#0A5462;color:#fff}
+.csvs{display:flex;flex-wrap:wrap;gap:10px}
