@@ -81,20 +81,20 @@
     }
   },
   "churn": {
-    "inputs": "e76dff2116ec98d914020ab4ca5b37000451c45d1ca08ff915455a171dfe410a",
+    "inputs": "766b5196f2f333cfc6d5d350267d7f5e56ac35c997e5d2e375b5d7ffa52e280c",
     "alt": "Quarterly turnover in plastics and rubber manufacturing across twelve counties, 2012Q1 to 2025Q3, with its yearly average and a dashed line at the 10.8% average of all 55 quarters. The yearly average peaks at 16.7% in 2022 and falls in every quarter after it, to 9.6% for 2024Q4 to 2025Q3.",
     "figure": {
       "value": "10.8%",
-      "label": "average quarterly turnover, 2012–2025",
+      "label": "average quarterly turnover",
       "claim": "churn-average-rate"
     }
   },
   "occupations": {
-    "inputs": "7f084b6cf2dc032f9c5815a5e4e513f50334b6b70f2502fb26570479686bec39",
+    "inputs": "963c9f37a4e16ddbdd46fcf0a1c844deadca5e2253add26b8f45fd82ab3fd42c",
     "alt": "A bar puts production occupations at no less than 58.7% of the industry’s national jobs, past the half mark. Below it, the fourteen largest occupations by share of those jobs. The largest, molding and casting workers, holds more of the industry than all engineers, scientists and technicians combined.",
     "figure": {
       "value": "58.7%",
-      "label": "of all industry jobs: itemized production occupations",
+      "label": "of all jobs: itemized production occupations",
       "claim": "occ-fourteen-share"
     }
   },
@@ -126,11 +126,11 @@
     }
   },
   "defense-awards": {
-    "inputs": "69279de44428402f4587d306f8e5146b0c876f05332b0cf1b9ec7a029bd4f2ea",
+    "inputs": "98f3a39c38d028244b5ecb23b7e5ba22969ee04ff3e588f71c17ad25f421160f",
     "alt": "Defense made 66.7% of SBIR and STTR awards to Ohio firms in 2020–23 and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
-      "label": "of SBIR and STTR awards to Ohio firms came from Defense",
+      "label": "of Ohio awards came from Defense",
       "claim": "defense-share"
     }
   },

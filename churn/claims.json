@@ -5,7 +5,7 @@
     "b": "bench.json"
   },
   "kicker": true,
-  "key_figure": {"value": "10.8%", "label": "average quarterly turnover, 2012–2025", "claim": "churn-average-rate"},
+  "key_figure": {"value": "10.8%", "label": "average quarterly turnover", "claim": "churn-average-rate"},
   "glossary": {
     "terms": [
       "QWI",

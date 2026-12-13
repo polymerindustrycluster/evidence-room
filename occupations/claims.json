@@ -2,7 +2,7 @@
   "hero": "occ-standfirst",
   "data": "viz-data.json",
   "kicker": true,
-  "key_figure": {"value": "58.7%", "label": "of all industry jobs: itemized production occupations", "claim": "occ-fourteen-share"},
+  "key_figure": {"value": "58.7%", "label": "of all jobs: itemized production occupations", "claim": "occ-fourteen-share"},
   "quote": {
     "text": "In 2024, molding and casting machine setters, operators and tenders held 10.9% of the 725,100 US jobs in plastics and rubber products manufacturing (NAICS 326), about one in nine (BLS National Employment Matrix).",
     "claims": ["occ-hero-figures"]
