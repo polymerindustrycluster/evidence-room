@@ -537,7 +537,7 @@
   ],
   "cluster-health": [
    {
-    "id": "2026-12-13-1",
+    "id": "2026-12-13-2",
     "date": "2026-12-13",
     "title": "Three wordings and one ratio on the dashboard, cluster-health",
     "first": "Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held.",
@@ -3052,6 +3052,13 @@
    }
   ],
   "timeline": [
+   {
+    "id": "2026-12-13-1",
+    "date": "2026-12-13",
+    "title": "Wordings about dates, gaps and the newest input, timeline",
+    "first": "The page said a scheduled date is what the award record says is due.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-3",
     "date": "2026-12-12",
