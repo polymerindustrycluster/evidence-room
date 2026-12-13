@@ -89,7 +89,7 @@ claims.json         Falsifiable assertions, all re-run on every build
 Federal integration corrected 8 September 2026: FY2025 prime-contract obligations are
 $41.22M, against $25.01M in FY2024, up $16.21M (65%) in 2025 dollars. The closed-year
 FY2019–FY2025 average is $41.4M, with a $20.48M low in FY2023 and a $59.89M high in
-FY2019. The $51.0M signed-award comparison is therefore 1.2 years of ordinary contract
+FY2019. The signed awards, $51.3M in 2025 dollars ($51.0M at face value), are therefore 1.2 years of ordinary contract
 obligations. The latest move is 1.05 times the median earlier annual move and beats
 three of five earlier moves. Four of the five health measures now move more than their
 own prior median; degrees are the exception.

@@ -333,10 +333,10 @@
   },
   {
    "id": "capital-award-in-years-of-contracting",
-   "text": "Capital driver strip: $51.0M of signed awards equals 1.2 years of the $41.4M annual average of routine prime-contract obligations.",
+   "text": "Capital driver strip: $51.3M, the signed awards in 2025 dollars ($51.0M at face value), equals 1.2 years of the $41.4M annual average of routine prime-contract obligations.",
    "source": "USAspending obligations and signed federal awards, via federal-money/data/federal.json and funding-map/data/funding.json",
-   "assert": "(lambda award, closed: (lambda base: tofixed(award / base, 1) == '1.2' and tofixed(award / 1e6, 1) == '51.0' and tofixed(base / 1e6, 1) == '41.4')(sum(r['real'] for r in closed) / len(closed)))(sum(a['amount'] for a in D['h']['federal_awards']['leads']), [r for r in D['h']['obligations'] if not r['open']]) and D['h']['tiles'][4]['drivers'][2]['value'] == '1.2 years'",
-   "actual": "(sum(a['amount'] for a in D['h']['federal_awards']['leads']), [r for r in D['h']['obligations'] if not r['open']], D['h']['tiles'][4]['drivers'][2])",
+   "assert": "(lambda award, closed: (lambda base: tofixed(award / base, 1) == '1.2' and tofixed(award / 1e6, 1) == '51.3' and tofixed(base / 1e6, 1) == '41.4')(sum(r['real'] for r in closed) / len(closed)))(D['h']['federal_awards']['eda_in_base_dollars'], [r for r in D['h']['obligations'] if not r['open']]) and D['h']['tiles'][4]['drivers'][2]['value'] == '1.2 years'",
+   "actual": "(D['h']['federal_awards']['eda_in_base_dollars'], [r for r in D['h']['obligations'] if not r['open']], D['h']['tiles'][4]['drivers'][2])",
    "falsified_if": "A closed fiscal year or award revision changes the ratio's displayed one-decimal value, or either printed operand. Both operands must still support the displayed 1.2 years."
   },
   {
