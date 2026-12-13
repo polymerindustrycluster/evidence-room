@@ -57,7 +57,6 @@ const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eig
   "nine", "ten", "eleven", "twelve"];
 
 /* Each hero figure carries its industry, time window and annual-average unit. */
-const withheld = D.register.possible_cells - D.register.disclosed.at(-1).cells;
 const employment = E.groups[0], endpoint = employment.series.at(-1);
 const signedPct = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%";
 
@@ -195,9 +194,6 @@ function drawWorkplaces() {
   add("Scale", "human scale",
     `The ${N(HS.jobs_lost)} jobs lost across the three industries on the fixed county-industry set from 2024 to 2025 are close to the whole disclosed plastics-and-rubber payroll of ${HS.nearest_county} County, ${N(HS.nearest_county_emp)} jobs. The $${(HS.largest_award / 1e6).toFixed(1)} million award to ${HS.largest_award_name} is the largest of the ${WORDS[D.federal_awards.leads.length]}, which average $${(HS.mean_award / 1e6).toFixed(1)} million each.`,
     "BLS QCEW annual averages; signed federal award documents", "");
-  add("Scale", "withheld figures",
-    `The bureau withheld ${withheld} of the ${D.register.possible_cells} industry-county figures. The ${N(scale.bases.level)} is a floor.`,
-    QCEW, scale.vintage.as_of);
   add("Talent supply", "lag", `Polymer degrees lag the job figures by ${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years: ${D.asof.ipeds_year} against ${D.asof.qcew_year}.`,
     SOURCE["Talent supply"] + "; BLS QCEW", talent.vintage.as_of);
   const [p24, p25] = D.pay_series.slice(-2);
@@ -211,7 +207,8 @@ function drawWorkplaces() {
     QCEW + ", and the US", scale.vintage.as_of);
   const text = [
     q("# Five measures of the twelve-county polymer cluster, as the Polymer Industry Cluster Evidence Room printed them. One row per figure."),
-    q("# Sources: BLS QCEW annual averages (jobs, concentration, pay); IPEDS completions (degrees); USAspending and signed federal awards (contracting). Each row names its source and data date; the sentence in the text column states the figure's own basis."),
+    q(`# Sources and years: BLS QCEW annual averages, ${D.register.years[0]}–${D.register.years.at(-1)} (jobs, concentration, pay); IPEDS completions, ${D.completions[0].year}–${D.completions.at(-1).year} (degrees); USAspending prime-contract obligations by fiscal year and signed federal Notices of Award (contracting). Contract obligations are in 2025 dollars; award amounts are as the sentence states them.`),
+    q("# Each row names its source and data date. The sentence in the text column states the figure's own basis and unit; a bare figure takes its unit from that sentence."),
     q("# The figure column holds the number as printed; the text column holds the sentence it came from."),
     ["measure", "part", "figure", "text", "source", "data as of"].map(q).join(","),
     ...rows.map(r => r.map(q).join(","))].join("\n") + "\n";
