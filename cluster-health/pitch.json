@@ -1,6 +1,6 @@
 {
-  "reader": "A Northeast Ohio economic-development director or plastics and rubber plant owner asking whether the region’s polymer industry is growing or shrinking.",
-  "stakes": "A director reading the region’s plastics and rubber figures learns that jobs fell 10.3 percent from 2022 to 2025 while the number of workplaces held, so the loss came in jobs per workplace, not in the number of workplaces.",
+  "reader": "A Northeast Ohio economic-development director deciding whether the region’s plastics and rubber job loss since 2022 calls for a local response or is part of a national slide.",
+  "stakes": "A director learns that the region’s plastics and rubber jobs fell 10.3 percent from 2022 to 2025 while workplace counts held, and that the industry’s Ohio and US jobs fell too, more slowly, so the slide is national and its depth is local.",
   "idea": "From 2022 to 2025, private plastics and rubber jobs in the twelve counties fell 10.3 percent while workplaces rose 1.1 percent, a split that Ohio and US jobs data show was not the region’s alone.",
   "headline": "Jobs fell after 2022; workplace counts held steady"
 }
