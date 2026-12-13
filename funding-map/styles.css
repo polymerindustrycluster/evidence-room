@@ -208,12 +208,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .rcard-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .rcard-bar{margin-top:10px;height:6px;background:var(--pv-grid);overflow:hidden;display:flex}
-/* min-width keeps a $25K award visible as a sliver on the global scale — near zero is
-   the honest rendering, invisible is not */
-.rcard-bar span{height:100%;display:block;min-width:2px}
+.rcard-bar span{height:100%;display:block}
 .cards-note{font-size:var(--fs-4);color:var(--muted);margin:-14px 0 0}
-/* one card for a cohort of identical awards; the names stay, the nine slivers do not */
-.card-wide{grid-column:1 / -1}
+/* one card for a cohort of identical awards; the names stay, the nine slivers do not.
+   It keeps one column, so its bar track is as long as every other card's. */
 .rcard--group{cursor:default}
 .rcard--group:hover{border-color:var(--line);box-shadow:none}
 .rcard-names{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
@@ -290,7 +288,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   overscroll-behavior:contain}
 .panel.is-open{transform:none}
 .panel-inner{padding:30px clamp(22px,3vw,34px) 44px}
-.panel-close{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:40px;height:40px;
+.panel-close{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:44px;height:44px;
   border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;
   display:grid;place-items:center;color:var(--pv-ink)}
 .panel-close:hover{background:var(--alt);border-color:var(--eda)}
@@ -361,10 +359,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   .chart::after{content:none}
 }
 
-/* MOBILE REGISTER: one card per award, not a 700px table behind a sideways scroll.
-   At 375px the table's first paint was "SOURCE | PROGRA" — the two constant, least
-   informative columns, clipped mid-word, with recipient and amount off-screen. */
-@media (max-width:700px){
+/* ONE CARD PER AWARD AT EVERY WIDTH, not a 700px table behind a sideways scroll. At 375px
+   the table's first paint was "SOURCE | PROGRA", clipped mid-word; at 1440 it ran wider than
+   the text column with a pinned header row (12 December 2026). */
+@media all{
   .table-scroll{overflow-x:visible;border:0;background:none}
   .dtable{min-width:0;display:block}
   .dtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -404,3 +402,6 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 /* the evidence behind one award line, said beside its amount (ER-01, 4 October 2026) */
 .award-ev{margin:8px 0 0;font-size:var(--fs-4);line-height:1.5;color:var(--text)}
 .award-ev b{font-weight:700}
+
+/* Every control a finger presses is at least 44px tall. */
+.finder,.btn,.seg button,.rname{min-height:44px}

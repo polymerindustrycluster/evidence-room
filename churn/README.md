@@ -76,10 +76,10 @@ Claim-carrying text is STATIC in `index.html` and the script that used to write 
 so there is exactly one copy of each sentence and the page still says what it found with
 JavaScript off: hero stat row, all four figure titles, the split and shop-floor ledes, the
 closer. `app.js` fills only what is genuinely computed or per-rendering — the county
-verdict, the payroll translator, the figure subtitles, source lines and the note box.
+verdict, the figure subtitles, source lines and the note box.
 `claims.json` is what stops those static strings drifting from the data.
 
-Every scale on this page except the flow chart's is a CONSTRUCTED unit (a share, a gap in
+Every scale on this page is a CONSTRUCTED unit (a share, a gap in
 percentage points), so each of those axis titles carries direction and each reference line
 is labeled by what crossing it means, never by its value alone. The arithmetic that builds
 the unit lives in the source line, not the axis and not the lede: `ratesrc` holds the churn
@@ -88,9 +88,8 @@ The narrow reference labels are end-anchored at the plot edge, so their characte
 what keeps them off the dots; lengthening one is a layout change, and `collide.mjs` is the
 check.
 
-Band 1 carries TWO figure titles and two subtitles, one per rendering, swapped by
-`.only-wide` / `.only-narrow`: below 760px the chart draws calendar years, so a title
-counting quarters would name marks the reader cannot see.
+Every chart draws its column layout at every width (12 December 2026), so each carries one
+title and one subtitle.
 
 ## Read before quoting anything from this page
 
@@ -217,3 +216,14 @@ python ../_data/build/verify_claims.py churn
 node ../tools/columns.mjs churn && node ../tools/centres.mjs ..
 node ../tools/textsize.mjs --mobile churn
 ```
+
+## Rebuild to the house standard, 12 December 2026
+
+The page opens on the quarterly rate with its 10.8% average drawn as a dashed line, the
+headline's own measure. The flow chart, the payroll calculator and the key-figure tile are
+gone: the standfirst states the average, and `key_figure` in claims.json carries it to the
+hub. The 17,725 headcount now sits in the sentence under the first chart's table view, and
+the job-count link follows that sentence (`#headcount`). The split chart is a gap in
+percentage points with the zero label in the margin. The four beats are: more jobs ended
+than started since 2023, six large plastics states, the age bands, and the counties. Every
+chart draws at column width (`.chart.narrow`). The pitch record is `pitch.json`.

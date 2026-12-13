@@ -37,7 +37,7 @@
  */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, chart, face, figures, N, CAT, INK} = PV;
+const {el, txt, ticks, frame, hoverable, tableView, chart, face, N, CAT, INK} = PV;
 /* Colour tokens only (onestyle): ink for the group the page is about, the axis grey for the
    rest, and a three-step ladder of tokens for the four ordinal education levels. */
 const GRAY = "#BDB7AC", MUTED = "#6A716D";
@@ -66,7 +66,7 @@ const short = a => M.metros[a].short;
 
 /* Row labels are presentation, not data: the federal titles run to eleven words. */
 const SHORT = {
-  "51-4072": "Molding machine setters", "51-2090": "Assemblers and fabricators",
+  "51-4072": "Molding and casting workers", "51-2090": "Assemblers and fabricators",
   "51-1011": "Production supervisors", "51-9061": "Inspectors and testers",
   "51-4021": "Extruding machine setters", "53-7062": "Laborers and material movers",
   "51-9041": "Forming and pressing machine setters", "53-7064": "Packers, hand",
@@ -85,7 +85,6 @@ const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "e
   "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen"];
 const Cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const tq = s => String(s).replace(/'/g, "\u2019");   // presentation only: data strings keep straight quotes in the file
-const MOBILE = matchMedia("(max-width: 760px)");
 
 /* CAVEAT INK GOES IN THE TABLE, NOT UNDER THE CHART.
    The budget is 45 visible words per figure: one source line and one limitation sentence.
@@ -108,6 +107,10 @@ const GROUPS = [
   {key: "hs", label: "High-school jobs", rows: D.pay.filter(r => grp(r.soc) === "hs").sort(byMedian)},
 ];
 const payRows = GROUPS.flatMap(G => G.rows);
+/* Ratios from the dollars, rounded once at display: the stored field is already rounded to thousandths. */
+payRows.forEach(r => Object.values(r.metros).forEach(c => {
+  if (!c.absent && r.national && r.national.median) c.median_vs_us = c.median / r.national.median;
+}));
 const paySoc = Object.fromEntries(payRows.map(r => [r.soc, r]));
 
 /* ---------------------------------------------------- the staffing mix, ordered and summed
@@ -167,9 +170,7 @@ const setters = MIX.find(m => m.soc === "51-4072");
 /* The one key figure. Under the 9 December template the page opens on the mix chart, with
    this one number below it; the other two cards (one job in nine, half of US setters) now
    live in the standfirst and the mix paragraph. */
-figures([
-  ["key", pct(D.mix_totals.production_share_pct), "jobs in itemized production occupations", `Of ${N(D.mix_totals.industry_emp_2024_k * 1000)} US plastics and rubber manufacturing jobs`, {scope: "occ-fourteen-share"}],
-]);
+/* No tile: the standfirst states the 58.7%, and claims.json key_figure carries it to the hub. */
 
 /* The one-occupation picker is cut (9 December template), so nothing is ever dimmed. */
 const SEL = null;
@@ -180,85 +181,39 @@ const dim = soc => SEL && soc !== SEL;
 const dimMix = soc => SEL && mixSoc[SEL] && soc !== SEL;
 
 /* --------------------------------------------------------- 1. staffing mix */
-function drawMix() { MOBILE.matches ? drawMixMobile() : drawMixDesktop(); }
-
-function drawMixDesktop() {
-  const rows = MIX;
-  const {svg, W, m, w} = chart("mix", {W: 1100, rows: rows.length, rowH: 30,
-    m: {t: 66, r: 250, b: 60, l: 290}});
-  const maxV = Math.max(...rows.map(r => r.pct_of_industry)) * 1.18;
-  const xs = v => m.l + (v / maxV) * w;                     // LINEAR from zero
-  frame(svg, {x: m.l, y: m.t, w, h: rows.length * 30, xs, ys: () => 0,
-    xt: ticks(0, maxV, 5), yt: [], xfmt: v => v + "%",
-    xlab: "Share of everyone employed in plastics and rubber manufacturing, US, 2024"});
-  /* THE SECOND SCALE, AND THE WORD THAT BROKE THE PAGE. This column read "how much of this
-     job is HERE, NOT ANYWHERE ELSE", where "here" meant this INDUSTRY. On a page whose
-     masthead names a regional organisation, a reader took "here" for Ohio and carried away
-     that half of America's molding-machine setters work in Northeast Ohio: the figures were
-     right and the frame made them false. The column now names its universe (everyone in the
-     US who holds the job) and its subject (this industry), and the word "here" is gone from
-     the chart at both widths. */
-  txt(svg, "US workers in this job:", {x: m.l + w + 12, y: m.t - 46, class: "pv-axlab"});
-  txt(svg, "the share employed", {x: m.l + w + 12, y: m.t - 26, class: "pv-axlab"});
-  txt(svg, "in this industry", {x: m.l + w + 12, y: m.t - 6, class: "pv-axlab"});
-  rows.forEach((r, i) => {
-    const g = el("g", dimMix(r.soc) ? {opacity: .18} : {}, svg);
-    const y = m.t + i * 30 + 6, bh = 18;
-    const distinctive = r.pct_of_occupation >= 40;
-    el("rect", {x: m.l, y, width: Math.max(2, xs(r.pct_of_industry) - m.l), height: bh,
-      fill: distinctive ? INK : GRAY, rx: 3}, g);
-    txt(g, name(r), {x: m.l - 12, y: y + bh - 4, "text-anchor": "end", class: "pv-lab"});
-    txt(g, pct(r.pct_of_industry), {x: xs(r.pct_of_industry) + 8, y: y + bh - 4, class: "pv-lab"});
-    txt(g, `${Math.round(r.pct_of_occupation)}%`,
-      {x: m.l + w + 12, y: y + bh - 4, class: distinctive ? "pv-lab" : "pv-labq"});
-    hoverable(el("rect", {x: 0, y: y - 6, width: W, height: bh + 12, fill: "transparent"}, g),
-      `<b>${r.bls_title}</b><br><span class="v">${pct(r.pct_of_industry)}</span> of the industry
-       &middot; <span class="v">${N(r.emp_2024_k * 1000)}</span> jobs, US 2024<br>
-       <span class="v">${pct(r.pct_of_occupation)}</span> of this occupation, across all
-       industries, works in plastics and rubber<br>projected ${r.change_pct_2024_34 >= 0 ? "+" : ""}${r.change_pct_2024_34}%
-       in the industry by 2034`,
-      `${r.bls_title}: ${pct(r.pct_of_industry)} of the industry; ${pct(r.pct_of_occupation)} of the occupation`);
-  });
-  /* THE TITLE'S BENCHMARK, DRAWN. The claim is that one floor occupation outweighs every
-     engineer and scientist combined, and the engineer/scientist sum is not a row on this
-     chart — most of those occupations are too small to be in the top fourteen. So it is a
-     reference line on the same share scale, labelled by meaning, and the reader can see
-     the top bar clear it. */
-  const ES = D.mix_totals.eng_sci_share_pct;
-  el("line", {x1: xs(ES), y1: m.t - 2, x2: xs(ES), y2: m.t + rows.length * 30,
-    stroke: INK, "stroke-width": 1.5, opacity: .4}, svg);
-  /* Named on the first line, and on the second what crossing it MEANS: the rule is only
-     worth drawing because bars pass it, and the count is read off the data, never typed. */
-  const past = rows.filter(r => r.pct_of_industry > ES).length;
-  txt(svg, `all engineers, scientists and technicians together: ${pct(ES)}`,
-    {x: xs(ES) + 8, y: m.t - 28, class: "pv-labq"});
-  txt(svg, `${WORDS[past] || past} occupations outweigh them on their own`,
-    {x: xs(ES) + 8, y: m.t - 10, class: "pv-labq"});
-}
+/* Every chart sits in the text column, so every width draws the column layout at that width. */
+const colW = id => Math.max(340, Math.round(document.getElementById(id).parentElement.clientWidth));
+function drawMix() { drawMixMobile(); }
 
 function drawMixMobile() {
   const rows = MIX;
-  const m = {t: 126, r: 12, b: 44, l: 12}, W = 375, rowH = 42;
+  const m = {t: 200, r: 12, b: 44, l: 12}, W = colW("mix"), rowH = 42;
   const H = m.t + rows.length * rowH + m.b;
   const {svg} = chart("mix", {W, H});
   const w = W - m.l - m.r;
   const maxV = Math.max(...rows.map(r => r.pct_of_industry)) * 1.18;
   const xs = v => m.l + (v / maxV) * w;
-  const ES = D.mix_totals.eng_sci_share_pct;
+  const ES = D.mix_totals.eng_sci_share_pct, PS = D.mix_totals.production_share_pct;
   const past = rows.filter(r => r.pct_of_industry > ES).length;
   /* THE SCOPE LINE COMES FIRST ON THE PHONE, because the phone's first paint of this chart
-     is the reader's first paint of any chart, and the number in the right-hand column is the
-     one the hero already showed them. */
-  txt(svg, "these figures count the whole country",
-    {x: m.l, y: m.t - 100, class: "pv-lab"});
+     is the reader's first paint of any chart. The production floor against half comes next:
+     it is the headline's test, and the fourteen rows below are a different set of jobs. */
+  txt(svg, "these figures count the whole country", {x: m.l, y: 20, class: "pv-lab"});
+  txt(svg, `production work: at least ${pct(PS)} of all jobs`, {x: m.l, y: 44, class: "pv-labq"});
+  const xp = v => m.l + v / 100 * w;
+  el("rect", {x: m.l, y: 52, width: w, height: 12, fill: GRAY, opacity: .35, rx: 3}, svg);
+  el("rect", {x: m.l, y: 52, width: xp(PS) - m.l, height: 12, fill: MUTED, rx: 3}, svg);
+  el("line", {x1: xp(50), y1: 52, x2: xp(50), y2: 64, stroke: "var(--paper)", "stroke-width": 2}, svg);
+  el("line", {x1: xp(50), y1: 64, x2: xp(50), y2: 70, stroke: INK, "stroke-width": 1.5}, svg);
+  txt(svg, "half", {x: xp(50), y: 82, "text-anchor": "middle", class: "pv-labq"});
+  txt(svg, `below: the ${WORDS[rows.length] || rows.length} largest, ${pct(topShare)} of all jobs`,
+    {x: m.l, y: 106, class: "pv-labq"});
   txt(svg, `rule: all engineers, scientists and technicians, ${pct(ES)}`,
-    {x: m.l, y: m.t - 78, class: "pv-labq"});
+    {x: m.l, y: 128, class: "pv-labq"});
   txt(svg, `${WORDS[past] || past} occupations outweigh them on their own`,
-    {x: m.l, y: m.t - 60, class: "pv-labq"});
-  txt(svg, "right of each row: of all US workers", {x: m.l, y: m.t - 32,
-    class: "pv-labq"});
-  txt(svg, "in the job, the share in this industry", {x: m.l, y: m.t - 14,
-    class: "pv-labq"});
+    {x: m.l, y: 146, class: "pv-labq"});
+  txt(svg, "right: of all US workers in the job, the", {x: m.l, y: 168, class: "pv-labq"});
+  txt(svg, "share in this industry; dark bar, two-fifths or more", {x: m.l, y: 186, class: "pv-labq"});
   rows.forEach((r, i) => {
     const g = el("g", dimMix(r.soc) ? {opacity: .18} : {}, svg);
     const y = m.t + i * rowH;
@@ -274,8 +229,11 @@ function drawMixMobile() {
        &middot; <span class="v">${pct(r.pct_of_occupation)}</span> of the occupation`,
       `${r.bls_title}: ${pct(r.pct_of_industry)} of the industry`);
   });
-  el("line", {x1: xs(ES), y1: m.t - 4, x2: xs(ES), y2: m.t + rows.length * rowH,
-    stroke: INK, "stroke-width": 1.5, opacity: .4}, svg);
+  /* The rule crosses only each row's bar band, never a row label, and skips rows whose
+     value label sits on it (a label runs about 48 units right of its bar's end). */
+  rows.filter(r => !(xs(ES) > xs(r.pct_of_industry) && xs(ES) < xs(r.pct_of_industry) + 54))
+    .forEach(r => { const i = rows.indexOf(r); el("line", {x1: xs(ES), y1: m.t + i * rowH + 16, x2: xs(ES),
+    y2: m.t + i * rowH + 34, stroke: INK, "stroke-width": 1.5, opacity: .4}, svg); });
   const ax = el("g", {}, svg);
   ticks(0, maxV, 4).forEach(v => txt(ax, v + "%", {x: xs(v), y: H - m.b + 18,
     class: "pv-tick", "text-anchor": "middle"}));
@@ -312,7 +270,7 @@ function drawMixMobile() {
      industry across the country, not inside Ohio.</p></details>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
-    `At national staffing shares, twelve PIC counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding-machine setters and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
+    `At national staffing shares, twelve PIC counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
 }
 
 /* ------------------------------------------------------------ 2. what it pays */
@@ -337,10 +295,10 @@ const bandNote = (key, compact) => {
     : `${lead} ${gap(A)} (${x(A)}) · Cleveland ${gap(C, "")} (${x(C)})`;
 };
 
-function drawPay() { MOBILE.matches ? drawPayDesktopish(false) : drawPayDesktopish(true); }
+function drawPay() { drawPayDesktopish(false); }
 
 function drawPayDesktopish(desktop) {
-  const W = desktop ? 1100 : 375;
+  const W = desktop ? 1100 : colW("pay");
   /* MEASURED STACKS, NOT TYPED DROPS. Every pair of lines in this chart that shares an x
      sat on a drop typed against the desktop face: the phone's two reading lines at the
      top (16 apart), each band's label and its note (18), and the two lines under the
@@ -479,7 +437,7 @@ function drawPayDesktopish(desktop) {
       });
       const cells = AREAS.map(a => {
         const c = r.metros[a];
-        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${x(c.median_vs_us)}, survey error ${c.mean_rse}%)`}`;
+        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${a === "10420" ? x(c.median_vs_us) + ", " : ""}survey error ${c.mean_rse}%)`}`;
       }).join("<br>");
       const p = r.projection;
       hoverable(el("rect", {x: 0, y: desktop ? y - rowH / 2 : y, width: W, height: rowH,
@@ -527,6 +485,10 @@ const LEVEL = AREAS.flatMap(a => levelRows(a).map(r => [a, r]));
    error above 10%" beside a column that shows each occupation's WIDEST metro only, so
    exactly one of the two was visible and a reader checking the sentence could not close it.
    Derived and named here, from the same cells the table prints. */
+const OVERLAP = payRows.filter(r => { const n = AREAS.filter(a => r.metros[a].absent).length; return n > 1 && n < AREAS.length; });
+/* Plain grouping, not Object.groupBy: older Safari lacks it. */
+const OVERLAP_BY = {};
+for (const r of OVERLAP) (OVERLAP_BY[AREAS.filter(a => r.metros[a].absent).map(short).join(" and ")] ??= []).push(r);
 const HIGH_RSE = AREAS.flatMap(a => payRows
   .filter(r => !r.metros[a].absent && r.metros[a].mean_rse > D.pay_totals.high_rse_threshold_pct)
   .map(r => [a, r]))
@@ -560,34 +522,39 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
        before the methodology box, forty screens down, spelled them out. A column header is
        prose and gets the same first-contact translation as a sentence. */
     ["Occupation", "Schooling band", "United States", ...AREAS.map(a => short(a)),
-     "Widest survey error in any metro", "Projected openings a year, NE Ohio 2022–32"],
+     "Widest survey error on the mean wage, any metro", "Projected openings a year, NE Ohio 2022–32"],
     payRows.map(r => [r.occupation,
       {deg: "Degree", mid: "In between", hs: "High school"}[grp(r.soc)],
       money(r.national && r.national.median),
-      ...AREAS.map(a => r.metros[a].absent ? "withheld" : `${money(r.metros[a].median)} (${x(r.metros[a].median_vs_us)})`),
-      pct(Math.max(...AREAS.filter(a => !r.metros[a].absent).map(a => r.metros[a].mean_rse), 0)),
+      /* Only Akron, the drawn column, carries its ratio; the others sit beside the US dollars. */
+      ...AREAS.map(a => r.metros[a].absent ? "withheld"
+        : a === "10420" ? `${money(r.metros[a].median)} (${x(r.metros[a].median_vs_us)})` : money(r.metros[a].median)),
+      AREAS.every(a => r.metros[a].absent) ? "withheld"
+        : pct(Math.max(...AREAS.filter(a => !r.metros[a].absent).map(a => r.metros[a].mean_rse))),
       r.projection ? N(r.projection.openings_annual) : "—"])),
-    `The metro areas neither sit inside the twelve Polymer Industry Cluster counties nor
-     cover them exactly, so the columns sit side by side and are never summed.
+    `The metro areas do not match the twelve Polymer Industry Cluster counties, so the
+     columns are never summed.
      ${Cap(WORDS[D.pay_totals.absent_everywhere.length] || String(D.pay_totals.absent_everywhere.length))}
      occupation is withheld in all four metros, and the rest of the gap between
-     ${T.occupations} and each metro&rsquo;s published count is withheld in that metro
-     alone: ${AREAS.map(a => `${short(a)} ${T.disclosed[a]}`).join(", ")}.
+     ${T.occupations} and each metro&rsquo;s published count is withheld metro by metro:
+     ${AREAS.map(a => `${short(a)} ${T.disclosed[a]}`).join(", ")}. Some of those gaps
+     overlap: ${Object.entries(OVERLAP_BY)
+       .map(([where, rs]) => { const n = rs.map(r => r.occupation.toLowerCase());
+         return `${n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n.at(-1) : n[0]} are withheld in ${where}`; }).join("; ")}.
      ${Cap(WORDS[HIGH_RSE.length] || String(HIGH_RSE.length))} metro figures carry a survey error
      (the relative standard error, the sampling error as a share of the estimate) above
      ${T.high_rse_threshold_pct}% of the average wage, wide enough to move them:
      ${HIGH_RSE.map(([a, r]) => `${name(r)} in ${short(a)} (${pct(r.metros[a].mean_rse)})`).join(" and ")}.
      The column above carries only each occupation&rsquo;s widest metro, so
      ${WORDS[HIGH_RSE.length - HIGH_RSE_SHOWN] || HIGH_RSE.length - HIGH_RSE_SHOWN} of them
-     is not visible there. Being paid above the national median means exactly that, a higher
-     figure in dollars: ${WORDS[narrowLeads.length] || narrowLeads.length} of the metro
-     figures clear their national median by under $100, which on a survey estimate is a tally
-     entry and not a ranking, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
+     is not visible there. ${Cap(WORDS[narrowLeads.length] || String(narrowLeads.length))} of the metro
+     figures clear their national median by under $100, a tally entry on a survey estimate
+     rather than a ranking, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
      the dollar and count as neither
      (${LEVEL.map(([a, r]) => `${name(r)} in ${short(a)}`).join(", ")}). Projected
      openings are Ohio Department of Job and Family Services 2022&ndash;2032 modelled paths
      with no confidence band, for the eighteen-county JobsOhio Northeast region, which
-     contains all twelve counties and more. What a dollar buys in each metro is the
+     contains all twelve counties. What a dollar buys in each metro is the
      <a href="../realwage/">real-wage page</a>&rsquo;s question.`);
   document.getElementById("paysrc").innerHTML =
     `Occupational Employment and Wage Statistics, May 2024.`;
@@ -639,60 +606,11 @@ const degreeMark = (g, r, xs, y, bh) => {
 const eduName = r => onetCode(r) === r.soc ? r.occupation
   : `${r.occupation} (${r.onet_title} in the database, ${r.join.replace("O*NET ", "")})`;
 
-function drawEdu() { MOBILE.matches ? drawEduMobile() : drawEduDesktop(); }
-
-function drawEduDesktop() {
-  const rows = eduRows;
-  const {svg, W, m, w} = chart("edu", {W: 1100, rows: rows.length, rowH: 24,
-    m: {t: 66, r: 200, b: 60, l: 290}});
-  const xs = v => m.l + (v / 100) * w;
-  frame(svg, {x: m.l, y: m.t, w, h: rows.length * 24, xs, ys: () => 0,
-    xt: [0, 25, 50, 75, 100], yt: [], xfmt: v => v + "%",
-    xlab: "Share of surveyed workers and experts reporting each level as required"});
-  /* The Zone column ran unlabelled: a reader met "Zone 4" with nothing to say whether four
-     was a lot, and the term itself was defined in a paragraph most readers reach the chart
-     before. The header now names the term AND gives its reading, at the point of use. */
-  txt(svg, "Job Zone:", {x: m.l + w + 12, y: m.t - 46, class: "pv-axlab"});
-  txt(svg, "preparation needed,", {x: m.l + w + 12, y: m.t - 26, class: "pv-axlab"});
-  txt(svg, "1 low, 5 high", {x: m.l + w + 12, y: m.t - 6, class: "pv-axlab"});
-  /* Same tint, same six rows, same order as the pay chart's degree band: the reader can
-     carry the shape from one chart to the other without re-reading the labels. */
-  el("rect", {x: 0, y: m.t, width: W, height: nDeg * 24,
-    fill: "rgba(12,100,115,.055)"}, svg);
-  /* THE TEST THE SECTION TURNS ON, DRAWN. "Degree-MAJORITY" is a claim about half, and the
-     reader had no half to check it against: every bar runs the full width, so the only
-     thing that varies is where the dark begins. Labelled by what crossing means. */
-  el("line", {x1: xs(50), y1: m.t - 2, x2: xs(50), y2: m.t + rows.length * 24,
-    stroke: INK, "stroke-width": 1.5, opacity: .4}, svg);
-  txt(svg, "half the reports", {x: xs(50) + 8, y: m.t - 26, class: "pv-labq"});
-  txt(svg, "a notch left of this rule: most say a degree",
-    {x: xs(50) + 8, y: m.t - 8, class: "pv-labq"});
-  rows.forEach((r, i) => {
-    const g = el("g", dim(r.soc) ? {opacity: .18} : {}, svg);
-    const y = m.t + i * 24 + 4, bh = 16;
-    let acc = 0;
-    BINS.forEach(([k, , col]) => {
-      const v = r.bins[k] || 0;
-      if (v > 0) el("rect", {x: xs(acc), y, width: Math.max(0, xs(acc + v) - xs(acc)),
-        height: bh, fill: col}, g);
-      acc += v;
-    });
-    degreeMark(g, r, xs, y, bh);
-    txt(g, name(r), {x: m.l - 12, y: y + bh - 3, "text-anchor": "end", class: "pv-lab"});
-    txt(g, r.job_zone ? `Zone ${r.job_zone <= 2 ? "1–2" : r.job_zone}` : "",
-      {x: m.l + w + 12, y: y + bh - 3, class: "pv-labq"});
-    const desc = (r.description || "").split(". ")[0];
-    hoverable(el("rect", {x: 0, y: y - 4, width: W, height: bh + 8, fill: "transparent"}, g),
-      `<b>${r.occupation}</b><br>${BINS.map(([k, l]) => `${l}: <span class="v">${pct(r.bins[k])}</span>`).join("<br>")}
-       <br>most reported: ${modalCell(r)} (${pct(r.modal.pct)})<br>${r.job_zone_name}
-       ${desc ? `<br><i>${desc}.</i>` : ""}<br><span style="font-size:12px">database occupation: ${r.onet_title}, ${r.join}</span>`,
-      `${r.occupation}: ${BINS.map(([k, l]) => `${l} ${pct(r.bins[k])}`).join(", ")}; ${r.job_zone_name}`);
-  });
-}
+function drawEdu() { drawEduMobile(); }
 
 function drawEduMobile() {
   const rows = eduRows;
-  const m = {t: 56, r: 12, b: 44, l: 12}, W = 375, rowH = 40;
+  const m = {t: 56, r: 12, b: 44, l: 12}, W = colW("edu"), rowH = 40;
   const H = m.t + rows.length * rowH + m.b;
   const {svg} = chart("edu", {W, H});
   const w = W - m.l - m.r;
@@ -783,7 +701,7 @@ const LATE = progYears.filter(y => +y > 2020);
 const earlyMean = EARLY.reduce((s, y) => s + polyByYear[y], 0) / EARLY.length;
 const halfEarly = earlyMean / 2;
 
-function drawTrend() { MOBILE.matches ? drawTrendAt(375, true) : drawTrendAt(678, false); }
+function drawTrend() { drawTrendAt(colW("trend"), true); }
 
 function drawTrendAt(W, phone) {
   const m = phone ? {t: 74, r: 118, b: 58, l: 34} : {t: 58, r: 178, b: 58, l: 50};
@@ -854,58 +772,11 @@ function drawTrendAt(W, phone) {
           : {x: m.l + w, y: m.t - 12, "text-anchor": "end", class: "pv-labq"});
 }
 
-function drawProg() { MOBILE.matches ? drawProgMobile() : drawProgDesktop(); }
-
-function drawProgDesktop() {
-  const rows = progRows;
-  const {svg, W, m, w} = chart("prog", {W: 1100, rows: rows.length, rowH: 30,
-    m: {t: 44, r: 214, b: 60, l: 400}});
-  const maxV = Math.max(...rows.map(r => r.window_avg)) * 1.1;
-  const xs = v => m.l + (v / maxV) * w;                     // LINEAR from zero
-  frame(svg, {x: m.l, y: m.t, w, h: rows.length * 30, xs, ys: () => 0,
-    xt: ticks(0, maxV, 5), yt: [], xfmt: v => v,
-    xlab: `Degrees conferred a year, average of ${WIN[0]}–${WIN[WIN.length - 1]}`});
-  const instShort = s => s.replace("University of Akron", "Akron").replace("Case Western Reserve University", "Case Western")
-    .replace("Kent State University", "Kent State");
-  const progName = s => s === "Polymer/Plastics Engineering" ? "Polymer engineering"
-    : s.charAt(0) + s.slice(1).toLowerCase();
-  rows.forEach((r, i) => {
-    const y = m.t + i * 30 + 6, bh = 18;
-    el("rect", {x: m.l, y, width: Math.max(2, xs(r.window_avg) - m.l), height: bh,
-      fill: r.group === "polymer" ? INK : GRAY, rx: 3}, svg);
-    txt(svg, `${instShort(r.institution)} · ${progName(r.program)} · ${r.award.toLowerCase()}`,
-      {x: m.l - 12, y: y + bh - 4, "text-anchor": "end", class: "pv-lab"});
-    txt(svg, r.window_avg.toFixed(1), {x: xs(r.window_avg) + 8, y: y + bh - 4, class: "pv-lab"});
-    const yrs = Object.entries(r.by_year).map(([yy, v]) => `${yy}: ${v}`).join(" · ");
-    hoverable(el("rect", {x: 0, y: y - 6, width: W, height: bh + 12, fill: "transparent"}, svg),
-      `<b>${r.institution}</b><br>${r.program} (CIP ${r.cip.slice(0, 2)}.${r.cip.slice(2)}), ${r.award}
-       <br>${PT.latest_year}: <span class="v">${r.latest}</span> &middot; ${WIN[0]}–${WIN[WIN.length - 1]}
-       average <span class="v">${r.window_avg}</span><br><span style="font-size:12px">${yrs}</span>`,
-      `${r.institution}, ${r.program}, ${r.award}: ${r.window_avg} a year`);
-  });
-  /* Group brackets in the right rail: the pipeline finding drawn as group structure
-     (the wages-page pattern). */
-  const rail = m.l + w + 14;
-  const bracket = (i0, i1, color) => el("path",
-    {d: `M${rail + 5},${m.t + i0 * 30 + 4} h-5 V${m.t + (i1 + 1) * 30 - 4} h5`,
-     fill: "none", stroke: color, "stroke-width": 1.6}, svg);
-  const lines = (ls, y0, color) => ls.forEach((s, i) => {
-    const a = {x: rail + 12, y: y0 + i * 17, class: i ? "pv-labq" : "pv-lab"};
-    if (!i) a.fill = color;
-    txt(svg, s, a);
-  });
-  /* The brackets now name the two groups and nothing else. The decline they used to carry
-     in four lines of side text is the chart above, where a time claim belongs. */
-  bracket(0, nPoly - 1, INK);
-  lines(["Polymer programs", `${nPoly} of ${rows.length} rows`], m.t + 22, INK);
-  bracket(nPoly, rows.length - 1, GRAY);
-  lines(["Materials programs", `${rows.length - nPoly} rows`],
-    m.t + nPoly * 30 + 22, MUTED);
-}
+function drawProg() { drawProgMobile(); }
 
 function drawProgMobile() {
   const rows = progRows;
-  const m = {t: 46, r: 12, b: 44, l: 12}, W = 375, rowH = 42;
+  const m = {t: 46, r: 12, b: 44, l: 12}, W = colW("prog"), rowH = 42;
   const H = m.t + rows.length * rowH + m.b;
   const {svg} = chart("prog", {W, H});
   const w = W - m.l - m.r;
@@ -991,8 +862,8 @@ document.getElementById("footlicense").textContent = D.onet_attribution;
 /* --------------------------------------------------------------------- assemble */
 function drawAll() { drawMix(); drawPay(); drawEdu(); drawTrend(); drawProg(); }
 drawAll();
-MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
-                        : MOBILE.addListener(drawAll);
+let lastColW = colW("mix");
+addEventListener("resize", () => { if (colW("mix") !== lastColW) { lastColW = colW("mix"); drawAll(); } });
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js.
  *
