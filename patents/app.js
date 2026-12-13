@@ -7,7 +7,7 @@
  */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, chart, figures, tableView, hoverable, N, GRAY, INK} = PV;
+const {el, txt, ticks, frame, chart, hoverable, N, GRAY, INK} = PV;
 
 const D = await PV.data("patents.json");
 const G = await PV.data("patents-no-us-inventor.json");
@@ -17,20 +17,6 @@ const BASE = C[0], LAST = C.at(-1);
 const idx = (r, k) => r[k] / BASE[k] * 100;
 
 const OHIO = INK, ALL = "#5f6663", US = "#bdb7ac", WARN = "#C85F0C";
-
-/* ---------------------------------------------------------------- hero stats */
-figures([
-  ["key", Math.round((1 - LAST.us_inv / BASE.us_inv) * 100) + "%",
-   "fall in American polymer filings since 2015",
-   "while American patenting overall fell " +
-     Math.round((1 - LAST.us_inv_all / BASE.us_inv_all) * 100) + "%", {scope: "pat-two-by-two"}],
-  ["", N(LAST.ohio), "polymer applications filed from Ohio, 2023",
-   Math.round((1 - LAST.ohio / BASE.ohio) * 100) +
-     "% below 2015, in step with American polymer filings", {scope: "pat-hero-fall"}],
-  ["", (BASE.ohio / BASE.us_inv * 100).toFixed(1) + "% → " +
-       (LAST.ohio / LAST.us_inv * 100).toFixed(1) + "%",
-   "Ohio’s share of American polymer filings", "held near one in ten", {scope: "pat-share-held"}],
-]);
 
 /* ------------------------------------------------- chart 1: the three lines */
 function drawIdx() {
@@ -93,9 +79,9 @@ function drawIdx() {
   if (!mob) {
   const ax = xs(2020.4);
   const ay = ys((idx(LAST, "us_inv") + idx(LAST, "ohio_all")) / 2);
-  txt(svg, "American polymer fell;", {x: ax, y: ay - 8,
+  txt(svg, "US polymer filings fell much", {x: ax, y: ay - 8,
     "text-anchor": "middle", class: "pv-lab", fill: OHIO});
-  txt(svg, "American patenting did not", {x: ax, y: ay + 10,
+  txt(svg, "faster than filings overall", {x: ax, y: ay + 10,
     "text-anchor": "middle", class: "pv-labq"});
   }
 
@@ -109,11 +95,6 @@ function drawIdx() {
       `<br>US, all classes <span class="v">${idx(r, "us_inv_all").toFixed(1)}</span>`, String(y));
   });
 
-  document.getElementById("idxtable").innerHTML =
-    tableView("idxtable", "Indexed to 2015 = 100, complete years, US inventor addresses",
-    ["Year", "Ohio polymer", "US polymer", "Ohio all classes", "US all classes"],
-    C.map(r => [r.year, idx(r, "ohio").toFixed(1), idx(r, "us_inv").toFixed(1),
-                idx(r, "ohio_all").toFixed(1), idx(r, "us_inv_all").toFixed(1)]));
 }
 
 /* ------------------------------------------- chart 2: the level and the lag */
@@ -143,30 +124,16 @@ function drawBars() {
     hoverable(el("rect", a, svg),
       `<b>${r.year}</b><br>${N(r.ohio)} filed` +
       (r.complete ? "" : "<br>still filling: after the 2023 cutoff"), String(r.year));
+    if (!mob || i % 2 === 0) txt(svg, N(r.ohio), {x: xs(i), y: ys(r.ohio) - 4, "text-anchor": "middle", class: "pv-lab",
+      fill: r.complete ? INK : WARN});
   });
 
-  /* Annotations last (house smell list). */
-  const li = ROWS.indexOf(LAST);
-  txt(svg, "complete through here", {x: xs(li), y: ys(LAST.ohio) - 22,
-    "text-anchor": mob ? "end" : "middle", class: "pv-lab", fill: "#3a4448"});
-  el("line", {x1: xs(li), y1: ys(LAST.ohio) - 17, x2: xs(li), y2: ys(LAST.ohio) - 4,
-    stroke: "#3a4448", "stroke-width": 1.2}, svg);
-  const tallestHollow = Math.max(...ROWS.filter(r => !r.complete).map(r => r.ohio));
-  txt(svg, "the lag, not a collapse", {x: m.l + w,
-    y: ys(tallestHollow) - 12, "text-anchor": "end", class: "pv-lab", fill: WARN});
+  /* Annotations last (house smell list); the subtitle names the complete years. In the top margin, clear of every bar. */
+  txt(svg, "still being published", {x: m.l + w, y: m.t - 10, "text-anchor": "end", class: "pv-lab", fill: WARN});
 
-  document.getElementById("barstable").innerHTML =
-    tableView("barstable", "Ohio polymer applications by filing year",
-    ["Year", "Filed", "Status"],
-    ROWS.map(r => [r.year, N(r.ohio), r.complete ? "complete" : "still filling (after cutoff)"]));
 }
 
-/* --------------------------------------------------- the city table, plain */
-document.getElementById("citytable").innerHTML =
-  tableView("citytable", "Anchor-city counts, complete years. Small numbers; no ranking.",
-  ["Year", "Akron", "Cleveland", "Canton", "Youngstown"],
-  C.map(r => [r.year, r.akron, r.cleveland, r.canton, r.youngstown]));
-
+/* The four tables are written into the page by _data/build/render_static.py, so they work without scripting. */
 function drawAll() { drawIdx(); drawBars(); }
 drawAll();
 let pending = false;
@@ -175,18 +142,6 @@ addEventListener("resize", () => {
   pending = true;
   requestAnimationFrame(() => { pending = false; drawAll(); });
 }, {passive: true});
-
-const share = (count, total) => (100 * count / total).toFixed(2);
-const grantHead = ["Grant year", "Grants", "With a US inventor address", "All inventor addresses abroad",
-  "Unresolved", "Share with no US inventor address"];
-document.getElementById("grant-year-table").innerHTML = `<table>
-  <caption>US polymer patent grants by grant year</caption>
-  <thead><tr>${grantHead.map(label => `<th scope="col">${label}</th>`).join("")}</tr></thead>
-  <tbody>${G.rows.map(r => `<tr><th scope="row">${r.year}</th>
-    <td>${N(r.grants)}</td><td>${N(r.with_us)}</td><td>${N(r.all_abroad)}</td><td>${N(r.unresolved)}</td>
-    <td>${share(r.all_abroad, r.grants)}–${share(r.all_abroad + r.unresolved, r.grants)}%</td></tr>`).join("")}
-  </tbody>
-</table>`;
 
 /* ---------------------------------------------------------- methodology box */
 D.meta.as_of = [D.meta.as_of || D.meta.fetched, G.meta.fetched].sort().at(-1);

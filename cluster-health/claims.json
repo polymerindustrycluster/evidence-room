@@ -1,5 +1,6 @@
 {
  "hero": "workplaces-recent-contrast",
+ "key_figure": {"value": "10.3%", "label": "fewer private plastics and rubber jobs", "claim": "workplaces-recent-contrast"},
  "_note": "This page restates a number from every page it links to, so every claim here re-runs against THAT PAGE'S OWN shipped data file and then checks the derived file this page renders from against the same recomputation. A correction upstream fails this page's gate instead of leaving a stale tile behind, and a derive script that was not re-run fails it too. The pattern is index/claims.json's; the paths climb out of cluster-health/data/ on purpose.",
  "data": {
   "h": "health.json",
@@ -35,7 +36,7 @@
  },
  "plant": [
   {
-   "text": "Your plant shares the region with about as many plastics and rubber workplaces as in 2022, each employing fewer people on average: PIC-12 jobs fell from 19,811 to 17,770 by 2025, while establishments moved from 361 to 365.",
+   "text": "Your plant shares the region with about as many plastics and rubber workplaces as in 2022, with fewer jobs per workplace across the region: PIC-12 jobs fell from 19,811 to 17,770 by 2025, while establishments moved from 361 to 365.",
    "claims": [
     "workplaces-recent-contrast"
    ]
@@ -74,9 +75,9 @@
   },
   {
    "id": "workplaces-recent-contrast",
-   "text": "PIC-12 private NAICS 326 jobs fell from 19,811 to 17,770 between 2022 and 2025; annual-average establishments moved from 361 to 365. All 132 county-year cells are disclosed and complete.",
+   "text": "PIC-12 private NAICS 326 jobs fell from 19,811 to 17,770 between 2022 and 2025, down 10.3 percent; annual-average establishments moved from 361 to 365. All 132 county-year cells are disclosed and complete.",
    "source": "BLS QCEW annual by-area extract; workplaces.json source_cells and receipt hashes; derive_health.py --workplaces-only --source-dir PATH --check; NAICS 326",
-   "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2022–2025 annual avg", "source": "BLS QCEW"},
+   "scope": {"industry": "NAICS 326", "place": "PIC-12", "period": "2022–2025 annual avg", "source": "BLS QCEW", "unchipped": "The key figure is stated in the standfirst, which names the industry, the twelve counties and the years; the scope prints in the page's no-script list of what the headline figures cover."},
    "assert": "(lambda e: e['ownership'] == '5' and e['naics'] == '326' and len(e['source_cells']) == 132 and len(set((r['area'],r['year']) for r in e['source_cells'])) == 132 and all(len([r for r in e['source_cells'] if r['year']==y]) == 12 for y in range(2015,2026)) and [(r['jobs'],r['establishments']) for r in e['groups'][0]['series'] if r['year'] in (2022,2025)] == [(19811,361),(17770,365)] and all(r[k] == sum(c[k] for c in e['source_cells'] if c['year']==r['year']) for r in e['groups'][0]['series'] for k in ('jobs','establishments')) and tofixed(e['groups'][0]['windows'][0]['jobs_pct'], 1) == '-10.3' and tofixed(e['groups'][0]['windows'][0]['establishments_pct'], 1) == '1.1')(D['workplaces'])",
    "actual": "D['workplaces']['groups'][0]['windows'][0]",
    "falsified_if": "One source cell is missing, duplicated, or revised, or the headline endpoints change. The source-specific completeness tests reject withheld zeros and absent annual endpoints.",
@@ -84,7 +85,7 @@
    "guards": "Jobs fell after 2022; workplace counts held steady",
    "counts": [
     {"figure": "fell 10.3 percent", "noun": "jobs"},
-    {"figure": "rose 1.1 percent", "noun": "establishments"}
+    {"figure": "rose 1.1 percent", "noun": ["establishments", "workplaces"]}
    ]
   },
   {

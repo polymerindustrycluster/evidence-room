@@ -162,8 +162,8 @@ def nojs_html(page: str) -> str:
         return ('<noscript><div class="wrap pv-nojs">'
                 "<p>This page\u2019s charts and how-we-checked box need JavaScript; the figures below are the text version, and its partner tables work without it.</p>"
                 f"{status}</div></noscript>")
-    if page in ("value-per-worker", "forty-billion"):
-        charts = "charts" if page == "value-per-worker" else "chart"
+    if page in ("value-per-worker", "forty-billion", "patents", "location-quotient", "cluster-health"):
+        charts = "chart" if page == "forty-billion" else "charts"
         return ('<noscript><div class="wrap pv-nojs">'
                 f"<p>To see this page’s {charts} you need JavaScript; the figures below are the text version.</p>"
                 f"{status}</div></noscript>")
@@ -590,6 +590,206 @@ def reach_regions(data: dict) -> dict[str, str]:
     }
 
 
+def forty_billion_regions(data: dict) -> dict[str, str]:
+    """Forty-billion's opening chart as a table, so its twin holds every bar without scripting."""
+    f = data["figures"]
+    rows = [("Claimed contribution to GDP", "No year given", "Ohio’s polymer industry", f'{f["claim"]["value"]}+'),
+            ("GDP", f["products"]["year"], "Plastics and rubber products", f["products"]["value"]),
+            ("Manufacturing value added", f["three"]["year"], f["three"]["scope"], f["three"]["value"]),
+            ("Manufacturing value added", f["proxy"]["year"], "Products, resins and synthetics", f["proxy"]["value"]),
+            ("Revenue estimate", f["revenue"]["year"], "Ohio share of two US markets", f["revenue"]["value"])]
+    body = "".join(f'<tr><th scope="row">{html.escape(m)}</th><td>{y}</td><td>{html.escape(c)}</td><td>${v}</td></tr>'
+                   for m, y, c, v in rows)
+    return {"amounts-table": (
+        '<details class="pv-table" data-pv-for="amounts"><summary>Table view: the five figures</summary>'
+        '<div class="pv-tablewrap"><table><caption>Billions of dollars</caption><thead><tr>'
+        '<th scope="col">Measure</th><th scope="col">Year</th><th scope="col">Covers</th><th scope="col">Billion dollars</th>'
+        f'</tr></thead><tbody>{body}</tbody></table></div></details>')}
+
+
+def value_per_worker_regions(data: dict) -> dict[str, str]:
+    """Value per worker's two Census charts as tables, so each twin holds its rows without scripting."""
+    pct = lambda v: ("−" if v < 0 else "+") + f"{abs(v):.2f}%"
+    def table(id_, summary, caption, head, rows):
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {summary}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    years = data["years"]
+    rates = [(y, f'${r["ohio"]["6"]["HOURS"]["ohio"]:.2f}', f'${r["ohio"]["6"]["HOURS"]["us_at_ohio_mix"]:.2f}',
+              pct(r["ohio"]["6"]["HOURS"]["gap_pct"])) for y, r in years.items()]
+    gap = lambda s: pct(s["gap_low_pct"]) if s["exact"] else f'{pct(s["gap_low_pct"])} to {pct(s["gap_high_pct"])}'
+    first, last = [{s["state"]: s for s in r["hourly_rank"]["6"]["included"]} for r in years.values()]
+    states = [(name, gap(first[name]), gap(row)) for name, row in last.items()]
+    return {
+        "rates-table": table("rates", "value added per production-worker hour", "Dollars per production-worker hour, each year’s prices",
+                             ["Year", "Ohio", "US at Ohio’s mix", "Ohio against the benchmark"], rates),
+        "states-table": table("states", "each state against its benchmark", "Gap against each state’s benchmark; a range where Census withholds hours",
+                              ["State", *years], states),
+    }
+
+
+def patents_regions(data: dict, grants: dict) -> dict[str, str]:
+    """Patents' three chart tables and its grant table, so each holds its rows without scripting."""
+    n = lambda v: f"{math.floor(v + 0.5):,}"
+    def table(id_, caption, head, rows):
+        label = caption.split(". ")[0]
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {label}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    rows = data["rows"]
+    done = [r for r in rows if r["complete"]]
+    base = done[0]
+    idx = lambda r, k: f"{r[k] / base[k] * 100:.1f}"
+    share = lambda c, t: f"{100 * c / t:.2f}"
+    grant_head = ["Grant year", "Grants", "With a US inventor address", "All inventor addresses abroad",
+                  "Unresolved", "Share with no US inventor address"]
+    grant_rows = "".join(
+        f'<tr><th scope="row">{r["year"]}</th><td>{n(r["grants"])}</td><td>{n(r["with_us"])}</td>'
+        f'<td>{n(r["all_abroad"])}</td><td>{n(r["unresolved"])}</td>'
+        f'<td>{share(r["all_abroad"], r["grants"])}–{share(r["all_abroad"] + r["unresolved"], r["grants"])}%</td></tr>'
+        for r in grants["rows"])
+    return {
+        "idxtable": table("idxtable", "Indexed to 2015 = 100, complete years, US inventor addresses",
+                          ["Year", "Ohio polymer", "US polymer", "Ohio all classes", "US all classes"],
+                          [(r["year"], idx(r, "ohio"), idx(r, "us_inv"), idx(r, "ohio_all"), idx(r, "us_inv_all")) for r in done]),
+        "barstable": table("barstable", "Ohio polymer applications by filing year", ["Year", "Filed", "Status"],
+                           [(r["year"], n(r["ohio"]), "complete" if r["complete"] else "still filling (after cutoff)") for r in rows]),
+        "citytable": table("citytable", "Anchor-city counts, complete years. Small numbers; no ranking.",
+                           ["Year", "Akron", "Cleveland", "Canton", "Youngstown"],
+                           [(r["year"], r["akron"], r["cleveland"], r["canton"], r["youngstown"]) for r in done]),
+        "grant-year-table": ('<table><caption>US polymer patent grants by grant year</caption><thead><tr>'
+                             + "".join(f'<th scope="col">{h}</th>' for h in grant_head)
+                             + f'</tr></thead><tbody>{grant_rows}</tbody></table>'),
+    }
+
+
+def location_quotient_regions(data: dict) -> dict[str, str]:
+    """Location quotient's chart tables, so each holds its rows without scripting; app.js
+    redraws only the trend table, when a reader picks another industry."""
+    def num(v):  # toLocaleString("en-US")
+        return f"{v:,.0f}" if v == int(v) else f"{v:,.3f}".rstrip("0")
+    def fx(v):  # app.js fx(): never a rounded-up digit, one decimal at 10 and above
+        s = f"{v:.1f}" if v >= 10 else f"{v:.2f}" if math.floor(v * 100 + 0.5) % 10 else f"{v:.1f}"
+        return s + "×"
+    def table(id_, caption, head, rows):
+        label = caption.split(". ")[0]
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {label}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    latest = data["meta"]["years"][1]
+    cnty = [a for a in data["areas"] if a["code"] not in ("39000", "US000")]
+    codes = {a["code"] for a in cnty}
+    cells = data["cells"]
+    comp = {(c["naics"], c["year"]): c for c in data["composite"]}
+    cell = {(c["name"], c["naics"], c["year"]): c for c in cells}
+    years = sorted({c["year"] for c in data["composite"]})
+
+    trend = sorted((c for c in data["composite"] if c["naics"] == "3255" and c["lq"]), key=lambda c: c["year"])
+    def nat_share(y):
+        v = [(c["emp"] / c["local_total"]) / c["lq"] for c in cells if c["year"] == y and c["naics"] == "3255"
+             and c["lq"] and c["emp"] and c["local_total"] and c["area"] in codes]
+        return sum(v) / len(v)
+    always = [a["code"] for a in cnty if all(any(c["year"] == y and c["area"] == a["code"] and c["naics"] == "3255"
+                                                 and c["lq"] for c in cells) for y in years)]
+    fixed = []
+    for y in years:
+        sel = [c for c in cells if c["year"] == y and c["naics"] == "3255" and c["area"] in always]
+        emp, tot = sum(c["emp"] for c in sel), sum(c["local_total"] for c in sel)
+        fixed.append((y, (emp / tot) / nat_share(y), emp))
+    def heat_key(a):
+        k = (cell.get((a["name"], "3255", latest)) or {}).get("lq")
+        return (0, -k) if k is not None else (1, -((cell.get((a["name"], "326", latest)) or {}).get("lq") or 0))
+    def missing(c):
+        if not c or (c.get("emp") is None and not c.get("suppressed")):
+            return "no row in the bureau’s file"
+        return "withheld" if c.get("suppressed") else "location quotient unavailable"
+    pts = [c for c in cells if c["year"] == latest and c["area"] in codes and c["lq"] and c["emp"]]
+    top = sorted(pts, key=lambda c: -c["lq"])[:12]
+    v = data["meta"]["verification"]
+    return {
+        "trend-table": table("trend", f'Concentration against the national share, by year · {trend[0]["label"]}',
+                             ["Year", "× the national share", "Jobs", "Separate sites", "Counties withheld",
+                              "Counties with no row in the bureau’s file"],
+                             [(c["year"], fx(c["lq"]), num(c["emp"]), num(c["estabs"]), c["counties_suppressed"],
+                               c["counties_no_row"]) for c in trend]),
+        "twist-table": table("twist", "Paint concentration on a fixed base and on the disclosed base, by year",
+                             ["Year", "Same five counties", "All disclosed", "Counties disclosed", "Fixed-base jobs"],
+                             [(y, fx(lq), fx(comp[("3255", y)]["lq"]), comp[("3255", y)]["counties_counted"], num(emp))
+                              for y, lq, emp in fixed]),
+        "heat-table": table("heat", f'Location quotient by county and industry, {latest} · '
+                                    f'{len(pts)} of {len(cnty) * len(data["naics"])} cells disclosed',
+                            ["County", *(n["label"].replace("&", "&amp;") for n in data["naics"])],
+                            [(a["name"], *((f'{c["lq"]:.2f}' if c and c.get("lq") is not None else missing(c))
+                                           for c in (cell.get((a["name"], n["code"], latest)) for n in data["naics"])))
+                             for a in sorted(cnty, key=heat_key)]),
+        "scatter-table": table("scatter", f"Concentration against employment, {latest}: the 12 highest of {len(pts)} disclosed readings",
+                               ["County", "Industry", "× the national share", "Jobs", "Separate sites"],
+                               [(c["name"], c["label"].replace("&", "&amp;"), fx(c["lq"]), num(c["emp"]), num(c["estabs"]))
+                                for c in top]),
+        "resid-table": table("resid", "Reproduction check against the bureau’s published location quotient",
+                             ["Measure", "Value"],
+                             [("Cells checked", num(v["cells_checked"])),
+                              ("Mean absolute error", f'{v["mean_abs_residual"]:.6f}'),
+                              ("Worst error", f'{v["max_abs_residual"]:.6f}'),
+                              ("Cells withheld by BLS", num(sum(1 for c in cells if c.get("suppressed"))))]),
+    }
+
+
+def cluster_health_regions(health: dict, places: dict) -> dict[str, str]:
+    """Cluster health's five chart tables, so each holds its rows without scripting."""
+    def n(v):  # Math.round(v).toLocaleString("en-US")
+        return f"{math.floor(v + 0.5):,}"
+    def loc(v):  # toLocaleString("en-US"): at most three decimals
+        return f"{v:,.3f}".rstrip("0").rstrip(".")
+    def js(v):  # String(v), with a true minus
+        return (str(int(v)) if v == int(v) else str(v)).replace("-", "−")
+    signed = lambda v: ("−" if v < 0 else "+") + f"{abs(v):.1f}%"
+    fmt = {"n": n, "x2": lambda v: f"{v:.2f}×", "x3": lambda v: f"{v:.3f}×", "usd_m2": lambda v: f"${v / 1e6:.2f}M"}
+    def point(s, side):
+        return f'{fmt[s["fmt"]](s[side]["value"])} in {s.get("year_prefix", "")}{s[side]["year"]}'
+    def table(id_, caption, head, rows):
+        label = caption.split(". ")[0]
+        heads = "".join(f'<th scope="col">{h}</th>' for h in head)
+        body = "".join("<tr>" + "".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{id_}"><summary>Table view: {label}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>{heads}</tr></thead>'
+                f'<tbody>{body}</tbody></table></div></details>')
+    tiles = health["tiles"]
+    return {
+        "workplaces-history": table("workplaces-history", "All eleven annual observations",
+                                    ["Year", "Annual-average jobs", "Annual-average establishments"],
+                                    [(r["year"], n(r["jobs"]), n(r["establishments"])) for r in places["groups"][0]["series"]]),
+        "workplaces-comparisons": table("workplaces-comparisons", "Ohio, US, bordering states and manufacturing",
+                                        ["Geography / industry", "Jobs change, 2022–2025", "Establishments change, 2022–2025"],
+                                        [(f'{g["name"]} / {g["naics"]}', signed(g["windows"][0]["jobs_pct"]),
+                                          signed(g["windows"][0]["establishments_pct"])) for g in places["groups"]]),
+        "workplaces-county-rows": table("workplaces-county-rows", "All twelve county contributions",
+                                        ["County", "Jobs, 2022", "Jobs, 2025", "Job change", "Establishments, 2022", "Establishments, 2025"],
+                                        [(r["name"], n(r["jobs_2022"]), n(r["jobs_2025"]), js(r["jobs_change"]),
+                                          n(r["establishments_2022"]), n(r["establishments_2025"])) for r in places["counties"]]),
+        "stand-table": table("stand", "Each measure in its latest year, against the lowest and highest years of its own published run",
+                             ["Measure", "Latest", "Its lowest year", "Its highest year", "Where it sits", "Better end"],
+                             [(t["dimension"], f'{fmt[s["fmt"]](s["value"])} in {s.get("year_prefix", "")}{s["year"]}',
+                               point(s, "low"), point(s, "high"), s["rank_words"][:1].upper() + s["rank_words"][1:], s["merit_short"])
+                              for t in sorted(tiles, key=lambda t: t["standing"]["position"]) for s in [t["standing"]]]),
+        "move-table": table("move", "This year’s change against each measure’s own record of year-to-year change",
+                            ["Measure", "This year", "What it usually moves", "Furthest it has moved", "Reading"],
+                            [(t["dimension"], t["direction"]["words"], loc(t["band"]["median_prior"]), loc(t["band"]["max_prior"]),
+                              f'{t["band"]["typicals"]:.2f} times its usual move')
+                             for t in sorted(tiles, key=lambda t: -t["band"]["typicals"])]),
+    }
+
+
 def collaboration_regions(data: dict) -> dict[str, str]:
     """Collaboration's three chart tables, so each fold holds its rows without scripting."""
     def table(caption, head, rows):
@@ -722,6 +922,11 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     out["realwage"] = realwage_regions(_load("realwage", "data", "realwage.json"))
     out["programs"] = programs_regions(_load("programs", "data", "viz-data.json"))
     out["reach"] = reach_regions(_load("reach", "data", "reach.json"))
+    out["forty-billion"] = forty_billion_regions(_load("forty-billion", "data", "forty-billion.json"))
+    out["value-per-worker"] = value_per_worker_regions(_load("value-per-worker", "data", "value-added.json"))
+    out["patents"] = patents_regions(_load("patents", "data", "patents.json"), _load("patents", "data", "patents-no-us-inventor.json"))
+    out["location-quotient"] = location_quotient_regions(_load("location-quotient", "data", "lq.json"))
+    out["cluster-health"] = cluster_health_regions(_load("cluster-health", "data", "health.json"), _load("cluster-health", "data", "workplaces.json"))
     out["revisions"] = revisions_regions(_load("revisions", "data", "revisions.json"))
     out["atlas"] = atlas_regions(_load("atlas", "data", "viz-data.json"), _load("_data", "SOURCES.json"))
     out["cost-scissors"] = cost_scissors_regions(_load("cost-scissors", "data", "scissors.json"))

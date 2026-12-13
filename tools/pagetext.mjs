@@ -76,6 +76,20 @@ for (const n of list) {
     while ((t = w.nextNode())) {
       const el = t.parentElement;
       if (el && el.closest(SKIP)) continue;
+      /* A table cell reads with its own column and row headings and the table's caption after it,
+         the words a reader takes it with, so a value binds to its header and never to
+         a neighbour's (PR #104 review: static tables). A swapped header fails. */
+      if (el?.closest("thead th")) { out.push(t.textContent + "."); continue; }  // a heading ends its own clause
+      const td = el?.closest("td");
+      if (td && td.closest("table")?.tHead) {
+        const tb = td.closest("table"), col = tb.tHead.rows[0]?.cells[td.cellIndex];
+        const row = td.parentElement.cells[0];
+        // a row heading that is itself a figure is data, not a label: repeating it would bind it to other columns
+        const rowHead = row?.localName === "th" && !/\d/.test(row.textContent) ? row.textContent : "";
+        const where = [col?.textContent, rowHead, tb.caption?.textContent].filter(Boolean).join(", ");
+        out.push(where ? `${t.textContent} (${where.replace(/[;.:?!]/g, ",")}).` : t.textContent);
+        continue;
+      }
       out.push(el?.closest("time") ? t.textContent.replace(/\d/g, "#") : t.textContent);
     }
     return out.join(" ").replace(/[\s ]+/g, " ").trim();

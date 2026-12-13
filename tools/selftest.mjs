@@ -1383,7 +1383,8 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static cards region is stale/,
    defect: "a hand-edited list headline differs from the story",
-   inject: s => s.replace("<h3>Paint is at least", "<h3>Paint is exactly")},
+   /* By slug, not by headline text: a headline rewrite left the old text matcher hitting nothing. */
+   inject: s => s.replace(/(data-slug="location-quotient"[^>]*>\s*<h3>)([^<]*)/, "$1Paint is exactly $2")},
 
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],

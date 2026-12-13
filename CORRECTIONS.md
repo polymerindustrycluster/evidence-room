@@ -17,6 +17,24 @@ page, the figure, and what you think it should be.
 
 Affected pages: *realwage*.
 
+## 2026-12-12 — County basis, region and plant wording, *cluster-health*
+
+**Correction, 12 December 2026:** The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years. They are counted on the 21 published every year since 2015. It said all three county measures use figures published every year; the wage median uses every pair published each year, so it can move when coverage changes. It said PIC still treats these twelve counties as its region, which it did until 3 November 2026. It named three universities for polymer degrees, when Kent State adds materials degrees only, and said no page here published exports or private investment, though one does. It called paint's 2025 fall purely a disclosure effect; changing coverage accounts for most of it, and what happened in the withheld counties is unknown. The plant box said workplaces each employed fewer people; the counts are regional totals, so it now says fewer jobs per workplace across the region. No figure changes.
+
+Affected pages: *cluster-health*.
+
+## 2026-12-12 — Labels, method and the paint fall, *location-quotient*
+
+**Correction, 12 December 2026:** The opening charts labelled plastics and rubber products “All plastics”; they now say “Plastics & rubber”. The method said the page could rank six industries. It ranks three, shows two of their components and one wider comparison. It said every county agrees on the national share to seven figures; the share is an average of estimates from rounded quotients, which differ slightly. It called paint's 2025 fall purely a disclosure effect; changing coverage accounts for most of it, and what happened in the withheld counties is unknown. The scatter said the highest ratios sit on the fewest jobs. The top ratio, Geauga resin at 22.7 times, rests on 491 jobs; Cuyahoga paint has the jobs. Labels that covered points on the scatter and the trend chart have moved. No figure changes.
+
+Affected pages: *location-quotient*.
+
+## 2026-12-12 — US filings overall and the newest years, *patents*
+
+**Correction, 12 December 2026:** A chart note said American patenting did not fall. Filings with a US inventor across all technologies fell 2 percent from 2015 to 2023; the note now says US polymer filings fell much faster than filings overall. The page said the newest bars always look like a collapse and never are, and that they were filling, not falling. Late publication undercounts them, so they cannot yet show a trend either way, and even a complete year can still grow. The closer said polymer filings fell over “eight complete years”; it now names 2015 to 2023. No figure changes.
+
+Affected pages: *patents*.
+
 ## 2026-12-12 — What a recipient is, and the sorted total, *funding-map*
 
 **Correction, 12 December 2026:** The page counted its twenty-one recipients as organizations. Two of the nine largest are not organizations: the Polymer Pilot Facility and regional workforce training. The page now says a recipient is the final organization, facility or program on an award line, never a go-between such as Bounce Innovation Hub, which runs Synthe6. On phones, the cards sorted by amount or by name printed $85.34M above twenty-one rows that add to $79.2M; the total now sums its rows. The chart also called the $3.52M committed to Bounce Innovation Hub for Synthe6 "not yet named"; it is already in a signed sub-grant with no named awards yet, unlike the $2.64M of Translational R&D, which has no sub-grant yet. On narrow screens the scale note described the diagram's ribbons and bands, and the Ohio Innovation Hub panel described bands the cards do not draw; both now describe the cards.

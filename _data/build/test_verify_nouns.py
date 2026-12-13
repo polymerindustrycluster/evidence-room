@@ -289,6 +289,19 @@ class CheckPageTest(unittest.TestCase):
         self.assertEqual(len(results), 1)
         self.assertTrue(results[0]["ok"], results[0])
 
+    def test_table_cell_binds_to_its_own_column_header(self):
+        # PR #104 review: a static table value reads with its column heading, so it passes
+        # under the right header and fails when the headers are swapped.
+        table = ("<table><caption>Index, complete years</caption><thead><tr><th>Year</th>"
+                 "<th>{a}</th><th>{b}</th></tr></thead><tbody><tr><th>2023</th>"
+                 "<td>75.2</td><td>78.2</td></tr></tbody></table>")
+        claims = [{"id": "c1", "counts": [{"figure": "75.2", "noun": ["Ohio polymer"]}]}]
+        self._make_page("rightheader", table.format(a="Ohio polymer", b="US polymer"), claims, rendered=False)
+        self._make_page("swappedheader", table.format(a="US polymer", b="Ohio polymer"), claims, rendered=False)
+        render(vn.WEB)
+        self.assertTrue(vn.check_page("rightheader")[0]["ok"])
+        self.assertFalse(vn.check_page("swappedheader")[0]["ok"])
+
     def test_figure_with_wrong_noun_nearby_fails(self):
         # The atlas shape: the right number, the wrong word beside it.
         self._make_page(
