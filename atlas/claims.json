@@ -104,6 +104,14 @@
       "falsified_if": "A record among the twelve largest files no polymer-coded award in a new year's data."
     },
     {
+      "id": "atlas-small-silent",
+      "text": "Strip chart title: the largest records reported in 2023; most small ones did not. Of the 74 records at or below the median of 15 lifetime completions, 9 reported a polymer-coded award in 2023; of the 73 above it, 32 did.",
+      "source": "atlas/data/viz-data.json dots and off_projection, total_awards and active_programs",
+      "assert": "(lambda A: (lambda s: len(s) == 74 and sum(1 for d in s if d['active_programs'] > 0) == 9)([d for d in A if d['total_awards'] <= 15]) and sum(1 for d in A if d['total_awards'] > 15 and d['active_programs'] > 0) == 32)(D['dots'] + D['off_projection'])",
+      "actual": "(sum(1 for d in D['dots'] + D['off_projection'] if d['total_awards'] <= 15 and d['active_programs'] > 0), sum(1 for d in D['dots'] + D['off_projection'] if d['total_awards'] > 15 and d['active_programs'] > 0))",
+      "falsified_if": "A revision leaves half or more of the small records reporting in the newest year."
+    },
+    {
       "id": "atlas-half-small",
       "text": "First beat's lede: half of the 147 institution records hold 15 completions or fewer over the 33 years 1991–2023 (the median record is 15).",
       "source": "atlas/data/viz-data.json dots and off_projection, total_awards",

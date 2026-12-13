@@ -26,7 +26,7 @@ materials teaching absent from the census. One school can hold multiple identifi
 ```
 index.html          page shell
 app.js              the map, the largest-records chart, and their table twins
-claims.json         13 assertions — 11 machine-checked, 2 manual
+claims.json         14 assertions — 12 machine-checked, 2 manual
 data/viz-data.json  THE DATA (~150 KB, mostly basemap paths). Its builder does not
                     exist; corrections go through _data/build/atlas_reprojection_patch.py.
 INTEGRATION-NOTE.md what the controller had to wire; all of it was done on 2026-08-31
