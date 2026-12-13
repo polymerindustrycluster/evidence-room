@@ -223,6 +223,9 @@ redraw();
 MOBILE.addEventListener ? MOBILE.addEventListener("change", redraw)
                         : MOBILE.addListener(redraw);
 
+/* Page-local copy of the baseline note: the tiles it described left the page on
+   13 December 2026, so it now names the tables and the download. health.json is unchanged. */
+D.meta.baseline = "Each measure is read against a stated baseline, with its reason in the download. PIC has set no target for any of these five measures, so none is a distance from a target. The tables report instead where the latest level sits in the same measure’s own published range, which end of that range is the better one for the region where there is one, and how far this year’s step was by that measure’s own history. The five are never added into a score, because that would need weights nobody has set.";
 const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
   definitions: `Every figure is recomputed by <span class="mono">derive_health.py</span>, which
     reads the published data files of six other pages in the Evidence
