@@ -1801,6 +1801,13 @@
   ],
   "occupations": [
    {
+    "id": "2026-12-13-1",
+    "date": "2026-12-13",
+    "title": "Occupation labels that named setters alone, occupations",
+    "first": "Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-12-9",
     "date": "2026-12-12",
     "title": "Occupation group, wage ratios and a missing survey error, occupations",

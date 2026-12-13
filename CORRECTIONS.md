@@ -11,6 +11,11 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Occupation labels that named setters alone, *occupations*
+
+**Correction, 13 December 2026:** Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters. Each covers setters, operators and tenders, and the labels now say so. The survey-error note on the metro pay line now says it is the mean’s survey error. No figure changes.
+
+Affected pages: *occupations*.
 ## 2026-12-12 — Two price indexes in the price strip and table, *realwage*
 
 **Correction, 12 December 2026:** The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.

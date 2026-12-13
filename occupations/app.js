@@ -68,13 +68,13 @@ const short = a => M.metros[a].short;
 const SHORT = {
   "51-4072": "Molding and casting workers", "51-2090": "Assemblers and fabricators",
   "51-1011": "Production supervisors", "51-9061": "Inspectors and testers",
-  "51-4021": "Extruding machine setters", "53-7062": "Laborers and material movers",
-  "51-9041": "Forming and pressing machine setters", "53-7064": "Packers, hand",
+  "51-4021": "Extruding machine setters, operators, tenders", "53-7062": "Laborers and material movers",
+  "51-9041": "Forming and pressing setters, operators, tenders", "53-7064": "Packers, hand",
   "51-9197": "Tire builders", "49-9041": "Industrial machinery mechanics",
   "49-9071": "Maintenance and repair workers", "43-5071": "Shipping and receiving clerks",
-  "17-2112": "Industrial engineers", "51-4031": "Cutting and press machine setters",
-  "51-4081": "Multiple machine tool setters", "51-9111": "Packaging machine operators",
-  "51-9011": "Chemical equipment operators", "51-9023": "Mixing and blending setters",
+  "17-2112": "Industrial engineers", "51-4031": "Cutting and press setters, operators, tenders",
+  "51-4081": "Multiple machine tool setters, operators, tenders", "51-9111": "Packaging machine operators, tenders",
+  "51-9011": "Chemical equipment operators, tenders", "51-9023": "Mixing and blending setters, operators, tenders",
   "11-3051": "Industrial production managers", "17-2041": "Chemical engineers",
   "17-2131": "Materials engineers", "19-2031": "Chemists", "19-2032": "Materials scientists",
   "17-2141": "Mechanical engineers", "17-3026": "Industrial engineering technicians",
@@ -437,7 +437,7 @@ function drawPayDesktopish(desktop) {
       });
       const cells = AREAS.map(a => {
         const c = r.metros[a];
-        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${a === "10420" ? x(c.median_vs_us) + ", " : ""}survey error ${c.mean_rse}%)`}`;
+        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${a === "10420" ? x(c.median_vs_us) + ", " : ""}mean’s survey error ${c.mean_rse}%)`}`;
       }).join("<br>");
       const p = r.projection;
       hoverable(el("rect", {x: 0, y: desktop ? y - rowH / 2 : y, width: W, height: rowH,
