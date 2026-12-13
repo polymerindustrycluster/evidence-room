@@ -4,190 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Polymer Technician Programs Less Often Reported 2023 Completions</title>
-<meta name="description" content="In the selected federal program codes, polymer technician programs were less likely than degree programs or six peer trades to report completions in 2023.">
-<link rel="stylesheet" href="../_shared/pic-viz.css">
-<style>
-/* FOUR STATS, TWO UP. story.css already grids a four-stat hero two by two, and its rule
-   outranks anything written here, so the grid is left alone. What it does not set is the
-   display size: the house clamp was measured against a wider column, and four numbers at
-   52px inside a half-column cell push the first chart off the screen. */
-.hero-row .figv .n{font-size:clamp(30px,3.4vw,42px)}
-.chart svg{min-width:0!important;width:100%!important}
-.chart::after{content:none}
-.chart-heading{font-size:16px;font-weight:650;line-height:1.4;margin:0 0 8px}
-.chart-unit{font-size:13px;line-height:1.5;margin:0 0 14px;color:var(--muted)}
-</style>
-<link rel="stylesheet" href="styles.css">
+<title>27% of established polymer-technician programs reported 2023 completions</title>
+<meta name="description" content="Of 73 US polymer technician programs with more than ten recorded completions, 20 reported a completion in 2023, against 48% for polymer degree programs and for six peer trades combined.">
+<link rel="stylesheet" href="../_shared/pic-viz.css"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-
-<header class="mast">
-  <div class="wrap">
-    <a class="mast-home" href="../index/"><strong>Polymer Industry Cluster</strong></a>
-  </div>
-</header>
-
+<header class="mast"><div class="wrap"><a class="mast-home" href="../index/"><strong>Polymer Industry Cluster</strong></a></div></header>
 <main id="main-content" tabindex="-1">
 <!-- pv:static nojs -->
 <noscript><div class="wrap pv-nojs"><p>This page’s charts and tables need JavaScript; the figures below are the text version.</p></div></noscript>
 <!-- /pv:static -->
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow" data-kicker>What happened to training?</p>
-    <h1>Polymer technician programs less often reported 2023 completions</h1>
-    <p class="stand">Of 73 US polymer technician programs with more than ten recorded lifetime completions, 20 reported a completion in 2023: 27%. Polymer degree programs reached 48% by the same rule, as did six peer technician trades together. The count covers programs filed under the polymer subject codes in federal education records.</p>
-    <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
+<section class="hero"><div class="wrap">
+  <p class="eyebrow" data-kicker>What happened to training?</p>
+  <h1>27% of established polymer-technician programs reported 2023 completions</h1>
+  <p class="stand">Of 73 US polymer technician programs with more than ten recorded completions, 20, or 27%, reported one in 2023. Polymer degree programs reached 48%, as did six peer trades combined.</p>
+  <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-12">12 December 2026</time>. <span data-pv-corr-sum>20 corrections since publication. Headline wording last changed 10 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/programs/index.html">repository history</a>). See them in the <a href="../corrections/?page=programs">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-12">12 December 2026</time>. <span data-pv-corr-sum>20 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/programs/index.html">repository history</a>). See them in the <a href="../corrections/?page=programs">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>polymer CIP codes · US · 2023 · IPEDS</li><li>polymer CIP codes · US · 1991–2023 · IPEDS</li><li>polymer CIP codes · Akron · 2016–2023 · IPEDS</li></ul>
 <p><b>This finding breaks if:</b> Revised filings put technician programs level with, or above, degrees or peer trades.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Polymer Technician Programs Less Often Reported 2023 Completions</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-12">12 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/programs/">https://polymerindustrycluster.github.io/evidence-room/programs/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>27% of established polymer-technician programs reported 2023 completions</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-12">12 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/programs/">https://polymerindustrycluster.github.io/evidence-room/programs/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
-    <p class="lede">Among programs with more than ten lifetime completions, 27% of technician programs reported a completion in 2023, against 48% for degrees and peer trades.</p>
-    <div class="chart"><svg id="spine" role="img" aria-labelledby="spine-t">
-      <title id="spine-t">Share of programs still conferring in 2023: polymer technician,
-        the peer-trades control, and polymer degrees.</title></svg></div>
-    <div id="spinetable"></div>
-    <div id="spinesrc"></div>
-    <details class="pv-more"><summary>What the other tiles said, and how the rates are read</summary><div id="tilesmore"></div></details>
-  </div>
-</section>
-
-<section><div class="wrap"><div class="hero-row" id="figs"></div></div></section>
-
-<section class="beat">
-  <div class="wrap">
-    <h2 id="seriestitle">After a collapse and a recovery, completions are a third below their
-      2016 peak</h2>
-    <p class="lede">US polymer completions more than doubled from 379 in 2007 to 970 in 2016. By 2023 they had fallen to 617, still above the 476 recorded in 1991. Completions fell in five of the seven years since the peak.</p>
-    <p class="fig-sub" id="seriessub"></p>
-    <div class="chart"><svg id="series" role="img" aria-labelledby="series-t">
-      <title id="series-t">US polymer program completions per year, 1991 to 2023.</title></svg></div>
-    <div id="seriestable"></div>
-    <p class="body">Total US conferrals rose as polymer completions fell from their 2016 peak, so polymer’s share fell further than its count.</p>
-    <div id="seriessrc"></div>
-  </div>
-</section>
-
-<section class="beat">
-  <div class="wrap">
-    <h2 id="basetitle">More than half recorded ten or fewer lifetime completions</h2>
-    <p class="lede">Of all 168 polymer technician programs, 95 recorded ten or fewer lifetime completions (57%). Counting from first to last reporting year inclusive, 91 spanned five years or less (54%). Both measures apply to 75 (45%).</p>
-    <div class="chart"><svg id="base" role="img" aria-labelledby="base-t">
-      <title id="base-t">Of 168 US polymer technician programs since 1991: how many stayed
-        tiny, how many ran five years or less, and how many did both.</title></svg></div>
-    <div id="basetable"></div>
-    <p class="body" id="basecontrol"></p>
-    <p class="src">The per-program counts still lack 2022. A missing year can understate lifetime totals and reporting spans, changing threshold membership.</p>
-    <details class="pv-more"><summary>Programs that stayed tiny, and the completions series</summary><div id="basedetail"></div><div class="note" id="basenote"></div></details>
-    <div id="ohiotable"></div>
-  </div>
-</section>
-
-<section class="beat">
-  <div class="wrap">
-    <h2 id="worktitle">Sixteen technician programs ever passed a hundred completions, and
-      one of them is not like the others</h2>
-    <div class="legend" id="worklegend"></div>
-    <p class="fig-sub" id="workingsub"></p>
-    <div class="chart"><svg id="working" role="img" aria-labelledby="working-t">
-      <title id="working-t">Lifetime completions for the largest eight of the sixteen US
-        polymer technician programs that ever passed one hundred. Dark bars filed a
-        completion in 2023; light bars did not, and each carries the year it last
-        filed.</title></svg></div>
-    <div id="worktable"></div>
-    <p class="src">A bar is one <i>program</i> (institution &times; code &times; award level), which is why
-     two colleges appear twice, and a light bar means the filings stopped, not that the
-     school did.</p>
-    <details class="pv-more"><summary>The largest programs, and the states</summary><div id="workdetail"></div><div class="note" id="worknote"></div></details>
-  </div>
-</section>
-
-<section class="beat">
-  <div class="wrap">
-    <h2 id="uatitle">Akron reported 44 completions in the selected polymer codes in 2023;
-      42 were graduate degrees</h2>
-    <p class="lede">The University of Akron&rsquo;s reported completions fell from 114 in 2016 to 44 in 2023: 16 master&rsquo;s degrees, 26 doctorates and two bachelor&rsquo;s degrees.</p>
-    <div class="chart"><svg id="ua" role="img" aria-labelledby="ua-t">
-      <title id="ua-t">University of Akron polymer completions per year, 1991 to 2023.</title></svg></div>
-    <div id="uatable"></div>
-    <p class="src">(IPEDS completions, Akron Main Campus, the three polymer codes, all
-     levels.)</p>
-    <details class="pv-more"><summary>Akron, and what the series cannot measure</summary><p id="uadetail"></p><p id="grantchronology">The three selected codes cover Polymer/Plastics Engineering, Polymer
-      Chemistry, and Plastics and Polymer Engineering Technology. They exclude polymer
-      teaching reported under other fields.</p><p>This completions series ends in 2023.
-      EDA announced planned Tech Hub implementation funding on
-      <a href="https://content.govdelivery.com/accounts/USEDA/bulletins/3a61a13">July 2, 2024</a>;
-      Ohio&rsquo;s <a href="https://dam.assets.ohio.gov/image/upload/development.ohio.gov/annualreports/Development-Annual-Report-2025.pdf#page=10">2025 annual report (printed page 18)</a>
-      dates the state Innovation Hub announcement to September 2024.
-      Both announcements follow this series, which cannot measure their outcomes.</p><p id="uanote"></p></details>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <!-- Corrected 2026-09-28: "strong" was an evaluation the five earnings rows do not
-         support on their own: four of the five sit below the $92,919 national median for
-         this federal program code, and only UMass Lowell clears it. The h2 now states the
-         range and that split instead of a verdict. -->
-    <details class="pv-more"><summary>Earnings four years out</summary><h3 id="paytitle">Four-year earnings range from $87,636 to $100,428;
-      four of five institutions fall below the national median</h3>
-    <p class="lede">Four years out, five schools published earnings for the Polymer/Plastics Engineering bachelor&rsquo;s code; none is in Ohio. Only UMass Lowell topped the national median, $92,919 (middle half $79,614 to $107,159).</p>
-    <div id="paytable"></div>
-    <p class="src">Five institutions is the <b>complete published record, not a selection from it</b>: 84%
-     of this program code&rsquo;s cells are privacy-suppressed, suppression tracks program
-     size, and Akron&rsquo;s cells are among the suppressed. (College Scorecard field-of-study files, program code 14.32, federally aided
-     graduates.)</p>
-    <details class="pv-more"><summary>Notes on the earnings figures</summary><div id="paydetail"></div><p>The code pools degrees the schools
-      themselves name differently: plastics <i>engineering</i> at UMass Lowell and UW-Stout,
-      <i>engineering technology</i> at Penn College and Penn State Behrend, and at Western
-      Washington a degree since renamed Materials Science &amp; Engineering.</p></details></details>
-    <h2 id="findtitle">This record does not establish a verified rebuild</h2>
-    <p class="lede">This record contains no verified example of a substantial polymer technician program dying and being rebuilt. In the one apparent case, a federal code changed while the program kept teaching.</p>
-  </div>
-</section>
-
+  <p class="fig-title">Technician programs reported 2023 completions least often</p>
+  <p class="fig-sub">Share of programs with more than ten recorded completions that reported one in 2023.</p>
+  <div class="chart narrow"><svg id="spine" role="img" aria-labelledby="spine-t"><title id="spine-t">Among programs with more than ten recorded completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades combined (3,185 of 6,648).</title></svg></div>
+  <p class="src">IPEDS completions via the Urban Institute Education Data Portal · polymer subject codes and six peer trades · US · 2023</p>
+  <p class="body">A program that stops filing may have closed, changed its code or moved its training. The per-program counts lack 2022, which can shorten a program’s total and span and move it across the ten-completion line.</p>
+  <!-- pv:static spine-table -->
+<details class="pv-table" data-pv-for="spine"><summary>Table view: programs past ten recorded completions that reported one in 2023</summary><div class="pv-tablewrap"><table><caption>programs past ten recorded completions that reported one in 2023</caption><thead><tr><th scope="col">Group</th><th scope="col">Programs</th><th scope="col">Reported in 2023</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Polymer technician programs</th><td>73</td><td>20</td><td>27%</td></tr><tr><th scope="row">Six peer trades combined</th><td>6,648</td><td>3,185</td><td>48%</td></tr><tr><th scope="row">Polymer degree programs</th><td>77</td><td>37</td><td>48%</td></tr></tbody></table></div></details>
+  <!-- /pv:static -->
+</div></section>
+<section class="beat"><div class="wrap">
+  <h2>US polymer completions are a third below their 2016 peak</h2>
+  <p class="lede">Completions more than doubled from 379 in 2007 to 970 in 2016, then fell to 617 by 2023.</p>
+  <p class="fig-title">Completions fell in five of the seven years after the peak</p>
+  <p class="fig-sub">US completions per year in the three polymer codes, all award levels. Axis starts at 300.</p>
+  <div class="chart narrow"><svg id="series" role="img" aria-labelledby="series-t"><title id="series-t">US polymer completions per year from 1991 to 2023: 476 in 1991, a floor of 379 in 2007, a peak of 970 in 2016 and 617 in 2023.</title></svg></div>
+  <p class="src">IPEDS completions · three polymer subject codes · US · 1991–2023</p>
+  <p class="body">The 2020 and 2021 counts come from the federal mirror, which filed them a year late; 2022 comes from National Center for Education Statistics (NCES) files. The three codes: Polymer/Plastics Engineering, Polymer Chemistry, and Plastics and Polymer Engineering Technology. Total US conferrals rose as polymer completions fell from their 2016 peak, so polymer’s share fell further than its count.</p>
+  <!-- pv:static series-table -->
+<details class="pv-table" data-pv-for="series"><summary>Table view: US polymer completions per year, 1991–2023</summary><div class="pv-tablewrap"><table><caption>US polymer completions per year, 1991–2023</caption><thead><tr><th scope="col">Year</th><th scope="col">Completions</th></tr></thead><tbody><tr><th scope="row">1991</th><td>476</td></tr><tr><th scope="row">1992</th><td>618</td></tr><tr><th scope="row">1993</th><td>651</td></tr><tr><th scope="row">1994</th><td>669</td></tr><tr><th scope="row">1995</th><td>692</td></tr><tr><th scope="row">1996</th><td>597</td></tr><tr><th scope="row">1997</th><td>596</td></tr><tr><th scope="row">1998</th><td>613</td></tr><tr><th scope="row">1999</th><td>652</td></tr><tr><th scope="row">2000</th><td>571</td></tr><tr><th scope="row">2001</th><td>544</td></tr><tr><th scope="row">2002</th><td>486</td></tr><tr><th scope="row">2003</th><td>588</td></tr><tr><th scope="row">2004</th><td>488</td></tr><tr><th scope="row">2005</th><td>417</td></tr><tr><th scope="row">2006</th><td>380</td></tr><tr><th scope="row">2007</th><td>379</td></tr><tr><th scope="row">2008</th><td>392</td></tr><tr><th scope="row">2009</th><td>434</td></tr><tr><th scope="row">2010</th><td>481</td></tr><tr><th scope="row">2011</th><td>551</td></tr><tr><th scope="row">2012</th><td>719</td></tr><tr><th scope="row">2013</th><td>764</td></tr><tr><th scope="row">2014</th><td>803</td></tr><tr><th scope="row">2015</th><td>791</td></tr><tr><th scope="row">2016</th><td>970</td></tr><tr><th scope="row">2017</th><td>920</td></tr><tr><th scope="row">2018</th><td>950</td></tr><tr><th scope="row">2019</th><td>807</td></tr><tr><th scope="row">2020</th><td>763</td></tr><tr><th scope="row">2021</th><td>673</td></tr><tr><th scope="row">2022</th><td>690</td></tr><tr><th scope="row">2023</th><td>617</td></tr></tbody></table></div></details>
+  <!-- /pv:static -->
+</div></section>
+<section class="beat"><div class="wrap">
+  <h2>Most technician records show ten or fewer completions</h2>
+  <p class="lede">So few filings separate records that the opening chart counts only those past ten.</p>
+  <p class="fig-title">45% of technician records were both small and brief</p>
+  <p class="fig-sub">All 168 polymer technician records since 1991, by recorded completions and span from first to last filing.</p>
+  <div class="chart narrow"><svg id="base" role="img" aria-labelledby="base-t"><title id="base-t">Of 168 polymer technician records since 1991, 95 recorded ten or fewer completions, 91 spanned five years or less from first to last filing, and 75 did both.</title></svg></div>
+  <p class="src">IPEDS completions · polymer technician records, associate and certificate · US · 1991–2023</p>
+  <p class="body">Among peer-trade technician records, 2,051 of 8,736 (23%) have ten or fewer recorded completions; polymer’s share is about 2.4 times theirs. The counts come from different pulls, and missing 2022 may affect each group differently.</p>
+  <!-- pv:static base-table -->
+<details class="pv-table" data-pv-for="base"><summary>Table view: all 168 technician records since 1991, by size and span</summary><div class="pv-tablewrap"><table><caption>all 168 technician records since 1991, by size and span</caption><thead><tr><th scope="col">Measure</th><th scope="col">Records</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Ten or fewer recorded completions</th><td>95</td><td>57%</td></tr><tr><th scope="row">Span of five years or less</th><td>91</td><td>54%</td></tr><tr><th scope="row">Both at once</th><td>75</td><td>45%</td></tr></tbody></table></div></details><details class="pv-table"><summary>Table view: Ohio’s 22 technician records, largest first</summary><div class="pv-tablewrap"><table><caption>Ohio’s 22 technician records, largest first</caption><thead><tr><th scope="col">Institution</th><th scope="col">Award</th><th scope="col">Years recorded (mirror labels)</th><th scope="col">Recorded completions</th><th scope="col">Status in the record</th></tr></thead><tbody><tr><th scope="row">Akron Machining Institute</th><td>Cert 1-2yr</td><td>1994–2001</td><td>347</td><td>ended</td></tr><tr><th scope="row">Terra State Community College</th><td>Associate</td><td>1991–2015</td><td>206</td><td>ended</td></tr><tr><th scope="row">Shawnee State University</th><td>Associate</td><td>1991–2023</td><td>92</td><td>active</td></tr><tr><th scope="row">Sinclair Community College</th><td>Cert <1yr</td><td>2018–2023</td><td>64</td><td>active</td></tr><tr><th scope="row">Northwest State Community College</th><td>Associate</td><td>2003–2019</td><td>56</td><td>ended</td></tr><tr><th scope="row">Cincinnati State Technical and Community College</th><td>Associate</td><td>1998–2013</td><td>51</td><td>ended</td></tr><tr><th scope="row">Terra State Community College</th><td>Cert <1yr</td><td>1992–2021</td><td>45</td><td>ended</td></tr><tr><th scope="row">Terra State Community College</th><td>Cert 1-2yr</td><td>1993–2007</td><td>28</td><td>ended</td></tr><tr><th scope="row">Northwest State Community College</th><td>Cert 1-2yr</td><td>2005–2019</td><td>14</td><td>ended</td></tr><tr><th scope="row">Edison State Community College</th><td>Cert 1-2yr</td><td>2003–2005</td><td>10</td><td>ended</td></tr><tr><th scope="row">Edison State Community College</th><td>Associate</td><td>2003–2006</td><td>9</td><td>ended</td></tr><tr><th scope="row">Sinclair Community College</th><td>Associate</td><td>1999–2007</td><td>9</td><td>ended</td></tr><tr><th scope="row">University of Toledo</th><td>Associate</td><td>1992–1995</td><td>9</td><td>ended</td></tr><tr><th scope="row">Edison State Community College</th><td>Associate</td><td>2000–2000</td><td>7</td><td>ended</td></tr><tr><th scope="row">Shawnee State University</th><td>Cert 1-2yr</td><td>1995–2002</td><td>7</td><td>ended</td></tr><tr><th scope="row">University of Akron Main Campus</th><td>Cert <1yr</td><td>2013–2018</td><td>5</td><td>ended</td></tr><tr><th scope="row">University of Akron Main Campus</th><td>Associate</td><td>2005–2008</td><td>4</td><td>ended</td></tr><tr><th scope="row">Kent State University at Kent</th><td>Cert <1yr</td><td>2001–2002</td><td>3</td><td>ended</td></tr><tr><th scope="row">Hocking College</th><td>Cert <1yr</td><td>2001–2001</td><td>2</td><td>ended</td></tr><tr><th scope="row">Kent State University at Tuscarawas</th><td>Associate</td><td>2002–2002</td><td>1</td><td>ended</td></tr><tr><th scope="row">Lakeland Community College</th><td>Cert <1yr</td><td>2013–2013</td><td>1</td><td>ended</td></tr><tr><th scope="row">Lakeland Community College</th><td>Cert 1-2yr</td><td>2013–2013</td><td>1</td><td>ended</td></tr></tbody></table></div></details>
+  <!-- /pv:static -->
+</div></section>
+<section class="beat"><div class="wrap">
+  <h2>One Michigan program conferred more than the next two combined</h2>
+  <p class="lede">Ferris State’s records show at least 1,253 completions in 32 counted years since 1991, without 2022.</p>
+  <p class="fig-title">The largest eight of 16 technician programs past 100 recorded completions</p>
+  <p class="fig-sub">Recorded completions, 1991–2023, without 2022. Dark bars reported a completion in 2023; light bars did not.</p>
+  <div class="chart narrow"><svg id="working" role="img" aria-labelledby="working-t"><title id="working-t">Recorded completions for the largest eight of the 16 US polymer technician programs that passed 100. Ferris State leads with 1,253; Akron Machining Institute (347, last filed 2001) and Terra State (206, last filed 2015) did not report in 2023.</title></svg></div>
+  <p class="src">IPEDS completions · polymer technician programs · US · 1991–2023</p>
+  <p class="body">A bar is one program, an institution’s code at one award level, so a college can appear twice. A light bar means the filings stopped, not that the school did.</p>
+  <!-- pv:static working-table -->
+<details class="pv-table" data-pv-for="working"><summary>Table view: all 16 technician programs with 100+ recorded completions</summary><div class="pv-tablewrap"><table><caption>all 16 technician programs with 100+ recorded completions. Years are the federal mirror’s labels: its 2021 and 2022 hold 2020 and 2021, and 2022 is missing</caption><thead><tr><th scope="col">Institution</th><th scope="col">State</th><th scope="col">Award</th><th scope="col">Years recorded (mirror labels)</th><th scope="col">Recorded completions</th><th scope="col">Status in the record</th></tr></thead><tbody><tr><th scope="row">Ferris State University</th><td>MI</td><td>Associate</td><td>1991–2023</td><td>1,253</td><td>active</td></tr><tr><th scope="row">Everett Community College</th><td>WA</td><td>Cert <1yr</td><td>2011–2023</td><td>411</td><td>active</td></tr><tr><th scope="row">Hennepin Technical College</th><td>MN</td><td>Cert <1yr</td><td>1991–2023</td><td>409</td><td>active</td></tr><tr><th scope="row">Wichita State University-Campus of Applied Sciences and Technology</th><td>KS</td><td>Cert <1yr</td><td>2013–2023</td><td>350</td><td>active</td></tr><tr><th scope="row">Akron Machining Institute</th><td>OH</td><td>Cert 1-2yr</td><td>1994–2001</td><td>347</td><td>ended</td></tr><tr><th scope="row">Hennepin Technical College</th><td>MN</td><td>Cert 1-2yr</td><td>1991–2023</td><td>250</td><td>active</td></tr><tr><th scope="row">Terra State Community College</th><td>OH</td><td>Associate</td><td>1991–2015</td><td>206</td><td>ended</td></tr><tr><th scope="row">Pennsylvania College of Technology</th><td>PA</td><td>Associate</td><td>1991–2023</td><td>205</td><td>active</td></tr><tr><th scope="row">Grand Rapids Community College</th><td>MI</td><td>Associate</td><td>1991–2023</td><td>204</td><td>active</td></tr><tr><th scope="row">Spokane Community College</th><td>WA</td><td>Cert 1-2yr</td><td>2013–2023</td><td>168</td><td>active</td></tr><tr><th scope="row">Peninsula College</th><td>WA</td><td>Cert <1yr</td><td>2012–2018</td><td>156</td><td>ended</td></tr><tr><th scope="row">IYRS School of Technology &amp; Trades</th><td>RI</td><td>Cert 1-2yr</td><td>2010–2023</td><td>153</td><td>active</td></tr><tr><th scope="row">College of DuPage</th><td>IL</td><td>Cert <1yr</td><td>1991–2002</td><td>148</td><td>ended</td></tr><tr><th scope="row">Vincennes University</th><td>IN</td><td>Associate</td><td>1992–1999</td><td>111</td><td>ended</td></tr><tr><th scope="row">Wichita State University-Campus of Applied Sciences and Technology</th><td>KS</td><td>Cert 1-2yr</td><td>2011–2022</td><td>105</td><td>unclear</td></tr><tr><th scope="row">Olympic College</th><td>WA</td><td>Cert <1yr</td><td>2011–2021</td><td>102</td><td>ended</td></tr></tbody></table></div></details>
+  <!-- /pv:static -->
+</div></section>
+<section class="beat"><div class="wrap">
+  <h2>Akron reported 44 completions in 2023; 42 were graduate degrees</h2>
+  <p class="lede">The University of Akron Main Campus’s completions in the three polymer codes fell from 114 in 2016: 16 master’s degrees, 26 doctorates and two bachelor’s degrees in 2023.</p>
+  <p class="fig-title">Akron’s polymer completions are 61% below its 2016 peak</p>
+  <p class="fig-sub">University of Akron Main Campus completions per year, three polymer codes, all levels. Axis starts at 20.</p>
+  <div class="chart narrow"><svg id="ua" role="img" aria-labelledby="ua-t"><title id="ua-t">University of Akron Main Campus polymer completions per year from 1991 to 2023, peaking at 114 in 2016 and falling to 44 in 2023.</title></svg></div>
+  <p class="src">IPEDS completions · University of Akron Main Campus, three polymer codes · 1991–2023</p>
+  <p class="body">The series ends in 2023, before the Economic Development Administration (EDA) announced planned Tech Hub implementation funding (<a href="https://content.govdelivery.com/accounts/USEDA/bulletins/3a61a13">July 2, 2024</a>) and before the Ohio Innovation Hub announcement (<a href="https://dam.assets.ohio.gov/image/upload/development.ohio.gov/annualreports/Development-Annual-Report-2025.pdf#page=10">September 2024</a>). Neither date shows money received or an effect on these graduates.</p>
+  <!-- pv:static ua-table -->
+<details class="pv-table" data-pv-for="ua"><summary>Table view: University of Akron Main Campus polymer completions per year</summary><div class="pv-tablewrap"><table><caption>University of Akron Main Campus polymer completions per year</caption><thead><tr><th scope="col">Year</th><th scope="col">Completions</th></tr></thead><tbody><tr><th scope="row">1991</th><td>47</td></tr><tr><th scope="row">1992</th><td>67</td></tr><tr><th scope="row">1993</th><td>61</td></tr><tr><th scope="row">1994</th><td>59</td></tr><tr><th scope="row">1995</th><td>66</td></tr><tr><th scope="row">1996</th><td>49</td></tr><tr><th scope="row">1997</th><td>62</td></tr><tr><th scope="row">1998</th><td>54</td></tr><tr><th scope="row">1999</th><td>68</td></tr><tr><th scope="row">2000</th><td>70</td></tr><tr><th scope="row">2001</th><td>50</td></tr><tr><th scope="row">2002</th><td>47</td></tr><tr><th scope="row">2003</th><td>69</td></tr><tr><th scope="row">2004</th><td>61</td></tr><tr><th scope="row">2005</th><td>55</td></tr><tr><th scope="row">2006</th><td>44</td></tr><tr><th scope="row">2007</th><td>37</td></tr><tr><th scope="row">2008</th><td>30</td></tr><tr><th scope="row">2009</th><td>37</td></tr><tr><th scope="row">2010</th><td>31</td></tr><tr><th scope="row">2011</th><td>41</td></tr><tr><th scope="row">2012</th><td>80</td></tr><tr><th scope="row">2013</th><td>94</td></tr><tr><th scope="row">2014</th><td>96</td></tr><tr><th scope="row">2015</th><td>94</td></tr><tr><th scope="row">2016</th><td>114</td></tr><tr><th scope="row">2017</th><td>114</td></tr><tr><th scope="row">2018</th><td>109</td></tr><tr><th scope="row">2019</th><td>77</td></tr><tr><th scope="row">2020</th><td>87</td></tr><tr><th scope="row">2021</th><td>32</td></tr><tr><th scope="row">2022</th><td>37</td></tr><tr><th scope="row">2023</th><td>44</td></tr></tbody></table></div></details>
+  <!-- /pv:static -->
+</div></section>
 <section class="band pv-words-band"><div class="wrap">
     <!-- pv:static words -->
 <details class="pv-words"><summary>Words on this page</summary><ul>
 <li data-term="IPEDS"><b>IPEDS</b>, the Integrated Postsecondary Education Data System, is the federal record of the degrees and certificates each college reports conferring.</li>
 <li data-term="CIP"><b>CIP</b>, the Classification of Instructional Programs, is the federal code a college files each program under; teaching filed under another code is missing from a count by code.</li>
-<li data-term="completion">A <b>completion</b> is one degree or certificate a college reports conferring. A program on this page is substantive if it recorded more than ten lifetime completions, and active if it reported one in the latest year.</li>
-<li data-term="median">The <b>median</b> is the middle value: half the figures sit above it and half below.</li>
+<li data-term="completion">A <b>completion</b> is one degree or certificate a college reports conferring. A program is established if its records show more than ten completions, a floor because 2022 is missing, and active if it reported one in 2023.</li>
 </ul></details>
     <!-- /pv:static -->
   </div></section>
 
-<section class="closer">
-  <div class="wrap">
-    <p>Polymer technician programs have the lowest 2023 reporting rate in this comparison.
-      Designing new training requires the next check: which apparent exits reflect closure,
-      a changed code, or a different training format? This record cannot answer that alone.</p>
-    <p class="sub" id="closersub"></p>
-  </div>
-</section>
+<section class="closer"><div class="wrap"><p>In 2023 a smaller share of established polymer technician programs reported completions than of degree programs or the six peer trades combined. Whether a missing filing means a closure, a new code or a new format takes a check school by school.</p></div></section>
 
 <!-- pv:static plant -->
 <section class="pv-plant-band"><div class="wrap"><aside class="pv-plant" aria-labelledby="pv-plant-h">
 <h2 id="pv-plant-h">If you run a plant here</h2>
-<ul><li data-claims="prog-states-ohio">Before you count on a local polymer program for hires, check that it still confers: counting degree and technician programs together, Ohio has held 22 with more than ten lifetime completions, and 11 were still conferring in 2023, a different 22 from the technician records in the Ohio table.</li><li data-claims="prog-ua-collapse">Expect most new polymer graduates from Akron to hold graduate degrees: of its 44 completions in the selected codes in 2023, 42 were graduate degrees, master’s or doctorates.</li></ul>
+<ul><li data-claims="prog-states-ohio">Before you count on a local polymer program for hires, check that it still confers: counting degree and technician programs together, Ohio has held 22 with more than ten recorded completions, and 11 were still conferring in 2023, a different 22 from the technician records in the Ohio table.</li><li data-claims="prog-ua-collapse">Expect most new polymer graduates from Akron to hold graduate degrees: of its 44 completions in the selected codes in 2023, 42 were graduate degrees, master’s or doctorates.</li></ul>
 </aside>
-<noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">Among US polymer technician programs (polymer CIP codes) with more than ten lifetime completions, 20 of 73 reported a completion in 2023, or 27%, against 48% for polymer degrees and for six peer trades (IPEDS).</span>”</p></noscript></div></section>
+<noscript><p class="pv-quote"><b>Quote this:</b> “<span class="pv-quote-text">Among US polymer technician programs (polymer CIP codes) with more than ten recorded completions, 20 of 73 reported a completion in 2023, or 27%, against 48% for polymer degrees and for six peer trades combined (IPEDS).</span>”</p></noscript></div></section>
 <!-- /pv:static -->
-
-<section class="band appendix">
-  <div class="wrap">
-    <p class="chapter-kicker">Appendix</p>
-    <h2>Where the record has lived, state by state</h2>
-    <p class="lede">Ohio leads the table of 28 states, D.C. and Puerto Rico that have reported programs with more than ten lifetime completions.</p>
-    <div id="statestable"></div>
-    <div id="statessrc"></div>
-  </div>
-</section>
 
 </main>
 <footer class="foot">

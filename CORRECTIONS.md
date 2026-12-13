@@ -32,6 +32,12 @@ The county selector also rounded twice: it said 39.1% of Lorain residents' jobs 
 
 Affected pages: *laborshed*.
 
+## 2026-12-12 — Two price indexes in the price strip and table, *realwage*
+
+**Correction, 12 December 2026:** The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.
+
+Affected pages: *realwage*.
+
 ## 2026-12-12 — County basis, region and plant wording, *cluster-health*
 
 **Correction, 12 December 2026:** The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years. They are counted on the 21 published every year since 2015. It said all three county measures use figures published every year; the wage median uses every pair published each year, so it can move when coverage changes. It said PIC still treats these twelve counties as its region, which it did until 3 November 2026. It named three universities for polymer degrees, when Kent State adds materials degrees only, and said no page here published exports or private investment, though one does. It called paint's 2025 fall purely a disclosure effect; changing coverage accounts for most of it, and what happened in the withheld counties is unknown. The plant box said workplaces each employed fewer people; the counts are regional totals, so it now says fewer jobs per workplace across the region. No figure changes.

@@ -1,4 +1,4 @@
-# Polymer Education’s 2016–2023 Decline
+# 27% of established polymer-technician programs reported 2023 completions
 
 **Which selected-code program records still reported completions in 2023?** The technician
 active share is lower than either polymer degrees or six peer technician trades under
@@ -16,7 +16,7 @@ year undercounts, because a program with no completions that year is invisible i
 
 ```
 index.html          page shell
-app.js              seven charts and their table twins
+app.js              five charts; their table twins are static, from render_static.py
 claims.json         quantitative guards plus explicitly documentary claims
 data/viz-data.json  THE DATA (18 KB). Edit the deriver, not this.
 ```
@@ -87,12 +87,16 @@ It refuses to write unless it first reproduces the page's own published 2023 act
   denominator here; total US conferrals rose over the same period, so the polymer *share*
   fell further than the count. And no per-state "zero programs" claim, ever: state counts
   are filing behaviour.
-- **The earnings panel is five institutions** because that is the complete unsuppressed
-  record, not a sample; no average of them describes the field. Vintages differ by measure
-  and any debt-to-earnings ratio mixes cohorts.
 - **This page contains none of the words** career, pathway, K-12, or roadmap. It is a data
   page about programs and completions; anything built on it for other audiences is a
   separate artifact with separate owners; workforce interpretation needs additional evidence.
+
+## Layout, 12 December 2026 (no number changed)
+
+The page now follows the Freight layout: the qualified share leads the headline, five charts
+carry the argument, and each chart's table is written into the HTML at build time. The
+College Scorecard earnings band and the state-by-state appendix left the page; the Ohio table
+now sits under the second chart.
 
 ## Revision of 2026-09-08
 

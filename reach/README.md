@@ -1,4 +1,4 @@
-# How Far The Research Reaches
+# Two universities’ contact-naming polymer papers: 81% local
 
 **Who does the region bring in, and who brings the region in?**
 
@@ -13,7 +13,7 @@ elsewhere (JOINED). Works with no corresponding-author flag are counted and assi
 ```
 index.html        page shell
 styles.css        page-local CSS (a few lines)
-app.js            map, partner ranking, led/joined split, impact figures; renders from data/reach.json
+app.js            contact split, map, partner ranking, impact figures; the chart tables are static, from render_static.py
 data/reach.json   THE DATA (445 KB). Edit the builder, not this.
 claims.json       8 assertions, re-run by _data/build/verify_claims.py (1 is verify: manual)
 ```
@@ -64,6 +64,15 @@ return later counts than the shipped file.
   accumulate citations and a 2024 paper months. This is guarded manually
   (`rch-no-raw-citations` is `verify: manual`), not by a runnable check.
 - **The map is a backdrop,** never a data layer.
+
+## Layout, 12 December 2026 (no number changed)
+
+The page now follows the Freight layout. The headline leads with where the corresponding author
+works (985 of 1,222) instead of the 50 countries, which move to the map beat. The opening chart
+draws 985 against 237 on the 1,222 base and shows the 226 papers with no corresponding author
+apart from it. The page says “contact here” and “contact elsewhere” instead of “led” and
+“joined”, since the count includes papers with no outside co-author. Each chart's table is
+written into the HTML at build time.
 
 ## Corrections naming this page
 

@@ -20,6 +20,14 @@ or interpret their quotient as coverage.
 The stage comparison uses all 59 applications to PIC’s 2026 round, 38 in Ohio, without
 a regional filter. Application counts do not measure market demand or production capacity.
 
+## Layout, 12 December 2026 (no number changed)
+
+The headline now names the two register counts, 12 raw-material and feedstock records against 235
+converters, instead of "few" and "many". The standfirst says what the counts cover, a closer
+compares feedstock's share of stage assignments with its share in the rest of the register, and the stage
+labels read "expected about 22", since each expected count is a rescaled share rounded for
+display while the percentages use the unrounded value.
+
 ## Reproduce the geography correction
 
 `_data/build/repair_chain.py` runs offline against a read-only held `pic.sqlite`, the

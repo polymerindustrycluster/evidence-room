@@ -19,6 +19,7 @@ export function storyPage({
                          // unpainted hit targets; "nostroke": only a line with no stroke
   wrapStyle = "",        // CSS on a div around the chart
   decoy = false,         // an empty svg, big enough to count, before the chart
+  htmlChart = null,      // "tagged": the chart is HTML bars marked data-chart; "untagged": the same bars unmarked
   key = {value: "4 in 5", shown: true},   // null: no key figure tile
   tile = null,           // a second number tile (not the key figure), shown
   closer = "The dollars leave; the tons do not.",   // null: no closer
@@ -36,7 +37,9 @@ export function storyPage({
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{margin:0;font:16px/1.4 sans-serif}svg{display:block}.hero{position:relative}</style></head><body><main>
 <section class="hero">${head}${`<p class="stand" style="${standStyle}">${stand}</p>`.repeat(stands)}<div style="height:${above}px"></div>
-${decoy ? '<svg width="360" height="120"></svg>' : ""}<div style="${wrapStyle}"><svg width="360" height="${chartHeight}" style="${chartStyle}" role="img"><title>A chart</title>${marks(chartMarks, chartHeight)}</svg></div></section>
+${decoy ? '<svg width="360" height="120"></svg>' : ""}<div style="${wrapStyle}">${htmlChart ? `<div${htmlChart === "tagged" ? " data-chart" : ""} role="group" aria-label="A chart" style="width:360px;height:${chartHeight}px">` +
+  [60, 35, 90].map(w => `<div style="width:${w}%;height:30px;margin:0 0 20px;background:#0c6473"></div>`).join("") + "</div>"
+  : `<svg width="360" height="${chartHeight}" style="${chartStyle}" role="img"><title>A chart</title>${marks(chartMarks, chartHeight)}</svg>`}</div></section>
 <section><div id="figs">${key ? `<div class="figv key"${key.shown ? "" : ' style="display:none"'}><div class="n" style="${tileStyle}">${key.value}</div><div class="k">a label</div></div>` : ""}${tile ? `<div class="figv"><div class="n">${tile}</div><div class="k">another</div></div>` : ""}</div></section>
 ${plantFirst ? box + end : end + box}
 </main></body></html>`;

@@ -99,20 +99,20 @@
     }
   },
   "realwage": {
-    "inputs": "f422a165f25326564f34528c961acd076542b63eee20c5e4a7bec54fc84dbf9a",
-    "alt": "Each of 29 matched metros drawn twice, by average weekly wage and its purchasing power. Akron ranks 13th and 8th, above both medians.",
+    "inputs": "74660fdd3254af892e2dfb0b92a32abaa78c3a4043614a94d62027416b2c930a",
+    "alt": "The 29 metros with at least 2,000 plastics and rubber jobs, ranked by what the 2024 average weekly wage buys at US-average prices. Akron’s $1,291 a week buys like $1,383, 8th; on the wage alone it ranks 13th.",
     "figure": {
       "value": "#8",
-      "label": "of 29 polymer metros, on what the pay buys",
+      "label": "of 29 plastics-and-rubber metros on price-adjusted average pay",
       "claim": "rw-flip"
     }
   },
   "programs": {
-    "inputs": "1a9099f8f470cd711d13b158d5d09bb37063086b7863bf464f8ff1afa93c175f",
-    "alt": "Share of programs still conferring in 2023: polymer technician, the peer-trades control, and polymer degrees.",
+    "inputs": "c552c6036efe975639090777452f9e742204b8fef75a9685800ca896c3512aff",
+    "alt": "Among programs with more than ten recorded completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades combined (3,185 of 6,648).",
     "figure": {
       "value": "27%",
-      "label": "of substantive technician programs active in 2023",
+      "label": "of technician programs past ten recorded completions active in 2023",
       "claim": "prog-spine-hollowing"
     }
   },
@@ -162,20 +162,20 @@
     }
   },
   "chain": {
-    "inputs": "216599f396308023132d63b09009016e76ce44bc5418c838090cc6802f6b8e22",
+    "inputs": "2c6538b23caeba70521b753c86bfd77e5f7bddc11829924edbea229750ce7ef8",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
-      "label": "feedstock companies against 235 converters and fabricators",
+      "label": "feedstock firms, 235 converters",
       "claim": "chain-supply-demand"
     }
   },
   "reach": {
-    "inputs": "ff27167da50d1e2906d3121e5bfd0e5746ac9c36980ddcc35ea478115eaedd19",
-    "alt": "All 1,448 works drawn as one bar split three ways: 985 with a corresponding author here, 237 with one elsewhere, 226 naming no corresponding author.",
+    "inputs": "f079aba5a7b3bea342dd16fc5cfeb61b3d6ac254f3e620fe341336e74cc22ce7",
+    "alt": "Of 1,222 polymer papers naming a corresponding author, 985 name one at Akron or Case Western and 237 name none there. Another 226 name none and are left out of the count.",
     "figure": {
       "value": "81%",
-      "label": "corresponding author here",
+      "label": "of contact-naming papers list one locally",
       "claim": "rch-region-leads"
     }
   },

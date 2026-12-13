@@ -374,6 +374,10 @@ const CASES = [
   standardCase("a chart shorter than 200 px cut off by the first screen", /120\.0 px tall\), under 120\.0 px/,
     {chartHeight: 120, chartStyle: "position:absolute;top:780px;left:0"}),
   standardCase("a chart shorter than 200 px wholly on the first screen, which must pass", /1 passing, 0 failing/, {chartHeight: 120}, {exempt: true}),
+  standardCase("an opening chart drawn as HTML bars marked data-chart, which must pass (chain's phone bars, 12 December 2026)",
+    /1 passing, 0 failing/, {htmlChart: "tagged"}, {exempt: true}),
+  standardCase("the same HTML bars without data-chart: a group of divs is not a chart unless it says so",
+    /first chart: none/, {htmlChart: "untagged"}),
   standardCase("an empty svg before the chart, big enough to count", /first chart: no painted data mark on the first screen/, {decoy: true}),
   standardCase("an opening chart that draws nothing", /first chart: no painted data mark on the first screen/, {chartMarks: false}),
   standardCase("an opening chart faded to nothing with opacity (Astra refute of PR #101)", /first chart: no painted data mark/,
@@ -1128,7 +1132,7 @@ const CASES = [
    inject: s => s.replace("</main>", '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="400" height="200" alt=""></main>')},
 
   /* From the review round of 5 October 2026. */
-  {gate: "access", page: "chain", args: ["chain"], expect: /pressing Monomer[^;]* drops focus to <body>/,
+  {gate: "access", page: "chain", args: ["chain"], expect: /pressing Feedstock[^;]* drops focus to <body>/,
    defect: "a stage or county press that redraws the ribbon and the map and drops the keyboard " +
            "reader on <body>",
    inject: s => s.replace("  renderAll();\n  if (key && !a.isConnected) {", "  renderAll();\n  if (false) {")},

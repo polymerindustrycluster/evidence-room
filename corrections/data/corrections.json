@@ -12,15 +12,15 @@
   {
    "id": "2026-12-12-14",
    "date": "2026-12-12",
-   "heading": "2026-12-12 — County shares on part of the job records, and shares rounded twice, *laborshed*",
+   "heading": "2026-12-12 — Two price indexes in the price strip and table, *realwage*",
    "label": "",
-   "title_html": "County shares on part of the job records, and shares rounded twice, <em>laborshed</em>",
+   "title_html": "Two price indexes in the price strip and table, <em>realwage</em>",
    "pages": [
-    "laborshed"
+    "realwage"
    ],
-   "html": "<p><b>Correction, 12 December 2026:</b> The page gave each county's figures as shares of all its jobs. They are built from the 4,000 largest home-work county pairs, which leave out 2,552 of the 1,735,169 jobs in the twelve counties, all held by people living outside the twelve. Summit's residents held “48.4 percent of its 265,460 jobs” on that cut; counting every pair, they held 48.3 percent of 265,792. The page now names the cut wherever it prints a county figure; the 87.8 percent held by residents of the twelve always counted every pair.</p><p>Eight shares in the county table were also rounded twice, first to four places and then to one decimal (Wayne's outside share printed in two places). Rounded once from the job counts they read:</p><p>| Jobs in | Held by residents of | Was | Is | |---|---|---:|---:| | Stark | Summit | 8.8% | 8.9% (13,950 of 157,552) | | Lake | Portage | 1.1% | 1.0% (965 of 92,241) | | Medina | Geauga | 0.4% | 0.3% (212 of 60,726) | | Trumbull | Wayne | 0.1% | 0.2% (92 of 60,121) | | Portage | Medina | 1.6% | 1.5% (840 of 54,258) | | Portage | Geauga | 2.1% | 2.2% (1,167 of 54,258) | | Wayne | anywhere outside the twelve | 22.6% | 22.5% (10,685 of 47,389) | | Trumbull | the other eleven | 32.0% | 32.1% (19,271 of 60,121) |</p><p>The county selector also rounded twice: it said 39.1% of Lorain residents' jobs sat in Lorain; 55,505 of 142,148 is 39.0%. The full county table and the selector have since left the page, and its data files hold the counts.</p><p>Affected pages: <em>laborshed</em>.</p>",
+   "html": "<p><b>Correction, 12 December 2026:</b> The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3. Rounded once from BEA’s figures, 92.55 and 92.35, they are 92.6 and 92.4, and the page’s price table now prints those. No rank or wage changed.</p><p>Affected pages: <em>realwage</em>.</p>",
    "flags": {
-    "laborshed": {}
+    "realwage": {}
    },
    "after_html": ""
   },
