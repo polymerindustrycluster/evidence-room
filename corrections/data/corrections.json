@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 126
+  "n_entries": 129
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-12-10",
+   "id": "2026-12-12-13",
    "date": "2026-12-12",
    "heading": "2026-12-12 — County basis, region and plant wording, *cluster-health*",
    "label": "",
@@ -25,7 +25,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-12-9",
+   "id": "2026-12-12-12",
    "date": "2026-12-12",
    "heading": "2026-12-12 — Labels, method and the paint fall, *location-quotient*",
    "label": "",
@@ -40,7 +40,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-12-8",
+   "id": "2026-12-12-11",
    "date": "2026-12-12",
    "heading": "2026-12-12 — US filings overall and the newest years, *patents*",
    "label": "",
@@ -51,6 +51,51 @@
    "html": "<p><b>Correction, 12 December 2026:</b> A chart note said American patenting did not fall. Filings with a US inventor across all technologies fell 2 percent from 2015 to 2023; the note now says US polymer filings fell much faster than filings overall. The page said the newest bars always look like a collapse and never are, and that they were filling, not falling. Late publication undercounts them, so they cannot yet show a trend either way, and even a complete year can still grow. The closer said polymer filings fell over “eight complete years”; it now names 2015 to 2023. No figure changes.</p><p>Affected pages: <em>patents</em>.</p>",
    "flags": {
     "patents": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-12-10",
+   "date": "2026-12-12",
+   "heading": "2026-12-12 — What a recipient is, and the sorted total, *funding-map*",
+   "label": "",
+   "title_html": "What a recipient is, and the sorted total, <em>funding-map</em>",
+   "pages": [
+    "funding-map"
+   ],
+   "html": "<p><b>Correction, 12 December 2026:</b> The page counted its twenty-one recipients as organizations. Two of the nine largest are not organizations: the Polymer Pilot Facility and regional workforce training. The page now says a recipient is the final organization, facility or program on an award line, never a go-between such as Bounce Innovation Hub, which runs Synthe6. On phones, the cards sorted by amount or by name printed $85.34M above twenty-one rows that add to $79.2M; the total now sums its rows. The chart also called the $3.52M committed to Bounce Innovation Hub for Synthe6 \"not yet named\"; it is already in a signed sub-grant with no named awards yet, unlike the $2.64M of Translational R&amp;D, which has no sub-grant yet. On narrow screens the scale note described the diagram's ribbons and bands, and the Ohio Innovation Hub panel described bands the cards do not draw; both now describe the cards.</p><p>Affected pages: <em>funding-map</em>.</p>",
+   "flags": {
+    "funding-map": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-12-9",
+   "date": "2026-12-12",
+   "heading": "2026-12-12 — Occupation group, wage ratios and a missing survey error, *occupations*",
+   "label": "",
+   "title_html": "Occupation group, wage ratios and a missing survey error, <em>occupations</em>",
+   "pages": [
+    "occupations"
+   ],
+   "html": "<p><b>Correction, 12 December 2026:</b> The page called one occupation group \"molding-machine setters\". The group pools molding, coremaking and casting machine setters, operators and tenders in metal and plastic, and every figure the page gives for it, including the 10.9% share, the 51% of the occupation in this industry and the Akron pay medians, belongs to that whole group; the page now calls it \"molding and casting workers\". The plant box said a plant's setters \"are paid close to the national rate\"; the metro figures are all-industry survey medians, so the box now offers them as a benchmark. Five metro-to-US wage ratios were rounded twice: Akron maintenance and repair workers read 1.03× and are 1.04×, and Akron cutting and press machine workers read 0.97× and are 0.98×; Canton-Massillon's chemical equipment operators (0.82×, now 0.83×), assemblers and fabricators (1.04×, now 1.05×) and packaging machine operators (0.89×, now 0.88×) now show their dollar medians beside the US figure without a ratio. For the same reason the summary over the middle schooling band read Akron 6% under the nation; it is 7% under. The wage table showed a 0.0% survey error for tire builders, whose pay no metro publishes; it now says withheld.</p><p>Affected pages: <em>occupations</em>.</p>",
+   "flags": {
+    "occupations": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-12-8",
+   "date": "2026-12-12",
+   "heading": "2026-12-12 — Rounding in the turnover tables, *churn*",
+   "label": "",
+   "title_html": "Rounding in the turnover tables, <em>churn</em>",
+   "pages": [
+    "churn"
+   ],
+   "html": "<p><b>Correction, 12 December 2026:</b> Four entries in the turnover tables were rounded twice, first in the stored rate and then for display. The 2015Q1 rate read 8.6% and is 8.5%; the 2023Q2 rate read 11.7% and is 11.6%; the year to 2025Q2 read 9.6% and is 9.7%; and the 2013Q2 gap between the separation and hire rates read −0.3 points and is −0.2. The page now computes each rate from the hire, separation and job counts and rounds once. The 10.8% average and the 9.6% for the latest four quarters do not change.</p><p>Affected pages: <em>churn</em>.</p>",
+   "flags": {
+    "churn": {}
    },
    "after_html": ""
   },

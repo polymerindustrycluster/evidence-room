@@ -2,7 +2,7 @@
 
 **Can the region staff, pay and replace the jobs that make it a polymer capital?** The
 page answers in four beats, each carrying the last one's conclusion forward: the industry
-is mostly floor work (the distinctive engineer/scientist share is 4.0%); the metros pay
+is mostly floor work (engineers, scientists and technicians are 4.2%); the metros pay
 that floor near the national rate but pay the degree occupations under it, in every metro;
 the degree occupations are exactly the engineer and scientist jobs; and the local polymer
 degree count ran 118–179 a year from 2014 through 2020, then 54, 62 and 63.
@@ -181,7 +181,7 @@ An independent visual reviewer read the rendered page at 1:1. What changed, and 
   (`occ-trend-half-rule`). The program bars keep only the group brackets.
 - **The mix chart draws its title's benchmark.** "Outweighs every engineer and scientist
   combined" rested on a hero stat card; it is now a labelled reference rule at the summed
-  4.0% share, which the largest bar visibly clears.
+  4.2% engineer, scientist and technician share, which the largest bar visibly clears.
 - **Second text rail closed.** The stat pair is capped at the measure; the chart legend
   keeps the figure width the column audit requires for it but pads its ink onto the text
   rail, so every text left edge on the page is 301px at 1280.
@@ -203,7 +203,7 @@ Fixing it is a `_data` change, not a page change.
 Every number on this page was right and several of them could not be read. A constructed
 unit is any figure that is not a plain count or a plain dollar amount, and this page had
 five: the wage ratio (0.93x), the reverse employment share (95%), the summed
-engineer-scientist rule (4.0%), the Job Zone rating, and the half-pace rule on the degree
+engineer, scientist and technician rule (4.2%), the Job Zone rating, and the half-pace rule on the degree
 trend. Each was printed as its arithmetic and left the reader to work out which direction
 was which. What changed:
 
@@ -220,7 +220,7 @@ was which. What changed:
   with nothing to say whether 95% was a lot. It now reads "how much of this job is here,
   not anywhere else", and the lede reads one value out loud: tire builders at 95%, which
   is to say almost nobody builds a tire outside this industry (`occ-mix-most-specific`).
-- **Reference lines are labelled by what crossing them means.** The 4.0% rule keeps its
+- **Reference lines are labelled by what crossing them means.** The 4.2% rule keeps its
   name and gains a second line, "five occupations outweigh them on their own", counted off
   the data. The degree trend's rule now reads "under this rule: less than half the
   2014-2020 pace, 71 a year" instead of stating the arithmetic that placed it.
@@ -360,3 +360,27 @@ applies it to the shipped files, `derive_occupations.py` applies it at load, and
 `quarantine_patch.py` now refuses to touch a corrected file. **Still uncorrected:** the
 programs page draws a 1991–2023 national and Ohio series from the same mirror and carries
 the same three mis-dated years and the same missing collection year.
+
+## Rebuild to the house standard, 12 December 2026
+
+Headline "US plastics-and-rubber jobs are at least 58.7% production" (provisional; the alternative is the degree
+story, led by the University of Akron's 62% of the selected polymer degrees). The standfirst
+leads with the US production share and keeps "at least": the itemized rows set a floor. It
+names the pooled occupation (molding and casting machine setters, operators and tenders)
+rather than "molding-machine setters", and the quote does the same. The 58.7% tile is gone
+because the standfirst states it; `key_figure` carries it to the hub. The closer no longer
+draws a training conclusion and no longer ties Akron pay to the headline; the plant point
+about graduates is cut. Every chart draws its column layout at the column's width, so the
+wide 1,100-unit layouts are deleted.
+
+### Fix round, 12 December 2026
+
+The headline names the industry: "US plastics-and-rubber jobs are at least 58.7% production".
+The opening chart now draws the 58.7% production floor against half before the fourteen
+largest occupations, which hold 59.6% of the same 725,100 jobs; dark bars have their key back.
+SOC 51-4072 is called "molding and casting workers" throughout, because it pools molding,
+coremaking and casting machine setters, operators and tenders in metal and plastic. Metro
+medians are offered as a benchmark, not as a plant's pay. The wage table shows "withheld"
+where no metro publishes a survey error, names the column as error on the mean wage, and
+says which withheld cells overlap. Metro-to-US ratios are computed from the dollars and
+rounded once; only Akron's column carries a ratio.

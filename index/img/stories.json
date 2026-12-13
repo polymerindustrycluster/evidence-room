@@ -81,8 +81,8 @@
     }
   },
   "churn": {
-    "inputs": "d05ec1cbe2c667dc7b0679b7bf67739ef15a56dfba3e3d35d7997da39b0550c0",
-    "alt": "Quarterly hires and separations in plastics and rubber manufacturing across twelve counties, hires drawn up from zero and separations down as negative jobs, with their sum as a net line that stays close to the zero axis.",
+    "inputs": "299cd7089fd20c3c21c7882302e43de514598d98e8328fbae97ed98dfd0fb681",
+    "alt": "Quarterly turnover in plastics and rubber manufacturing across twelve counties, 2012Q1 to 2025Q3, with its yearly average and a dashed line at the 10.8% average of all 55 quarters. The yearly average peaks at 16.7% in 2022 and falls in every quarter after it, to 9.6% for 2024Q4 to 2025Q3.",
     "figure": {
       "value": "10.8%",
       "label": "average quarterly turnover",
@@ -90,11 +90,11 @@
     }
   },
   "occupations": {
-    "inputs": "0685470ffd258fc0f8a41f6d2150376bdc77d879a5c340b32fadf6d2ad0526a2",
-    "alt": "The fourteen largest occupations in plastics and rubber manufacturing by share of the industry’s national employment. The largest, molding-machine setters, holds more of the industry than every engineer and scientist occupation combined.",
+    "inputs": "81ded5c5f25de62aceb3492a2bf3db1e6346039206a9aa74848b1b08af015340",
+    "alt": "A bar puts production occupations at no less than 58.7% of the industry’s national jobs, past the half mark. Below it, the fourteen largest occupations by share of those jobs. The largest, molding and casting workers, holds more of the industry than all engineers, scientists and technicians combined.",
     "figure": {
       "value": "58.7%",
-      "label": "jobs in itemized production occupations",
+      "label": "of all jobs: itemized production occupations",
       "claim": "occ-fourteen-share"
     }
   },
@@ -126,8 +126,8 @@
     }
   },
   "defense-awards": {
-    "inputs": "9eeb56d8a04b7f94af0ff87749214775091bf40cf8108dba07a70bb5f5a8f1ef",
-    "alt": "Defense made 66.7% of awards to Ohio firms and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
+    "inputs": "ecc8cbf38a95bcfd6381f43ba271710dfa39200da8ae84bce6da0c1644d5d7b4",
+    "alt": "Defense made 66.7% of SBIR and STTR awards to Ohio firms in 2020–23 and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
       "label": "of Ohio awards came from Defense",
@@ -135,8 +135,8 @@
     }
   },
   "funding-map": {
-    "inputs": "b6ccda362b30c20d7fdb69a16419de23abd120a112add5299843478dafc5be12",
-    "alt": "Every organization named so far as receiving this money, one row each, ordered by size. Nine of the twenty-one clear a million dollars and hold ninety-six percent of the $79.2 million named; twelve get under a million each, $2.9 million between them. The longest single row is the polymer pilot facility at $18.5 million.",
+    "inputs": "53813d36c35c752a415caf6d8a148161444a23c701f57e80239618f7cfc08a42",
+    "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
       "label": "Awarded by government",

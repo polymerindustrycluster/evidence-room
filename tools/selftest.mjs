@@ -165,7 +165,7 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
    expect: /figure '66\.7%'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed Ohio share in the lead chart description",
-   inject: s => s.replace("Defense made 66.7% of awards", "Defense made 76.7% of awards")},
+   inject: s => s.replace("Defense made 66.7% of SBIR", "Defense made 76.7% of SBIR")},
   {gate: "nouns", page: "defense-awards", prepare: ["tools/pagetext.mjs", "defense-awards"],
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
    expect: /figure 'two of every three small-business research awards'[\s\S]*cannot inspect: figure not on page/,
@@ -173,9 +173,10 @@ const CASES = [
    inject: s => s.replace(/(<p class="stand">[^<]*?)two of every three/, (_, prefix) => prefix + "three of every four")},
   {gate: "nouns", page: "defense-awards", prepare: ["tools/pagetext.mjs", "defense-awards"],
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
-   expect: /figure '15\.8 points higher'[\s\S]*cannot inspect: figure not on page/,
-   defect: "a changed pooled count gap in the standfirst",
-   inject: s => s.replace(/(<p class="stand">[^<]*?)15\.8 points higher/, (_, prefix) => prefix + "19.8 points higher")},
+   expect: /figure 'led by 15\.8 points in award counts'[\s\S]*cannot inspect: figure not on page/,
+   defect: "a changed pooled count gap under the opening chart",
+   /* The bundle also embeds the claim text; change the visible paragraph only. */
+   inject: s => s.replace('<p class="body">Ohio led by 15.8 points in award counts', '<p class="body">Ohio led by 19.8 points in award counts')},
   {gate: "claims", page: "defense-awards", file: "defense-awards/data/defense-awards.json",
    command: "python3", args: ["_data/build/verify_claims.py", "defense-awards"],
    expect: /FAIL[^\n]*state-shares/,
@@ -197,11 +198,11 @@ const CASES = [
   {gate: "state-chart", page: "defense-awards", command: "node", args: ["defense-awards/check-chart.mjs"],
    expect: /label or mark differs/,
    defect: "Indiana and Minnesota keep their dots but trade labels",
-   inject: s => s.replace("label:r.name", 'label:r.code === "IN" ? "Minnesota" : r.code === "MN" ? "Indiana" : r.name')},
+   inject: s => s.replace("label: r.name", 'label: r.code === "IN" ? "Minnesota" : r.code === "MN" ? "Indiana" : r.name')},
   {gate: "annual-chart", page: "defense-awards", command: "node", args: ["defense-awards/check-chart.mjs"],
    expect: /label or mark differs/,
    defect: "the gaps for 2020 and 2021 trade years",
-   inject: s => s.replace("({label, value:r.gap", '({label:label === "2020" ? "2021" : label === "2021" ? "2020" : label, value:r.gap')},
+   inject: s => s.replace("({label, value: r.gap", '({label: label === "2020" ? "2021" : label === "2021" ? "2020" : label, value: r.gap')},
   {gate: "provenance", page: "defense-awards", file: "_data/SOURCES.json", args: ["defense-awards"],
    expect: /UNCREDITED.*sbir_directory/,
    defect: "the award directory comparison lost its source credit",
@@ -974,8 +975,8 @@ const CASES = [
            "(41 institutions printed as '41 recorded polymer awards', 2026-09-28)",
    /* Dropping "headcount" from beside churn's 17,725 reproduces the atlas shape: a true
       number, now missing the word it counts. */
-   inject: s => s.replace("The headcount fell by 719, to 17,725.",
-                          "The total fell by 719, to 17,725.")},
+   inject: s => s.replace("by the headcount at the start of each quarter, 17,725",
+                          "by the total at the start of each quarter, 17,725")},
 
   /* A date is not a figure: timeline binds 11 to "research contributions", and the
      generated "Revised 11 December 2026" line read as a second, unbound 11. */
