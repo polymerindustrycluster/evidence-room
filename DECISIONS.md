@@ -714,3 +714,14 @@ comparison, so they carried that comparison's basis faults (see the entry of the
 Totals CSV no longer has the twelve percentile rows. The county in-state shares stay. The page
 still loads `laborshed/data/bench.json`; the owner has not ruled on that file. No corrections
 note: each percentile row named its basis, so nothing printed was false.
+
+## 2026-12-13 — Atlas in the short shape
+
+Atlas is the third page cut to the short shape, on the owner's word of 13 December ("three
+longest, now"). Its one reader is a recruiter at a Northeast Ohio plant choosing which
+colleges to recruit polymer graduates from. The page keeps its headline, the opening chart of
+the twelve largest records, the 2023 strip and the map, and adds a section that says what the
+record misses: teaching filed under other codes. The kicker now asks where polymer credentials
+were earned, because the old one ("Where can you learn polymer science?") read as a full list
+of where to learn. The 147-row register and the map's institution picker are now a records
+CSV on the page, and the counts from the two cut folds a totals CSV. No number was withdrawn.
