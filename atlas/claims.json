@@ -1,17 +1,34 @@
 {
   "kicker": true,
   "quote": {
-    "text": "Federal education records hold 147 US institution records with completions under polymer CIP codes between 1991 and 2023, and 41 of those institutions recorded one in 2023 (IPEDS).",
-    "claims": ["atlas-counts"]
+    "text": "UMass Lowell, Ferris State and the University of Akron conferred 7,401 of the 20,052 degrees and certificates filed under polymer subject codes in US federal records from 1991 to 2023, a record missing 2022 (IPEDS).",
+    "claims": [
+      "atlas-top-three"
+    ]
   },
   "glossary": {
-    "terms": ["IPEDS", "CIP", "completion", "unitid"]
+    "terms": [
+      "IPEDS",
+      "CIP",
+      "completion",
+      "unitid"
+    ]
   },
   "plant": [
-    {"text": "Your nearest deep polymer program is in the region: the University of Akron is one of the three institution records that together hold more than a third of every polymer degree and certificate in the federal record.", "claims": ["atlas-top-three"]},
-    {"text": "Before you write off a college as a source of polymer training, check with it directly: a pale mark here means only that it filed no completion under the three polymer CIP codes in 2023.", "claims": ["atlas-ended-is-not-closed"]}
+    {
+      "text": "Your nearest deep polymer program is in the region: the University of Akron is one of the three institution records that together hold more than a third of the polymer-coded degrees and certificates in the federal record for 1991 to 2023, which lacks 2022.",
+      "claims": [
+        "atlas-top-three"
+      ]
+    },
+    {
+      "text": "Before you write off a college as a source of polymer training, check with it directly: a pale mark here means only that it filed no completion under the three polymer subject codes in 2023.",
+      "claims": [
+        "atlas-ended-is-not-closed"
+      ]
+    }
   ],
-  "hero": "atlas-counts",
+  "hero": "atlas-top-three",
   "data": "viz-data.json",
   "claims": [
     {
@@ -21,8 +38,6 @@
       "assert": "D['totals']['ever'] == 147 and D['totals']['active'] == 41 and D['totals']['states'] == 35 and len([x for x in D['states_list'] if x['state'] not in ('DC', 'PR')]) == 33 and len(D['states_list']) == 35 and len(D['dots']) == 146 and len(D['off_projection']) == 1 and D['off_projection'][0]['unitid'] == 242617 and D['totals']['active'] == sum(1 for d in D['dots'] + D['off_projection'] if d['active_programs'] > 0) and sum(d['total_awards'] for d in D['dots'] + D['off_projection']) == 20052 and not [d for d in D['dots'] + D['off_projection'] if d['last_year'] == 2020] and D['quarantined'] == {'2020': 'the Urban Institute IPEDS mirror serves 2019 data under year=2020'}",
       "actual": "(D['totals'], len(D['dots']), [o['name'] for o in D['off_projection']])",
       "falsified_if": "2024 data lands or IPEDS revises (the census probes every build); or the mixed-denominator trap re-enters — any sentence stating 41-of-147 as a survival rate fails the census's own documented kill of that headline. Or Urban reloads completions-cip-6 and 2020 stops being a copy of 2019, at which point the year is real, the quarantine lifts, and this page is rebuilt rather than patched.",
-      "breaks_if": "A federal revision changes the 147 records, or the 41 institutions still conferring in 2023.",
-      "guards": "41 institutions recorded a polymer award in 2023",
       "counts": [
         {
           "figure": "41",
@@ -30,10 +45,13 @@
             "institution"
           ]
         },
-        {"figure": "147 US institution records", "noun": "1991"},
-        {"figure": "Three, UMass Lowell", "noun": "Ferris State"}
-      ],
-      "scope": {"industry": "polymer CIP codes", "place": "US", "period": "1991–2023", "source": "IPEDS"}
+        {
+          "figure": "147",
+          "noun": [
+            "record"
+          ]
+        }
+      ]
     },
     {
       "id": "atlas-mapped-complete",
@@ -53,11 +71,53 @@
     },
     {
       "id": "atlas-top-three",
-      "text": "Standfirst and the third band's headline: the three deepest records are the University of Massachusetts Lowell, Ferris State University in Big Rapids, Michigan, and the University of Akron, and between them they hold more than a third of every degree and certificate in the record.",
-      "source": "atlas/data/viz-data.json dots and off_projection, total_awards",
-      "assert": "(lambda t, A: [d['city'] for d in t] == ['Lowell', 'Big Rapids', 'Akron'] and 'Massachusetts-Lowell' in t[0]['name'] and 'Ferris State' in t[1]['name'] and 'Akron' in t[2]['name'] and sum(d['total_awards'] for d in t) * 3 > A and sum(d['total_awards'] for d in t) * 2 < A)(sorted((D['dots'] + D['off_projection']), key=lambda d: -d['total_awards'])[:3], sum(d['total_awards'] for d in (D['dots'] + D['off_projection'])))",
+      "text": "Headline, standfirst and opening chart: the three deepest records are the University of Massachusetts Lowell, Ferris State University in Big Rapids, Michigan, and the University of Akron, and between them they hold 7,401 of the record's 20,052 polymer-coded completions (degrees and certificates together), 36.9%, more than a third and less than half. Headline rebuilt 12 December 2026 from '41 institutions recorded a polymer award in 2023' to lead with this share; no figure changed. The record lacks the 2022 cohort (the federal mirror skipped it; see the 4 December 2026 correction), so the share is of 1991–2023 without 2022, stated in the standfirst, scope, quote, plant and key figure; it is never divided by a repaired national total.",
+      "source": "IPEDS completions under the polymer subject codes, 1991–2021, 2023 (the 2022 cohort is missing), summed per institution record: atlas/data/viz-data.json dots and off_projection, total_awards",
+      "assert": "(lambda t, A: [d['city'] for d in t] == ['Lowell', 'Big Rapids', 'Akron'] and 'Massachusetts-Lowell' in t[0]['name'] and 'Ferris State' in t[1]['name'] and 'Akron' in t[2]['name'] and sum(d['total_awards'] for d in t) == 7401 and A == 20052 and round(100 * 7401 / 20052, 1) == 36.9 and sum(d['total_awards'] for d in t) * 3 > A and sum(d['total_awards'] for d in t) * 2 < A)(sorted((D['dots'] + D['off_projection']), key=lambda d: -d['total_awards'])[:3], sum(d['total_awards'] for d in (D['dots'] + D['off_projection'])))",
       "actual": "([(d['name'], d['city'], d['total_awards']) for d in sorted((D['dots'] + D['off_projection']), key=lambda d: -d['total_awards'])[:3]], sum(d['total_awards'] for d in (D['dots'] + D['off_projection'])))",
-      "falsified_if": "A restated year changes the order of the top three, moves any of them out of Lowell, Big Rapids or Akron, or takes their combined share below a third. The upper bound is asserted too: if the three ever passed half the record, 'more than a third' would be understating it and the standfirst would have to be rewritten rather than left technically true."
+      "falsified_if": "A restated year changes the order of the top three, moves any of them out of Lowell, Big Rapids or Akron, or takes their combined share below a third. The upper bound is asserted too: if the three ever passed half the record, 'more than a third' would be understating it and the standfirst would have to be rewritten rather than left technically true.",
+      "breaks_if": "A federal revision takes the three schools below a third of every polymer-coded completion, or changes which three records are largest.",
+      "guards": "Three schools awarded 36.9% of polymer-coded credentials",
+      "scope": {
+        "industry": "polymer subject codes",
+        "place": "US",
+        "period": "1991–2021, 2023",
+        "source": "IPEDS",
+        "unchipped": "The key figure lives in this file, not as a tile: the standfirst states it (DESIGN.md item 4); the scope prints in the page's no-script list of what the headline figures cover."
+      },
+      "counts": [
+        {
+          "figure": "7,401",
+          "noun": [
+            "degrees",
+            "completions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atlas-top-twelve-active",
+      "text": "First beat's chart title: all 12 of the largest institution records still reported a polymer-coded award in 2023.",
+      "source": "atlas/data/viz-data.json dots and off_projection, total_awards and active_programs",
+      "assert": "all(d['active_programs'] > 0 for d in sorted(D['dots'] + D['off_projection'], key=lambda d: -d['total_awards'])[:12])",
+      "actual": "[(d['name'], d['active_programs']) for d in sorted(D['dots'] + D['off_projection'], key=lambda d: -d['total_awards'])[:12]]",
+      "falsified_if": "A record among the twelve largest files no polymer-coded award in a new year's data."
+    },
+    {
+      "id": "atlas-half-small",
+      "text": "First beat's lede: half of the 147 institution records hold 15 completions or fewer over the 33 years 1991–2023 (the median record is 15).",
+      "source": "atlas/data/viz-data.json dots and off_projection, total_awards",
+      "assert": "(lambda v: len(v) == 147 and v[73] == 15 and sum(1 for x in v if x <= 15) * 2 >= len(v))(sorted(d['total_awards'] for d in D['dots'] + D['off_projection']))",
+      "actual": "sorted(d['total_awards'] for d in D['dots'] + D['off_projection'])[70:77]",
+      "falsified_if": "A revision moves the median record above 15 completions."
+    },
+    {
+      "id": "atlas-great-lakes",
+      "text": "Map heading: 75 of the 147 institution records sit in the eight states that touch the Great Lakes (Ohio, Michigan, Indiana, Illinois, Wisconsin, Pennsylvania, New York, Minnesota).",
+      "source": "atlas/data/viz-data.json dots and off_projection, state",
+      "assert": "sum(1 for d in D['dots'] + D['off_projection'] if d['state'] in ('OH', 'MI', 'IN', 'IL', 'WI', 'PA', 'NY', 'MN')) == 75",
+      "actual": "sum(1 for d in D['dots'] + D['off_projection'] if d['state'] in ('OH', 'MI', 'IN', 'IL', 'WI', 'PA', 'NY', 'MN'))",
+      "falsified_if": "A revision adds or removes a record in those eight states."
     },
     {
       "id": "atlas-mi-oh-construct",
@@ -102,15 +162,26 @@
     },
     {
       "id": "atlas-dated-snapshot",
-      "text": "The page is stamped as a dated snapshot, in the eyebrow ('a dated snapshot, not refreshed') and under the map: the data file was built on 21 August 2026 and corrected once, on 1 September 2026, by a committed patch, and the script that built it is not in this repository. Added 4 October 2026 (review F\u00a712): the README said the file has no producer and the page said nothing, so a reader met a rebuilt-looking page with no date on its data.",
+      "text": "The page is stamped as a dated snapshot, in the eyebrow ('a dated snapshot, not refreshed') and under the map: the data file was built on 21 August 2026 and corrected once, on 1 September 2026, by a committed patch, and the script that built it is not in this repository. Added 4 October 2026 (review F§12): the README said the file has no producer and the page said nothing, so a reader met a rebuilt-looking page with no date on its data.",
       "source": "meta.fetched and source_correction.applied in viz-data.json; README 'Rebuild the data'",
       "assert": "D['meta']['fetched'] == '2026-08-21' and D['source_correction']['applied'] == '2026-09-01' and D['source_correction']['by'] == '_data/build/atlas_reprojection_patch.py'",
       "actual": "(D['meta']['fetched'], D['source_correction']['applied'], D['source_correction']['by'])",
       "falsified_if": "The data file is rebuilt or patched again without the two dates moving, or a producer script is written and the page keeps calling itself a snapshot that cannot be rebuilt. The counts binding fails if the stamp leaves the page.",
       "counts": [
-        {"figure": "21 August 2026", "noun": "built"},
-        {"figure": "1 September 2026", "noun": "corrected"}
+        {
+          "figure": "21 August 2026",
+          "noun": ["built", "accessed"]
+        },
+        {
+          "figure": "1 September 2026",
+          "noun": "corrected"
+        }
       ]
     }
-  ]
+  ],
+  "key_figure": {
+    "value": "7,401 of the 20,052",
+    "label": "polymer-coded credentials, three schools",
+    "claim": "atlas-top-three"
+  }
 }

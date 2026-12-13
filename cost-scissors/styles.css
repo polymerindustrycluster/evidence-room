@@ -46,3 +46,5 @@
 }
 
 [data-pv-for="gas-coverage-method"] table{min-width:0}
+.legend svg.ln-s{flex:none;display:block}
+#lineskey{gap:4px 16px}

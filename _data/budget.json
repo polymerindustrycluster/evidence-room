@@ -70,7 +70,7 @@
   "atlas": {
    "screens": 7.5,
    "words_shown": 890,
-   "words_total": 5917,
+   "words_total": 5916,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -106,7 +106,7 @@
   "collaboration": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2010,
+   "words_total": 1858,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -118,8 +118,8 @@
   },
   "cost-scissors": {
    "screens": 10.2,
-   "words_shown": 1050,
-   "words_total": 3460,
+   "words_shown": 1010,
+   "words_total": 3454,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -226,7 +226,7 @@
   "revisions": {
    "screens": 9.1,
    "words_shown": 900,
-   "words_total": 4494,
+   "words_total": 4478,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,

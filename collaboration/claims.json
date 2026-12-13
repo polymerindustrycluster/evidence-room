@@ -1,11 +1,11 @@
 {
-  "hero": "col-rarely-about-polymers",
+  "hero": "col-thinning-is-real",
   "data": "collaboration.json",
   "kicker": true,
   "quote": {
-    "text": "Between 2012 and 2025, 208 papers in all fields named both Akron and Case Western, eight of them classified in polymers, and the two hold three joint NSF projects, the newest starting in 2017 (OpenAlex and NSF).",
+    "text": "OpenAlex lists 29 papers naming both University of Akron and Case Western Reserve in 2018 and six papers in 2025, counting all fields; of 208 such papers from 2012 to 2025, eight are in polymers, and through 2025 their newest joint NSF project, counting Collaborative Research pairs with a different lead researcher at each university, started in 2017.",
     "claims": [
-      "col-they-do-collaborate",
+      "col-thinning-is-real",
       "col-standfirst-awards",
       "col-no-new-joint-award"
     ]
@@ -18,7 +18,7 @@
   },
   "plant": [
     {
-      "text": "Check Akron and Case Western separately for polymer work: of 208 papers naming both, eight are classified in polymers, and the joint NSF record shows none starting after 2017, through 2025.",
+      "text": "Approach Akron and Case Western one at a time for polymer work: of 208 papers naming both since 2012, eight are classified in polymers, and the joint NSF record shows none starting after 2017, through 2025.",
       "claims": [
         "col-rarely-about-polymers",
         "col-no-new-joint-award"
@@ -43,48 +43,49 @@
     },
     {
       "id": "col-thinning-is-real",
-      "text": "Papers naming both peaked at 29 in 2018, dropped to 11, came back to 22 in 2020, then fell in four straight years to two papers in 2024 and rose to six in 2025; the controlled rate is still 63 percent below the peak. This guards the standfirst's shape sentence, the hero chart's description, the cold open's label and the closer. THE SHAPE MOVED TWICE ON 2026-08-31. The page had been fetched on 2026-08-17 with the window hand-stopped at 2024 and said joint output 'has fallen in each of the last three' years. First, the same keyless OpenAlex call now returns 2025, and 2025 tripled off the 2024 floor. Second, deriving the run instead of counting it showed the run was never three: 2021 already fell from 2020, so the falls into the trough are FOUR, and the sentence before it that put 2021 in a three-year wobble was describing a shape the chart did not draw. The fall is still real and the rebound is one year on six papers, so the page reports both and headlines neither: app.js walks the run back from the lowest year rather than carrying a hand-set three.",
-      "source": "as above; works naming both per 1,000 of Akron's own annual output",
-      "assert": "[r['year'] for r in D['series']] == list(range(2012, 2026)) and D['totals']['peak_year'] == 2018 and D['totals']['peak_joint'] == 29 and max(r['joint'] for r in D['series']) == 29 and D['series'][-1]['year'] == 2025 and (lambda s: s[2019] < s[2018] and s[2019] == 11 and s[2020] > s[2019] and s[2020] == 22 and s[2021] < s[2020] and s[2022] < s[2021] and s[2023] < s[2022] and s[2024] < s[2023] and s[2024] == 2 and min(sorted(s), key=s.get) == 2024 and s[2025] == 6)({r['year']: r['joint'] for r in D['series']}) and (lambda q: q[2021] < q[2020] and q[2022] < q[2021] and q[2023] < q[2022] and q[2024] < q[2023] and q[2025] > q[2024])({r['year']: r['per_1k_akron'] for r in D['series']}) and (lambda pk: pk['joint'] == 29 and sum(r['per_1k_akron'] == pk['per_1k_akron'] for r in D['series']) == 1 and pk['per_1k_akron'] == max(r['per_1k_akron'] for r in D['series']) and tofixed((1 - D['series'][-1]['per_1k_akron'] / pk['per_1k_akron']) * 100, 0) == '63')(one(r for r in D['series'] if r['year'] == D['totals']['peak_year']))",
+      "text": "OpenAlex lists 29 papers naming both universities in 2018 and six in 2025, after a fall in four straight years to two in 2024; 2020 carried 22. Per 1,000 of Akron's own papers the count ended 63% below the 2018 peak, 24.9 against 9.2. This guards the headline, the standfirst, the opening chart's title and description, the closer and the key figure. THE SHAPE MOVED TWICE ON 2026-08-31. The page had been fetched on 2026-08-17 with the window hand-stopped at 2024 and said joint output 'has fallen in each of the last three' years. First, the same keyless OpenAlex call now returns 2025, and 2025 tripled off the 2024 floor. Second, deriving the run instead of counting it showed the run was never three: 2021 already fell from 2020, so the falls into the trough are FOUR, and the sentence before it that put 2021 in a three-year wobble was describing a shape the chart did not draw. The fall is still real and the rebound is one year on six papers, so the page reports both and headlines neither: app.js walks the run back from the lowest year rather than carrying a hand-set three.",
+      "source": "as above; works naming both per 1,000 of Akron's own annual output; OpenAlex works naming both universities, all fields, 2012–2025",
+      "assert": "[r['year'] for r in D['series']] == list(range(2012, 2026)) and D['totals']['peak_year'] == 2018 and D['totals']['peak_joint'] == 29 and max(r['joint'] for r in D['series']) == 29 and D['series'][-1]['year'] == 2025 and (lambda s: s[2019] < s[2018] and s[2019] == 11 and s[2020] > s[2019] and s[2020] == 22 and s[2021] < s[2020] and s[2022] < s[2021] and s[2023] < s[2022] and s[2024] < s[2023] and s[2024] == 2 and min(sorted(s), key=s.get) == 2024 and s[2025] == 6)({r['year']: r['joint'] for r in D['series']}) and (lambda q: q[2021] < q[2020] and q[2022] < q[2021] and q[2023] < q[2022] and q[2024] < q[2023] and q[2025] > q[2024])({r['year']: r['per_1k_akron'] for r in D['series']}) and (lambda pk: pk['joint'] == 29 and sum(r['per_1k_akron'] == pk['per_1k_akron'] for r in D['series']) == 1 and pk['per_1k_akron'] == max(r['per_1k_akron'] for r in D['series']) and tofixed((1 - D['series'][-1]['per_1k_akron'] / pk['per_1k_akron']) * 100, 0) == '63')(one(r for r in D['series'] if r['year'] == D['totals']['peak_year'])) and tofixed(one(r for r in D['series'] if r['year'] == 2018)['per_1k_akron'], 1) == '24.9' and tofixed(D['series'][-1]['per_1k_akron'], 1) == '9.2'",
       "actual": "(lambda a: a + [tofixed((1 - D['series'][-1]['per_1k_akron'] / one(r for r in D['series'] if r['year'] == D['totals']['peak_year'])['per_1k_akron']) * 100, 0)])([(r['year'], r['joint'], r['akron'], r['per_1k_akron']) for r in D['series']])",
       "falsified_if": "The peak moves off 2018 or off 29 works, 2019 stops being the drop or 2020 the rebound, the run of four falls into 2024 breaks or lengthens, 2024 stops being the lowest year at two papers (or the earliest of tied lowest years, which is the one app.js walks back from), 2025 stops printing six, the controlled rate stops falling across the same four years or stops rebounding after them, or the end-of-series gap to the peak stops rounding to 63 percent. Any of those and the standfirst, the cold-open label and the closer are describing a shape the chart beneath them does not draw. The 2020 boundary is asserted in both directions because it is what makes the run FOUR rather than three or five, and a hand-set three is the error this claim was rewritten to catch. The falls are asserted on the COUNTS and again on the CONTROLLED RATE, because the closer walks the reader down the rate and the two series could diverge. NOTE the final year is the least-indexed and must not carry this claim alone: the 2018-2024 movement holds without it.",
       "counts": [
         {
-          "figure": "peaked at 29 in 2018",
-          "noun": "Papers naming both"
-        },
-        {
-          "figure": "dropped to 11",
-          "noun": "Papers naming both"
-        },
-        {
-          "figure": "back to 22 in 2020",
-          "noun": "dropped to 11"
-        },
-        {
-          "figure": "down to two papers",
-          "noun": "four years to 2024"
-        },
-        {
-          "figure": "rose to six in 2025",
-          "noun": "two papers"
-        },
-        {
-          "figure": "29 in 2018",
-          "noun": "peak"
-        },
-        {
-          "figure": "22",
+          "figure": "29 to six",
           "noun": [
-            "back to",
-            "rebound"
+            "papers"
           ]
         },
         {
-          "figure": "2012 to 2025",
-          "noun": "papers"
+          "figure": "29 papers naming both",
+          "noun": [
+            "universities",
+            "Akron"
+          ]
+        },
+        {
+          "figure": "six in 2025",
+          "noun": [
+            "naming both",
+            "papers"
+          ]
+        },
+        {
+          "figure": "63%",
+          "noun": [
+            "below the 2018 peak",
+            "per 1,000"
+          ]
         }
-      ]
+      ],
+      "breaks_if": "A fresh OpenAlex pull lifts the recent years back toward the 2018 peak, or the fall disappears when counted per 1,000 of Akron’s own papers.",
+      "guards": "Papers naming both fell, 29 to six",
+      "scope": {
+        "industry": "all fields",
+        "place": "Akron and Case Western",
+        "period": "2012–2025",
+        "source": "OpenAlex",
+        "unchipped": "The key figure lives in this file, not as a tile: the standfirst states it (DESIGN.md item 4)."
+      }
     },
     {
       "id": "col-not-indexing-lag",
@@ -141,18 +142,6 @@
           "noun": [
             "newest of the"
           ]
-        },
-        {
-          "figure": "208 papers",
-          "noun": [
-            "named both",
-            "naming both",
-            "both Akron"
-          ]
-        },
-        {
-          "figure": "eight are",
-          "noun": "classified in polymers"
         }
       ]
     },
@@ -173,19 +162,68 @@
         "industry": "all fields",
         "place": "Akron and Case Western",
         "period": "2012–2025",
-        "source": "OpenAlex"
+        "source": "OpenAlex",
+        "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."
       },
       "assert": "D['totals']['subject_total'] == D['totals']['polymer_total'] + D['totals']['bio_total'] == sum(r['polymer'] + r['bio'] for r in D['series']) and int(100 * (1 - D['totals']['subject_total'] / D['totals']['coauthored'])) == 90 and D['totals']['polymer_total'] == 8 and D['totals']['bio_total'] == 11 and D['totals']['last_subject_year'] == 2025 and all(r['polymer'] + r['bio'] == 0 for r in D['series'] if 2021 <= r['year'] <= 2024) and one(r['polymer'] for r in D['series'] if r['year'] == 2025) == 1 and one(r['bio'] for r in D['series'] if r['year'] == 2025) == 0 and sorted(r['year'] for r in D['series'] if r['polymer'] + r['bio'])[-2] == 2020",
       "actual": "[(r['year'], r['polymer'], r['bio']) for r in D['series']] + [(D['totals']['coauthored'], D['totals']['subject_total'], D['totals']['last_subject_year'])]",
       "falsified_if": "The subject share rises above 15 percent, either subject count moves off eight and eleven, or the four-year silence from 2021 to 2024 gains a paper. THE SENTENCE THIS GUARDS WAS INVERTED BY A REFRESH: it read 'the last of either was 2020', which was a four-year silence written as a date, and the 2026-08-31 pull put one polymer paper in 2025 and made it read as recency. It now measures the silence, which is what it was always about. THIS NUMBER ALSO MOVED WHEN THE BOUND DID: the full-text keyword 'polymer' returned 24 of these papers and the subject classification returns eight, because the keyword counted any paper that mentioned the word. The larger number was the one published first. [Round 8, 2026-09-28: subject_total is the sum of the two subject counts, not their union. A live OpenAlex query found two works naming both universities in both subfields (W2553059811, 2016; W2597373224, 2017), and the cache stores no intersection, so the page prints nineteen as a ceiling and the share in neither subject as a floor (Codex). A refetch should pull the union of work IDs.]",
       "breaks_if": "A fresh pull changes the 208 papers naming both, or the eight in polymers.",
-      "guards": "OpenAlex lists eight polymer papers naming both universities",
+      "guards": "Eight of the 208 papers are in polymers",
       "counts": [
         {
-          "figure": "eight are classified",
-          "noun": "in polymers"
+          "figure": "208",
+          "noun": [
+            "paper"
+          ]
+        },
+        {
+          "figure": "at most 19",
+          "noun": [
+            "either"
+          ]
+        },
+        {
+          "figure": "90%",
+          "noun": [
+            "papers naming both",
+            "neither"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "col-akron-output",
+      "text": "Akron's own indexed output fell 44% from 2018 to 2025, from 1,167 papers to 655. Case Western's rose from 5,532 to 6,368.",
+      "source": "OpenAlex, each institution's own works per year",
+      "assert": "(lambda s: s[2018]['akron'] == 1167 and s[2025]['akron'] == 655 and tofixed((1 - 655 / 1167) * 100, 0) == '44' and s[2018]['cwru'] == 5532 and s[2025]['cwru'] == 6368)({r['year']: r for r in D['series']})",
+      "actual": "[(r['year'], r['akron'], r['cwru']) for r in D['series'] if r['year'] in (2018, 2025)]",
+      "falsified_if": "A refetch moves either university's 2018 or 2025 output, or Akron's fall stops rounding to 44 percent; the beat's benchmark sentence then prints numbers the data no longer holds.",
+      "counts": [
+        {
+          "figure": "44%",
+          "noun": [
+            "output"
+          ]
+        },
+        {
+          "figure": "1,167 papers to 655",
+          "noun": [
+            "output"
+          ]
+        },
+        {
+          "figure": "5,532 to 6,368",
+          "noun": [
+            "Case Western"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "key_figure": {
+    "value": "six",
+    "label": "papers naming both, 2025",
+    "claim": "col-thinning-is-real"
+  }
 }

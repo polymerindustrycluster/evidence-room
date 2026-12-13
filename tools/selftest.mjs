@@ -666,7 +666,9 @@ const CASES = [
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a phrasing a published correction withdrew, printed again outside a correction note",
    /* The relapse that motivated the check: the h2 the 2026-09-28 correction rewrote. */
-   inject: s => s.replace("Papers naming both fell as a share", "Joint work fell as a share")},
+   /* Retargeted 2026-12-12: the rebuilt page has no such h2, so the relapse goes in as a
+      visible paragraph that cannot go stale with the next rewrite. */
+   inject: s => s.replace("</main>", "<p>Joint work fell as a share of Akron’s output.</p></main>")},
 
   {gate: "style", page: "collaboration", args: ["collaboration"], expect: /withdrawn:joint work/,
    defect: "a withdrawn phrasing split by hidden text, beside a correction label the prose only quotes",
@@ -1007,7 +1009,9 @@ const CASES = [
    /* Global since 2026-10-05: the page now quotes this sentence again in its "What would
       prove this page wrong" list, and a first-match edit hit that copy, leaving the
       headline intact and the fixture passing. */
-   inject: s => s.replace(/41 of those institutions recorded\s+one in 2023/g, "41 recorded polymer awards in 2023")},
+   /* Retargeted 2026-12-12: the rebuilt page dropped that sentence, so the two-clause
+      relapse goes in as a visible paragraph that cannot go stale with the next rewrite. */
+   inject: s => s.replace("</main>", "<p>147 institution records since 1991; 41 recorded polymer awards in 2023.</p></main>")},
 
   {gate: "consistency", page: "sources", file: "index/data/counts.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
