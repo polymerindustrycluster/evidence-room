@@ -11,6 +11,17 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Peer chart heading, *churn*
+
+**Correction, 13 December 2026:** The heading over the peer bars read “Starting or ending, each quarter”. The bars show turnover, the average of the share of jobs starting and the share ending, so 9.6% for this region is not the share that start or end. The heading now reads “Turnover, average per quarter”. Hires and separations together would be 19.2% of opening jobs.
+
+Affected pages: *churn*.
+
+## 2026-12-13 — Turnover wording, county job counts and the peer rank, *churn*
+
+**Correction, 13 December 2026:** Four wordings on the churn page were wrong. The 19-to-21 band was said to start or end a third of its jobs; turnover averages the starting and ending shares, 37.1% and 30.0%, so the band turns over a third, 33.6%. The county axis and table column said average jobs; they are each county’s peak jobs, which total 18,474 against 17,943 average jobs in the quarterly series. The peer note ranked the region only by its place in the list; it now gives the rank on turnover and on the gap.
+
+Affected pages: *churn*.
 ## 2026-12-13 — What the unfinished 2024 count shows, *patents*
 
 **Correction, 13 December 2026:** The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”. Both predicted a direction. Ohio’s polymer filings were 455 in 2015 and 342 in 2023. The 2024 count of 325 is still filling and cannot show direction. Both now say so.

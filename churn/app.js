@@ -344,7 +344,7 @@ function countyVariant(W, H, mob) {
   const ys = v => m.t + h - ((v - ylo) / (yhi - ylo)) * h;
   frame(svg, {x: m.l, y: m.t, w, h, xs, ys, xt: ticks(0, xhi, mob ? 3 : 5),
     yt: ticks(ylo, yhi, mob ? 4 : 5), xfmt: N, yfmt: pcT,
-    xlab: mob ? "Average jobs in the county" : "Average jobs in the county, last four quarters",
+    xlab: mob ? "Peak jobs in the county" : "Peak quarterly jobs in the county, last four quarters",
     /* The vertical scale is the constructed one, so it carries the direction; the
        horizontal is a plain job count and needs none. */
     ylab: mob ? "Turnover ↑ more"
@@ -533,7 +533,7 @@ function peerVariant(W, _H, mob) {
   /* Panel heads start at the SVG's own left edge on a phone, not at the plot's. Set at
      the plot edge they began 96 units in and ran 15 to 23 units past the page column at
      every width from 360 to 700; a heading that leaves the column is not a heading. */
-  txt(svg, mob ? "Starting or ending, each quarter"
+  txt(svg, mob ? "Turnover, average per quarter"
                : "Turnover per quarter, 2024 Q4–2025 Q3",
     {x: mob ? 0 : xA0, y: m.t - 32, class: "pv-lab"});
   /* Short enough to fit the panel it heads. The long form ran 28 units past the page
@@ -812,7 +812,7 @@ document.getElementById("splitsrc").textContent =
 
 document.getElementById("countytable").innerHTML = tableView("c",
   "Churn by county, last four published quarters",
-  ["County", "Churn rate", "Hires", "Separations", "Job events", "Jobs", "Quarters not published"],
+  ["County", "Churn rate", "Hires", "Separations", "Job events", "Peak jobs", "Quarters not published"],
   byRate.map(c => [c.county, pc1(c.churn_rate), N(c.hires), N(c.seps), N(ev(c)), N(c.emp),
     c.quarters_missing]));
 /* "cell" was analyst language for the one row of the source table this rate is computed
@@ -913,11 +913,11 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       jobs sits twice as far right. The vertical scale starts a point below the lowest
       county rather than at zero, because zero-based it crowded all twelve into the top third. Heights
       on it are therefore differences in rate rather than multiples of it, and the dashed
-      line at the regional rate is the anchor. County
-      employment totals ${N(CO.reduce((a, c) => a + c.emp, 0))} against
-      ${N(avg(Q.slice(-4).map(q => q.emp)))} in the quarterly series over the same span,
-      because the two are averaged differently in the derivation; the dashed reference line
-      is the quarterly figure used everywhere else on this page.</p>
+      line at the regional rate is the anchor. Each county’s rate divides its
+      average hires and separations by its peak jobs; peaks total
+      ${N(CO.reduce((a, c) => a + c.emp, 0))}, against
+      ${N(avg(Q.slice(-4).map(q => q.emp)))} average jobs in the quarterly series; the dashed
+      line averages the four quarterly rates.</p>
   </details>
   <details class="fold">
     <summary><h3>Why the earlier county peer comparison came down</h3></summary>
@@ -954,7 +954,7 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       artefact of the quarter it was chosen in. ${MICH.name} ranks next by the same rule
       and has no usable figures after ${MICH.last_usable}; the gap covers every industry,
       not this one, so it is the state leaving the program rather than a suppressed cell.
-      Ranked ${PROWS.length} of ${PROWS.length}, this region comes ${ORD[PRANK]}.</p>
+      Of the ${PROWS.length}, this region ranks ${ORD[PRANK]} on turnover, ${ORD[PGAPRANK]} on the gap.</p>
     <p>Three comparisons this page still does not carry:</p>
     <ul>
       <li>The same series with <span class="mono">industry=00</span> (all industries) and
