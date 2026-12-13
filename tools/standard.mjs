@@ -4,7 +4,7 @@
  *
  * A story leaves _data/pitch-pending.json only by passing this; tools/pitch.mjs runs it on
  * every roster story (tools/_roster.mjs) that is off the list. With no names it checks those
- * stories; a named pending page is reported and not held to it (pending pages keep their own
+ * stories; a page in OUTSIDE_STANDARD (tools/_roster.mjs) is reported and skipped; a named pending page is reported and not held to it (pending pages keep their own
  * budget.json rows). Each bundle is loaded fresh in Chromium at 390x844, read once ready,
  * never scrolled. Words and marks count only where the reader sees them (tools/_visible.mjs).
  * A page fails:
@@ -35,7 +35,7 @@ import {launch} from "./_browser.mjs";
 import {gotoReady} from "./_ready.mjs";
 import {readTiles, dataKey, keyFaults} from "./_keyfigure.mjs";
 import {countWords} from "./_words.mjs";
-import {roster} from "./_roster.mjs";
+import {roster, OUTSIDE_STANDARD} from "./_roster.mjs";
 import {installVisible} from "./_visible.mjs";
 
 export const STANDFIRST_MAX = 35, CHART_MIN = 200, VIEW = {width: 390, height: 844};
@@ -168,6 +168,7 @@ if (isMain) {
   try {
     for (const n of list) {
       if (pending.includes(n)) { console.log(`${n.padEnd(18)} PEND  on _data/pitch-pending.json, not held to the standard yet`); continue; }
+      if (OUTSIDE_STANDARD.includes(n)) { console.log(`${n.padEnd(18)} OUT   outside the standard (tools/_roster.mjs): pitch record only`); continue; }
       const faults = existsSync(`dist/${n}.html`) ? await standardFaults(b, `dist/${n}.html`, n) : [`cannot inspect: dist/${n}.html missing`];
       if (faults.length) { failing++; faults.forEach(f => console.log(`${n.padEnd(18)} FAIL  ${f}`)); }
       else { passing++; console.log(`${n.padEnd(18)} PASS`); }

@@ -100,6 +100,9 @@
 .cad-pre{fill:#656661}
 .cad-post{fill:var(--ink)}
 .cad-post.partial{fill:#188295}
+.cad-fwd{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
+.cad-brace{stroke:var(--ink);stroke-width:1.5}
+.cad-ann-fwd{fill:var(--ink)}
 .cad-val{font:700 12.5px/1 var(--sans);fill:var(--text);font-variant-numeric:tabular-nums}
 .cad-note{font:600 12.5px/1 var(--sans);fill:var(--caption)}
 .cad-ann-pre{fill:#656661}
@@ -249,3 +252,7 @@
 
 /* Folds that hold a wide table keep the figure width. */
 body main details.pv-more.wide .tablewrap{width:var(--figure);max-width:var(--figure);margin-inline:calc((100% - var(--figure)) / 2)}
+/* phone tap targets: 44 px (DESIGN.md, Tap targets) */
+.chip,.linkish{min-height:44px}
+.linkish{display:inline-flex;align-items:center}
+.byline .pv-made-toggle{display:inline-block;padding:13px 0;margin:-13px 0}

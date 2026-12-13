@@ -1931,6 +1931,13 @@
   ],
   "peers": [
    {
+    "id": "2026-12-12-4",
+    "date": "2026-12-12",
+    "title": "Jobs, not people, and two chart descriptions, peers",
+    "first": "The page said Akron averages about 59 people a site.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -2288,7 +2295,7 @@
   ],
   "realwage": [
    {
-    "id": "2026-12-12-3",
+    "id": "2026-12-12-5",
     "date": "2026-12-12",
     "title": "Two price indexes in the price strip and table, realwage",
     "first": "The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3.",
@@ -2968,6 +2975,13 @@
    }
   ],
   "timeline": [
+   {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "When the 66 events start, timeline",
+    "first": "The page said 66 events were delivered in the 34 months after the Tech Hub designation.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

@@ -622,7 +622,7 @@ PV.scopeChip(document.getElementById("chainfig"), "chain-neo-total");
 const feedstock = companies.filter(c => c.t.includes("monomer")).length;
 const converters = companies.filter(c => c.t.includes("fabricate")).length;
 PV.figures([
-  ["key", feedstock, `feedstock companies against ${converters} converters and fabricators`,
+  ["key", feedstock, `feedstock firms, ${converters} converters`,
    "", {scope: "chain-supply-demand"}],
 ]);
 

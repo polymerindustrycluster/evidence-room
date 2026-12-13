@@ -98,7 +98,7 @@ const T = D.totals;
 const pctf = v => (v * 100).toFixed(0) + "%";
 
 PV.figures([
-  ["key", pctf(T.led_share), "of contact-naming papers list a local one", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author name one at either university`, {scope: "rch-region-leads"}]
+  ["key", pctf(T.led_share), "of contact-naming papers list one locally", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author name one at either university`, {scope: "rch-region-leads"}]
 ]);
 
 /* --------------------------------------------------------------------- 1. the map */

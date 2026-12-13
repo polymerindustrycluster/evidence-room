@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "9d1c9f634cbf34c5dd9436a452fd29237923aa06b035185a2677587e2d2dc92a",
+    "inputs": "75a68d6606ea0e46458ac4e1926849c7e3f1cbd140b4282bc322848fe5e14fc4",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -99,20 +99,20 @@
     }
   },
   "realwage": {
-    "inputs": "be97002a3e82aabc096b9e36d0bbfee189d7fda6d6d459eb3f0ca22bfe79659c",
+    "inputs": "714bd1757c14586760514cb13507104b02b283cc89c8d430033b04fdf0325820",
     "alt": "The 29 metros with at least 2,000 plastics and rubber jobs, ranked by what the 2024 average weekly wage buys at US-average prices. Akron’s $1,291 a week buys like $1,383, 8th; on the wage alone it ranks 13th.",
     "figure": {
       "value": "#8",
-      "label": "of 29 plastics-and-rubber metros, on what 2024 average pay buys",
+      "label": "of 29 plastics-and-rubber metros on price-adjusted average pay",
       "claim": "rw-flip"
     }
   },
   "programs": {
-    "inputs": "4b26856745dfab79bd4c7458cb8a97e27a5d1bd12e0a7ee0d3c3203c5c7ac332",
+    "inputs": "46281e656664522373f33229a72dc56a4936f350a6e15cb6c436cfce78aae365",
     "alt": "Among programs with more than ten recorded completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades combined (3,185 of 6,648).",
     "figure": {
       "value": "27%",
-      "label": "of US polymer technician programs past ten recorded completions reported one in 2023",
+      "label": "of technician programs past ten recorded completions active in 2023",
       "claim": "prog-spine-hollowing"
     }
   },
@@ -162,20 +162,20 @@
     }
   },
   "chain": {
-    "inputs": "576a364401dbcfe3b58cc17bbd75e1920d2494785b57cdde35dd4bfc23fe8929",
+    "inputs": "138431d8ea3f1727ac662292157afec16fdcd8c12fdee2996bb1c2a37383118c",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
-      "label": "feedstock companies against 235 converters and fabricators",
+      "label": "feedstock firms, 235 converters",
       "claim": "chain-supply-demand"
     }
   },
   "reach": {
-    "inputs": "56c425c3870823c25033e45f446b6e2c0ecdd4e33cba2d9f7c1275e9d51e4fd1",
+    "inputs": "613e66989bd760bb4025a194e6a9782c3f83ab45a178eec49b6dc5aa9a66c425",
     "alt": "Of 1,222 polymer papers naming a corresponding author, 985 name one at Akron or Case Western and 237 name none there. Another 226 name none and are left out of the count.",
     "figure": {
       "value": "81%",
-      "label": "of contact-naming papers list a local one",
+      "label": "of contact-naming papers list one locally",
       "claim": "rch-region-leads"
     }
   },
@@ -198,21 +198,21 @@
     }
   },
   "sources": {
-    "inputs": "fe665bafd3776eb9ee3ba57b3be41833476df0aaf008c520f2527cc102148921",
-    "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
+    "inputs": "c6755c69180ea53cb5cf3ff92c7b4113d6a663cab41b30e2e26f59fefd7be1fe",
+    "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
-      "value": "55",
-      "label": "sources behind every page here",
-      "claim": "src-register-size"
+      "value": "3.27",
+      "label": "times US job share, plastics and rubber",
+      "claim": "src-lq-basis"
     }
   },
   "timeline": {
-    "inputs": "eb13eb88ceff1dd8edbb21752e08ac554b3e2de289c629fc0ce18e8b8c202476",
-    "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
+    "inputs": "58ba1872b9edc89bfe14797f0cadd8424292d8a124553f77cb6e48d7798c6307",
+    "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
-      "value": "66",
-      "label": "Delivered, 34 months since",
-      "claim": null
+      "value": "67",
+      "label": "delivered public events, January 2023 to the 13 August 2026 cut-off",
+      "claim": "tl-shown-counts"
     }
   }
 }

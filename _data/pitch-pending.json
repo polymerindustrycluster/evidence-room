@@ -1,7 +1,6 @@
 {
  "why": "Pages whose pitch record is not yet written (owner, 10 Dec 2026). This list may only shrink; tools/pitch.mjs fails a listed page that has a record.",
  "pending": [
-  "accountability",
   "atlas",
   "churn",
   "cluster-health",
@@ -14,11 +13,7 @@
   "location-quotient",
   "occupations",
   "patents",
-  "peers",
   "revisions",
-  "scorecard",
-  "sources",
-  "timeline",
   "value-per-worker"
  ]
 }
