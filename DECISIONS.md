@@ -705,3 +705,12 @@ resident jobs. These are the faults that took the comparison off the page, so of
 same results as a download would repeat them. The page's other retired figures stay one tap
 away in its CSV downloads. The twelve counties' percentiles are kept, with their basis named,
 pending the owner's call.
+
+## 2026-12-13 — Laborshed's county percentiles leave the download (the owner)
+
+The twelve counties' percentiles ranked each county against the peer counties of the retired
+comparison, so they carried that comparison's basis faults (see the entry of the same date,
+"Laborshed's peer comparison is retired, not republished"). The owner ruled to drop them. The
+Totals CSV no longer has the twelve percentile rows. The county in-state shares stay. The page
+still loads `laborshed/data/bench.json`; the owner has not ruled on that file. No corrections
+note: each percentile row named its basis, so nothing printed was false.
