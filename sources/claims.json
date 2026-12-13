@@ -12,13 +12,40 @@
   {"text": "Check the job base under any concentration figure for your county before you quote it: the highest of the plotted county readings, Geauga County resin at 22.7 times the national share, rests on 491 jobs.", "claims": ["src-lq-fragile"]}
  ],
  "hero": "src-lq-basis",
+ "key_figure": {"value": "3.27", "label": "times US job share, plastics and rubber", "claim": "src-lq-basis", "also_printed_as": ["3.27 times"]},
  "data": "registry.json",
  "claims": [
+  {
+   "id": "src-lq-basis",
+   "scope": {"industry": "NAICS 326", "place": "Summit County, Ohio", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "the standfirst states the figure, so no tile shows; the opening chart’s subtitle and source line carry its scope"},
+   "text": "The recipe's arithmetic reproduces the number the page publishes. Summit County plastics and rubber in 2025: 3,824 private jobs over 259,891 all-ownership local jobs, divided by 700,297 over 155,732,363 nationally, gives 3.272, which rounds to the 3.27 BLS prints and this page publishes. The same four codes on a same-ownership basis — dividing by the 232,747 private local and 133,160,274 private national totals instead — give 3.124, 4.5 percent lower. The county file proves which basis is in force: its all-industry rows read 1.05, 0.88, 0.44 and 0.39 for private, local, state and federal ownership, and on a same-ownership basis every one of them would be exactly 1.00 (recipe step 3).",
+   "source": "_data/SOURCES.json worked_example, six components read off the 2025 area files for 39153 and US000, recomputed by derive_sources.py and checked against wages/data/wages.json; BLS QCEW, NAICS 326, Summit County, Ohio, 2025 annual avg",
+   "assert": "(lambda B, W: abs(B['local_industry_private'] / B['local_all_industry_all_ownerships'] / (B['national_industry_private'] / B['national_all_industry_all_ownerships']) - B['bls_basis']) < 5e-5 and abs(B['local_industry_private'] / B['local_all_industry_private'] / (B['national_industry_private'] / B['national_all_industry_private']) - B['same_basis']) < 5e-5 and B['bls_basis_2dp'] == B['bls_published'] == W['lq'] and B['local_industry_private'] == W['emp'] and B['same_basis_2dp'] != B['bls_basis_2dp'] and B['gap_pct'] < 0 and B['local_all_industry_private'] < B['local_all_industry_all_ownerships'] and B['self_check']['own_5_private_lq'] != 1.0)(D['lq']['basis'], D['lq']['worked']) and (lambda B: B['county'] == 'Summit' and B['naics'] == '326' and B['year'] == 2025 and B['read_on'] == '2026-09-11' and B['rows'] == 'local: own_code 5 industry 326 agglvl 75; own_code 0 industry 10 agglvl 70; own_code 5 industry 10 agglvl 71. national (US000): own_code 5 industry 326 agglvl 15; own_code 0 industry 10 agglvl 10; own_code 5 industry 10 agglvl 11.' and B['local_industry_private'] == 3824 and B['local_all_industry_all_ownerships'] == 259891 and B['local_all_industry_private'] == 232747 and B['national_industry_private'] == 700297 and B['national_all_industry_all_ownerships'] == 155732363 and B['national_all_industry_private'] == 133160274 and B['bls_basis'] == 3.2721 and B['same_basis'] == 3.1241 and B['same_basis_2dp'] == 3.12 and B['gap_pct'] == -4.5 and B['self_check']['own_5_private_lq'] == 1.05 and B['self_check']['own_3_local_government_lq'] == 0.88 and B['self_check']['own_2_state_government_lq'] == 0.44 and B['self_check']['own_1_federal_lq'] == 0.39)(D['lq']['basis'])",
+   "actual": "(D['lq']['basis']['bls_basis'], D['lq']['basis']['same_basis'], D['lq']['worked']['lq'])",
+   "falsified_if": "Either arithmetic stops reproducing from the six components it is printed with, or BLS's basis stops landing on the figure the pay page publishes for the same cell. THIS IS THE PAGE'S ACCEPTANCE TEST, and the page failed it: an outside reviewer with no access to this repository followed the rule this page stated, which held ownership constant across all four numbers, and landed on 3.123 against a published 3.27. Both are correct arithmetic on the same files; only one is a location quotient as the bureau computes it. The last clause is the reader's own check rather than ours — a same-ownership total divided by itself is 1.00 by construction, and BLS printing 1.05 for it is the file saying what its denominator is. The literals in this assertion were added on 2026-09-01, when this sentence stopped being rendered from the registry at runtime and became text in index.html. While app.js printed it, the sentence could not disagree with the data; now it can, and this is the only thing standing between a refetch and a paragraph nobody re-read.",
+   "breaks_if": "Following this recipe no longer gives the 3.27 the bureau publishes for Summit County.",
+   "guards": "Free files rebuild Summit’s plastics and rubber 3.27×",
+   "counts": [
+    {"figure": "rounds to the 3.27", "noun": "file prints"},
+    {"figure": "3,824", "noun": ["jobs", "basis is", "private throughout"]},
+    {"figure": "259,891", "noun": "basis is"},
+    {"figure": "700,297", "noun": ["basis is", "instead gives"]},
+    {"figure": "155,732,363", "noun": "basis is"},
+    {"figure": "232,747", "noun": "private throughout"},
+    {"figure": "133,160,274", "noun": "instead gives"},
+    {"figure": "3.272", "noun": ["rounds to", "independent recomputation", "bureau’s basis"]},
+    {"figure": "4.5", "noun": "lower"},
+    {"figure": "1.05", "noun": "for private"},
+    {"figure": "0.44", "noun": "for state"},
+    {"figure": "0.39", "noun": "for federal"},
+    {"figure": "1.00", "noun": "same-ownership basis"}
+   ]
+  },
   {
    "id": "src-register-size",
    "text": "The register covers 55 sources across the 28 pages it lists, every page but the corrections log and the Key figures page, which have no separate sources: 49 public sources and six internal records, with 227 fields for selections and source notes. Its article tally covers 28 pages excluding the hub: 597 claims, 575 automatic and 22 manual, including 35 on this guide. The hub adds 7 claims for 604 across all 30 site pages.",
    "source": "_data/SOURCES.json, rendered by _data/build/derive_sources.py; registry as updated 4 December 2026",
-   "scope": {"industry": "sources", "place": "PIC Evidence Room", "period": "5 Dec 2026", "source": "SOURCES.json"},
+   "scope": {"label": "The 55-source register", "industry": "sources", "place": "PIC Evidence Room", "period": "5 Dec 2026", "source": "SOURCES.json"},
    "assert": "D['checks']['n_site_pages'] == 30 and D['totals']['n_pages'] + 2 == D['checks']['n_site_pages'] and D['totals']['n_sources'] == len(D['sources']) == 55 and D['totals']['n_pages'] == len(D['pages']) == 28 and D['totals']['n_public'] == sum(s['route'] != 'internal' for s in D['sources']) == 49 and D['totals']['n_public'] + D['totals']['n_no_endpoint'] == D['totals']['n_sources'] and D['totals']['n_filter_lines'] == 227 and D['totals']['n_filter_lines'] == sum(len(s['filters']) for s in D['sources']) and (lambda C: C['n_pages'] == 28 and C['n_claims'] == 597 and C['n_auto'] == 575 and C['n_manual'] == 22 and C['this_page'] == 35 and C['n_hub_claims'] == 7 and C['n_site_claims'] == 604 and C['n_auto'] + C['n_manual'] == C['n_claims'])(D['checks'])",
    "actual": "(D['totals']['n_sources'], D['totals']['n_public'], D['totals']['n_filter_lines'])",
    "falsified_if": "A source is added to or removed from the registry, or a filter line is added to one, without the two hero cards and the closer moving with it. The second half of the assertion is the one that matters: it re-derives the filter count from the entries themselves rather than trusting the total the same script wrote, so a totals block that stopped agreeing with its own rows fails here rather than shipping. Moved 2026-08-30 from fourteen to fifteen when the USPTO patent-applications source entered the register with six filter lines, the day the patents page shipped. READ THIS BEFORE TRUSTING THE PASS on the checks half. registry.json's checks block is a build artifact and it is currently BEHIND index/data/counts.json, the tally it is derived from: counts.json says 22 pages and 501 claims where this block says 17 and 443. The paragraph is publishing a count the site outgrew, and this assertion agrees with it only because both read the same stale file. It is pinned to the literals anyway, deliberately. Those numbers became text in index.html on 2026-09-01 and a pinned literal at least fails loudly on the next regeneration instead of a sentence quietly re-rendering behind a reader. The next derive_sources.py run WILL fail this claim on every figure in it, and the paragraph is what has to move. [2026-09-01, RESOLVED: the checks block was re-synced to counts.json and the paragraph moved with it, from 17/443/428/15/32 to 22/519/498/21/33. The pin did exactly what it was left for - it failed loudly on the regeneration instead of letting the sentence drift. What the sync also exposed: this claim's own first clause said fifteen datasets 'build every page on this site'. They build eighteen of twenty-three. The register is behind the site by nine sources and five pages, and no gate could see it, because every gate checks the page against the register and the register is what went stale.] [2026-09-01: the register was rebuilt from fifteen sources and eighteen pages to all twenty-four and twenty-three, after the nine missing 'what it cannot tell you' glosses were written. Every figure in this claim moved with it. The set-equality check added to verify_consistency.py the same day is what makes a future drift fail loudly instead of silently.] [2026-09-11: four documented chain filter lines and two registered claims were added. The page and pinned totals move with the regenerated counts: 156 filters, 526 article claims, 504 automatic, 22 manual, plus 29 hub claims.] [2026-11-01: funding-map added chamber-two-bases: 555 article claims, 533 automatic, 591 across the site.]",
@@ -60,7 +87,7 @@
     {"figure": "20,846", "noun": "appear twice"},
     {"figure": "alone hold 33,529", "noun": "two family codes"}
    ],
-   "scope": {"industry": "NAICS 325 and 326", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
+   "scope": {"label": "The 20,846 jobs that appear twice when every PIC-12 code is added", "industry": "NAICS 325 and 326", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
   },
   {
    "id": "src-lq-worked",
@@ -71,31 +98,6 @@
    "falsified_if": "That county's employment or concentration is revised, or another county overtakes Summit as the largest 326 base, at which point the recipe would be walking a reader to a number the site no longer prints. The last clause is what pins WHICH row the recipe teaches from: without it a refetch could silently move the worked example to a different county while every printed figure still agreed with itself.",
    "counts": [
     {"figure": "reads 3.27", "noun": "area 39153"}
-   ]
-  },
-  {
-   "id": "src-lq-basis",
-   "text": "The recipe's arithmetic reproduces the number the page publishes. Summit County plastics and rubber in 2025: 3,824 private jobs over 259,891 all-ownership local jobs, divided by 700,297 over 155,732,363 nationally, gives 3.272, which rounds to the 3.27 BLS prints and this page publishes. The same four codes on a same-ownership basis — dividing by the 232,747 private local and 133,160,274 private national totals instead — give 3.124, 4.5 percent lower. The county file proves which basis is in force: its all-industry rows read 1.05, 0.88, 0.44 and 0.39 for private, local, state and federal ownership, and on a same-ownership basis every one of them would be exactly 1.00 (recipe step 3).",
-   "source": "_data/SOURCES.json worked_example, six components read off the 2025 area files for 39153 and US000, recomputed by derive_sources.py and checked against wages/data/wages.json",
-   "assert": "(lambda B, W: abs(B['local_industry_private'] / B['local_all_industry_all_ownerships'] / (B['national_industry_private'] / B['national_all_industry_all_ownerships']) - B['bls_basis']) < 5e-5 and abs(B['local_industry_private'] / B['local_all_industry_private'] / (B['national_industry_private'] / B['national_all_industry_private']) - B['same_basis']) < 5e-5 and B['bls_basis_2dp'] == B['bls_published'] == W['lq'] and B['local_industry_private'] == W['emp'] and B['same_basis_2dp'] != B['bls_basis_2dp'] and B['gap_pct'] < 0 and B['local_all_industry_private'] < B['local_all_industry_all_ownerships'] and B['self_check']['own_5_private_lq'] != 1.0)(D['lq']['basis'], D['lq']['worked']) and (lambda B: B['county'] == 'Summit' and B['naics'] == '326' and B['year'] == 2025 and B['read_on'] == '2026-09-11' and B['rows'] == 'local: own_code 5 industry 326 agglvl 75; own_code 0 industry 10 agglvl 70; own_code 5 industry 10 agglvl 71. national (US000): own_code 5 industry 326 agglvl 15; own_code 0 industry 10 agglvl 10; own_code 5 industry 10 agglvl 11.' and B['local_industry_private'] == 3824 and B['local_all_industry_all_ownerships'] == 259891 and B['local_all_industry_private'] == 232747 and B['national_industry_private'] == 700297 and B['national_all_industry_all_ownerships'] == 155732363 and B['national_all_industry_private'] == 133160274 and B['bls_basis'] == 3.2721 and B['same_basis'] == 3.1241 and B['same_basis_2dp'] == 3.12 and B['gap_pct'] == -4.5 and B['self_check']['own_5_private_lq'] == 1.05 and B['self_check']['own_3_local_government_lq'] == 0.88 and B['self_check']['own_2_state_government_lq'] == 0.44 and B['self_check']['own_1_federal_lq'] == 0.39)(D['lq']['basis'])",
-   "actual": "(D['lq']['basis']['bls_basis'], D['lq']['basis']['same_basis'], D['lq']['worked']['lq'])",
-   "falsified_if": "Either arithmetic stops reproducing from the six components it is printed with, or BLS's basis stops landing on the figure the pay page publishes for the same cell. THIS IS THE PAGE'S ACCEPTANCE TEST, and the page failed it: an outside reviewer with no access to this repository followed the rule this page stated, which held ownership constant across all four numbers, and landed on 3.123 against a published 3.27. Both are correct arithmetic on the same files; only one is a location quotient as the bureau computes it. The last clause is the reader's own check rather than ours — a same-ownership total divided by itself is 1.00 by construction, and BLS printing 1.05 for it is the file saying what its denominator is. The literals in this assertion were added on 2026-09-01, when this sentence stopped being rendered from the registry at runtime and became text in index.html. While app.js printed it, the sentence could not disagree with the data; now it can, and this is the only thing standing between a refetch and a paragraph nobody re-read.",
-   "breaks_if": "Following this recipe no longer gives the 3.27 the bureau publishes for Summit County.",
-   "guards": "You can rebuild this for your region",
-   "counts": [
-    {"figure": "rounds to the 3.27", "noun": "file prints"},
-    {"figure": "3,824", "noun": ["jobs", "basis is", "private throughout"]},
-    {"figure": "259,891", "noun": "basis is"},
-    {"figure": "700,297", "noun": ["basis is", "instead gives"]},
-    {"figure": "155,732,363", "noun": "basis is"},
-    {"figure": "232,747", "noun": "private throughout"},
-    {"figure": "133,160,274", "noun": "instead gives"},
-    {"figure": "3.272", "noun": ["rounds to", "independent recomputation"]},
-    {"figure": "4.5", "noun": "lower"},
-    {"figure": "1.05", "noun": "for private"},
-    {"figure": "0.44", "noun": "for state"},
-    {"figure": "0.39", "noun": "for federal"},
-    {"figure": "1.00", "noun": "same-ownership basis"}
    ]
   },
   {

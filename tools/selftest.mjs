@@ -435,6 +435,8 @@ const CASES = [
     {html: "<!doctype html><body><main><p>Nothing to measure.</p></main></body>"}, {exempt: true, pending: ["story"], args: ["story"]}),
   pitchCase("a story taken off the pending list without meeting the standard", /story +FAIL +standard: closer/,
     d => ({...d, bare: ["story"]})),
+  pitchCase("pages outside the standard fail it and still pass, while a carded story that fails it fails (owner, December 2026)",
+    /story +FAIL +standard: closer[\s\S]*scorecard +ok[\s\S]*accountability +ok/, d => ({...d, bare: ["story", "scorecard", "accountability"]})),
   {...pitchCase("a pending story that meets none of the standard, which is not held to it and must pass", /2 passing, 0 failing, 1 pending, 0 fault/,
     d => ({...d, bare: ["story"], records: {...d.records, story: null}, pending: ["story"], basePending: ["story"]})), exempt: true},
   pitchCase("a story with no pitch record, the state of all 24 pages after the 2026-12 redesign",
