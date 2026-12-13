@@ -140,7 +140,7 @@
 .panel h3{margin:20px 0 8px;font-size:var(--fs-4);font-weight:700;line-height:1.2;color:var(--muted)}
 .panel .p-kind{font-weight:700;font-size:var(--fs-4);
   color:var(--teal)}
-.panel .p-close{position:absolute;top:20px;right:22px;width:44px;height:44px;
+.panel .p-close{position:absolute;top:20px;right:22px;width:38px;height:38px;
   border:1px solid var(--line);background:#fff;cursor:pointer;font-size:var(--fs-3);line-height:1}
 .panel .p-meta{display:grid;gap:10px;margin:18px 0 0;padding:16px;background:var(--paper)}
 .panel .p-meta div{display:flex;gap:12px;font-size:var(--fs-3)}
@@ -256,7 +256,3 @@ body main details.pv-more.wide .tablewrap{width:var(--figure);max-width:var(--fi
 .chip,.linkish{min-height:44px}
 .linkish{display:inline-flex;align-items:center}
 .byline .pv-made-toggle{display:inline-block;padding:13px 0;margin:-13px 0}
-[data-js][hidden]{display:none}
-/* lane names and year labels sit over the event rules: a white halo keeps the words whole */
-.pnl-name,.m-axis{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-.reset{min-height:44px}

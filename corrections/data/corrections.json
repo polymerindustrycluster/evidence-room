@@ -5,25 +5,10 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 120
+  "n_entries": 119
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
-  {
-   "id": "2026-12-12-4",
-   "date": "2026-12-12",
-   "heading": "2026-12-12 — Scheduled dates, date placement, the NSF award and gaps, *timeline*",
-   "label": "",
-   "title_html": "Scheduled dates, date placement, the NSF award and gaps, <em>timeline</em>",
-   "pages": [
-    "timeline"
-   ],
-   "html": "<p><b>Correction, 12 December 2026:</b> Several notes on this page claimed more than its record shows. The scheduled-date note called most of the ten dates due in 2026 first-year award milestones; three are PIC’s own calendar and seven are 2026 milestones of projects that began in late 2024. Panels for dates known only to a quarter, a span or the rest of 2026 said \"placed mid-year\"; each now says where its dot sits, and the list of next dates now takes only dates recorded to the day. The NSF award note said its total matched a USAspending figure; both its figures are NSF’s own, and the page’s newest retrieval date now counts the NSF record read on 29 August 2026. The methods placed two context rows in the heritage strip and ranked its spans; the strip draws a separate register and the ranking is gone. A quiet stretch was said to mean nothing was published; it means no qualifying event is in the record. Without scripts the page promised tables and counts it could not show; it now says what needs scripts. No count changes.</p><p>Affected pages: <em>timeline</em>.</p>",
-   "flags": {
-    "timeline": {}
-   },
-   "after_html": ""
-  },
   {
    "id": "2026-12-12-3",
    "date": "2026-12-12",
