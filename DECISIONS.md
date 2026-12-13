@@ -747,3 +747,12 @@ contract figure. The standfirst states 1.2 years, so the tile goes and the figur
 `claims.json` under the same claim. The 193 recipients, the 73 contracts of $500,000 or more,
 the grants and the figures the longer page printed are CSV downloads on the page. No figure was
 withdrawn.
+
+## 2026-12-13 — The one-tap check runs before fact-check
+
+Run the one-tap review gate by hand against the revision the rewrite started
+from. It checks that numbers the old page printed stay on the page, appear in
+a table or download the page offers, or have a dated withdrawal. Each page's
+withdrawal list cites the decision for each number. The gate builds both
+revisions from Git and leaves its reports in the review checkout. Fact-check
+still has to examine new cells and what each matched number means.
