@@ -175,7 +175,8 @@ const CASES = [
    command: "python3", args: ["_data/build/verify_nouns.py", "defense-awards"],
    expect: /figure 'led by 15\.8 points in award counts'[\s\S]*cannot inspect: figure not on page/,
    defect: "a changed pooled count gap under the opening chart",
-   inject: s => s.replace("led by 15.8 points in award counts", "led by 19.8 points in award counts")},
+   /* The bundle also embeds the claim text; change the visible paragraph only. */
+   inject: s => s.replace('<p class="body">Ohio led by 15.8 points in award counts', '<p class="body">Ohio led by 19.8 points in award counts')},
   {gate: "claims", page: "defense-awards", file: "defense-awards/data/defense-awards.json",
    command: "python3", args: ["_data/build/verify_claims.py", "defense-awards"],
    expect: /FAIL[^\n]*state-shares/,

@@ -51,7 +51,8 @@ function loadData(file) {
   let lastFocusEl = null;
   let currentMode = null;        // 'diagram' | 'cards'
   let lastW = 0;                 // last width we laid out for
-  let cardMode = 'program';      // 'program' | 'amount' | 'name'
+  let cardMode = 'program';
+  let viewMode = 'diagram';      // set by render(): 'diagram' | 'cards'      // 'program' | 'amount' | 'name'
 
   const viz = document.getElementById('viz');
   const panel = document.getElementById('panel');
@@ -1105,7 +1106,7 @@ function loadData(file) {
         caution: ns[0], excludes: ns[1], not_the_cluster: ns[2], note: ns[3],
         award_level_note: ns[4],
         publicOnly: 'This is the public money PIC helped win, not all public money reaching polymer work in the region. A program PIC was not part of does not appear here, and its absence is not evidence it does not exist.',
-        not: 'Recipients are named as the award names them. Where an award passes through one organization to others, only the named recipient appears.',
+        not: 'A recipient is the final organization, facility or program on an award line, never a go-between such as Bounce Innovation Hub, which runs Synthe6.',
         scope: 'No comparison with the other eleven funded EDA Tech Hubs is drawn here, because their award data is not shipped with this page. Every comparison on the page is internal to these three awards.'
       }
     });
@@ -1363,7 +1364,9 @@ function loadData(file) {
       body.appendChild(totalBlock(so.award, `awarded · ${fmtFull(so.award)}`));
       body.appendChild(h('p', { class: 'panel-note',
         text: `Plus ${fmt(so.matchAmount)} in ${so.matchLabel} (${fmtFull(so.matchAmount)}), committed alongside the award.` }));
-      body.appendChild(h('p', { class: 'panel-note', style: 'margin-top:14px', text: so.note }));
+      /* The band sentence describes the diagram; the cards draw no bands. */
+      body.appendChild(h('p', { class: 'panel-note', style: 'margin-top:14px', text: viewMode === 'cards'
+        ? so.note.split(/(?<=\.) /).filter((t) => !/\bbands?\b/.test(t)).join(' ') : so.note }));
       const progs = G.srcPrograms.get(id);
       body.appendChild(h('p', { class: 'panel-h', text: progs.length > 1
         ? `Five workstreams, shares of the ${fmt(so.award)} award` : 'Program' }));
@@ -1587,6 +1590,7 @@ function loadData(file) {
     const W = Math.round(viz.getBoundingClientRect().width);
     if (!W) return;
     const mode = W < CARD_BREAKPOINT ? 'cards' : 'diagram';
+    viewMode = mode;
     const first = currentMode === null;
     currentMode = mode;
     lastW = W;
@@ -1604,7 +1608,7 @@ function loadData(file) {
       more.dataset.mode = mode;
       more.textContent = '';
       (mode === 'diagram' ? DATA.meta.scaleNote
-        : ['Each card is one award line, or one cohort of identical awards. Every bar runs on a track of the same length, drawn against the largest single award, so lengths compare across cards and groups; in the sorted views a bar’s segments are the programs that fund that recipient. Each card prints its amount.'])
+        : ['By program, each card is one award line or cohort of identical awards; by amount and A to Z, one recipient’s total, split by funding program. Every bar runs on a same-length track drawn against the largest amount. Each card prints its amount.'])
         .concat(DATA.meta.disclosures.slice(1)).forEach((t) => more.appendChild(h('p', { text: t })));
     }
     const sub = document.querySelector('.fig-sub-mode');

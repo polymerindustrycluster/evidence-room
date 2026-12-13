@@ -126,7 +126,7 @@
     }
   },
   "defense-awards": {
-    "inputs": "0c3b0aad37d44d0b6a186c4f7491f2364a408224218e1bd0de65abfbfb1be13f",
+    "inputs": "69279de44428402f4587d306f8e5146b0c876f05332b0cf1b9ec7a029bd4f2ea",
     "alt": "Defense made 66.7% of SBIR and STTR awards to Ohio firms in 2020–23 and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "ad13d0a8afd90e8c9b84832a0993854697ae740b5f6debad1c2d6f0bf8aedac4",
+    "inputs": "ed7aa3ff3707468da89b43cfcda5efe6a3de6503b169cc45d9cbb5d200bbcad8",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
