@@ -1652,7 +1652,7 @@
   ],
   "location-quotient": [
    {
-    "id": "2026-12-13-1",
+    "id": "2026-12-13-2",
     "date": "2026-12-13",
     "title": "Resin’s climb on the trend chart, location-quotient",
     "first": "The text under the trend chart called resin one of “the greys”.",
@@ -3052,6 +3052,13 @@
    }
   ],
   "timeline": [
+   {
+    "id": "2026-12-13-1",
+    "date": "2026-12-13",
+    "title": "Wordings about dates, gaps and the newest input, timeline",
+    "first": "The page said a scheduled date is what the award record says is due.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-3",
     "date": "2026-12-12",
