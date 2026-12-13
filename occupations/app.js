@@ -137,7 +137,6 @@ const mixSoc = Object.fromEntries(MIX.map(r => [r.soc, r]));
 const eduAll = D.education.filter(r => r.bins);
 const eduSoc = Object.fromEntries(eduAll.map(r => [r.soc, r]));
 const eduRows = payRows.map(r => eduSoc[r.soc]).filter(Boolean);
-const nDeg = eduRows.filter(r => grp(r.soc) === "deg").length;   // the shaded band, both charts
 /* How far the "fourteen largest" and the "fourteen high-school-majority" sets diverge. */
 const RB = D.pay_totals.ratio_by_metro;
 /* THE BAND SUMMARY IS A MEDIAN OF RATIOS, AND THE MIDDLE BAND HAD NONE. The data file
@@ -266,8 +265,7 @@ function drawMixMobile() {
      ${N(D.mix_totals.industry_emp_2024_k * 1000)} jobs, which is ${pct(topShare)}. Adding the rounded bar shares gives ${pct(topShareBars)}. The job counts give ${pct(topShare)}. Production occupations BLS itemizes account for ${D.mix_totals.production_share_pct}%; engineers, scientists and technicians
      together are ${pct(D.mix_totals.eng_sci_share_pct)}. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
   document.getElementById("mixsrc").innerHTML =
-    `<p class="src">Source: BLS National Employment Matrix, 2024 base, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p><details class="pv-more"><summary>National shares</summary><p>Bureau of Labor Statistics Employment Projections. The staffing shares are national, not regional: this is the shape of the
-     industry across the country, not inside Ohio.</p></details>`;
+    `<p class="src">Source: BLS National Employment Matrix, 2024 base, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p>`;
   const R = D.region;
   document.getElementById("mixnote").innerHTML =
     `At national staffing shares, twelve PIC counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
@@ -556,7 +554,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
      contains all twelve counties. What a dollar buys in each metro is the
      <a href="../realwage/">real-wage page</a>&rsquo;s question.`);
   document.getElementById("paysrc").innerHTML =
-    `Occupational Employment and Wage Statistics, May 2024.`;
+    `Pay: Occupational Employment and Wage Statistics, May 2024. Schooling: O*NET (version 30.3).`;
 }
 
 /* -------------------------------------------------------- 3. what schooling */
@@ -583,78 +581,10 @@ const modalCell = r => {
    federal code the row is filed under, which is the case the reader actually hit. */
 const onetCode = r => (r.join.match(/\d{2}-\d{4}/) || [""])[0];
 
-/* WHERE THE DARK BEGINS, DRAWN AS A MARK RATHER THAN LEFT TO THE HUES.
-   The section's whole reading is "the earlier the dark begins, the more schooling the
-   job's own people say it takes", and on a 16-unit bar four steps of one teal ramp do not
-   carry that boundary: a reader reported the shades as near-identical and the reading as
-   unusable. Two cheap fixes, both structural rather than chromatic (the ramp is the
-   validated sequential one and stays): a paper-coloured hairline at every segment join, so
-   all four boundaries are crisp at any size, and a full-height ink tick at the ONE join the
-   claim turns on, where bachelor's begins. The tick is drawn from the same bins the
-   segments are, so it cannot point at the wrong place. */
-const degreeMark = (g, r, xs, y, bh) => {
-  const b = r.bins, joins = [b.hs_or_less, b.hs_or_less + b.some_college,
-    b.hs_or_less + b.some_college + b.bachelors];
-  joins.forEach(v => { if (v > 0.05 && v < 99.95)
-    el("line", {x1: xs(v), y1: y, x2: xs(v), y2: y + bh,
-      stroke: "var(--paper)", "stroke-width": 1}, g); });
-  const start = b.hs_or_less + b.some_college;          // where bachelor's-or-higher begins
-  if (start < 99.95) el("line", {x1: xs(start), y1: y - 3, x2: xs(start), y2: y + bh + 3,
-    stroke: INK, "stroke-width": 1.6}, g);
-};
 const eduName = r => onetCode(r) === r.soc ? name(r)
   : `${name(r)} (${r.onet_title} in the database, ${r.join.replace("O*NET ", "")})`;
 
-function drawEdu() { drawEduMobile(); }
-
-function drawEduMobile() {
-  const rows = eduRows;
-  const m = {t: 56, r: 12, b: 44, l: 12}, W = colW("edu"), rowH = 40;
-  const H = m.t + rows.length * rowH + m.b;
-  const {svg} = chart("edu", {W, H});
-  const w = W - m.l - m.r;
-  const xs = v => m.l + (v / 100) * w;
-  txt(svg, "Job Zone: preparation needed, 1 low 5 high →", {x: W - m.r, y: m.t - 30,
-    "text-anchor": "end", class: "pv-labq"});
-  txt(svg, "notch left of the rule: most reports say a degree",
-    {x: m.l, y: m.t - 12, class: "pv-labq"});
-  el("rect", {x: 0, y: m.t - 4, width: W, height: nDeg * rowH,
-    fill: "rgba(12,100,115,.055)"}, svg);
-  /* Segment per row, not one full-height rule: on the phone the labels sit ABOVE their
-     bars rather than in a left margin, so a continuous line at 50% struck through half the
-     occupation names. It reads as the same rule and crosses nothing. */
-  rows.forEach((r, i) => el("line", {x1: xs(50), y1: m.t + i * rowH + 17,
-    x2: xs(50), y2: m.t + i * rowH + 33, stroke: INK, "stroke-width": 1.5,
-    opacity: .45}, svg));
-  rows.forEach((r, i) => {
-    const g = el("g", dim(r.soc) ? {opacity: .18} : {}, svg);
-    const y = m.t + i * rowH;
-    txt(g, name(r), {x: m.l, y: y + 12, class: "pv-labq"});
-    txt(g, r.job_zone ? `Zone ${r.job_zone <= 2 ? "1–2" : r.job_zone}` : "",
-      {x: W - m.r, y: y + 12, "text-anchor": "end", class: "pv-labq"});
-    let acc = 0;
-    BINS.forEach(([k, , col]) => {
-      const v = r.bins[k] || 0;
-      if (v > 0) el("rect", {x: xs(acc), y: y + 18, width: Math.max(0, xs(acc + v) - xs(acc)),
-        height: 14, fill: col}, g);
-      acc += v;
-    });
-    degreeMark(g, r, xs, y + 18, 14);
-    hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, g),
-      `<b>${name(r)}</b><br>${BINS.map(([k, l]) => `${l}: <span class="v">${pct(r.bins[k])}</span>`).join("<br>")}`,
-      `${name(r)}: ${BINS.map(([k, l]) => `${l} ${pct(r.bins[k])}`).join(", ")}`);
-  });
-  const ax = el("g", {}, svg);
-  [0, 50, 100].forEach(v => txt(ax, v + "%", {x: Math.min(xs(v), W - 16), y: H - m.b + 18,
-    class: "pv-tick", "text-anchor": "middle"}));
-  txt(svg, "reported required education", {x: m.l, y: H - 8, class: "pv-axlab"});
-}
-
 {
-  document.getElementById("edulegend").innerHTML =
-    BINS.map(([, l, c]) => `<span><i style="background:${c}"></i> ${l}</span>`).join("");
-  document.getElementById("edutitle").textContent =
-    `${Cap(WORDS[ET.ba_plus_majority.length] || String(ET.ba_plus_majority.length))} of these occupations are degree jobs; ${WORDS[ET.hs_majority.length] || ET.hs_majority.length} are high-school-majority; the rest sit between`;
   document.getElementById("edutable").innerHTML = withNote(tableView("edu",
     "Reported required level of education, by occupation",
     ["Occupation", "Job Zone: preparation the work needs, 1 low to 5 high",
@@ -674,21 +604,11 @@ function drawEduMobile() {
      bachelor&rsquo;s-or-higher majority; ${ET.hs_majority.length} have a
      high-school-or-less majority. None of it is regional. The licence for this database is
      in the page footer.`);
-  document.getElementById("edusrc").innerHTML =
-    `<p class="src">Source: Labor Department occupation database O*NET (version 30.3).</p><details class="pv-more"><summary>How O*NET counts</summary><p>United States Department of Labor. One row is one occupation&rsquo;s
-     distribution of reported required education, twelve federal levels binned to four.
-     Neither that distribution nor the Job Zone is a hiring requirement, and none of it is
-     regional. Job Zone rates overall preparation from 1 to 5. The federal release combines the lowest two Zones.</p></details>`;
 }
 
 /* ------------------------------------------------- 4. where degrees are conferred
  *
- * TWO FIGURES, BECAUSE THE BAND MAKES TWO CLAIMS. The section headline says the count has
- * fallen by more than half AND that three universities confer it. Until this pass only the
- * second was drawn: the decline lived in a bracket annotation beside a cross-section of
- * programs, which is a form/claim mismatch — a reader cannot see a time trend in a chart
- * with no time axis. The fall now gets the chart it needs, annual and annotated, and the
- * program bars go back to answering only the question they can answer.
+ * The trend chart carries the claim; the per-program table under it carries the split.
  */
 const matByYear = Object.fromEntries(progYears.map(y =>
   [y, D.programs.filter(p => p.group === "materials")
@@ -771,60 +691,7 @@ function drawTrendAt(W, phone) {
           : {x: m.l + w, y: m.t - 12, "text-anchor": "end", class: "pv-labq"});
 }
 
-function drawProg() { drawProgMobile(); }
-
-function drawProgMobile() {
-  const rows = progRows;
-  const m = {t: 46, r: 12, b: 44, l: 12}, W = colW("prog"), rowH = 42;
-  const H = m.t + rows.length * rowH + m.b;
-  const {svg} = chart("prog", {W, H});
-  const w = W - m.l - m.r;
-  const maxV = Math.max(...rows.map(r => r.window_avg)) * 1.1;
-  const xs = v => m.l + (v / maxV) * w;
-  const instShort = s => s.replace("University of Akron", "Akron").replace("Case Western Reserve University", "Case Western")
-    .replace("Kent State University", "Kent State");
-  const progName = s => s === "Polymer/Plastics Engineering" ? "Polymer eng."
-    : s.replace("Polymer Chemistry", "Polymer chem.").replace("Materials Engineering", "Materials eng.")
-       .replace("Materials Science", "Materials sci.");
-  txt(svg, `Polymer programs dark, materials light`,
-    {x: m.l, y: m.t - 12, class: "pv-labq"});
-  rows.forEach((r, i) => {
-    const y = m.t + i * rowH;
-    txt(svg, `${instShort(r.institution)} · ${progName(r.program)} · ${r.award.toLowerCase()}`,
-      {x: m.l, y: y + 12, class: "pv-labq"});
-    el("rect", {x: m.l, y: y + 18, width: Math.max(2, xs(r.window_avg) - m.l), height: 14,
-      fill: r.group === "polymer" ? INK : GRAY, rx: 3}, svg);
-    txt(svg, r.window_avg.toFixed(1), {x: xs(r.window_avg) + 6, y: y + 30, class: "pv-lab"});
-    hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
-      `<b>${r.institution}</b><br>${r.program}, ${r.award}<br>${WIN[0]}–${WIN[WIN.length - 1]}
-       average <span class="v">${r.window_avg}</span> &middot; ${PT.latest_year}:
-       <span class="v">${r.latest}</span>`,
-      `${r.institution}, ${r.program}, ${r.award}: ${r.window_avg} a year`);
-  });
-  const ax = el("g", {}, svg);
-  ticks(0, maxV, 4).forEach(v => txt(ax, String(v), {x: xs(v), y: H - m.b + 18,
-    class: "pv-tick", "text-anchor": "middle"}));
-  txt(svg, `degrees a year, ${WIN[0]}–${WIN[WIN.length - 1]} average`,
-    {x: m.l, y: H - 8, class: "pv-axlab"});
-}
-
 {
-  /* TWO CORRECTIONS IN ONE HEADING, both caught by a reader checking it against the chart
-     under it. (1) Three institutions appear on the programs chart, but only two of them
-     confer a POLYMER degree; Kent State is in the materials comparison group alone, so a
-     reader counting the dark bars contradicted the heading immediately. (2) "More than
-     half" did not follow from the annotation beside it: 63 against 124 in 2020 is a 49%
-     fall. It IS more than half below the 2014-2020 average, which is what the figure title
-     and the rule have always said, so the heading now makes the claim the chart draws.
-     The year 124 sits under moved on 2026-08-31; see _data/build/ipeds_mirror_fix.py.
-     (3) "Two universities confer the polymer degrees" asserted a closed REGIONAL universe
-     six lines above the lede that disclaims it: the completions query names three
-     institutions rather than asking the region, and Youngstown State confers under the
-     same materials code and is absent. The heading now says what the count is a count of,
-     which is the file. 2026-09-11. */
-  const polyInst = new Set(D.programs.filter(p => p.group === "polymer").map(p => p.institution));
-  document.getElementById("progtitle").textContent =
-    `${Cap(WORDS[polyInst.size] || String(polyInst.size))} universities in this file confer the polymer degrees, and the count has fallen below half its old pace`;
   document.getElementById("trendtable").innerHTML = withNote(tableView("trend",
     `Polymer and materials degrees conferred a year, ${progYears[0]}–${progYears[progYears.length - 1]}`,
     ["Year", "Polymer programs", "Materials programs"],
@@ -848,9 +715,6 @@ function drawProgMobile() {
      Institute&rsquo;s copy of the federal completions file, with 2020 and 2021 moved back to
      the years it mis-dated and 2022, which it never served, taken from NCES. Programs with no completions in
      the window are omitted, which is why the list has ${PT.institutions.length} names.`);
-  document.getElementById("progsrc").innerHTML =
-    `<p class="src">Integrated Postsecondary Education Data System completions</p><details class="pv-more"><summary>Program codes</summary><p>By six-digit program code, via the Urban Institute, corrected against NCES. These are conferrals, not unique
-     graduates, hires or people staying in the region.</p></details>`;
 }
 
 /* The O*NET licence is a condition of use, not a caption. It ran inline under the
@@ -859,7 +723,7 @@ function drawProgMobile() {
 document.getElementById("footlicense").textContent = D.onet_attribution;
 
 /* --------------------------------------------------------------------- assemble */
-function drawAll() { drawMix(); drawPay(); drawEdu(); drawTrend(); drawProg(); }
+function drawAll() { drawMix(); drawPay(); drawTrend(); }
 drawAll();
 let lastColW = colW("mix");
 addEventListener("resize", () => { if (colW("mix") !== lastColW) { lastColW = colW("mix"); drawAll(); } });
