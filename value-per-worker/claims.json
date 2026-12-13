@@ -11,9 +11,14 @@
       "ohio-gap"
     ]
   },
+  "key_figure": {
+    "value": "About 6%",
+    "label": "lower value added per production-worker hour in Ohio",
+    "claim": "ohio-gap"
+  },
   "plant": [
     {
-      "text": "If you run a plant here, compare value added per production-worker hour with your industry’s rate, since the statewide figure pools industries with different rates.",
+      "text": "Compare your value added per production-worker hour with your own six-digit industry’s US rate: the statewide figure pools industries whose rates differ.",
       "claims": [
         "ohio-industries"
       ]
@@ -27,12 +32,13 @@
         "industry": "NAICS 326",
         "place": "Ohio",
         "period": "2017 and 2022",
-        "source": "Economic Census"
+        "source": "Economic Census",
+        "unchipped": "The key figure lives in the standfirst, which names the state, years and comparison; the opening chart’s source line names the industry and census."
       },
       "text": "In 2022, Ohio plastics and rubber manufacturing added $110 of value for each production-worker hour. The same mix of industries nationally added $118. Ohio was about 6% lower in both censuses and in the lower half of the ten largest states.",
       "falsified_if": "Either rounded headline rate changes, either six-digit shortfall falls below 5%, or Ohio reaches the upper half in either census.",
       "assert": "sorted(D['value_added']['years'])==['2017','2022'] and [round(D['value_added']['years']['2022']['ohio']['6']['HOURS'][k]) for k in ['ohio','us_at_ohio_mix']]==[110,118] and [round(y['ohio']['6']['HOURS']['gap_pct'],2) for y in D['value_added']['years'].values()]==[-5.68,-6.21] and all(y['hourly_rank']['6']['ohio']['rank_low']>5 for y in D['value_added']['years'].values())",
-      "guards": "Ohio’s plastics and rubber plants trail per hour",
+      "guards": "Ohio plastics and rubber trailed per production-worker hour",
       "breaks_if": "Ohio falls less than 5% below its benchmark in either census, or reaches the top half of the ten largest states on the six-digit comparison in either year."
     },
     {

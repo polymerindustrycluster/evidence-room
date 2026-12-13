@@ -537,6 +537,13 @@
   ],
   "cluster-health": [
    {
+    "id": "2026-12-12-13",
+    "date": "2026-12-12",
+    "title": "County basis, region and plant wording, cluster-health",
+    "first": "The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -1645,6 +1652,13 @@
   ],
   "location-quotient": [
    {
+    "id": "2026-12-12-12",
+    "date": "2026-12-12",
+    "title": "Labels, method and the paint fall, location-quotient",
+    "first": "The opening charts labelled plastics and rubber products “All plastics”; they now say “Plastics & rubber”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -1879,6 +1893,13 @@
    }
   ],
   "patents": [
+   {
+    "id": "2026-12-12-11",
+    "date": "2026-12-12",
+    "title": "US filings overall and the newest years, patents",
+    "first": "A chart note said American patenting did not fall.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
@@ -3412,7 +3433,8 @@
    "2026-12-12"
   ],
   "forty-billion": [
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "freight": [
    "2026-12-10"
@@ -3440,7 +3462,8 @@
   "location-quotient": [
    "2026-08-28",
    "2026-12-02",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "occupations": [
    "2026-08-27",
@@ -3493,7 +3516,8 @@
   "unanswered": [],
   "value-per-worker": [
    "2026-12-02",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "wages": [
    "2026-08-27",
