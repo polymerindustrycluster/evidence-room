@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Map legend and ties, *reach*
+
+**Correction, 13 December 2026:** The map legend called teal dots “Contact mostly here”, but 47 of the 189 teal dots are ties, with contact here and elsewhere equally often. Teal now reads “Contact here as often or more”, and orange “Contact elsewhere more often”. 142 partners lean here, 47 tie and 77 lean elsewhere. No figure changes.
+
+Affected pages: *reach*.
+
 ## 2026-12-13 — What the four set-aside partners are, *reach*
 
 **Correction, 13 December 2026:** The note on the four institutions set aside from the map said each was a library, archive or school credited with corresponding authorship on polymer chemistry. That is unverified: OpenAlex lists each on these papers, and a paper’s contact flag cannot show a partner’s role. Three of the four account for nine links on papers with a local contact. The note now says so, and calls the parser reading a mark of a wrong match, not a confirmed one.
