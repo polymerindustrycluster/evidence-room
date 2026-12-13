@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-12 — Five wordings about dates and gaps, *timeline*
+
+**Correction, 12 December 2026:** The page dated its newest input 14 August; the NSF award row was retrieved 29 August, and the date now shows it. It said the two longest heritage spans ran past the last row’s date; two other spans do, but the longest, to 2010, does not. A row recorded to the quarter was described as year-only; it is placed mid-quarter. A quiet period meant nothing was published; it means no event is recorded. Eighteen scheduled dates are in the record, but with a workstream off the chart shows fewer hollow dots, so the title now says scheduled dates.
+
+Affected pages: *timeline*.
+
 ## 2026-12-12 — Jobs, not people, and two chart descriptions, *peers*
 
 **Correction, 12 December 2026:** The page said Akron averages about 59 people a site. The count is jobs, and one person can hold more than one. The scatter's description placed Akron in a shaded upper-right region; the chart draws dashed lines, and the hatching marks where withheld metros could be. The trend's description said Los Angeles declines steadily; it rose in 2022 and 2023 and ends 2024 below its 2015 level. No figure changes.

@@ -128,7 +128,8 @@ function loadData(file) {
   }
   const precNote = (e) => e.datePrecision === 'day' ? null
     : e.datePrecision === 'month' ? 'Recorded to the month; placed mid-month.'
-    : 'Recorded to the year only; placed mid-year.';
+    : e.datePrecision === 'quarter' ? 'Recorded to the quarter; placed mid-quarter.'
+    : 'Recorded to the year only; placed mid-year, or midway through what remains of it.';
 
   const visible = (e) => !offLane.has(e.laneKey) && !(e.horizon && offHz.has(e.horizon));
 
@@ -546,6 +547,7 @@ function loadData(file) {
     lastYear: Math.max(...HER.events.map((e) => e.year)),
     lastCoveredYear: Math.max(...HER.events.map((e) => e.endYear)),
     spans: HER.events.filter((e) => e.endYear > e.year).length,
+    pastLast: HER.events.filter((e) => e.endYear > Math.max(...HER.events.map((x) => x.year))).length,
   });
 
   /* Named labels for the load-bearing heritage events. Hand-authored strings; the
@@ -1318,12 +1320,20 @@ function loadData(file) {
        ended up with a provenance block nobody else had to maintain. The meta below is an
        inline literal rather than a data file's meta block because two registers feed this
        page, and the reconciliation between them is computed here from both. */
+    /* The NSF award row names its own retrieval date in its source note; the masthead takes
+       the newest of that, the heritage register and the operating record. */
+    const nsfM = (((IN.find((e) => e.id === 'E205') || {}).amountSource) || '')
+      .match(/retrieved (\d{1,2}) (\w+) (\d{4})/);
+    const nsfMon = nsfM ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+      'September', 'October', 'November', 'December'].indexOf(nsfM[2]) + 1 : 0;
+    const nsfRetrieved = nsfMon ? `${nsfM[3]}-${String(nsfMon).padStart(2, '0')}-${nsfM[1].padStart(2, '0')}` : '';
     PV.methodology({page: 'timeline', meta: {
       status: d.meta.status,
       /* The masthead date is the newest input the page reads (John's rule, 2026-09-30):
-         the heritage register, 14 August, is newer than the operating record, 13 August.
-         Both dates are stated in this box; the 13 August NOW below is the record's cut-off. */
-      fetched: longDate([d.meta.asOf, HER.meta.asOf].sort().pop()),
+         the NSF award row, retrieved 29 August, is newer than the heritage register, 14 August,
+         and the operating record, 13 August. The two earlier dates are stated in this box; the
+         13 August NOW below is the record's cut-off. */
+      fetched: longDate([d.meta.asOf, HER.meta.asOf, nsfRetrieved].filter(Boolean).sort().pop()),
       source: d.meta.source +
         ` Of those ${d.events.length}, ${nCal} fall inside the 2023 to 2029 calendar window and are ` +
         `drawn there: ${sinceOpen} delivered and ` +
@@ -1365,7 +1375,7 @@ function loadData(file) {
         `first year, and tapping it opens the register’s sentence and source. The sixth block ends ` +
         `where the register’s coverage does, not where the eras happen to stop.`,
       publicOnly: d.meta.publicOnly +
-        ' A quiet period on this timeline means nothing was published, not that nothing happened.',
+        ' A quiet period here means no event is recorded, not that nothing happened.',
       /* An amount this page cannot source is an amount this page does not print. The
          history is kept rather than tidied away, because the shape of the error is the
          useful part. */
@@ -1380,8 +1390,8 @@ function loadData(file) {
         'contingent on renewals; no source here ties it to this award, and reading it as the ' +
         'award is what produced the original error. CORRECTIONS.md carries the entry.',
       scope: `The heritage dates ${hc.firstYear} to ${hc.lastYear} are the dates of the rows, not ` +
-        `the years the register covers. ${hc.spans} rows are recorded as spans, and the two longest ` +
-        `run past the last row’s date, the later of them to ${hc.lastCoveredYear}. So the record ` +
+        `the years the register covers. ${hc.spans} rows are recorded as spans, and ${hc.pastLast} of them ` +
+        `run past the last row’s date, the later to ${hc.lastCoveredYear}. So the record ` +
         `holds no NEW documented row after ${hc.lastYear}, and no documented row at all after ` +
         `${hc.lastCoveredYear}: those are two different silences and the shorter one is the real ` +
         `gap before the designation. Both are silences in the PROVEN heritage and discovery ` +
