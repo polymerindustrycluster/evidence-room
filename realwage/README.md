@@ -98,9 +98,12 @@ beginning Q3 2025, so this is a dated comparison, not a refreshable current-offe
 
 The page follows the Freight model: one opening chart of the 29 metros (the wage and what
 it buys, ranked by what it buys), then three sections: Akron's price index among all 155
-matched metros, the five metros that pay more than Akron but buy less, and Akron's two
+matched metros, the five of the 29 that pay more than Akron but buy less, and Akron's two
 ranks under four job cutoffs. The metro picker and the wage-against-prices scatter are
-gone; the opening chart's table holds every metro's wage, price index and both ranks.
+gone; the opening chart's table holds each of the 29 metros' wage, price index and both
+ranks, and the price table lists all 155. On 12 December the price strip and table
+were corrected: binary rounding had printed Waco's 92.55 and Williamsport's 92.35 as
+92.5 and 92.3; rounded once, half up, they are 92.6 and 92.4 (CORRECTIONS.md).
 The headline names the rank it reaches; the key figure (#8) lives in `claims.json`
 because the standfirst states it.
 
