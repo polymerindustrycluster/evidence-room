@@ -258,7 +258,7 @@ document.getElementById("diagtable").innerHTML = tableView("dg",
 document.getElementById("diagsrc").innerHTML =
   `<p class="src">${CITE} Counties: largest ${N(PAIRS)} pairs; top bar: every pair.</p>`;
 document.getElementById("fold-diag").innerHTML =
-  `<p>The counts come from the Census Bureau’s Origin-Destination Employment Statistics (LODES), which give the home and work county of each payroll job reported for unemployment insurance, in every industry and from any state. The self-employed are left out, and a worker with two jobs counts twice. County bars use the ${N(PAIRS)} largest home-work pairs; the ${N(TAIL)} jobs left out are all held by people living outside the twelve, so counting every pair can only lower a county’s own share.</p>`;
+  `<p>The counts come from the Census Bureau’s Origin-Destination Employment Statistics (LODES): the home and work county of each job held at the start of April, in every industry and from any state, covering jobs reported for unemployment insurance and federal civilian jobs but not the self-employed. A two-job worker counts twice. County bars use the ${N(PAIRS)} largest home-work pairs; the ${N(TAIL)} jobs left out are held from outside the twelve, so counting every pair would only lower a county’s own share.</p>`;
 
 document.getElementById("splitlede").textContent =
   `In every county, residents of the other eleven held more of its jobs than people from beyond the twelve, even in ${mostOutside.work_name}, where outsiders held the largest share.`;
@@ -309,18 +309,59 @@ document.getElementById("toptable").innerHTML = tableView("tp",
 document.getElementById("topsrc").innerHTML =
   `<p class="src">${CITE} Largest ${N(PAIRS)} home-work pairs.</p>`;
 
-/* EVERY NUMBER ONE TAP AWAY. The county-to-county counts the page no longer draws, as a
-   CSV built from the same file: one row per work county and home county, outside last. */
+/* EVERY NUMBER ONE TAP AWAY (owner, 13 December 2026). What the page no longer draws, as CSV
+   files built from the same data files, each opening with "#" lines that state its basis.
+   Shares from counts are rounded once here; shares the builder stored (bench.json, four
+   places) are printed as stored, in percent to two places, so nothing is rounded twice. */
 {
-  const q = s => `"${String(s).replace(/"/g, '""')}"`;
-  const lines = [["work county", "home county", "jobs"].map(q).join(",")];
-  M.forEach(r => {
-    r.cells.forEach(c => lines.push([q(r.work_name), q(c.home_name), c.jobs].join(",")));
-    lines.push([q(r.work_name), q("outside the twelve"), r.outside].join(","));
-  });
-  const a = document.getElementById("csv-link");
-  a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], {type: "text/csv"}));
-  a.download = `laborshed-largest-${PAIRS}-county-pairs-${D.meta.year}.csv`;
+  const B = await PV.data("bench.json");
+  const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const p2 = v => v == null ? "" : (v * 100).toFixed(2);
+  const p1 = v => (v * 100).toFixed(1);
+  const offer = (id, file, notes, head, rows) => {
+    const text = [...notes.map(n => q("# " + n)), head.map(q).join(","),
+      ...rows.map(r => r.map(v => typeof v === "number" || /^\d+(\.\d+)?$/.test(v) ? v : q(v)).join(","))].join("\n") + "\n";
+    const a = document.getElementById(id);
+    a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
+    a.download = file;
+  };
+  const yr = D.meta.year, base = D.meta.baseline_year;
+  offer("csv-pairs", `laborshed-largest-${PAIRS}-county-pairs-${yr}.csv`,
+    [`Jobs in each of the twelve counties by the home county of the jobholder, ${yr}. ${CITE}`,
+     `Built from the ${N(PAIRS)} largest home-work county pairs, which leave out ${N(TAIL)} jobs, all held by people living outside the twelve.`,
+     "Jobs, not people: a worker with two jobs counts twice. A home county is not a commute."],
+    ["work county", "home county", "jobs", "share of the work county’s jobs (%)"],
+    M.flatMap(r => [...r.cells.map(c => [r.work_name, c.home_name, c.jobs, p1(c.jobs / r.jobs_total)]),
+      [r.work_name, "outside the twelve", r.outside, p1(r.outside / r.jobs_total)]]));
+  const X = D.external;
+  offer("csv-outside", `laborshed-from-outside-the-twelve-${base}-${yr}.csv`,
+    [`Jobs in the twelve counties held by people living outside them, ${base} and ${yr}. Census job records: LEHD LODES8 origin-destination, Ohio, ${base} and ${yr}.`,
+     `Built from the ${N(PAIRS)} largest home-work county pairs in each year. Rows name the largest home counties; the group rows add up all of them.`,
+     "Adjacent and distant are this page’s judgment about distance, not a field the Census publishes. Codes are county FIPS codes where the data gives no name.",
+     D.meta.baseline],
+    ["home county or group", "kind", `jobs ${base}`, `jobs ${yr}`],
+    [...["adjacent", "distant", "other"].map(k => [`all ${k} counties`, "group", X[base][k], X[yr][k]]),
+     ...X.top.map(t => [t.name, t.kind, t.jobs_2019, t.jobs_2022])]);
+  offer("csv-both", `laborshed-both-directions-${yr}.csv`,
+    [`Each county measured both ways, ${yr}: the jobs located in it, and the jobs held by its residents wherever they work. ${B.meta.source}`,
+     `Jobs located use the ${N(PAIRS)} largest home-work county pairs. Shares are as stored in the data, to two decimals of a percent.`],
+    ["county", "jobs located in the county", "share held by its own residents (%)",
+     "jobs held by its residents", "share of residents’ jobs in their own county (%)",
+     "share of residents’ jobs in the twelve (%)"],
+    B.pairs.map(r => [r.name, r.work_jobs, p2(r.work_own), r.res_jobs, p2(r.res_own), p2(r.res_region)]));
+  const bm = B.benchmark, R = r => [r.name, r.metro || "", r.kind, r.counties, r.resident_jobs,
+    p2(r.own_share), p2(r.region_share), r.jobs_located, p2(r.own_share_work), p2(r.region_share_work)];
+  offer("csv-peers", `laborshed-peers-and-regions-${yr}.csv`,
+    [`Other metros and the twelve counties measured the same way, ${yr}, counting only workers who live in the same state as the job. Census job records: LEHD LODES8 origin-destination, ${yr}.`,
+     `Peer counties: ${bm.n_peer_counties} counties in ${bm.n_peer_metros} single-state metros with at least 60,000 resident jobs; the data gives their shares but not their names.`,
+     "A region’s share rises with the number of counties in it, so compare regions of similar size, not as a ranking.",
+     "Shares are as stored in the data, to two decimals of a percent."],
+    ["place", "metro", "kind", "counties", "jobs held by residents",
+     "share of residents’ jobs in their own county (%)", "share of residents’ jobs in the region (%)",
+     "jobs located", "share of located jobs held by residents of the same county (%)",
+     "share of located jobs held by residents of the region (%)"],
+    [...B.regions.map(R), ...bm.pic12_counties.map(R),
+     ...[...bm.peer_values].sort((x, y) => x - y).map(v => ["peer county", "", "peer metro county", 1, "", "", "", "", p2(v), ""])]);
 }
 
 /* --------------------------------------------------------------------- assemble */
@@ -387,7 +428,7 @@ delete D.meta.split_is_judgment;
 Object.assign(D.meta, {
   not_a_commute: D.meta.not_a_commute.replace("The home end is",
     "The home county on a job record is")});
-/* The shared source registry is loaded here, not left to the methods box, so this page's copy
+/* The shared source registry is loaded here, not left to the methods box, so this page’s copy
    of its entry can be narrowed to what the page reads; the registry file stays untouched.
    If the fetch fails the box loads it as before. */
 let REGISTRY = null;
