@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Which file the 11 September date belongs to, *cluster-health*
+
+**Correction, 13 December 2026:** The method note gave the 11 September date to the by-industry extract. It is the date the bureau’s area files were reread for the 2025 rows of Ohio, the US and the counties; the five peers kept first release. No figure changes.
+
+Affected pages: *cluster-health*.
+
 ## 2026-12-13 — Three wordings and one ratio on the dashboard, *cluster-health*
 
 **Correction, 13 December 2026:** Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held. The Capital ratio now compares awards and contracts both in 2025 dollars. The 11 September re-read skipped the five peer states.

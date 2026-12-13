@@ -576,9 +576,9 @@ const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
     by-industry extracts, through <span class="mono">derive_health.py --workplaces-only</span>.
     Establishments average quarterly counts
     with rounding. All 132 PIC county-year employment cells are disclosed. The two held
-    extracts agree on 154 overlapping NAICS 326 area-year cells, but this is not a fresh
-    upstream revision audit. The by-industry extract is dated ${E.meta.fetched} for Ohio, the US and the
-    counties; peer states are first release. The by-area cache has no recorded fetch timestamp. Source hashes and all comparison
+    extracts agree on 154 overlapping NAICS 326 area-year cells, though not a fresh
+    revision audit. The bureau’s area files were reread on ${E.meta.fetched} for the 2025 rows of Ohio, the US and the
+    counties; the five peers kept first release. The by-area cache has no fetch timestamp. Hashes and
     windows are in <a href="data/workplaces.json">the downloadable data</a>.`});
 
 {
