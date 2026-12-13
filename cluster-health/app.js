@@ -566,20 +566,19 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", redraw)
                         : MOBILE.addListener(redraw);
 
 const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
-  definitions: `Every figure is recomputed by <span class="mono">derive_health.py</span> in
-    this folder, which reads the published data files of six other pages in the Evidence
-    Room, PIC&rsquo;s public data archive: wages, concentration, occupations, federal
-    money, the funding map and revisions. It writes
-    <span class="mono">data/health.json</span>. It fetches nothing. Each claim behind this
+  definitions: `Every figure is recomputed by <span class="mono">derive_health.py</span>, which
+    reads the published data files of six other pages in the Evidence
+    Room: wages, concentration, occupations, federal
+    money, the funding map and revisions. Each claim behind this
     page re-runs against those source files rather than against the derived one, so a
     figure that has gone stale here fails the check instead of rendering.
     The jobs-and-workplaces comparison uses the held BLS QCEW annual by-area and
     by-industry extracts, through <span class="mono">derive_health.py --workplaces-only</span>.
-    Annual averages cover full calendar years; establishments average quarterly counts
+    Establishments average quarterly counts
     with rounding. All 132 PIC county-year employment cells are disclosed. The two held
-    extracts agree on 154 overlapping NAICS 326 area-year cells, but this is not a fresh
-    upstream revision audit. The by-industry extract is dated ${E.meta.fetched}; the
-    by-area cache has no recorded fetch timestamp. Source hashes and all comparison
+    extracts agree on 154 overlapping NAICS 326 area-year cells, though not a fresh
+    revision audit. The bureau’s area files were reread on ${E.meta.fetched} for the 2025 rows of Ohio, the US and the
+    counties; the five peers kept first release. The by-area cache has no fetch timestamp. Hashes and
     windows are in <a href="data/workplaces.json">the downloadable data</a>.`});
 
 {
