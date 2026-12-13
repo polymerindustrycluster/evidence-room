@@ -116,7 +116,7 @@ const paySoc = Object.fromEntries(payRows.map(r => [r.soc, r]));
 /* ---------------------------------------------------- the staffing mix, ordered and summed
  *
  * ORDER BY JOBS, NOT BY THE ROUNDED SHARE THE BAR PRINTS. A reader counting down the chart
- * found industrial engineers (14,400 jobs) printed ABOVE cutting-and-press setters (14,600),
+ * found industrial engineers (14,400 jobs) printed ABOVE cutting-and-press machine setters, operators and tenders (14,600),
  * because both round to 2.0% and the file's order breaks the tie by something the page does
  * not show. A "largest first" chart whose rows are not largest-first is a defect a reader
  * can see and no gate was measuring, so the order is now derived from the counts themselves.
@@ -168,7 +168,7 @@ const setters = MIX.find(m => m.soc === "51-4072");
    sentence that towered to six lines of display type; the "one job in nine" clause reads
    better as the number it is than as the back half of a headline. */
 /* The one key figure. Under the 9 December template the page opens on the mix chart, with
-   this one number below it; the other two cards (one job in nine, half of US setters) now
+   this one number below it; the other two cards (one job in nine, half of US molding and casting workers) now
    live in the standfirst and the mix paragraph. */
 /* No tile: the standfirst states the 58.7%, and claims.json key_figure carries it to the hub. */
 

@@ -25,7 +25,7 @@
       "source": "BLS National Employment Matrix, industry 326000, 2024 base",
       "assert": "(lambda s: 8.5 <= 100 / s['pct_of_industry'] <= 9.6 and 47.5 <= s['pct_of_occupation'] <= 54.9)(one(m for m in D['mix'] if m['soc'] == '51-4072'))",
       "actual": "(lambda s: (s['pct_of_industry'], s['pct_of_occupation']))(one(m for m in D['mix'] if m['soc'] == '51-4072'))",
-      "falsified_if": "The industry's share of the occupation leaves 47.5-54.9%, at which point 'half' becomes 'about half' or a different fraction; or the setters' share of the industry leaves the 10.4-11.8% band that rounds to one job in nine, which the stat card computes rather than states. Both move with each matrix release.",
+      "falsified_if": "The industry's share of the occupation leaves 47.5-54.9%, at which point 'half' becomes 'about half' or a different fraction; or the molding and casting occupation's share of the industry leaves the 10.4-11.8% band that rounds to one job in nine, which the stat card computes rather than states. Both move with each matrix release.",
       "breaks_if": "A new national staffing release puts the industry’s share of molding and casting machine setters, operators and tenders well away from half.",
       "guards": "Half the nation’s molding and casting workers are employed in plastics and rubber manufacturing.",
       "counts": [
@@ -45,11 +45,11 @@
     },
     {
       "id": "occ-hero-figures",
-      "text": "10.9% of the industry's jobs are molding and casting machine setters, operators and tenders, which the first card renders as one job in nine; 51% of the nation's molding and casting machine setters, operators and tenders (the card label now carries the full occupation name, since the page shows six other setter occupations) work in plastics and rubber manufacturing; 725,100 jobs in the industry nationally in 2024, the base the 10.9% and 4.2% are cut from; engineers, scientists and technicians are 4.2% of jobs in the industry. All four cards carry a United States stamp: the fourth used to gloss 4.2% as 'the jobs the region claims distinction in', a regional referent hung on a national share.",
+      "text": "10.9% of the industry's jobs are molding and casting machine setters, operators and tenders, which the first card renders as one job in nine; 51% of the nation's molding and casting machine setters, operators and tenders (the card label now carries the full occupation name, since the page shows five other setter occupations) work in plastics and rubber manufacturing; 725,100 jobs in the industry nationally in 2024, the base the 10.9% and 4.2% are cut from; engineers, scientists and technicians are 4.2% of jobs in the industry. All four cards carry a United States stamp: the fourth used to gloss 4.2% as 'the jobs the region claims distinction in', a regional referent hung on a national share.",
       "source": "BLS National Employment Matrix, industry 326000, 2024 base; NAICS 326; BLS Employment Matrix",
       "assert": "(lambda s: s['pct_of_industry'] == 10.9 and tofixed(s['pct_of_occupation'], 0) == '51' and tofixed(100 / s['pct_of_industry'], 0) == '9')(one(m for m in D['mix'] if m['soc'] == '51-4072')) and D['mix_totals']['industry_emp_2024_k'] == 725.1 and D['mix_totals']['eng_sci_share_pct'] == 4.2",
       "actual": "(one(m for m in D['mix'] if m['soc'] == '51-4072')['pct_of_industry'], one(m for m in D['mix'] if m['soc'] == '51-4072')['pct_of_occupation'], D['mix_totals']['industry_emp_2024_k'], D['mix_totals']['eng_sci_share_pct'])",
-      "falsified_if": "Any of the four hero figures changes in the next matrix release, or the setters' share stops rounding to one job in nine (the card computes the denominator from the share and prints the word for it, so a share of 11.9% would print 'one job in eight' without anyone editing the page). The engineer/scientist/technician share is the sum of detailed occupations with codes 17-2, 19-2, 19-4 and 17-3; a code added to or dropped from the matrix changes it.",
+      "falsified_if": "Any of the four hero figures changes in the next matrix release, or the molding and casting occupation's share stops rounding to one job in nine (the card computes the denominator from the share and prints the word for it, so a share of 11.9% would print 'one job in eight' without anyone editing the page). The engineer/scientist/technician share is the sum of detailed occupations with codes 17-2, 19-2, 19-4 and 17-3; a code added to or dropped from the matrix changes it.",
       "scope": {"industry": "NAICS 326", "place": "US", "period": "2024", "source": "BLS Employment Matrix", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "id": "occ-mix-order",
-      "text": "Rows on the staffing chart and its table run largest first by JOB COUNT, not by the rounded share the bar prints, so cutting-and-press machine setters (14,600 jobs) sits above industrial engineers (14,400) even though both print 2.0%.",
+      "text": "Rows on the staffing chart and its table run largest first by JOB COUNT, not by the rounded share the bar prints, so cutting, punching and press machine setters, operators and tenders (14,600 jobs) sit above industrial engineers (14,400) even though both print 2.0%.",
       "source": "BLS National Employment Matrix, industry 326000, 2024 base: employment by occupation",
       "assert": "(lambda O: O != [m['soc'] for m in D['mix']] and O.index('51-4031') < O.index('17-2112') and one(m for m in D['mix'] if m['soc'] == '51-4031')['pct_of_industry'] == one(m for m in D['mix'] if m['soc'] == '17-2112')['pct_of_industry'] and one(m for m in D['mix'] if m['soc'] == '51-4031')['emp_2024_k'] > one(m for m in D['mix'] if m['soc'] == '17-2112')['emp_2024_k'])([m['soc'] for m in sorted(D['mix'], key=lambda m: -m['emp_2024_k'])])",
       "actual": "[(m['soc'], m['emp_2024_k'], m['pct_of_industry']) for m in sorted(D['mix'], key=lambda m: -m['emp_2024_k'])][-4:]",
@@ -75,10 +75,10 @@
     {
       "id": "occ-mix-figtitle",
       "text": "The largest floor job alone outweighs every engineer and scientist in the industry combined (mix figure title), drawn as a reference rule at the summed engineer, scientist and technician share of 4.2%, labelled with the five occupations that pass it on their own.",
-      "source": "BLS National Employment Matrix: setters' share vs the summed engineer/scientist/technician share",
+      "source": "BLS National Employment Matrix: molding and casting occupation's share vs the summed engineer/scientist/technician share",
       "assert": "(lambda s: s['pct_of_industry'] > D['mix_totals']['eng_sci_share_pct'] and s['soc'].startswith('51-') and s['pct_of_industry'] == max(m['pct_of_industry'] for m in D['mix']))(one(m for m in D['mix'] if m['soc'] == '51-4072')) and len([m for m in D['mix'] if m['pct_of_industry'] > D['mix_totals']['eng_sci_share_pct']]) == 5",
       "actual": "(one(m for m in D['mix'] if m['soc'] == '51-4072')['pct_of_industry'], D['mix_totals']['eng_sci_share_pct'])",
-      "falsified_if": "The setters' share falls to or below the engineer/scientist/technician share, at which point the largest bar no longer clears the rule the chart draws; setters stop being the industry's largest occupation; or the number of occupations clearing the rule moves off five, which the rule's second line prints."
+      "falsified_if": "The molding and casting occupation's share falls to or below the engineer/scientist/technician share, at which point the largest bar no longer clears the rule the chart draws; that occupation stops being the industry's largest; or the number of occupations clearing the rule moves off five, which the rule's second line prints."
     },
     {
       "id": "occ-mix-most-specific",
