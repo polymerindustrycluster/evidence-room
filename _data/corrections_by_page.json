@@ -523,7 +523,7 @@
   ],
   "cluster-health": [
    {
-    "id": "2026-12-12-6",
+    "id": "2026-12-12-7",
     "date": "2026-12-12",
     "title": "County basis, region and plant wording, cluster-health",
     "first": "The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years.",
@@ -1624,7 +1624,7 @@
   ],
   "location-quotient": [
    {
-    "id": "2026-12-12-5",
+    "id": "2026-12-12-6",
     "date": "2026-12-12",
     "title": "Labels, method and the paint fall, location-quotient",
     "first": "The opening charts labelled plastics and rubber products “All plastics”; they now say “Plastics & rubber”.",
@@ -1859,7 +1859,7 @@
   ],
   "patents": [
    {
-    "id": "2026-12-12-4",
+    "id": "2026-12-12-5",
     "date": "2026-12-12",
     "title": "US filings overall and the newest years, patents",
     "first": "A chart note said American patenting did not fall.",
@@ -1952,7 +1952,7 @@
   ],
   "peers": [
    {
-    "id": "2026-12-12-3",
+    "id": "2026-12-12-4",
     "date": "2026-12-12",
     "title": "Jobs, not people, and two chart descriptions, peers",
     "first": "The page said Akron averages about 59 people a site.",
@@ -2990,6 +2990,13 @@
   ],
   "timeline": [
    {
+    "id": "2026-12-12-3",
+    "date": "2026-12-12",
+    "title": "When the 66 events start, timeline",
+    "first": "The page said 66 events were delivered in the 34 months after the Tech Hub designation.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3449,12 +3456,14 @@
    "2026-09-29"
   ],
   "sources": [
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "timeline": [
    "2026-08-19",
    "2026-08-27",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "unanswered": [],
   "value-per-worker": [

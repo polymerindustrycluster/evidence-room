@@ -198,21 +198,21 @@
     }
   },
   "sources": {
-    "inputs": "8d6c3945e81fcaf4fd4b74bdb26bf59eca16206116b30b0d5962872a1ba5dd11",
-    "alt": "County concentration readings for the six industry codes in the 2025 pay table, drawn on a logarithmic scale against 1.0, the point at which an industry fills the same share of local jobs as it does of the country’s. Forty-five of the fifty-one published cells sit above it; twenty-three of those cells are three-digit groups and twenty-eight are the four-digit parts inside the same groups, so this is a distribution of readings and never a total. The largest, Geauga County resin at 22.7 times, rests on fewer than five hundred jobs, and is the fifth highest of the 1,732 disclosed county-by-four-digit cells in these twelve counties.",
+    "inputs": "4e57ec730e66e49b50b8a5296c5d797ce23ab6bd0440071efd3937846f9c32bb",
+    "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
-      "value": "55",
-      "label": "sources behind every page here",
-      "claim": "src-register-size"
+      "value": "3.27",
+      "label": "times US job share, plastics and rubber",
+      "claim": "src-lq-basis"
     }
   },
   "timeline": {
-    "inputs": "01cc9d7a1ad2cd9d7e88963025a71f8f7aee061a47342bf17ee23487f5e073c1",
-    "alt": "Bar chart of delivered public events per year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20. At least 4 events fall before the 23 October 2023 designation and 66 after; 2026 is counted through 13 August.",
+    "inputs": "15b35898791b377d76a463ac657b18c2654c5bb5ffce4914c522835d21becd8f",
+    "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
-      "value": "66",
-      "label": "Delivered, 34 months since",
-      "claim": null
+      "value": "67",
+      "label": "delivered public events, January 2023 to the 13 August 2026 cut-off",
+      "claim": "tl-shown-counts"
     }
   }
 }
