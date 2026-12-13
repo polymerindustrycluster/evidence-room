@@ -1503,6 +1503,13 @@
   ],
   "laborshed": [
    {
+    "id": "2026-12-12-4",
+    "date": "2026-12-12",
+    "title": "County shares on part of the job records, and shares rounded twice, laborshed",
+    "first": "The page gave each county's figures as shares of all its jobs.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3381,7 +3388,8 @@
   "key-figures": [],
   "laborshed": [
    "2026-08-30",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "location-quotient": [
    "2026-08-28",

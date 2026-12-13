@@ -1,4 +1,16 @@
-# No County Holds This Labor Market Alone
+# No county of twelve fills 70% of jobs locally
+
+**12 December 2026: the page is now short.** It keeps one question (how far a plant should
+recruit), the opening chart, a three-way split per county and a section on what the records
+cannot show. The peer comparison, the two-direction chart, the outside-source groups, the
+county selector and the full twelve-by-twelve matrix left the page. Their data stay in
+`data/laborshed.json` and `data/bench.json`; the notes below describe them as they last
+appeared, and a review of 12 December found faults in the peer comparison's wording
+(which counties and which state files it uses) that were not fixed because it left the page.
+County figures use the 4,000 largest home-work county pairs (2,552 jobs short, all held from
+outside the twelve); see CORRECTIONS.md, 12 December 2026.
+
+Earlier title: No County Holds This Labor Market Alone.
 
 **Where do the people who work in each county actually live — and is the answer a
 Northeast Ohio problem or a definition of what a metro is?**
