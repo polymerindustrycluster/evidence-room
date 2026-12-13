@@ -117,12 +117,12 @@
     }
   },
   "atlas": {
-    "inputs": "d13837a8dc6f9ab8345c31b92ade8109fec2e7935637cc2e1c57c849cde2042d",
-    "alt": "Every institution record drawn as one tick, placed by the size of its lifetime polymer record. Most are small and recorded no polymer-coded award in 2023; three records, at Lowell, Big Rapids and Akron, are far larger than everything else.",
+    "inputs": "9e27e525ceeb20581e088c160f2f4df5f9dea03530bb8f8ea2ceb90fed2d2dcb",
+    "alt": "The twelve institution records with the most polymer-coded completions from 1991 to 2023. UMass Lowell, Ferris State and the University of Akron lead; the fourth, Penn State Behrend, is just over half the size of the third.",
     "figure": {
-      "value": "147",
-      "label": "institution records, ever",
-      "claim": "atlas-counts"
+      "value": "7,401 of the 20,052",
+      "label": "polymer-coded credentials, three schools",
+      "claim": "atlas-top-three"
     }
   },
   "defense-awards": {
@@ -144,11 +144,11 @@
     }
   },
   "cost-scissors": {
-    "inputs": "90b399a1786b7d2d9af06cc37f3f4d246c4ac24989ba1f33ed0b9351f0597370",
-    "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices climbed to about 40% above their 2019 base and stayed there.",
+    "inputs": "424c788b63a5971195a450e5d7a57a39341bd445e2c7bbc29b813e57ab740ab4",
+    "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices kept their gains and reached about 40% above their 2019 base in July 2026, their highest month.",
     "figure": {
-      "value": "+40%",
-      "label": "finished polymer products",
+      "value": "40%",
+      "label": "above 2019, July 2026",
       "claim": "cs-product-forty"
     }
   },
@@ -180,21 +180,21 @@
     }
   },
   "collaboration": {
-    "inputs": "552164b9e2c78d30f1802ea59597999a388c9476651261b918ed8186808e11a5",
-    "alt": "Fourteen years of papers naming both universities, drawn as one column per year: a rise to a peak of 29 in 2018, a drop and a rebound to 22 in 2020, four falling years to a low of two, and a last column back up to six.",
+    "inputs": "eec89010cf7d6095a52f3da89cb0ab0248ba61a90ca4ed8c5080d54b1a11403f",
+    "alt": "Each year from 2012 to 2025, papers naming both the University of Akron and Case Western Reserve. Papers naming both peaked at 29 in 2018, came back to 22 in 2020, fell four years running to two papers in 2024 and rose to six papers in 2025.",
     "figure": {
-      "value": "8 of 208",
-      "label": "papers naming both classified in polymers",
-      "claim": "col-rarely-about-polymers"
+      "value": "six",
+      "label": "papers naming both, 2025",
+      "claim": "col-thinning-is-real"
     }
   },
   "revisions": {
-    "inputs": "79ff5211a1f932f505821c94dc23dab3a84f8f83c4470d72eb30cd69842b98ca",
-    "alt": "Three panels, one per price series, showing how far each reference month was revised between its first published value and its value as of 13 August 2026. Bars above the zero line were revised up, below it revised down. Chemicals and allied products carries visibly longer bars than the two plastics and rubber series.",
+    "inputs": "3289a2163ae12e9b1d01a576864316dcc213c3e78b33bb1a365ee51b1d7a1ce7",
+    "alt": "Of 259 revised monthly readings, half moved less than 0.15 percent from their first published value, against an ordinary month-to-month price move of 0.34 percent. 137 were revised up, 121 down and one ended with no net change; the largest total revision was minus 1.41 percent.",
     "figure": {
-      "value": "95%",
-      "label": "were revised",
-      "claim": "rev-share"
+      "value": "259 of 273",
+      "label": "readings revised",
+      "claim": "rev-counts"
     }
   },
   "sources": {

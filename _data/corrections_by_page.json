@@ -139,6 +139,13 @@
   ],
   "atlas": [
    {
+    "id": "2026-12-12-7",
+    "date": "2026-12-12",
+    "title": "The missing 2022 cohort and two map descriptions, atlas",
+    "first": "The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -523,7 +530,7 @@
   ],
   "cluster-health": [
    {
-    "id": "2026-12-12-7",
+    "id": "2026-12-12-10",
     "date": "2026-12-12",
     "title": "County basis, region and plant wording, cluster-health",
     "first": "The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years.",
@@ -814,6 +821,13 @@
    }
   ],
   "cost-scissors": [
+   {
+    "id": "2026-12-12-5",
+    "date": "2026-12-12",
+    "title": "A plateau label, a cash-only line and two descriptions, cost-scissors",
+    "first": "A label on the opening chart said finished products plateaued near +40% from early 2024 and never came back down.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
@@ -1624,7 +1638,7 @@
   ],
   "location-quotient": [
    {
-    "id": "2026-12-12-6",
+    "id": "2026-12-12-9",
     "date": "2026-12-12",
     "title": "Labels, method and the paint fall, location-quotient",
     "first": "The opening charts labelled plastics and rubber products “All plastics”; they now say “Plastics & rubber”.",
@@ -1859,7 +1873,7 @@
   ],
   "patents": [
    {
-    "id": "2026-12-12-5",
+    "id": "2026-12-12-8",
     "date": "2026-12-12",
     "title": "US filings overall and the newest years, patents",
     "first": "A chart note said American patenting did not fall.",
@@ -2408,6 +2422,13 @@
    }
   ],
   "revisions": [
+   {
+    "id": "2026-12-12-6",
+    "date": "2026-12-12",
+    "title": "Single-version tooltips, panel medians and calendar months, revisions",
+    "first": "Tooltips called readings with one version on record “never revised”; one version proves no such thing, and they now say “one version on record”.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
@@ -3349,7 +3370,8 @@
    "2026-09-01",
    "2026-09-11",
    "2026-09-28",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "chain": [
    "2026-09-11",
@@ -3368,12 +3390,14 @@
   "collaboration": [
    "2026-09-01",
    "2026-09-28",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "cost-scissors": [
    "2026-08-28",
    "2026-08-29",
-   "2026-12-09"
+   "2026-12-09",
+   "2026-12-12"
   ],
   "defense-awards": [
    "2026-12-10"
