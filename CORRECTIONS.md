@@ -11,6 +11,11 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Resin’s climb on the trend chart, *location-quotient*
+
+**Correction, 13 December 2026:** The text under the trend chart called resin one of “the greys”. Resin is the teal line when a reader selects it. The text now says resin climbed fastest among non-paint lines. We also moved two labels that covered data: the 1.0× key sat across the resin line, and the 2015 reading covered paint’s 2017 mark. No figure changes.
+
+Affected pages: *location-quotient*.
 ## 2026-12-13 — Wordings about dates, gaps and the newest input, *timeline*
 
 **Correction, 13 December 2026:** The page said a scheduled date is what the award record says is due. PIC announced two of them, and a project schedule sets another. It dated its newest input 14 August; the NSF award row was retrieved 29 August, and the date now shows it. It said the two longest heritage spans ran past the last row’s date; two other spans do, but the longest, to 2010, does not. A row recorded to the quarter was described as year-only; it is placed mid-quarter. Six 2026 project dates recorded only to the year are placed midway between the 13 August cut-off and the end of the year, not mid-year, and the next-dates list now shows only dates with an exact day. Five span rows no longer carry a year-only note. A quiet period meant nothing was published; it means no qualifying event appears in this record. Eighteen scheduled dates are in the record, but with a workstream off the chart can show fewer hollow dots, so the title and caption now give 18 as the full-record total.
