@@ -219,7 +219,8 @@ function loadData(file) {
       } else {
         outs.forEach(({ recipient, award }) => rows.push({ source: so.short, program: p.name,
           recipient: recipient.name, amount: award.amount, note: unverified(award)
-            ? 'Signed notice held; execution not verified: no record in USAspending, the federal spending database.' : '' }));
+            ? 'Signed notice held, but no public record yet shows the award took effect: no record in USAspending, the federal spending database.'
+            : p.id === 'oh-gov' ? 'Governance here means running the hub: administration and program management.' : '' }));
       }
     });
     return rows.sort((a, b) => b.amount - a.amount);
@@ -267,7 +268,7 @@ function loadData(file) {
       const big = ex.awards.slice().sort((a, b) => b.amount - a.amount)[0];
       const rest = ex.awards.filter((w) => w !== big);
       document.getElementById('row-unit').textContent =
-        'One row per award line; the nine equal Synthe6 awards share one. ' +
+        'Twenty-seven award lines in 19 rows: the nine equal Synthe6 awards share one. ' +
         `${numword(multi.length, true)} recipients hold more than one award: ` +
         `${ex.name}’s ${fmt(ex.total)} total is its ${fmt(big.amount)} row and a ` +
         `${fmtFull(rest[0].amount)} ${rest[0].funds}.`;
