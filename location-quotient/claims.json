@@ -344,7 +344,7 @@
       "assert": "(lambda ys: (lambda f, l: all(len([c for c in D['composite'] if c['naics']==n and c['year']==y and c['lq']]) == 1 for n in [x['code'] for x in D['naics']] for y in (min(ys), max(ys))) and tofixed(f('3252'), 2) == '1.33' and tofixed(l('3252'), 2) == '2.00' and l('3262') < f('3262') and l('3261') < f('3261') and all(abs(l(n)-f(n)) < abs(l('3252')-f('3252')) for n in ('325','326','3261','3262')))(lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==min(ys)), lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==max(ys))))(sorted(set(c['year'] for c in D['composite'])))",
       "counts": [
         {"figure": "1.33×", "noun": "Resin climbed"},
-        {"figure": "2.00×", "noun": "greys"}
+        {"figure": "2.00×", "noun": "non-paint lines"}
       ],
       "actual": "sorted((n['code'], tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==min(x['year'] for x in D['composite'])), 2), tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==max(x['year'] for x in D['composite'])), 2)) for n in D['naics'])",
       "falsified_if": "Any series goes withheld in either endpoint year, which would print a right-hand label with no reading in it. Or resin's 2015 value leaves 1.325-1.335 or its 2025 value leaves 1.995-2.005, at which point the two figures printed in the how-to-read line stop rounding from the data. Or resin stops being the furthest-moving of the five context series, or rubber products or plastics products stops ending below its 2015 reading, at which point the caption is describing a chart that is not there."
