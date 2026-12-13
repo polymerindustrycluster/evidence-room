@@ -79,7 +79,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3798,
+   "words_total": 3791,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -197,9 +197,9 @@
    "method_closed": true
   },
   "programs": {
-   "screens": 10.4,
-   "words_shown": 1111,
-   "words_total": 4404,
+   "screens": 10,
+   "words_shown": 900,
+   "words_total": 3115,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -208,7 +208,7 @@
   "reach": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 2365,
+   "words_total": 2279,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -217,7 +217,7 @@
   "realwage": {
    "screens": 8.8,
    "words_shown": 900,
-   "words_total": 4129,
+   "words_total": 3240,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,

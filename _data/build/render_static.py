@@ -479,6 +479,117 @@ def freight_regions(data: dict) -> dict[str, str]:
     return {"partner-tables": "\n".join(tables)}
 
 
+def realwage_regions(data: dict) -> dict[str, str]:
+    """Realwage's chart tables, so each chart's table opens without scripting."""
+    from decimal import Decimal, ROUND_HALF_UP
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    usd = lambda v: "$" + whole(v)
+    idx = lambda v: str(Decimal(str(v)).quantize(Decimal("0.1"), ROUND_HALF_UP))  # 92.55 prints 92.6, not 92.5
+    name = lambda r: r["name"].replace("'", "’").split(" (")[0]
+
+    def table(chart, caption, head, rows):
+        body = "".join("<tr>" + "".join((f'<th scope="row">{html.escape(c)}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{chart}"><summary>Table view: {caption}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div></details>")
+
+    big, metros = data["big"], data["metros"]
+    ak = next(r for r in metros if r["area"] == "10420")
+    flips = [r for r in big if r["nominal"] > ak["nominal"] and r["real"] < ak["real"]]
+    def at_floor(floor):
+        s = [r for r in metros if r["emp"] >= floor]
+        return (len(s), 1 + sum(r["nominal"] > ak["nominal"] for r in s), 1 + sum(r["real"] > ak["real"] for r in s))
+    fields = [("All matched metros", (len(metros), ak["rank_nominal"], ak["rank_real"]))] + [
+        (f"Metros with {f:,}+ jobs", at_floor(f)) for f in (1000, 2000, 5000)]
+    return {
+        "open-table": table("open", "the 29 metros, ranked by what the wage buys",
+            ["Metro", "Average weekly wage", "Price index", "What it buys", "Rank on wage", "Rank on what it buys"],
+            [[name(r), usd(r["nominal"]), idx(r["rpp"]), usd(r["real"]), r["big_rank_nominal"], r["big_rank_real"]]
+             for r in sorted(big, key=lambda r: r["big_rank_real"])]),
+        "prices-table": table("strip", "price index of every matched metro, lowest first",
+            ["Metro", "Price index"], [[name(r), idx(r["rpp"])] for r in sorted(metros, key=lambda r: r["rpp"])]),
+        "flips-table": table("flips", "Akron and the five metros with 2,000+ jobs that pay more but buy less",
+            ["Metro", "Average weekly wage", "What it buys"],
+            [[name(r), usd(r["nominal"]), usd(r["real"])] for r in [ak] + sorted(flips, key=lambda r: -r["real"])]),
+        "floors-table": table("floors", "Akron’s rank in four fields of metros",
+            ["Field", "Metros", "Akron on wage", "Akron on what it buys"],
+            [[label, n, nom, real] for label, (n, nom, real) in fields]),
+    }
+
+
+def programs_regions(data: dict) -> dict[str, str]:
+    """Programs' chart tables, so each chart's table opens without scripting."""
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    cap = lambda s: re.sub(r"\bIncorporated\b", "", re.sub(r"\b[a-z]", lambda m: m.group(0).upper(), s.lower())).strip() if s == s.upper() else s
+
+    def table(chart, caption, head, rows, note=""):
+        # note: read in the open table only, so the summary stays short
+        body = "".join("<tr>" + "".join((f'<th scope="row">{html.escape(str(c))}</th>' if i == 0 else f"<td>{c}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return ((f'<details class="pv-table" data-pv-for="{chart}">' if chart else '<details class="pv-table">')
+                + f'<summary>Table view: {caption}</summary><div class="pv-tablewrap"><table><caption>{caption}{". " + note if note else ""}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div></details>")
+
+    L, B = data["layers"], data["base"]
+    MIRROR_YEARS = "Years are the federal mirror’s labels: its 2021 and 2022 hold 2020 and 2021, and 2022 is missing"
+    years = lambda rows: [[y, whole(v)] for y, v in rows]
+    return {
+        "spine-table": table("spine", "programs past ten recorded completions that reported one in 2023",
+            ["Group", "Programs", "Reported in 2023", "Share"],
+            [[name, whole(L[k]["ever"]), whole(L[k]["still"]), f'{round(L[k]["survive_pct"])}%'] for name, k in
+             (("Polymer technician programs", "technician"), ("Six peer trades combined", "control"), ("Polymer degree programs", "degree"))]),
+        "series-table": table("series", "US polymer completions per year, 1991–2023", ["Year", "Completions"],
+            years((r["year"], r["awards"]) for r in data["series"])),
+        "base-table": table("base", f'all {B["ever"]} technician records since 1991, by size and span',
+            ["Measure", "Records", "Share"],
+            [["Ten or fewer recorded completions", B["le10_awards"], f'{B["le10_awards_pct"]}%'],
+             ["Span of five years or less", B["le5_years"], f'{B["le5_years_pct"]}%'],
+             ["Both at once", B["both"], f'{B["both_pct"]}%']])
+            + table(None, f'Ohio’s {data["ohio"]["tech_ever"]} technician records, largest first',
+            ["Institution", "Award", "Years recorded (mirror labels)", "Recorded completions", "Status in the record"],
+            [[cap(r["institution"]), r["award"], f'{r["first_year"]}–{r["last_year"]}', whole(r["total_awards"]), r["status"]]
+             for r in data["ohio"]["programs"]]),
+        "working-table": table("working", f'all {len(data["top_tech"])} technician programs with 100+ recorded completions',
+            ["Institution", "State", "Award", "Years recorded (mirror labels)", "Recorded completions", "Status in the record"],
+            [[cap(r["institution"]), r["state"], r["award"], f'{r["first_year"]}–{r["last_year"]}', whole(r["total_awards"]), r["status"]]
+             for r in data["top_tech"]], note=MIRROR_YEARS),
+        "ua-table": table("ua", "University of Akron Main Campus polymer completions per year", ["Year", "Completions"],
+            years((int(y), v) for y, v in data["ua"]["series"].items())),
+    }
+
+
+def reach_regions(data: dict) -> dict[str, str]:
+    """Reach's chart tables, so each chart's table opens without scripting."""
+    from decimal import Decimal, ROUND_HALF_UP
+    whole = lambda v: f"{math.floor(v + 0.5):,}"
+    pct = lambda a, b: f"{Decimal(100 * a / b).quantize(Decimal('1'), ROUND_HALF_UP)}%"
+    times = lambda v: f"{Decimal(str(v)).quantize(Decimal('0.01'), ROUND_HALF_UP)}×"
+
+    def table(chart, caption, head, rows):
+        body = "".join("<tr>" + "".join((f'<th scope="row">{html.escape(str(c))}</th>' if i == 0 else f"<td>{html.escape(str(c))}</td>")
+                                        for i, c in enumerate(r)) + "</tr>" for r in rows)
+        return (f'<details class="pv-table" data-pv-for="{chart}"><summary>Table view: {caption}</summary>'
+                f'<div class="pv-tablewrap"><table><caption>{caption}</caption><thead><tr>'
+                + "".join(f'<th scope="col">{h}</th>' for h in head) + f"</tr></thead><tbody>{body}</tbody></table></div></details>")
+
+    T, top = data["totals"], data["top"]
+    return {
+        "open-table": table("open", "polymer papers by where the corresponding author works", ["Papers", "Count"],
+            [["Contact at Akron or Case Western", whole(T["led"])], ["No local contact", whole(T["joined"])],
+             ["No contact named, left out of the 1,222", whole(T["no_corresponding"])]]),
+        "map-table": table("map", "the forty largest partner institutions",
+            ["Institution", "Country", "City", "Contact here", "Contact elsewhere", "Shared papers"],
+            [[r["name"], r.get("country") or "—", r.get("city") or "—", r["led"], r["joined"], r["total"]] for r in top]),
+        "dir-table": table("dir", "the 14 largest partners, by where the contact works",
+            ["Institution", "Contact here", "Contact elsewhere", "Share with the contact here"],
+            [[r["name"], r["led"], r["joined"], pct(r["led"], r["led"] + r["joined"])] for r in top[:14]]),
+        "impact-table": table("impact", "citations against the world average, by place among the papers",
+            ["Place among the papers", "Citations against world average"],
+            [[lab, times(v)] for lab, v in zip(["10th percentile", "25th percentile", "Median", "75th percentile", "90th percentile"], data["fwci_deciles"])]),
+    }
+
+
 def forty_billion_regions(data: dict) -> dict[str, str]:
     """Forty-billion's opening chart as a table, so its twin holds every bar without scripting."""
     f = data["figures"]
@@ -808,6 +919,9 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
+    out["realwage"] = realwage_regions(_load("realwage", "data", "realwage.json"))
+    out["programs"] = programs_regions(_load("programs", "data", "viz-data.json"))
+    out["reach"] = reach_regions(_load("reach", "data", "reach.json"))
     out["forty-billion"] = forty_billion_regions(_load("forty-billion", "data", "forty-billion.json"))
     out["value-per-worker"] = value_per_worker_regions(_load("value-per-worker", "data", "value-added.json"))
     out["patents"] = patents_regions(_load("patents", "data", "patents.json"), _load("patents", "data", "patents-no-us-inventor.json"))

@@ -13,8 +13,11 @@
  *               items, each showing words) directly after the closer
  *   standfirst  not exactly one main .hero .stand showing words, or over 35 visible words
  *               (tools/_words.mjs on tools/_visible.mjs's text, the count tools/budget.mjs uses)
- *   first chart the first SVG over 200 by 80 outside the masthead (tools/coldopen.mjs's test)
- *               is not in the opening, or the first screen shows less than 200 px of its
+ *   first chart the first SVG over 200 by 80 outside the masthead (tools/coldopen.mjs's test),
+ *               or the first element marked data-chart of that size (an explicit opt-in for a
+ *               chart drawn in HTML, such as chain's phone bars; a bare role=group does not count,
+ *               or a filter group would pass as a chart; its marks are descendants with a painted
+ *               background), is not in the opening, or the first screen shows less than 200 px of its
  *               content box, or less than all of it when it is shorter, clipped by the screen
  *               and by any ancestor that clips, or no painted data mark inside that part
  *               (axes, gridlines, hit targets and backdrops do not count; a clip-path fails). The
@@ -59,8 +62,9 @@ function inspect() {
   const stand = [...document.querySelectorAll("main .hero .stand")].filter(s => text(s));
   const standText = stand.length === 1 ? text(stand[0]) : null;
 
-  /* the first chart of tools/coldopen.mjs, measured as the reader sees it */
-  const c = [...document.querySelectorAll("svg")].find(s => {
+  /* the first chart of tools/coldopen.mjs, or an HTML chart that opts in with data-chart,
+     measured as the reader sees it */
+  const c = [...document.querySelectorAll("svg, [data-chart]")].find(s => {
     const b = s.getBoundingClientRect();
     return b.width > 200 && b.height > 80 && !s.closest(".mast");
   });
@@ -81,13 +85,19 @@ function inspect() {
        clip-path is unknown: if only unknown marks remain, the chart cannot be read and fails. */
     const area = b.width * b.height;
     let marks = 0, unknown = 0;
-    for (const m of c.querySelectorAll("rect, circle, ellipse, path, line, polyline, polygon")) {
+    const SHAPES = "rect, circle, ellipse, path, line, polyline, polygon";
+    for (const m of c.localName === "svg" ? c.querySelectorAll(SHAPES) : c.querySelectorAll("*")) {
+      /* in an HTML chart a mark is an element with a painted background; borders, outlines
+         and text are furniture, and an svg inside it is read shape by shape as above */
+      const html = !(m instanceof SVGElement);
+      if (!html && !m.matches(SHAPES)) continue;
       if (m.closest("defs, clipPath, mask, marker, pattern, symbol")) continue;
       const s = getComputedStyle(m);
       if (s.visibility !== "visible" || s.display === "none") continue;
-      const o = V.opacity(m), sw = px(s.strokeWidth);
+      const o = V.opacity(m), sw = html ? 0 : px(s.strokeWidth);
       /* a line never paints its fill, though its computed fill is black */
-      const fill = m.localName === "line" ? 0 : V.alpha(s.fill) * +s.fillOpacity * o, stroke = sw > 0 ? V.alpha(s.stroke) * +s.strokeOpacity * o : 0;
+      const fill = html ? V.alpha(s.backgroundColor) * o : m.localName === "line" ? 0 : V.alpha(s.fill) * +s.fillOpacity * o,
+        stroke = sw > 0 ? V.alpha(s.stroke) * +s.strokeOpacity * o : 0;
       if (fill <= .05 && stroke <= .05) continue;
       const r = m.getBoundingClientRect();
       const thin = Math.min(r.width, r.height) <= 1.5;

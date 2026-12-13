@@ -69,55 +69,36 @@ const onFonts = redraw => {
   document.fonts.addEventListener("loadingdone", settle);
 };
 
-/* THE LEFT MARGIN IS MEASURED, NOT TYPED (the peers/app.js helper, same reasons).
-   getComputedTextLength reports USER units, so the probe runs inside the viewBox the
-   margin will be written in — set here, and set again by chart() a moment later. */
-const GUT = 12;                       // the gap this page keeps between label and plot
-function gutter(id, W, labels, gap = GUT) {
-  const svg = document.getElementById(id);
-  svg.setAttribute("viewBox", `0 0 ${W} 100`);
-  let max = 0;
-  for (const [s, cls] of labels) {
-    const t = txt(svg, s, {x: 0, y: 0, class: cls});
-    let len = 0;
-    try { len = t.getComputedTextLength(); } catch { len = 0; }
-    svg.removeChild(t);
-    max = Math.max(max, len);
-  }
-  return Math.ceil(max + gap);
-}
-
-/* THE COLD OPEN (guarded by tools/coldopen.mjs). One bar, split three ways: where the
-   corresponding author of the region's 1,448 works sits. Poorer than everything below — no map, no countries,
-   no partners. Its one job is the four-in-five. */
+/* THE COLD OPEN (guarded by tools/coldopen.mjs). Two bars on the claim's own base, the 1,222
+   papers naming a corresponding author, and the 226 that name none drawn apart in grey, outside
+   that base. Redrawn from the svg's width on load, resize and each font load. */
 {
-  const svg = document.getElementById("open");
-  if (svg) {
-    const W = Math.round(svg.getBoundingClientRect().width) || 720, H = 118;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const T = D.totals, lo = 10, hi = W - 10, y = 58;
-    const parts = [["corresponding author here", T.led, "#0c6473"],
-                   ["corresponding author elsewhere", T.joined, "#5f6663"],
-                   ["no corresponding author", T.no_corresponding, "#bdb7ac"]];
-    let x = lo;
-    const total = parts.reduce((s, p) => s + p[1], 0);
-    for (const [name, n, col] of parts) {
-      const w = (hi - lo) * n / total;
-      PV.el("rect", {x: x.toFixed(1), y: y - 15, width: w.toFixed(1), height: 30,
-        fill: col}, svg);
-      x += w;
-    }
-    PV.txt(svg, "corresponding author here: " + N(T.led) + " of " + N(total) + " works",
-      {x: lo, y: 26, "font-size": 13.5, fill: "#0c6473", "font-weight": 700});
-    PV.txt(svg, "elsewhere " + N(T.joined) + " · no corresponding author " + N(T.no_corresponding),
-      {x: lo, y: H - 8, "font-size": 12.5, fill: "#5f6663"});
-  }
+  const T = D.totals, svg = document.getElementById("open"), g = el("g", {}, svg);
+  const rows = [["Contact at Akron or Case Western", T.led, "#0c6473", 700],
+                ["No local contact", T.joined, "#656661", 400],
+                ["No contact named, left out of the 1,222", T.no_corresponding, "#e4e0d8", 400]];
+  const run = () => {
+    g.replaceChildren();
+    const W = svg.clientWidth || 360, probe = txt(g, N(T.led), {class: "pv-lab"});
+    const numW = Math.ceil(probe.getBBox().width) + 10; probe.remove();
+    rows.forEach(([label, n, fill, wt], i) => {
+      const y = 18 + i * 52 + (i === 2 ? 12 : 0), len = Math.max(2, (W - numW) * n / T.led);
+      txt(g, label, {x: 0, y, class: "pv-lab", fill: i === 2 ? "#656661" : "var(--text)", "font-weight": wt});
+      el("rect", {x: 0, y: y + 8, width: len, height: 24, fill, stroke: i === 2 ? "#bdb7ac" : "none"}, g);
+      txt(g, N(n), {x: len + 6, y: y + 25, class: "pv-lab", fill: "var(--text)"});
+    });
+    el("line", {x1: 0, x2: W, y1: 18 + 2 * 52 - 13, y2: 18 + 2 * 52 - 13, stroke: "#bdb7ac", "stroke-dasharray": "3 3"}, g);
+    const H = 18 + 3 * 52 + 2;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
+  };
+  run(); new ResizeObserver(run).observe(svg);
+  document.fonts.addEventListener("loadingdone", run);
 }
 const T = D.totals;
 const pctf = v => (v * 100).toFixed(0) + "%";
 
 PV.figures([
-  ["key", pctf(T.led_share), "corresponding author here", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author list one at Akron or Case Western`, {scope: "rch-region-leads"}]
+  ["key", pctf(T.led_share), "of contact-naming papers list one locally", `${N(T.led)} of ${N(T.attributable)} papers naming a corresponding author name one at either university`, {scope: "rch-region-leads"}]
 ]);
 
 /* --------------------------------------------------------------------- 1. the map */
@@ -175,7 +156,7 @@ const drawMap = () => {
      label already placed; the hover and the ranked chart below carry the rest. */
   const placed = [];
   pts.forEach(p => {
-    if (placed.length >= 3) return;
+    if (placed.length >= (COL < 500 ? 0 : 3)) return;   // phones: names crowd the dots; hover and table carry them
     const x = px(p.lon), y = py(p.lat);
     if (placed.some(q => Math.abs(q.x - x) < 340 && Math.abs(q.y - y) < 34)) return;
     placed.push({x, y, p});
@@ -196,22 +177,18 @@ const drawMap = () => {
     const right = p.lon <= 40;
     txt(svg, short(p.n),
       {x: x + (right ? r(p.t) + 6 : -r(p.t) - 6), y: y + 4,
-       "text-anchor": right ? "start" : "end", class: "pv-labq"});
+       "text-anchor": right ? "start" : "end", class: "pv-labq",
+       stroke: "#fff", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round"});
   });
   pts.forEach(p => hoverable(el("circle", {cx: px(p.lon), cy: py(p.lat),
     r: Math.max(r(p.t), 7), fill: "transparent"}, svg),
     `<b>${p.n}</b>${p.c ? " · " + p.c : ""}<br><span class="v">${p.t}</span> shared papers<br>
-     led from here <span class="v">${p.l}</span> · led from elsewhere <span class="v">${p.j}</span>`,
+     contact here <span class="v">${p.l}</span> · contact elsewhere <span class="v">${p.j}</span>`,
     `${p.n}: ${p.t} papers`));
 
-  txt(svg, `${N(D.map.length)} institutions with two or more shared papers`,
+  txt(svg, `${N(D.map.length)} partners with a usable location`,
     {x: m.l, y: m.t + h + 34, class: "pv-axlab"});
 
-  document.getElementById("maptable").innerHTML = tableView("mp",
-    "The forty largest partner institutions",
-    ["Institution", "Country", "City", "Led from here", "Led from elsewhere", "Total"],
-    D.top.map(p => [p.name, p.country || "—", p.city || "—", p.led, p.joined,
-      p.total]));
   /* ALL of them, and the count is computed. This read `D.quarantined[0]` beside the
      hardcoded words "One institution", so three of the four exclusions never reached a
      reader — including the only one in China, on a page that publishes a country
@@ -221,20 +198,14 @@ const drawMap = () => {
   const qWorks = Q.reduce((s, x) => s + (x.total || 0), 0);
   const qCN = Q.filter(x => x.country === "CN");
   document.getElementById("mapsrc").innerHTML =
-    `<p class="src">${D.meta.source}</p>
-     <details class="pv-more"><summary>How the partners are bounded</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
-     An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. <b>The map has no benchmark and does not claim the network
-     is unusually large</b>: no comparable region was measured the same way, so read
-     it as a description of where the work goes, not as a ranking.
-     ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} works between them:
+    `     <details class="pv-more"><summary>How the partners are bounded</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
+     An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} works between them:
      ${Q.map(x => `${x.name} (${x.country}, ${x.total})`).join("; ")}. Every one is a
      library, an archive or a school credited with CORRESPONDING authorship on polymer
      chemistry, which is the signature of an affiliation parser matching the wrong string
      rather than of a real partner. Not one is confirmed against the raw affiliation
      strings, and every one is reversible.${qCN.length ? ` ${qCN.length === 1
-       ? `One of them, ${qCN[0].name}, is` : `${N(qCN.length)} of them are`} in China.
-     That is named rather than left implicit because this page publishes a country
-     breakdown, and a spurious CN row is the first thing a hostile reader would find.` : ""}
+       ? `One of them, ${qCN[0].name}, is` : `${N(qCN.length)} of them are`} in China.` : ""}
      They are excluded from the map and the table and reported here rather than silently
      dropped.` : ""}
      ${N(T.no_corresponding)} of the ${N(T.works)} papers name no corresponding author at
@@ -245,45 +216,33 @@ drawMap(); redraws.push(drawMap);
 /* ------------------------------------------------------------ 2. which direction */
 {
   const R = D.top.slice(0, 14);
-  const label = p => p.name.length > 34 ? p.name.slice(0, 33) + "…" : p.name;
-  /* l was 244, then a typed 282 after 'South China University of Technology' ran 26px
-     past the left edge at phone text sizes. 282 fitted macOS, where Lato paints the
-     widest name here at 266 units; Linux sets each glyph advance to a whole pixel and
-     paints the same string at 275, so the weekly CI run clipped "Akron Polymer Systems"
-     6px at 360. Measured from what this browser paints, it fits on either. The labels
-     grow from 14.2 to 16 units at 760px, so a resize across that line measures again. */
+  /* Name above each bar and the count at its end, so the bars keep the full column on a
+     phone instead of sharing it with a gutter of truncated names. */
   const drawDir = () => {
-    const COL = colW("dir");
-    const {svg, m, w} = chart("dir", {W: COL, rows: R.length, rowH: 26,
-      m: {t: 40, r: 8, b: 54, l: gutter("dir", COL, R.map(p => [label(p), "pv-lab"]))}});
-    const max = Math.max(...R.map(p => p.total)) * 1.06;
+    const COL = colW("dir"), RH = 44;
+    const {svg, m, w} = chart("dir", {W: COL, rows: R.length, rowH: RH, m: {t: 4, r: 30, b: 4, l: 0}});
+    const max = Math.max(...R.map(p => p.total));
     const xs = v => m.l + (v / max) * w;
-    frame(svg, {x: m.l, y: m.t, w, h: R.length * 26, xs, ys: () => 0,
-      xt: ticks(0, max, COL < 500 ? 2 : 5), xlab: "Shared papers", ylab: "Institution"});
     R.forEach((p, i) => {
-      const y = m.t + i * 26 + 4;
-      txt(svg, label(p), {x: m.l - GUT, y: y + 15, "text-anchor": "end", class: "pv-lab"});
-      el("rect", {x: m.l, y, width: Math.max(1, xs(p.led) - m.l), height: 20,
-        fill: CAT[0]}, svg);
-      el("rect", {x: xs(p.led), y, width: Math.max(1, xs(p.total) - xs(p.led)), height: 20,
-        fill: CAT[1]}, svg);
-      txt(svg, p.total, {x: xs(p.total) + 8, y: y + 15, class: "pv-lab"});
-      hoverable(el("rect", {x: m.l, y, width: w, height: 20, fill: "transparent"}, svg),
+      const y = m.t + i * RH + 22;
+      const t = txt(svg, p.name.replace(/ \(United States\)$/, ""), {x: m.l, y: y - 6, class: "pv-lab"});
+      // full name in the table and hover; on a narrow column cut at a word and mark the cut
+      for (let words = t.textContent.split(" "); t.getComputedTextLength() > COL && words.length > 2; )
+        t.textContent = (words = words.slice(0, -1)).join(" ") + "…";
+      el("rect", {x: m.l, y, width: Math.max(1, xs(p.led) - m.l), height: 16, fill: CAT[0]}, svg);
+      el("rect", {x: xs(p.led), y, width: Math.max(1, xs(p.total) - xs(p.led)), height: 16, fill: CAT[1]}, svg);
+      txt(svg, p.total, {x: xs(p.total) + 6, y: y + 13, class: "pv-lab"});
+      hoverable(el("rect", {x: m.l, y: y - 20, width: w, height: 36, fill: "transparent"}, svg),
         `<b>${p.name}</b>${p.country ? " · " + p.country : ""}<br>
-         led from here <span class="v">${p.led}</span><br>
-         led from elsewhere <span class="v">${p.joined}</span>`,
-        `${p.name}: ${p.led} led here, ${p.joined} led elsewhere`);
+         contact here <span class="v">${p.led}</span><br>
+         contact elsewhere <span class="v">${p.joined}</span>`,
+        `${p.name}: contact here on ${p.led}, elsewhere on ${p.joined}`);
     });
   };
   drawDir();
   redraws.push(drawDir);
   matchMedia("(max-width: 760px)").addEventListener("change", drawDir);
   onFonts(drawDir);
-  document.getElementById("dirtable").innerHTML = tableView("dr",
-    "Direction of collaboration, largest partners",
-    ["Institution", "Led from here", "Led from elsewhere", "Share led here"],
-    R.map(p => [p.name, p.led, p.joined,
-      pctf(p.led / (p.led + p.joined))]));
   /* NAMED FROM THE CHART, NOT TYPED. An earlier version of this paragraph said the region
      "joins more than it leads with Michigan and Harvard". Neither institution appears in
      these fourteen bars, in the forty-row table behind them, or anywhere in the data. It
@@ -299,12 +258,8 @@ drawMap(); redraws.push(drawMap);
   const level = R.filter(p => p.joined === p.led);
 
   document.getElementById("dirsrc").innerHTML =
-    `<p class="src">${D.meta.source}</p>
-     <p class="body">Of these ${R.length} partners the region corresponds on most of the work
-     with ${leads.length} of them, including ${namelist(leads.slice(0, 3).map(nm))}; it is
-     level with ${namelist(level.map(nm))}; and it joins more often than it leads with
-     ${namelist(joins.map(nm))}.</p>
-     <details class="pv-more"><summary>What led and joined mean</summary><p>${D.meta.led_joined}</p></details>`;
+    `     <p class="body">The contact sat elsewhere more often with ${namelist(joins.map(nm))}, and
+     here and elsewhere equally with ${namelist(level.map(nm))}.</p>`;
 }
 
 /* ------------------------------------------------------------------- 3. impact */
@@ -337,23 +292,17 @@ const drawImpact = () => {
     txt(svg, v.toFixed(2) + "×", {x: x + bw * 0.32, y: ys(v) - 8,
       "text-anchor": "middle", class: "pv-lab"});
   });
-  document.getElementById("impacttable").innerHTML = tableView("im",
-    "Field-weighted citation impact",
-    ["Point in the distribution", "Citations against world average"],
-    dec.map((v, i) => [LAB[i], v.toFixed(2) + "×"]));
   document.getElementById("impactsrc").innerHTML =
-    `<p class="src">${D.meta.source}</p>
-     <p class="body">On field-weighted citation impact (FWCI), 1.0 is the world average for a paper of that field and age. The median is <b>${T.fwci_median.toFixed(2)}×</b> the world average.
+    `     <p class="body">On field-weighted citation impact (FWCI), 1.0 is the world average for a paper of that field and age. The median is <b>${T.fwci_median.toFixed(2)}×</b> the world average.
      A few high scores pull the mean (${T.fwci_mean}×) to ${(T.fwci_mean / T.fwci_median).toFixed(1)} times the typical paper. At least a tenth of scored papers had zero impact on this measure (the ${dec[0].toFixed(1)}× bar).</p>
      <details class="pv-more"><summary>Papers in the top hundredth</summary><p>Of the ${N(T.pct_n)} papers scored for citation percentile,
      ${(T.top1_share * 100).toFixed(1)} percent reach the top hundredth.</p></details>`;
 };
 drawImpact(); redraws.push(drawImpact);
 
-document.getElementById("closersub").innerHTML =
-  `Counted by partner country, ${pctf(T.us_share)} of the collaboration is domestic and
-   ${pctf((D.countries.find(c => c.code === "CN") || {share: 0}).share)} is with institutions in China.
-   No comparable region was measured the same way.`;
+document.getElementById("mapshare").textContent =
+  `Counted by partner country, ${pctf(T.us_share)} of the collaboration is domestic and ` +
+  `${pctf((D.countries.find(c => c.code === "CN") || {share: 0}).share)} is with institutions in China.`;
 
 /* Standard methodology + AI disclosure. Generated, not written — see picviz.js. */
 await PV.methodology({page: "reach", meta: D.meta});

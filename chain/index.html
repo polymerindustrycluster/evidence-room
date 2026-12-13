@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>The Register Lists Few Feedstock Firms, Many Converters</title>
+<title>The register lists 12 feedstock firms, 235 converters</title>
 
 <link rel="stylesheet" href="../_shared/pic-viz.css">
 <link rel="stylesheet" href="styles.css">
@@ -26,15 +26,15 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow" data-kicker>Which chain links are in the register?</p>
-    <h1 id="takeaway">The register lists few feedstock firms, many converters</h1>
-    <p class="stand" id="standfirst">Of <b>710 records</b> in the cluster’s company register with addresses in fourteen Northeast Ohio counties, <b>12</b> are raw-material and feedstock companies and <b>235</b> are converters and fabricators; 144 carry no value-chain role. The register is a record inventory as of August 2026, not a count of the region’s companies.</p>
+    <h1 id="takeaway">The register lists 12 feedstock firms, 235 converters</h1>
+    <p class="stand" id="standfirst">Those are August 2026 records with addresses in fourteen Northeast Ohio counties, <b>710</b> in all, 144 with no value-chain role. They count the cluster’s register, not every company.</p>
     <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-12">12 December 2026</time>. <span data-pv-corr-sum>18 corrections since publication. Headline wording last changed 10 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-13">13 December 2026</time>. <span data-pv-corr-sum>18 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>register records · PIC-12+2 · Aug 2026 · GAC-PIC vault</li><li>value-chain stage · PIC-12+2 · Aug 2026 · GAC-PIC vault</li></ul>
-<p><b>This finding breaks if:</b> A fresh extract finds many more raw-material firms, or far fewer converters.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The Register Lists Few Feedstock Firms, Many Converters</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-12">12 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>This finding breaks if:</b> A fresh extract finds as many raw-material and feedstock records as converters.</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The register lists 12 feedstock firms, 235 converters</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-13">13 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
     <div data-hero-figure id="chainfig"></div>
@@ -45,18 +45,18 @@
         <title id="chain-title">The polymer value chain across fourteen Northeast Ohio counties,
           drawn as a ribbon whose width is the number of classified companies at each stage.</title>
       </svg>
-      <div id="chainbars" role="group" aria-label="Companies at each stage of the chain" aria-describedby="ressub"></div>
+      <div id="chainbars" data-chart role="group" aria-label="Companies at each stage of the chain" aria-describedby="ressub"></div>
 
     </div>
 
     <div class="legend">
       <span class="key"><i style="background:#188295"></i>
-        <b>Classified companies.</b> Ribbon width counts the companies at that stage.</span>
+        <b>Classified companies.</b> Width counts the companies at that stage.</span>
       <span class="key">
         <svg width="28" height="11" aria-hidden="true"><line x1="0" y1="6" x2="28" y2="6"
           stroke="#585955" stroke-width="1.6" stroke-dasharray="5 4"/></svg>
-        <b>Expected shape.</b> Where the ribbon would run if these fourteen counties matched
-        the stage mix of the other 1,124 records in the same register.</span>
+        <b>Expected.</b> Where each stage would reach if these fourteen counties matched
+        the stage-assignment mix of the register’s other 1,124 records.</span>
       <span class="key" id="scalenote"></span>
     </div>
 
@@ -132,10 +132,9 @@
         applicant sits, at each value-chain stage, on separate scales.</title>
     </svg></div>
     <div id="sdtable"></div>
-    <p class="src">Companies and applications are different units, so each side of the shared
-      center line carries its own scale. A company can sit at more than one stage, and so can an
-      application, so the stage counts on each side add up to more than the companies and
-      applications themselves. Companies: GAC-PIC vault, the 490 of 710 regional records that
+    <p class="src">Companies and applications are different units, so each side carries its own
+      scale. A company or an application can sit at more than one stage, so each side’s counts
+      add up to more than its total. Companies: GAC-PIC vault, the 490 of 710 regional records that
       carry one of the stage roles drawn here. Applications:
       PIC’s 2026 intake export (pic-innovation-intake-export-2026-07-07.csv), all 59 rows. Six
       named a position outside the taxonomy and one named none.</p>
@@ -205,6 +204,8 @@
     <!-- /pv:static -->
   </div></section>
 
+<section class="closer"><div class="wrap"><p>Feedstock’s share of stage assignments here is about half its share in the rest of the register, a gap that may reflect PIC’s records as much as the region.</p></div></section>
+
 <!-- pv:static plant -->
 <section class="pv-plant-band"><div class="wrap"><aside class="pv-plant" aria-labelledby="pv-plant-h">
 <h2 id="pv-plant-h">If you run a plant here</h2>
@@ -233,7 +234,7 @@
     </div>
 
     <!-- pv:static readnext -->
-<nav class="pv-next" aria-label="Read next"><h2>Read next</h2><ul><li><a href="../reach/">How far does the research reach?</a></li><li><a href="../revisions/">How much do the figures change?</a></li></ul></nav>
+<nav class="pv-next" aria-label="Read next"><h2>Read next</h2><ul><li><a href="../reach/">Is the research local?</a></li><li><a href="../revisions/">How much do the figures change?</a></li></ul></nav>
     <!-- /pv:static -->
     <p class="foot-id"><a href="../index/">Polymer Industry Cluster</a> &middot; Greater Akron Chamber</p>
   </div>
