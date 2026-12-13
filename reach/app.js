@@ -200,14 +200,13 @@ const drawMap = () => {
   document.getElementById("mapsrc").innerHTML =
     `     <details class="pv-more"><summary>How the partners are bounded</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
      An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} works between them:
-     ${Q.map(x => `${x.name} (${x.country}, ${x.total})`).join("; ")}. Every one is a
-     library, an archive or a school credited with CORRESPONDING authorship on polymer
-     chemistry, which is the signature of an affiliation parser matching the wrong string
-     rather than of a real partner. Not one is confirmed against the raw affiliation
-     strings, and every one is reversible.${qCN.length ? ` ${qCN.length === 1
+     ${Q.map(x => `${x.name} (${x.country}, ${x.total})`).join("; ")}. Each is a
+     library, an archive or a school OpenAlex lists on these papers;
+     ${N(Q.filter(x => x.led > 0).length)} of them account for ${N(Q.reduce((a, x) => a + x.led, 0))} links on papers with a
+     local contact, and a paper’s contact flag cannot show a partner’s role. That pattern
+     marks a parser matching the wrong string. None is confirmed against the raw strings; each is reversible.${qCN.length ? ` ${qCN.length === 1
        ? `One of them, ${qCN[0].name}, is` : `${N(qCN.length)} of them are`} in China.` : ""}
-     They are excluded from the map and the table and reported here rather than silently
-     dropped.` : ""}
+     They are excluded from the map and the table.` : ""}
      ${N(T.no_corresponding)} of the ${N(T.works)} papers name no corresponding author at
      all; they are in the total and in neither direction.</p></details>`;
 };

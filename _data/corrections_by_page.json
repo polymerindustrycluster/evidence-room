@@ -260,14 +260,14 @@
   ],
   "chain": [
    {
-    "id": "2026-12-13-5",
+    "id": "2026-12-13-11",
     "date": "2026-12-13",
     "title": "Cuyahoga label and the CSV button without scripts, chain",
     "first": "The Cuyahoga county label on the map still touched the lake shore at phone and desktop widths; it now sits lower, on land.",
     "pages": 1
    },
    {
-    "id": "2026-12-13-4",
+    "id": "2026-12-13-10",
     "date": "2026-12-13",
     "title": "Stage totals, the Cuyahoga label and the no-script page, chain",
     "first": "The chain note said the six stages sum to more than the 710 regional records.",
@@ -401,6 +401,20 @@
    }
   ],
   "churn": [
+   {
+    "id": "2026-12-13-5",
+    "date": "2026-12-13",
+    "title": "Peer chart heading, churn",
+    "first": "The heading over the peer bars read “Starting or ending, each quarter”.",
+    "pages": 1
+   },
+   {
+    "id": "2026-12-13-4",
+    "date": "2026-12-13",
+    "title": "Turnover wording, county job counts and the peer rank, churn",
+    "first": "Four wordings on the churn page were wrong.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-8",
     "date": "2026-12-12",
@@ -550,6 +564,20 @@
    }
   ],
   "cluster-health": [
+   {
+    "id": "2026-12-13-7",
+    "date": "2026-12-13",
+    "title": "Which file the 11 September date belongs to, cluster-health",
+    "first": "The method note gave the 11 September date to the by-industry extract.",
+    "pages": 2
+   },
+   {
+    "id": "2026-12-13-6",
+    "date": "2026-12-13",
+    "title": "Three wordings and one ratio on the dashboard, cluster-health",
+    "first": "Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-13",
     "date": "2026-12-12",
@@ -2015,6 +2043,13 @@
   ],
   "peers": [
    {
+    "id": "2026-12-13-7",
+    "date": "2026-12-13",
+    "title": "Which file the 11 September date belongs to, cluster-health",
+    "first": "The method note gave the 11 September date to the by-industry extract.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-12-15",
     "date": "2026-12-12",
     "title": "Ties in the metro ranking, peers",
@@ -2305,6 +2340,20 @@
    }
   ],
   "reach": [
+   {
+    "id": "2026-12-13-9",
+    "date": "2026-12-13",
+    "title": "Map legend and ties, reach",
+    "first": "The map legend called teal dots “Contact mostly here”, but 47 of the 189 teal dots are ties, with contact here and elsewhere equally often.",
+    "pages": 1
+   },
+   {
+    "id": "2026-12-13-8",
+    "date": "2026-12-13",
+    "title": "What the four set-aside partners are, reach",
+    "first": "The note on the four institutions set aside from the map said each was a library, archive or school credited with corresponding authorship on polymer chemistry.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
