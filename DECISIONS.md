@@ -714,3 +714,14 @@ comparison, so they carried that comparison's basis faults (see the entry of the
 Totals CSV no longer has the twelve percentile rows. The county in-state shares stay. The page
 still loads `laborshed/data/bench.json`; the owner has not ruled on that file. No corrections
 note: each percentile row named its basis, so nothing printed was false.
+
+## 2026-12-13 — Cluster Health in the short shape
+
+Cluster Health now answers one question for an economic-development director: was the
+twelve counties' plastics and rubber job loss since 2022 local or national? It keeps its
+three jobs-and-workplaces charts. The five-measure view (standing and movement charts, five
+tiles, the stat band) leaves the page; its two tables stay, and every other figure it printed
+is in a CSV the page offers, one figure per row with its sentence, source and data date. No
+figure was withdrawn. The page says "fewer jobs per workplace, not fewer workplaces" rather
+than "not closures", because the workplace count is net and openings and closures can offset.
+The kicker is now "Local slide or national one?".
