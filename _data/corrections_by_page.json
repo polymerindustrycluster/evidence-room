@@ -388,6 +388,13 @@
   ],
   "churn": [
    {
+    "id": "2026-12-13-4",
+    "date": "2026-12-13",
+    "title": "Peer chart heading, churn",
+    "first": "The heading over the peer bars read “Starting or ending, each quarter”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-3",
     "date": "2026-12-13",
     "title": "Turnover wording, county job counts and the peer rank, churn",

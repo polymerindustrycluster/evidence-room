@@ -533,7 +533,7 @@ function peerVariant(W, _H, mob) {
   /* Panel heads start at the SVG's own left edge on a phone, not at the plot's. Set at
      the plot edge they began 96 units in and ran 15 to 23 units past the page column at
      every width from 360 to 700; a heading that leaves the column is not a heading. */
-  txt(svg, mob ? "Starting or ending, each quarter"
+  txt(svg, mob ? "Turnover, average per quarter"
                : "Turnover per quarter, 2024 Q4–2025 Q3",
     {x: mob ? 0 : xA0, y: m.t - 32, class: "pv-lab"});
   /* Short enough to fit the panel it heads. The long form ran 28 units past the page
