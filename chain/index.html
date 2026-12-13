@@ -31,7 +31,7 @@
     <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-13">13 December 2026</time>. <span data-pv-corr-sum>18 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-13">13 December 2026</time>. <span data-pv-corr-sum>19 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>register records · PIC-12+2 · Aug 2026 · GAC-PIC vault</li><li>value-chain stage · PIC-12+2 · Aug 2026 · GAC-PIC vault</li></ul>
 <p><b>This finding breaks if:</b> A fresh extract finds as many raw-material and feedstock records as converters.</p>
 <p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The register lists 12 feedstock firms, 235 converters</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-13">13 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
@@ -105,7 +105,7 @@
         </svg>
       </div>
       <div>
-        <table class="cov">
+        <table class="cov" id="covtable" hidden>
           <thead><tr><th>County</th><th>Classified records</th><th>Census establishments</th></tr></thead>
           <tbody id="covbody"></tbody>
         </table>
@@ -154,9 +154,9 @@
         <h2 id="restitle">The evidence underneath</h2>
         <p class="lede" id="ressub" role="status" aria-live="polite"></p>
       </div>
-      <button class="copybtn" id="copycsv" type="button">Copy these rows as CSV</button>
+      <button class="copybtn" id="copycsv" type="button" hidden>Copy these rows as CSV</button>
     </div>
-    <details><summary>Company records</summary>
+    <details id="cardsbox" hidden><summary>Company records</summary>
       <div class="cards" id="cards"></div>
     </details>
     <p class="src" id="ressrc"></p>
@@ -169,7 +169,7 @@
 <section class="band paper" id="register">
   <div class="wrap">
     <h2>How the register is built</h2>
-    <p class="lede">The company records stay private. PIC publishes the address rule and the names of held-out records.</p>
+    <p class="lede">The company records stay private. PIC publishes the address rule and the names of held-out records, in this page’s <a href="data/chain-data.json">data file</a>.</p>
     <details class="pv-more"><summary>Register rules and dates</summary>
     <h3>Which records count</h3>
     <p>A record counts when its county is one of the fourteen PIC-12+2 counties, the twelve
@@ -188,7 +188,7 @@
 <section class="band methods">
   <div class="wrap">
     <h2>What a row is, and what this cannot tell you</h2>
-    <details class="pv-more"><summary>Records, exclusions and definitions</summary>
+    <details class="pv-more" id="methodsbox" hidden><summary>Records, exclusions and definitions</summary>
       <div class="mgrid" id="methods"></div>
     </details>
   </div>
