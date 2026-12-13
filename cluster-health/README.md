@@ -1,11 +1,18 @@
 # Cluster Health
 
-**How is the Northeast Ohio polymer cluster doing?** Five measures, each read against a
-stated baseline and against how far that same measure normally moves in a year, each
-handing the reader to the page that shows the working.
+**Was the twelve counties' plastics and rubber job loss since 2022 a local slide or part of
+a national one?** Written for a Northeast Ohio economic-development director. Three charts:
+private NAICS 326 jobs against workplaces, indexed to 2022; the 2022–2025 change against
+Ohio, the US, the bordering states and all PIC-12 manufacturing; and the change in each
+county.
 
-The opening finding compares jobs and workplaces; the five-measure view follows it.
-The page carries an update commitment: see "The update contract" below before changing anything.
+**Short shape, 13 December 2026.** The page no longer draws the five-measure view (the
+standing and movement charts, the five tiles, the stat band and the list of what would
+change each measure). Its two tables stay on the page, and every other figure it printed is
+in the "Five measures (CSV)" download, which `app.js` builds from `data/health.json` and
+`data/tide.json`: one row per figure, with the measure, the part of the view, the sentence
+that carried it, the basis and the data date. Nothing was withdrawn. The update contract
+below still governs `derive_health.py` and the five measures.
 
 Sources: no fetches. The five measures are recomputed from the shipped `data/*.json` of six
 pages. The jobs/workplaces story derives held QCEW by-area and by-industry annual files.

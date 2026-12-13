@@ -19,19 +19,15 @@
   "terms": [
    "QCEW",
    "NAICS 326",
-   "NAICS 325",
    "PIC-12",
    "private ownership",
    "annual average",
    "establishment",
-   "withheld",
    "concentration",
-   "pairing",
    "obligation"
   ],
   "notes": {
-   "NAICS 326": "The opening jobs and workplaces figures count NAICS 326 alone; the tiles further down use the three-industry register, NAICS 3252, 3255 and 326.",
-   "withheld": "The bureau withheld 10 of the 36 industry-county figures on this page. For 2 combinations, there is no row in the bureau’s file. The 24,032 is a floor."
+   "NAICS 326": "The jobs and workplaces figures count NAICS 326 alone; the five-measure tables and download use NAICS 3252, 3255 and 326."
   }
  },
  "plant": [
@@ -42,16 +38,10 @@
    ]
   },
   {
-   "text": "Plan on a smaller pipeline of local polymer graduates than seven years earlier: the University of Akron and Case Western conferred 63 polymer degrees in 2023, against 179 in 2016.",
+   "text": "Read your region’s job loss as shared but deeper: from 2022 to 2025 plastics and rubber jobs fell 7.1 percent across Ohio and 6.2 percent nationally, against 10.3 percent here.",
    "claims": [
-    "talent-level"
-   ]
-  },
-  {
-   "text": "Your pay competes with two benchmarks that point different ways: across resin, paint and plastics and rubber (NAICS 3252, 3255 and 326), the median county-industry average wage is 1.24 times the county all-industry average and 0.90 times the same industry’s national average.",
-   "claims": [
-    "pay-two-sided",
-    "pay-pairing-unit-and-register"
+    "workplaces-window-and-peer-stress-test",
+    "workplaces-recent-contrast"
    ]
   }
  ],
@@ -90,9 +80,9 @@
   },
   {
    "id": "workplaces-window-and-peer-stress-test",
-   "text": "The roughly stable workplace finding is confined to 2022–2025: both jobs and establishments declined over 2015–2025 and 2024–2025. Ohio and US show jobs down and establishments up; PIC lost jobs faster than Ohio, US and all five bordering states.",
+   "text": "The roughly stable workplace finding is confined to 2022–2025: both jobs and establishments declined over 2015–2025 and 2024–2025. Ohio and US show jobs down, 7.1 and 6.2 percent, and establishments up; PIC lost jobs faster than Ohio, US and all five bordering states.",
    "source": "Held QCEW own=5 NAICS326 annual files, all Ohio-bordering states selected geographically; workplaces.json",
-   "assert": "(lambda gs: all(w['jobs_pct'] < 0 and w['establishments_pct'] < 0 for w in gs[0]['windows'] if w['start'] in (2015,2024)) and all(g['windows'][0]['jobs_pct'] < 0 and g['windows'][0]['establishments_pct'] > 0 for g in gs[1:3]) and all(gs[0]['windows'][0]['jobs_pct'] < g['windows'][0]['jobs_pct'] for g in gs[1:8]) and [g['name'] for g in gs[3:8]] == ['Indiana','Kentucky','Michigan','Pennsylvania','West Virginia'])(D['workplaces']['groups']) and D['workplaces']['vintage_check']['compared_cells']==154 and D['workplaces']['vintage_check']['differences']==[]",
+   "assert": "(lambda gs: all(w['jobs_pct'] < 0 and w['establishments_pct'] < 0 for w in gs[0]['windows'] if w['start'] in (2015,2024)) and all(g['windows'][0]['jobs_pct'] < 0 and g['windows'][0]['establishments_pct'] > 0 for g in gs[1:3]) and all(gs[0]['windows'][0]['jobs_pct'] < g['windows'][0]['jobs_pct'] for g in gs[1:8]) and [g['name'] for g in gs[3:8]] == ['Indiana','Kentucky','Michigan','Pennsylvania','West Virginia'] and tofixed(-gs[1]['windows'][0]['jobs_pct'], 1) == '7.1' and tofixed(-gs[2]['windows'][0]['jobs_pct'], 1) == '6.2')(D['workplaces']['groups']) and D['workplaces']['vintage_check']['compared_cells']==154 and D['workplaces']['vintage_check']['differences']==[]",
    "actual": "[(g['name'],g['windows'][0]) for g in D['workplaces']['groups']]",
    "falsified_if": "Another start year is silently substituted, a neighboring state reverses the comparison, or overlapping by-area/by-industry values disagree. No attribution of regional losses to national causes is made."
   },
@@ -116,7 +106,7 @@
    "id": "scale-withheld-is-not-zero",
    "text": "Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.",
    "source": "BLS QCEW disclosure behaviour, via wages/data/wages.json and location-quotient/data/lq.json",
-   "assert": "(lambda w, cs, comp: len(w) == 24 and len(cs) == 36 and len(set((r['area'],r['naics']) for r in cs)) == 36 and sorted((r['area'],r['naics']) for r in w) == sorted((r['area'],r['naics']) for r in cs if r['emp'] is not None) and sum(r['suppressed'] for r in cs) == sum(r['counties_suppressed'] for r in comp) == 10 and sum(r['emp'] is None and not r['suppressed'] for r in cs) == sum(r['counties_no_row'] for r in comp) == 2 and max(r['year'] for r in D['wg']['trend']) == max(r['year'] for r in D['lq']['composite']) == 2025 and D['h']['tiles'][0]['reading'].endswith('The count is a floor. The bureau withheld 10 of the 36 county-industry figures. For 2 combinations, there is no row in the bureau’s file.') and D['h']['tiles'][0]['blind'] == 'Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.' and D['copy']['glossary']['notes']['withheld'] == 'The bureau withheld 10 of the 36 industry-county figures on this page. For 2 combinations, there is no row in the bureau’s file. The 24,032 is a floor.')([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['composite'] if r['register'] == 'core' and r['year'] == 2025])",
+   "assert": "(lambda w, cs, comp: len(w) == 24 and len(cs) == 36 and len(set((r['area'],r['naics']) for r in cs)) == 36 and sorted((r['area'],r['naics']) for r in w) == sorted((r['area'],r['naics']) for r in cs if r['emp'] is not None) and sum(r['suppressed'] for r in cs) == sum(r['counties_suppressed'] for r in comp) == 10 and sum(r['emp'] is None and not r['suppressed'] for r in cs) == sum(r['counties_no_row'] for r in comp) == 2 and max(r['year'] for r in D['wg']['trend']) == max(r['year'] for r in D['lq']['composite']) == 2025 and D['h']['tiles'][0]['reading'].endswith('The count is a floor. The bureau withheld 10 of the 36 county-industry figures. For 2 combinations, there is no row in the bureau’s file.') and D['h']['tiles'][0]['blind'] == 'Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.')([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['composite'] if r['register'] == 'core' and r['year'] == 2025])",
    "actual": "(lambda w, cs: (len(w), sum(r['suppressed'] for r in cs), sum(r['emp'] is None and not r['suppressed'] for r in cs)))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025])",
    "falsified_if": "The wage and concentration files disagree on the published rows, the disclosure split changes, or the reading, limit or glossary prints a stale split."
   },
@@ -191,10 +181,7 @@
    "source": "County weekly wage divided by the same industry's U.S. weekly wage, both from wages/data/wages.json",
    "assert": "(lambda rows, us, med: (lambda ratio: abs(ratio(2025) - 0.8952) <= 0.0005 and abs(ratio(2024) - 0.8612) <= 0.0005 and abs(round(ratio(2025) - ratio(2024), 3) - 0.034) <= 0.0005)(lambda y: med([r['weekly_wage'] / one(u for u in us if u['year'] == y and u['naics'] == r['naics'])['weekly_wage'] for r in rows if r['year'] == y])))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], [r for r in D['wg']['trend'] if r['area'] == 'US000' and r['naics'] in ('3252', '3255', '326')], (lambda a: (lambda s, n: s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2)(sorted(a), len(a)))) and D['h']['tiles'][2]['band']['beats'] == 5 and D['h']['tiles'][2]['band']['n_prior'] == 9",
    "actual": "D['h']['tiles'][2]['band']",
-   "falsified_if": "A wage revision on either side of the ratio. The band is built on the same statistic the tile prints, a median across disclosed cells, so a change of statistic would falsify it as surely as a change of data. [2026-09-01: the 0.034 move was printed in the chart caption and asserted nowhere. tools/furniture.mjs found it: it was the one number on the whole site stated only inside chart furniture, derived from two figures the caption prints but itself unchecked. The assertion now reads the difference rather than only the endpoints.]",
-   "counts": [
-    {"figure": "moved 0.034, from 0.861 to 0.895", "noun": "wage ratio"}
-   ]
+   "falsified_if": "A wage revision on either side of the ratio. The band is built on the same statistic the tile prints, a median across disclosed cells, so a change of statistic would falsify it as surely as a change of data. [2026-09-01: the 0.034 move was printed in the chart caption and asserted nowhere. tools/furniture.mjs found it: it was the one number on the whole site stated only inside chart furniture, derived from two figures the caption prints but itself unchecked. The assertion now reads the difference rather than only the endpoints.]"
   },
   {
    "id": "talent-level",
@@ -267,12 +254,7 @@
    "source": "ALFRED archived vintages 2019-2026, via revisions/data/revisions.json",
    "assert": "(lambda a, med: len(a) == 259 and tofixed(med(a), 2) == '0.15' and tofixed(max(a), 2) == '1.41')([abs((p['latest'] - p['first']) / p['first'] * 100) for p in D['rev']['periods']], (lambda a: (lambda s, n: s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2)(sorted(a), len(a)))) and len(set(p['label'] for p in D['rev']['periods'])) == 3 and tofixed(D['h']['measured_revisions']['median_pct'], 2) == '0.15' and tofixed(D['h']['measured_revisions']['max_pct'], 2) == '1.41' and D['h']['measured_revisions']['n_periods'] == 259",
    "actual": "(len(D['rev']['periods']), D['h']['measured_revisions'])",
-   "falsified_if": "A new ALFRED pull extending the vintage record, or an employment vintage archive being assembled, which would make the second stat card's zero wrong. The card says zero series here have a measured revision band; the moment one does, that card is a correction.",
-   "counts": [
-    {"figure": "259 such months", "noun": "archived releases"},
-    {"figure": "by 0.15 percent", "noun": "middle revision"},
-    {"figure": "by 1.41 percent", "noun": "largest"}
-   ]
+   "falsified_if": "A new ALFRED pull extending the vintage record, or an employment vintage archive being assembled, which would make the second stat card's zero wrong. The card says zero series here have a measured revision band; the moment one does, that card is a correction."
   },
   {
    "id": "how-many-moved-more-than-usual",
@@ -345,10 +327,7 @@
    "source": "USAspending obligations at place of performance, NAICS 325 and 326, 2025 dollars, via federal-money/data/federal.json",
    "assert": "(lambda fy, ys: (lambda a, b: tofixed(float(tofixed(a / 1e6, 2)) - float(tofixed(b / 1e6, 2)), 2) == tofixed((a - b) / 1e6, 2) and all(s in D['h']['tiles'][4]['direction']['words'] for s in ('$%.2fM' % (a / 1e6), '$%.2fM' % (b / 1e6), '$%.2fM' % ((a - b) / 1e6))) and D['h']['tiles'][4]['direction']['short_move'] == 'Contracting up $%.2fM' % ((a - b) / 1e6) and D['h']['tiles'][4]['drivers'][1]['value'] == '$%.2fM' % (a / 1e6) and '$%.2fM' % (b / 1e6) in D['h']['tiles'][4]['drivers'][1]['note'])(fy(ys[-1]), fy(ys[-2])))(lambda y: sum(r['real'] for r in D['fed']['naics'] if r['fy'] == y), sorted(r['fy'] for r in D['h']['obligations'] if not r['open']))",
    "actual": "[(r['fy'], tofixed(r['real'] / 1e6, 2)) for r in D['h']['obligations']] + [D['h']['tiles'][4]['direction']['words']]",
-   "falsified_if": "Either level rounding to a pair whose difference is not the printed difference. This is the defect a reader found at one decimal: 39.0 minus 22.5 is 16.5, not the 16.4 printed beside it, and both ends were correctly rounded. The precision is chosen so the subtraction closes; if a revision breaks that, the sentence has to be rewritten, not re-rounded.",
-   "counts": [
-    {"figure": "moved $16.21 million, from $25.01 million in FY2024 to $41.22 million", "noun": "Federal contract obligations"}
-   ]
+   "falsified_if": "Either level rounding to a pair whose difference is not the printed difference. This is the defect a reader found at one decimal: 39.0 minus 22.5 is 16.5, not the 16.4 printed beside it, and both ends were correctly rounded. The precision is chosen so the subtraction closes; if a revision breaks that, the sentence has to be rewritten, not re-rounded."
   },
   {
    "id": "two-bases-for-the-same-year",
@@ -420,11 +399,7 @@
    "source": "cluster-health/data/tide.json (QCEW US000, fetched 2026-08-30); the regional figures re-run against health.json",
    "assert": "(lambda t, R: (lambda u22, u25, r22, r25: u22 == 909558 and u25 == 857341 and tofixed((u25 / u22 - 1)*100, 1) == '-5.7' and tofixed((r25 / r22 - 1)*100, 1) == '-7.9' and r25/r22 < u25/u22)(one(x['us_register_emp'] for x in t['trend'] if x['year'] == 2022), one(x['us_register_emp'] for x in t['trend'] if x['year'] == 2025), one(x['balanced'] for x in R if x['year'] == 2022), one(x['balanced'] for x in R if x['year'] == 2025)))(D['tide'], D['h']['register']['disclosed'])",
    "actual": "([x for x in D['h']['register']['disclosed'] if x['year'] in (2022, 2025)], D['tide']['trend'], tofixed((one(x['us_register_emp'] for x in D['tide']['trend'] if x['year'] == 2025) / one(x['us_register_emp'] for x in D['tide']['trend'] if x['year'] == 2022) - 1) / (one(x['balanced'] for x in D['h']['register']['disclosed'] if x['year'] == 2025) / one(x['balanced'] for x in D['h']['register']['disclosed'] if x['year'] == 2022) - 1), 4))",
-   "falsified_if": "Either series revises the two rates apart, or the region stops falling faster than its industry. Re-based twice. 2026-08-30: a naive reader caught the first version comparing the region's three-industry register to a national series of 326 alone, a one-industry tide under a three-industry fall. 2026-09-01: the window was 2023 to 2025 while the run it explains is 2022 to 2025, and a three-year fall divided by a two-year tide is not a share of anything. On the matched window the industry accounts for 72 percent rather than the 60 the page printed, which moves the reading and not only the arithmetic.",
-   "counts": [
-    {"figure": "from 909,558 in 2022 to 857,341 in 2025, down 5.7 percent", "noun": ["United States", "nationally"]},
-    {"figure": "fell 7.9 percent", "noun": "count"}
-   ]
+   "falsified_if": "Either series revises the two rates apart, or the region stops falling faster than its industry. Re-based twice. 2026-08-30: a naive reader caught the first version comparing the region's three-industry register to a national series of 326 alone, a one-industry tide under a three-industry fall. 2026-09-01: the window was 2023 to 2025 while the run it explains is 2022 to 2025, and a three-year fall divided by a two-year tide is not a share of anything. On the matched window the industry accounts for 72 percent rather than the 60 the page printed, which moves the reading and not only the arithmetic."
   }
  ]
 }
