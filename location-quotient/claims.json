@@ -3,7 +3,7 @@
   "data": "lq.json",
   "kicker": true,
   "quote": {
-    "text": "In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.96 times the national share of local jobs across the twelve PIC-12 counties, a floor because only the 7 disclosed PIC-12 counties are counted and the bureau withholds paint in the other 5 (BLS QCEW, annual average).",
+    "text": "In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.96 times the national share of local jobs across the twelve PIC-12 counties, a floor because the bureau withholds paint jobs in 5 of the 12 counties while all twelve counties’ jobs stay in the base (BLS QCEW, annual average).",
     "claims": [
       "lq-paint-latest",
       "lq-paint-suppression"
@@ -25,9 +25,10 @@
       "withheld": "Paint is withheld in 5 of the 12 counties in the latest year, leaving 7 readings in that column of the heatmap."
     }
   },
+  "key_figure": {"value": "At least 5.96×", "label": "paint’s job concentration", "claim": "lq-paint-latest"},
   "plant": [
     {
-      "text": "If you make paint or coatings, you compete for staff in a concentrated local industry: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor that counts only the 7 disclosed counties, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.",
+      "text": "Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor because seven of the twelve counties report paint jobs while all twelve count in the base, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.",
       "claims": [
         "lq-paint-latest",
         "lq-cuyahoga-paint",
@@ -35,7 +36,7 @@
       ]
     },
     {
-      "text": "If you run a rubber plant, your industry is a bigger part of the local job base than it is nationally: rubber products, the industry Akron is named for, runs at least 2.44× the national share of local jobs, a floor because the bureau withholds some counties’ rubber jobs.",
+      "text": "Count rubber as a local strength too: rubber products, the industry Akron is named for, runs at least 2.44× the national share of local jobs, a floor because the bureau withholds some counties’ rubber jobs.",
       "claims": [
         "lq-rubber-latest",
         "lq-paint-suppression"
@@ -57,13 +58,12 @@
       "actual": "[(c['year'], round(c['lq'],4), tofixed(c['lq'], 2)) for c in D['composite'] if c['naics']=='3255'][-3:]",
       "falsified_if": "A disclosure flip changes which counties enter the paint composite, or a QCEW revision moves the value outside 5.9544-5.9644, at which point the hand-typed '5.96' in the standfirst no longer rounds from the data. The band also has to round to 'six times' at one significant figure for the headline to hold, which it does across 5.5-6.49; a value below 5.5 breaks the headline before it breaks the standfirst. Corrected 2026-09-28: the stand paragraph used to read this employment quotient as 'more paint sites, more suppliers and more people who know the work'; an employment LQ does not establish establishment counts or supplier density on its own, so it now reads as job share alone. This assert cannot read that HTML sentence directly, only the 5.96 figure behind it. Extended 2026-09-28 (round 4): the figure must also round to the 5.96 the pages print; the 0.005 tolerance alone accepted 5.9545.",
       "breaks_if": "Revised county figures put paint below 5.96× its national share.",
-      "guards": "Paint is at least 5.96× as concentrated here",
+      "guards": "At least 5.96×: paint leads Northeast Ohio’s cluster",
       "counts": [
-        {"figure": "Paint is at least 5.96×", "noun": "as concentrated"},
-        {"figure": "5.96 times", "noun": "national share"},
+        {"figure": "5.96 times", "noun": ["national share", "national job share"]},
         {"figure": "That 5.96× is summed", "noun": "across the seven counties"}
       ],
-      "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025", "source": "BLS QCEW"}
+      "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025", "source": "BLS QCEW", "unchipped": "The key figure is stated in the standfirst, which names the industry, the twelve counties and the year; the scope prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-paint-leads-every-year",

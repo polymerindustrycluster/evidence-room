@@ -2,13 +2,8 @@
  "why": "Pages whose pitch record is not yet written (owner, 10 Dec 2026). This list may only shrink; tools/pitch.mjs fails a listed page that has a record.",
  "pending": [
   "chain",
-  "cluster-health",
-  "forty-billion",
-  "location-quotient",
-  "patents",
   "programs",
   "reach",
-  "realwage",
-  "value-per-worker"
+  "realwage"
  ]
 }

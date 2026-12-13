@@ -168,22 +168,6 @@ const drop = dropouts.map(a => cell(a.name, "3255", LATEST - 1))
   .sort((a, b) => b.emp - a.emp)[0];
 const entrants = CNTY.filter(a => !cell(a.name, "3255", LATEST - 1)?.lq && cell(a.name, "3255", LATEST)?.lq);
 
-/* ------------------------------------------------------------- hero figures */
-/* Four cards, and they must not wrap: at 980px the row has 980 minus three 38px gaps to
-   spend, and the .k line sets each card's width, so the keys stay short. */
-/* WHAT THE CARD IS FOR CHANGED. Card 1 now spends its sub-line on the READING rather than
-   on a rank the headline already gave: a naive reader could state what 5.96× measures and
-   could not say whether to be pleased about it, which is the only question a chamber board
-   actually has. Card 3 was "11 of 11 years paint has led" — true, and said in the dek, in
-   the H2 below it and in the trend annotation, so it was the page's most duplicated
-   apparatus. It is now the magnitude the page had nowhere: the cluster against regional
-   employment, so every "×" downstream has something to stand on. Card 4 drops the word
-   "disclosed", which did its first work here four screens before the page explained that
-   the bureau hides small counts. */
-PV.figures([
-  ["key", "at least " + fx(paint.lq), "paint & coatings",
-   `share of local jobs against the national share, ${LATEST}`, {scope: "lq-paint-latest"}]
-]);
 
 /* The byline. Every element of it is read from the data rather than typed, so the month
    cannot drift from the vintage it describes (claim lq-byline). */
@@ -379,6 +363,7 @@ document.getElementById("regkey").innerHTML =
   `<b>Core</b> counts resin, paint, and plastics and rubber products. <b>Detail</b> splits the last group into plastics and rubber. <b>Context</b> shows chemical manufacturing for comparison.`;
 
 const picker = document.getElementById("picker");
+document.getElementById("pickhint").hidden = false;   // only once the buttons exist (no-script readers get none)
 picker.innerHTML = D.naics.map(n =>
   `<button class="pick reg-${n.register}" type="button" data-n="${n.code}"
      aria-pressed="${n.code === picked}">${n.label}<span class="reg">${n.register}</span></button>`)
@@ -391,7 +376,7 @@ picker.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => 
 }));
 
 /* -------------------------------------------------------------- 1. the trend */
-const SHORT = {"325": "Chemicals", "3252": "Resin", "3255": "Paint", "326": "All plastics",
+const SHORT = {"325": "Chemicals", "3252": "Resin", "3255": "Paint", "326": "Plastics & rubber",
                "3261": "Plastics prod.", "3262": "Rubber prod."};
 const trendGeom = () => {
   const vals = D.composite.filter(c => c.lq).map(c => c.lq);
@@ -525,15 +510,13 @@ function drawTrendMobile() {
   /* The takeaway sits above the plot, in the first paint. */
   txt(svg, `Paint runs above every line here,`, {x: m.l - 2, y: 30, class: "pv-lab"});
   txt(svg, `and has every year since ${FIRST}.`, {x: m.l - 2, y: 50, class: "pv-lab"});
-  txt(svg, `Higher means more concentrated here.`, {x: m.l - 2, y: 70, class: "pv-labq"});
+  txt(svg, `Above 1.0×, more concentrated than the nation.`, {x: m.l - 2, y: 70, class: "pv-labq"});
 
   /* Plated, and labelled by what crossing it means — the phone build printed a bare
      "1.0× national share" straight onto the rule it names, which both blurred the glyphs
      and gave the value without the direction. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.3}, svg);
-  plated(svg, "1.0× · above it, more concentrated", m.l + 3, ys(1) - 6, "pv-labq",
-    "var(--hover)", 7.0);
 
   NAICS.forEach(code => {
     const s = seriesOf(code);
@@ -556,7 +539,9 @@ function drawTrendMobile() {
     const s = seriesOf(code);
     if (!s.length) return;
     const last = s.at(-1);
-    plated(svg, `${fx(last.lq)} ${SHORT[code]}`, m.l + w - 3, ys(last.lq) - 7,
+    /* Below the end when the line came down into it, so the label never sits on the line. */
+    const fell = s.slice(-3).some(c => c.lq > last.lq);
+    plated(svg, `${fx(last.lq)} ${SHORT[code]}`, m.l + w - 3, ys(last.lq) + (fell ? 17 : -7),
       "pv-lab", code === picked ? INK : "var(--pv-muted)", 7.6, "end");
   });
   /* The unnamed series get one range label, parked at the foot of the plot rather than
@@ -614,7 +599,7 @@ function trendCopy() {
         " The ratio divides by jobs in all twelve counties."
       : `All ${FP.words} counties are disclosed for this industry in ${LATEST}.`) + `</p></details>`;
 
-  document.getElementById("trendtable").innerHTML = tableView("t",
+  document.getElementById("trendtable").innerHTML = tableView("trend",
     `Concentration against the national share, by year · ${sel[0].label}`,
     ["Year", "× the national share", "Jobs", "Separate sites", "Counties withheld",
       "Counties with no row in the bureau’s file"],
@@ -729,24 +714,16 @@ function twistCopy() {
      held still are ${alwaysOn.map(a => a.name).join(", ")}, a subset of ${FP.label} chosen
      because the bureau discloses paint there in every year, and not a second footprint.</p>`;
   document.getElementById("fixednote").innerHTML =
-    `<b>Derived from the same county figures as the chart above, not from a second file.</b> The
-     national paint share each year is recovered from any disclosed county
-     (share = jobs ÷ county total ÷ that county&rsquo;s published location quotient), and
-     all disclosed counties agree on it to seven figures, which is the check that this
-     inversion is the bureau&rsquo;s own arithmetic rather than a reconstruction. The
-     fixed-base line is then the summed jobs of the ${word(alwaysOn.length)} always
+    `<b>Derived from the chart’s own county figures, not a second file.</b> The
+     national paint share each year is estimated from the disclosed counties: for each, jobs ÷
+     county total ÷ that county&rsquo;s computed location quotient, averaged across them. The
+     computed quotient is rounded to four decimals, so the county estimates differ slightly.
+     The fixed-base line is then the summed jobs of the ${word(alwaysOn.length)} always
      disclosed counties over their summed county totals, divided by that share.
      ${entrants.length
        ? `${entrants.map(a => a.name).join(" and ")} entered the disclosed set in ${LATEST}
           and ${entrants.length > 1 ? "are" : "is"} in the grey line, not the teal one.`
        : ""}`;
-  document.getElementById("twisttable").innerHTML = tableView("w",
-    "Paint concentration on a fixed base and on the disclosed base, by year",
-    ["Year", "Same five counties", "All disclosed", "Counties disclosed", "Fixed-base jobs"],
-    fixed.map(p => {
-      const a = comp("3255", p.year);
-      return [p.year, fx(p.lq), fx(a.lq), a.counties_counted, N(p.emp)];
-    }));
 }
 
 /* ------------------------------------------------------------ 3. the heatmap */
@@ -1059,14 +1036,6 @@ function heatCopy(rows) {
     `Of the ${word(topBand.length)} darkest cells, Cuyahoga paint has the most jobs`;
   document.getElementById("heatsrc").innerHTML =
     `Source: BLS QCEW annual averages, ${LATEST} county cells.`;
-  document.getElementById("heattable").innerHTML = tableView("h",
-    `Location quotient by county and industry, ${LATEST} · ` +
-    `${disclosed} of ${POSSIBLE} cells disclosed`,
-    ["County", ...D.naics.map(n => n.label)],
-    rows.map(a => [a.name, ...NAICS.map(n => {
-      const c = cell(a.name, n, LATEST);
-      return c && c.lq != null ? c.lq.toFixed(2) : heatMissing(c);
-    })]));
 }
 
 /* ------------------------------------------------------------ 4. the scatter */
@@ -1082,6 +1051,15 @@ const wordLabel = p => `${p.name} ${WORD[p.naics]}, ${fx(p.lq)} on ${N(p.emp)} j
 const bigAbove10 = [...pts].filter(p => p.lq >= 10).sort((a, b) => b.emp - a.emp)[0];
 const topLQ = [...pts].sort((a, b) => b.lq - a.lq);
 const bigBase = [...pts].sort((a, b) => b.emp - a.emp)[0];
+
+/* A callout in the empty upper right, two lines anchored to the plot's right edge, with a
+   leader straight down to its dot, so the words never sit on other marks (PR #104 review). */
+function callout(svg, p, xs, ys, right, y, cls, fs) {
+  plated(svg, `${p.name} ${WORD[p.naics]},`, right, y, cls, SUBJECT, fs, "end");
+  plated(svg, `${fx(p.lq)} on ${N(p.emp)} jobs`, right, y + 16, cls, SUBJECT, fs, "end");
+  el("line", {x1: xs(p.emp), y1: y + 22, x2: xs(p.emp), y2: ys(p.lq) - 8, stroke: SUBJECT,
+    "stroke-width": 1}, svg);
+}
 
 function drawScatter() { MOBILE.matches ? drawScatterMobile() : drawScatterDesktop(); }
 
@@ -1115,15 +1093,20 @@ function drawScatterDesktop() {
      annotation on this chart is now drawn after every mark. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.5}, svg);
-  plated(svg, "1.0× · above it, more concentrated here", m.l + 8, ys(1) - 9, "pv-lab",
-    "var(--hover)", 7.3);
+  /* The parity key sits in the top margin, off the plot: on the rule it covered dots. */
+  /* Right-aligned so it clears the y-axis label at the top left. */
+  const key = txt(svg, "1.0×: the same share as the nation",
+    {x: m.l + w, y: m.t - 13, "text-anchor": "end", class: "pv-lab", fill: "var(--hover)"});
+  const kx = m.l + w - key.getComputedTextLength() - 8;
+  el("line", {x1: kx - 28, y1: m.t - 18, x2: kx, y2: m.t - 18, stroke: "var(--hover)",
+    "stroke-width": 1.5}, svg);
   /* Words, not codes, and only where a point carries the argument. */
   const label = (p, dx, dy, anchor) =>
     plated(svg, wordLabel(p), xs(p.emp) + dx, ys(p.lq) + dy, "pv-lab",
       p.naics === "3255" ? SUBJECT : "var(--pv-ink)", 7.3, anchor);
   label(topLQ[0], 13, 5);
   label(topLQ[1], 13, 5);
-  label(bigAbove10, -13, 5, "end");
+  callout(svg, bigAbove10, xs, ys, m.l + w, ys(maxL * .78), "pv-lab", 7.3);
   /* THE RIGHT-HAND LABEL, MOVED OFF ITS NEIGHBOUR AND STACKED OVER ITS OWN DOT. Set on
      one line 13 units above the point it names, this 39-character string ran left across
      a third of the plot and its plate closed on Summit's plastics and rubber dot at
@@ -1142,7 +1125,7 @@ function drawScatterDesktop() {
 }
 
 function drawScatterMobile() {
-  const W = 375, H = 410, m = {t: 74, r: 12, b: 62, l: 40};
+  const W = 375, H = 410, m = {t: 74, r: 22, b: 62, l: 40};
   const {svg} = PV.chart("scatter", {W, H});
   const w = W - m.l - m.r, h = H - m.t - m.b;
   const {maxE, maxL} = scatGeom();
@@ -1152,9 +1135,10 @@ function drawScatterMobile() {
     xt: [0, 500, 2000].filter(v => v < maxE).concat(maxE),
     yt: ticks(0, maxL, 4), xfmt: N, yfmt: v => v.toFixed(0) + "×",
     xlab: "more jobs →", ylab: ""});
-  txt(svg, "The biggest ratios sit on the", {x: m.l - 2, y: 26, class: "pv-lab"});
-  txt(svg, "smallest job counts.", {x: m.l - 2, y: 46, class: "pv-lab"});
-  txt(svg, "higher: more concentrated here", {x: m.l - 2, y: 64, class: "pv-labq"});
+  txt(svg, `The top ratio sits on ${N(topLQ[0].emp)} jobs;`, {x: m.l - 2, y: 26, class: "pv-lab"});
+  txt(svg, `Cuyahoga paint has ${N(cuyPaint.emp)}.`, {x: m.l - 2, y: 46, class: "pv-lab"});
+  el("line", {x1: m.l, y1: 59, x2: m.l + 22, y2: 59, stroke: "var(--hover)", "stroke-width": 1.3}, svg);
+  txt(svg, "1.0×: same share as the nation", {x: m.l + 28, y: 64, class: "pv-labq", fill: "var(--hover)"});
   pts.forEach(p => hoverable(
     el("circle", {cx: xs(p.emp), cy: ys(p.lq), r: 5,
       fill: p.naics === "3255" ? SUBJECT : CONTEXT,
@@ -1166,15 +1150,10 @@ function drawScatterMobile() {
     xs(topLQ[0].emp) + 10, ys(topLQ[0].lq) + 5, "pv-labq", "var(--pv-ink)", 7.2);
   plated(svg, `on ${N(topLQ[0].emp)} jobs`, xs(topLQ[0].emp) + 10,
     ys(topLQ[0].lq) + 21, "pv-labq", "var(--pv-muted)", 7.2);
-  plated(svg, `${bigAbove10.name} ${SHORT[bigAbove10.naics].toLowerCase()},`,
-    xs(bigAbove10.emp) - 10, ys(bigAbove10.lq) - 4, "pv-labq", SUBJECT, 7.2, "end");
-  plated(svg, `${fx(bigAbove10.lq)} on ${N(bigAbove10.emp)} jobs`, xs(bigAbove10.emp) - 10,
-    ys(bigAbove10.lq) + 12, "pv-labq", SUBJECT, 7.2, "end");
+  callout(svg, bigAbove10, xs, ys, m.l + w, ys(maxL * .78), "pv-labq", 7.2);
   /* Annotation last here too, for the reason given in the desktop variant. */
   el("line", {x1: m.l, y1: ys(1), x2: m.l + w, y2: ys(1), stroke: "var(--hover)",
     "stroke-width": 1.3}, svg);
-  plated(svg, "1.0× · above it, more concentrated", m.l + 3, ys(1) - 6, "pv-labq",
-    "var(--hover)", 7.2);
 }
 
 function scatterCopy() {
@@ -1197,110 +1176,48 @@ function scatterCopy() {
   const absent = latestCountyCells.filter(noCountyRow).length;
   document.getElementById("scattersrc").innerHTML =
     `<p class="src">Source: BLS QCEW annual averages, ${LATEST} county cells.</p><details class="pv-more"><summary>Withheld cells</summary><p>The bureau disclosed ${disclosed} of ${POSSIBLE} possible county and industry combinations and withheld ${withheld}. For ${absent} combinations, there is no row in the bureau’s file. The chart shows the ${pts.length} disclosed combinations.</p><p>${Cap(word(below1.length))} county-industry pairs fall below the national share, ${word(below1Cuy.length)} in Cuyahoga.</p></details>`;
-  document.getElementById("scattertable").innerHTML = tableView("s",
-    `Concentration against employment, ${LATEST}`,
-    ["County", "Industry", "× the national share", "Jobs", "Separate sites"],
-    topLQ.slice(0, 12).map(p => [p.name, p.label, fx(p.lq), N(p.emp), N(p.estabs)]));
 }
 
 /* ------------------------------------------------------- 5. the verification */
-const RS = D.cells.filter(c => c.residual != null).map(c => c.residual);
-const BOUND = 0.005, NB = 20, BW = 2 * BOUND / NB;
-const bins = Array.from({length: NB}, (_, i) => ({
-  x0: -BOUND + i * BW, x1: -BOUND + (i + 1) * BW, n: 0}));
-RS.forEach(v => bins[Math.min(NB - 1, Math.max(0, Math.floor((v + BOUND) / BW)))].n++);
-const maxBin = Math.max(...bins.map(b => b.n));
-const worst = Math.max(...RS.map(Math.abs));
-
-function drawResid() { MOBILE.matches ? drawResidVariant(375, 250, true)
-                                      : drawResidVariant(640, 288, false); }
-
-function drawResidVariant(W, H, mobile) {
-  const m = mobile ? {t: 58, r: 16, b: 60, l: 34} : {t: 44, r: 26, b: 64, l: 44};
-  const {svg} = PV.chart("resid", {W, H, narrow: true});
-  const w = W - m.l - m.r, h = H - m.t - m.b;
-  const lim = 0.0068;
-  const xs = v => m.l + ((v + lim) / (2 * lim)) * w;
-  const ys = n => m.t + h - (n / (maxBin * 1.42)) * h;
-  /* A count axis, because bar heights with no scale are a shape and not a quantity: the
-     only number on this figure used to be the 667 in its title. Ticks are computed from
-     the tallest bin, so nothing here is typed. */
-  frame(svg, {x: m.l, y: m.t, w, h, xs, ys,
-    yt: ticks(0, maxBin, mobile ? 2 : 3).filter(v => v <= maxBin),
-    xt: mobile ? [-0.005, 0, 0.005] : [-0.005, -0.0025, 0, 0.0025, 0.005],
-    xfmt: v => v === 0 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(4),
-    yfmt: v => N(v),
-    /* A deviation axis, so it is labelled by which side is which. */
-    xlab: mobile ? "" : "our figure below the bureau’s ←  0  → our figure above",
-    ylab: mobile ? "" : "Cells"});
-  bins.forEach(b => {
-    const x = xs(b.x0), wd = xs(b.x1) - xs(b.x0) - 1.5;
-    el("rect", {x, y: ys(b.n), width: wd, height: m.t + h - ys(b.n), fill: INK}, svg);
-    hoverable(el("rect", {x, y: m.t, width: wd, height: h, fill: "transparent"}, svg),
-      `<b>${b.x0.toFixed(4)} to ${b.x1.toFixed(4)}</b><br><span class="v">${b.n}</span>
-       of ${N(RS.length)} checked cells`,
-      `${b.x0.toFixed(4)} to ${b.x1.toFixed(4)}: ${b.n} cells`);
-  });
-  /* The bound is the claim, so it is drawn, not described. Both rules are labelled from
-     the middle of the plot so nothing reaches past the viewBox at either width. */
-  [-BOUND, BOUND].forEach(v => el("line", {x1: xs(v), y1: m.t, x2: xs(v), y2: m.t + h,
-    stroke: "var(--hover)", "stroke-width": 2, "stroke-dasharray": "5 4"}, svg));
-  plated(svg, `all ${N(RS.length)} cells ${mobile ? "" : "land "}inside ±0.005`, xs(0),
-    m.t + 16, "pv-lab", "var(--hover)", 7.3, "middle");
-  plated(svg, mobile ? "half the last digit BLS prints"
-                     : "half of the last digit the bureau prints",
-    xs(0), m.t + 34, "pv-labq", "var(--pv-muted)", 6.9, "middle");
-  if (mobile) txt(svg, "our figure minus the bureau’s", {x: m.l, y: m.t - 14,
-    class: "pv-labq", fill: "var(--pv-muted)"});
-}
+const BOUND = 0.005;
 
 /* ------------------------------------------------------------- copy, once */
-document.getElementById("residlede").innerHTML =
-  `All ${N(D.meta.verification.cells_checked)} readings match within ${BOUND.toFixed(3)}, half the last digit BLS prints.`;
-document.getElementById("residtitle").textContent =
-  `${N(RS.length)} checks against the bureau’s published figures`;
-document.getElementById("residsrc").innerHTML =
-  `<p class="src">Source: the location quotient BLS publishes against the one computed here, all years and
-   areas.</p><p class="body">Cells the bureau withholds carry no published figure and cannot be checked.</p>`;
-document.getElementById("residtable").innerHTML = tableView("v",
-  "Reproduction check against the bureau&rsquo;s published location quotient",
-  ["Measure", "Value"],
-  [["Cells checked", N(D.meta.verification.cells_checked)],
-   ["Mean absolute error", D.meta.verification.mean_abs_residual.toFixed(6)],
-   ["Worst error", D.meta.verification.max_abs_residual.toFixed(6)],
-   ["Cells withheld by BLS", N(D.cells.filter(c => c.suppressed).length)]]);
 document.getElementById("defnote").innerHTML =
   `<b>Which denominator, and how we know.</b> ${D.meta.definition} The intuitive
    alternative, private employment over private employment, is wrong by 0.16 on average
    across these same ${N(D.meta.verification.cells_checked)} cells, and by as much as 1.44
-   at the worst of them: Geauga County resin in 2025, which the bureau&rsquo;s basis puts at
-   22.70&times; and the intuitive one at 21.27&times;. This chart is the tripwire: if BLS changes
-   its method, or ours drifts, the divergence shows up here before it reaches a funder.
-   Team NEO, a regional development organization in Northeast Ohio, published 2.69&times; using Lightcast data. That is one number for one year with no
-   decomposition and no way for anyone outside the licence to check it. The components are
-   free, which is why this page can rank six industries and eleven years against each
-   other and that figure cannot.`;
+   at the worst: Geauga County resin in 2025, which the bureau&rsquo;s basis puts at
+   22.70&times; and the intuitive one at 21.27&times;.
+   Team NEO, a regional development organization in Northeast Ohio, published 2.69&times; using Lightcast data: one number for one year, behind a licence. The free
+   components let this page rank three industries, show two components and one wider
+   comparison across eleven years.`;
 
-/* THE CLOSER RESOLVES THE QUESTION, AND THE QUESTION INCLUDED "SO WHAT". A naive reader
-   finished this page able to state exactly what 5.96× measures and unable to say whether
-   it was the thing to sell or the thing to hedge, which is the only decision the audience
-   this page is written for actually faces. The verdict is the author's, so it is written
-   as the author's ("we read") and the magnitude it rests on is printed beside it. */
-document.getElementById("closersub").innerHTML =
-  `One county&rsquo;s plants can move the regional figure. It is still a specialism worth naming to a coatings firm choosing a site.`;
 
 /* THE DOWNGRADE, RECORDED. An earlier build of this page called Cuyahoga's paint cell the
    darkest in the grid, in the band lede, the figure title and the chart's text
    alternative, while the binned ramp drew six cells in that same shade. A page that asks
    readers to re-run it owes them the walk-back in public, at the size of the original
    claim and not smaller. */
-document.getElementById("footcorr").insertAdjacentHTML("beforeend",
-  `<div>Correction: an earlier version of this page called Cuyahoga&rsquo;s paint cell the
-   darkest in the grid.<details class="pv-more"><summary>What changed</summary><span> ${Cap(word(topBand.length))}
-   cells share that shade and ${word(topOthers.filter(p => p.lq > cuyPaint.lq).length)} of
-   them are higher, so the claim is now the one the evidence carries: of the cells in the
-   darkest shade, Cuyahoga paint has the most jobs behind it.
-   </span></details></div><div>Correction, 29 August 2026: this page called paint the strongest of six polymer
+/* Older than the static notes, so they join the "Earlier corrections" fold newest first, and
+   the shared renderer folds the footer again (ux review: they used to sit outside the fold). */
+{
+  const sec = document.getElementById("footcorr");
+  (sec.querySelector(":scope > details.pv-earlier") || sec).insertAdjacentHTML("beforeend",
+  `<div class="entry">Correction, 2 November 2026: the opening section said the bureau reports these jobs
+   as annual averages of the year&rsquo;s four quarters.<details class="pv-more"><summary>What changed</summary><span> A job count&rsquo;s annual average
+   is of the year&rsquo;s twelve monthly counts, as the glossary says; only establishments
+   are averaged over four quarters, and this page counts jobs.</span></details></div><div class="entry">Correction, 1 November 2026: the section on holding the counties still said the teal
+   line sits above the grey one only because it counts five counties and the grey seven,
+   &ldquo;not because it measures anything different&rdquo;.<details class="pv-more"><summary>What changed</summary><span> It does measure something
+   different. The grey line divides the disclosed counties&rsquo; paint jobs by the jobs of
+   all twelve counties; the teal line divides five counties&rsquo; paint jobs by those five
+   counties&rsquo; own jobs. The sentence now says so, with the
+   ${fx(disclosedOwn)} the seven disclosed counties read on the teal line&rsquo;s basis.
+   </span></details></div><div class="entry">Correction, 4 October 2026: the footprint line near the top of this page said only
+   that a wider fourteen-county definition includes Crawford, Huron, Richland and
+   Tuscarawas.<details class="pv-more"><summary>What changed</summary><span> That definition also leaves out Ashtabula and Trumbull, so the two share ten
+   counties, and the line now says so.
+   </span></details></div><div class="entry">Correction, 29 August 2026: this page called paint the strongest of six polymer
    industries, and drew the six as one ranked strip.<details class="pv-more"><summary>What changed</summary><span> Two of the six, plastics products and
    rubber products, sit inside the third, and chemical manufacturing sits outside the
    cluster, so the six were never one ranking. Paint is the strongest of the
@@ -1313,25 +1230,19 @@ document.getElementById("footcorr").insertAdjacentHTML("beforeend",
       c.naics !== "3255").map(c => c.lq))).toFixed(2)} times the longest bar of any kind on
    the strip, which the picture&rsquo;s text alternative now calls about two and a half
    times. Neither is four.
-   </span></details></div><div>Correction, 4 October 2026: the footprint line near the top of this page said only
-   that a wider fourteen-county definition includes Crawford, Huron, Richland and
-   Tuscarawas.<details class="pv-more"><summary>What changed</summary><span> That definition also leaves out Ashtabula and Trumbull, so the two share ten
-   counties, and the line now says so.
-   </span></details></div><div>Correction, 1 November 2026: the section on holding the counties still said the teal
-   line sits above the grey one only because it counts five counties and the grey seven,
-   &ldquo;not because it measures anything different&rdquo;.<details class="pv-more"><summary>What changed</summary><span> It does measure something
-   different. The grey line divides the disclosed counties&rsquo; paint jobs by the jobs of
-   all twelve counties; the teal line divides five counties&rsquo; paint jobs by those five
-   counties&rsquo; own jobs. The sentence now says so, with the
-   ${fx(disclosedOwn)} the seven disclosed counties read on the teal line&rsquo;s basis.
-   </span></details></div><div>Correction, 2 November 2026: the opening section said the bureau reports these jobs
-   as annual averages of the year&rsquo;s four quarters.<details class="pv-more"><summary>What changed</summary><span> A job count&rsquo;s annual average
-   is of the year&rsquo;s twelve monthly counts, as the glossary says; only establishments
-   are averaged over four quarters, and this page counts jobs.</span></details></div>`);
+   </span></details></div><div class="entry">Correction: an earlier version of this page called Cuyahoga&rsquo;s paint cell the
+   darkest in the grid.<details class="pv-more"><summary>What changed</summary><span> ${Cap(word(topBand.length))}
+   cells share that shade and ${word(topOthers.filter(p => p.lq > cuyPaint.lq).length)} of
+   them are higher, so the claim is now the one the evidence carries: of the cells in the
+   darkest shade, Cuyahoga paint has the most jobs behind it.
+   </span></details></div>`);
+  PV.foldEarlierCorrections();
+}
+
 
 /* --------------------------------------------------------------------- assemble */
 function drawAll() {
-  drawOpen(); drawTrend(); drawTwist(); drawHeat(); drawScatter(); drawResid();
+  drawOpen(); drawTrend(); drawTwist(); drawHeat(); drawScatter();
 }
 trendCopy(); twistCopy(); scatterCopy();
 drawAll();

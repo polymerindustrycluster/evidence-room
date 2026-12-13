@@ -188,6 +188,9 @@ footer .pv-status{margin:0 auto 18px}
    colour, so the toggle reads as part of the byline and the box as its footnote. */
 .byline .pv-made-toggle{font:inherit;color:inherit;letter-spacing:inherit;background:none;
   border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+/* A 44px tap target (DESIGN.md) that keeps the byline's line height: the padding grows the
+   button and the equal negative margin takes it back out of the line box. */
+.byline .pv-made-toggle{display:inline-block;box-sizing:border-box;min-height:44px;padding:12px 0;margin:-12px 0;vertical-align:baseline}
 .byline .pv-made-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .hero .pv-made,.hero .wrap > .pv-made{margin:8px auto 0;max-width:var(--measure);font-size:var(--fs-4);
   line-height:1.5;color:var(--muted);overflow-wrap:anywhere}

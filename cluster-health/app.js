@@ -93,19 +93,11 @@ const standLine = t => `${t.dimension === "Job quality" ? "the median county-ind
   : t.dimension === "Scale" ? "jobs" : t.dimension === "Talent supply" ? "polymer degrees"
   : t.dimension === "Capital" ? "federal contracting" : t.dimension.toLowerCase()}
   at the ${t.standing.rank_words}`;
-{
-  const ser = E.groups[0].series, j22 = ser.find(r => r.year === 2022), j25 = ser.at(-1);
-  document.getElementById("stand").textContent =
-    `From 2022 to 2025, private plastics and rubber manufacturers in twelve Northeast Ohio counties lost ${N(j22.jobs - j25.jobs)} jobs, from ${N(j22.jobs)} to ${N(j25.jobs)}, while their workplaces went from ${N(j22.establishments)} to ${N(j25.establishments)}. Over 2015 to 2025, both jobs and workplaces fell. Annual averages.`;
-}
 
 /* Each hero figure carries its industry, time window and annual-average unit. */
 const withheld = D.register.possible_cells - D.register.disclosed.at(-1).cells;
 const employment = E.groups[0], endpoint = employment.series.at(-1);
 const signedPct = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%";
-PV.figures([
-  ["key", `−${Math.abs(employment.windows[0].jobs_pct).toFixed(1)}%`, "private plastics and rubber jobs", "", {scope: "workplaces-recent-contrast"}],
-]);
 
 document.getElementById("workplaceslede").textContent =
   `From 2022 to 2025, jobs fell ${Math.abs(employment.windows[0].jobs_pct).toFixed(1)} percent and establishments rose ${employment.windows[0].establishments_pct.toFixed(1)} percent.`;
@@ -135,23 +127,11 @@ document.getElementById("workplacescountymore").textContent =
   `${cap1(WORDS[E.counties.filter(r => r.jobs_change < 0).length])} of the twelve counties lost jobs; four gained.
    Counties with growing establishment counts added ${N(E.counties.reduce((s, r) => s + Math.max(0, r.establishments_change), 0))} in total; counties with shrinking counts lost ${N(-E.counties.reduce((s, r) => s + Math.min(0, r.establishments_change), 0))}, leaving a net increase of ${N(E.counties.reduce((s, r) => s + r.establishments_change, 0))}.
    These sum changes in county totals, not firm openings and closures; offsetting changes within a county remain invisible.`;
-document.getElementById("workplacestable").innerHTML = tableView(
-  "workplaces-history", "All eleven annual observations",
-  ["Year", "Annual-average jobs", "Annual-average establishments"],
-  employment.series.map(r => [r.year, N(r.jobs), N(r.establishments)]));
 /* The job-count link (W4) sits under the first chart, inside the table block and after
    the table that prints the 2025 total: on the hero card or after the lede above the chart
    it would push the first chart past its cold-open ceiling, and directly after the block
    the breaks-if line, which follows the chart's tail, would come between them. */
 document.getElementById("workplacestable").insertAdjacentHTML("beforeend", PV.differsLink());
-document.getElementById("workplacesbenchmarks").innerHTML = tableView(
-  "workplaces-comparisons", "Ohio, US, bordering states and manufacturing",
-  ["Geography / industry", "Jobs change, 2022–2025", "Establishments change, 2022–2025"],
-  E.groups.map(g => [g.name + " / " + g.naics, signedPct(g.windows[0].jobs_pct), signedPct(g.windows[0].establishments_pct)]));
-document.getElementById("workplacescounties").innerHTML = tableView(
-  "workplaces-county-rows", "All twelve county contributions",
-  ["County", "Jobs, 2022", "Jobs, 2025", "Job change", "Establishments, 2022", "Establishments, 2025"],
-  E.counties.map(r => [r.name, N(r.jobs_2022), N(r.jobs_2025), String(r.jobs_change).replace("-", "−"), N(r.establishments_2022), N(r.establishments_2025)]));
 
 /* Direct-labelled bars from the numbers the two tables beneath print. */
 function drawBars(id, rows, fmt) {
@@ -322,15 +302,8 @@ function drawStandMobile() {
 
 const SS = D.standing_summary;
 document.getElementById("standlede").innerHTML =
-  `On county-industry figures published every year, three-industry jobs hit an eleven-year low. The median county-industry wage ratio peaked below national parity.`;
+  `The page now counts three industries, adding resin and paint. Jobs on county figures published every year since 2015 hit an eleven-year low. The median county-industry wage ratio, on every figure published each year, peaked below national parity.`;
 
-document.getElementById("standtable").innerHTML = tableView("stand",
-  "Each measure in its latest year, against the lowest and highest years of its own published run",
-  ["Measure", "Latest", "Its lowest year", "Its highest year", "Where it sits",
-   "Better end"],
-  STAND.map(t => [t.dimension, `${sfmt(t.standing, t.standing.value)} in
-    ${syear(t.standing, t.standing.year)}`, sPoint(t.standing, "low"),
-    sPoint(t.standing, "high"), cap1(t.standing.rank_words), t.standing.merit_short]));
 
 document.getElementById("standsrc").innerHTML =
   `<p class="src">For ${WORDS[SS.with_merit.length]} of the five the right-hand end is the better one for
@@ -496,13 +469,6 @@ function drawMoveMobile() {
 document.getElementById("movetitle").textContent =
   `${WORD[moved]} of the five moved further than they usually do`;
 
-document.getElementById("movetable").innerHTML = tableView("move",
-  "This year\u2019s change against each measure\u2019s own record of year-to-year change",
-  ["Measure", "This year", "What it usually moves", "Furthest it has moved", "Reading"],
-  ORDER.map(t => [t.dimension, t.direction.words,
-    t.band.median_prior.toLocaleString("en-US"),
-    t.band.max_prior.toLocaleString("en-US"),
-    `${t.band.typicals.toFixed(2)} times its usual move`]));
 
 document.getElementById("movesrc").innerHTML =
   `<p class="src">Recomputed from the published data of six pages in the Evidence Room, PIC&rsquo;s public
@@ -589,12 +555,6 @@ document.getElementById("scalesub").innerHTML =
    the record holds and stops there. It said "no public record follows to the ground"
    until 2026-09-01, which was a claim about the record; USAspending follows six of these
    seven awards to the ground. What is true is that this page does not. */
-document.getElementById("closerline").textContent =
-  `Three years smaller, with median county-industry wage ratios above county averages and below national industry averages, holding ` +
-  `${cap.value.replace("M", " million")} in signed awards this page does not follow ` +
-  `to the ground.`;
-document.getElementById("closersub").innerHTML =
-  `The measures have no combined score.`;
 
 document.getElementById("lagsub").textContent =
   `${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years`;
@@ -628,15 +588,14 @@ const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
   if (h) {
     const p = document.createElement("p");
     p.className = "pv-method-note";
-    p.textContent = `Coverage: the ${FP.words} counties PIC treats as its region ` +
+    p.textContent = `Coverage: the ${FP.words} counties PIC used as its region until 3 November 2026 ` +
       `(${FP.counties.join(", ")}), all in Northeast Ohio. A different fourteen-county ` +
       `definition of the region, used by some other sources, shares ten of these: it adds ` +
       `Crawford, Huron, Richland and Tuscarawas and leaves out Ashtabula and Trumbull. ` +
-      `The two never reconcile, and this page does not mix them. The degree ` +
-      `completions are three named universities, and the openings ` +
-      `estimate printed beside them is a state projection for an eighteen-county region; ` +
-      `they are shown side by side and never divided into one another. ` +
-      `It now names the two counties the wider definition leaves out.`;
+      `The two never reconcile, and this page does not mix them. Polymer degrees come ` +
+      `from two universities, Akron and Case Western; Kent State adds materials degrees only. ` +
+      `The openings estimate printed beside the degrees is a state projection for an ` +
+      `eighteen-county region; they are shown side by side and never divided into one another.`;
     h.parentNode.appendChild(p);
   }
 }

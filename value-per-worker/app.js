@@ -18,63 +18,77 @@ function plot(svg, height, draw) {
   resize();
   new ResizeObserver(resize).observe(svg);
 }
-plot(document.getElementById("rates"), 166, (g, w) => {
-  years.forEach(([year, row], i) => {
-    const rate = row.ohio["6"].HOURS;
-    const y = i * 84 + 15;
-    PV.txt(g, year + " · " + percent(rate.gap_pct), {x: 2, y, "font-weight": "bold"});
-    for (const [j, [label, value]] of [["Ohio", rate.ohio], ["US at Ohio’s mix", rate.us_at_ohio_mix]].entries()) {
-      const top = y + j * 27 + 17;
-      PV.txt(g, label + " · " + dollars(value), {x: 2, y: top});
-      PV.el("rect", {x: 2, y: top + 4, width: (w - 4) * value / 125, height: 5, fill: j ? "#5f6663" : teal}, g);
-    }
+/* Paired bars on one dollar scale: each year's gap as its heading, the value at each bar's end. */
+const GREY = "#5f6663";
+function pairs(svg, groups, max, fmt) {
+  const h = groups.length * 70;
+  plot(svg, h, (g, w) => {
+    const nameW = 118, numW = 64, x = v => (w - nameW - numW) * v / max;
+    groups.forEach(([head, rows], i) => {
+      const y = i * 70 + 15;
+      PV.txt(g, head, {x: 0, y, "font-weight": "bold"});
+      rows.forEach(([label, value], j) => {
+        const top = y + 8 + j * 22;
+        PV.txt(g, label, {x: 0, y: top + 12});
+        PV.el("rect", {x: nameW, y: top + 1, width: x(value), height: 14, fill: j ? GREY : teal}, g);
+        PV.txt(g, fmt(value), {x: nameW + x(value) + 5, y: top + 12, "font-weight": "bold"});
+      });
+    });
   });
-});
-PV.figures([["key", "About " + Math.round(-d.years["2022"].ohio["6"].HOURS.gap_pct) + "%", "lower value added per production-worker hour in Ohio", "Compared with the same mix of industries nationally", {scope: "ohio-gap"}]]);
+  svg.style.height = h + "px";
+}
+pairs(document.getElementById("rates"), years.map(([year, row]) => {
+  const rate = row.ohio["6"].HOURS;
+  return [year + " · Ohio " + percent(rate.gap_pct), [["Ohio", rate.ohio], ["US at Ohio’s mix", rate.us_at_ohio_mix]]];
+}), 125, dollars);
 const states = document.getElementById("states");
-const hours = document.getElementById("hours");
-for (const [year, row] of years) {
-  const ranking = row.hourly_rank["6"];
-  const rank = ranking.ohio.rank_low;
-  const caption = document.createElement("p");
-  caption.textContent = year + " · Ohio placed " + rank + "th of " + ranking.ohio.of;
-  states.append(caption);
-  const svg = PV.el("svg", {role: "img", "aria-labelledby": "states-" + year}, states);
-  const label = PV.el("title", {id: "states-" + year}, svg);
-  label.textContent = caption.textContent + " by value added per production-worker hour relative to each state’s industry benchmark.";
-  svg.setAttribute("aria-describedby", "gaps-" + year);
-  const desc = PV.el("desc", {id: "gaps-" + year}, svg);
-  desc.textContent = ranking.included.map(r => r.state + " " + percent(r.gap_low_pct) +
-    (r.exact ? "" : " to " + percent(r.gap_high_pct))).join(". ");
-  plot(svg, 250, (g, w) => {
-    const left = 90, right = w - 127;
-    const x = n => left + (n + 25) / 50 * (right - left);
-    PV.el("line", {x1: x(0), x2: x(0), y1: 15, y2: 248, stroke: "#bdb7ac"}, g);
-    PV.txt(g, "0%", {x: x(0), y: 12, "text-anchor": "middle"});
-    ranking.included.forEach((r, i) => {
-      const y = 31 + i * 23;
-      const line = PV.el("g", {class: r.state === "Ohio" ? "ohio" : "peer"}, g);
+/* One row per state, in 2022 order: 2017 as a hollow grey mark, 2022 as a teal one; a line where hours are withheld. */
+{
+  const [[y0, r0], [y1, r1]] = years, k0 = r0.hourly_rank["6"], k1 = r1.hourly_rank["6"];
+  const by0 = Object.fromEntries(k0.included.map(r => [r.state, r]));
+  const range = r => r.exact ? percent(r.gap_low_pct) : percent(r.gap_low_pct) + " to " + percent(r.gap_high_pct);
+  const svg = PV.el("svg", {role: "img", "aria-labelledby": "states-t"}, states);
+  PV.el("title", {id: "states-t"}, svg).textContent = "Ohio placed " + k0.ohio.rank_low + "th of " + k0.ohio.of + " in " + y0 +
+    " and " + k1.ohio.rank_low + "th of " + k1.ohio.of + " in " + y1 +
+    " by value added per production-worker hour against each state’s benchmark. " +
+    k1.included.map(r => r.state + " " + y0 + " " + range(by0[r.state]) + ", " + y1 + " " + range(r)).join(". ");
+  /* Each year on its own track, 11px apart, so the two marks never overlap; ranges to scale,
+     and a range too short to draw gets a diamond keyed below (PR #104 review). */
+  const ROW = 30, TOP = 64, H = TOP + k1.included.length * ROW;
+  svg.style.height = H + "px";
+  plot(svg, H, (g, w) => {
+    const all = [...k0.included, ...k1.included].flatMap(r => [r.gap_low_pct, r.gap_high_pct]);
+    const lo = Math.floor(Math.min(...all) / 5) * 5, hi = Math.ceil(Math.max(...all) / 5) * 5;
+    const left = 100, right = w - 122, x = n => left + (n - lo) / (hi - lo) * (right - left);
+    PV.el("circle", {cx: 6, cy: 10, r: 4, fill: "#ffffff", stroke: GREY, "stroke-width": 1.5}, g);
+    PV.txt(g, y0 + ", Ohio " + k0.ohio.rank_low + "th of " + k0.ohio.of, {x: 14, y: 14});
+    const lx = Math.min(w / 2, 190);
+    PV.el("circle", {cx: lx + 6, cy: 10, r: 4, fill: teal}, g);
+    PV.txt(g, y1 + ", Ohio " + k1.ohio.rank_low + "th of " + k1.ohio.of, {x: lx + 14, y: 14});
+    const diamond = (cx, cy, stroke, parent) => PV.el("path", {d: `M${cx},${cy - 5}L${cx + 5},${cy}L${cx},${cy + 5}L${cx - 5},${cy}Z`,
+      fill: "#ffffff", stroke, "stroke-width": 1.5}, parent);
+    diamond(6, 30, GREY, g);
+    PV.txt(g, "a range too narrow to draw at this scale; the table prints it", {x: 14, y: 34});
+    PV.txt(g, "0%", {x: x(0), y: 52, "text-anchor": "middle"});
+    PV.el("line", {x1: x(0), x2: x(0), y1: 57, y2: H, stroke: "#bdb7ac"}, g);
+    k1.included.forEach((r, i) => {
+      const y = TOP + 18 + i * ROW, ohio = r.state === "Ohio", line = PV.el("g", {class: ohio ? "ohio" : "peer"}, g);
       PV.txt(line, r.state, {x: 1, y});
-      if (!r.exact) {
-        // A range under 3 px would vanish; widen it away from zero so it stays on its own side of the axis.
-        let x1 = x(r.gap_low_pct), x2 = x(r.gap_high_pct);
-        if (x2 - x1 < 3) { if (r.gap_high_pct <= 0) x1 = x2 - 3; else x2 = x1 + 3; }
-        PV.el("line", {x1, x2, y1: y-4, y2: y-4,
-          stroke: teal, "stroke-width": 6, "stroke-linecap": "butt"}, line);
-      } else {
-        PV.el("circle", {cx: x(r.gap_low_pct), cy: y-4, r: 3.5, fill: teal}, line);
-      }
-      const range = r.exact ? percent(r.gap_low_pct) : percent(r.gap_low_pct) + " to " + percent(r.gap_high_pct);
-      PV.txt(line, range, {x: w-1, y, "text-anchor": "end"});
+      const mark = (q, hollow) => {
+        const cy = y - (hollow ? 15 : 4), stroke = hollow ? GREY : teal;
+        if (!q.exact) {
+          const x1 = x(q.gap_low_pct), x2 = x(q.gap_high_pct);
+          if (x2 - x1 < 3) diamond((x1 + x2) / 2, cy, stroke, line);
+          else PV.el("line", {x1, x2, y1: cy, y2: cy, stroke, "stroke-width": 4}, line);
+        } else PV.el("circle", {cx: x(q.gap_low_pct), cy, r: 4, fill: hollow ? "#ffffff" : teal,
+          stroke, "stroke-width": 1.5}, line);
+      };
+      mark(by0[r.state], true);
+      mark(r, false);
+      PV.txt(line, range(r), {x: w - 1, y, "text-anchor": "end"});
     });
   });
 }
-plot(hours, years.length * 44 + 4, (g, w) => years.forEach(([year, row], i) => {
-  const share = row.industries["326199"].ohio_hours_share_pct, y = 16 + i * 44;
-  PV.txt(g, year + " · about " + Math.round(share) + "%", {x: 1, y, "font-weight": "bold"});
-  PV.el("rect", {x: 1, y: y + 8, width: (w - 2) * share / 100, height: 9, fill: teal}, g);
-}));
-hours.querySelector("title").textContent += ". " + years.map(([y, r]) => y + " about " + Math.round(r.industries["326199"].ohio_hours_share_pct) + "%").join(". ");
 const comparisons = years.map(([year, row]) => {
   const rates = Object.entries(row.ohio).map(([depth, measures]) => {
     const rate = measures.HOURS, emp = measures.EMP;
@@ -105,6 +119,8 @@ for (const [id, text] of Object.entries(figures)) {
     throw new Error("Capital spending text differs from data for " + id + ": expected " + text);
   }
 }
+pairs(document.getElementById("capex"), Object.entries(capital).map(([year, data]) =>
+  [year, [["Ohio", data["6"].EMP.ohio], ["US at Ohio’s mix", data["6"].EMP.us_at_ohio_mix]]]), 14000, money);
 const imputation = later.ohio_employment_imputation;
 const capitalMethod = "Capital spending covers new and used buildings, structures, machinery and equipment. " +
   "Using production-worker hours and Ohio’s mix of those hours across six-digit industries, Ohio spent " +
@@ -126,7 +142,7 @@ const count = n => n.toLocaleString("en-US");
 const exportSection = document.getElementById("exports-per-job");
 const exportTable = exportSection.querySelector("table");
 const exportText = {
-  h2: "Ohio exports less plastics and rubber per polymer job than most big polymer states.",
+  h2: "Ohio exports less plastics and rubber per polymer job than most big polymer states",
   "#exports-per-job-result": "In " + exportData.cohort_year +
     ", Ohio ranked seventh in exports per job among the ten states with the most polymer jobs. Its " +
     money(exportOhio.exports) + " in plastics and rubber exports came to " + money(exportOhio.per_job[0]) +
@@ -166,6 +182,22 @@ const printedTable = [...exportTable.rows].map(row => [...row.cells].map(cell =>
 if (JSON.stringify(printedTable) !== JSON.stringify(expectedTable)) {
   throw new Error("Exports per job table differs from data");
 }
+/* 2024 exports per job, highest first; a withheld job count gives a range, drawn as a thin line past the bar. */
+const exportRows = exportData.cohort.map(st => [exportStates[st], exportData.years[exportData.cohort_year].states[st].per_job])
+  .sort((a, b) => Math.max(...b[1]) - Math.max(...a[1]));
+const exportMax = Math.max(...exportRows.flatMap(r => r[1]));
+const exportsSvg = document.getElementById("exports");
+plot(exportsSvg, exportRows.length * 21 + 4, (g, w) => {
+  const nameW = 104, numW = 112, x = v => (w - nameW - numW) * v / exportMax;
+  exportRows.forEach(([name, vals], i) => {
+    const y = 16 + i * 21, lo = Math.min(...vals), hi = Math.max(...vals), ohio = name === "Ohio";
+    PV.txt(g, name, {x: 0, y, "font-weight": ohio ? "bold" : "normal"});
+    PV.el("rect", {x: nameW, y: y - 11, width: x(lo), height: 13, fill: ohio ? teal : GREY}, g);
+    if (hi > lo) PV.el("line", {x1: nameW + x(lo), x2: nameW + x(hi), y1: y - 4.5, y2: y - 4.5, stroke: GREY, "stroke-width": 2}, g);
+    PV.txt(g, [...new Set(vals)].map(money).join("–"), {x: nameW + x(hi) + 5, y, "font-weight": ohio ? "bold" : "normal"});
+  });
+});
+exportsSvg.style.height = (exportRows.length * 21 + 4) + "px";
 await PV.methodology({page: "value-per-worker", meta: {...edition.meta,
   as_of: exportData.meta.fetched,
   source: "US Census Bureau, 2017 and 2022 Economic Census manufacturing tables. Dollar amounts use each census year’s prices.",
