@@ -1538,7 +1538,7 @@
   ],
   "laborshed": [
    {
-    "id": "2026-12-12-15",
+    "id": "2026-12-12-16",
     "date": "2026-12-12",
     "title": "County shares on part of the job records, and shares rounded twice, laborshed",
     "first": "The page gave each county's figures as shares of all its jobs.",
@@ -1993,6 +1993,13 @@
    }
   ],
   "peers": [
+   {
+    "id": "2026-12-12-15",
+    "date": "2026-12-12",
+    "title": "Ties in the metro ranking, peers",
+    "first": "The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks.",
+    "pages": 1
+   },
    {
     "id": "2026-12-12-4",
     "date": "2026-12-12",
