@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "53813d36c35c752a415caf6d8a148161444a23c701f57e80239618f7cfc08a42",
+    "inputs": "33ab60068abce1bf4aed9b655ff7960b101b127beed6f32dfd7ea2ed8dc164e5",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
