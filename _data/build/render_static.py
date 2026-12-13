@@ -480,6 +480,124 @@ def freight_regions(data: dict) -> dict[str, str]:
     return {"partner-tables": "\n".join(tables)}
 
 
+def collaboration_regions(data: dict) -> dict[str, str]:
+    """Collaboration's three chart tables, so each fold holds its rows without scripting."""
+    def table(caption, head, rows):
+        body = "\n".join("<tr>" + " ".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                          for i, c in enumerate(r)) + "</tr>" for r in rows)
+        cols = "".join(f'<th scope="col">{h}</th>' for h in head)
+        return (f'<noscript><details class="pv-table"><summary>Table view: {caption}</summary><div class="pv-tablewrap"><table>'
+                f"<caption>{caption}</caption><thead><tr>{cols}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>")
+    s, a = data["series"], data["joint_awards"]
+    return {
+        "joint-table": table("Papers naming both universities, per year, 2012–2025",
+                             ["Year", "Naming both", "Polymers and plastics", "Biomaterials"],
+                             [[r["year"], r["joint"], r["polymer"], r["bio"]] for r in s]),
+        "control-table": table("Each university’s own papers and papers naming both, 2012–2025",
+                               ["Year", "Akron papers", "Case Western papers", "Naming both", "Per 1,000 of Akron’s"],
+                               [[r["year"], f'{r["akron"]:,}', f'{r["cwru"]:,}', r["joint"], r["per_1k_akron"]] for r in s]),
+        "awards-table": table("Joint NSF projects, 2012–2025", ["Start", "Award IDs", "Title", "Amount"],
+                              [[r["start"], r["id"], html.escape(" ".join(r["title"].split())), f'${r["amount"]:,}'] for r in a]),
+    }
+
+
+def revisions_regions(data: dict) -> dict[str, str]:
+    """Revisions' table of every revised reading, so the fold under the panels holds its rows without scripting."""
+    short = {"WPU06": "Chemicals and allied products", "WPU072": "Plastic products",
+             "PCU326326": "Plastics and rubber plants"}
+    months = "January February March April May June July August September October November December".split()
+    sign = lambda v: ("+" if v > 0 else "\u2212" if v < 0 else "") + f"{abs(v):.3f}%"
+    rows = sorted(data["periods"], key=lambda r: -abs(r["pct"]))
+    body = "\n".join(f'<tr><th scope="row">{months[int(r["date"][5:7]) - 1]} {r["date"][:4]}</th> <td>{short[r["series"]]}</td> '
+                     f'<td>{r["first"]}</td> <td>{r["latest"]}</td> <td>{sign(r["pct"])}</td> <td>{r["revisions"]}</td></tr>'
+                     for r in rows)
+    cap = "Every revised reading, largest move first"
+    head = "".join(f'<th scope="col">{h}</th>' for h in ["Month", "Series", "First published", "Latest", "Change", "Revisions"])
+    return {"rev-table": f'<noscript><details class="pv-table"><summary>Table view: {cap}</summary><div class="pv-tablewrap"><table>'
+                         f"<caption>{cap}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>"}
+
+
+def atlas_regions(data: dict, registry: dict) -> dict[str, str]:
+    """Atlas's three chart tables, so each fold holds its rows without scripting."""
+    def table(caption, head, rows):
+        body = "\n".join("<tr>" + " ".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                          for i, c in enumerate(r)) + "</tr>" for r in rows)
+        cols = "".join(f'<th scope="col">{h}</th>' for h in head)
+        return (f'<noscript><details class="pv-table"><summary>Table view: {caption}</summary><div class="pv-tablewrap"><table>'
+                f"<caption>{caption}</caption><thead><tr>{cols}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>")
+    rows = data["dots"] + data["off_projection"]
+    top = sorted(rows, key=lambda d: -d["total_awards"])[:12]
+    years = lambda d: str(d["first_year"]) if d["first_year"] == d["last_year"] else f'{d["first_year"]}–{d["last_year"]}'
+    active = sum(1 for d in rows if d["active_programs"] > 0)
+    return {
+        "top-table": table("The twelve largest institution records",
+                           ["Institution", "State", "Lifetime completions", "Years", "Polymer-coded award 2023"],
+                           [[html.escape(d["name"]), d["state"], f'{d["total_awards"]:,}', years(d),
+                             "yes" if d["active_programs"] > 0 else "no"] for d in top]),
+        "status-table": table("Institution records by 2023 reporting status", ["Status in 2023", "Institution records"],
+                              [["Reported a polymer-coded award", active], ["No polymer-coded award", len(rows) - active]]),
+        "states-table": table("Institution records by state, DC and Puerto Rico, 1991–2023",
+                              ["State, DC or Puerto Rico", "Records ever", "Reported in 2023"],
+                              [[s["state"], s["ever"], s["active"]] for s in data["states_list"]]),
+        # The licence credit picviz prints in the methodology, for readers without scripting.
+        "attrib": "<noscript><div class=\"pv-src pv-attrib\"><h4>Required attribution</h4>" + "".join(dict.fromkeys(
+            f'<p class="pv-method-note">{html.escape(src["attribution"])}'
+            + (f' <a href="{src["licence_url"]}" rel="license">Licence</a>.' if src.get("licence_url") else "") + "</p>"
+            for src in (registry["sources"][k] for k in registry["by_artifact"]["atlas"]) if src.get("attribution"))) + "</div></noscript>",
+    }
+
+
+def cost_scissors_regions(data: dict) -> dict[str, str]:
+    """Cost Scissors' four chart tables, so each fold holds its rows without scripting."""
+    def table(caption, head, rows):
+        body = "\n".join("<tr>" + " ".join((f'<th scope="row">{c}</th>' if i == 0 else f"<td>{c}</td>")
+                                          for i, c in enumerate(r)) + "</tr>" for r in rows)
+        cols = "".join(f'<th scope="col">{h}</th>' for h in head)
+        return (f'<noscript><details class="pv-table"><summary>Table view: {caption}</summary><div class="pv-tablewrap"><table>'
+                f"<caption>{caption}</caption><thead><tr>{cols}</tr></thead><tbody>{body}</tbody></table></div></details></noscript>")
+    short = {"Henry Hub natural gas spot": "Henry Hub natural gas", "Crude oil, WTI spot": "Crude oil (WTI)",
+             "Ohio industrial electricity price": "Ohio industrial electricity",
+             "PPI: plastic resins and materials": "Resin, as a commodity",
+             "PPI: plastics material and resin manufacturing": "Resin, from its makers",
+             "PPI: plastic products": "Products, as a commodity",
+             "PPI: plastics and rubber products manufacturing": "Products, from their makers",
+             "PPI: chemicals and allied products": "Chemicals and allied products"}
+    stage = {"feedstock": "Feedstock", "resin": "Resin", "product": "Product", "context": "Context"}
+    both = lambda s: f'{short[s["label"]]} ({s["label"]})'
+    sign = lambda v: ("+" if v >= 0 else "\u2212") + f"{abs(v):.1f}"
+    ser = {s["label"]: s for s in data["series"]}
+    lines = [s for s in data["series"] if s["stage"] != "context"] + [ser["PPI: chemicals and allied products"]]
+    jans = sorted({p["date"] for s in lines for p in s["points"] if p["date"].endswith("-01-01")})
+    at = lambda s: {p["date"]: p["index"] for p in s["points"]}
+    ladder = sorted((s for s in data["series"] if s["retraced"] is not None and s["stage"] != "context"),
+                    key=lambda s: -s["retraced"])
+    pm, rm, ch = (at(ser[k]) for k in ("PPI: plastics and rubber products manufacturing",
+                                       "PPI: plastics material and resin manufacturing", "PPI: chemicals and allied products"))
+    spr = [(d, pm[d] - rm[d]) for d in sorted(pm) if d in rm]
+    keyed = {max(spr, key=lambda x: x[1])[0], min(spr, key=lambda x: x[1])[0], min(spr[-24:], key=lambda x: x[1])[0], spr[-1][0]}
+    cpi, dfl = data["deflator"]["values"], data["deflator"]
+    real = lambda s: s["now"]["index"] / (cpi[s["now"]["date"][:4] if s["now"]["date"][:4] in cpi else dfl["latest_year"]] / cpi[dfl["base_year"]])
+    return {
+        "lines-table": table("Index level by series, January of each year (January 2019 = 100), including chemicals and allied products, "
+                             "the comparator subtracted on the gap chart", ["Series", "Stage", *[d[:4] for d in jans]],
+                             [[both(s), stage[s["stage"]], *[f"{at(s)[d]:.0f}" if d in at(s) else "\u2014" for d in jans]] for s in lines]),
+        "ladder-table": table("Peak, current level and share of the rise given back, by stage (January 2019 = 100)",
+                              ["Series", "Stage", "Peak", "Peak month", "Latest", "Latest month", "Share of the rise"],
+                              [[both(s), stage[s["stage"]], f'{s["peak"]["index"]:.1f}', s["peak"]["date"][:7],
+                                f'{s["now"]["index"]:.1f}', s["now"]["date"][:7], f'{s["retraced"] * 100:.0f}% given back'] for s in ladder]),
+        "spread-table": table("Both gaps and the three index levels behind them, every January plus the trough, the peak, "
+                              "the May 2026 near-closure and the latest month (January 2019 = 100)",
+                              ["Month", "Product", "Resin", "Chemicals", "Product over resin", "Resin over chemicals"],
+                              [[d[:7], f"{pm[d]:.0f}", f"{rm[d]:.0f}", f"{ch[d]:.0f}" if d in ch else "\u2014", sign(v),
+                                sign(rm[d] - ch[d]) if d in ch else "\u2014"] for d, v in spr if d.endswith("-01-01") or d in keyed]),
+        "real-table": table("Index level in July 2026, in cash and after inflation (January 2019 = 100)",
+                            ["Series", "In cash", "After inflation"],
+                            [[name, f'{ser[k]["now"]["index"]:.0f}', f"{real(ser[k]):.0f}"] for k, name in
+                             (("PPI: plastics and rubber products manufacturing", "Finished products, from their makers"),
+                              ("PPI: plastics material and resin manufacturing", "Resin, from its makers"))]),
+    }
+
+
 def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
     """{page: {region: markup}} for every region the site must carry."""
     glossary = _load("_data", "glossary.json")
@@ -491,6 +609,10 @@ def expected(groups: dict, captures: dict) -> dict[str, dict[str, str]]:
            "key-figures": {"key-figures": rows}}
     out["defense-awards"] = defense_regions(_load("defense-awards", "data", "defense-awards.json"))
     out["freight"] = freight_regions(_load("freight", "data", "freight.json"))
+    out["revisions"] = revisions_regions(_load("revisions", "data", "revisions.json"))
+    out["atlas"] = atlas_regions(_load("atlas", "data", "viz-data.json"), _load("_data", "SOURCES.json"))
+    out["cost-scissors"] = cost_scissors_regions(_load("cost-scissors", "data", "scissors.json"))
+    out["collaboration"] = collaboration_regions(_load("collaboration", "data", "collaboration.json"))
     count = len(_load("sources", "data", "registry.json")["sources"])
     out["sources"] = {"source-count": f"<h2>{count} sources, one row each</h2>"}
     for slug, markup in readnext_regions(groups).items():

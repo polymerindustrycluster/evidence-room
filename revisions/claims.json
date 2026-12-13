@@ -1,41 +1,85 @@
 {
   "quote": {
-    "text": "Of 273 published months across three PPI series for US chemicals, plastics and rubber from 2019 to 2026, 259 were later revised, by a typical 0.15 percent, with 137 revised up and 121 down (ALFRED).",
-    "claims": ["rev-lean", "rev-counts", "rev-median"]
+    "text": "Of 273 monthly readings across three PPI series for US chemicals, plastics and rubber from January 2019 to July 2026, 259 were later revised, by a typical 0.15 percent among those revised, with 137 revised up, 121 down and one with no net change (ALFRED).",
+    "claims": [
+      "rev-lean",
+      "rev-counts",
+      "rev-median"
+    ]
   },
   "hero": "rev-counts",
   "data": "revisions.json",
   "kicker": true,
   "glossary": {
-    "terms": ["vintage", "ALFRED", "median"]
+    "terms": [
+      "vintage",
+      "ALFRED",
+      "median"
+    ]
   },
   "plant": [
-    {"text": "If a contract escalator rides on one of these producer price indexes, plan on the first published month being revised: 259 of 273 months were later changed.", "claims": ["rev-counts"]},
-    {"text": "Budget for small revisions: the typical one is 0.15 percent, and the largest total revision on record is 1.41 percent.", "claims": ["rev-median", "rev-max"]},
-    {"text": "Check an index month again before you settle on it: in this archive, 250 of the 259 revised months saw their last change within four months of first publication.", "claims": ["rev-settle"]}
+    {
+      "text": "If a contract escalator rides on one of these producer price indexes, plan on the first published reading being revised: 259 of 273 monthly readings across the three were later changed.",
+      "claims": [
+        "rev-counts"
+      ]
+    },
+    {
+      "text": "Budget for small revisions: the typical revised reading moved 0.15 percent, and the largest total revision on record is 1.41 percent.",
+      "claims": [
+        "rev-median",
+        "rev-max"
+      ]
+    },
+    {
+      "text": "Check an index month again before you settle on it: in this archive, 250 of the 259 revised readings saw their last change by the end of the fourth calendar month after the month of first publication.",
+      "claims": [
+        "rev-settle"
+      ]
+    }
   ],
   "claims": [
     {
       "id": "rev-share",
       "text": "About 95 percent of published months were revised at least once (hero card).",
       "source": "ALFRED archival vintages for three PPI series; reference months January 2019 to July 2026",
-      "scope": {"industry": "three PPI series", "place": "US", "period": "Jan 2019–Jul 2026", "source": "ALFRED"},
+      "scope": {
+        "industry": "three PPI series",
+        "place": "US",
+        "period": "Jan 2019–Jul 2026",
+        "source": "ALFRED",
+        "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the page states the count, 259 of 273, instead of the share."
+      },
       "assert": "0.92 <= len(D['periods']) / len(set((r['series'], r['date']) for r in D['all'])) <= 0.98",
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])))",
       "falsified_if": "A refetch adds recent months not yet revised, pulling the share down over time."
     },
     {
       "id": "rev-counts",
-      "text": "259 of 273 published months were later changed; the other 14 have only one version on record (standfirst, chart-1 source line, closer).",
-      "source": "count of periods with a later value, against every (series, month) in the vintage record",
+      "text": "259 of 273 monthly readings, pooled across the three indexes (91 months each), were later changed; the other 14 have only one version on record (standfirst, chart-1 source line, closer, key figure).",
+      "source": "count of periods with a later value, against every (series, month) in the vintage record; ALFRED vintages of the three PPI series, Jan 2019–Jul 2026",
       "assert": "len(D['periods']) == 259 and len(set((r['series'], r['date']) for r in D['all'])) == 273",
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])), len(set((r['series'], r['date']) for r in D['all'])) - len(D['periods']))",
       "falsified_if": "Any refetch: a new reference month, or a first revision landing on one of the 14 unrevised months, moves either count. Both numbers are printed as exact counts in the standfirst, so either change makes the sentence wrong.",
-      "breaks_if": "Many months prove unrevised, or typical revisions grow well past a fraction of a percent.",
+      "breaks_if": "Many readings prove unrevised, or typical revisions grow well past a fraction of a percent.",
       "guards": "Three price series were revised often, by little",
       "counts": [
-        {"figure": "259 of 273 months", "noun": ["were later changed", "moved"]}
-      ]
+        {
+          "figure": "259",
+          "noun": [
+            "revised",
+            "readings",
+            "moved"
+          ]
+        }
+      ],
+      "scope": {
+        "industry": "three PPI series",
+        "place": "US",
+        "period": "Jan 2019–Jul 2026",
+        "source": "ALFRED",
+        "unchipped": "The key figure lives in this file, not as a tile: the standfirst states it (DESIGN.md item 4)."
+      }
     },
     {
       "id": "rev-small",
@@ -53,7 +97,14 @@
       "actual": "(lambda a: (lambda s, n: s[n//2] if n % 2 else (s[n//2-1] + s[n//2]) / 2)(sorted(a), len(a)))([abs(p['pct']) for p in D['periods'] if p['pct'] is not None])",
       "falsified_if": "The median leaves the band that rounds to 0.15 percent, which would break the hero card, both chart titles and the axis bracket at once. The base is the other half of this claim: the card and the bracket said 'half of months' until 2026-08-28, which reads as all 273 and overstates the reassurance the page is offering. THE UNIT IS THE OTHER HALF OF IT. This median is over the 259 revised MONTHS, each month's first-to-latest total. Over the 741 individual corrections behind those months the median is 0.055 percent and 77.5 percent land inside 0.15, so a sentence that says 'half of all revisions' instead of 'half of revised months' is describing a different distribution and understating how tight the corrections themselves are. The chart-2 title said exactly that until 2026-09-01; app.js had it right in both places it prints the same figure.",
       "counts": [
-        {"figure": "inside 0.15%", "noun": "revised months"}
+        {
+          "figure": "0.15%",
+          "noun": [
+            "revised",
+            "typical",
+            "half"
+          ]
+        }
       ]
     },
     {
@@ -80,11 +131,26 @@
       "actual": "(lambda b: (b['series'], b['date'], b['first'], b['latest'], b['pct'], tofixed(abs((b['latest'] - b['first']) / b['first'] * 100), 2)))(max([p for p in D['periods'] if p['pct'] is not None], key=lambda p: abs(p['pct'])))",
       "falsified_if": "A later vintage moves September 2021 again, or any other month overtakes it. Five surfaces name this month, so a new record-holder invalidates the vignette, not just a number. The clause that matters most is the last one in the assertion: it recomputes the printed 1.41 from 348.8 and 343.866, the two values the page sets beside it, and fails if they ever stop reconciling. The page printed 1.42 until 2026-08-28 because the derived file rounds the change to three places (-1.415) and rounding that again to two gives 1.42, while a reader dividing the two index values gets 1.41. Added 2026-09-01: the total and the largest single step are now pinned apart, so a rebuild cannot collapse them back into one sentence. If a later vintage adds a fourth correction to this month, the total moves and the step ordering may move with it; both are recomputed from the path here rather than carried. Added 2026-09-28: also fails if any WPU06 row's label reverts to 'PPI: industrial chemicals', the name that belongs to the narrower series WPU061 this page does not use.",
       "counts": [
-        {"figure": "1.41%", "noun": "largest total revision"},
-        {"figure": "343.866, which is 1.41 percent lower", "noun": "largest total revision"},
-        {"figure": "348.8, a level", "noun": "index reading"},
-        {"figure": "taking 348.8 to 343.934", "noun": "corrections"},
-        {"figure": "1.40 percent", "noun": "single step"}
+        {
+          "figure": "1.41 percent",
+          "noun": "largest total revision"
+        },
+        {
+          "figure": "343.866, which is 1.41 percent lower",
+          "noun": "largest total revision"
+        },
+        {
+          "figure": "348.8, a level",
+          "noun": "index reading"
+        },
+        {
+          "figure": "taking 348.8 to 343.934",
+          "noun": "corrections"
+        },
+        {
+          "figure": "1.40 percent",
+          "noun": "single step"
+        }
       ]
     },
     {
@@ -94,7 +160,13 @@
       "assert": "(lambda dn, up: (dn, up) == (121, 137) and (lambda n, k: sum(math.comb(n, i) for i in range(n + 1) if abs(i - n / 2) >= abs(k - n / 2)) / 2 ** n)(dn + up, up) > 0.05)(len([p for p in D['periods'] if p['pct'] is not None and p['pct'] < 0]), len([p for p in D['periods'] if p['pct'] is not None and p['pct'] > 0]))",
       "actual": "(lambda dn, up: (dn, up, (lambda n, k: sum(math.comb(n, i) for i in range(n + 1) if abs(i - n / 2) >= abs(k - n / 2)) / 2 ** n)(dn + up, up)))(len([p for p in D['periods'] if p['pct'] is not None and p['pct'] < 0]), len([p for p in D['periods'] if p['pct'] is not None and p['pct'] > 0]))",
       "falsified_if": "Either count changes, or the split becomes lopsided enough that a fair coin would produce it less than one time in twenty, at which point 'close to an even split' is the wrong reading and the card, the chart annotation and the section lede all have to say so instead. Until 2026-08-28 those three surfaces asserted the opposite, that first estimates run slightly low: 137 of 258 is 53.1 percent, eight months from even against a standard deviation of 8.0, and a two-sided binomial test puts it at p = 0.35.",
-      "scope": {"industry": "three PPI series", "place": "US", "period": "2019–2026", "source": "ALFRED", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
+      "scope": {
+        "industry": "three PPI series",
+        "place": "US",
+        "period": "2019–2026",
+        "source": "ALFRED",
+        "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."
+      }
     },
     {
       "id": "rev-net-zero",
@@ -136,7 +208,10 @@
       "actual": "sorted([(s, (lambda a: (lambda t, n: t[n//2] if n % 2 else (t[n//2-1] + t[n//2]) / 2)(sorted(a), len(a)))([abs(p['pct']) for p in D['periods'] if p['series'] == s])) for s in set(p['series'] for p in D['periods'])])",
       "falsified_if": "Any of the three medians leaves the band that rounds to its printed value, or chemicals and allied products stops being more than twice either of the others, which is the comparison the panel order encodes.",
       "counts": [
-        {"figure": "typically moves 0.35%", "noun": "Chemicals and allied products"}
+        {
+          "figure": "typically moves 0.35%",
+          "noun": "Chemicals and allied products"
+        }
       ]
     },
     {
@@ -187,8 +262,14 @@
       "actual": "(lambda A: (lambda G: ((G('2021-09-01', 'first') / G('2021-08-01', 'asof') - 1) * 100, (G('2021-09-01', 'latest') / G('2021-08-01', 'latest') - 1) * 100))(lambda dt, kind: (lambda v: v[0][1] if kind == 'first' else (v[-1][1] if kind == 'latest' else max([x for x in v if x[0] <= '2021-10-14'])[1]))(sorted([(r['vintage'], r['value']) for r in A if r['series'] == 'WPU06' and r['date'] == dt]))))(D['all'])",
       "falsified_if": "Either step leaves the band that rounds to its printed value, or the two stop having opposite signs, which is the whole point of the beat.",
       "counts": [
-        {"figure": "1.0 percent above August", "noun": "September"},
-        {"figure": "0.3 percent below August", "noun": "13 August 2026"}
+        {
+          "figure": "1.0 percent above August",
+          "noun": "September"
+        },
+        {
+          "figure": "0.3 percent below August",
+          "noun": "13 August 2026"
+        }
       ]
     },
     {
@@ -215,8 +296,14 @@
       "actual": "(lambda A: (lambda G: ((G('2021-09-01', 'first') / G('2020-09-01', 'asof') - 1) * 100, (G('2021-09-01', 'latest') / G('2020-09-01', 'latest') - 1) * 100))(lambda dt, kind: (lambda v: v[0][1] if kind == 'first' else (v[-1][1] if kind == 'latest' else max([x for x in v if x[0] <= '2021-10-14'])[1]))(sorted([(r['vintage'], r['value']) for r in A if r['series'] == 'WPU06' and r['date'] == dt]))))(D['all'])",
       "falsified_if": "Either annual figure leaves the band that rounds to its printed value, or the gap between them widens enough that the annual story no longer survives the revision, which is the half of the vignette that says what the first print got right.",
       "counts": [
-        {"figure": "24.8 percent", "noun": "September"},
-        {"figure": "23.1 percent", "noun": "comparison"}
+        {
+          "figure": "24.8 percent",
+          "noun": "September"
+        },
+        {
+          "figure": "23.1 percent",
+          "noun": "comparison"
+        }
       ]
     },
     {
@@ -227,5 +314,10 @@
       "actual": "(len(D['periods']), len(set((r['series'], r['date']) for r in D['all'])))",
       "falsified_if": "The counts move and the headline does not. Corrected 2026-08-30: the headline read 'Every month moved' directly above a tile reading 259 of 273. On a page whose entire subject is counting precisely, its own H2 rounded 95 percent up to all of them."
     }
-  ]
+  ],
+  "key_figure": {
+    "value": "259 of 273",
+    "label": "readings revised",
+    "claim": "rev-counts"
+  }
 }

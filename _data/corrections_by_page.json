@@ -139,6 +139,13 @@
   ],
   "atlas": [
    {
+    "id": "2026-12-12-7",
+    "date": "2026-12-12",
+    "title": "The missing 2022 cohort and two map descriptions, atlas",
+    "first": "The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -807,6 +814,13 @@
    }
   ],
   "cost-scissors": [
+   {
+    "id": "2026-12-12-5",
+    "date": "2026-12-12",
+    "title": "A plateau label, a cash-only line and two descriptions, cost-scissors",
+    "first": "A label on the opening chart said finished products plateaued near +40% from early 2024 and never came back down.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
@@ -2388,6 +2402,13 @@
   ],
   "revisions": [
    {
+    "id": "2026-12-12-6",
+    "date": "2026-12-12",
+    "title": "Single-version tooltips, panel medians and calendar months, revisions",
+    "first": "Tooltips called readings with one version on record “never revised”; one version proves no such thing, and they now say “one version on record”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3328,7 +3349,8 @@
    "2026-09-01",
    "2026-09-11",
    "2026-09-28",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "chain": [
    "2026-09-11",
@@ -3347,12 +3369,14 @@
   "collaboration": [
    "2026-09-01",
    "2026-09-28",
-   "2026-12-10"
+   "2026-12-10",
+   "2026-12-12"
   ],
   "cost-scissors": [
    "2026-08-28",
    "2026-08-29",
-   "2026-12-09"
+   "2026-12-09",
+   "2026-12-12"
   ],
   "defense-awards": [
    "2026-12-10"

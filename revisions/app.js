@@ -207,14 +207,9 @@ const ASOFTXT = MONFULL[+ASOF.slice(5, 7) - 1] + " " + ASOF.slice(0, 4);
 
    Card 4's order is now up-then-down, matching every other statement of the pair on the
    page, and the pair is read against 121 rather than asserted to lean. */
-PV.figures([
-  ["key", Math.round(P.length / totalPeriods * 100) + "%", "were revised",
-   `${N(P.length)} of ${N(totalPeriods)} published months, so a revision here is routine`, {scope: "rev-share"}]
-]);
-/* The three cut tiles: the typical move and the 137 and 121 are in the standfirst; the
-   corrections count sits in a fold under the distribution. */
+/* The key figure, 259 of 273, is in the standfirst, so it lives in claims.json key_figure. */
 document.getElementById("corrmore").textContent =
-  `${(REVTOT / P.length).toFixed(1)} corrections each: ${N(REVTOT)} over ${N(P.length)} revised months, up to ` +
+  `${(REVTOT / P.length).toFixed(1)} corrections each: ${N(REVTOT)} over ${N(P.length)} revised readings, up to ` +
   `${Math.max(...P.map(p => p.revisions))} on one month.`;
 
 /* =============================================== 1. the revision, three small multiples
@@ -252,7 +247,7 @@ function panel(svg, s, box, o) {
     if (!r.revisions) return;
     const y0 = ys(0), y1 = ys(r.pct);
     el("rect", {x: xs(r.i) - bw / 2, y: Math.min(y0, y1), width: bw,
-      height: Math.max(0.7, Math.abs(y1 - y0)), fill: r.pct < 0 ? DOWN : UP}, svg);
+      height: Math.abs(y1 - y0), fill: r.pct < 0 ? DOWN : UP}, svg);
   });
 
   /* Panel header: name, then the two numbers that make the panels comparable.
@@ -269,8 +264,8 @@ function panel(svg, s, box, o) {
      One string serves both layouts, which retired the hand-shortened stacked variant
      that used to drop the word "move". */
   txt(svg, SHORT[s], {x: box.x, y: box.y - o.h2, class: "pv-lab"});
-  txt(svg, `half moved under ${d.medAbs.toFixed(2)}% · ` +
-    `${d.moved.length} of ${d.rows.length} revised`,
+  txt(svg, `${d.moved.length} of ${d.rows.length} revised · ` +
+    `median ${d.medAbs.toFixed(2)}%`,
     {x: box.x, y: box.y - o.h1, class: "pv-labq"});
 
   /* Year ticks. Every other January on the wide layout, every third on the stacked one:
@@ -300,7 +295,7 @@ function panel(svg, s, box, o) {
      ${r.revisions
        ? `<span class="v">${pc2(r)}</span> across
           <span class="v">${r.revisions}</span> revision${r.revisions === 1 ? "" : "s"}`
-       : "never revised"}`,
+       : "one version on record"}`,
     `${SHORT[s]} ${mon(r.date)}: ${r.first} to ${r.latest}, ${pc2(r)}`));
 }
 
@@ -333,7 +328,7 @@ function drawSmallWide() {
      all three panels share a scale, a reader's first read was that the band was one
      shared threshold. It is three different widths, one per panel, and saying "that
      panel's" is what carries the difference. */
-  txt(svg, "shaded band: half of that panel’s months land inside it",
+  txt(svg, "shaded band: that panel’s median revision, either side of zero",
     {x: m.l + w, y: 34, "text-anchor": "end", class: "pv-labq"});
   [0, 1, 2].forEach(k => {
     YT.forEach(v => txt(svg, (v > 0 ? "+" : MINUS) + Math.abs(v).toFixed(1),
@@ -384,7 +379,7 @@ function drawSmallStacked() {
   txt(svg, "down: ended lower", {x: m.l + 128, y: 34, class: "pv-labq", fill: DOWN});
   /* Same gloss as the wide layout, cut to the 313 units between the gutter and the right
      edge: 33 characters at about 8.3 units each lands near 274. */
-  txt(svg, "band: half of that panel’s months", {x: m.l, y: 53, class: "pv-labq"});
+  txt(svg, "band: that panel’s median revision", {x: m.l, y: 53, class: "pv-labq"});
 
   ORDER.forEach((s, k) => {
     const y = top + k * pitch;
@@ -399,16 +394,18 @@ function drawSmallStacked() {
 }
 
 /* ================================================================ 2. the distribution */
-function drawDist() { MOBILE.matches ? drawDistVariant(375, 340, true)
-                                     : drawDistVariant(1100, 340, false); }
+function drawDist() { MOBILE.matches ? drawDistVariant(375, 352, true)
+                                     : drawDistVariant(1100, 374, false); }
 
 function drawDistVariant(W, H, mob) {
-  const m = mob ? {t: 56, r: 10, b: 96, l: 30} : {t: 56, r: 24, b: 92, l: 44};
+  const m = mob ? {t: 56, r: 10, b: 124, l: 30} : {t: 56, r: 24, b: 126, l: 44};
   const {svg} = PV.chart("dist", {W, H});
   const w = W - m.l - m.r, h = H - m.t - m.b;
   /* Bins are zero-aligned so no bin straddles "no revision" and every bar is one sign. */
   const step = mob ? 0.1 : 0.05, lim = 1.5, bins = Math.round(2 * lim / step);
   const counts = new Array(bins).fill(0);
+  /* Bins include their lower edge, so the one reading with no net change (0.000%) sits in
+     the bin that starts at zero; the line under the chart says so. */
   pcts.forEach(v => counts[Math.min(bins - 1, Math.max(0,
     Math.floor((v + lim) / step)))]++);
   const maxC = Math.max(...counts);
@@ -424,7 +421,7 @@ function drawDistVariant(W, H, mob) {
       "stroke-width": 1}, svg);
     txt(svg, c, {x: m.l - 8, y: ys(c) + 4, "text-anchor": "end", class: "pv-tick"});
   });
-  txt(svg, "months", {x: m.l, y: m.t - 26, class: "pv-axlab"});
+  txt(svg, "readings", {x: m.l, y: m.t - 26, class: "pv-axlab"});
   el("line", {x1: m.l, y1: m.t + h, x2: m.l + w, y2: m.t + h, stroke: "var(--pv-axis)",
     "stroke-width": 1}, svg);
   (mob ? [-1, -0.5, 0, 0.5, 1] : [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]).forEach(v =>
@@ -439,7 +436,7 @@ function drawDistVariant(W, H, mob) {
      count suggests; the stacked layout gets a shorter one rather than one that escapes
      the svg box. */
   txt(svg, mob ? "revised down ← 0 → revised up"
-               : "revised down ← no revision → revised up",
+               : "revised down ← no net change → revised up",
     {x: m.l + w / 2, y: H - 8, "text-anchor": "middle", class: "pv-axlab"});
 
   counts.forEach((c, i) => {
@@ -450,13 +447,13 @@ function drawDistVariant(W, H, mob) {
       fill: v0 < 0 ? DOWN : UP, rx: 2}, svg);
     hoverable(el("rect", {x, y: m.t, width: bwi, height: h, fill: "transparent"}, svg),
       `<b>${sgn(v0, 2)} to ${sgn(v0 + step, 2)}</b><br>
-       <span class="v">${c}</span> month${c === 1 ? "" : "s"}`,
-      `${v0.toFixed(2)} to ${(v0 + step).toFixed(2)} percent: ${c} months`);
+       <span class="v">${c}</span> reading${c === 1 ? "" : "s"}`,
+      `${v0.toFixed(2)} to ${(v0 + step).toFixed(2)} percent: ${c} readings`);
   });
 
   el("line", {x1: xs(0), y1: m.t - 6, x2: xs(0), y2: m.t + h, stroke: "var(--hover)",
     "stroke-width": 2}, svg);
-  txt(svg, "no revision", {x: xs(0) + (mob ? -6 : 8), y: m.t - 10, class: "pv-lab",
+  txt(svg, "no net change", {x: xs(0) + (mob ? -6 : 8), y: m.t - 10, class: "pv-lab",
     "text-anchor": mob ? "end" : "start", fill: "var(--hover)"});
 
   /* The two summary statistics the prose quotes, drawn on the axis they describe. */
@@ -468,9 +465,17 @@ function drawDistVariant(W, H, mob) {
      the page's headline pairing ("almost every month moved, by almost nothing"), so the
      word the reader needs is "revised", not "all". */
   txt(svg, mob ? `half land inside ±${MEDABS.toFixed(2)}%`
-               : `the typical move: half of revised months land inside ` +
+               : `the typical move: half of revised readings land inside ` +
                  `±${MEDABS.toFixed(2)}%`,
     {x: xs(0), y: by + 18, "text-anchor": "middle", class: "pv-lab"});
+  /* The yardstick the headline's "by little" needs: an ordinary month-to-month move, on the
+     same axis, so the reader can see the typical revision inside it. */
+  const sy = by + 30;
+  el("path", {d: `M${xs(-STEPMED)},${sy - 6}V${sy}H${xs(STEPMED)}V${sy - 6}`, fill: "none",
+    stroke: "var(--pv-axis)", "stroke-width": 1.2}, svg);
+  txt(svg, mob ? `an ordinary month: ±${STEPMED.toFixed(2)}%`
+               : `an ordinary month’s price move: ±${STEPMED.toFixed(2)}%`,
+    {x: xs(0), y: sy + 18, "text-anchor": "middle", class: "pv-labq"});
 
   /* Annotation bands. Wide: the extreme is called out on the left where the tail is
      empty, the lean on the right above the up side. Stacked: the same two live on
@@ -501,18 +506,21 @@ function drawDistVariant(W, H, mob) {
      "close to an even split" is 22 characters against the 23 that measured about 154. */
   const ax = mob ? m.l + w : xs(0.55);
   const anc = mob ? "end" : "start";
-  txt(svg, mob ? `${up} up, ${down} down` : `${up} months were revised up,`,
+  txt(svg, mob ? `${up} up, ${down} down` : `${up} readings were revised up,`,
     {x: ax, y: m.t + (mob ? 22 : 26), class: "pv-lab", "text-anchor": anc});
-  txt(svg, mob ? "close to an even split"
-               : `${down} down: close to an even split`,
+  const flatW = flat === 1 ? "one" : String(flat);
+  txt(svg, mob ? `${flatW} with no net change`
+               : `${down} down and ${flatW} with no net change:`,
     {x: ax, y: m.t + (mob ? 40 : 44), class: "pv-labq", "text-anchor": anc});
+  if (!mob) txt(svg, "close to an even split",
+    {x: ax, y: m.t + 62, class: "pv-labq", "text-anchor": anc});
   /* The arrow lands 8px above the tallest up-side bar rather than at a hand-picked
      coordinate, so it cannot end up inside a bar when the bins change. */
   const upTop = counts.reduce((a, c, i) => (-lim + i * step >= 0 && c > a.c)
     ? {c, v: -lim + i * step + step / 2} : a, {c: 0, v: 0});
   const tipX = mob ? xs(upTop.v) : xs(0.34);
   const tipY = (mob ? ys(upTop.c) : ys(10)) - (mob ? 8 : 7);
-  const fromX = mob ? m.l + 270 : ax - 4, fromY = m.t + (mob ? 48 : 56);
+  const fromX = mob ? m.l + 270 : ax - 4, fromY = m.t + (mob ? 48 : 74);
   el("path", {d: `M${fromX},${fromY}L${tipX},${tipY}`, fill: "none", stroke: "var(--pv-ink)",
     "stroke-width": 1.1}, svg);
   {
@@ -528,7 +536,7 @@ const smRows = [];
 SERIES.forEach(s => S[s].moved.forEach(r => smRows.push({s, ...r})));
 smRows.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
 document.getElementById("smtable").innerHTML = tableView("s",
-  "Every revised month, largest move first",
+  "Every revised reading, largest move first",
   ["Month", "Series", "First published", "Latest", "Change", "Revisions"],
   smRows.map(r => [mon(r.date), SHORT[r.s], r.first, r.latest, sgn(r.pct, 3), r.revisions]));
 /* CAPTION INK IS CAPPED AT ONE SOURCE LINE PLUS ONE LIMITATION (page-design § caveat ink,
@@ -538,9 +546,7 @@ document.getElementById("smtable").innerHTML = tableView("s",
    and the definition is meta.why, which the same box already publishes. */
 document.getElementById("smsrc").innerHTML =
   `${D.meta.source}, for the months priced from ${mon(ALLM[0])} to
-   ${mon(ALLM[ALLM.length - 1])}. ${N(P.length)} of ${N(totalPeriods)} published months
-   carry a later value; the other ${totalPeriods - P.length} have only one version on
-   record, not evidence they never moved. Newest version on record: ${ASOFTXT}.`;
+   ${mon(ALLM[ALLM.length - 1])}. Newest version on record: ${ASOFTXT}.`;
 
 document.getElementById("disttable").innerHTML = tableView("d",
   "Revision size distribution", ["Measure", "Value"],
@@ -551,9 +557,9 @@ document.getElementById("disttable").innerHTML = tableView("d",
    ["Largest total revision", MAXPC.toFixed(3) + "%"],
    ["Corrections published in total", N(REVTOT)],
    ["Mean corrections per revised month", (REVTOT / P.length).toFixed(2)],
-   ["Months from first print to final value, median", med(LAGS)],
-   ["Longest a month kept moving, in months", LAGMAX],
-   ["Median month-over-month price change, latest values",
+   ["Calendar months from first print to last change, median", med(LAGS)],
+   ["Longest a month kept moving, in calendar months", LAGMAX],
+   ["Median absolute month-over-month price change, latest values",
     STEPMED.toFixed(2) + "%"],
    ["Months whose step from the month before reversed",
     `${FLIPS.length} of ${MATERIAL.length}`]]);
@@ -565,10 +571,9 @@ document.getElementById("disttable").innerHTML = tableView("d",
    defect with one fewer place to notice it. */
 function distNote() {
   document.getElementById("distsrc").innerHTML =
-    `${D.meta.source}. Every revised month is counted once, so the
-     ${totalPeriods - P.length} months with only one version on record are not here. Each
-     bar covers ${(MOBILE.matches ? 0.1 : 0.05).toFixed(2)} percentage points; the
-     axis is clipped at ±1.5%, which holds every observed value.`;
+    `${D.meta.source}, ${mon(ALLM[0])} to ${mon(ALLM[ALLM.length - 1])}. The
+     ${totalPeriods - P.length} readings with only one version on record are not shown. Each
+     bar covers ${(MOBILE.matches ? 0.1 : 0.05).toFixed(2)} percentage points.`;
 }
 
 /* ------------------------------------------------------- 3. one month, up close */
@@ -603,7 +608,7 @@ let VG = [];
      year-over-year arithmetic that fed only this line went with it rather than staying as
      four unused bindings. */
   document.getElementById("vgnote").innerHTML =
-    `Of ${MATERIAL.length} months that moved at least 0.1% from the month before both as first published and as latest published, <b>${FLIPS.length} later reversed
+    `Of ${MATERIAL.length} readings that moved at least 0.1% from the month before both as first published and as latest published, <b>${FLIPS.length} later reversed
      direction</b>, and ${FLIPBIG} of them are ${SHORT[s].toLowerCase()}.
      ${D.meta.source}.`;
 }
@@ -612,37 +617,35 @@ let VG = [];
    bolded the whole QWI sentence, which at that length stops reading as emphasis and
    starts reading as a second closer. */
 document.getElementById("closersub").innerHTML =
-  `In this archive, ${N(LAGSET)} of ${N(P.length)} revised months stopped moving within four months
-   of the first print. The longest any month kept moving was ${LAGMAX} months.`;
+  `In this archive, ${N(LAGSET)} of ${N(P.length)} revised readings made their last change by the end
+   of the fourth calendar month after the month of their first print, and none changed more
+   than ${LAGMAX} calendar months after it.`;
 
 /* ------------------------------------------------------------------------ assemble */
-/* Two bars each, direct-labelled: the figures are the ones the prose prints. */
+/* Two bars, direct-labelled: each label sits above its bar, the value at the bar's end, and
+   the zero line between the down and up sides. The figures are the ones the prose prints. */
 function drawBars(id, rows, fmt) {
-  const mob = MOBILE.matches, W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth)), bh = mob ? 22 : 28, gap = 16;
-  const {svg} = PV.chart(id, {W, H: 60 + rows.length * (bh + gap), m: {t: 12, r: 8, b: 8, l: 8}});
-  const lo = Math.min(0, ...rows.map(r => r[1])), hi = Math.max(0, ...rows.map(r => r[1]));
-  const lw = mob ? 160 : 220, pad = mob ? 48 : 80;
-  const x = v => lw + (v - lo) / (hi - lo) * (W - lw - pad * 2) + (lo < 0 ? pad : 0);
+  const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth)), bh = 18, rowH = 50;
+  const H = rows.length * rowH;
+  const {svg} = PV.chart(id, {W, H, m: {t: 0, r: 0, b: 0, l: 0}});
+  const lo = Math.min(0, ...rows.map(r => r[1])), hi = Math.max(0, ...rows.map(r => r[1])), pad = 56;
+  const x = v => pad + (v - lo) / (hi - lo) * (W - pad * 2);
   rows.forEach(([lab, v, c], i) => {
-    const y = 12 + i * (bh + gap);
-    txt(svg, lab, {x: 0, y: y + bh / 2 + 5, class: "pv-lab"});
-    el("rect", {x: Math.min(x(0), x(v)), y, width: Math.max(Math.abs(x(v) - x(0)), 2), height: bh, fill: c}, svg);
-    txt(svg, fmt(v), {x: v < 0 ? x(v) - 8 : x(v) + 8, y: y + bh / 2 + 5, class: "pv-lab",
+    const y = 18 + i * rowH;
+    txt(svg, lab, {x: 0, y, class: "pv-lab"});
+    el("rect", {x: Math.min(x(0), x(v)), y: y + 8, width: Math.max(Math.abs(x(v) - x(0)), 2), height: bh, fill: c}, svg);
+    txt(svg, fmt(v), {x: v < 0 ? x(v) - 6 : x(v) + 6, y: y + 8 + bh / 2 + 5, class: "pv-lab",
       "text-anchor": v < 0 ? "end" : "start"}, svg);
   });
-  el("line", {x1: x(0), x2: x(0), y1: 6, y2: 18 + rows.length * (bh + gap) - gap, stroke: PV.INK, "stroke-width": 1}, svg);
-  svg.setAttribute("viewBox", `0 0 ${W} ${12 + rows.length * (bh + gap)}`);
+  /* the zero line runs beside each bar only, so it never strikes through a label */
+  rows.forEach((_, i) => el("line", {x1: x(0), x2: x(0), y1: 22 + i * rowH, y2: 30 + i * rowH + bh, stroke: PV.INK, "stroke-width": 1}, svg));
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 }
-function drawStep() { drawBars("step", [["Typical revision", MEDABS, PV.INK], ["Ordinary month’s move", STEPMED, "#BDB7AC"]],
-  v => v.toFixed(2) + "%"); }
 function drawVg() { drawBars("vg", VG.map(([l, v]) => [l, v, v < 0 ? DOWN : UP]), v => sgn(v, 1)); }
-document.getElementById("steptable").innerHTML = tableView("st", "Typical size",
-  ["Measure", "Median"], [["Revision", MEDABS.toFixed(2) + "%"],
-   ["Monthly step", STEPMED.toFixed(2) + "%"]]);
 document.getElementById("vgtable").innerHTML = tableView("vt", "September 2021 against August, chemicals and allied products",
   ["Reading", "Change"], VG.map(([l, v]) => [l, sgn(v, 1)]));
-addEventListener("resize", () => { drawStep(); drawVg(); });
-function drawAll() { drawSmall(); drawDist(); distNote(); drawStep(); drawVg(); }
+addEventListener("resize", () => { drawVg(); });
+function drawAll() { drawSmall(); drawDist(); distNote(); drawVg(); }
 drawAll();
 MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
                         : MOBILE.addListener(drawAll);
@@ -668,11 +671,14 @@ await PV.methodology({page: "revisions",
     ORDER.map(s => `${SHORT[s]} (${CODE[s]})`).join(", ") + ".",
   meta: {...D.meta,
   not: "Three price series, not a general claim about official statistics. Other " +
-    "indicators revise harder and some barely move; nothing here measures them.",
+    "indicators revise harder and some barely move; nothing here measures them. The " +
+    "Quarterly Workforce Indicators, the federal count of hires and separations behind " +
+    "the churn page, can revise their full history when the underlying state records " +
+    "are revised, and this page has not measured how far they move.",
   caution: "The most recent vintage on each chart is itself an estimate and will be " +
     "revised again. ‘Final’ is not a status these series have, and the newest months " +
     "carry the smallest revisions only because they have had the least time to be " +
-    "revised. The six-month settling figure in the closer is what a seven-year archive " +
+    "revised. The six-month settling figure in the closer counts calendar months and is what a seven-year archive " +
     "shows, not a rule the BLS publishes: a benchmark revision could reach further back " +
     "than anything in this record has. This record also straddles a change of policy. " +
     "Before 14 December 2021 a reference month was revised once, four months after its " +
@@ -684,7 +690,8 @@ await PV.methodology({page: "revisions",
     "2021 carries exactly one correction, while months after it commonly carry four, " +
     "so the corrections-each figure at the top of this page, and the mean corrections " +
     "per revised month in the table of revision sizes, are averages across two regimes " +
-    "rather than a rate either side has.",
+    "rather than a rate either side has. BLS’s separate five-year seasonal-factor window " +
+    "concerns seasonally adjusted indexes; these three series are unadjusted.",
   excludes: "A revision is only visible where ALFRED archived a vintage. A month showing " +
     "one value is not evidence it never moved; it may be evidence nobody kept the " +
     "earlier print.",
@@ -693,8 +700,10 @@ await PV.methodology({page: "revisions",
      a reader how the bar was built and left them to work out for themselves that up
      meant higher today. The subtraction is still published, in the place a reader who
      wants to check it will look. */
-  derived_note: "Each bar on the first chart is the latest published value minus the " +
-    "first, as a percent of the first. The month-over-month comparison is computed from " +
+  derived_note: "Each reading’s change is the latest published value minus the first, " +
+    "as a percent of the first. On the first chart a bar’s height counts the readings in " +
+    "one band of change, its width given under the chart; on the second, each bar is one " +
+    "reading’s change. The month-over-month comparison is computed from " +
     "the archived vintages on this page, not fetched separately: for each month priced " +
     "it takes the first " +
     "published value against whatever the previous month carried in that same vintage, " +
