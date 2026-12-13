@@ -37,6 +37,12 @@
  *   they cannot drift from the file, but they carry no claims.json assertion yet and should
  *   get one (claims.json is out of a desk editor’s scope).
  *
+ * REBUILD, 12 December 2026 (the Freight standard). The page now leads with its one
+ * repeatable finding, the three deepest records' share of every polymer-coded completion, on
+ * a bar chart of the twelve largest records; the tick strip answers the 2023 question as the
+ * first beat; the map keeps the lookup and absorbs the Michigan-Ohio count as a state table.
+ * Every sentence with a number is static HTML guarded by claims.json.
+ *
  * THE MAP’S GEOMETRY. LAYOUT-SPEC rule 2 wants the viewBox at the column width 1:1 so that
  * 14px type renders at 14px. The basemap is pre-projected into the us-atlas 975x610 frame
  * and reprojecting it would change coordinates, so the frame is scaled into the column by a
@@ -47,125 +53,24 @@
  */
 (async () => {
 "use strict";
-const {el, txt, ticks, frame, hoverable, tableView, chart, figures, N, SEQ, INK} = PV;
+const {el, txt, chart, hoverable, tableView, N, SEQ, INK} = PV;
 const D = await PV.data("viz-data.json");
-/* MEASURE THE FACE THAT WILL PAINT (the peers/app.js helper, same reasons). Lato ships with
-   font-display:swap, so the first draw measures in the fallback. The page draws at once,
-   never waits on a font file, and draws again as each face that was loading arrives. */
-const onFonts = redraw => {
-  /* A redraw replaces the chart's nodes. Geometry follows every face as it lands (faces
-     landing in one frame share a redraw), never waiting on one still loading. A reader
-     tabbing through the marks gets focus back ONCE, when no face is loading, since a
-     screen reader announces every focus(); and not at all if they have moved on. */
-  const count = () => [...document.fonts].filter(f => f.status === "loaded").length;
-  let lost = null, queued = false, seen = count();
-  const settle = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      if (count() !== seen) {           // a face landed; the last face and loadingdone share one
-        seen = count();
-        const a = document.activeElement, k = a && a.getAttribute && a.getAttribute("aria-label");
-        redraw();
-        if (k && !a.isConnected) lost = k;
-      }
-      if (!lost || [...document.fonts].some(f => f.status === "loading")) return;
-      const now = document.activeElement;
-      if (!now || now === document.body) {
-        const n = [...document.querySelectorAll("[aria-label]")].find(e => e.getAttribute("aria-label") === lost);
-        if (n) n.focus({preventScroll: true});
-      }
-      lost = null;
-    });
-  };
-  document.fonts.forEach(f => { if (f.status === "loading") f.loaded.then(settle, () => {}); });
-  document.fonts.addEventListener("loadingdone", settle);
-};
-function chartTitle(svg, claim, unit) {
-  const heading = document.createElement("p");
-  heading.className = "chart-heading";
-  heading.textContent = claim;
-  svg.before(heading);
-  if (unit) {
-    const caption = document.createElement("p");
-    caption.className = "chart-unit";
-    caption.textContent = unit;
-    svg.before(caption);
-  }
+const GREY = "#656661", GRID = "#E4E0D8", AXIS = "#BDB7AC", PALE = "#BDB7AC";
+/* a white outline keeps a label readable where a gridline runs behind it */
+const HALO = {stroke: "#ffffff", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round"};
+
+/* Redraw an svg from its own width on load, on resize and once the web fonts land. */
+function sized(id, draw) {
+  const svg = document.getElementById(id), g = el("g", {}, svg);
+  const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
+  run(); new ResizeObserver(run).observe(svg); document.fonts.ready.then(run);
 }
-
-/* THE COLD OPEN (guarded by tools/coldopen.mjs). This page opened on 1,124 pixels of
-   prose before its first mark. The strip is the record at its coarsest: every
-   institution that ever filed, one tick, placed by the size of its lifetime record,
-   teal-lime where a polymer-coded award was filed in 2023 and pale where none was, the
-   three deep records named. It is deliberately a POORER view than the map below: no
-   geography, no hover, no diamonds. Its job is to
-   show the shape of the record, many small and three enormous, and hand the reader on. */
-const drawOpen = () => {
-  const svg = document.getElementById("open");
-  if (svg) {
-    svg.replaceChildren(...svg.querySelectorAll("title"));   // a redraw starts from the <title> alone
-    const W = Math.round(svg.getBoundingClientRect().width) || 720;
-    const H = 132;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    /* EVERY institution, not every DOT. The strip places an institution by the size of its
-       lifetime record and nothing else, so the one the AlbersUSA frame cannot carry (San
-       German, Puerto Rico) belongs here even though it cannot go on the map: a size axis
-       has no projection to fall off. Drawing D.dots alone put 146 ticks under a caption
-       that said 147 and showed 105 of the record's 106 ended institutions, which is the
-       rule stated below `ALL` - any count that says "the record" is taken from ALL, never
-       from the dots - broken in the one figure that had no data reason to break it. The
-       caption now counts what was drawn, so the two cannot drift apart again. */
-    const rows = [...D.dots, ...D.off_projection].sort((a, b) => a.total_awards - b.total_awards);
-    const max = rows[rows.length - 1].total_awards;
-    const lo = 10, hi = W - 10, y = 84;
-    const x = v => lo + Math.sqrt(v / max) * (hi - lo);
-    const ACTIVE = SEQ[5], NO_AWARD_2023 = "#BDB7AC";
-    /* key before data, in reading order */
-    const kA = txt(svg, "still conferring in 2023", {x: lo, y: 18, "font-size": 12.5,
-      fill: ACTIVE, "font-weight": 700});
-    /* THE KEY NAMES THE MEASUREMENT, NOT AN INFERENCE FROM IT. The pale key said
-       "ended", which a reader hears as "closed". The flag behind those ticks is
-       active_programs == 0: the institution filed no completion under one of the three
-       polymer CIP codes in the single year 2023. Westlawn is still building boats and
-       Northwest State still awards a plastics AAS; both are pale here, and both were
-       libelled by the old word.
-
-       The honest label is four times the length of the dishonest one, so its position is
-       measured rather than the hand-typed offset that carried "ended": both keys sit on
-       one line where the column can hold them, and the pale one drops to a second line
-       where it cannot. At 360px the old constant would have run the key past the frame,
-       which is the collide gate's failure and, worse, a key a narrow reader never sees. */
-    const KEY2 = "no polymer-coded award in 2023";
-    const wA = kA.getComputedTextLength ? kA.getComputedTextLength() : 148;
-    const probe = txt(svg, KEY2, {y: -99, "font-size": 12.5, "font-weight": 700});
-    const wB = probe.getComputedTextLength ? probe.getComputedTextLength() : 196;
-    probe.remove();
-    const inline = lo + wA + 20 + wB <= hi;
-    txt(svg, KEY2, {x: inline ? lo + wA + 20 : lo, y: inline ? 18 : 36,
-      "font-size": 12.5, fill: "#6A716D", "font-weight": 700});
-    for (const r of rows)
-      el("line", {x1: x(r.total_awards).toFixed(1), y1: y - 16,
-        x2: x(r.total_awards).toFixed(1), y2: y + 16,
-        stroke: r.active_programs > 0 ? ACTIVE : NO_AWARD_2023, "stroke-width": 2}, svg);
-    /* One caption names the trio; per-tick labels collided (the three deep records sit
-       within 15% of each other on a sqrt scale, and three 13px names do not fit there). */
-    txt(svg, W < 600 ? "Largest: Lowell, Big Rapids, Akron" : "the three deep records: Lowell, Big Rapids, Akron", {x: hi, y: y - 24,
-      "text-anchor": "end", "font-size": 13, fill: INK, "font-weight": 700});
-    txt(svg, `${rows.length} institution records, placed by lifetime record size`,
-      {x: lo, y: H - 8, "font-size": 12.5, fill: "#6A716D"});
-  }
-};
-drawOpen();
-onFonts(drawOpen);
 const T = D.totals;
 const Cap = s => s === s.toUpperCase()
   ? s.toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase()).replace(/\bIncorporated\b/, "").trim()
   : s;
 const yrs = r => r.first_year === r.last_year ? `${r.first_year}` : `${r.first_year}–${r.last_year}`;
 const still = r => r.active_programs > 0;
-const pct = v => (v * 100).toFixed(1) + "%";
 /* The table prints the postal abbreviation but must answer to the state’s name: the filter
    searches rendered text, and "Ohio" is what a reader types when the cell says "OH". The
    name rides along visually hidden, which also gives a screen reader the full word. */
@@ -181,46 +86,115 @@ const STATE = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"Californi
   DC:"District of Columbia"};
 const stateCell = s => `${s}<span class="pv-sr"> ${STATE[s] || ""}</span>`;
 
-/* THE COLUMN, 1:1. The svg viewBox is the figure width in page pixels, so 14px inside a
-   chart is 14px on the page (LAYOUT-SPEC rules 2 and 4). */
-const COL = Math.round(document.querySelector("#map").parentElement.getBoundingClientRect().width) || 728;
-const MOBILE = window.innerWidth < 600;
-/* A chart’s title is a CLAIM in body weight, ON the page rail, with the units as a smaller
-   second line. x=0 in the viewBox IS the rail, because the svg fills the column exactly. */
 /* Every institution in the record, mapped or not: 146 dots plus the one the projection
    cannot place. Any count that says "the record" is taken from this, never from the dots. */
 const ALL = [...D.dots, ...D.off_projection];
-const ranked = [...D.dots].sort((a, b) => b.total_awards - a.total_awards);
+const ranked = [...ALL].sort((a, b) => b.total_awards - a.total_awards);
 const awardsAll = ALL.reduce((a, d) => a + d.total_awards, 0);
 const top3 = ranked.slice(0, 3);
 const awards3 = top3.reduce((a, d) => a + d.total_awards, 0);
-/* The eight states that touch the Great Lakes. A named, closed list, so the reader can
-   check the claim against the map rather than take a region word on trust. */
-const GL = ["OH", "MI", "IN", "IL", "WI", "PA", "NY", "MN"];
-const glN = ALL.filter(d => GL.includes(d.state)).length;
-const solo = D.states_list.filter(s => s.ever === 1).length;
-const realStates = D.states_list.filter(s => s.state !== "DC" && s.state !== "PR").length;
+const short = s => Cap(s)
+  .replace(/^University of Massachusetts-Lowell$/, "UMass Lowell")
+  .replace(/^University of Massachusetts-Amherst$/, "UMass Amherst")
+  .replace(/^Pennsylvania State University.*Behrend.*$/, "Penn State Behrend")
+  .replace(/^Pennsylvania College of Technology$/, "Penn College")
+  .replace(/^Wichita State University-Campus of Applied Sciences and Technology$/, "Wichita State Tech")
+  .replace(/^Case Western Reserve University$/, "Case Western")
+  .replace(/^Hennepin Technical College$/, "Hennepin Tech")
+  .replace(/ Main Campus$/, "")
+  .replace(/ Community College$/, " CC")
+  .replace(/ University$/, "");
 
-/* ------------------------------------------------------------ hero figures */
-/* The counts stay exactly as they were; what changed is that each one now says what it is
-   in words a reader can hold, and the ban on dividing the first two rides on the second
-   tile, which is the sentence that would be false without it. */
-figures([
-  ["key", N(T.ever), "institution records, ever",
-   "one federal institution identifier per record", {scope: "atlas-counts"}]
-]);
-/* The three cut tiles, kept whole in a fold under the opening chart. */
-document.getElementById("tilesmore").innerHTML =
-  `<p><b>One federal institution identifier per record.</b> Some schools have more than one;
-    teaching reported under other subject headings is missing.</p>
-   <p><b>${N(T.active)} were still awarding in 2023.</b> A single year&rsquo;s count, taken from the same ${N(T.ever)}. Dividing the two is not a
-    survival rate: the denominator is a 33-year union that counts colleges shut for
-    decades, and survival on this record is measured program by program and above a size
-    threshold, which is a different page. This one never divides one by the other.</p>
-   <p><b>${N(T.states)} states and territories.</b> ${realStates} states, plus the District of Columbia and Puerto Rico. ${solo} of the
-    ${N(T.states)} hold exactly one institution record.</p>
-   <p><b>${D.invisible.length} documented teaching outside this record.</b> Polymer or materials teaching absent from this selected census; four examples are drawn as hollow diamonds.</p>`;
+/* ------------------------------------------------------- the opening chart
+   The twelve largest records on one zero-based scale, the three deepest in ink and the rest
+   pale, the count at each bar's end. A gap row after the third bar carries their sum, so the
+   finding sits on the chart and no rule line crosses a label. */
+{
+  const rows = ranked.slice(0, 12), max = rows[0].total_awards;
+  sized("open", (g, w) => {
+    const phone = w < 500, l = phone ? 0 : 150, numW = 46, ROW = phone ? 40 : 26, bh = phone ? 14 : 16, GAP = 30, top = 4;
+    const xs = v => l + v / max * (w - l - numW);
+    const yAt = i => top + i * ROW + (i > 2 ? GAP : 0) + (phone ? 18 : 0);
+    const end = yAt(rows.length - 1) + bh + 8;
+    /* gridlines run only beside the bars, so none crosses a label above or beside them */
+    for (const v of [0, 1000, 2000]) {
+      rows.forEach((d, i) => el("line", {x1: xs(v), x2: xs(v), y1: yAt(i) - 3, y2: yAt(i) + bh + 3, stroke: v ? GRID : AXIS, "stroke-width": 1}, g));
+      txt(g, N(v), {x: xs(v), y: end + 16, "text-anchor": v ? "middle" : "start", class: "pv-tick", fill: GREY});
+    }
+    rows.forEach((d, i) => {
+      const y = yAt(i), ink = i < 3;
+      el("rect", {x: l, y, width: Math.max(2, xs(d.total_awards) - l), height: bh, fill: ink ? INK : "#008BA8"}, g);
+      txt(g, short(d.name), phone ? {x: 0, y: y - 5, class: "pv-lab", fill: "var(--text)", ...HALO}
+                                  : {x: l - 8, y: y + bh - 3, "text-anchor": "end", class: "pv-lab", fill: "var(--text)"});
+      txt(g, N(d.total_awards), {x: xs(d.total_awards) + 6, y: y + bh - 3, class: "pv-lab", fill: "var(--text)", ...HALO});
+      hoverable(el("rect", {x: 0, y: y - (phone ? 18 : 4), width: w, height: bh + (phone ? 22 : 8), fill: "transparent"}, g),
+        `<b>${Cap(d.name)}</b> (${d.city}, ${d.state})<br><span class="v">${N(d.total_awards)}</span> completions, ${yrs(d)}`,
+        `${Cap(d.name)}: ${N(d.total_awards)} completions, ${yrs(d)}`);
+    });
+    txt(g, phone ? `These three: ${N(awards3)} of ${N(awardsAll)}` : `These three: ${N(awards3)} of the ${N(awardsAll)} on record`,
+      {x: l, y: yAt(2) + bh + GAP / 2 + 9, class: "pv-lab", "font-weight": 700, fill: INK});
+    return end + 22;
+  });
+  document.getElementById("toptable").innerHTML = tableView("top",
+    "The twelve largest institution records",
+    ["Institution", "State", "Programs", "Lifetime completions", "Years", "Polymer-coded award 2023"],
+    rows.map(d => [d.url ? `<a href="${d.url}" target="_blank" rel="noopener">${Cap(d.name)}</a>` : Cap(d.name),
+      stateCell(d.state), d.programs, N(d.total_awards), yrs(d), still(d) ? "yes" : "no"]));
+}
 
+/* ------------------------------------------------------- the 2023 strip
+   Every institution, one tick, placed by the size of its lifetime record on a square-root
+   scale, ink where a polymer-coded award was filed in 2023 and pale where none was. The key
+   names the measurement, not an inference from it: a pale tick filed no completion under the
+   three polymer codes in 2023, which is not a closure. */
+{
+  const rows = [...ALL].sort((a, b) => a.total_awards - b.total_awards), max = rows[rows.length - 1].total_awards;
+  sized("strip", (g, w) => {
+    const lo = 6, hi = w - 6, x = v => lo + Math.sqrt(v / max) * (hi - lo);
+    /* Records closer than one dot apart stack upward, so each of the 147 stays visible
+       and ties cannot hide one status under the other (PR #107 review). */
+    const P = 5, cols = new Map();
+    for (const r of [...rows].sort((a, b) => still(b) - still(a))) {
+      const k = Math.round(x(r.total_awards) / P);
+      cols.set(k, [...(cols.get(k) || []), r]);
+    }
+    const y = 30 + Math.max(...[...cols.values()].map(c => c.length)) * P;
+    const kA = txt(g, "reported in 2023", {x: lo, y: 14, class: "pv-lab", "font-weight": 700, fill: INK});
+    const wA = kA.getComputedTextLength ? kA.getComputedTextLength() : 120;
+    const KEY2 = "no polymer-coded award in 2023";
+    const probe = txt(g, KEY2, {y: -99, class: "pv-lab", "font-weight": 700});
+    const wB = probe.getComputedTextLength ? probe.getComputedTextLength() : 220;
+    probe.remove();
+    const inline = lo + wA + 20 + wB <= hi;
+    txt(g, KEY2, {x: inline ? lo + wA + 20 : lo, y: inline ? 14 : 32, class: "pv-lab", "font-weight": 700, fill: GREY});
+    const y0 = inline ? 0 : 18;
+    for (const [k, c] of cols) c.forEach((r, i) =>
+      el("circle", {cx: k * P, cy: y0 + y + 16 - i * P, r: 2.1, fill: still(r) ? INK : PALE}, g));
+    el("line", {x1: lo, x2: hi, y1: y0 + y + 22, y2: y0 + y + 22, stroke: AXIS, "stroke-width": 1}, g);
+    for (const v of [0, 1000, 2000])
+      txt(g, N(v), {x: x(v), y: y0 + y + 38, "text-anchor": v ? "middle" : "start", class: "pv-tick", fill: GREY});
+    return y0 + y + 46;
+  });
+  document.getElementById("statustable").innerHTML = tableView("status",
+    "Institution records by 2023 reporting status",
+    ["Status in 2023", "Institution records"],
+    [["Reported a polymer-coded award", N(T.active)], ["No polymer-coded award", N(ALL.length - T.active)]]);
+}
+
+/* The fold under the strip: why the two counts are never divided. */
+{
+  const solo = D.states_list.filter(s => s.ever === 1).length;
+  const realStates = D.states_list.filter(s => s.state !== "DC" && s.state !== "PR").length;
+  document.getElementById("tilesmore").innerHTML =
+    `<p>The ${N(T.ever)} records span 33 years and include colleges shut for decades, while the
+      ${N(T.active)} is one year. Dividing the two is not a survival rate: survival on this record
+      is measured program by program and above a size threshold, on the programs page.</p>
+     <p>The records sit in ${N(T.states)} places: ${realStates} states, the District of Columbia and
+      Puerto Rico. ${solo} of the ${N(T.states)} hold exactly one record.</p>`;
+}
+
+const COL = Math.round(document.querySelector("#map").parentElement.getBoundingClientRect().width) || 728;
+const MOBILE = window.innerWidth < 600;
 /* ------------------------------------------------------------------ the map */
 {
   /* 975x610 is the us-atlas frame the basemap was projected into at build time. S scales
@@ -228,9 +202,6 @@ document.getElementById("tilesmore").innerHTML =
   const S = COL / 975, TOP = 12;
   const H = Math.round(TOP + 610 * S);
   const {svg} = chart("map", {W: COL, H});
-  chartTitle(svg,
-    `${glN} of the ${N(T.ever)} institution records sit in the eight states that touch the Great Lakes`,
-    "One dot is one institution record, sized by the square root of its 1991–2023 total.");
   const g = el("g", {transform: `translate(0,${TOP}) scale(${S.toFixed(6)})`}, svg);
   el("path", {d: D.basemap.nation, fill: "#E4E0D8", stroke: "none"}, g);
   el("path", {d: D.basemap.states, fill: "none", stroke: "#BDB7AC", "stroke-width": 1}, g);
@@ -309,109 +280,17 @@ document.getElementById("tilesmore").innerHTML =
       "paint-order": "stroke", "stroke-linejoin": "round"});
   });
   document.getElementById("maplegend").innerHTML =
-    `<span><i style="background:${SEQ[5]};border-radius:50%"></i> still conferring, 2023</span>
+    `<span><i style="background:${SEQ[5]};border-radius:50%"></i> reported in 2023</span>
      <span><i style="background:${"#BDB7AC"};border-radius:50%;opacity:.7"></i> no polymer-coded award in 2023</span>
      <span><i style="background:var(--paper);box-shadow:inset 0 0 0 2px ${INK};transform:rotate(45deg)"></i> confirmed invisible to the census</span>`;
-  const offp = D.off_projection[0];
-  /* The caption’s first sentence is what a reader would otherwise get wrong about THIS
-     chart: a big dot is a long record, not a big program now. */
-  document.getElementById("mapsrc").innerHTML =
-    `<b>A big dot is a long record, not a large program today</b>: a dot&rsquo;s radius
-     follows the square root of the institution’s cumulative conferrals in the selected codes,
-     with a floor keeping small records visible, so the dots rank the record and do
-     not compare areas. IPEDS
-     completions by six-digit program code, 1991&ndash;2023, aggregated to institution identifiers,
-     joined to IPEDS directory coordinates.`;
-  document.getElementById("maplede").innerHTML =
-    `The eight states that touch the Great Lakes hold ${glN} of the ${N(T.ever)} institution records.
-     Hollow diamonds mark four documented examples of polymer or materials teaching missing from the count.`;
 }
 
-/* -------------------------------------------------------- the largest records */
-{
-  const rows = ranked.slice(0, 12);
-  const ROW = MOBILE ? 64 : 26;
-  const {svg, W, m, w} = chart("top", {W: COL, rows: rows.length, rowH: ROW,
-    m: {t: MOBILE ? 28 : 62, r: 52, b: 32, l: MOBILE ? 4 : 172}});
-  const maxV = rows[0].total_awards * 1.06;
-  const xs = v => m.l + (v / maxV) * w;                     // LINEAR from zero
-  frame(svg, {x: m.l, y: m.t, w, h: rows.length * ROW, xs, ys: () => 0,
-    xt: ticks(0, maxV, 4), yt: []});
-  chartTitle(svg, "The fourth largest record is just over half the size of the third",
-    "Every polymer program filed under the institution identifier, summed. Axis starts at zero.");
-  /* The row label is the institution, short enough to leave the bars room: 330 units of a
-     1100-unit box for names was a fifth of the figure saying what the table says in full.
-     The full name rides in the tooltip and in both tables. */
-  const short = s => Cap(s)
-    .replace(/^University of Massachusetts-Lowell$/, "UMass Lowell")
-    .replace(/^University of Massachusetts-Amherst$/, "UMass Amherst")
-    .replace(/^Pennsylvania State University.*Behrend.*$/, "Penn State Behrend")
-    .replace(/^Pennsylvania College of Technology$/, "Penn College")
-    .replace(/^Wichita State University-Campus of Applied Sciences and Technology$/, "Wichita State Tech")
-    .replace(/^Case Western Reserve University$/, "Case Western")
-    .replace(/^Hennepin Technical College$/, "Hennepin Tech")
-    .replace(/ Main Campus$/, "")
-    .replace(/ Community College$/, " CC")
-    .replace(/ University$/, "");
-  rows.forEach((d, i) => {
-    const y = m.t + i * ROW + 4, bh = 17;
-    el("rect", {x: m.l, y, width: Math.max(2, xs(d.total_awards) - m.l), height: bh,
-      fill: still(d) ? SEQ[5] : "#BDB7AC", rx: 3}, svg);
-    txt(svg, short(d.name), {x: MOBILE ? m.l : m.l - 10, y: MOBILE ? y - 8 : y + bh - 4, "text-anchor": MOBILE ? "start" : "end",
-      class: still(d) ? "pv-lab" : "pv-labq"});
-    txt(svg, N(d.total_awards), {x: xs(d.total_awards) + 8, y: y + bh - 4,
-      class: still(d) ? "pv-lab" : "pv-labq"});
-    hoverable(el("rect", {x: 0, y: y - 4, width: W, height: bh + 8, fill: "transparent"}, svg),
-      `<b>${Cap(d.name)}</b> (${d.city}, ${d.state})<br>${d.programs} programs · ${d.levels.split(",").join(", ")}
-       <br><span class="v">${N(d.total_awards)}</span> completions, ${yrs(d)}`,
-      `${Cap(d.name)}: ${N(d.total_awards)} completions`);
-  });
-  document.getElementById("toptable").innerHTML = tableView("top",
-    "The twelve largest institutional records",
-    ["Institution", "State", "Programs", "Lifetime completions", "Years",
-     "Polymer-coded award 2023"],
-    rows.map(d => [d.url ? `<a href="${d.url}" target="_blank" rel="noopener">${Cap(d.name)}</a>`
-                         : Cap(d.name),
-      stateCell(d.state), d.programs, N(d.total_awards), yrs(d),
-      still(d) ? "yes" : "no"]));
-  PV.tableTools("#toptable");
-  /* Every one of the twelve is still conferring, so the two-colour legend this chart used
-     to carry advertised a category with no marks in it. The fact is worth a sentence
-     instead, and it is counted here rather than asserted in the markup. */
-  const stillN = rows.filter(still).length;
-  document.getElementById("toplede").innerHTML =
-    `The three deepest records sum to ${N(awards3)} of the record&rsquo;s ${N(awardsAll)}
-     completions, ${pct(awards3 / awardsAll)}: ${Cap(top3[0].name)} in Lowell,
-     Massachusetts, Ferris State in Big Rapids, Michigan, and the University of Akron.`;
-  document.getElementById("topsrc").innerHTML =
-    `<p class="src">${stillN === rows.length
-      ? `<b>All ${rows.length} of these institution records still had a polymer program conferring
-         in 2023</b>, which is why every bar is the same colour.`
-      : `<b>${stillN} of these ${rows.length} still had a polymer program conferring in
-         2023</b>; the pale bars are the ones with no polymer-coded award that year.`}</p>`;
-}
 
-/* ------------------------------------------------------------ the two leading states
-   Two bars with direct labels: the figures are the ones the sentence beside them prints. */
-{
-  const MI = D.states_list[0], OH = D.states_list.find(s => s.state === "OH");
-  const rows = [["Michigan", MI.ever, SEQ[5]], ["Ohio", OH.ever, SEQ[5]]];
-  document.getElementById("statelede").innerHTML =
-    `Michigan has ${MI.ever} institution records ever to Ohio&rsquo;s
-     ${OH.ever}, while Ohio leads on substantive <i>programs</i>. The units differ.`;
-  const BH = 26, GAP = 14, H = rows.length * (BH + GAP);
-  const {svg, W, m, w} = chart("states", {W: COL, H, m: {t: 4, r: 56, b: 4, l: MOBILE ? 70 : 90}});
-  const xs = v => m.l + v / (MI.ever * 1.05) * w;
-  rows.forEach(([lab, v, c], i) => {
-    const y = 4 + i * (BH + GAP);
-    txt(svg, lab, {x: m.l - 10, y: y + BH - 7, "text-anchor": "end", class: "pv-lab"});
-    el("rect", {x: m.l, y, width: xs(v) - m.l, height: BH, fill: c, rx: 3}, svg);
-    txt(svg, N(v), {x: xs(v) + 8, y: y + BH - 7, class: "pv-lab"});
-  });
-  svg.setAttribute("viewBox", `0 0 ${W} ${H + 8}`);
-  document.getElementById("statestable").innerHTML = tableView("st",
-    "State records", ["State", "Records"], [["Michigan", MI.ever], ["Ohio", OH.ever]]);
-}
+/* The map's table twin: institution records by state, the count the lede gives for Michigan
+   and Ohio. Records, not programs: Ohio leads on programs, a different unit and page. */
+document.getElementById("statestable").innerHTML = tableView("st",
+  "Institution records by state, DC and Puerto Rico, 1991–2023", ["State, DC or Puerto Rico", "Records ever", "Reported in 2023"],
+  D.states_list.map(s => [STATE[s.state] || s.state, s.ever, s.active]));
 
 /* ------------------------------------------------------- the register (appendix)
    THE DIRECTORY IS THE POINT OF THIS PAGE, so its table is a directory and not a
@@ -437,7 +316,7 @@ document.getElementById("tilesmore").innerHTML =
      A gate would not have caught it; loading the page did. */
   const offp = D.off_projection[0];
   document.getElementById("dirlede").innerHTML =
-    `Sort any column or filter by institution, city or state. The directory includes
+    `The directory includes
      ${Cap(offp.name)} (${offp.city}, PR; ${N(offp.total_awards)} completions, last in
      ${offp.last_year}; the university is open).`;
   document.getElementById("maptable").innerHTML = tableView("map",
@@ -451,17 +330,18 @@ document.getElementById("tilesmore").innerHTML =
   PV.tableTools("#maptable", {placeholder: "institution, city, state…"});
   document.getElementById("dirsrc").innerHTML =
     `Institution names link to the institution&rsquo;s own site wherever the federal
-     directory publishes one (140 of ${N(T.ever)}; the seven without a link left the
-     directory before the build&rsquo;s coordinate vintage), and the last column links that
+     directory publishes one (140 of ${N(T.ever)}), and the last column links that
      institution&rsquo;s page in the federal record, which lists its programs by code.
-     <b>There are no program-level links because the record holds none</b>: a deep link to
-     a specific programme page would be a guess.`;
+     <b>There are no program-level links because the record holds none.</b>`;
 }
 
 /* closer */
 {
   document.getElementById("closersub").innerHTML =
     `The deepest record is ${Cap(D.top.name)}&rsquo;s ${N(D.top.total_awards)} completions.`;
+  /* Controls and the directory need scripting, so they ship hidden and appear here. */
+  for (const n of document.querySelectorAll("label.map-picker, #map-institution, #map-selection, .appendix"))
+    n.hidden = false;
 }
 
 /* THE PAGE’S OWN CORRECTIONS, standing together on the page where the error was made
