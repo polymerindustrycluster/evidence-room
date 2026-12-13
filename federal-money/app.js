@@ -155,7 +155,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
 
 /* EVERY NUMBER ONE TAP AWAY (owner, 13 December 2026). What the short page no longer prints, as
    CSV files built from the same data, each opening with "#" lines that state its basis. Dollar
-   values are unrounded; shares are rounded once, here. */
+   values are unrounded; shares are rounded once, here, to two decimals. */
 {
   const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
   const offer = (id, file, notes, head, rows) => {
@@ -165,7 +165,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
     a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
     a.download = file;
   };
-  const p1 = v => Number((v * 100).toFixed(1));
+  const p1 = v => Number((v * 100).toFixed(2));
   const REG = `USAspending prime contracts (award types A–D), NAICS 325 and 326, reported place of performance in the twelve PIC-12 counties of Northeast Ohio, with activity in fiscal 2019 through partial 2026 (register retrieved 31 August 2026).`;
   const WHOLE = "Amounts are commitments over each contract’s whole life, in original dollars, including years outside fiscal 2019–2026. Never add them to the annual series.";
   offer("csv-recipients", "federal-money-recipients.csv",
@@ -188,9 +188,9 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
   offer("csv-grants", "federal-money-grants.csv",
     [`Sustainable Polymers Tech Hub: seven EDA implementation grants, federal dollars as awarded (${usd(A.award)} in all, ${usd(A.award_2025_dollars)} in 2025 dollars after adjusting the ${usd(A.fy2024_share)} under 2024 award IDs). Partner contributions of ${usd(A.match)} are excluded.`,
      "Two National Science Foundation awards are not among the seven and fall outside the contract totals; their rows give the foundation’s estimate and the amount obligated."],
-    ["grant", "agency", "dollars as awarded", "dollars obligated", "project", "award ID", "end date"],
-    [...A.leads.map(l => [l.name, "EDA", l.amount, "", l.funds, l.awardId, ""]),
-     ...N.map(r => [nsf[r.id] || r.id, "NSF", r.estimated_total, r.obligated, nsf[r.id] || "", r.id, r.end_date])]);
+    ["grant", "agency", "EDA dollars as awarded", "NSF estimated total (dollars)", "NSF dollars obligated", "project", "award ID", "end date"],
+    [...A.leads.map(l => [l.name, "EDA", l.amount, "", "", l.funds, l.awardId, ""]),
+     ...N.map(r => [nsf[r.id] || r.id, "NSF", "", r.estimated_total, r.obligated, nsf[r.id] || "", r.id, r.end_date])]);
   const yr = fy => real[fy], codeYear = (fy, code) => D.naics.filter(r => r.fy === fy && r.code === code).reduce((a, r) => a + r.real, 0);
   const without = codes => closed.reduce((a, fy) => a + D.naics.filter(r => r.fy === fy && !codes.includes(r.code)).reduce((b, r) => b + r.real, 0), 0) / closed.length;
   const tire = "326211", other = "326299";
@@ -202,7 +202,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
   const top2 = codes.filter(c => [tire, other].includes(c.code)).reduce((a, c) => a + c.real, 0);
   offer("csv-figures", "federal-money-more-figures.csv",
     ["Figures from the longer version of this page. Annual series: USAspending prime contracts (A–D), NAICS 325 and 326, reported place of performance in PIC-12, net signed obligations by fiscal year, retrieved 8 September 2026, in 2025 dollars by CPI-U (2025 index from eleven months; October 2025 unpublished).",
-     "Each row names its basis. Dollar values are unrounded."],
+     "Each row names its basis. Dollar values are unrounded; shares are percent to two decimals."],
     ["measure", "value", "basis"],
     [["seven Tech Hub grants, 2025 dollars", A.award_2025_dollars, "2024 awards adjusted by CPI-U"],
      ["seven Tech Hub grants, dollars as awarded", A.award, "face value"],
@@ -210,16 +210,16 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
      ["grants in years of the average", Number((A.award_2025_dollars / avgClosed).toFixed(2)), "fiscal 2019–2025, 2025 dollars"],
      ["grants in years of the average at original prices", Number((A.award / (closed.reduce((a, fy) => a + nom[fy], 0) / closed.length)).toFixed(2)), "fiscal 2019–2025, original dollars"],
      ["average counting partial fiscal 2026 as a year, 2025 dollars", avg8, "fiscal 2019–2026, " + ANN],
-     ["grants in years of that average", Number((A.award_2025_dollars / avg8).toFixed(2)), "fiscal 2019–2026, 2025 dollars"],
+     ["grants in years of the average counting partial fiscal 2026", Number((A.award_2025_dollars / avg8).toFixed(2)), "fiscal 2019–2026, 2025 dollars"],
      ["fiscal 2019 above the grants, 2025 dollars", yr(2019) - A.award_2025_dollars, ANN],
      ["fiscal 2019 under the pipe code 326122, 2025 dollars", codeYear(2019, "326122"), ANN],
      ["all fiscal years with partial 2026, 2025 dollars", totalReal, ANN],
      ["all fiscal years with partial 2026, original dollars", totalNom, "annual series, original dollars"],
      ["tires and all other rubber products, share of all fiscal years with partial 2026 (%)", p1(top2 / totalReal), ANN],
      ["average without all other rubber products, 2025 dollars", without([other]), "fiscal 2019–2025, " + ANN],
-     ["grants in years of that average", Number((A.award_2025_dollars / without([other])).toFixed(2)), "fiscal 2019–2025, 2025 dollars"],
+     ["grants in years of the average without all other rubber products", Number((A.award_2025_dollars / without([other])).toFixed(2)), "fiscal 2019–2025, 2025 dollars"],
      ["average without both rubber industries, 2025 dollars", without([other, tire]), "fiscal 2019–2025, " + ANN],
-     ["grants in years of that average", Number((A.award_2025_dollars / without([other, tire])).toFixed(2)), "fiscal 2019–2025, 2025 dollars"],
+     ["grants in years of the average without both rubber industries", Number((A.award_2025_dollars / without([other, tire])).toFixed(2)), "fiscal 2019–2025, 2025 dollars"],
      ["tires, fiscal 2022, 2025 dollars", codeYear(2022, tire), ANN],
      ["tires, fiscal 2023, 2025 dollars", codeYear(2023, tire), ANN],
      ["tires, fall from fiscal 2022 to 2023, 2025 dollars", codeYear(2022, tire) - codeYear(2023, tire), ANN],

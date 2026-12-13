@@ -2,7 +2,7 @@
   "hero": "fed-closed-average",
   "key_figure": {
     "value": "1.2 years",
-    "label": "of average contracts in seven grants",
+    "label": "of federal contracts: the Tech Hub grants",
     "claim": "fed-closed-average"
   },
   "data": {
@@ -206,7 +206,10 @@
         },
         {
           "figure": "2.8 years",
-          "noun": "award"
+          "noun": [
+            "award",
+            "grants"
+          ]
         }
       ]
     },
