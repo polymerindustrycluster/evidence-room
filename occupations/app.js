@@ -68,13 +68,13 @@ const short = a => M.metros[a].short;
 const SHORT = {
   "51-4072": "Molding and casting workers", "51-2090": "Assemblers and fabricators",
   "51-1011": "Production supervisors", "51-9061": "Inspectors and testers",
-  "51-4021": "Extruding machine setters", "53-7062": "Laborers and material movers",
-  "51-9041": "Forming and pressing machine setters", "53-7064": "Packers, hand",
+  "51-4021": "Extruding machine setters, operators, tenders", "53-7062": "Laborers and material movers",
+  "51-9041": "Forming and pressing setters, operators, tenders", "53-7064": "Packers, hand",
   "51-9197": "Tire builders", "49-9041": "Industrial machinery mechanics",
   "49-9071": "Maintenance and repair workers", "43-5071": "Shipping and receiving clerks",
-  "17-2112": "Industrial engineers", "51-4031": "Cutting and press machine setters",
-  "51-4081": "Multiple machine tool setters", "51-9111": "Packaging machine operators",
-  "51-9011": "Chemical equipment operators", "51-9023": "Mixing and blending setters",
+  "17-2112": "Industrial engineers", "51-4031": "Cutting and press setters, operators, tenders",
+  "51-4081": "Multiple machine tool setters, operators, tenders", "51-9111": "Packaging machine operators, tenders",
+  "51-9011": "Chemical equipment operators, tenders", "51-9023": "Mixing and blending setters, operators, tenders",
   "11-3051": "Industrial production managers", "17-2041": "Chemical engineers",
   "17-2131": "Materials engineers", "19-2031": "Chemists", "19-2032": "Materials scientists",
   "17-2141": "Mechanical engineers", "17-3026": "Industrial engineering technicians",
@@ -116,7 +116,7 @@ const paySoc = Object.fromEntries(payRows.map(r => [r.soc, r]));
 /* ---------------------------------------------------- the staffing mix, ordered and summed
  *
  * ORDER BY JOBS, NOT BY THE ROUNDED SHARE THE BAR PRINTS. A reader counting down the chart
- * found industrial engineers (14,400 jobs) printed ABOVE cutting-and-press setters (14,600),
+ * found industrial engineers (14,400 jobs) printed ABOVE cutting-and-press machine setters, operators and tenders (14,600),
  * because both round to 2.0% and the file's order breaks the tie by something the page does
  * not show. A "largest first" chart whose rows are not largest-first is a defect a reader
  * can see and no gate was measuring, so the order is now derived from the counts themselves.
@@ -168,7 +168,7 @@ const setters = MIX.find(m => m.soc === "51-4072");
    sentence that towered to six lines of display type; the "one job in nine" clause reads
    better as the number it is than as the back half of a headline. */
 /* The one key figure. Under the 9 December template the page opens on the mix chart, with
-   this one number below it; the other two cards (one job in nine, half of US setters) now
+   this one number below it; the other two cards (one job in nine, half of US molding and casting workers) now
    live in the standfirst and the mix paragraph. */
 /* No tile: the standfirst states the 58.7%, and claims.json key_figure carries it to the hub. */
 
@@ -437,14 +437,14 @@ function drawPayDesktopish(desktop) {
       });
       const cells = AREAS.map(a => {
         const c = r.metros[a];
-        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${a === "10420" ? x(c.median_vs_us) + ", " : ""}survey error ${c.mean_rse}%)`}`;
+        return `${short(a)}: ${c.absent ? "<i>withheld</i>" : `<span class="v">${money(c.median)}</span> (${a === "10420" ? x(c.median_vs_us) + ", " : ""}mean’s survey error ${c.mean_rse}%)`}`;
       }).join("<br>");
       const p = r.projection;
       hoverable(el("rect", {x: 0, y: desktop ? y - rowH / 2 : y, width: W, height: rowH,
         fill: "transparent"}, g),
-        `<b>${r.occupation}</b><br>US median <span class="v">${money(nat)}</span><br>${cells}
+        `<b>${name(r)}</b><br>US median <span class="v">${money(nat)}</span><br>${cells}
          ${p ? `<br>projected openings, NE Ohio 2022&ndash;32: <span class="v">${N(p.openings_annual)}</span> a year` : ""}`,
-        `${r.occupation}: US median ${money(nat)}; ` + AREAS.map(a => `${short(a)} ${r.metros[a].absent ? "withheld" : money(r.metros[a].median)}`).join(", "));
+        `${name(r)}: US median ${money(nat)}; ` + AREAS.map(a => `${short(a)} ${r.metros[a].absent ? "withheld" : money(r.metros[a].median)}`).join(", "));
     });
     /* The scale, repeated under each group at both widths, so no group of dots is ever
        read without one. */
@@ -523,7 +523,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
        prose and gets the same first-contact translation as a sentence. */
     ["Occupation", "Schooling band", "United States", ...AREAS.map(a => short(a)),
      "Widest survey error on the mean wage, any metro", "Projected openings a year, NE Ohio 2022–32"],
-    payRows.map(r => [r.occupation,
+    payRows.map(r => [name(r),
       {deg: "Degree", mid: "In between", hs: "High school"}[grp(r.soc)],
       money(r.national && r.national.median),
       /* Only Akron, the drawn column, carries its ratio; the others sit beside the US dollars. */
@@ -539,17 +539,16 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
      ${T.occupations} and each metro&rsquo;s published count is withheld metro by metro:
      ${AREAS.map(a => `${short(a)} ${T.disclosed[a]}`).join(", ")}. Some of those gaps
      overlap: ${Object.entries(OVERLAP_BY)
-       .map(([where, rs]) => { const n = rs.map(r => r.occupation.toLowerCase());
+       .map(([where, rs]) => { const n = rs.map(r => name(r).toLowerCase());
          return `${n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n.at(-1) : n[0]} are withheld in ${where}`; }).join("; ")}.
      ${Cap(WORDS[HIGH_RSE.length] || String(HIGH_RSE.length))} metro figures carry a survey error
      (the relative standard error, the sampling error as a share of the estimate) above
-     ${T.high_rse_threshold_pct}% of the average wage, wide enough to move them:
+     ${T.high_rse_threshold_pct}% of the average wage:
      ${HIGH_RSE.map(([a, r]) => `${name(r)} in ${short(a)} (${pct(r.metros[a].mean_rse)})`).join(" and ")}.
      The column above carries only each occupation&rsquo;s widest metro, so
      ${WORDS[HIGH_RSE.length - HIGH_RSE_SHOWN] || HIGH_RSE.length - HIGH_RSE_SHOWN} of them
-     is not visible there. ${Cap(WORDS[narrowLeads.length] || String(narrowLeads.length))} of the metro
-     figures clear their national median by under $100, a tally entry on a survey estimate
-     rather than a ranking, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
+     is hidden. ${Cap(WORDS[narrowLeads.length] || String(narrowLeads.length))} of the metro
+     figures clear their national median by under $100, and ${WORDS[LEVEL.length] || LEVEL.length} more are level to
      the dollar and count as neither
      (${LEVEL.map(([a, r]) => `${name(r)} in ${short(a)}`).join(", ")}). Projected
      openings are Ohio Department of Job and Family Services 2022&ndash;2032 modelled paths
@@ -603,8 +602,8 @@ const degreeMark = (g, r, xs, y, bh) => {
   if (start < 99.95) el("line", {x1: xs(start), y1: y - 3, x2: xs(start), y2: y + bh + 3,
     stroke: INK, "stroke-width": 1.6}, g);
 };
-const eduName = r => onetCode(r) === r.soc ? r.occupation
-  : `${r.occupation} (${r.onet_title} in the database, ${r.join.replace("O*NET ", "")})`;
+const eduName = r => onetCode(r) === r.soc ? name(r)
+  : `${name(r)} (${r.onet_title} in the database, ${r.join.replace("O*NET ", "")})`;
 
 function drawEdu() { drawEduMobile(); }
 
@@ -642,8 +641,8 @@ function drawEduMobile() {
     });
     degreeMark(g, r, xs, y + 18, 14);
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, g),
-      `<b>${r.occupation}</b><br>${BINS.map(([k, l]) => `${l}: <span class="v">${pct(r.bins[k])}</span>`).join("<br>")}`,
-      `${r.occupation}: ${BINS.map(([k, l]) => `${l} ${pct(r.bins[k])}`).join(", ")}`);
+      `<b>${name(r)}</b><br>${BINS.map(([k, l]) => `${l}: <span class="v">${pct(r.bins[k])}</span>`).join("<br>")}`,
+      `${name(r)}: ${BINS.map(([k, l]) => `${l} ${pct(r.bins[k])}`).join(", ")}`);
   });
   const ax = el("g", {}, svg);
   [0, 50, 100].forEach(v => txt(ax, v + "%", {x: Math.min(xs(v), W - 16), y: H - m.b + 18,

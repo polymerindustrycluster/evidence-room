@@ -836,8 +836,8 @@ tiles = [
         "reading": (f"The University of Akron and Case Western confer the polymer degrees: "
                     f"{polymer[deg_latest]} in {deg_latest}, against "
                     f"{polymer[deg_peak_year]} in {deg_peak_year}, their own high. "
-                    f"The other group of programs here, materials degrees at Case Western and Kent State, held at "
-                    f"{materials[deg_latest]}."),
+                    f"The other group of programs here, materials degrees at Case Western and Kent State, rose from "
+                    f"{materials[deg_latest - 1]} in {deg_latest - 1} to {materials[deg_latest]}."),
         "standing": dict(standing([(y, polymer[y]) for y in prog_years], "high"),
                          basis=(f"the same two universities, {prog_years[0]} to "
                                 f"{prog_years[-1]}"),
@@ -970,9 +970,9 @@ tiles = [
                       f"performance in the twelve counties, in {fed['cpi_base']} dollars, against "
                       f"${fy_real[closed[-2]] / 1e6:.2f}M the year before")},
             {"label": "The award, in years of routine contracting",
-             "value": f"{sum(a for _, a in eda_leads) / closed_avg:.1f} years",
-             "note": (f"${sum(a for _, a in eda_leads) / 1e6:.1f}M divided by the "
-                      f"${closed_avg / 1e6:.1f}M annual average of contract obligations")},
+             "value": f"{hub['award_2025_dollars'] / closed_avg:.1f} years",
+             "note": (f"${hub['award_2025_dollars'] / 1e6:.1f}M in {fed['cpi_base']} dollars "
+                      f"divided by the ${closed_avg / 1e6:.1f}M annual average of contract obligations")},
         ],
         "blind": ("How much of the signed money has actually been paid out, across the "
                   "whole of it: no public record exists. USAspending does publish an "
@@ -1138,6 +1138,7 @@ health = {
         "announced": federal_announced,
         "named_total": federal_named,
         "named_to_organisations": federal_org_named,
+        "eda_in_base_dollars": hub["award_2025_dollars"],
         "leads": [{"name": n, "amount": a} for n, a in sorted(eda_leads, key=lambda x: -x[1])],
         "line_items": sorted(LINE_ITEMS),
     },
