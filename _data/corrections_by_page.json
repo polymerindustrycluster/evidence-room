@@ -1850,6 +1850,27 @@
   ],
   "occupations": [
    {
+    "id": "2026-12-13-14",
+    "date": "2026-12-13",
+    "title": "Occupations method notes on survey error, metro areas and the occupation set, occupations",
+    "first": "Three method notes were wrong.",
+    "pages": 1
+   },
+   {
+    "id": "2026-12-13-13",
+    "date": "2026-12-13",
+    "title": "Occupation names in pay and schooling tips and tables, occupations",
+    "first": "The tips and tables for pay and schooling still named some occupations by part of their federal title.",
+    "pages": 1
+   },
+   {
+    "id": "2026-12-13-12",
+    "date": "2026-12-13",
+    "title": "Occupation labels that named setters alone, occupations",
+    "first": "Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-12-9",
     "date": "2026-12-12",
     "title": "Occupation group, wage ratios and a missing survey error, occupations",

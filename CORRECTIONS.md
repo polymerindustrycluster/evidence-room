@@ -11,6 +11,23 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-13 — Occupations method notes on survey error, metro areas and the occupation set, *occupations*
+
+**Correction, 13 December 2026:** Three method notes were wrong. Not every cell carries a survey error: 11 of 104 metro cells are withheld. The Akron metro lies wholly inside the twelve counties. The 12 added occupations include one management and four production codes. No figure changes.
+
+Affected pages: *occupations*.
+
+## 2026-12-13 — Occupation names in pay and schooling tips and tables, *occupations*
+
+**Correction, 13 December 2026:** The tips and tables for pay and schooling still named some occupations by part of their federal title. For molding and casting, the $41,230 US median, the $41,260 Akron median and the 87.3% with a high school education or less cover all setters, operators and tenders in the occupation, not setters alone. Those tips and tables now use the same names as the charts. Our note above said all seven relabelled occupations cover setters; five do, and two (chemical equipment, packaging machine) cover operators and tenders only. No figure changes.
+
+Affected pages: *occupations*.
+
+## 2026-12-13 — Occupation labels that named setters alone, *occupations*
+
+**Correction, 13 December 2026:** Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters. Each covers setters, operators and tenders, and the labels now say so. The survey-error note on the metro pay line now says it is the mean’s survey error. No figure changes.
+
+Affected pages: *occupations*.
 ## 2026-12-13 — Cuyahoga label and the CSV button without scripts, *chain*
 
 **Correction, 13 December 2026:** The Cuyahoga county label on the map still touched the lake shore at phone and desktop widths; it now sits lower, on land. On screens 760 pixels wide or less the “Copy these rows as CSV” button showed even without scripts, where it does nothing; it now stays hidden until scripts load. No figure changes.

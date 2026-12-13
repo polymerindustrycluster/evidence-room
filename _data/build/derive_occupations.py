@@ -223,17 +223,18 @@ out = {
                "national plastics-and-rubber employment, its annual median wage in each of four "
                "Northeast Ohio metros and nationally, and the education its workers report",
         "fetched": today,
-        "geography": "The wage figures are METROPOLITAN. Akron, Cleveland, Canton-Massillon and "
-                     "Youngstown-Warren neither nest inside nor tile the twelve counties PIC "
-                     "measures against; each includes territory the footprint excludes. They "
-                     "are shown side by side and never summed.",
+        "geography": "The wage figures are METROPOLITAN. Akron is exactly Summit and Portage "
+                     "counties, inside the twelve counties PIC measures against. The other "
+                     "three metros were not matched county by county. The four are never summed.",
         "not": "The metro and national wages are ALL-INDUSTRY: what a metro pays a chemist "
                "across every industry that employs one, not what a plastics plant pays. The "
                "staffing shares are NATIONAL: what the industry looks like across the country, "
                "not in Ohio.",
-        "caution": "The wage source is a survey. Every cell carries a relative standard error, "
-                   "shown in the table; a small occupation in one metro is a small sample that "
-                   "moves between years for reasons that are not the labor market.",
+        "caution": "The wage source is a survey. Each disclosed cell carries a relative "
+                   "standard error; the table shows the widest for each occupation. Eleven of "
+                   "104 occupation-by-metro cells are withheld. A small occupation in one metro "
+                   "is a small sample that moves between years for reasons that are not the "
+                   "labor market.",
         "suppression": "A wage the survey did not release, or an occupation absent from a "
                        "metro's file, is shown as withheld and never as zero. Tire builders — "
                        "the industry's ninth-largest occupation — are published for none of "
@@ -246,9 +247,9 @@ out = {
                      "confidence band — for the eighteen-county JobsOhio Northeast region, a "
                      "superset of the footprint.",
         "scope": "The occupation set is the fourteen largest detailed occupations in plastics and "
-                 "rubber manufacturing by national staffing share, plus the engineering, science "
-                 "and technician occupations a polymer cluster is distinctive for. It is not every "
-                 "occupation the industry employs.",
+                 "rubber manufacturing by national staffing share, plus twelve with pay "
+                 "data: seven in engineering, science or technician work, one in management and "
+                 "four in production. It is not every occupation the industry employs.",
         "definition": "The Job Zone is O*NET's rating of how much overall preparation an "
                       "occupation typically needs, from 'little or none' to 'extensive'; release "
                       "30.3 reports the two lowest steps as one band. The education distribution "
