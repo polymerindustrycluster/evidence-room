@@ -504,7 +504,7 @@
    "docs": null,
    "filters": {
     "proven_only": "Only rows the register’s INDEX labels PROVEN are emitted; the 5 CLAIMED rows are withheld as id + label + year only, with no wording.",
-    "collections": "heritage (what changed the region’s capacity) and discoveries (what was first understood here). The shipped, licensed, living and pic-era collections are a different tense and are not on this page.",
+    "collections": "heritage (what changed the region’s capacity) and discoveries (papers and patents with regional connections). The shipped, licensed, living and pic-era collections are not on this page.",
     "sources_travel": "Only http(s) URLs and bibliographic lines travel; vault-path source references are stripped at build and counted (3).",
     "do_not_say_guard": "Every emitted sentence is checked against the register’s own do-not-say list; a hit fails the build.",
     "wartime_tonnage": "Four different measures exist in the sources and none is printed, which is the register’s standing rule.",

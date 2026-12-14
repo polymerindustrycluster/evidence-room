@@ -2834,6 +2834,13 @@
   ],
   "sources": [
    {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources",
+    "first": "Six notes and labels on the Timeline page said more than its record supports.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3157,6 +3164,13 @@
    }
   ],
   "timeline": [
+   {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources",
+    "first": "Six notes and labels on the Timeline page said more than its record supports.",
+    "pages": 2
+   },
    {
     "id": "2026-12-13-1",
     "date": "2026-12-13",

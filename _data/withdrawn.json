@@ -289,6 +289,14 @@
     {"pages": ["collaboration"], "pattern": "held near its high",
      "correction": "2026-08-31 A standfirst contradicted the chart beneath it, collaboration"},
     {"pages": ["federal-money"], "pattern": "worth more than the whole award on their own",
-     "correction": "2026-08-30 A chart described itself wrongly, federal-money"}
+     "correction": "2026-08-30 A chart described itself wrongly, federal-money"},
+    {"pages": ["timeline", "sources"], "pattern": "what was first understood here",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["timeline"], "pattern": "drawn from the award or project record",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["timeline"], "pattern": "placed mid-period rather than pretending to a day",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["timeline"], "pattern": "Show the 12 most recent only",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"}
   ]
 }
