@@ -11,6 +11,18 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — Names of the two bases in the paint table, *location-quotient*
+
+**Correction, 14 December 2026:** The table under “Hold the county set still” was captioned “Paint concentration on a fixed base and on the disclosed base, by year”, and headed its second column “All disclosed”. That column divides the paint jobs of the counties that report by the jobs of all twelve counties, not by the jobs of the counties that report. Divided by the reporting counties’ own jobs, 2025 reads 7.47×, the figure the page gives beside the chart; the column prints 5.96×. The caption now reads “Paint concentration against two sets of jobs, by year”, and the two column headings say which: the same five counties’ own jobs, and all twelve counties’ jobs. No figure, chart, headline or key figure changed.
+
+Affected pages: *location-quotient*.
+
+## 2026-12-14 — Jobs rank in the metro tip, withheld establishments and a footprint sentence, *peers*
+
+**Correction, 14 December 2026:** Three labels said more than the data supports. The tip on each metro dot ended “rank 6 of 155 disclosed” straight after “4.69× the national share”, which read as a rank on concentration; it is the rank on jobs, and Akron is eighth on concentration. The disclosure table headed its last column “Establishments withheld”, and its tip said “withheld areas hold 6,142 establishments”; the bureau withholds the jobs of those areas, and their establishment counts are published. The “Reproduce this” notes said “every county on this page is PIC-12”; only the 18,594-job regional total is PIC-12, and the disclosure table counts 1,838 county areas. The tip now says “jobs rank”, the column heading and the tip say the establishments are in areas with jobs withheld, and the sentence is cut. No figure, chart, headline or key figure changed.
+
+Affected pages: *peers*.
+
 ## 2026-12-14 — Labels on records placed at a city centre, *atlas*
 
 **Correction, 14 December 2026:** Six records placed by hand at a city centre carried the label "pre-2009 closure" in the map hover and the records download. For two of them the label was false, because they still operate (Westlawn Institute of Marine Technology and the Red Wing campus of Minnesota State College Southeast). For two it was unsupported, because no closure is established (Chicago Manufacturing Institute and Northwest Pennsylvania Technical Institute). Those four labels now read "left the federal directory before 2009", the wording the page already uses for all seven of these records. The labels on the three confirmed closures (Akron Machining Institute and the two Acme Institute of Technology rows) stand. No figure changed.
