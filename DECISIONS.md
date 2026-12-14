@@ -777,3 +777,15 @@ a table or download the page offers, or have a dated withdrawal. Each page's
 withdrawal list cites the decision for each number. The gate builds both
 revisions from Git and leaves its reports in the review checkout. Fact-check
 still has to examine new cells and what each matched number means.
+
+## 2026-12-14 — Occupations' middle-band record works from the dollars, as the page does
+
+The pay chart's middle band reads "Akron 7% under the nation · Cleveland level". Its record,
+`occ-mid-band-note`, said 6% under (0.94) and passed. The record took the median of the stored
+`median_vs_us` field, which is already rounded to thousandths (0.935), and rounded that again. The
+page divides each metro wage by the national wage, takes the median of the six unrounded ratios
+(0.93497) and rounds once. The record now does the same, and it fails if the stored field stands in
+for the dollars. It also fails if either metro has fewer than six in-between wages. The degree and
+high-school bands read `ratio_by_metro` on the page and in their records, and it matches the dollars
+at the printed precision in all four metros. No published sentence or number changed, so there is no
+correction note.
