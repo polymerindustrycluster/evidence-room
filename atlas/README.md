@@ -56,8 +56,8 @@ by anyone who read it. So `data/viz-data.json` is a shipped file with no produce
 committed, idempotent, re-runnable patch — `_data/build/atlas_reprojection_patch.py`, which
 carries a `--check` that re-derives its table from the endpoint and fails on drift.
 
-**The page says so too** (since 4 October 2026, review F§12): the eyebrow reads "a dated
-snapshot, not refreshed", and a line under the map gives the build date (21 August 2026),
+**The page says so too** (since 4 October 2026, review F§12): a line under the map gives the
+build date (21 August 2026),
 the correction dates (1 September 2026, and 14 December 2026 since the year-label patch below)
 and the missing producer. `atlas-dated-snapshot` binds the dates to the page. Writing the
 producer would retire the stamp; it is not trivial, because its input database is not in this
@@ -197,9 +197,8 @@ September and 14 December, and `atlas-dated-snapshot` pins the second through
 `source_correction.years_refiled_on`. The relabel is also dated in the file, the corrections log
 and the page footer.
 
-**What is still wrong here and is not fixed.** The record lacks the 2022 cohort, so a record
-that stopped at the cohort now filed under 2021 may have a later last year once the 2022
-cohort is added (CORRECTIONS.md, 4 December 2026). The mirror, read again on 14 December 2026,
+**What is still wrong here and is not fixed.** The record lacks the 2022 cohort. Adding it
+can keep a record's last year or raise it, never lower it. The mirror, read again on 14 December 2026,
 now serves 2022 and shows an award in that year for Elgin Community College, Davis Technical
 College and DePaul University, so their last year reads 2021 here until the record is rebuilt.
 The patch moves labels. It adds no year and changes no total.

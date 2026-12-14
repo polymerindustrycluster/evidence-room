@@ -25,9 +25,8 @@ projected position is compared, not sampled. The file is rewritten the way its p
 (indent 1, no trailing newline), and the script refuses to run if re-serialising the unpatched
 file would not reproduce it byte for byte, so the diff stays at the eleven fields.
 
-WHAT IT DOES NOT FIX. The record still lacks the 2022 cohort, so a record that stopped at the
-cohort the mirror served under 2022 may have a later last year once that cohort is added. The
-4 December 2026 entry in CORRECTIONS.md says so; this patch does not touch totals.
+WHAT IT DOES NOT FIX. The record still lacks the 2022 cohort. Adding it can keep a record's
+last year or raise it, never lower it. This patch does not touch totals.
 
 IDEMPOTENT. `source_correction.years_refiled` marks a corrected file. The block's own
 `applied` and `by` keep naming the 2026-09-01 patch, which `atlas-dated-snapshot` pins.
