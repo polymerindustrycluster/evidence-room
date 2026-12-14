@@ -832,13 +832,13 @@ const CASES = [
            "out, so twelve plus four reads as fourteen (six pages until 2026-10-04)",
    inject: s => s.replaceAll("; NEO-14 in turn leaves out Ashtabula and Trumbull. The two share ten counties.", ".")},
 
-  {gate: "style", page: "sources", args: ["sources"], expect: /href-template: https:\/\/educationdata/,
+  {gate: "style", page: "sources", args: ["sources"], unrendered: "a link address", expect: /href-template: https:\/\/educationdata/,
    defect: "a dataset name linked to an API pattern with a literal {year}, a server error " +
            "for every reader who followed it (IPEDS directory, until 2026-10-04)",
    inject: s => s.replace("const home = s => s.docs || (s.url && !/[{}]/.test(s.url) ? s.url : null);",
                           "const home = s => s.url;")},
 
-  {gate: "style", page: "index", args: ["index"], expect: /href-raw-markdown: \.\.\/CORRECTIONS\.md/,
+  {gate: "style", page: "index", args: ["index"], unrendered: "a link address", expect: /href-raw-markdown: \.\.\/CORRECTIONS\.md/,
    defect: "the front page's correction-log link opening raw Markdown source (until 2026-10-04)",
    inject: s => s.replace('href="../corrections/">Corrections log',
                           'href="../CORRECTIONS.md">Corrections log')},
@@ -946,7 +946,7 @@ const CASES = [
            "reference without anyone seeing it",
    inject: s => s.replace(/<body[^>]*>/, m => m + "<p>HTTP (the protocol a browser speaks) carries every request here.</p>")},
 
-  {gate: "style", page: "peers", args: ["peers"], expect: /withdrawn-link:/,
+  {gate: "style", page: "peers", args: ["peers"], unrendered: "a link address", expect: /withdrawn-link:/,
    defect: "a withdrawn citation coming back as a link address, which the text walk never " +
            "reads (Michelin's 2024 anniversary post, U P1, 2026-10-04)",
    inject: s => s.replace('href="https://michelinmedia.com/about/"',

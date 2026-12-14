@@ -1,8 +1,45 @@
 import assert from "node:assert/strict";
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {spawnSync} from "node:child_process";
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {fileURLToPath} from "node:url";
 import {numbers} from "./numbers.mjs";
+
+// Pre-flight must fail a fixture that changes bytes the page never prints. Real run: a scratch
+// checkout holding one synthetic page and four fixtures, and the real tools/onetap-preflight.mjs.
+function preflightCase() {
+  const page = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic</title></head><body>
+<main><p id="shown"></p></main>
+<script type="application/json" data-pv-file="d.json">{"shown":"Shown words","kept":"Kept words"}</script>
+<script>document.getElementById("shown").textContent = JSON.parse(document.querySelector("script[data-pv-file]").textContent).shown;</script>
+</body></html>`;
+  const fixtures = `const turned = 0;
+const CASES = [
+  {gate: "style", page: "synth", defect: "data the page never prints", inject: s => s.replace("Kept words", "Kept words, changed")},
+  {gate: "style", page: "synth", defect: "data the page prints", inject: s => s.replace("Shown words", "Shown words, changed")},
+  {gate: "style", page: "synth", unrendered: "a link address", defect: "declared unprinted", inject: s => s.replace("Kept words", "Kept words, again")},
+  {gate: "columns", page: "synth", defect: "a layout gate", inject: s => s.replace("Kept words", "Kept words, layout")},
+];
+const only = process.argv.slice(2);
+const inBody = s => s;
+`;
+  const dir = mkdtempSync(join(tmpdir(), "onetap-preflight-"));
+  try {
+    mkdirSync(join(dir, "tools")); mkdirSync(join(dir, "dist"));
+    writeFileSync(join(dir, "tools", "selftest.mjs"), fixtures);
+    writeFileSync(join(dir, "dist", "synth.html"), page);
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL("./onetap-preflight.mjs", import.meta.url)), "synth"],
+      {cwd: dir, encoding: "utf8"});
+    const out = r.stdout + r.stderr;
+    assert.match(out, /^FAIL style dist\/synth\.html — .*never prints.* — data the page never prints$/m, out);
+    assert.match(out, /^OK style dist\/synth\.html — data the page prints$/m, out);
+    assert.match(out, /^OK style dist\/synth\.html — declared unprinted$/m, out);
+    assert.match(out, /^OK columns dist\/synth\.html — a layout gate$/m, out);
+    assert.equal(r.status, 1, out);
+    console.log("PASS pre-flight: a text gate's injection into data the page never prints fails; printed, declared and layout cases stand");
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}
 
 export function selftest(result, withdrawals, report) {
   const widths = [390, 1440];
@@ -136,4 +173,5 @@ export function selftest(result, withdrawals, report) {
   assert(removedMap.failed);
   assert.deepEqual(removedMap.maps[0].missing, [{...outside, width: 1440}]);
   console.log("PASS map removal replay: " + removedMap.maps[0].note);
+  preflightCase();
 }
