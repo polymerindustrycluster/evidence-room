@@ -158,9 +158,9 @@
       "id": "churn-footprint-complete",
       "text": "Every quarter covers all twelve PIC-12 counties.",
       "source": "derive_rest.py filters qwi.json to the footprint and asserts full coverage",
-      "assert": "all(q['counties'] == 12 for q in D['ch']['quarters']) and len(D['ch']['meta']['footprint']['counties']) == 12",
+      "assert": "all(q['counties'] == 12 for q in D['ch']['quarters']) and len(D['ch']['meta']['footprint']['counties']) == 12 and 'Quarterly rows sum twelve counties' in D['ch']['meta']['row'] and 'county rows cover four quarters' in D['ch']['meta']['row'] and len(D['ch']['counties']) == 12",
       "actual": "sorted({q['counties'] for q in D['ch']['quarters']})",
-      "falsified_if": "Any quarter covers fewer than twelve counties — either QWI withheld one, or the pull is short and fetch_footprint.py needs re-running. This claim exists because the page published a 14-county total under a PIC-12 banner for weeks; a footprint that is merely STATED is not a footprint that is CHECKED. The opening chart's alt text and source line say twelve counties on the strength of this assertion."
+      "falsified_if": "Any quarter covers fewer than twelve counties — either QWI withheld one, or the pull is short and fetch_footprint.py needs re-running. This claim exists because the page published a 14-county total under a PIC-12 banner for weeks; a footprint that is merely STATED is not a footprint that is CHECKED. The opening chart's alt text and source line say twelve counties on the strength of this assertion. Added 2026-12-14: the file's row definition must name the source row and say what each published series sums."
     },
     {
       "id": "churn-quarterly-flow",

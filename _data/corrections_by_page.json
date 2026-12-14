@@ -409,6 +409,13 @@
   ],
   "churn": [
    {
+    "id": "2026-12-14-3",
+    "date": "2026-12-14",
+    "title": "Churn: Michigan’s last quarter and the unit of the published rows, churn",
+    "first": "The peer table said Michigan had “no records after 2021Q3”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-5",
     "date": "2026-12-13",
     "title": "Peer chart heading, churn",
@@ -3408,6 +3415,13 @@
    }
   ],
   "wages": [
+   {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Wages: a withdrawn national total and the row definition, wages",
+    "first": "The manufacturing figures file the page links still held national employment totals for 2025 that the correction of 12 September 2026 had replaced.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

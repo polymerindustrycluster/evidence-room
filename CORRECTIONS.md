@@ -11,6 +11,18 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — Churn: Michigan’s last quarter and the unit of the published rows, *churn*
+
+**Correction, 14 December 2026:** The peer table said Michigan had “no records after 2021Q3”. Michigan has a 2021Q4 row, with its hires and separations missing; what ends after 2021Q3 is its usable figures. The cell now reads “no usable figures after 2021Q3”, the words the page already used under the table. The rates stay blank. The data file and the “What one row is” fold also said every row is one county in one quarter. That is the Census source row. Each quarterly row the page publishes sums twelve counties, and each county row covers the last four published quarters. Both now say so. No chart shape, headline or key figure changed.
+
+Affected pages: *churn*.
+
+## 2026-12-14 — Wages: a withdrawn national total and the row definition, *wages*
+
+**Correction, 14 December 2026:** The manufacturing figures file the page links still held national employment totals for 2025 that the correction of 12 September 2026 had replaced. It gave 700,170 jobs in NAICS 326 and 857,188 across NAICS 326, 3252 and 3255; the replacements are 700,297 and 857,341. No chart or table read them, but a reader who opened the file could quote them. That national series is now removed from the file; the weekly averages file holds the national rows. The weekly averages file also described every row as a county row, but 66 of its 667 trend rows are national benchmarks (US000). Its row definition now says so. No chart shape, headline or key figure changed.
+
+Affected pages: *wages*.
+
 ## 2026-12-14 — Labels on records placed at a city centre, *atlas*
 
 **Correction, 14 December 2026:** Six records placed by hand at a city centre carried the label "pre-2009 closure" in the map hover and the records download. For two of them the label was false, because they still operate (Westlawn Institute of Marine Technology and the Red Wing campus of Minnesota State College Southeast). For two it was unsupported, because no closure is established (Chicago Manufacturing Institute and Northwest Pennsylvania Technical Institute). Those four labels now read "left the federal directory before 2009", the wording the page already uses for all seven of these records. The labels on the three confirmed closures (Akron Machining Institute and the two Acme Institute of Technology rows) stand. No figure changed.

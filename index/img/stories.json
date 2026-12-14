@@ -18,7 +18,7 @@
     }
   },
   "wages": {
-    "inputs": "d60e87187e3bc611a999dbb12f10eb9fbd4bea3f183047780a36267be40a4eed",
+    "inputs": "6b47a192a8b901c0552c62e0838e573bfabb4150a042a39e0beb26b1c26895bc",
     "alt": "In 2025, chemical plants paid more per job than private factories outside both groups in 10 of 11 comparable Northeast Ohio counties. In Stark they paid 0.98× as much. Plastics and rubber plants paid more only in Ashtabula, Geauga and Portage.",
     "figure": {
       "value": "10 of 11",
@@ -81,7 +81,7 @@
     }
   },
   "churn": {
-    "inputs": "3366a89ac8f25bba22accd29242d8de62fd2b65393bce50beeb44e1d98218d39",
+    "inputs": "37322c0a2a356e1bb7b1c52d34f0eadc6d461ad019e9cac87b95a19238963b90",
     "alt": "Quarterly turnover in plastics and rubber manufacturing across twelve counties, 2012Q1 to 2025Q3, with its yearly average and a dashed line at the 10.8% average of all 55 quarters. The yearly average peaks at 16.7% in 2022 and falls in every quarter after it, to 9.6% for 2024Q4 to 2025Q3.",
     "figure": {
       "value": "10.8%",

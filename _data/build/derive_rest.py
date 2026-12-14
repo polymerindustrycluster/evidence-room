@@ -97,9 +97,10 @@ out("churn", "churn.json", {
              "fetched": json.load(open(os.path.join(WEB, "churn", "data", "bench.json"),
                                        encoding="utf-8"))["meta"]["fetched"],
              "naics": "326, plastics and rubber products manufacturing",
-             "row": "one (county, year, quarter) cell; Emp is a STOCK at quarter start, "
-                    "hires and separations are FLOWS during the quarter: never plot them "
-                    "on one axis as if comparable",
+             "row": "Source row: one (county, year, quarter) cell; Emp is a STOCK at quarter "
+                    "start, hires and separations are FLOWS during the quarter, so they never "
+                    "share an axis with employment. Quarterly rows sum twelve counties; "
+                    "county rows cover four quarters.",
              "geography": f"the {META[FOOTPRINT]['n']} {META[FOOTPRINT]['label']} counties, summed",
              "footprint": META[FOOTPRINT],
              "span": [f"{quarters[0]['year']}Q{quarters[0]['q']}",
@@ -207,7 +208,8 @@ out("wages", "wages.json", {
              # bureau on 11 September 2026 (mfg.json, the page's other file, is 2026-08-30).
              "fetched": "2026-09-11",
              "footprint": META[FOOTPRINT],
-             "row": "one (year, county, NAICS) cell; weekly_wage is average weekly wage "
+             "row": "one (year, area, NAICS) cell; US000 rows are national benchmarks; "
+                    "weekly_wage is average weekly wage "
                     "per covered job, not a salary and not per person",
              "latest": LATEST,
              "measures": {"vs_us": "county weekly wage ÷ the same industry nationally",

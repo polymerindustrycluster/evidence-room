@@ -8,8 +8,9 @@ sex-by-age table, not seasonal adjustment; adjustment is the separate `seasonadj
 and its default is `U`. Verified 2026-09-01 against the API: all 55 shipped quarters match
 `seasonadj=U` exactly, and `seasonadj=S` returns HTTP 204 at this industry and geography.
 
-**What a row is:** one (county, year, quarter) cell. `Emp` is a STOCK at quarter start; hires
-and separations are FLOWS during the quarter, so they never share an axis with employment.
+**What a row is:** the source row is one (county, year, quarter) cell. `Emp` is a STOCK at
+quarter start; hires and separations are FLOWS during the quarter, so they never share an
+axis with employment. Quarterly rows sum twelve counties; county rows cover four quarters.
 
 ```
 index.html         page shell
