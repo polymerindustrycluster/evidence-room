@@ -152,7 +152,7 @@ for (const name of pages) {
      aria-label, drawn text that only repeats what is said already (an axis tick, or a label
      every word and number of which is in a mark's aria-label, the chart's description or
      its table view) is the same point read twice and must be aria-hidden. Drawn text that
-     says something nothing else does ("Akron 6% under the nation (0.94×)") must NOT be
+     says something nothing else does ("Akron 7% under the nation (0.93×)") must NOT be
      hidden, or the annotation is gone for a screen-reader user. The rule is written out
      here, not imported from picviz.js, so the gate does not take the renderer's word. This
      reads structure, not a screen reader. A chart whose marks are not all labelled is

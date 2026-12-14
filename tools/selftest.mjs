@@ -1148,7 +1148,7 @@ const CASES = [
 
   {gate: "access", page: "occupations", args: ["occupations"],
    expect: /chart #pay hides \d+ drawn annotation\(s\) that no mark, description or table carries/,
-   defect: "every drawn chart label hidden, taking occupations' \"Akron 6% under the nation (0.94×)\" out " +
+   defect: "every drawn chart label hidden, taking occupations' \"Akron 7% under the nation (0.93×)\" out " +
            "of the accessibility tree with nothing else saying it (Codex, 1 November 2026)",
    inject: s => s.replace('if (t.classList.contains("pv-tick") || saidAlready(t.textContent, said)) t.setAttribute',
                           'if (true) t.setAttribute')},
