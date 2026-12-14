@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — First and last years on eleven records, *atlas*
+
+**Correction, 14 December 2026:** Eleven records printed a first or last year one year late in the map hover, the screen-reader label and the records download. The federal mirror filed two collection years a year late (see the 4 December 2026 entry on the mirror), and these labels still carried its dates, though the page states its span in the corrected years. Five moved from 2021 to 2020: the last years of Terra State Community College, The Pennsylvania State University, Olympic College and Mount Wachusett Community College, and the first year of Edmonds College. Six moved from 2022 to 2021: the last years of Skagit Valley College, Elgin Community College, Davis Technical College, Schoolcraft Community College District and DePaul University, and the first year of the University of Wisconsin-Madison. No count, total or share changed. The record still lacks the 2022 cohort, and, as the 4 December entry says, a stopped record's last year can move either way when it is added.
+
+Affected pages: *atlas*.
+
 ## 2026-12-14 — Labels on records placed at a city centre, *atlas*
 
 **Correction, 14 December 2026:** Six records placed by hand at a city centre carried the label "pre-2009 closure" in the map hover and the records download. For two of them the label was false, because they still operate (Westlawn Institute of Marine Technology and the Red Wing campus of Minnesota State College Southeast). For two it was unsupported, because no closure is established (Chicago Manufacturing Institute and Northwest Pennsylvania Technical Institute). Those four labels now read "left the federal directory before 2009", the wording the page already uses for all seven of these records. The labels on the three confirmed closures (Akron Machining Institute and the two Acme Institute of Technology rows) stand. No figure changed.
