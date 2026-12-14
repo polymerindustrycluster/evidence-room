@@ -67,15 +67,18 @@ function tsv(path, headings) {
   });
 }
 
-function withdrawals(page, path, decisionsFile, base) {
+// A listed number must be on the base's page or on the recorded page the list was written against.
+function withdrawals(page, path, decisionsFile, base, recorded = () => []) {
   const allowed = new Map();
+  let seen;
+  const known = token => Object.hasOwn(base.numbers, token) || (seen ??= new Set(recorded())).has(token);
   const defaultList = join(tools, "..", "_data", "withdrawn", page + ".tsv");
   const list = path ?? (existsSync(defaultList) ? defaultList : undefined);
   if (!list) return allowed;
   const decisions = read(decisionsFile);
   const headings = new Set(decisions.split(/\r?\n/).filter(l => /^## \d{4}-\d{2}-\d{2}\s/.test(l)));
   for (const [token, reason, heading] of tsv(list, ["token", "reason", "decision"])) {
-    assert(tokenPattern.test(token) && !allowed.has(token) && Object.hasOwn(base.numbers, token),
+    assert(tokenPattern.test(token) && !allowed.has(token) && known(token),
       "bad withdrawn token: " + token);
     const exact = heading.startsWith("## ") ? heading : "## " + heading;
     assert(headings.has(exact), "withdrawal heading missing in head DECISIONS.md: " + exact);
@@ -233,7 +236,8 @@ export function result(base, head, observed, approved, accepted, view, numbers, 
   });
   const counts = Object.fromEntries(["TABLE", "CSV", "WITHDRAWN", "MISSING", "WEAK"].map(s =>
     [s, dropped.filter(d => d.status === s).length]));
-  return {dropped, unread, maps, issues, counts,
+  const gone = [...accepted.keys()].filter(token => !Object.hasOwn(base.numbers, token)).length;
+  return {dropped, unread, maps, issues, counts, listed: accepted.size, gone,
     failed: Boolean(counts.MISSING || issues.length || unread.some(r => r.status === "UNLISTED") || maps.some(m => m.fail))};
 }
 
@@ -273,6 +277,7 @@ function report(dir, {base, head, observed, seconds, view}, r) {
     "Baseline print precision recovered for " + Object.keys(observed.precision).length + "/" +
       Object.keys(base.numbers).length + " tokens. " + (observed.exactText ? "The rendered baseline text hash matched." :
         "The rendered baseline text hash differed. Tokens absent from the rerender use the dump's normalized precision."), "",
+    ...(r.listed ? [r.listed + " withdrawal entries; " + r.gone + " name a number this base no longer holds.", ""] : []),
     "## Missing", "", r.counts.MISSING ? r.dropped.filter(d => d.status === "MISSING").flatMap(d => ["- " + d.token, ...contexts(d)]).join("\n") : "None.", "",
     "## Weak matches", "", "Each match below needs a human to check what the number refers to. The TSV lists every location.", "",
     ...r.dropped.filter(d => d.status === "WEAK").flatMap(d => ["- " + d.token + " · " + d.hits.length +
@@ -357,7 +362,9 @@ async function check(page, options) {
     const before = build(checkout, baseCommit, temp, "base", page, env);
     const after = build(checkout, headCommit, temp, "head", page, env);
     const base = before.data, head = after.data;
-    const accepted = withdrawals(page, options.withdrawn, join(after.stage, "DECISIONS.md"), base);
+    const frozen = join(after.stage, "_data", "numbers-frozen");
+    const accepted = withdrawals(page, options.withdrawn, join(after.stage, "DECISIONS.md"), base,
+      () => existsSync(join(frozen, page + ".json")) ? Object.keys(dump(frozen, page).numbers) : []);
     const {numbers} = await import(pathToFileURL(after.numbersFile).href);
     const browser = await launch();
     try {
@@ -384,7 +391,7 @@ if (isMain(import.meta.url)) {
   let command;
   try {
     if (args.length === 1 && args[0] === "--selftest") {
-      command = async () => (await import("./_onetap-selftest.mjs")).selftest(result, withdrawals);
+      command = async () => (await import("./_onetap-selftest.mjs")).selftest(result, withdrawals, report);
     } else {
       const {values, positionals} = parseArgs({args, allowPositionals: true, options: {
         base: {type: "string"}, head: {type: "string"}, withdrawn: {type: "string"},
