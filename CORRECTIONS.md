@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — Labels on records placed at a city centre, *atlas*
+
+**Correction, 14 December 2026:** Six records placed by hand at a city centre carried the label "pre-2009 closure" in the map hover and the records download. For two of them the label was false, because they still operate (Westlawn Institute of Marine Technology and the Red Wing campus of Minnesota State College Southeast). For two it was unsupported, because no closure is established (Chicago Manufacturing Institute and Northwest Pennsylvania Technical Institute). Those four labels now read "left the federal directory before 2009", the wording the page already uses for all seven of these records. The labels on the three confirmed closures (Akron Machining Institute and the two Acme Institute of Technology rows) stand. No figure changed.
+
+Affected pages: *atlas*.
+
 ## 2026-12-13 — Occupations method notes on survey error, metro areas and the occupation set, *occupations*
 
 **Correction, 13 December 2026:** Three method notes were wrong. Not every cell carries a survey error: 11 of 104 metro cells are withheld. The Akron metro lies wholly inside the twelve counties. The 12 added occupations include one management and four production codes. No figure changes.

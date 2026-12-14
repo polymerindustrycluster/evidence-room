@@ -8,11 +8,11 @@ not mapped: its candidate institutions have not been individually verified — m
 unverified rows would put dots on a map that no claim could defend.
 
 Coordinates come from the IPEDS directory (same Urban Institute API, keyless). The
-directory trap from the registry applies: a year's file omits institutions that closed
+directory trap from the registry applies: a year's file omits institutions that stopped reporting
 before it, so each unitid is tried at 2023 and then at its own last active year. A row
 that still has no coordinate ships in the page's "not mapped" table rather than at a
-guessed location — with one exception class: closures old enough that no directory year
-carries coordinates (the field starts in 2009) get a hand city-centroid, and the row
+guessed location — with one exception class: records that left the directory before 2009, when its
+coordinate field starts, get a hand city-centroid, and the row
 says so in `coord_source`.
 
   python derive_atlas.py            (coords cached in ipeds_coords.json; delete to refetch)
@@ -32,16 +32,16 @@ OUT = os.path.join(HERE, "atlas_rows.json")
 API = "https://educationdata.urban.org/api/v1/college-university/ipeds/directory"
 UA = {"User-Agent": "PIC-evidence-room/1.0 (jswanson@greaterakronchamber.org)"}
 
-# Directory coordinates begin in 2009; institutions gone before then can never be
-# looked up. City centroids, stated as such. AMI's street address is in its 990s but a
+# Directory coordinates begin in 2009; records that left the directory before then can
+# never be looked up. City centroids, stated as such. AMI's street address is in its 990s but a
 # national dot map does not need it.
 HAND_COORDS = {
     200794: (41.0399, -81.5512, "hand: Akron OH city centroid — closed before the "
                                 "directory carried coordinates"),
-    143899: (41.8781, -87.6298, "hand: Chicago IL city centroid — pre-2009 closure"),
-    381848: (42.1292, -80.0851, "hand: Erie PA city centroid — pre-2009 closure"),
-    130703: (41.0534, -73.5387, "hand: Stamford CT city centroid — pre-2009 closure"),
-    174659: (44.5625, -92.5338, "hand: Red Wing MN city centroid — pre-2009 closure"),
+    143899: (41.8781, -87.6298, "hand: Chicago IL city centroid — left the federal directory before 2009"),
+    381848: (42.1292, -80.0851, "hand: Erie PA city centroid — left the federal directory before 2009"),
+    130703: (41.0534, -73.5387, "hand: Stamford CT city centroid — left the federal directory before 2009"),
+    174659: (44.5625, -92.5338, "hand: Red Wing MN city centroid — left the federal directory before 2009"),
     238139: (43.0167, -88.0070, "hand: West Allis WI city centroid — pre-2009 closure"),
     238148: (44.0886, -87.6576, "hand: Manitowoc WI city centroid — pre-2009 closure"),
 }
