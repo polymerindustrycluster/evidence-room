@@ -712,9 +712,9 @@
    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6",
    "filters": {
     "control CIP codes": "48.0508 Welding; 48.0501 Machine Tool; 15.0613 Manufacturing Eng Tech; 47.0303 Industrial Mechanics and Maintenance; 15.0303 Electrical/Electronic Eng Tech; 15.0805 Mechanical Eng Tech",
-    "rule": "The all-record peer script maps 30 and 31 to 1, 32 to 3 and 33 to 2. Substantive: >10 lifetime completions; active: a reported completion in 2023. Small: <=10; brief: inclusive first-to-last reporting span <=5; small-and-brief: both.",
+    "rule": "Substantive: >10 lifetime completions; active: a reported completion in 2023. Small: <=10; brief: inclusive first-to-last reporting span <=5; small-and-brief: both.",
     "control build": "The 2023 active-share comparison reads a held control_cips.json snapshot through derive_programs.py. The separate base-rate control was acquired by fetch_ipeds_control_baserate.py. A later live acquisition and a held census are not the same source vintage.",
-    "two populations": "The substantive reporting comparison uses 6,648 records, 3,185 active in 2023 (48%). The separate all-record base-rate snapshot uses 8,736 records; 2,051 small, 2,967 brief and 1,693 both. Its refetched substantive control was 3,178 of 6,685, rounding to the same 48%; matching rounded rates does not make the counts or source dates identical.",
+    "two populations": "The substantive reporting comparison uses 6,648 records, 3,185 active in 2023 (48%). The separate all-record base-rate snapshot uses 8,736 records; 2,051 small, 2,967 brief and 1,693 both. Its refetched substantive control was 3,178/6,685, rounding to the same 48%; matching rounded rates does not make the counts or source dates identical.",
     "limitations": "Missing years may alter threshold membership and the denominator on each side. Shared mirror gaps do not guarantee that error cancels in a ratio. These are descriptive reporting shares, not failure probabilities."
    },
    "script": "derive_programs.py, fetch_ipeds_control_baserate.py"

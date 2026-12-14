@@ -189,7 +189,7 @@ Object.assign(D.meta, {
     "doctoral programs. Established means more than ten recorded completions; active, at least one in 2023. Small means " +
     "ten or fewer; brief, a first-to-last span of five years or less, gaps included. The six peer trades follow the same " +
     "rules. None of these measures shows closure, failure or current capacity.",
-  row: "One row is one institution, program code and award level, with its completions in each of 32 counted years from 1991 to 2023, without 2022; " +
+  row: "One row is one institution, program code and award level, with its completions each year from 1991 to 2023, without 2022; " +
     "a year without completions does not drop it.",
   excludes: D.meta.excludes.replace(NONDEG, "Training that earns no IPEDS award is out of scope, though certificates count;"),
   size_control: "Ohio’s count in the plant box covers programs at every award level with more than ten recorded completions."});
