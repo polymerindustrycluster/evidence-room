@@ -789,3 +789,14 @@ for the dollars. It also fails if either metro has fewer than six in-between wag
 high-school bands read `ratio_by_metro` on the page and in their records, and it matches the dollars
 at the printed precision in all four metros. No published sentence or number changed, so there is no
 correction note.
+
+## 2026-12-14 — A one-tap withdrawal list is checked against the recorded page, not only the run's base
+
+Laborshed's list was written against base 4f1f213. A run from a newer base, where some listed
+numbers had already left the page, stopped as UNINSPECTABLE, because every listed number had to be
+on the run's base. A listed number must now be on the run's base or on the recorded page the list
+was written against (the frozen dump in `_data/numbers-frozen/`). A number on neither is a typo and
+still fails the run. The report says how many listed entries the run's base no longer holds. The
+old rule also stopped a stale list from excusing a number the page now means differently: a base
+that still holds a listed number now has it excused, so read the WITHDRAWN rows' base text in
+`report.tsv`. No published sentence or number changed, so there is no correction note.

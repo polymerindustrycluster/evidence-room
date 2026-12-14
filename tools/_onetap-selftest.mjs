@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {numbers} from "./numbers.mjs";
 
-export function selftest(result, withdrawals) {
+export function selftest(result, withdrawals, report) {
   const widths = [390, 1440];
   const downloads = widths.flatMap(width => [
     {width, file: "totals.csv", text: "Area,Jobs,Other\nAll,1732617,8\n"},
@@ -37,9 +40,43 @@ export function selftest(result, withdrawals) {
   unrelated.evidence.contexts["73"] = [localJobs];
   assert.equal(state(check(unrelated), "73").status, "MISSING");
   const decisions = new URL("../DECISIONS.md", import.meta.url);
-  assert.throws(() => withdrawals("laborshed", undefined, decisions, unrelated.base),
-    /bad withdrawn token: 378/);
-  console.log("PASS stale default list: rejected 378 before it could excuse 73 local jobs");
+  const heading = "2026-12-13 — Laborshed's peer comparison is retired, not republished";
+  const recorded = () => Object.keys(JSON.parse(readFileSync(
+    new URL("../_data/numbers-frozen/laborshed.json", import.meta.url), "utf8")).numbers);
+
+  // A base newer than the list's own holds only one listed number: 95.2% (still excused), not the other 23.
+  const newer = structuredClone(unrelated);
+  newer.base.numbers = {"95.2%": 1};
+  newer.evidence.contexts = {"95.2%": ["95.2% of the peers"]};
+  const list = withdrawals("laborshed", undefined, decisions, newer.base, recorded);
+  assert.equal(list.size, 24);
+  newer.accepted = [...list];
+  const later = check(newer);
+  assert(!later.failed);
+  assert.equal(state(later, "95.2%").status, "WITHDRAWN");
+  assert.equal(later.listed, 24);
+  assert.equal(later.gone, 23);
+  const scratch = mkdtempSync(join(tmpdir(), "onetap-selftest-"));
+  try {
+    report(scratch, {base: {page: "laborshed", commit: "base", numbers: newer.base.numbers}, head: {commit: "head"},
+      observed: newer.observed, seconds: "0", view: newer.view}, later);
+    assert.match(readFileSync(join(scratch, "report.md"), "utf8"),
+      /24 withdrawal entries; 23 name a number this base no longer holds/);
+    console.log("PASS newer base: 23 of 24 listed numbers already gone, the run completes and the report says 23");
+
+    // A token that was never on the page at the recorded base is a typo and still fails the run.
+    const table = token => {
+      const file = join(scratch, token + ".tsv");
+      writeFileSync(file, "token\treason\tdecision\n" + token + "\tTest row.\t" + heading + "\n");
+      return file;
+    };
+    assert.equal(withdrawals("laborshed", table("378"), decisions, newer.base, recorded).size, 1);
+    assert.throws(() => withdrawals("laborshed", table("7777"), decisions, newer.base, recorded),
+      /bad withdrawn token: 7777/);
+    assert.throws(() => withdrawals("laborshed", table("378"), decisions, newer.base),
+      /bad withdrawn token: 378/);
+    console.log("PASS typo: 7777 was never on the page, so the run fails; 378 was, so it stands");
+  } finally { rmSync(scratch, {recursive: true, force: true}); }
 
   const distinctive = only("1732617");
   assert.equal(state(check(distinctive), "1732617").status, "CSV");
