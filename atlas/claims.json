@@ -170,19 +170,23 @@
     },
     {
       "id": "atlas-dated-snapshot",
-      "text": "The page is stamped as a dated snapshot, in the eyebrow ('a dated snapshot, not refreshed') and under the map: the data file was built on 21 August 2026 and corrected once, on 1 September 2026, by a committed patch, and the script that built it is not in this repository. Added 4 October 2026 (review F§12): the README said the file has no producer and the page said nothing, so a reader met a rebuilt-looking page with no date on its data.",
-      "source": "meta.fetched and source_correction.applied in viz-data.json; README 'Rebuild the data'",
-      "assert": "D['meta']['fetched'] == '2026-08-21' and D['source_correction']['applied'] == '2026-09-01' and D['source_correction']['by'] == '_data/build/atlas_reprojection_patch.py'",
-      "actual": "(D['meta']['fetched'], D['source_correction']['applied'], D['source_correction']['by'])",
-      "falsified_if": "The data file is rebuilt or patched again without the two dates moving, or a producer script is written and the page keeps calling itself a snapshot that cannot be rebuilt. The counts binding fails if the stamp leaves the page.",
+      "text": "The page is stamped as a dated snapshot, in the eyebrow ('a dated snapshot, not refreshed') and under the map: the data file was built on 21 August 2026 and corrected on 1 September 2026 and again on 14 December 2026, by two committed patches, and the script that built it is not in this repository. Added 4 October 2026 (review F§12): the README said the file has no producer and the page said nothing, so a reader met a rebuilt-looking page with no date on its data. Reworded 14 December 2026: the page and the download note said the file was corrected once, on 1 September 2026, and now give both dates.",
+      "source": "meta.fetched, source_correction.applied and source_correction.years_refiled_on in viz-data.json; README 'Rebuild the data'",
+      "assert": "D['meta']['fetched'] == '2026-08-21' and D['source_correction']['applied'] == '2026-09-01' and D['source_correction']['by'] == '_data/build/atlas_reprojection_patch.py' and D['source_correction']['years_refiled_on'] == '2026-12-14'",
+      "actual": "(D['meta']['fetched'], D['source_correction']['applied'], D['source_correction']['by'], D['source_correction']['years_refiled_on'])",
+      "falsified_if": "The data file is rebuilt or patched again without the page's dates moving, or a producer script is written and the page keeps calling itself a snapshot that cannot be rebuilt. The counts binding fails if the stamp leaves the page.",
       "counts": [
         {
           "figure": "21 August 2026",
           "noun": ["built", "accessed"]
         },
         {
-          "figure": "1 September 2026",
+          "figure": "1 September",
           "noun": "corrected"
+        },
+        {
+          "figure": "14 December 2026",
+          "noun": ["corrected", "revised", "version"]
         }
       ]
     }

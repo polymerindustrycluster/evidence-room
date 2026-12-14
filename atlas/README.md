@@ -58,9 +58,10 @@ carries a `--check` that re-derives its table from the endpoint and fails on dri
 
 **The page says so too** (since 4 October 2026, review F§12): the eyebrow reads "a dated
 snapshot, not refreshed", and a line under the map gives the build date (21 August 2026),
-the one patch (1 September 2026) and the missing producer. `atlas-dated-snapshot` binds
-both dates to the page. Writing the producer would retire the stamp; it is not trivial,
-because its input database is not in this tree either.
+the correction dates (1 September 2026, and 14 December 2026 since the year-label patch below)
+and the missing producer. `atlas-dated-snapshot` binds the dates to the page. Writing the
+producer would retire the stamp; it is not trivial, because its input database is not in this
+tree either.
 
 The projection constants in the shipped file are the us-atlas ones (975×610, scale 1300,
 translate [487.5, 305]) — NOT d3's defaults. Whoever writes the projector will need them.
@@ -190,10 +191,11 @@ values, and that no record reads 2022; it fails on the file as it stood before t
 **What did not change.** A year label is not a count. 147 records, 41 conferring in 2023,
 35 jurisdictions, 20,052 completions, the top three and their 36.9%, every dot, colour and
 position are as they were. The twelve-row table in the page's no-script copy holds none of
-the eleven, so it is unchanged. The page's dated-snapshot line and `atlas-dated-snapshot` still
-read "corrected once, on 1 September 2026"; the file has since been patched a second time, for
-labels only. Moving that stamp is a change to page prose and is left to the owner. The relabel
-is dated in the file, the corrections log and the page footer.
+the eleven, so it is unchanged. The dated-snapshot line under the map and the notes in the
+downloads said the file was corrected once, on 1 September 2026. They now give both dates, 1
+September and 14 December, and `atlas-dated-snapshot` pins the second through
+`source_correction.years_refiled_on`. The relabel is also dated in the file, the corrections log
+and the page footer.
 
 **What is still wrong here and is not fixed.** The record lacks the 2022 cohort, so a record
 that stopped at the cohort now filed under 2021 may have a later last year once the 2022
