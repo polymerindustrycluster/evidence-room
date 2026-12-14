@@ -13,6 +13,7 @@
     {"pages": ["peers"], "pattern": "every county on this page is PIC-12", "correction": "2026-12-14 Jobs rank in the metro tip, withheld establishments and a footprint sentence"},
     {"pages": ["peers"], "pattern": "Establishments withheld", "correction": "2026-12-14 Jobs rank in the metro tip, withheld establishments and a footprint sentence"},
     {"pages": ["location-quotient"], "pattern": "on a fixed base and on the disclosed base", "correction": "2026-12-14 Names of the two bases in the paint table"},
+    {"pages": ["location-quotient"], "pattern": "all[\\s-]+disclosed", "correction": "2026-12-14 Names of the two bases in the paint table"},
     {"pages": ["scorecard"], "pattern": "among the fifty states and the District of Columbia", "correction": "2026-12-05 Geography in the national rank definition"},
     {"pages": ["patents"], "pattern": "every count on this page keys on the inventor['’]s correspondence address", "correction": "2026-12-05 Address filters in the application counts"},
     {"pages": ["peers"], "pattern": "It is what every number on this page counts",
