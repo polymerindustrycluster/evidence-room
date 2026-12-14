@@ -3,7 +3,7 @@
   "withdrawn": [
     {"pages": ["churn"], "pattern": "no records after",
      "correction": "2026-12-14 Churn: Michigan’s last quarter and the unit of the published rows"},
-    {"pages": ["churn"], "pattern": "(?<!Source row: )one \\(county, year, quarter\\) cell",
+    {"pages": ["churn"], "pattern": "one \\(county, year, quarter\\) cell",
      "correction": "2026-12-14 Churn: Michigan’s last quarter and the unit of the published rows"},
     {"pages": ["wages"], "pattern": "one \\(year, county, NAICS\\) cell",
      "correction": "2026-12-14 Wages: a withdrawn national total and the row definition"},

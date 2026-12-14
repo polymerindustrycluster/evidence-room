@@ -40,8 +40,9 @@ Source: BLS QCEW annual averages, 2015–2025. Coverage: the PIC-12 footprint �
 Northeast Ohio counties (Ashtabula, Cuyahoga, Geauga, Lake, Lorain, Mahoning, Medina,
 Portage, Stark, Summit, Trumbull, Wayne).
 
-**What a row is:** one (year, area, NAICS) cell; `US000` rows are national benchmarks;
-`weekly_wage` is average weekly wage per covered job — not a salary and not per person.
+**What a row is:** one (year, area, NAICS) cell, where the area is a county or `US000`, the
+national benchmark; `weekly_wage` is average weekly wage per covered job — not a salary and
+not per person
 
 ```
 index.html         story, chart descriptions and sources

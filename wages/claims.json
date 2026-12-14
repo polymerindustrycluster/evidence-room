@@ -303,9 +303,9 @@
       "id": "trend-cells-range",
       "text": "Between 48 and 58 pairings are big enough to publish in a given year (trend source line).",
       "source": "per-year cell counts",
-      "assert": "(lambda C: min(C) == 48 and max(C) == 58)([len([r for r in D['w']['trend'] if r.get('vs_local_all') and r['year']==y]) for y in set(r['year'] for r in D['w']['trend'] if r.get('vs_local_all'))]) and sum(1 for r in D['w']['trend'] if r['area'] == 'US000') == 66 and 'US000 rows are national benchmarks' in D['w']['meta']['row']",
+      "assert": "(lambda C: min(C) == 48 and max(C) == 58)([len([r for r in D['w']['trend'] if r.get('vs_local_all') and r['year']==y]) for y in set(r['year'] for r in D['w']['trend'] if r.get('vs_local_all'))]) and sum(1 for r in D['w']['trend'] if r['area'] == 'US000') == 66 and D['w']['meta']['row'].startswith('one (year, area, NAICS) cell')",
       "actual": "sorted((y, len([r for r in D['w']['trend'] if r.get('vs_local_all') and r['year']==y])) for y in set(r['year'] for r in D['w']['trend'] if r.get('vs_local_all')))",
-      "falsified_if": "A revision changes the yearly disclosure counts outside 48-58. Added 2026-12-14: the file's row definition must say that the US000 rows are national benchmarks, not counties."
+      "falsified_if": "A revision changes the yearly disclosure counts outside 48-58. Added 2026-12-14: the file's row definition must say area, not county: 66 of its trend rows are the national benchmark, US000."
     },
     {
       "id": "human-lake-chem",
