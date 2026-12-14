@@ -199,8 +199,10 @@ and the page footer.
 
 **What is still wrong here and is not fixed.** The record lacks the 2022 cohort, so a record
 that stopped at the cohort now filed under 2021 may have a later last year once the 2022
-cohort is added (CORRECTIONS.md, 4 December 2026). The patch moves labels. It adds no year and
-changes no total.
+cohort is added (CORRECTIONS.md, 4 December 2026). The mirror, read again on 14 December 2026,
+now serves 2022 and shows an award in that year for Elgin Community College, Davis Technical
+College and DePaul University, so their last year reads 2021 here until the record is rebuilt.
+The patch moves labels. It adds no year and changes no total.
 
 ## Phone layout revision, 2026-09-08
 
