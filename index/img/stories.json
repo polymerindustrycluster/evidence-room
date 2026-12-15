@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "5177bc61628702ad4149e45da427aa6122fe124ae40cde67916a5f9d5a8d4e35",
+    "inputs": "1de34931fc69d19f9845eae37b3c65bbc8b139526d99fe0ed59288d4e7f32c0c",
     "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the twelve together hold 87.8 percent of the jobs there.",
     "figure": {
       "value": "87.8%",
@@ -90,7 +90,7 @@
     }
   },
   "occupations": {
-    "inputs": "2083a7e515e6a0a5f4bf62ca6c3c018f257320d32b0943e84e97261f81a63ef1",
+    "inputs": "4140964589472019ed32ebe0d6d37bda4fbf7c151e3c9c49338dba4ddd81d58c",
     "alt": "A bar puts production occupations at no less than 58.7% of the industry’s national jobs, past the half mark. Below it, the fourteen largest occupations by share of those jobs. The largest, molding and casting workers, holds more of the industry than all engineers, scientists and technicians combined.",
     "figure": {
       "value": "58.7%",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "b2e4170dc262785c4f9c8db8a567aecea037fa913c9cde3fdfefba6c47fff521",
+    "inputs": "cef073238e81eb0f54f4993bc44d26eab31a3e8e866b5fb3c6fa35feee47276a",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",

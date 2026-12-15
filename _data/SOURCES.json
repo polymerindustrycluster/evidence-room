@@ -266,7 +266,7 @@
     "segment": "JT00 all jobs, using S000 all-industry totals. LODES origin-destination has three broad industry groups, but cannot isolate polymer industries.",
     "files": "main (both ends in state) plus aux (work in state, home out of state). Omitting aux makes the region look artificially self-contained.",
     "years": "2022, with 2019 as a pre-pandemic baseline",
-    "geography": "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal; peer comparison reads twelve states’ main files",
+    "geography": "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal",
     "note": "Both ends are addresses on file. The home end is a residence record, not evidence anyone travelled."
    },
    "terms": "Public domain. The Census Bureau asks to be cited as the source of the original data: https://www.census.gov/about/policies/citation.html",

@@ -1596,9 +1596,9 @@
    {
     "id": "2026-12-14-5",
     "date": "2026-12-14",
-    "title": "Laborshed: the years and places in the reproduction filters, laborshed",
+    "title": "Laborshed: the years and places in the reproduction filters, laborshed, sources",
     "first": "The Reproduce this box gave the years as \"2022\" and the geography as \"workplace end bounded to PIC-12; home end any county, in any state\".",
-    "pages": 1
+    "pages": 2
    },
    {
     "id": "2026-12-12-16",
@@ -2866,6 +2866,13 @@
     "date": "2026-12-14",
     "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
     "first": "Four statements on the page did not match its data or its own corrections.",
+    "pages": 2
+   },
+   {
+    "id": "2026-12-14-5",
+    "date": "2026-12-14",
+    "title": "Laborshed: the years and places in the reproduction filters, laborshed, sources",
+    "first": "The Reproduce this box gave the years as \"2022\" and the geography as \"workplace end bounded to PIC-12; home end any county, in any state\".",
     "pages": 2
    },
    {
