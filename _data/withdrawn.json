@@ -437,6 +437,18 @@
     {"pages": ["accountability", "cluster-health", "location-quotient", "occupations", "peers", "realwage", "scorecard", "sources", "value-per-worker", "wages"], "pattern": "uses 10, 11, 15, 16 and 18 for the same rungs",
      "correction": "2026-12-15 The national level codes in the QCEW record"},
     {"pages": ["programs"], "pattern": "same IPEDS pull|the identical rule, which is what makes",
-     "correction": "2026-12-15 Programs: what the peer-trade control is"}
+     "correction": "2026-12-15 Programs: what the peer-trade control is"},
+    {"pages": ["cost-scissors"], "pattern": "no known error direction|consumer prices for all of 2019|2026 carries the 2025 figure|2026 months carry the 2025 factor|direction of the resulting error is unknown",
+     "correction": "2026-12-15 Cost-scissors: prices after inflation, divided by the same month"},
+    {"pages": ["cost-scissors"], "pattern": "annual-CPI approximation|annual means of published months",
+     "correction": "2026-12-15 Cost-scissors: prices after inflation, divided by the same month"},
+    {"pages": ["cost-scissors"], "pattern": "gas still gave back the most|swaps crude and resin|feedstock still leads resin",
+     "correction": "2026-12-15 Cost-scissors: prices after inflation, divided by the same month"},
+    {"pages": ["cost-scissors"], "pattern": "up about 11%|inflation, about 11%|about 101 percent of its real rise|roughly back to its January 2019 price|Under it, resin is roughly back",
+     "correction": "2026-12-15 Cost-scissors: prices after inflation, divided by the same month"},
+    {"pages": ["sources"], "pattern": "use annual averages|general prices rose a quarter|carries the 2025 index into 2026|direction of error depends on subsequent prices|every link faces the same general inflation",
+     "correction": "2026-12-15 Sources: the worked example of deflation"},
+    {"pages": ["sources"], "pattern": "the page may stay nominal|a real rise of about 11 percent|sits essentially back at its 2019 level|forty percent became 11",
+     "correction": "2026-12-15 Sources: the worked example of deflation"}
   ]
 }

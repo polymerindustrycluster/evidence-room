@@ -962,6 +962,13 @@
   ],
   "cost-scissors": [
    {
+    "id": "2026-12-15-4",
+    "date": "2026-12-15",
+    "title": "Cost-scissors: prices after inflation, divided by the same month, cost-scissors",
+    "first": "The page put its July 2026 prices on a real basis with the ratio of consumer prices averaged over the eleven published months of 2025 to their average over all of 2019, though the bureau publishes the index for each month.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-14-23",
     "date": "2026-12-14",
     "title": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, cost-scissors, realwage, revisions",
@@ -3113,6 +3120,13 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-15-3",
+    "date": "2026-12-15",
+    "title": "Sources: the worked example of deflation, sources",
+    "first": "The basis section’s worked example deflated a monthly price index with yearly averages of consumer prices and carried the 2025 average into 2026, though the bureau publishes the index for each month.",
+    "pages": 1
+   },
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",

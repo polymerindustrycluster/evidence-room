@@ -35,7 +35,7 @@ corrections; its full producer remains in internal PIC-decks. See
 | `cluster-health/data/workplaces.json` | `cluster-health/derive_health.py --workplaces-only --source-dir CACHE/build --check` | Exact held-input reproduction, complete county-year coverage and comparison windows. This does not rebuild the other health measures. |
 | Programs and Atlas records | Read-only reconciliation with the held program census | Program annual series and all 147 Atlas institution totals reconcile. This is source verification, not proof of a complete Atlas rebuild path. |
 | `sources/data/registry.json` | `derive_sources.py` | Uses the shared registry and page data. A separately dated LQ reference snapshot is retained in `sources/reference-lq-2025.json`; validation preserves that published reference, not a fresh upstream acquisition. |
-| `cost-scissors/data/scissors.json` CPI dependency | `sync_scissors_deflator.py --check` (`--write` to synchronize) | Compares the copied deflator and explanation with verified federal CPI observations. Preserves all nominal price series; this is not a complete nominal-series rebuild. |
+| `cost-scissors/data/scissors.json` CPI dependency | `sync_scissors_deflator.py --check` (`--write --raw DIR` to synchronize) | Checks that the deflator is the same-month CPI-U table and that the explanation matches it; with `--raw DIR`, also checks it against the hashed BLS responses. Preserves all nominal price series; this is not a complete nominal-series rebuild. |
 
 Here `CACHE` denotes the private `evidence-room-data` checkout; build-script names without
 a page prefix are relative to `_data/build/`. Run commands from the public repository root.

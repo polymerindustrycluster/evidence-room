@@ -362,17 +362,17 @@
   },
   {
    "id": "src-deflator-flip",
-   "text": "Finished plastics and rubber prices reach 139.8 in cash and 111.0 deflated, peaking in July 2026 in cash but August 2022 in real terms. Resin at 125.4 in cash comes back to 99.6 deflated. The example carries 2025 CPI into 2026 as an approximation.",
-   "source": "cost-scissors/data/scissors.json series, deflated by verified federal-money/data/federal.json CPI observations",
-   "assert": "(lambda F: F['product']['nominal'] == 139.8 and F['product']['real'] == 111.0 and F['product']['cash_peak'] == '2026-07-01' and F['product']['real_peak'] == '2022-08-01' and F['resin']['nominal'] == 125.4 and F['resin']['real'] == 99.6 and tofixed(F['product']['real'] - 100, 0) == '11')(D['deflator'])",
+   "text": "Finished plastics and rubber prices reach 139.8 in cash and 105.4 deflated, peaking in July 2026 in cash but August 2022 in real terms. Resin at 125.4 in cash comes back to 94.6 deflated, below its January 2019 level. The example divides each month by CPI-U for the same month.",
+   "source": "cost-scissors/data/scissors.json series, deflated month by month by the CPI-U table in its deflator block; a month with no published index skipped",
+   "assert": "(lambda F: F['product']['nominal'] == 139.8 and F['product']['real'] == 105.4 and F['product']['cash_peak'] == '2026-07-01' and F['product']['real_peak'] == '2022-08-01' and F['resin']['nominal'] == 125.4 and F['resin']['real'] == 94.6 and tofixed(F['product']['real'] - 100, 0) == '5')(D['deflator'])",
    "actual": "(D['deflator']['product'], D['deflator']['resin'])",
    "falsified_if": "The peak stops moving under deflation, or resin stops crossing 100. Both are the lesson rather than decoration: the build fails in derive_sources.py before this claim runs if the peaks converge, because the section would then be teaching a difference that no longer exists. Resin crossing 100 is what makes 'gave the whole rise back' true in real terms and false in cash, which is the sharpest single case on the page. The literals in this assertion were added on 2026-09-01, when this sentence stopped being rendered from the registry at runtime and became text in index.html. While app.js printed it, the sentence could not disagree with the data; now it can, and this is the only thing standing between a refetch and a paragraph nobody re-read.",
    "counts": [
     {"figure": "139.8", "noun": "in cash"},
-    {"figure": "111.0", "noun": ["real index", "Deflated"]},
+    {"figure": "105.4", "noun": "Deflated"},
     {"figure": "125.4", "noun": "in cash"},
-    {"figure": "99.6", "noun": "deflated"},
-    {"figure": "about 11 percent", "noun": "real rise"}
+    {"figure": "94.6", "noun": "deflated"},
+    {"figure": "about 5 percent", "noun": "real rise"}
    ]
   },
   {

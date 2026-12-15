@@ -3,7 +3,7 @@
   "status": "PUBLISHED",
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-15",
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
@@ -375,7 +375,7 @@
    "filters": [
     [
      "series",
-     "CUUR0000SA0, monthly not-seasonally-adjusted all-items CPI-U, U.S. city average; years 2019-2025."
+     "CUUR0000SA0, monthly not-seasonally-adjusted all-items CPI-U, U.S. city average."
     ],
     [
      "annual_means",
@@ -387,7 +387,7 @@
     ],
     [
      "snapshot",
-     "BLS monthly response acquired 2026-09-08; response hash and annual monthly membership are carried in federal-money/data/federal.json cpi_observations. Future CPI revisions may change the result."
+     "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results."
     ],
     [
      "derivation",
@@ -3920,7 +3920,7 @@
   "base_year": "2019",
   "latest_year": "2025",
   "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2019&endyear=2025&annualaverage=true",
-  "caution": "2025 is the mean of eleven available monthly observations; October is unavailable. 2026 carries the 2025 index as an approximation.",
+  "caution": "2025 is the mean of eleven available monthly observations; October is unavailable.",
   "observations": {
    "meta": {
     "source": "BLS CPI-U CUUR0000SA0 monthly observations",
@@ -4069,7 +4069,7 @@
   "product": {
    "label": "PPI: plastics and rubber products manufacturing",
    "nominal": 139.8,
-   "real": 111.0,
+   "real": 105.4,
    "real_peak": "2022-08-01",
    "cash_peak": "2026-07-01",
    "unit": "index",
@@ -4078,8 +4078,8 @@
   "resin": {
    "label": "PPI: plastics material and resin manufacturing",
    "nominal": 125.4,
-   "real": 99.6,
-   "real_peak": "2021-10-01",
+   "real": 94.6,
+   "real_peak": "2021-08-01",
    "cash_peak": "2022-06-01",
    "unit": "index",
    "stage": "resin"
