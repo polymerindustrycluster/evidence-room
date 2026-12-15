@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "dc72f04bcdf4570e91fc09c17b0813c7f300d070f5ef9743a294545da06ca19d",
+    "inputs": "0efbc795d08b1931702ee353dc8c71a30e2f7d63153bc2161424eb0d5cd8d542",
     "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
       "value": "1.2 years",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "33ab60068abce1bf4aed9b655ff7960b101b127beed6f32dfd7ea2ed8dc164e5",
+    "inputs": "77d5bbe03469882606280473518ecd1dcb5de8394c4d2b08e84646d9c75738fd",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "98732cad5536cdb35d33a61d8e228d3bb33d9c3b7a7f67b25b153a8ed6855615",
+    "inputs": "80b9427176da713f4e840c733ff628a7144754eaff6e774cbb400190b09416bf",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
