@@ -11,9 +11,9 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
-## 2026-12-14 — The footprint notice and the four cities, *patents*
+## 2026-12-14 — What the notice and the row definition say about the four cities, *patents*
 
-**Correction, 14 December 2026:** The methods box said “the regional city list on this page uses PIC-12, the earlier twelve-county footprint”, but the four cities are matched by name, with no state, country or county filter, so they do not use PIC-12. The match is on the city name in the inventor’s correspondence address, for Akron, Cleveland, Canton and Youngstown; under Limitations the same box already called the four cities anchors and never a regional total. The notice now reads “the four cities are anchors, not PIC-12, the earlier twelve-county footprint”. Patents stays on the list of pages awaiting re-derivation on PIC-18. No figure, chart or headline changes. **Cause:** the sentence the shared script holds for this page said the city list used PIC-12.
+**Correction, 14 December 2026:** The methods box said “the regional city list on this page uses PIC-12, the earlier twelve-county footprint”, but the four cities are matched by name, with no state, country or county filter, so they do not use PIC-12. The match is on the city name in the inventor’s correspondence address, for Akron, Cleveland, Canton and Youngstown; under Limitations the same box already called the four cities anchors and never a regional total. The notice now reads “the four cities are anchors, not PIC-12, the earlier twelve-county footprint”. The row definition in the same box said “in each of the four metro anchor cities”, though the 2 December correction had withdrawn “metros” for these cities; it now says “in each of the four anchor cities”. Patents stays on the list of pages awaiting re-derivation on PIC-18. No figure, chart or headline changes. **Cause:** the sentence the shared script holds for this page said the city list used PIC-12.
 
 Affected pages: *patents*.
 

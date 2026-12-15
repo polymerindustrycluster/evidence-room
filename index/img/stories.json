@@ -72,7 +72,7 @@
     }
   },
   "patents": {
-    "inputs": "8875e63e3caad7b4608ad9ab95c8c5ecde62d32de328b9d7be13e270ed75d4dd",
+    "inputs": "fe4270fb4d1ae124fd561b4b76863fe18561c82be4e4a32fc58c40126c09030d",
     "alt": "Line chart of patent applications indexed to 2015, on a vertical scale cropped to the lines and not starting at zero, with a dashed rule at the 2015 level of 100. American all-technology filings end 2023 at 98.4 and Ohio’s at 87.5; American polymer filings end at 78.2 and Ohio’s at 75.2, the two polymer lines falling together far below the other pair.",
     "figure": {
       "value": "342",
