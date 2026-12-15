@@ -433,6 +433,10 @@
     {"pages": ["sources"], "pattern": "is not present in _data/build|Restore the derivation script|One derivation step is missing",
      "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
     {"pages": ["accountability", "cluster-health", "occupations", "scorecard", "sources"], "pattern": "400510 \\(materials chemistry\\)|materials chemistry · adjacent",
-     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"}
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
+    {"pages": ["accountability", "cluster-health", "location-quotient", "occupations", "peers", "realwage", "scorecard", "sources", "value-per-worker", "wages"], "pattern": "uses 10, 11, 15, 16 and 18 for the same rungs",
+     "correction": "2026-12-15 The national level codes in the QCEW record"},
+    {"pages": ["programs"], "pattern": "same IPEDS pull|the identical rule, which is what makes",
+     "correction": "2026-12-15 Programs: what the peer-trade control is"}
   ]
 }

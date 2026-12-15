@@ -6,8 +6,8 @@ the same substantive-program rule. The scope is three named polymer CIPs, 1991�
 with the federal mirror's years corrected (see below). This is not a count of all polymer teaching or current capacity.
 
 Sources: IPEDS completions by six-digit CIP via the Urban Institute Education Data API
-(the polymer-programs-db census build of 2026-08-21); the same pull re-run for six peer
-technician CIPs as a control; College Scorecard field-of-study earnings and debt for the
+(the polymer-programs-db census build of 2026-08-21); a comparison set from six peer
+technician CIPs; College Scorecard field-of-study earnings and debt for the
 one polymer CIP the Scorecard publishes unsuppressed.
 
 **What a row is:** one (institution, program CIP, award level) with a completions count for
@@ -75,8 +75,7 @@ It refuses to write unless it first reproduces the page's own published 2023 act
   cancellation in the ratio between fields.
 - **The active-share comparison is a construct, and the construct is stated**: substantive =
   more than ten lifetime completions; active = a completion in 2023. Moving the threshold
-  moves the rates; the control
-  uses the identical rule, which is what makes the comparison a comparison.
+  moves the rates.
 - **The 2020 certificate recode is corrected before counting.** Uncorrected, it splits
   continuous programs and manufactures a phantom 2018–19 closure wave — written up,
   investigated, and retracted in the census's `STORY-SPEC.md`, and the retraction is more
