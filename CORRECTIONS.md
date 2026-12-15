@@ -13,7 +13,7 @@ page, the figure, and what you think it should be.
 
 ## 2026-12-15 — Programs: what the peer-trade control is, *programs*
 
-**Correction, 15 December 2026:** The page’s source list called the peer-trade control “the same IPEDS pull re-run for six peer technician CIPs as a control”. The correction of 14 December deleted a statement on another page that the control used the census’s selected years and award-level treatment, because this repository cannot show it; the control is a separate held snapshot. The line now reads “an IPEDS comparison set from six peer technician CIPs”. The page’s data file carried the same wording and now carries the new one. No figure, chart or headline changed.
+**Correction, 15 December 2026:** The page’s source list called the peer-trade control “the same IPEDS pull re-run for six peer technician CIPs as a control”. The correction of 14 December deleted a statement on another page that the control used the census’s selected years and award-level treatment, because this repository cannot show it; the control is a separate held snapshot. The line now reads “an IPEDS comparison set from six peer technician CIPs”. The page’s data file carried the same wording and now carries the new one. Its note on the refetched control began “same rule, different pull dates”; it now begins “different pull dates”. In the page’s claims file, the source of the spine claim said “control_cips.json: same rule, same years, same certificate canonicalisation on both sides”; the clause after the file name is deleted. The claim on peer-trade records said the 2023 active-share comparison “uses an earlier pull with the same rule”; it now says “uses an earlier pull”. No figure, chart or headline changed.
 
 Affected pages: *programs*.
 

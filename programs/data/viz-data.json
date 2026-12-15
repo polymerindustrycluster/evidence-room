@@ -271,7 +271,7 @@
      "refetched_ever": 6685,
      "published_still": 3185,
      "refetched_still": 3178,
-     "note": "same rule, different pull dates (census 2026-08-21, this file live); the rate reproduces to the point, the counts to within 0.6%. The page keeps the census figure for the 2023 active-share comparison so one number has one producer."
+     "note": "different pull dates (census 2026-08-21, this file live); the rate reproduces to the point, the counts to within 0.6%. The page keeps the census figure for the 2023 active-share comparison so one number has one producer."
     }
    }
   },
