@@ -489,7 +489,7 @@ document.getElementById("stagesrc").innerHTML =
   + `${esc(S.outlays.no_record.name)}&rsquo;s ${usd(S.outlays.no_record.amount)} award `
   + `has no record there and the ${usd(S.outlays.not_federal.amount)} state grant is not `
   + `a federal award, so neither is in the payment figure. `
-  + `The two named gaps come from the register&rsquo;s own reconciliation note. `
+  + `The two named gaps come from the register&rsquo;s reconciliation note. `
   + `<b>${esc(D.meta.caution)}</b>`;
 
 /* ============================================================== C. the coalition register
