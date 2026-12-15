@@ -16,7 +16,7 @@ whether it needs a key, how you get it, its licence, and every page here that re
 index.html               page shell
 styles.css               page-local CSS
 app.js                   renders the register and worked figures from data/registry.json (nothing in the register is typed here)
-data/registry.json       THE DATA (123 KB). Edit the builder, not this.
+data/registry.json       THE DATA. Edit the builder, not this.
 reference-lq-2025.json   dated LQ reference snapshot, read 1 September 2026
 ROADMAP.md               what shipped, what is deferred, and how each deferred piece gets built
 claims.json              35 assertions, re-run by _data/build/verify_claims.py
@@ -46,9 +46,10 @@ reports a catalog-mtime error. That is a known exception, not a content failure.
 - **This page hands over method, not data.** It republishes no source. Following it gives
   you the same numbers for your own region, not these.
 - **The register lists only sources behind analyses published here.** Totals as generated:
-  31 sources, 23 pages, 59 build scripts. Six sources have no endpoint (internal records
-  such as the vault and grant agreements); five need a key (cbp, fred, qwi,
-  scorecard_fos_polymer, uspto). Eight pages rest on a single source.
+  55 sources, 28 pages, 71 build scripts. Six sources have no endpoint (internal records
+  such as the vault and grant agreements); nine need a key (bea_sagdp2, cbp,
+  census_state_hs_exports, eia_prices, fred, patentsview_inventor_links, qwi,
+  scorecard_fos_polymer, uspto). Seven pages rest on a single source.
 - **How you get a source is derived from the endpoint’s shape, not declared.** The tests
   run in order and the order decides some answers: no endpoint is an internal record, then a
   file extension is a bulk download, then an `api` path segment is an API request, then a
@@ -56,7 +57,7 @@ reports a catalog-mtime error. That is a known exception, not a content failure.
   `meta.definition` so a reader can disagree with a label.
 - **The plain-language “what it cannot tell you” lines are hand-written editorial text.** The build fails if a source lacks one.
 - Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0.
-  The footer gives both credits and licence links. Sixteen entries record terms alone.
+  The footer gives both credits and licence links. 22 entries record terms alone.
   Two record both terms and a licence.
 - **The double-count arithmetic reads `wages/data/wages.json`,** not this folder’s data.
   Change wages and this page must be rebuilt.
@@ -64,8 +65,7 @@ reports a catalog-mtime error. That is a known exception, not a content failure.
 ## Corrections naming this page
 
 `CORRECTIONS.md`: dated wording on present-tense claims (2026-10-05); the grant documents as
-sources; and churn’s false QCEW credit (2026-10-07), after which QCEW feeds eight of 23
-pages, not nine.
+sources; and churn’s false QCEW credit (2026-10-07).
 
 ## Run and publish
 

@@ -1,6 +1,14 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["sources"], "pattern": "concentration, pay, federal money|the basis section, federal money|numbers the same rungs 55 to 58",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
+    {"pages": ["sources"], "pattern": "USAspending publishes every federal award|Look any of them up by the identifier",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
+    {"pages": ["sources"], "pattern": "Count the adjacent codes too|from the same institutions in the same years",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
+    {"pages": ["sources"], "pattern": "the first award in the table above|The table lists common substitutions|Everything else on the list is a literal substitution|Two of the seven above carry|paths in the register below",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
     {"pages": ["accountability"], "pattern": "Paid out \\(federal lines\\)|covers the federal award lines|published for the federal lines only",
      "correction": "2026-12-14 Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep"},
     {"pages": ["accountability"], "pattern": "in the twelve counties PIC covers|the 12 PIC counties",
