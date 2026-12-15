@@ -191,9 +191,9 @@ values, and that no record reads 2022; it fails on the file as it stood before t
 **What did not change.** A year label is not a count. 147 records, 41 conferring in 2023,
 35 jurisdictions, 20,052 completions, the top three and their 36.9%, every dot, colour and
 position are as they were. The twelve-row table in the page's no-script copy holds none of
-the eleven, so it is unchanged. The dated-snapshot line under the map and the notes in the
-downloads said the file was corrected once, on 1 September 2026. They now give both dates, 1
-September and 14 December, and `atlas-dated-snapshot` pins the second through
+the eleven, so it is unchanged. The dated-snapshot line under the map said the file was
+corrected once, on 1 September 2026, and the notes in the downloads gave that date alone. The
+line and the notes now give both dates, 1 September and 14 December, and `atlas-dated-snapshot` pins the second through
 `source_correction.years_refiled_on`. The relabel is also dated in the file, the corrections log
 and the page footer.
 
