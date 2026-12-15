@@ -297,6 +297,12 @@
     {"pages": ["timeline"], "pattern": "placed mid-period rather than pretending to a day",
      "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
     {"pages": ["timeline"], "pattern": "Show the 12 most recent only",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["sources"], "pattern": "what the region invented",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["sources"], "pattern": "Naming a first",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["sources"], "pattern": "always look like a collapse",
      "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"}
   ]
 }
