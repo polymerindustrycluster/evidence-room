@@ -38,7 +38,7 @@ const DOWN = CAT[1], UP = "#0C6473";
 
 /* ------------------------------------------------------------- the vintage record
 
-   D.all is every value ever published: one row per (series, reference month, vintage).
+   D.all is every version on record: one row per (series, reference month, vintage).
    Rebuilding first/latest from it rather than from D.periods keeps the 14 months that
    were never revised in the picture — they are published months with one archived
    vintage, and dropping them would quietly inflate every share on the page. */
@@ -296,7 +296,7 @@ function panel(svg, s, box, o) {
        ? `<span class="v">${pc2(r)}</span> across
           <span class="v">${r.revisions}</span> revision${r.revisions === 1 ? "" : "s"}`
        : "one version on record"}`,
-    `${SHORT[s]} ${mon(r.date)}: ${r.first} to ${r.latest}, ${pc2(r)}`));
+    `${SHORT[s]} ${mon(r.date)}: ${r.first} to ${r.latest}, ${r.revisions ? pc2(r) : "one version on record"}`));
 }
 
 function drawSmall() { MOBILE.matches ? drawSmallStacked() : drawSmallWide(); }
@@ -675,10 +675,9 @@ await PV.methodology({page: "revisions",
     "Quarterly Workforce Indicators, the federal count of hires and separations behind " +
     "the churn page, can revise their full history when the underlying state records " +
     "are revised, and this page has not measured how far they move.",
-  caution: "The most recent vintage on each chart is itself an estimate and will be " +
-    "revised again. ‘Final’ is not a status these series have, and the newest months " +
-    "carry the smallest revisions only because they have had the least time to be " +
-    "revised. The six-month settling figure in the closer counts calendar months and is what a seven-year archive " +
+  caution: "The most recent vintage on each chart is itself an estimate and may be " +
+    "revised again. ‘Final’ is not a status these series have, and recent months " +
+    "have had less time for revisions. The six-month settling figure in the closer counts calendar months and is what a seven-year archive " +
     "shows, not a rule the BLS publishes: a benchmark revision could reach further back " +
     "than anything in this record has. This record also straddles a change of policy. " +
     "Before 14 December 2021 a reference month was revised once, four months after its " +
