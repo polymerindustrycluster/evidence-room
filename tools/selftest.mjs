@@ -577,13 +577,14 @@ const CASES = [
    defect: "NEO-14 naming the chain register's PIC-12+2 counties",
    inject: s => s.replace("PIC-12+2 · Aug 2026", "NEO-14 includes Columbiana and Tuscarawas · Aug 2026")},
 
-  {gate: "style", page: "accountability", args: ["accountability"], expect: /correction-newer-folded: Correction, 13 December 2026/,
+  {gate: "style", page: "accountability", args: ["accountability"], expect: /correction-newer-folded: Correction, 31 December 2099/,
    defect: "a superseded note shown alone while the newer notes fold under Earlier corrections " +
            "(accountability showed its 29 September note and folded the 2 November one, PR #100)",
-   /* A newer note placed below the first moves into the fold. It is newer than every log note,
-      so the log adds none above it (footers now merge the log, PR #101). */
+   /* A newer note placed below the first moves into the fold. Its date is one no log note can
+      pass, so the log adds none above it (footers now merge the log, PR #101): a 13 December
+      date stopped firing the day the log gained a 14 December note for this page. */
    inject: s => s.replace("counts moved back a year. No number changed.</p>", "$&\n      <p>Correction, " +
-     "13 December 2026. Was: a newer note. Is: folded.</p>")},
+     "31 December 2099. Was: a newer note. Is: folded.</p>")},
 
   {gate: "style", page: "peers", args: ["peers"],
    defect: "a bare acronym on first reference: AP's define-on-first-reference law, the " +
