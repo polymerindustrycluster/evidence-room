@@ -14,8 +14,8 @@ index.html                    page shell
 styles.css                    page-local CSS (a few lines)
 app.js                        charts and table views
 data/collaboration.json       THE DATA (7 KB). Edit the builder, not this.
-claims.json                   7 assertions, re-run by _data/build/verify_claims.py
-                              (1 is verify: manual)
+claims.json                   8 claims, 7 automated and 1 manual, re-run by
+                              _data/build/verify_claims.py
 ```
 
 There is no `shots/` folder.
@@ -38,14 +38,15 @@ index has since changed.
 
 ## Two instruments, one proposition
 
-Publications and federal awards are independent measures of the same question, which makes
+Publications and NSF awards are independent measures of the same question, which makes
 this triangulation rather than juxtaposition, and they can disagree.
 
-- Coauthorship: 208 works name both, 8 classified in polymers and 11 in biomaterials.
+- Papers naming both: 208, 8 classified in polymers and 11 in biomaterials.
   Peak 29 in 2018; 6 in 2025.
 - Joint NSF awards, found two ways: one award with a PI and co-PI at the two domains, or two
-  “Collaborative Research” awards with identical normalized titles. The page counts three
-  projects worth $3,412,585. No new joint award started after 2017.
+  “Collaborative Research” awards with identical normalized titles. The page counts only NSF
+  “Collaborative Research” pairs with a different lead researcher at each university: three
+  projects worth $3,412,585. Through 2025, the newest started in 2017.
 
 ## Read before quoting anything from this page
 
@@ -57,7 +58,7 @@ this triangulation rather than juxtaposition, and they can disagree.
 - **A falling count has two other explanations,** so each university’s own output is carried
   beside it: indexing lag, and one partner shrinking. The page reports papers naming both as a
   share of Akron’s output. The controls cannot exclude different indexing delays for the
-  joint subset (`col-not-indexing-lag`).
+  papers naming both (`col-not-indexing-lag`).
 - **The window ends at the last complete publication year,** set by hand in `fetch_collab.py`
   and guarded by `col-no-new-joint-award`.
 - **Polymers are a classification, not a keyword.** The unbounded count is published beside
