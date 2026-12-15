@@ -31,11 +31,11 @@
       Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-14">14 December 2026</time>. <span data-pv-corr-sum>54 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/sources/index.html">repository history</a>). See them in the <a href="../corrections/?page=sources">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-15">15 December 2026</time>. <span data-pv-corr-sum>55 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/sources/index.html">repository history</a>). See them in the <a href="../corrections/?page=sources">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>NAICS 326 · Summit County, Ohio · 2025 annual avg · BLS QCEW</li></ul>
 <p>Other figures on this page:</p><ul><li>The 55-source register: sources · PIC Evidence Room · 5 Dec 2026 · SOURCES.json</li><li>The 20,846 jobs that appear twice when every PIC-12 code is added: NAICS 325 and 326 · PIC-12 · 2025 annual avg · BLS QCEW</li></ul>
 <p><b>This finding breaks if:</b> Following this recipe no longer gives the 3.27 the bureau publishes for Summit County.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Free files rebuild Summit’s plastics and rubber 3.27×</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-14">14 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/sources/">https://polymerindustrycluster.github.io/evidence-room/sources/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>Free files rebuild Summit’s plastics and rubber 3.27×</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-15">15 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/sources/">https://polymerindustrycluster.github.io/evidence-room/sources/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
     <p class="fig-title">The rebuild matches the bureau to two decimals</p>
@@ -604,7 +604,7 @@
     <ol class="steps">
       <li>
         <h3>Ask by category, with a POST</h3>
-        <p>USAspending publishes every federal award. The endpoint that answers
+        <p>USAspending publishes federal awards. The endpoint that answers
           &ldquo;how much, cut by X&rdquo; takes a POST with a JSON body, and the category
           is part of the path rather than the body: <b class="code">naics</b> and
           <b class="code">county</b> are the two this site asks for.</p>
@@ -693,7 +693,7 @@
           addition as well as the parts.</p>
         <div id="edalist"></div>
         <p class="warn"><b>The fiscal year in an identifier is the year of the award
-          action, not the year of the programme.</b> Two of the seven above carry
+          action, not the year of the programme.</b> Two of the seven carry
           <b class="code">ED24</b> rather than <b class="code">ED25</b>, on the same
           designation. Sorting or filtering by the digits in an id will silently split a
           programme in half.</p>
@@ -713,16 +713,15 @@
           identifier, and a real award number handed to it directly returns a bare
           <b class="code">404</b> rather than an error that explains itself. Ask the search
           endpoint for the internal id first. It is a POST, and it is a different endpoint
-          from the <b class="code">{category}</b> paths in the register below.</p>
+          from the <b class="code">{category}</b> paths.</p>
         <pre class="endpoint">POST https://api.usaspending.gov/api/v2/search/spending_by_award/
 {"filters": {"award_ids": ["ED25HDQ0G0038"],
              "award_type_codes": ["02", "03", "04", "05"]},
  "fields": ["Award ID", "Recipient Name", "Award Amount", "generated_internal_id"]}</pre>
         <p>That reply carries <b class="code">generated_internal_id</b>, and it carries
           <b class="code">Award Amount</b> as well, which is often the whole answer: for
-          the first award in the table above it comes back as 11,122,386, the figure
-          printed beside it. Feed the internal id to the award endpoint for the full
-          record, where the obligation is <b class="code">total_obligation</b> and the
+          BioVerde&rsquo;s <b class="code">ED25HDQ0G0038</b> it comes back as 11,122,386. Feed
+          the internal id to the award endpoint for the full record, where the obligation is <b class="code">total_obligation</b> and the
           number you started from is <b class="code">fain</b>.</p>
         <pre class="endpoint">https://api.usaspending.gov/api/v2/awards/{generated_internal_id}/</pre>
         <p>Neither agency needs registration. This is the cheapest verification on the
@@ -784,12 +783,11 @@
 <section class="band" id="sec-swap" data-nav="Run it on your region">
   <div class="wrap">
     <h2>Running all of this on your own region</h2>
-    <p class="lede">The regional examples use twelve Northeast Ohio counties. The table lists common
-      substitutions and marks the two you supply.</p>
+    <p class="lede">The regional examples use twelve Northeast Ohio counties.</p>
     <div id="swaplist"></div>
     <p class="note"><b>Choose your counties and industries.</b> Look up any county FIPS or
       industry code the repository does not supply. The classification section below explains
-      how to choose industry codes. Everything else on the list is a literal substitution.</p>
+      how to choose industry codes. Everything else is a literal substitution.</p>
   </div>
 </section>
 
@@ -809,8 +807,8 @@
       after the person who built the analysis has moved on.</p>
     <p class="body" id="checkidea">
       Across the <span id="articlecount"></span>article pages, excluding the hub, this tally carries
-      <b>597</b> claims. The hub adds 7, making 604 across all 30 site pages.
-      Of the 597 article claims, 575 are re-run
+      <b>583</b> claims. The hub adds 7, making 590 across all 30 site pages.
+      Of the 583 article claims, 561 are re-run
       against the shipped data in the verification suite, so a change in those files can make an assertion fail. The other 22 rest on manual review. The automated check skips them. This page alone carries 35.</p>
     <p class="body"><b>What the conditions prove, and what they do not.</b> They run
       against the data a page shipped with, so a green board means the registered
@@ -922,9 +920,9 @@
       judgement is inspectable instead of baked in.</p>
     <p class="body" id="cipmath">
       Counting only the three core codes, the region&rsquo;s universities awarded
-      <b>1,175</b> degrees between 2014 and 2023, across eight programmes. Count the
-      adjacent codes too and it is <b>1,432</b> across thirteen: a pipeline 22% larger, from
-      the same institutions in the same years, because a line moved.</p>
+      <b>1,175</b> degrees between 2014 and 2023, across eight programmes. Add the five
+      materials programmes and it is <b>1,432</b> across thirteen: a pipeline 22% larger in
+      the same years, because a line moved.</p>
     <p class="body">Neither answer is wrong. Publishing one without saying which line was
       drawn is.</p>
 

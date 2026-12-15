@@ -1353,7 +1353,7 @@ def build():
         {"what": "The industry code set",
          "ours": ", ".join(wage["register_naics"]),
          "yours": "the codes your own plants file under",
-         "where": "concentration, pay, federal money", "supply": True,
+         "where": "the measurement register", "supply": True,
          "note": "A judgment rather than a lookup. The classification section below is the "
                  "method: start from the plants, test each code, keep the boundary calls "
                  "in a named group."},
@@ -1364,8 +1364,8 @@ def build():
         {"what": "The aggregation level", "ours": "75 for a three-digit code",
          "yours": "the rung matching YOUR code’s digit length",
          "where": "concentration, pay", "supply": False,
-         "note": "County file: 74 sector, 75 three-digit, 76 four, 77 five, 78 six. A "
-                 "state file numbers the same rungs 55 to 58."},
+         "note": "County file: 74 sector, 75 three-digit, 76 four, 77 five, 78 six. "
+                 "State file: 55 three-digit, 56 four, 57 five, 58 six."},
         {"what": "The ownership", "ours": "own_code 5, private",
          "yours": "unchanged", "where": "concentration, pay", "supply": False,
          "note": "Industry rows are selected at own_code 5. The national denominator rows "
@@ -1378,7 +1378,7 @@ def build():
          "where": "labour shed", "supply": False,
          "note": "For all jobs, use the main and aux OD files for each work state."},
         {"what": "The deflator base year", "ours": deflator["base_year"],
-         "yours": "any year you name and keep", "where": "the basis section, federal money",
+         "yours": "any year you name and keep", "where": "the basis section",
          "supply": False,
          "note": "Any base is defensible. Printing which one you used is not optional."},
     ]
