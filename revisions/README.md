@@ -5,7 +5,7 @@ decision?**
 
 Source: ALFRED, the archival vintage record behind FRED, 2019–2026.
 
-**What a row is:** one series and one reference month, carrying every value ever published
+**What a row is:** one series and one reference month, carrying the versions on record
 for it
 
 Three series, all named in the headline and all drawn:
@@ -21,7 +21,7 @@ index.html          page shell
 styles.css          page-local CSS: figure chrome, stat band, mobile re-layout
 app.js              charts and interaction
 data/revisions.json THE DATA (154 KB). Edit the builder, not this.
-claims.json         22 falsifiable assertions: 20 re-run on every build, 2 manual
+claims.json         23 falsifiable assertions: 20 re-run on every build, 3 manual
 shots/              desktop.png, mobile.png
 ```
 
@@ -49,7 +49,7 @@ Raw pulls live beside that script so a derivation can be re-run without re-fetch
   and −0.01% is not counted. Claim `rev-mom-flips` guards all three counts.
 - This does not generalise, and the page no longer claims a size for how far other sources
   move. QWI restates whole histories when it re-benchmarks (documented program behaviour,
-  carried as the one manual claim, `qwi-restates-history`); how far those restatements
+  carried as a manual claim, `qwi-restates-history`); how far those restatements
   actually move a published number is **unmeasured here**. Running this method against the
   employment series is the follow-up and the page's closing ask.
 - **Open data need:** archived QWI and county-employment vintages. Nothing in this repo

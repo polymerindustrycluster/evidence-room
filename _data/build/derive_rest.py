@@ -246,7 +246,7 @@ out("revisions", "revisions.json", {
              # Masthead date: the newest vintage in the archive (as_of, not fetched: the
              # vintage date is when ALFRED published it, not when we pulled it).
              "as_of": max(r["vintage_start"] for r in v),
-             "row": "one (series, reference month) with every value ever published for it",
+             "row": "one (series, reference month) with the versions on record for it",
              "why": "A published number is an estimate that keeps moving. Charts normally show "
                     "only the latest vintage, which hides that entirely.",
              "span": [min(r["date"] for r in revised), max(r["date"] for r in revised)]

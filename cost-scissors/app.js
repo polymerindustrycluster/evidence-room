@@ -121,8 +121,8 @@ const rows = S.filter(s => s.retraced !== null && s.stage !== "context")
    of the units this page builds on top of it are defined on the nominal series: the share
    of a rise given back, and the gap between two same-based indexes. Deflating them all
    would be a different page. The reason the comparison still stands is that the finding
-   is an ORDERING between links of one chain, and every link is deflated by the same
-   general inflation, so the ranking survives. That is checked, not assumed:
+   is the ORDERING of the three stages, and every link is deflated by the same
+   general inflation, so that ranking survives (crude and resin swap inside it). That is checked, not assumed:
    cs-nominal-ordering-holds re-runs the whole ladder in real terms and fails if the
    stage ordering breaks.
 
