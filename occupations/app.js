@@ -73,8 +73,8 @@ const SHORT = {
   "51-9197": "Tire builders", "49-9041": "Industrial machinery mechanics",
   "49-9071": "Maintenance and repair workers", "43-5071": "Shipping and receiving clerks",
   "17-2112": "Industrial engineers", "51-4031": "Cutting and press machine workers",
-  "51-4081": "Multiple machine tool workers", "51-9111": "Packaging machine operators",
-  "51-9011": "Chemical equipment operators", "51-9023": "Mixing and blending machine workers",
+  "51-4081": "Multiple machine tool workers", "51-9111": "Packaging machine operators and tenders",
+  "51-9011": "Chemical equipment operators and tenders", "51-9023": "Mixing and blending machine workers",
   "11-3051": "Industrial production managers", "17-2041": "Chemical engineers",
   "17-2131": "Materials engineers", "19-2031": "Chemists", "19-2032": "Materials scientists",
   "17-2141": "Mechanical engineers", "17-3026": "Industrial engineering technicians",
@@ -595,8 +595,7 @@ const eduName = r => onetCode(r) === r.soc ? name(r)
      5 for the most, with the two lowest steps reported as one band. The survey offers
      twelve levels of education and the four columns here are runs of those twelve: levels
      1 to 2 are high school or less, 3 to 5 some college or associate, 6 to 7
-     bachelor&rsquo;s, 8 to 12 graduate. Each row&rsquo;s four shares add to 100%, give or take rounding; a degree job is one whose bachelor&rsquo;s and graduate shares together pass 50%. Where one federal occupation code holds several database
-     occupations, the row is the equal-weight mean of them. ${ET.ba_plus_majority.length} of the ${ET.n} occupations have a
+     bachelor&rsquo;s, 8 to 12 graduate. Each row&rsquo;s four shares add to 100%, give or take rounding; a degree job is one whose bachelor&rsquo;s and graduate shares together pass 50%. ${ET.ba_plus_majority.length} of the ${ET.n} occupations have a
      bachelor&rsquo;s-or-higher majority; ${ET.hs_majority.length} have a
      high-school-or-less majority.`);
 }
@@ -698,10 +697,9 @@ function drawTrendAt(W, phone) {
      rounds to ${Math.round(halfEarly)}. A program recoded to a different federal
      program code would leave these counts without leaving the region. The record shows polymer programs conferring between 118 and 179 degrees annually through 2020, then 54 in 2021, 62 in 2022 and 63 in 2023. Each later year fell below half the 142-a-year polymer average. Youngstown State, in Mahoning County, confers one to four doctorates in most years under code 40.1001, against 20 to 34 materials degrees in the three-institution file. Its 2022 count is missing.`);
   document.getElementById("trendsrc").innerHTML =
-    `<p class="src">Source: IPEDS completions, via the Urban Institute&rsquo;s Education Data Portal.</p><details class="pv-more"><summary>Counts and gaps</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
+    `<p class="src">Source: IPEDS completions, via the Urban Institute&rsquo;s Education Data Portal, with 2020 and 2021 moved back a year and 2022 from NCES.</p><details class="pv-more"><summary>Counts and gaps</summary><p>Summed across the selected programs each year. The file ends at ${PT.latest_year}, the last year
      available when this page was built, so the fall rests on ${WORDS[LATE.length] || LATE.length}
-     observed years. The 2020 and 2021 counts are the mirror&rsquo;s, filed a year late;
-     2022, which the mirror never served, is read from the NCES completions files.</p></details>`;
+     observed years. The mirror filed 2020 and 2021 a year late and never served 2022.</p></details>`;
   document.getElementById("progtable").innerHTML = withNote(tableView("prog",
     `Polymer and materials degrees conferred, by program, ${PT.latest_year} and ${WIN[0]}–${WIN[WIN.length - 1]} average`,
     ["Institution", "Program", "Level", String(PT.latest_year), `${WIN[0]}–${WIN[WIN.length - 1]} average`],

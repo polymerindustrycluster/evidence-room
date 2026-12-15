@@ -267,7 +267,7 @@
     },
     {
       "id": "occ-onet-licence",
-      "text": "The O*NET 30.3 attribution and CC BY 4.0 licence notice is rendered once on the page, in the footer.",
+      "text": "The page footer prints the O*NET 30.3 attribution and CC BY 4.0 licence notice; Reproduce this prints it again.",
       "source": "O*NET 30.3 terms of use, carried in the data file as onet_attribution",
       "assert": "'CC BY 4.0' in D['onet_attribution'] and 'O*NET' in D['onet_attribution'] and 'has not approved' in D['onet_attribution']",
       "actual": "D['onet_attribution']",

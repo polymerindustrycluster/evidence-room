@@ -458,11 +458,13 @@ try {
   REGISTRY = await PV.data("SOURCES.json");
   const e = REGISTRY && REGISTRY.sources && REGISTRY.sources.lodes
     && REGISTRY.sources.lodes.filters;
-  /* This page now reads only the 2022 workplace-side file; the registry's wider entry also
-     covers the resident-side and peer files that left the page on 12 December 2026. */
+  /* The registry's wider entry also covers the peer files that left the page on 12 December
+     2026. This page reads the workplace matrix and the residents' cut, so its geography says
+     so. The segment's industry caveat is the Limitations line in the same box, so it is
+     not said twice. */
   if (e) {
-    e.years = "2022";
-    e.geography = "workplace end bounded to PIC-12; home end any county, in any state";
+    e.segment = "JT00 all jobs, using S000 all-industry totals.";
+    e.geography = "work in PIC-12, home in any state; residents\u2019 jobs: home in PIC-12, work in seven states";
   }
 } catch (err) { REGISTRY = null; }
 /* The call keeps its literal-object shape: verify_consistency.py matches
