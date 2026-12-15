@@ -387,7 +387,7 @@
   },
   {
    "id": "acc-context-establishments",
-   "text": "Band D, the one line of context beside the membership goal: BLS counted 365 plastics and rubber establishments across the twelve PIC counties in 2025, with no county withheld.",
+   "text": "Band D, the one line of context beside the membership goal: BLS counted 365 plastics and rubber establishments across the twelve PIC-12 counties in 2025, with no county withheld.",
    "source": "location-quotient/data/lq.json composite, year 2025, NAICS 326",
    "assert": "one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')['estabs'] == 365 and one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')['counties_counted'] == 12 and one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')['counties_suppressed'] == 0",
    "actual": "one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')",
@@ -395,7 +395,7 @@
   },
   {
    "id": "acc-additionality",
-   "text": "Band F, closing prose: the Tech Hub award is $51,001,413 against $41.4 million a year in federal prime-contract obligations under chemical and plastics/rubber manufacturing codes across the same twelve counties, averaged over the seven completed fiscal years FY2019-FY2025 in constant 2025 dollars. Unfinished FY2026 is excluded. No ratio is computed.",
+   "text": "Band F, closing prose: the Tech Hub award is $51,001,413 against $41.4 million a year in federal prime-contract obligations under chemical and plastics/rubber manufacturing codes across the same twelve counties, averaged over the seven completed fiscal years FY2019-FY2025 in constant 2025 dollars. Partial FY2026 is excluded. No ratio is computed.",
    "source": "federal-money/data/techhub.json award; federal-money/data/federal.json naics rows, real column, PIC-12 footprint",
    "assert": "D['hub']['award'] == D['acc']['context']['techhub_award'] == 51001413 and sorted(set(r['fy'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025)) == list(range(2019, 2026)) and abs(D['acc']['context']['background_rate'] - sum(r['real'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025) / 7) < 0.01 and tofixed(D['acc']['context']['background_rate'] / 1e6, 1) == '41.4' and D['acc']['context']['background_years'] == [2019, 2025] and D['fed']['meta']['footprint']['n'] == D['acc']['context']['background_counties'] == 12",
    "actual": "(D['hub']['award'], D['acc']['context']['background_rate'], D['acc']['context']['background_years'], D['fed']['meta']['footprint']['n'])",
