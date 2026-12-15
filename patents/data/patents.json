@@ -2,7 +2,7 @@
  "meta": {
   "status": "PUBLISHED",
   "source": "USPTO Open Data Portal, patent applications search, api.uspto.gov",
-  "row": "one filing year: how many patent applications in CPC C08 carry an inventor correspondence address in Ohio, and in each of the four metro anchor cities.",
+  "row": "one filing year: how many patent applications in CPC C08 carry an inventor correspondence address in Ohio, and in each of the four anchor cities.",
   "unit": "APPLICATIONS filed, not patents granted.",
   "geography": "inventor correspondence address, by state code and by city name. This is NOT the PIC-12 county footprint: the filing carries a city and no county, so the four cities are anchors and never a regional total.",
   "cpc": "C08, organic macromolecular compounds. One defensible definition of polymer and a choice, like every code choice on this site.",

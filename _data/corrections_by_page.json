@@ -593,7 +593,7 @@
   ],
   "cluster-health": [
    {
-    "id": "2026-12-14-23",
+    "id": "2026-12-14-24",
     "date": "2026-12-14",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
@@ -920,7 +920,7 @@
   ],
   "cost-scissors": [
    {
-    "id": "2026-12-14-22",
+    "id": "2026-12-14-23",
     "date": "2026-12-14",
     "title": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, cost-scissors, realwage, revisions",
     "first": "With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript.",
@@ -1106,7 +1106,7 @@
   ],
   "federal-money": [
    {
-    "id": "2026-12-14-23",
+    "id": "2026-12-14-24",
     "date": "2026-12-14",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
@@ -1322,7 +1322,7 @@
   ],
   "funding-map": [
    {
-    "id": "2026-12-14-23",
+    "id": "2026-12-14-24",
     "date": "2026-12-14",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
@@ -1678,7 +1678,7 @@
   ],
   "laborshed": [
    {
-    "id": "2026-12-14-23",
+    "id": "2026-12-14-24",
     "date": "2026-12-14",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
@@ -2096,6 +2096,13 @@
    }
   ],
   "patents": [
+   {
+    "id": "2026-12-14-22",
+    "date": "2026-12-14",
+    "title": "What the notice and the row definition say about the four cities, patents",
+    "first": "The methods box said “the regional city list on this page uses PIC-12, the earlier twelve-county footprint”, but the four cities are matched by name, with no state, country or county filter, so they do not use PIC-12.",
+    "pages": 1
+   },
    {
     "id": "2026-12-14-10",
     "date": "2026-12-14",
@@ -2610,7 +2617,7 @@
   ],
   "realwage": [
    {
-    "id": "2026-12-14-22",
+    "id": "2026-12-14-23",
     "date": "2026-12-14",
     "title": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, cost-scissors, realwage, revisions",
     "first": "With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript.",
@@ -2724,7 +2731,7 @@
   ],
   "revisions": [
    {
-    "id": "2026-12-14-22",
+    "id": "2026-12-14-23",
     "date": "2026-12-14",
     "title": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, cost-scissors, realwage, revisions",
     "first": "With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript.",
