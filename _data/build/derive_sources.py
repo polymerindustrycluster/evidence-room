@@ -188,7 +188,7 @@ PLAIN = {
         "are.",
   "good": "Placing a college on a map and confirming its identity across years.",
   "cannot": "The coordinate fields begin in 2009, so anything that stopped filing before "
-            "then has no location and is placed by hand at its city centre. More "
+            "then has no location and is placed by hand at a city centre. More "
             "importantly: a directory year omits institutions that were already gone, and "
             "absence from it is not evidence of closure. Several institutions missing from "
             "a recent year are open and teaching."},
@@ -200,12 +200,9 @@ PLAIN = {
   "cannot": "It sees only the programmes a college chose to report under a polymer code. Soft-matter "
             "teaching filed under chemistry, physics or materials is invisible to it, and "
             "at least five institutions are confirmed to teach the subject while appearing "
-            "here as nothing. A year with no completions is a filing gap, never a closure. "
-            "2024 returns HTTP 500 from the API and is probed on every build, so every "
-            "recent figure is a floor."},
+            "here as nothing. A year with no completions is a filing gap, never a closure."},
  "ipeds_control_cips": {
-  "is": "The identical pull run against six neighbouring technician programme codes, as a "
-        "control.",
+  "is": "A comparison set from six neighbouring technician programme codes.",
   "good": "Telling whether something that happened to polymer programmes happened to "
           "comparable technical programmes too.",
   "cannot": "It is a comparison set, not a second measurement of the cluster, and it "
@@ -375,12 +372,9 @@ PLAIN = {
   # A guide that teaches this source has to teach that before a replicator repeats it.
   "cannot": "An obligation is money legally committed, not cash spent, and place of "
             "performance is a field the award reports rather than an observation of where "
-            "the work happened. An industry-code filter cannot see a university or a "
-            "research institute, which file under entirely different codes. It also "
-            "cannot tell you a programme ceiling: an award record carries what is "
-            "obligated, a press release usually quotes a multi-year maximum, and this "
-            "site once printed the two for the same award on two pages, $160M against "
-            "$14,999,983, before a reader found them side by side."},
+            "the work happened. It also cannot tell you a programme ceiling: an award "
+            "record carries what is obligated and a press release usually quotes a "
+            "multi-year maximum."},
  "public_record": {
   "is": "A hand-compiled register of dated public milestones, merged from operational "
         "reports, funding files and primary press, with a source for every date.",
@@ -899,11 +893,11 @@ def build():
          "close": "One stored file per historical release. The live API serves only the "
                   "latest recomputation, so this has to be collected going forward."},
         {"id": "price-derivation", "page": "cost-scissors",
-         "what": "One derivation step is missing from the build", "n": None, "jobs": None,
+         "what": "One derivation step in the build is incomplete", "n": None, "jobs": None,
          "why": "The step that turns the fetched price series into that page’s shipped "
-                "file is not present in _data/build/, so the page’s data is a frozen "
+                "file omits the later deflator and metadata additions, so the page’s data is a frozen "
                 "derived artifact rather than a reproducible one.",
-         "close": "Restore the derivation script, and have it emit the meta prose the "
+         "close": "Have the derivation script emit the meta prose the "
                   "page’s methodology box renders."},
         # FOUND BY LOOKING RATHER THAN BY REMEMBERING. Several page READMEs print a
         # "Rebuild the data" command, and a replication guide is exactly the page that
