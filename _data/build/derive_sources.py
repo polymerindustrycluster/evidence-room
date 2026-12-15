@@ -1184,18 +1184,21 @@ def build():
     # reverses outright, which is the entire argument for stating a basis, made out of
     # the site's own mistake rather than a hypothetical.
     #
-    # Recompute the worked price series using the independently verified federal CPI
-    # observations. The price page synchronizes its copied CPI to these observations.
-    # Carrying the 2025 index into 2026 is an approximation, not a guaranteed bound.
+    # The worked price series divide each month by CPI-U for that same month, from the
+    # monthly table the price page ships; a month with no published index is skipped.
+    # The annual table below, from the federal page's verified observations, is the recipe
+    # for annual figures.
     SC = load(WEB, "cost-scissors", "data", "scissors.json")
     DEF = SC["deflator"]
     FM = load(WEB, "federal-money", "data", "federal.json")
     observations = FM["cpi_observations"]
     cpi = {str(r["year"]): r["cpi"] for r in observations["rows"]}
-    base, last = DEF["base_year"], max(cpi)
+    base, last = DEF["base"][:4], max(cpi)
 
-    def factor(year):
-        return cpi[min(year, last)] / cpi[base]
+    month = DEF["values"]
+
+    def factor(d):
+        return month[d[:7]] / month[DEF["base"]]
 
     def series(label):
         hit = [x for x in SC["series"] if x["label"] == label]
@@ -1207,9 +1210,9 @@ def build():
     def deflated(label):
         sx = series(label)
         nominal = sx["now"]["index"]
-        real = nominal / factor(sx["now"]["date"][:4] if "date" in sx["now"] else "2026")
-        peak = max((p["index"] / factor(p["date"][:4]), p["date"])
-                   for p in sx["points"] if p["date"] >= base + "-01-01")
+        real = nominal / factor(sx["now"]["date"])
+        peak = max((p["index"] / factor(p["date"]), p["date"])
+                   for p in sx["points"] if p["date"] >= base + "-01-01" and p["date"][:7] in month)
         cash_peak = max((p["index"], p["date"]) for p in sx["points"]
                         if p["date"] >= base + "-01-01")
         return {"label": label, "nominal": round(nominal, 1), "real": round(real, 1),
@@ -1229,10 +1232,11 @@ def build():
             "would be teaching a difference that no longer exists.")
 
     deflator = {
-        "index": DEF["index"], "base_year": base, "latest_year": last,
+        "index": "CPI-U, all items, U.S. city average; annual means of published months",
+        "base_year": base, "latest_year": last,
         "source": observations["meta"]["url"],
         "caution": "2025 is the mean of eleven available monthly observations; October "
-                   "is unavailable. 2026 carries the 2025 index as an approximation.",
+                   "is unavailable.",
         "observations": observations,
         "cpi_base": cpi[base], "cpi_latest": cpi[last],
         "inflation_pct": round((cpi[last] / cpi[base] - 1) * 100, 1),

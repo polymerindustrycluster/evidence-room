@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 4945,
+   "words_total": 4944,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -118,8 +118,8 @@
   },
   "cost-scissors": {
    "screens": 10.2,
-   "words_shown": 1010,
-   "words_total": 3454,
+   "words_shown": 995,
+   "words_total": 3388,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3437,
+   "words_total": 3436,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25561
+   "words_total": 25557
   },
   "timeline": {
    "screens": 10,

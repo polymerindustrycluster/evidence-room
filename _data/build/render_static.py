@@ -887,7 +887,7 @@ def cost_scissors_regions(data: dict) -> dict[str, str]:
     spr = [(d, pm[d] - rm[d]) for d in sorted(pm) if d in rm]
     keyed = {max(spr, key=lambda x: x[1])[0], min(spr, key=lambda x: x[1])[0], min(spr[-24:], key=lambda x: x[1])[0], spr[-1][0]}
     cpi, dfl = data["deflator"]["values"], data["deflator"]
-    real = lambda s: s["now"]["index"] / (cpi[s["now"]["date"][:4] if s["now"]["date"][:4] in cpi else dfl["latest_year"]] / cpi[dfl["base_year"]])
+    real = lambda s: s["now"]["index"] / (cpi[s["now"]["date"][:7]] / cpi[dfl["base"]])
     return {
         "lines-table": table("Index level by series, January of each year (January 2019 = 100), including chemicals and allied products, "
                              "the comparator subtracted on the gap chart", ["Series", "Stage", *[d[:4] for d in jans]],

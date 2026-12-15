@@ -31,7 +31,7 @@
       Analysis and graphics by Claude (Anthropic), updated with Codex (OpenAI)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-15">15 December 2026</time>. <span data-pv-corr-sum>56 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/sources/index.html">repository history</a>). See them in the <a href="../corrections/?page=sources">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-15">15 December 2026</time>. <span data-pv-corr-sum>57 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/sources/index.html">repository history</a>). See them in the <a href="../corrections/?page=sources">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>NAICS 326 · Summit County, Ohio · 2025 annual avg · BLS QCEW</li></ul>
 <p>Other figures on this page:</p><ul><li>The 55-source register: sources · PIC Evidence Room · 5 Dec 2026 · SOURCES.json</li><li>The 20,846 jobs that appear twice when every PIC-12 code is added: NAICS 325 and 326 · PIC-12 · 2025 annual avg · BLS QCEW</li></ul>
 <p><b>This finding breaks if:</b> Following this recipe no longer gives the 3.27 the bureau publishes for Summit County.</p>
@@ -530,11 +530,12 @@
           simply never stated, which is the most common way this goes wrong.</p>
       </li>
       <li>
-        <h3>Get the index, and use annual averages</h3>
+        <h3>Get the index, and match its period</h3>
         <p>For general prices the standard choice is the Consumer Price Index for all
-          urban consumers, annual averages, published free and without a key. Divide every
-          figure by the index for its own year, then multiply by the index for the year
-          you want to express everything in. Pick that base year once and print it.</p>
+          urban consumers, monthly and as annual averages, published free and without a
+          key. Divide every figure by the index for its own period, a year&rsquo;s average
+          or the same month, then multiply by the index for the period you want to express
+          everything in. Pick that base once and print it.</p>
         <p class="body" id="cpitable">
           CPI-U, all items, U.S. city average, annual averages, 2019 to 2025, on a base of
           2019. The index moved from <b>255.657</b> to <b>321.943</b>, so general prices
@@ -549,23 +550,22 @@
           year with a hole in it is not the same object as the other six, and a page that
           tells you to stamp your vintage should tell you that too. This step printed
           322.132 until 2026-09-01.</p>
-        <p class="warn"><b>The index runs out before your data does.</b> Annual averages
-          exist only for completed years, so a figure from the current year has no
-          deflator of its own. This example carries the 2025 index into 2026 as an
-          approximation. Its direction of error depends on subsequent prices; it is not
-          a guaranteed upper bound.</p>
+        <p class="warn"><b>The annual average runs out before your data does.</b> It
+          exists only for completed years. A monthly figure has its own deflator, that
+          month&rsquo;s index; the example below uses it, and October 2025, which has none,
+          gets no real value.</p>
       </li>
       <li>
         <h3>Now look at what moved</h3>
         <p class="body" id="deflated">
           <b>Finished plastics and rubber prices.</b> Up to <b>139.8</b> in cash against a
           2019 base of 100, which is the rise of about forty percent that page reported.
-          Deflated, <b>111.0</b>: a real rise of about 11 percent, not forty. And the
+          Deflated, <b>105.4</b>: a real rise of about 5 percent, not forty. And the
           dearest month is not the same month. In cash it is <b>July 2026</b>; in real terms
           it was <b>August 2022</b>, nearly four years earlier. <b>Resin</b> makes the
           sharper case: <b>125.4</b> in cash still reads as a lasting increase, and at
-          <b>99.6</b> deflated it has given back the entire rise and sits essentially back
-          at its 2019 level.</p>
+          <b>94.6</b> deflated it has given back the entire rise and sits below its
+          January 2019 level.</p>
         <p><b>The peak is the one that catches people.</b> A series at a record high in
           cash can have peaked years earlier in real terms, and a page that says
           &ldquo;record high&rdquo; without a basis has told a reader something that is
@@ -582,10 +582,10 @@
         <p class="body" id="deflordering">
           That page&rsquo;s central finding is an ORDERING, that the cost spike was given
           back at the wellhead, partly at resin, and not at all in finished products. Re-run
-          on the deflated series the ordering holds, because every link faces the same
-          general inflation. So the page may stay nominal and says that it rechecked. Its
-          <em>magnitudes</em> did not survive: forty percent became 11, and a record high
-          became a four-year-old peak. Both outcomes in one page, which is why the check is
+          on the deflated series, only part of it holds: finished products from their makers
+          still gave back the least, but resin gave back about as much as gas. Its
+          <em>magnitudes</em> did not survive either: forty percent became 5, and a record
+          high became a four-year-old peak. Both outcomes in one page, which is why the check is
           worth running rather than reasoning about.</p>
       </li>
     </ol>

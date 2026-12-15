@@ -112,7 +112,7 @@ const rows = S.filter(s => s.retraced !== null && s.stage !== "context")
 
 /* ------------------------------------------------------ nominal, and what that costs
    THE OMISSION THIS PAGE SHIPPED FOR TWO DAYS. Every series here is nominal, and the page
-   never once said the word. Over 2019 to 2026 consumer prices rose about a quarter, so
+   never once said the word. From January 2019 to July 2026 consumer prices rose about a third, so
    "+40%", "a record high" and "somebody banked it" all read as real gains to a reader
    with no reason to think otherwise, and the moral sentence rested on an unstated
    assumption.
@@ -120,34 +120,27 @@ const rows = S.filter(s => s.retraced !== null && s.stage !== "context")
    WE PUBLISH NOMINAL, AND SAY SO. A producer price index is a nominal measure, and both
    of the units this page builds on top of it are defined on the nominal series: the share
    of a rise given back, and the gap between two same-based indexes. Deflating them all
-   would be a different page. The reason the comparison still stands is that the finding
-   is the ORDERING of the three stages, and every link is deflated by the same
-   general inflation, so that ranking survives (crude and resin swap inside it). That is checked, not assumed:
-   cs-nominal-ordering-holds re-runs the whole ladder in real terms and fails if the
-   stage ordering breaks.
+   would be a different page. Deflated, the stage ordering does not fully survive: gas and
+   resin give back within a point of each other, so the page ranks neither above the other
+   after inflation. cs-real-terms-reorders-the-middle re-runs the four named links in real
+   terms; products from their makers still give back the least.
 
    What deflating does change is any single level read as a gain, so the two readings that
    move most are published in the hero, next to the cards that assert them.
 
-   THE DEFLATOR IS COARSE AND THE PAGE SAYS SO. The table contains annual means of
-   published months, including eleven months in 2025 (October unavailable). Monthly
-   price indexes use the 2019 annual CPI denominator, not January CPI. A 2026 month
-   carries the 2025 factor; the error direction is unknown, so no bound is claimed. */
+   EACH MONTH DIVIDES BY CPI-U FOR THE SAME MONTH (cs-real-same-month). October 2025 has
+   no published value, so it has no factor and no real figure; nothing fills it. */
 const CPI = D.deflator.values;
-const CPIB = CPI[D.deflator.base_year];
-const CPIL = D.deflator.latest_year;
-/* A year past the observation table carries its latest factor without extrapolation. */
-const defl = d => CPI[d.slice(0, 4) in CPI ? d.slice(0, 4) : CPIL] / CPIB;
+const defl = d => CPI[d.slice(0, 7)] / CPI[D.deflator.base];
 const realNow = s => s.now.index / defl(s.now.date);
-/* The deflated retracement itself is NOT computed here, because nothing on the page
-   prints it. It is computed inside cs-nominal-ordering-holds, which is the only place it
-   is needed: as an assertion that the stage ordering survives deflation. A second
-   implementation in app.js would be a number nobody reads and a check nobody runs. */
-const INFL = (CPI[CPIL] / CPIB - 1) * 100;
+/* The deflated retracement itself is NOT computed here, because the page prints it only as
+   words in the after-inflation lede. cs-real-terms-reorders-the-middle computes it and holds
+   those words to it; a second implementation here would be a number nobody reads. */
+const INFL = (defl(last.date) - 1) * 100;
 {
   /* The third section's working: the deflator, and what it does to resin and to the gap. */
   document.getElementById("realmath").innerHTML =
-    `The opening chart, the ladder and the gap chart are in cash. Consumer prices rose ${INFL.toFixed(1)}% from ${D.deflator.base_year} to ${CPIL} on that basis. Under it, resin is roughly back to 100 (${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash), and the gap between products and resin scales from ${sp(last.v)} to ${sp(last.v / defl(last.date))} points, changing neither its sign nor its shape.`;
+    `The opening chart, the ladder and the gap chart are in cash. Consumer prices rose ${INFL.toFixed(1)}% from ${monF(D.deflator.base)} to ${monF(last.date)}. After inflation, resin reads ${realNow(resinMfg).toFixed(0)} against ${resinMfg.now.index.toFixed(0)} in cash, and the gap between products and resin scales from ${sp(last.v)} to ${sp(last.v / defl(last.date))} points, changing neither its sign nor its shape.`;
 }
 
 /* The page's key figure, products about 40% above January 2019, is stated in the standfirst
@@ -751,8 +744,8 @@ function drawSpreadMobile() {
 }
 
 /* ------------------------------------------------------------- 4. after inflation
-   The two makers' indexes in July 2026, in cash and after the annual-CPI approximation
-   above: one pair of bars per link. Direct labels, no value axis, so the chart prints
+   The two makers' indexes in July 2026, in cash and after dividing by July 2026 consumer
+   prices: one pair of bars per link. A level below January 2019 draws no bar, only its label. Direct labels, no value axis, so the chart prints
    only figures the prose already prints. */
 const REAL = [[prodMfg, "Finished products, from their makers"], [resinMfg, "Resin, from its makers"]];
 const realRead = v => Math.abs(v) < 1 ? "roughly back to 100" : `about ${vsB(v + 100)}`;

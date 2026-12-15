@@ -806,10 +806,10 @@
    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2019&endyear=2025&annualaverage=true",
    "docs": "https://www.bls.gov/developers/api_signature_v2.htm",
    "filters": {
-    "series": "CUUR0000SA0, monthly not-seasonally-adjusted all-items CPI-U, U.S. city average; years 2019-2025.",
+    "series": "CUUR0000SA0, monthly not-seasonally-adjusted all-items CPI-U, U.S. city average.",
     "annual_means": "Exclude M13 summary rows and unavailable observations, then average the published monthly values and round to three decimals. Years 2019-2024 contain twelve months; 2025 contains eleven, with October unavailable, giving 321.943. Missing October is not imputed.",
     "price_basis": "Constant 2025 dollars: multiply signed nominal obligations by 2025 CPI / fiscal-year-labelled calendar CPI. Calendar-year prices approximate fiscal-year prices; FY2026 carries the 2025 index as an explicit approximation.",
-    "snapshot": "BLS monthly response acquired 2026-09-08; response hash and annual monthly membership are carried in federal-money/data/federal.json cpi_observations. Future CPI revisions may change the result.",
+    "snapshot": "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12-15, hashed in its deflator. CPI revisions may change results.",
     "derivation": "fetch_federal_cpi.py writes monthly response plus annual means into an explicit fresh output directory; derive_federal.py consumes these verified observations. The unrelated older long-history CPI cache is not overwritten."
    },
    "terms": "Public domain. BLS asks to be cited as the source: https://www.bls.gov/bls/linksite.htm",

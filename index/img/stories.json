@@ -144,7 +144,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "0afcf954200e52b2668e1766405db62bba606cfafd398a9945a1838e30b60f80",
+    "inputs": "24eca447bd63414ab3f8d28aa3d4684a875e5b16b9d69b93c7241838418c5ebd",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices kept their gains and reached about 40% above their 2019 base in July 2026, their highest month.",
     "figure": {
       "value": "40%",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "34cb8dc7972d8e24f7582e0a2a6d56822e4cfba1d9bad7fc9a5c700020415e6f",
+    "inputs": "05f6962ae9439eeb734b871620a4d9797cb94e9ec434b4ceb07ebb90ed772092",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
