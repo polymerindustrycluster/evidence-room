@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "1de34931fc69d19f9845eae37b3c65bbc8b139526d99fe0ed59288d4e7f32c0c",
+    "inputs": "88dfa3db92ccc7d36dd63d6e08e9f24aab2effcf8c22d13e730e16a443646336",
     "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the twelve together hold 87.8 percent of the jobs there.",
     "figure": {
       "value": "87.8%",
@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "0efbc795d08b1931702ee353dc8c71a30e2f7d63153bc2161424eb0d5cd8d542",
+    "inputs": "0f085a1921eca7e905b4e5c02636826d8ed7f6ec5da594a982378dd1f5974642",
     "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
       "value": "1.2 years",
@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "9f2dfc4ce9502c124807553f49294febfe307547834620bb71436d832847ef7a",
+    "inputs": "84ed6f42164b8fecba48823e40ca2cb7d0970065952af4aab1b77f2896d0b0df",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "10.3%",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "77d5bbe03469882606280473518ecd1dcb5de8394c4d2b08e84646d9c75738fd",
+    "inputs": "49f2e0efcc9836e1b4528cf19421edc5f30cb5c4b3615031b3ef8d43ee0fc2f0",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",

@@ -294,6 +294,7 @@ function loadData(file) {
     const a = document.getElementById(id);
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     a.download = file;
+    a.hidden = false;
   }
   /* A recipient's Basis: its own, then the evidence of any award whose execution is not verified. */
   const basisOf = (r) => [r.basis, ...r.awards.filter(unverified).map((w) => {
