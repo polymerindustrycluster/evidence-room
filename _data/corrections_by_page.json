@@ -579,11 +579,18 @@
   ],
   "cluster-health": [
    {
+    "id": "2026-12-14-5",
+    "date": "2026-12-14",
+    "title": "Cluster health: seven notes its own data contradict, cluster-health",
+    "first": "Seven notes on the page said more than its data support.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-7",
     "date": "2026-12-13",
     "title": "Which file the 11 September date belongs to, cluster-health",
     "first": "The method note gave the 11 September date to the by-industry extract.",
-    "pages": 2
+    "pages": 1
    },
    {
     "id": "2026-12-13-6",
@@ -2084,13 +2091,6 @@
    }
   ],
   "peers": [
-   {
-    "id": "2026-12-13-7",
-    "date": "2026-12-13",
-    "title": "Which file the 11 September date belongs to, cluster-health",
-    "first": "The method note gave the 11 September date to the by-industry extract.",
-    "pages": 2
-   },
    {
     "id": "2026-12-12-15",
     "date": "2026-12-12",
