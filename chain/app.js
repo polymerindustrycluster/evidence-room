@@ -646,7 +646,10 @@ PV.whatWeGotWrong([{
 await PV.methodology({page: "chain", meta: {...DATA.meta,
   /* The dateline reads this, not the register's own date: the two Census responses behind
      the county comparison were retrieved on 2026-09-11 (_data/SOURCES.json, cbp), after the
-     14 August extract. meta.as_of stays the extract date, which the methods print. */
+     14 August extract. meta.as_of stays the extract date, which the methods print.
+     shortcut: the date is typed here, not read from chain-data.json, which holds no Census
+     date, so verify_consistency.py cannot see it; a newer extract or Census pull would hide
+     behind it. Upgrade: record the Census retrieval date in the data file's meta by patch script. */
   as_of: "11 September 2026",
   not: "A capability map, not a supplier list. Presence here means the vault records a " +
     "company as doing this work. It is not a qualification, an endorsement, or evidence " +
