@@ -549,9 +549,9 @@ DATA = {
                    "execution, but no "
                    "payment, so no figure from it measures money spent. The payment "
                    "stage is not taken from it: it is the federal ledger’s "
-                   "own outlay figure, which covers the federal award lines and not the "
+                   "outlay figure, which covers seven of the eight federal award lines and not the "
                    "state grant, and that is why the stage is part filled rather than "
-                   "either empty or whole.",
+                   "empty or whole.",
         "not": ("None of the registered commitments carries a numeric target "
                "set by PIC, and PIC set none of the three targets on the board: they are "
                "ceilings fixed by signed award documents, and no board row names an owner. "
@@ -681,8 +681,6 @@ DATA = {
         "events": [C2025, C2025B, C2026],
         "apex": {"funding": APEX_FUNDING, "timeline": APEX_TIMELINE, "differ": APEX_DIFFER,
                  "verdict": APEX_VERDICT},
-        "standing_rule": "Every new public count of this programme is added to this "
-                         "table, or the build fails.",
     },
     "negative": {
         "counts": SC["counts"],
