@@ -399,6 +399,20 @@
     {"pages": ["federal-money", "funding-map", "sources"], "pattern": "the corroboration source below|the USAspending record below",
      "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
     {"pages": ["federal-money", "sources"], "pattern": "holds both surfaces to saying so",
-     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"}
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["sources"], "pattern": "file under entirely different codes",
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
+    {"pages": ["sources"], "pattern": "\\$160M against \\$14,999,983",
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
+    {"pages": ["sources"], "pattern": "The identical pull",
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
+    {"pages": ["sources"], "pattern": "probed on every build",
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
+    {"pages": ["sources"], "pattern": "placed by hand at its city centre",
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
+    {"pages": ["sources"], "pattern": "is not present in _data/build|Restore the derivation script|One derivation step is missing",
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"},
+    {"pages": ["accountability", "cluster-health", "occupations", "scorecard", "sources"], "pattern": "400510 \\(materials chemistry\\)|materials chemistry · adjacent",
+     "correction": "2026-12-14 Four Sources cards, a gap and a program-code label"}
   ]
 }
