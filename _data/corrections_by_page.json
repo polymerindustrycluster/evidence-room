@@ -2062,6 +2062,13 @@
   ],
   "patents": [
    {
+    "id": "2026-12-14-22",
+    "date": "2026-12-14",
+    "title": "What the notice and the row definition say about the four cities, patents",
+    "first": "The methods box said “the regional city list on this page uses PIC-12, the earlier twelve-county footprint”, but the four cities are matched by name, with no state, country or county filter, so they do not use PIC-12.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-14-10",
     "date": "2026-12-14",
     "title": "What the city counts match, and what the page counts, patents",
