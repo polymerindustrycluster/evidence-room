@@ -1,6 +1,18 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["accountability"], "pattern": "Paid out \\(federal lines\\)|covers the federal award lines|published for the federal lines only",
+     "correction": "2026-12-14 Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep"},
+    {"pages": ["accountability"], "pattern": "in the twelve counties PIC covers|the 12 PIC counties",
+     "correction": "2026-12-14 Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep"},
+    {"pages": ["accountability"], "pattern": "Unfinished FY2026 is excluded",
+     "correction": "2026-12-14 Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep"},
+    {"pages": ["accountability"], "pattern": "added to this table, or the build fails|every published sentence is re-run",
+     "correction": "2026-12-14 Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep"},
+    {"pages": ["scorecard"], "pattern": "Credentials at every level|Polymer credentials, all levels",
+     "correction": "2026-12-14 Scorecard: degrees called credentials at every level, a source note, a fiscal-year word and a trend pointer"},
+    {"pages": ["scorecard"], "pattern": "Each is published elsewhere on this site|see the occupations page|Unfinished FY2026 is excluded",
+     "correction": "2026-12-14 Scorecard: degrees called credentials at every level, a source note, a fiscal-year word and a trend pointer"},
     {"pages": ["occupations"], "pattern": "the row is the equal-weight mean of them",
      "correction": "2026-12-14 Occupations: four notes and labels that did not match the data"},
     {"pages": ["occupations", "sources"], "pattern": "Chemical equipment operators(?! and tenders)|Packaging machine operators(?! and tenders)|Packaging and filling machine operators(?! and tenders)",
