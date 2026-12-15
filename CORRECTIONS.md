@@ -11,6 +11,24 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — Reasons for three set-aside partners, the “10 works” note and the no-script notice, *reach*
+
+**Correction, 14 December 2026:** The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners. It said seven “led works” would make Shaker Heights Public Library “a larger originating partner than most universities on this chart”, that a public lending library does not hold corresponding authorship, and that two more libraries were the “same class of artifact”. A paper’s contact flag cannot show a partner’s role. Each of the three reasons now gives the links on papers with a local contact (7, 1 and 1) and keeps “NOT YET CONFIRMED”. The note under the map said the four set-aside partners were “holding 10 works between them”; the 10 adds each partner’s paper count and cannot show ten different papers, so it now says “10 links”. With scripts off, the notice said the page’s “charts and tables need JavaScript”. The four tables work without it. The notice now reads “To see this page’s charts you need JavaScript”. The count 10 and every other figure stand.
+
+Affected pages: *reach*.
+
+## 2026-12-14 — A chart description and a method sentence that pointed to what scripts draw, *unanswered*
+
+**Correction, 14 December 2026:** With scripts off, the chart of reasons has no squares and the page lists no questions. The chart’s description still said “The list below gives the questions in each group”, and the method fold said “Each question uses one of the reasons shown above”. Both pointed to content only scripts draw. The description now reads “Sixteen questions grouped by why the desk stopped.” The fold no longer has the sentence “Each question uses one of the reasons shown above.” No figure changed.
+
+Affected pages: *unanswered*.
+
+## 2026-12-14 — What the text version holds, *defense-awards*
+
+**Correction, 14 December 2026:** With scripts off, the notice offered a “text version with all figures”. The file does not hold the pooled gaps the page prints, 15.8 points in award counts and 15.5 in dollars, or the 54% Defense share of the 50 Ohio awards matching the polymer word list. It holds the counts, dollars and shares they come from. The link now reads “text version”. No figure changed.
+
+Affected pages: *defense-awards*.
+
 ## 2026-12-14 — Six method statements on Programs and its sources, *programs, sources*
 
 **Correction, 14 December 2026:** Six statements in the Programs method notes and the Sources page were wrong or could not be shown. The Sources page printed the refetched peer-trade control as "6,685/3,178"; it now reads 3,178/6,685, still 48%. A dated note on Programs gave the gap between the control's 48% and polymer technician programs' 27% as 20 points; it is 21 (3,185 of 6,648 against 20 of 73 is 20.5). The method said each program row holds its completions "each year from 1991 to 2023"; the per-program records lack 2022, so it now adds "without 2022". The source note said 2021 and 2022 were re-filed and 2022 taken from the NCES files; that repair covers the national and Akron series only, and the note now says so. A dated note called the 43% to 45% measure the "started-and-failed base rate"; no measure on the page shows failure, so it now says "small-and-brief share". The Sources page said the peer-trade control used "the same selected years and award-level canonicalisation as the polymer census". This repository cannot show that, so the sentence is deleted and nothing replaces it. The 48% comes from a separate held snapshot, and whether any difference in the rule changes it is not known. With JavaScript off, the page said its charts and tables need JavaScript; its tables work without it, so the notice now names the charts only. No chart, headline or key figure changed.

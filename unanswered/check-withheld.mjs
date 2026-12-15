@@ -58,7 +58,7 @@ try {
   assert.equal(await page.locator("#group-U10 #withheld-cells").count(), 1);
   assert.equal(await page.locator("#groups rect").count(), 16);
   assert.equal(await page.locator("#reasons-title").textContent(),
-    "Sixteen questions grouped by why the desk stopped. The list below gives the questions in each group.");
+    "Sixteen questions grouped by why the desk stopped.");
   await page.getByText("How we chose the questions", {exact: true}).click();
   assert.equal(await page.getByText("In the desk’s first review, 15 of the 23 questions set aside still needed an answer that public records could supply. We left out the following questions.", {exact: true}).count(), 1);
   assert.equal(await page.locator(".pv-repro").getByText(

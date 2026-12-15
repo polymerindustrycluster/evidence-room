@@ -15,7 +15,7 @@ index.html        page shell
 styles.css        page-local CSS (a few lines)
 app.js            contact split, map, partner ranking, impact figures; the chart tables are static, from render_static.py
 data/reach.json   THE DATA (445 KB). Edit the builder, not this.
-claims.json       8 assertions, re-run by _data/build/verify_claims.py (1 is verify: manual)
+claims.json       9 claims; _data/build/verify_claims.py re-runs 8, and 1 is manual
 ```
 
 There is no `shots/` folder.
@@ -52,7 +52,7 @@ return later counts than the shipped file.
   five largest partners. The subfield bound gives 1,448 works. Biomaterials (subfield 2502,
   1,176 works) is a separate subfield and is reported beside it, not merged.
 - **Partner counts depend on the quarantine.** 633 institutions share a paper with the region;
-  629 remain after four affiliation-parser artefacts are excluded, with their 10 works named
+  629 remain after four flagged matches are excluded, with 10 links counted across them
   (`rch-partner-bases`, `rch-quarantine-is-disclosed`). The quarantine is a hand-written
   denylist, so it catches only what someone has already noticed. A positive test (a partner
   must look like a research institution to be listed) is still owed.
