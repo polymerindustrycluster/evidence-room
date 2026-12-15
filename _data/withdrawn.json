@@ -22,6 +22,7 @@
     {"pages": ["location-quotient"], "pattern": "all[\\s-]+disclosed", "correction": "2026-12-14 Names of the two bases in the paint table"},
     {"pages": ["scorecard"], "pattern": "among the fifty states and the District of Columbia", "correction": "2026-12-05 Geography in the national rank definition"},
     {"pages": ["patents"], "pattern": "every count on this page keys on the inventor['’]s correspondence address", "correction": "2026-12-05 Address filters in the application counts"},
+    {"pages": ["patents"], "pattern": "the cities themselves", "correction": "2026-12-14 What the city counts match, and what the page counts"},
     {"pages": ["peers"], "pattern": "It is what every number on this page counts",
      "correction": "2026-12-05 Scope of the NAICS 326 entry"},
     {"pages": ["cost-scissors", "revisions", "cluster-health", "sources"], "pattern": "PPI:? rubber and plastic products",

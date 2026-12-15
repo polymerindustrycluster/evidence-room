@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 158
+  "n_entries": 159
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-14-12",
+   "id": "2026-12-14-13",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, *reach, sources*",
    "label": "",
@@ -27,7 +27,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-14-11",
+   "id": "2026-12-14-12",
    "date": "2026-12-14",
    "heading": "2026-12-14 — A chart description and a method sentence that pointed to what scripts draw, *unanswered*",
    "label": "",
@@ -42,7 +42,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-14-10",
+   "id": "2026-12-14-11",
    "date": "2026-12-14",
    "heading": "2026-12-14 — What the text version holds, *defense-awards*",
    "label": "",
@@ -53,6 +53,21 @@
    "html": "<p><b>Correction, 14 December 2026:</b> With scripts off, the notice offered a “text version with all figures”. The file does not hold the pooled gaps the page prints, 15.8 points in award counts and 15.5 in dollars, or the 54% Defense share of the 50 Ohio awards matching the polymer word list. It holds the counts, dollars and shares they come from. The link now reads “text version”. No figure changed.</p><p>Affected pages: <em>defense-awards</em>.</p>",
    "flags": {
     "defense-awards": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-10",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — What the city counts match, and what the page counts, *patents*",
+   "label": "",
+   "title_html": "What the city counts match, and what the page counts, <em>patents</em>",
+   "pages": [
+    "patents"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> The source note under the city counts called Akron, Cleveland, Canton and Youngstown “the cities themselves”, but the place test is the city name, with no state, country or county filter. The note and the README now say so. The README and the claim <code>pat-two-bases</code> said the page counts inventors; they now say it counts applications by inventor address. The README also told readers not to read the 2024–2026 bars as a collapse; it now says they are still filling and cannot show direction. No figure changes.</p><p>Affected pages: <em>patents</em>.</p>",
+   "flags": {
+    "patents": {}
    },
    "after_html": ""
   },
