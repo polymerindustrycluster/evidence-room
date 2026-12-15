@@ -139,6 +139,13 @@
   ],
   "atlas": [
    {
+    "id": "2026-12-14-8",
+    "date": "2026-12-14",
+    "title": "First and last years on eleven records, atlas",
+    "first": "Eleven records printed a first or last year one year late in the map hover, the screen-reader label and the records download.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-14-1",
     "date": "2026-12-14",
     "title": "Labels on records placed at a city centre, atlas",
@@ -797,6 +804,13 @@
    }
   ],
   "collaboration": [
+   {
+    "id": "2026-12-14-9",
+    "date": "2026-12-14",
+    "title": "Script-off notes and README statements on Collaboration, collaboration",
+    "first": "With scripts off, the notice at the top said the page's charts and tables need JavaScript, and the list headed \"What the headline figures cover\" named NSF.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
