@@ -1,6 +1,16 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["atlas"], "pattern": "Non-degree training is out of scope",
+     "correction": "2026-12-14 Atlas: method notes, the map caption and the no-script page"},
+    {"pages": ["atlas"], "pattern": "their city[’']s cent(?:re|roid)",
+     "correction": "2026-12-14 Atlas: method notes, the map caption and the no-script page"},
+    {"pages": ["atlas"], "pattern": "the map caption says which of the seven",
+     "correction": "2026-12-14 Atlas: method notes, the map caption and the no-script page"},
+    {"pages": ["atlas"], "pattern": "named beside the map",
+     "correction": "2026-12-14 Atlas: method notes, the map caption and the no-script page"},
+    {"pages": ["atlas"], "pattern": "Dot area scales with lifetime completions",
+     "correction": "2026-12-14 Atlas: method notes, the map caption and the no-script page"},
     {"pages": ["occupations"], "pattern": "the row is the equal-weight mean of them",
      "correction": "2026-12-14 Occupations: four notes and labels that did not match the data"},
     {"pages": ["occupations", "sources"], "pattern": "Chemical equipment operators(?! and tenders)|Packaging machine operators(?! and tenders)|Packaging and filling machine operators(?! and tenders)",
