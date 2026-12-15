@@ -580,8 +580,9 @@ const CASES = [
   {gate: "style", page: "accountability", args: ["accountability"], expect: /correction-newer-folded: Correction, 31 December 2099/,
    defect: "a superseded note shown alone while the newer notes fold under Earlier corrections " +
            "(accountability showed its 29 September note and folded the 2 November one, PR #100)",
-   /* A newer note placed below the first moves into the fold. It is newer than every log note,
-      so the log adds none above it (footers now merge the log, PR #101). */
+   /* A newer note placed below the first moves into the fold. Its date is one no log note can
+      pass, so the log adds none above it (footers now merge the log, PR #101): a 13 December
+      date stopped firing the day the log gained a 14 December note for this page. */
    inject: s => s.replace("counts moved back a year. No number changed.</p>", "$&\n      <p>Correction, " +
      "31 December 2099. Was: a newer note. Is: folded.</p>")},
 
@@ -1167,7 +1168,7 @@ const CASES = [
    inject: s => s.replace('class="pv-mark" viewBox="-30 -30 289.182 294.048" aria-hidden="true"',
                           'class="pv-mark" viewBox="-30 -30 289.182 294.048" role="img" aria-label="Polymer Industry Cluster"')},
 
-  ...["value-per-worker", "forty-billion", "collaboration", "reach"].map(page => ({
+  ...["value-per-worker", "forty-billion", "collaboration", "reach", "cost-scissors", "realwage", "revisions", "atlas"].map(page => ({
     gate: "verify", page, args: [page], expect: /nojs:notice says charts and tables need JavaScript/,
     defect: "the JavaScript-off notice says tables need scripting",
     inject: s => s.replace(/To see this page’s charts? you need JavaScript;/,

@@ -174,4 +174,5 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 .csv{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;
   background:var(--teal);color:#fff;font-weight:700;text-decoration:none}
 .csv:hover{background:#0A5462;color:#fff}
+.csv[hidden]{display:none}
 .csvs{display:flex;flex-wrap:wrap;gap:10px}

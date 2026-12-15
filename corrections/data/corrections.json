@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 170
+  "n_entries": 174
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-14-24",
+   "id": "2026-12-14-28",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep, *accountability*",
    "label": "",
@@ -25,7 +25,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-14-23",
+   "id": "2026-12-14-27",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Scorecard: degrees called credentials at every level, a source note, a fiscal-year word and a trend pointer, *scorecard*",
    "label": "",
@@ -36,6 +36,84 @@
    "html": "<p><b>Correction, 14 December 2026:</b> Group C’s two definitions and the subtitle of the credentials chart said “Credentials at every level”, and the chart’s label on phones said “Polymer credentials, all levels, by year.” Both series count degrees only. For 2022 the federal completions file also lists two post-baccalaureate certificates in polymer chemistry at the University of Akron; the page’s 62 leaves them out, and every level would give 64. The definitions and the subtitle now say “Credentials, degrees only,”, the label reads “Polymer credentials, degrees only, by year.”, and the chart’s tips and table caption add the same words. The note under the board and the methodology box listed the award register, the signed federal Notices of Award, the executed state grant agreement SBIG20251005, IPEDS completions, BLS QCEW and the published-member flag, and added “Each is published elsewhere on this site.” PIC holds the Notices of Award and the grant agreement, and this site does not publish them; the sentence is deleted. Row d-federal said “Unfinished FY2026 is excluded”; fiscal 2026 ended on 30 September 2026 and the data cover only part of it, so it now says “Partial FY2026 is excluded”. In the row “Plastics and rubber jobs, PIC-12”, the Trend cell pointed to a page that prints one reading of this figure, 18,594 jobs in 2024, and no series. It now points to the page whose table gives the yearly series on the same base, private-sector NAICS 326 jobs in the same twelve counties, 2015 to 2025, with the same 18,594 for 2024. No figure changes.</p><p>Affected pages: <em>scorecard</em>.</p>",
    "flags": {
     "scorecard": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-26",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Atlas: method notes, the map caption and the no-script page, *atlas*",
+   "label": "",
+   "title_html": "Atlas: method notes, the map caption and the no-script page, <em>atlas</em>",
+   "pages": [
+    "atlas"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Three method notes and the map caption said things the page and its data contradict, and with JavaScript off two download links had no file behind them. Under Limitations the method box said “Non-degree training is out of scope”, though the records include certificates and the standfirst counts degrees and certificates together; that clause is deleted. The map caption said the seven records that left the directory before 2009 “sit at their city’s centre”, and the box said “their city’s centroid”, but Akron Machining Institute, whose record names Norton, Ohio, sits at the Akron centre; they now say “a city centre” and “a city centroid”. The box also said “the map caption says which of the seven actually closed” and that the Puerto Rico record “is named beside the map”; neither was true, so both clauses are deleted, while the closures stay named under Limitations and the caption says the Puerto Rico record is in the table by state. The box said “Dot area scales with lifetime completions”; the radius follows the square root of lifetime completions plus a floor, as the caption says, and the box now gives that rule. With JavaScript off, the notice said the page’s charts and tables need JavaScript, though its three tables work without it; it now names the charts only. The two CSV links showed with JavaScript off, when no file stood behind them; they now appear only once the script has made the files. No figure, chart or headline changed.</p><p>Affected pages: <em>atlas</em>.</p>",
+   "flags": {
+    "atlas": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-25",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Four Sources cards, a gap and a program-code label, *sources, accountability, cluster-health, occupations, scorecard*",
+   "label": "",
+   "title_html": "Four Sources cards, a gap and a program-code label, <em>sources, accountability, cluster-health, occupations, scorecard</em>",
+   "pages": [
+    "sources",
+    "accountability",
+    "cluster-health",
+    "occupations",
+    "scorecard"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong. The USAspending card said “An industry-code filter cannot see a university or a research institute, which file under entirely different codes.” Contract industry codes identify the purchase, whoever receives the award, and grants are excluded by award type, as the page’s correction of 8 September 2026 says; the sentence is deleted. The same card said “an award record carries what is obligated, a press release usually quotes a multi-year maximum, and this site once printed the two for the same award on two pages, $160M against $14,999,983, before a reader found them side by side”. That made $14,999,983 the obligated figure, but the NSF award example on the same page gives $14,999,983 estimated and $7,499,984 obligated. The clause from “and this site” to its end is deleted. The card on six peer technician trades began “The identical pull run against six neighbouring technician programme codes”. An earlier correction of 14 December deleted the statement that this control used the polymer census’s years and award-level rules, which this repository cannot show. The card now reads “A comparison set from six neighbouring technician programme codes.”, the term its last paragraph already uses. The polymer census card said “2024 returns HTTP 500 from the API and is probed on every build, so every recent figure is a floor.” The census’s own record says the build reads a held copy and that its shares are not guaranteed bounds; the sentence is deleted. The directory card said a record with no coordinates is placed by hand at “its city centre”. One, in Norton, Ohio, is placed at Akron’s; the card now says “a city centre”. The gap list said the step that turns the fetched price series into a page’s shipped file “is not present in <code>_data/build/</code>”, under the heading “One derivation step is missing from the build”, and its fix began “Restore the derivation script”. A script there writes that file but omits the later deflator and metadata additions, as the page’s README says. The heading now says the step is incomplete, the reason says what it omits, and the fix begins “Have the derivation script emit”. In the Reproduce this box on Accountability, Cluster health, Occupations and Scorecard, and twice on the Sources page, code 400510 was labelled “materials chemistry”. It is forensic chemistry; materials chemistry is 401002. The label now says so, and the selection still names 400510. No figure, chart or headline changed.</p><p>Affected pages: <em>sources, accountability, cluster-health, occupations, scorecard</em>.</p>",
+   "flags": {
+    "sources": {},
+    "accountability": {},
+    "cluster-health": {},
+    "occupations": {},
+    "scorecard": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-24",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Eleven download links that saved the page with scripts off, and the sentence that pointed to one, *laborshed, cluster-health, federal-money, funding-map*",
+   "label": "",
+   "title_html": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, <em>laborshed, cluster-health, federal-money, funding-map</em>",
+   "pages": [
+    "laborshed",
+    "cluster-health",
+    "federal-money",
+    "funding-map"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map. A script builds each file, so each link now stays hidden until the script has built it. With scripts on, the links and files are as before. Federal money also said “Two National Science Foundation awards fall outside the seven; the grants download lists them.” Without scripts there is no such download, so the sentence now ends at “fall outside the seven”. <b>Cause:</b> each link carried the address “#” until the script replaced it, and showed whether or not the script ran.</p><p>Affected pages: <em>laborshed, cluster-health, federal-money, funding-map</em>.</p>",
+   "flags": {
+    "laborshed": {},
+    "cluster-health": {},
+    "federal-money": {},
+    "funding-map": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-23",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, *cost-scissors, realwage, revisions*",
+   "label": "",
+   "title_html": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, <em>cost-scissors, realwage, revisions</em>",
+   "pages": [
+    "cost-scissors",
+    "realwage",
+    "revisions"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript. Four tables on Cost-scissors, four on Real wage and one on Revisions, with all 259 revised readings, open without scripts and hold their rows. The notice now reads “To see this page’s charts you need JavaScript; the figures below are the text version”. No figure, chart or headline changes. <b>Cause:</b> the code that writes the script-off notice left these three pages off its list of pages that name charts alone.</p><p>Affected pages: <em>cost-scissors, realwage, revisions</em>.</p>",
+   "flags": {
+    "cost-scissors": {},
+    "realwage": {},
+    "revisions": {}
    },
    "after_html": ""
   },
