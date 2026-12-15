@@ -393,7 +393,7 @@ function stageDesktop() {
   y = m.t + 2 * rowH;
   const OL = S.outlays;
   txt(svg, "Paid out to recipients", {x: m.l, y: y + 13, class: "pv-lab"});
-  txt(svg, "published for the federal lines only", {x: m.l, y: y + 31, class: "pv-labq"});
+  txt(svg, `published for ${OL.lines} federal lines only`, {x: m.l, y: y + 31, class: "pv-labq"});
   el("rect", {x: m.l, y: y + 38, width: w, height: 28, fill: "none", stroke: "#6A716D",
     "stroke-width": 2, "stroke-dasharray": "7 5", rx: 3}, svg);
   el("rect", {x: m.l, y: y + 38, width: Math.max(3, xs(OL.paid) - m.l), height: 28,
@@ -477,14 +477,11 @@ onFonts(() => (MOBILE.matches ? stageMobile : stageDesktop)());
 
 document.getElementById("stagetable").innerHTML = tableView("stage",
   "Each public award, the dollars assigned to a named recipient, and the balance with no "
-  + "recipient named yet. The last row is the federal payment record and is on a "
-  + "different base: the seven federal award lines that publish an outlay, not the "
-  + "three awards above it.",
+  + `recipient named yet. Paid out: ${usd(S.outlays.paid)}, ${pct1(S.outlays.share)} of the `
+  + `${usd(S.outlays.base)} on the seven federal award lines that publish an outlay.`,
   ["Award", "Awarded", "Named recipient", "Not yet named", "Share named"],
   S.sources.map(s => [s.name, usd(s.award), usd(s.assigned),
-    s.unassigned ? usd(s.unassigned) : "none", pct1(s.pct)])
-    .concat([["Paid out (federal lines)", usd(S.outlays.base), usd(S.outlays.paid),
-              "not published", pct1(S.outlays.share)]]), {label: "Each public award"});
+    s.unassigned ? usd(s.unassigned) : "none", pct1(s.pct)]), {label: "Each public award"});
 
 document.getElementById("stagesrc").innerHTML =
   `PIC award register and scorecard delivery rows as of ${D.as_of}. `
@@ -492,7 +489,7 @@ document.getElementById("stagesrc").innerHTML =
   + `${esc(S.outlays.no_record.name)}&rsquo;s ${usd(S.outlays.no_record.amount)} award `
   + `has no record there and the ${usd(S.outlays.not_federal.amount)} state grant is not `
   + `a federal award, so neither is in the payment figure. `
-  + `The two named gaps come from the register&rsquo;s own reconciliation note. `
+  + `The two named gaps come from the register&rsquo;s reconciliation note. `
   + `<b>${esc(D.meta.caution)}</b>`;
 
 /* ============================================================== C. the coalition register
@@ -742,7 +739,7 @@ document.getElementById("goalrow").innerHTML = `
   <p class="g-b">${esc(G.why_uncited)} ${esc(G.counted_in_rows_reason)}</p>
   <p class="g-b">For scale, and with no chart: BLS counted ${GC.establishments}
     ${esc(GC.label.toLowerCase().replace(" &", " and"))} establishments across the
-    ${GC.counties} PIC counties in
+    ${GC.counties} PIC-12 counties in
     ${GC.year}, with ${GC.suppressed === 0 ? "no county withheld" :
       GC.suppressed + " counties withheld"}. A goal of 150 is roughly two in five of that
     count, and an establishment is a site rather than a company.
@@ -767,7 +764,7 @@ document.getElementById("figreconcile").textContent =
 document.getElementById("reconcile").innerHTML = `
   <table class="lg">
     <caption>Five published figures, four describing one R&amp;D competition and the
-      fifth describing one workforce award, with the document each came from. ${esc(R.standing_rule)}</caption>
+      fifth describing one workforce award, with the document each came from.</caption>
     <thead><tr>
       <th scope="col">The published figure</th>
       <th scope="col">Published</th>

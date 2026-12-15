@@ -3,6 +3,13 @@
  "pages": {
   "accountability": [
    {
+    "id": "2026-12-14-28",
+    "date": "2026-12-14",
+    "title": "Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep, accountability",
+    "first": "The table “Each public award” ended with a row “Paid out (federal lines)” that put $48,114,979 under “Awarded”, $11,642,402 under “Named recipient”, “not published” under “Not yet named” and 24.2% under “Share named”; the last three are payment figures under assignment headings.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-14-25",
     "date": "2026-12-14",
     "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
@@ -2915,6 +2922,13 @@
   ],
   "scorecard": [
    {
+    "id": "2026-12-14-27",
+    "date": "2026-12-14",
+    "title": "Scorecard: degrees called credentials at every level, a source note, a fiscal-year word and a trend pointer, scorecard",
+    "first": "Group C’s two definitions and the subtitle of the credentials chart said “Credentials at every level”, and the chart’s label on phones said “Polymer credentials, all levels, by year.” Both series count degrees only.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-14-25",
     "date": "2026-12-14",
     "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
@@ -3044,7 +3058,7 @@
   ],
   "sources": [
    {
-    "id": "2026-12-14-27",
+    "id": "2026-12-14-29",
     "date": "2026-12-14",
     "title": "Sources: the inputs table, award lookup, degree example and claim count, sources",
     "first": "Statements in five sections were wrong, or pointed to tables that only scripts draw.",

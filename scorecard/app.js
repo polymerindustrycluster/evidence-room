@@ -574,9 +574,9 @@ function talentDesktop() {
   tal.forEach((p, i) => {
     hoverable(el("rect", {x: xs(i), y: m.t, width: bw, height: h, fill: "transparent"},
       svg),
-      `<b>${p.year}</b><br><span class="v">${p.n}</span> polymer credentials` +
+      `<b>${p.year}</b><br><span class="v">${p.n}</span> polymer credentials, degrees only` +
       (EXCLUDED.includes(p.year) ? "<br>repeated in the source file; not read here" : ""),
-      `${p.year}: ${p.n} polymer credentials`);
+      `${p.year}: ${p.n} polymer credentials, degrees only`);
   });
 }
 
@@ -593,10 +593,10 @@ function talentMobile() {
     txt(svg, `${p.year} · ${p.n}${pale ? " · repeated, not read" : ""}`,
       {x: m.l, y: y + 12, class: "pv-labq"});
     hoverable(el("rect", {x: 0, y, width: W, height: rowH, fill: "transparent"}, svg),
-      `<b>${p.year}</b><br><span class="v">${p.n}</span> polymer credentials`,
-      `${p.year}: ${p.n} polymer credentials`);
+      `<b>${p.year}</b><br><span class="v">${p.n}</span> polymer credentials, degrees only`,
+      `${p.year}: ${p.n} polymer credentials, degrees only`);
   });
-  txt(svg, "Polymer credentials, all levels, by year.", {x: m.l, y: 22, class: "pv-lab"});
+  txt(svg, "Polymer credentials, degrees only, by year.", {x: m.l, y: 22, class: "pv-lab"});
   txt(svg, `Longer is more graduates. ${tal.at(-1).n} in ${tal.at(-1).year}.`,
     {x: m.l, y: 42, class: "pv-labq"});
 }
@@ -605,8 +605,8 @@ function talentMobile() {
 onFonts(() => (MOBILE.matches ? talentMobile : talentDesktop)());
 
 document.getElementById("talenttable").innerHTML = tableView("tal",
-  "Credentials awarded by the two regional universities that confer them, Case Western "
-  + "Reserve and the University of Akron, in polymer CIP codes, by "
+  "Credentials, degrees only, awarded by the two regional universities that confer them, "
+  + "Case Western Reserve and the University of Akron, in polymer CIP codes, by "
   + "federal reporting year. The 2020 and 2021 counts are the mirror’s, filed a year late; "
     + "2022, which the mirror never served, comes from the NCES completions files.",
   ["Year", "Polymer credentials"],

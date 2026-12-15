@@ -367,7 +367,7 @@ row(id="b-disbursed", group="B", status="vault",
 # --- C. talent
 row(id="c-polymer", group="C", status="public",
     metric="Polymer-program credentials awarded, region",
-    definition="Credentials at every level in CIP codes the occupations page classes "
+    definition="Credentials, degrees only, in CIP codes the occupations page classes "
                "as polymer, in the latest federal reporting year, awarded by the two "
                "regional universities that confer them, Case Western Reserve and the "
                "University of Akron.",
@@ -391,7 +391,7 @@ row(id="c-bachelor", group="C", status="public",
     source="IPEDS completions %d" % IPEDS_YEAR)
 row(id="c-materials", group="C", status="public",
     metric="Materials-program credentials awarded, region",
-    definition="Credentials at every level in CIP codes the occupations page classes as "
+    definition="Credentials, degrees only, in CIP codes the occupations page classes as "
                "materials rather than polymer, at Case Western Reserve and Kent State, "
                "in the same year.",
     cadence="Annual, on the IPEDS completions release",
@@ -426,7 +426,7 @@ row(id="d-emp", group="D", status="context",
     cadence="Annual, on the QCEW release",
     current=f"{REGION_EMP:,}",
     sub="%d counties, %d" % (OCC["region"]["n_counties"], OCC["region"]["year"]),
-    trend="see the occupations page",
+    trend="see the cluster-health page",
     source="Occupations page",
     href="../occupations/")
 row(id="d-federal", group="D", status="context",
@@ -435,7 +435,7 @@ row(id="d-federal", group="D", status="context",
     definition="Federal prime-contract obligations under chemical and plastics/rubber "
                "manufacturing codes at place of performance in the twelve counties, "
                "averaged over the seven completed fiscal years FY2019-FY2025, in 2025 "
-               "dollars. Unfinished FY2026 is excluded. This average is not a forecast.",
+               "dollars. Partial FY2026 is excluded. This average is not a forecast.",
     owner="outside PIC",
     cadence="Annual, as USAspending posts",
     current="%s a year" % short(FED_AVG),
@@ -482,8 +482,7 @@ doc = {
         # printed under the table and again in the generated methodology box.
         "source": "PIC award register, signed federal Notices of Award, executed state "
                   "grant agreement SBIG20251005, IPEDS completions, BLS QCEW and the "
-                  "chain page’s published-member flag. Each is published elsewhere on "
-                  "this site.",
+                  "chain page’s published-member flag.",
         "row": "one scorecard metric: its definition, who owns it, how often it is read, "
                "the target, and the latest reading where a public record can supply one.",
         # The masthead date is the newest input this page reads, by the site rule that a

@@ -68,7 +68,7 @@ derive_accountability.py   writes data/accountability.json from shipped upstream
 data/accountability.json   GENERATED, committed
 data/promises.json         the promise register; seeded once by hand, append-only
 data/recipient_types.json  the recipient typing funding.json does not yet carry
-claims.json                24 guarded assertions, each re-run against the SOURCE page's data
+claims.json                30 guarded assertions, each re-run against the SOURCE page's data
 UPDATES.md                 the update log, distinct from the repo's CORRECTIONS.md
 .unlisted                  why this page is not on the hub
 ```
@@ -88,7 +88,7 @@ node tools/columns.mjs accountability && node tools/textsize.mjs --mobile accoun
 `../federal-money/data/techhub.json`, `../federal-money/data/federal.json`,
 `../location-quotient/data/lq.json`, `data/promises.json`, `data/recipient_types.json`.
 
-`claims.json` re-runs each sentence against the **upstream** file, not against this page's
+`claims.json` re-runs registered assertions against the **upstream** file, not against this page's
 generated output, the way `index/claims.json` does. A correction on `funding-map/` fails
 this page instead of leaving a stale figure standing. One claim, `acc-generated-fresh`, runs
 the other way: it checks the shipped `accountability.json` against those upstream files, so
@@ -100,19 +100,22 @@ a page rendering yesterday's arithmetic fails loudly.
 "Reproduce this" block renders:
 
 ```json
-"accountability": ["usaspending", "public_record", "qcew", "ipeds"]
+"accountability": ["usaspending", "eda_notices_of_award", "ohio_hub_grant_agreement",
+                   "pic_subgrant_agreements", "usaspending_award_lookup", "public_record",
+                   "qcew", "ipeds"]
 ```
 
-- `usaspending` — the award register, the EDA Tech Hub award file, and the background rate
-  of routine federal obligations (bands A, B, C, and the additionality sentence in F).
-- `public_record` — the compiled public event register behind the promise register and the
-  three R&D counts (bands D and E).
-- `qcew` — the 365 plastics and rubber establishments across the twelve PIC counties, the
-  one line of context beside the membership goal (band D). The count follows the bureau's
-  11 September 2026 re-read of the 2025 annual averages, recorded in CORRECTIONS.md.
-- `ipeds` — the two board talent-row defects quoted verbatim in the band F source line.
+- `usaspending` — USAspending federal contract and grant obligations.
+- `eda_notices_of_award` — Signed EDA Notices of Award, Tech Hub and Good Jobs Challenge.
+- `ohio_hub_grant_agreement` — Executed Ohio Innovation Hub grant agreement, SBIG20251005.
+- `pic_subgrant_agreements` — Executed sub-grant agreements under SBIG20251005.
+- `usaspending_award_lookup` — USAspending award records, read by award ID.
+- `public_record` — PIC public record, dated milestones.
+- `qcew` — BLS Quarterly Census of Employment and Wages.
+- `ipeds` — IPEDS Completions, via the Urban Institute Education Data API, with one year read
+  from NCES directly.
 
-Every other gate passes: 24 of 24 claims, no collisions, all elements on-column at seven
+Every other gate passes: 30 of 30 claims, no collisions, all elements on-column at seven
 viewports, all text at or above the 12px rendered floor at 375px.
 
 ## Two traps
