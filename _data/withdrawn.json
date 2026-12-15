@@ -291,7 +291,9 @@
     {"pages": ["federal-money"], "pattern": "worth more than the whole award on their own",
      "correction": "2026-08-30 A chart described itself wrongly, federal-money"},
     {"pages": ["reach"], "pattern": "works between them",
-     "correction": "2026-12-14 Reasons for three set-aside partners, the “10 works” note and the no-script notice, reach"},
+     "correction": "2026-12-14 Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources"},
+    {"pages": ["sources"], "pattern": "library appeared as a leading polymer partner",
+     "correction": "2026-12-14 Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources"},
     {"pages": ["unanswered"], "pattern": "reasons shown above|list below gives the questions",
      "correction": "2026-12-14 A chart description and a method sentence that pointed to what scripts draw, unanswered"}
   ]
