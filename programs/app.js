@@ -184,7 +184,7 @@ const NCES = "taken from the NCES completions files;";
 if (!D.meta.source.includes(NCES)) throw new Error("programs meta.source changed; recheck the repair scope");
 Object.assign(D.meta, {
   source: D.meta.source.replace(NCES, "taken from the NCES completions files in the national and Akron series only;"),
-  sources: "the same IPEDS pull re-run for six peer technician CIPs as a control",
+  sources: "an IPEDS comparison set from six peer technician CIPs",
   definition: "Technician records are associate degrees and certificates; the degree group runs from bachelor’s to " +
     "doctoral programs. Established means more than ten recorded completions; active, at least one in 2023. Small means " +
     "ten or fewer; brief, a first-to-last span of five years or less, gaps included. The six peer trades follow the same " +

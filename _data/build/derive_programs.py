@@ -260,7 +260,7 @@ meta = {
     "title": "Polymer education’s 2016–2023 decline",
     "question": "Which layer of polymer education contracted, by how much, and against what baseline?",
     "source": "IPEDS completions by six-digit CIP, 1991–2023, via the Urban Institute Education Data API; the polymer-programs-db census build of 2026-08-21",
-    "sources": "College Scorecard field-of-study files (earnings and debt by institution × program); the same IPEDS pull re-run for six peer technician CIPs as a control",
+    "sources": "College Scorecard field-of-study files (earnings and debt by institution × program); an IPEDS comparison set from six peer technician CIPs",
     "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/completions-cip-6",
     "fetched": "2026-08-21",
     "span": "1991–2023",

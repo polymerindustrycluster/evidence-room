@@ -11,6 +11,18 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-15 — Programs: what the peer-trade control is, *programs*
+
+**Correction, 15 December 2026:** The page’s source list called the peer-trade control “the same IPEDS pull re-run for six peer technician CIPs as a control”. The correction of 14 December deleted a statement on another page that the control used the census’s selected years and award-level treatment, because this repository cannot show it; the control is a separate held snapshot. The line now reads “an IPEDS comparison set from six peer technician CIPs”. The page’s data file carried the same wording and now carries the new one. No figure, chart or headline changed.
+
+Affected pages: *programs*.
+
+## 2026-12-15 — The national level codes in the QCEW record, *sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages*
+
+**Correction, 15 December 2026:** The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven. In the bureau’s published list of level codes, 10 is the national total, 11 the total by ownership, and 15, 16 and 18 the 3-, 4- and 6-digit levels. The sentence now reads “US000 file: 10 total, 11 total by ownership, 15 3-digit, 16 4-digit, 18 6-digit.” No figure, chart or headline changed.
+
+Affected pages: *sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages*.
+
 ## 2026-12-14 — Atlas: method notes, the map caption and the no-script page, *atlas*
 
 **Correction, 14 December 2026:** Three method notes and the map caption said things the page and its data contradict, and with JavaScript off two download links had no file behind them. Under Limitations the method box said “Non-degree training is out of scope”, though the records include certificates and the standfirst counts degrees and certificates together; that clause is deleted. The map caption said the seven records that left the directory before 2009 “sit at their city’s centre”, and the box said “their city’s centroid”, but Akron Machining Institute, whose record names Norton, Ohio, sits at the Akron centre; they now say “a city centre” and “a city centroid”. The box also said “the map caption says which of the seven actually closed” and that the Puerto Rico record “is named beside the map”; neither was true, so both clauses are deleted, while the closures stay named under Limitations and the caption says the Puerto Rico record is in the table by state. The box said “Dot area scales with lifetime completions”; the radius follows the square root of lifetime completions plus a floor, as the caption says, and the box now gives that rule. With JavaScript off, the notice said the page’s charts and tables need JavaScript, though its three tables work without it; it now names the charts only. The two CSV links showed with JavaScript off, when no file stood behind them; they now appear only once the script has made the files. No figure, chart or headline changed.
