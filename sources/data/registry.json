@@ -1846,7 +1846,7 @@
     ],
     [
      "rule",
-     "Same selected years and award-level canonicalisation as the polymer census. Substantive: >10 lifetime completions; active: a reported completion in 2023. Small: <=10; brief: inclusive first-to-last reporting span <=5; small-and-brief: both."
+     "Substantive: >10 lifetime completions; active: a reported completion in 2023. Small: <=10; brief: inclusive first-to-last reporting span <=5; small-and-brief: both."
     ],
     [
      "control build",
@@ -1854,7 +1854,7 @@
     ],
     [
      "two populations",
-     "The substantive reporting comparison uses 6,648 records, 3,185 active in 2023 (48%). The separate all-record base-rate snapshot uses 8,736 records; 2,051 small, 2,967 brief and 1,693 both. Its refetched substantive control was 6,685/3,178, rounding to the same 48%; matching rounded rates does not make the counts or source dates identical."
+     "The substantive reporting comparison uses 6,648 records, 3,185 active in 2023 (48%). The separate all-record base-rate snapshot uses 8,736 records; 2,051 small, 2,967 brief and 1,693 both. Its refetched substantive control was 3,178/6,685, rounding to the same 48%; matching rounded rates does not make the counts or source dates identical."
     ],
     [
      "limitations",

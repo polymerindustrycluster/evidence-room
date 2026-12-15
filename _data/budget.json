@@ -199,7 +199,7 @@
   "programs": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3115,
+   "words_total": 3114,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25735
+   "words_total": 25725
   },
   "timeline": {
    "screens": 10,
