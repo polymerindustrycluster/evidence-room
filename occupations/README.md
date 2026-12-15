@@ -171,8 +171,8 @@ An independent visual reviewer read the rendered page at 1:1. What changed, and 
   limitation sentence (31, 37, 40, 35 and 26 words against a 45-word budget), one weight,
   no bold. The rest moved into each table twin's own note (`withNote` in app.js), which is
   where a reader who is reading the numbers will be. The O*NET CC BY 4.0 licence, which was
-  the single largest block of apparatus ink on the page, prints in the footer, and the
-  Reproduce this box prints it again (`occ-onet-licence`).
+  the single largest block of apparatus ink on the page, prints in the footer and, in the registry's wording, in the Required attribution block of
+  Reproduce this (`occ-onet-licence`).
 - **The pipeline band's claim is drawn.** Its headline claims a time trend and its only
   figure was a 2021-2023 cross-section, with the decline carried in four lines of bracket
   text. There is now an annual chart, 2014 to 2023, polymer against materials, with a

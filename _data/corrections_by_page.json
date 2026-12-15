@@ -1880,9 +1880,9 @@
    {
     "id": "2026-12-14-6",
     "date": "2026-12-14",
-    "title": "Occupations: four notes and labels that did not match the data, occupations",
+    "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
     "first": "Four statements on the page did not match its data or its own corrections.",
-    "pages": 1
+    "pages": 2
    },
    {
     "id": "2026-12-13-14",
@@ -2861,6 +2861,13 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-14-6",
+    "date": "2026-12-14",
+    "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
+    "first": "Four statements on the page did not match its data or its own corrections.",
+    "pages": 2
+   },
    {
     "id": "2026-12-14-2",
     "date": "2026-12-14",
