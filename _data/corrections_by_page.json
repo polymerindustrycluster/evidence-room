@@ -1978,6 +1978,13 @@
   ],
   "patents": [
    {
+    "id": "2026-12-14-3",
+    "date": "2026-12-14",
+    "title": "What the city counts match, and what the page counts, patents",
+    "first": "The source note under the city counts called Akron, Cleveland, Canton and Youngstown “the cities themselves”, but the place test is the city name, with no state, country or county filter.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-3",
     "date": "2026-12-13",
     "title": "What the unfinished 2024 count shows, patents",

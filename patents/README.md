@@ -56,15 +56,15 @@ the held files. The only grant data shipped here are counts.
   The PatentsView table uses grant years.
 - **Recent years are undercounted by construction.** An application publishes about eighteen
   months after filing. 2023 is the last complete year (`meta.last_complete_year`); 2024 onward
-  is fetched and drawn hollow rather than dropped. The 2023 figure is 342 for Ohio. Do not
-  read the 2024–2026 bars as a collapse (`pat-lag-flagged`).
+  is fetched and drawn hollow rather than dropped. The 2023 figure is 342 for Ohio. The
+  2024–2026 bars are still filling and cannot show direction (`pat-lag-flagged`).
 - **An address is not a laboratory.** The geography is the correspondence address on the
   filing. The first record the script returned was an Akron company’s filing with the inventor
   resident in Luxembourg. By inventor address Ohio has 8,854 applications all-time;
-  by applicant address, 3,948 (`pat-two-bases`). The page counts inventors, because its
-  question is whether invention happens here.
+  by applicant address, 3,948 (`pat-two-bases`). The page counts applications by inventor
+  address, because its question is whether invention happens here.
 - **The four cities are anchors, not the PIC-12 footprint.** The filing carries a city and no
-  county. City counts make no ranking claim (`pat-cities-no-claim`) and are never a regional total.
+  county, and the query matches the city name with no state, country or county filter. City counts make no ranking claim (`pat-cities-no-claim`) and are never a regional total.
 - **C08 is one definition of polymer,** a choice like every code choice on this site. Patents
   measure disclosure, so firms that keep process know-how as trade secret do not appear.
 - **Degrees and filings are separate facts.** The pipeline note restates the degree decline
