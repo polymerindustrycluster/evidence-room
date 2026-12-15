@@ -203,7 +203,7 @@ function drawWorkplaces() {
       driver: {source: QCEW, period: step, place: P12, unit: "jobs"},
     },
     Distinctiveness: {
-      level: {source: `${QCEW}, location quotients (local share of private jobs against the US share)`, period: String(y1), place: `${P12} against the US`},
+      level: {source: `${QCEW}, location quotients (private industry jobs as a share of every job in the area, public and private, against the same share nationally)`, period: String(y1), place: `${P12} against the US`},
       fixed: {source: `${QCEW}, location quotients`, period: span(y0, y1), place: `${P12} against the US, counties published in every year`},
       step: {source: `${QCEW}, location quotients`, period: step, place: `${P12} against the US`},
     },
@@ -311,13 +311,10 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", redraw)
    13 December 2026, so it now names the tables and the download. health.json is unchanged. */
 D.meta.baseline = "Each measure is read against a stated baseline, with its reason in the download. PIC has set no target for any of these five measures, so none is a distance from a target. The tables report instead where the latest level sits in the same measure’s own published range, which end of that range is the better one for the region where there is one, and how far this year’s step was by that measure’s own history. The five are never added into a score, because that would need weights nobody has set.";
 const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
-  definitions: `Every figure is recomputed by <span class="mono">derive_health.py</span>, which
+  definitions: `The five-measure tables are recomputed by <span class="mono">derive_health.py</span>, which
     reads the published data files of six other pages in the Evidence
     Room: wages, concentration, occupations, federal
-    money, the funding map and revisions. Each claim behind this
-    page re-runs against those source files rather than against the derived one, so a
-    figure that has gone stale here fails the check instead of rendering.
-    The five-measure tables and download come from it. The jobs-and-workplaces comparison uses the held BLS QCEW annual by-area and
+    money, the funding map and revisions. The jobs-and-workplaces comparison uses the held BLS QCEW annual by-area and
     by-industry extracts, through <span class="mono">derive_health.py --workplaces-only</span>.
     Establishments average quarterly counts
     with rounding. All 132 PIC county-year employment cells are disclosed. The two held
