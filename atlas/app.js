@@ -8,11 +8,11 @@
  *   1. Benchmark: none — this is a directory drawn as a map, not a comparison. The one
  *      comparative panel (largest records) is labeled as institution-level and points at
  *      the programs page for the program-level construct.
- *   2. Encodings: dot AREA = lifetime completions (sqrt radius); hue = any program still
+ *   2. Encodings: dot radius = square root of lifetime completions plus a floor; hue = any program still
  *      conferring in 2023 vs no polymer-coded award that year; hollow diamond = confirmed
  *      census-invisible.
  *   3. Uncertainty: coordinate provenance per dot (seven city centroids named); the one
- *      institution outside the projection named in the caption; 'ever' vs 'still
+ *      institution outside the projection named in the method notes; 'ever' vs 'still
  *      conferring' stated as different constructs and never shown as a ratio.
  *   4. Palette: sequential teal for the conferred-in-2023 / no-award-in-2023 pair; ink
  *      for the diamonds.
@@ -274,6 +274,7 @@ document.getElementById("statestable").innerHTML = tableView("st",
     const a = document.getElementById(id);
     a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
     a.download = file;
+    a.hidden = false;
   };
   const SRC = "IPEDS completions under the three polymer subject codes (CIP 14.3201, 15.0607, 40.0507), via the Urban Institute Education Data Portal, accessed 21 August 2026, corrected 1 September and 14 December 2026.";
   const SPAN = "Completions are summed 1991 to 2023 without 2022, which the federal mirror skipped.";

@@ -281,7 +281,7 @@
    "docs": "https://educationdata.urban.org/documentation/colleges.html",
    "filters": {
     "CIP-6 core": "143201 (polymer/plastics engineering), 400507 (polymer chemistry), 150607 (plastics and polymer engineering technology)",
-    "CIP-6 adjacent": "141801 (materials engineering), 400510 (materials chemistry), 401001 (materials science), 141901 (mechanical engineering), 140701 (chemical engineering), 400501 (chemistry general), 151701 (energy systems technology)",
+    "CIP-6 adjacent": "141801 (materials engineering), 400510 (forensic chemistry), 401001 (materials science), 141901 (mechanical engineering), 140701 (chemical engineering), 400501 (chemistry general), 151701 (energy systems technology)",
     "majornum": "1 only, so a double major is counted once",
     "race/sex": "race=99 and sex=99 are the total rows; race=8 is nonresident alien. The two partitions are aggregated separately and never crossed; this endpoint does not offer the cross-tab at CIP-6.",
     "national benchmark": "the same codes with no state filter, restricted to codes the footprint itself confers as a programme (which excludes 150607), since PIC-12’s entire history in it is two awards from one community college in one year",

@@ -164,6 +164,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
     const a = document.getElementById(id);
     a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
     a.download = file;
+    a.hidden = false;
   };
   const p1 = v => Number((v * 100).toFixed(2));
   const REG = `USAspending prime contracts (award types A–D), NAICS 325 and 326, reported place of performance in the twelve PIC-12 counties of Northeast Ohio, with activity in fiscal 2019 through partial 2026 (register retrieved 31 August 2026).`;

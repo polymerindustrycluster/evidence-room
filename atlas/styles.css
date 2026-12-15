@@ -28,3 +28,4 @@ body .pv-method .wrap > .pv-attrib{margin-inline:auto}
   background:var(--teal);color:#fff;font-weight:700;text-decoration:none}
 .csv:hover{background:#0A5462;color:#fff}
 .csvs{display:flex;flex-wrap:wrap;gap:10px}
+.csv[hidden]{display:none}

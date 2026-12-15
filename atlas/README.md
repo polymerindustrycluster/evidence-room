@@ -17,7 +17,7 @@ Institute Education Data API, keyless. Four hand rows identify documented polyme
 materials teaching absent from the selected census.
 
 **What a dot is:** one federal institution identifier — programs filed under the three polymer
-CIP codes, aggregated. Area = lifetime completions; dark = any program still conferring in
+CIP codes, aggregated. Radius = square root of lifetime completions plus a floor; dark = any program still conferring in
 2023; light = no polymer-coded award in 2023; hollow diamond = documented polymer or
 materials teaching absent from the census. One school can hold multiple identifiers.
 **Institution records, never individuals** (standing decision
@@ -81,7 +81,7 @@ translate [487.5, 305]) — NOT d3's defaults. Whoever writes the projector will
   of the seven rows are confirmed closures (Akron Machining Institute 2007; Acme Institute
   of Technology's two Wisconsin campuses 1995), two are still operating (Westlawn; the Red
   Wing campus of Minnesota State College Southeast), two are unestablished. One institution
-  (Puerto Rico) sits outside the projection and is named beside the map.
+  (Puerto Rico) sits outside the projection and is in the table by state.
 - **The light flag is `active_programs == 0`**, which is "no completion filed under a
   polymer CIP code in 2023" and nothing more. Never label it "ended" or "closed": four
   light rows were confirmed still teaching the subject on 2026-09-01.

@@ -70,7 +70,7 @@
   "atlas": {
    "screens": 7.5,
    "words_shown": 890,
-   "words_total": 2534,
+   "words_total": 2514,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3442,
+   "words_total": 3437,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25627
+   "words_total": 25590
   },
   "timeline": {
    "screens": 10,

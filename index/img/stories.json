@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "ad66c6e73e3302072a631eb9a3ed9e6580088cf2faa22695246c6809f5cbb0c3",
+    "inputs": "d970f048066648d55d8c9f3c9e5cc672df79c9f17d6387a69606015fd1ba10a7",
     "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the twelve together hold 87.8 percent of the jobs there.",
     "figure": {
       "value": "87.8%",
@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "7a3d75f91c6770e163400b380707550637ac99a5fc193d6554b0393c48326ea2",
+    "inputs": "64784e0a8355bb501fbe5af2ba76aeb95dd6eb224f3a67e75adf4134db73848d",
     "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
       "value": "1.2 years",
@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "98711e30d2a30e6d7e941399e5fdf9a9f7c3d60c2f0c106475017338117333e3",
+    "inputs": "796ad98cef904d663c51af30d9b151eb6d2c91665346aadcf0349c4a93cbf776",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "10.3%",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "11076dec9bc1c299fe81957dbaec783d289621fca62a0d13d57a7b0696c436a4",
+    "inputs": "80626644cc42f5d07f08d824a76f1862d9b230d1261e40bdcf3fc13df099821b",
     "alt": "The twelve institution records with the most polymer-coded completions from 1991 to 2023. UMass Lowell, Ferris State and the University of Akron lead; the fourth, Penn State Behrend, is just over half the size of the third.",
     "figure": {
       "value": "7,401 of the 20,052",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "70e11f2d59b94aaff2c0979663f66c657c8ad0c3adb6d6d3f77b69306f79134c",
+    "inputs": "9c2f15dd4b1ffc4123c9af920a213cfab9e50900127a45bf7da7cb2c46c8af47",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "5d14712085f9db1435b461f4feba53c25c38aa911878c640b654e5fa3e3f1a1e",
+    "inputs": "b6d8e6be0894451a169220cb3af6b95be29b706e9d0e8fd28b833a03e53ade18",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
