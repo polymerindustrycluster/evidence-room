@@ -368,8 +368,7 @@ function drawMethods() {
       Assigning them a county would invent the missing address,
       so their regional membership remains unresolved. None of
       this says a company is incapable or absent from the region.`],
-    ["The chain", `Six stages built from the vault’s <b>${tiers.length + enablers.length}</b>
-      value-chain roles. A company can sit at more than one stage, so the six stages hold
+    ["The chain", `A company can sit at more than one stage, so the six stages hold
       <b>${N(tiers.reduce((a, t) => a + t.neo, 0))}</b> assignments on <b>${N(companies.filter(c => tiers.some(t => c.t.includes(t.key))).length)}</b> records. The fifth stage, finished-product OEM, is the original
       equipment manufacturer whose name goes on the object.`],
     ["The expected shape", `The dashed guide is <b>the rest of this register</b>: the
@@ -464,7 +463,7 @@ function headline(hits) {
     ? `Across ${cties.size} ${cties.size === 1 ? "county" : "counties"}${members ?
         `, ${members} of them ${members === 1 ? "a PIC member" : "PIC members"}` : ""}.
        ${state.q.trim() || state.county   // the same test drawChain uses: a stage alone does not rescale
-          ? "The ribbon shows where on the chain they sit, rescaled to this query; under each stage is how many of everything classified there this reaches."
+          ? "The ribbon shows where on the chain those with a stage sit, rescaled to this query; under each stage is how many of everything classified there this reaches."
           : "The ribbon still shows the whole register, with this stage marked."}${state.loose ? ` <b>No company matched
        every word</b>, so this is a broadened match on any of them.` : ""}`
     : `PIC’s notes hold no classified match. That is a gap in the notes as often as a gap in the
@@ -528,7 +527,7 @@ qEl.addEventListener("keydown", e => { if (e.key === "Escape") {
 document.getElementById("qclear").addEventListener("click", () => {
   qEl.value = ""; state.q = ""; state.tier = null; state.county = null; render(); qEl.focus();
 });
-["covtable", "copycsv", "cardsbox", "methodsbox"].forEach(id => { document.getElementById(id).hidden = false; });
+["query", "chips", "covtable", "copycsv", "cardsbox", "methodsbox"].forEach(id => { document.getElementById(id).hidden = false; });
 document.getElementById("copycsv").addEventListener("click", async e => {
   const hits = search();
   const q = v => `"${String(v ?? "").replaceAll('"','""')}"`;
@@ -645,11 +644,15 @@ PV.whatWeGotWrong([{
 /* chain-data.json carries counts but no limitation prose, so the disclosure is written
    here. Spread rather than replaced, so the file’s own meta still reaches the block. */
 await PV.methodology({page: "chain", meta: {...DATA.meta,
+  /* The dateline reads this, not the register's own date: the two Census responses behind
+     the county comparison were retrieved on 2026-09-11 (_data/SOURCES.json, cbp), after the
+     14 August extract. meta.as_of stays the extract date, which the methods print. */
+  as_of: "11 September 2026",
   not: "A capability map, not a supplier list. Presence here means the vault records a " +
     "company as doing this work. It is not a qualification, an endorsement, or evidence " +
     "of current capacity.",
   excludes: `${DATA.meta.unclassified} of ${DATA.meta.neo_total} regional records carry no ` +
-    "usable classification and appear in no chain view. Absence from a stage means the " +
+    "usable classification and appear at no stage. Absence from a stage means the " +
     "vault does not record that capability, not that nobody in the region has it. A further " +
     `${DATA.meta.holdout_total} records are held out of every regional total and named in ` +
     "the data: 64 joined to an Ohio county from Michigan on the county name, one " +
@@ -658,8 +661,8 @@ await PV.methodology({page: "chain", meta: {...DATA.meta,
   caution: "Company descriptions are reproduced as the companies wrote them. They are " +
     "self-descriptions, not audited capability statements.",
   geography: "Register records use PIC-12+2, the register’s fourteen-county CODEBOOK set: " +
-    "county in the fourteen AND state Ohio or blank. PIC’s federal-data pages " +
-    "use PIC-12. PIC-12+2 contains all twelve plus Columbiana and Tuscarawas; figures here will not reconcile with the " +
+    "county in the fourteen AND state Ohio or blank. " +
+    "PIC-12+2 contains all twelve PIC-12 counties plus Columbiana and Tuscarawas; figures here will not reconcile with the " +
     "cluster-health dashboard. The 2026 applications on this page carry no geographic " +
     "filter at all: all 59 are counted wherever the applicant sits, 38 of them in Ohio.",
 }});
