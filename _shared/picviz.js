@@ -695,7 +695,7 @@ const PV = (() => {
     "churn": "the figures on this page use",
     "occupations": "the staffing estimate on this page uses",
     "scorecard": "the two county-scoped rows on this page use",
-    "patents": "the regional city list on this page uses",
+    "patents": "the four cities are anchors, not",
   };
   const PIC18_SWITCHED = {};   // slug: "YYYY-MM-DD" the page's data was rebuilt on PIC-18
   /* WHERE IT RENDERS. In the methodology box, under "Data sources", not in the masthead. A
