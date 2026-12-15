@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "dc72f04bcdf4570e91fc09c17b0813c7f300d070f5ef9743a294545da06ca19d",
+    "inputs": "0efbc795d08b1931702ee353dc8c71a30e2f7d63153bc2161424eb0d5cd8d542",
     "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
       "value": "1.2 years",
@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "f2bc47cf7d534638234981a84e7644556ffa843f77d83eaf4b4988e33fa2be80",
+    "inputs": "9f2dfc4ce9502c124807553f49294febfe307547834620bb71436d832847ef7a",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "10.3%",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "33ab60068abce1bf4aed9b655ff7960b101b127beed6f32dfd7ea2ed8dc164e5",
+    "inputs": "77d5bbe03469882606280473518ecd1dcb5de8394c4d2b08e84646d9c75738fd",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
@@ -162,7 +162,7 @@
     }
   },
   "chain": {
-    "inputs": "442640ed607abdc9e637c1d0edefa2f3a305d211ecd60d09da98b469e966b5d7",
+    "inputs": "a9f6edd700f1b46d36b0cc0c44f0c0fa71871b33e656fd502b7fb90caa602b1a",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "2ecf4d472159ee55a6074233d7ec370e51659899e4bb4e3ffd8a9caae853da84",
+    "inputs": "6f60e778127f46af1e067c6841b43e70247caed9d17a2fc0e88901e0a3c0ca7a",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",

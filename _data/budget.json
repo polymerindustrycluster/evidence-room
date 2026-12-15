@@ -79,7 +79,7 @@
   "chain": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3789,
+   "words_total": 3788,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -97,7 +97,7 @@
   "cluster-health": {
    "screens": 9.5,
    "words_shown": 900,
-   "words_total": 5002,
+   "words_total": 4945,
    "standfirst_words": 40,
    "type_sizes": 5,
    "text_colours": 4,
@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3480,
+   "words_total": 3442,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -137,7 +137,7 @@
   "funding-map": {
    "screens": 10,
    "words_shown": 1085,
-   "words_total": 2955,
+   "words_total": 2935,
    "standfirst_words": 47,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25708
+   "words_total": 25665
   },
   "timeline": {
    "screens": 10,

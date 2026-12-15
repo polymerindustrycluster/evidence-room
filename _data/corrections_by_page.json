@@ -274,6 +274,13 @@
   ],
   "chain": [
    {
+    "id": "2026-12-14-17",
+    "date": "2026-12-14",
+    "title": "Chain: the map, the stages, the footprint, the date and the search box, chain",
+    "first": "Six statements on the Chain page were wrong.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-11",
     "date": "2026-12-13",
     "title": "Cuyahoga label and the CSV button without scripts, chain",
@@ -586,11 +593,18 @@
   ],
   "cluster-health": [
    {
+    "id": "2026-12-14-15",
+    "date": "2026-12-14",
+    "title": "Cluster health: six notes its own data contradict, cluster-health",
+    "first": "Six notes on the page or its download said more than its data support.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-7",
     "date": "2026-12-13",
     "title": "Which file the 11 September date belongs to, cluster-health",
     "first": "The method note gave the 11 September date to the by-industry extract.",
-    "pages": 2
+    "pages": 1
    },
    {
     "id": "2026-12-13-6",
@@ -1071,6 +1085,13 @@
   ],
   "federal-money": [
    {
+    "id": "2026-12-14-16",
+    "date": "2026-12-14",
+    "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
+    "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
+    "pages": 3
+   },
+   {
     "id": "2026-12-12-2",
     "date": "2026-12-12",
     "title": "Comparing contracts and Tech Hub grants at the same prices, federal-money",
@@ -1272,6 +1293,13 @@
    }
   ],
   "funding-map": [
+   {
+    "id": "2026-12-14-16",
+    "date": "2026-12-14",
+    "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
+    "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
+    "pages": 3
+   },
    {
     "id": "2026-12-12-10",
     "date": "2026-12-12",
@@ -2127,13 +2155,6 @@
     "pages": 1
    },
    {
-    "id": "2026-12-13-7",
-    "date": "2026-12-13",
-    "title": "Which file the 11 September date belongs to, cluster-health",
-    "first": "The method note gave the 11 September date to the by-industry extract.",
-    "pages": 2
-   },
-   {
     "id": "2026-12-12-15",
     "date": "2026-12-12",
     "title": "Ties in the metro ranking, peers",
@@ -2533,6 +2554,13 @@
   ],
   "realwage": [
    {
+    "id": "2026-12-14-14",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
+    "pages": 3
+   },
+   {
     "id": "2026-12-12-14",
     "date": "2026-12-12",
     "title": "Two price indexes in the price strip and table, realwage",
@@ -2896,6 +2924,20 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-14-16",
+    "date": "2026-12-14",
+    "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
+    "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
+    "pages": 3
+   },
+   {
+    "id": "2026-12-14-14",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
+    "pages": 3
+   },
    {
     "id": "2026-12-14-13",
     "date": "2026-12-14",
@@ -3469,6 +3511,13 @@
    }
   ],
   "value-per-worker": [
+   {
+    "id": "2026-12-14-14",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
+    "pages": 3
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
