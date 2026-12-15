@@ -1375,7 +1375,7 @@ def build():
                  "state file numbers the same rungs 55 to 58."},
         {"what": "The ownership", "ours": "own_code 5, private",
          "yours": "unchanged", "where": "concentration, pay", "supply": False,
-         "note": "Industry rows exist only at own_code 5. The national denominator rows "
+         "note": "Industry rows are selected at own_code 5. The national denominator rows "
                  "are own_code 0, and that asymmetry is the point of the basis note."},
         {"what": "The national comparison file", "ours": "US000",
          "yours": "unchanged", "where": "concentration", "supply": False,

@@ -5,10 +5,29 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 150
+  "n_entries": 151
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-14-5",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Reproduce notes on Real wage and Value per worker, *realwage, value-per-worker, sources*",
+   "label": "",
+   "title_html": "Reproduce notes on Real wage and Value per worker, <em>realwage, value-per-worker, sources</em>",
+   "pages": [
+    "realwage",
+    "value-per-worker",
+    "sources"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Five lines in the “Reproduce this” notes and the Sources recipe were wrong. The BLS note gave the geography as “The page’s own footprint, PIC-12”. Real wage reads metro rows and Value per worker reads rows for states, the District of Columbia and the nation, all from the BLS files, so neither page aggregates the PIC-12 counties; the line now reads “The PIC-12 county set”. The same note said “own_code 5 (private) carries every industry row”. It does not: the 2024 file for NAICS 326 that Value per worker reads holds five rows coded 3 beside its rows coded 5. It now reads “Industry rows are selected at own_code 5 (private)”, and the Sources recipe line “Industry rows exist only at own_code 5” now reads “Industry rows are selected at own_code 5”. On Real wage and Sources, the BEA fetch command read “--output-dir ; optional --archive extracts” because the browser dropped both paths; they now read NEW_DIRECTORY and ZIP_PATH. The BEA note said the script “requires --rpp-csv, --rpp-footnotes and --rpp-receipt”; it takes the receipt and either the zip or the CSV with its footnotes, and now says “requires --rpp-receipt and either --rpp-zip or --rpp-csv with --rpp-footnotes”. To hold the word ceilings of Real wage and Sources, five words left the two BEA lines: “actual”, “parsed”, “also”, “already” and “official”. The BLS note also prints on other pages, which now show the corrected lines. No chart, headline or key figure changed.</p><p>Affected pages: <em>realwage, value-per-worker, sources</em>.</p>",
+   "flags": {
+    "realwage": {},
+    "value-per-worker": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-14-4",
    "date": "2026-12-14",

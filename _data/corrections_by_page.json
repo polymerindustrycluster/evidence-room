@@ -2484,6 +2484,13 @@
   ],
   "realwage": [
    {
+    "id": "2026-12-14-5",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Five lines in the “Reproduce this” notes and the Sources recipe were wrong.",
+    "pages": 3
+   },
+   {
     "id": "2026-12-12-14",
     "date": "2026-12-12",
     "title": "Two price indexes in the price strip and table, realwage",
@@ -2847,6 +2854,13 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-14-5",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Five lines in the “Reproduce this” notes and the Sources recipe were wrong.",
+    "pages": 3
+   },
    {
     "id": "2026-12-14-2",
     "date": "2026-12-14",
@@ -3392,6 +3406,13 @@
    }
   ],
   "value-per-worker": [
+   {
+    "id": "2026-12-14-5",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Five lines in the “Reproduce this” notes and the Sources recipe were wrong.",
+    "pages": 3
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

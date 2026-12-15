@@ -1,6 +1,16 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["realwage", "value-per-worker", "sources"], "pattern": "page.s own footprint, PIC-12",
+     "correction": "2026-12-14 Reproduce notes on Real wage and Value per worker"},
+    {"pages": ["realwage", "value-per-worker", "sources"], "pattern": "carries every industry row",
+     "correction": "2026-12-14 Reproduce notes on Real wage and Value per worker"},
+    {"pages": ["sources"], "pattern": "Industry rows exist only at own_code 5",
+     "correction": "2026-12-14 Reproduce notes on Real wage and Value per worker"},
+    {"pages": ["realwage", "sources"], "pattern": "--output-dir ; optional",
+     "correction": "2026-12-14 Reproduce notes on Real wage and Value per worker"},
+    {"pages": ["realwage", "sources"], "pattern": "requires --rpp-csv, --rpp-footnotes and --rpp-receipt",
+     "correction": "2026-12-14 Reproduce notes on Real wage and Value per worker"},
     {"pages": ["churn"], "pattern": "no records after",
      "correction": "2026-12-14 Churn: Michigan’s last quarter and the unit of the published rows"},
     {"pages": ["churn"], "pattern": "one \\(county, year, quarter\\) cell",
