@@ -139,7 +139,7 @@
   ],
   "atlas": [
    {
-    "id": "2026-12-14-2",
+    "id": "2026-12-14-3",
     "date": "2026-12-14",
     "title": "First and last years on eleven records, atlas",
     "first": "Eleven records printed a first or last year one year late in the map hover, the screen-reader label and the records download.",
@@ -2241,6 +2241,13 @@
   ],
   "programs": [
    {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Six method statements on Programs and its sources, programs, sources",
+    "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -2840,6 +2847,13 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Six method statements on Programs and its sources, programs, sources",
+    "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
+    "pages": 2
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

@@ -150,11 +150,11 @@ PV.whatWeGotWrong([
      corrected language states the measured population and keeps the missing year visible.`},
   {when: "2026-08-26 · found by an editorial audit, confirmed against the live API",
    was: "Every chart on this page counted a 2020, and the completions line described a flat pandemic year.",
-   is: "The page dropped the row labelled 2020. The federal mirror had republished 2019’s award counts under year=2020 - identical totals and identical institution sets, with the 2020 certificate codes applied over the top. Verified across all six census codes and reproduced nationally and in three states. The line broke at 2020 and lifetime totals fell slightly after removing the duplicate: Ferris State 1,282 to 1,253, the started-and-failed base rate 43% to 45%.",
+   is: "The page dropped the row labelled 2020. The federal mirror had republished 2019’s award counts under year=2020 - identical totals and identical institution sets, with the 2020 certificate codes applied over the top. Verified across all six census codes and reproduced nationally and in three states. The line broke at 2020 and lifetime totals fell slightly after removing the duplicate: Ferris State 1,282 to 1,253, the small-and-brief share 43% to 45%.",
    why: "Every gate here asked whether the prose matched the data. None asked whether the data matched the world, so a duplicated year read as a credible flat spot and passed everything. A fidelity gate now fails any dataset where several series repeat the same year at once."},
   {when: "2026-08-26 · same audit",
    was: "The peer-trades control survived at 35%, against 27% for polymer technician programs - a gap of 8 points.",
-   is: "The control survives at 48%, and the gap is 20 points. The control was never given the certificate canonicalisation the polymer side received on 2026-08-21, so one continuous welding certificate was being counted as one program that ended and another that started, inflating the number that ever existed without inflating the number still running.",
+   is: "The control survives at 48%, and the gap is 21 points. The control was never given the certificate canonicalisation the polymer side received on 2026-08-21, so one continuous welding certificate was being counted as one program that ended and another that started, inflating the number that ever existed without inflating the number still running.",
    why: "The two sides of a comparison were fixed on different days. A control measured by a different rule is not a control, and this one was quietly making the finding look weaker than it is."},
   {when: "2026-08-21 · caught by the claims harness at build",
    was: "The completions floor was “2006, at 380”, in the census README and an earlier draft of this page.",
@@ -179,13 +179,17 @@ PV.whatWeGotWrong([
    notes go too; the Ohio count in the plant box keeps its rule. */
 const NONDEG = "Non-degree training is out of scope;";
 if (!D.meta.excludes.includes(NONDEG)) throw new Error("programs meta.excludes changed; recheck the certificate note");
+/* The 2021 and 2022 repair covers the national and Akron series only (source_correction.not_recomputed_here). */
+const NCES = "taken from the NCES completions files;";
+if (!D.meta.source.includes(NCES)) throw new Error("programs meta.source changed; recheck the repair scope");
 Object.assign(D.meta, {
+  source: D.meta.source.replace(NCES, "taken from the NCES completions files in the national and Akron series only;"),
   sources: "the same IPEDS pull re-run for six peer technician CIPs as a control",
   definition: "Technician records are associate degrees and certificates; the degree group runs from bachelor’s to " +
     "doctoral programs. Established means more than ten recorded completions; active, at least one in 2023. Small means " +
     "ten or fewer; brief, a first-to-last span of five years or less, gaps included. The six peer trades follow the same " +
     "rules. None of these measures shows closure, failure or current capacity.",
-  row: "One row is one institution, program code and award level, with its completions each year from 1991 to 2023; " +
+  row: "One row is one institution, program code and award level, with its completions each year from 1991 to 2023, without 2022; " +
     "a year without completions does not drop it.",
   excludes: D.meta.excludes.replace(NONDEG, "Training that earns no IPEDS award is out of scope, though certificates count;"),
   size_control: "Ohio’s count in the plant box covers programs at every award level with more than ten recorded completions."});
