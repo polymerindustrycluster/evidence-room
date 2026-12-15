@@ -453,6 +453,9 @@ history.
 Every figure the old page printed stays one tap away: in the table, the routes chart's
 table view, the reconciliation fold, or two CSVs. `pic-funding-map-<date>.csv` holds one
 row per award line; `pic-funding-map-recipients-<date>.csv` holds the 21 recipient totals
-the finder printed, with its basis ("for its own work" for the Chamber). Both open with "#"
+the finder printed, with its basis ("for its own work" for the Chamber; for Huntsman, its
+execution and public-record evidence). Both open with "#"
 basis lines, and every row carries source, period, place and unit. Table amounts carry a
-spoken form for screen readers, as the diagram's buttons did.
+spoken form for screen readers, as the diagram's buttons did. With scripts off the register's
+title, count and table stay hidden (`data-needs-js`), and the reconciliation fold's title
+reads "How the amounts add up" until `app.js` adds the document list.

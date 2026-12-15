@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "0a984d48d41e0336cf2abfdcc674dcb1914107d70469de3f43d5d435bc3a2a60",
+    "inputs": "940822a92de854f06c2bcbac64d6901ff04052856e39930b6b11d89741a730ae",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -27,7 +27,7 @@
     }
   },
   "federal-money": {
-    "inputs": "dc72f04bcdf4570e91fc09c17b0813c7f300d070f5ef9743a294545da06ca19d",
+    "inputs": "0efbc795d08b1931702ee353dc8c71a30e2f7d63153bc2161424eb0d5cd8d542",
     "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
       "value": "1.2 years",
@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "f2bc47cf7d534638234981a84e7644556ffa843f77d83eaf4b4988e33fa2be80",
+    "inputs": "9f2dfc4ce9502c124807553f49294febfe307547834620bb71436d832847ef7a",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "10.3%",
@@ -45,7 +45,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "49a5e74f7ab253e7696a6dc115516c39736f089aa782606f2bca4f5a4af8ce62",
+    "inputs": "7589ba766cd7e7a457594da9de8e0fa4ea0cdb343d5c0c4ef5bf06a51824fa74",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the twelve-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.96 times the national share, about two and a half times the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
       "value": "At least 5.96×",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "ddcbd145864409a993850348f5f9da4168317df8e8549d2e4d31ed1cde0be1d5",
+    "inputs": "e6ee3d5f5e6746d072ef5333b6272451c91ea58dd7fee64fccfebf6ef19d4fe7",
     "alt": "The twelve institution records with the most polymer-coded completions from 1991 to 2023. UMass Lowell, Ferris State and the University of Akron lead; the fourth, Penn State Behrend, is just over half the size of the third.",
     "figure": {
       "value": "7,401 of the 20,052",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "33ab60068abce1bf4aed9b655ff7960b101b127beed6f32dfd7ea2ed8dc164e5",
+    "inputs": "77d5bbe03469882606280473518ecd1dcb5de8394c4d2b08e84646d9c75738fd",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
@@ -162,7 +162,7 @@
     }
   },
   "chain": {
-    "inputs": "442640ed607abdc9e637c1d0edefa2f3a305d211ecd60d09da98b469e966b5d7",
+    "inputs": "a9f6edd700f1b46d36b0cc0c44f0c0fa71871b33e656fd502b7fb90caa602b1a",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -171,7 +171,7 @@
     }
   },
   "reach": {
-    "inputs": "087b3ca47f14e064720abba7d1ee14c8f8c3cfa929a4a83d31d2ec33286f004e",
+    "inputs": "3738a486e5d292fabecb13e0d66c815905df8985a4f5cd129a86ed6c1ac2920c",
     "alt": "Of 1,222 polymer papers naming a corresponding author, 985 name one at Akron or Case Western and 237 name none there. Another 226 name none and are left out of the count.",
     "figure": {
       "value": "81%",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "cef073238e81eb0f54f4993bc44d26eab31a3e8e866b5fb3c6fa35feee47276a",
+    "inputs": "be09d4bb3607359b7ccce8b0e5e803feed2479f97542934412b9cef01cb89b59",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
@@ -207,7 +207,7 @@
     }
   },
   "timeline": {
-    "inputs": "6ef97237d50c495fbc6d518ecf96bf5f0c6fab0d74421db9e8b605b074222e5e",
+    "inputs": "e3b650a9187d28c80ad4eda1031810326bbae0daf927c4d9daf92b5ed786a3eb",
     "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
       "value": "67",

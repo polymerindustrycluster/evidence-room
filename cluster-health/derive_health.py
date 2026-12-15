@@ -1056,7 +1056,7 @@ health = {
         "not": ("This page carries no measure of output, productivity, exports, private "
                 "investment or company formation. Five measures are not the health of an "
                 "economy."),
-        "geography": ("Every employment, wage and contracting figure is on the twelve "
+        "geography": ("Regional employment, wage and contracting figures are on the twelve "
                       "counties PIC used as its region until 3 November 2026. Polymer degrees come from two "
                       "universities, Akron and Case Western; Kent State adds materials degrees only. "
                       "The openings estimate beside the degrees is a state projection for an "

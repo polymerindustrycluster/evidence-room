@@ -147,7 +147,8 @@ The atlas was the fourth, and was the one that reached readers: it shipped publi
 2026-08-31 with the duplicated year inside it, because its README told anyone who wanted to
 fix it to run a script that does not exist. It is corrected as of 2026-09-01 by
 `_data/build/atlas_reprojection_patch.py`, on the same pattern as `quarantine_patch.py` and
-`mirror_fix_patch.py`. **A missing producer is not only a rebuild problem. It is a
+`mirror_fix_patch.py`, and corrected again on 2026-12-14 (eleven first and last year labels)
+by `_data/build/atlas_year_label_patch.py`. **A missing producer is not only a rebuild problem. It is a
 correction-delivery problem**, and this file is where that should have been visible.
 
 ## Fetch failures observed 2026-08-31

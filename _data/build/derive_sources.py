@@ -225,8 +225,7 @@ PLAIN = {
   "good": "Seeing who a region’s researchers publish with, and where the work travels.",
   "cannot": "Attribution rests on a convention: credit goes to the corresponding author, "
             "which is where a lab is, not necessarily where the work was done. Affiliation "
-            "strings are noisy enough that a public library appeared as a leading polymer "
-            "partner until it was quarantined by hand. Coverage favours indexed venues, so "
+            "strings are noisy. Coverage favours indexed venues, so "
             "silence is not absence of work."},
  "nsf_awards": {
   "is": "The National Science Foundation’s own record of what it awarded, to whom, and when.",
@@ -413,14 +412,14 @@ PLAIN = {
   "good": "Whether a place still files inventions in a field: applications by filing "
           "year, cut by CPC class and by inventor or applicant address.",
   "cannot": "It cannot see an application younger than the publication lag, so the newest "
-            "years always look like a collapse and never are. An address is where the "
+            "years are undercounted and cannot show direction. An address is where the "
             "mail goes, not where the laboratory is: one Akron-assigned tire application "
             "carries a Luxembourg inventor, and the inventor and applicant bases differ "
             "by more than a factor of two. And an application is a filing, not a grant."},
  "heritage_register": {
-  "is": "An internal register of what the region invented and what changed its capacity, "
+  "is": "An internal register of research contributions and what changed the region’s capacity, "
         "of which only the rows its own index marks PROVEN are published.",
-  "good": "Naming a first, or a capability, with a public source attached to it.",
+  "good": "Naming a capability, with a public source attached to it.",
   "cannot": "The register is internal and its builder cannot be run from a public clone, "
             "so the shipped file is the artifact rather than a reproducible output. Every "
             "published row carries its own public sources instead."},
@@ -1375,7 +1374,7 @@ def build():
                  "state file numbers the same rungs 55 to 58."},
         {"what": "The ownership", "ours": "own_code 5, private",
          "yours": "unchanged", "where": "concentration, pay", "supply": False,
-         "note": "Industry rows exist only at own_code 5. The national denominator rows "
+         "note": "Industry rows are selected at own_code 5. The national denominator rows "
                  "are own_code 0, and that asymmetry is the point of the basis note."},
         {"what": "The national comparison file", "ours": "US000",
          "yours": "unchanged", "where": "concentration", "supply": False,

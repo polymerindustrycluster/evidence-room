@@ -139,6 +139,13 @@
   ],
   "atlas": [
    {
+    "id": "2026-12-14-8",
+    "date": "2026-12-14",
+    "title": "First and last years on eleven records, atlas",
+    "first": "Eleven records printed a first or last year one year late in the map hover, the screen-reader label and the records download.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-14-1",
     "date": "2026-12-14",
     "title": "Labels on records placed at a city centre, atlas",
@@ -266,6 +273,13 @@
    }
   ],
   "chain": [
+   {
+    "id": "2026-12-14-17",
+    "date": "2026-12-14",
+    "title": "Chain: the map, the stages, the footprint, the date and the search box, chain",
+    "first": "Six statements on the Chain page were wrong.",
+    "pages": 1
+   },
    {
     "id": "2026-12-13-11",
     "date": "2026-12-13",
@@ -579,11 +593,18 @@
   ],
   "cluster-health": [
    {
+    "id": "2026-12-14-15",
+    "date": "2026-12-14",
+    "title": "Cluster health: six notes its own data contradict, cluster-health",
+    "first": "Six notes on the page or its download said more than its data support.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-7",
     "date": "2026-12-13",
     "title": "Which file the 11 September date belongs to, cluster-health",
     "first": "The method note gave the 11 September date to the by-industry extract.",
-    "pages": 2
+    "pages": 1
    },
    {
     "id": "2026-12-13-6",
@@ -797,6 +818,13 @@
    }
   ],
   "collaboration": [
+   {
+    "id": "2026-12-14-9",
+    "date": "2026-12-14",
+    "title": "Script-off notes and README statements on Collaboration, collaboration",
+    "first": "With scripts off, the notice at the top said the page's charts and tables need JavaScript, and the list headed \"What the headline figures cover\" named NSF.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
@@ -1034,6 +1062,13 @@
   ],
   "defense-awards": [
    {
+    "id": "2026-12-14-11",
+    "date": "2026-12-14",
+    "title": "What the text version holds, defense-awards",
+    "first": "With scripts off, the notice offered a “text version with all figures”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -1049,6 +1084,13 @@
    }
   ],
   "federal-money": [
+   {
+    "id": "2026-12-14-16",
+    "date": "2026-12-14",
+    "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
+    "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
+    "pages": 3
+   },
    {
     "id": "2026-12-12-2",
     "date": "2026-12-12",
@@ -1251,6 +1293,13 @@
    }
   ],
   "funding-map": [
+   {
+    "id": "2026-12-14-16",
+    "date": "2026-12-14",
+    "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
+    "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
+    "pages": 3
+   },
    {
     "id": "2026-12-12-10",
     "date": "2026-12-12",
@@ -1594,7 +1643,7 @@
   ],
   "laborshed": [
    {
-    "id": "2026-12-14-5",
+    "id": "2026-12-14-18",
     "date": "2026-12-14",
     "title": "Laborshed: the years and places in the reproduction filters, laborshed, sources",
     "first": "The Reproduce this box gave the years as \"2022\" and the geography as \"workplace end bounded to PIC-12; home end any county, in any state\".",
@@ -1721,6 +1770,13 @@
    }
   ],
   "location-quotient": [
+   {
+    "id": "2026-12-14-7",
+    "date": "2026-12-14",
+    "title": "Names of the two bases in the paint table, location-quotient",
+    "first": "The table under “Hold the county set still” was captioned “Paint concentration on a fixed base and on the disclosed base, by year”, and headed its second column “All disclosed”.",
+    "pages": 1
+   },
    {
     "id": "2026-12-13-2",
     "date": "2026-12-13",
@@ -1878,7 +1934,7 @@
   ],
   "occupations": [
    {
-    "id": "2026-12-14-6",
+    "id": "2026-12-14-19",
     "date": "2026-12-14",
     "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
     "first": "Four statements on the page did not match its data or its own corrections.",
@@ -1999,6 +2055,13 @@
   ],
   "patents": [
    {
+    "id": "2026-12-14-10",
+    "date": "2026-12-14",
+    "title": "What the city counts match, and what the page counts, patents",
+    "first": "The source note under the city counts called Akron, Cleveland, Canton and Youngstown “the cities themselves”, but the place test is the city name, with no state, country or county filter.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-3",
     "date": "2026-12-13",
     "title": "What the unfinished 2024 count shows, patents",
@@ -2099,11 +2162,11 @@
   ],
   "peers": [
    {
-    "id": "2026-12-13-7",
-    "date": "2026-12-13",
-    "title": "Which file the 11 September date belongs to, cluster-health",
-    "first": "The method note gave the 11 September date to the by-industry extract.",
-    "pages": 2
+    "id": "2026-12-14-6",
+    "date": "2026-12-14",
+    "title": "Jobs rank in the metro tip, withheld establishments and a footprint sentence, peers",
+    "first": "Three statements said more than the data supports.",
+    "pages": 1
    },
    {
     "id": "2026-12-12-15",
@@ -2404,6 +2467,13 @@
   ],
   "reach": [
    {
+    "id": "2026-12-14-13",
+    "date": "2026-12-14",
+    "title": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources",
+    "first": "The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-13-9",
     "date": "2026-12-13",
     "title": "Map legend and ties, reach",
@@ -2497,6 +2567,13 @@
    }
   ],
   "realwage": [
+   {
+    "id": "2026-12-14-14",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
+    "pages": 3
+   },
    {
     "id": "2026-12-12-14",
     "date": "2026-12-12",
@@ -2862,17 +2939,45 @@
   ],
   "sources": [
    {
-    "id": "2026-12-14-6",
+    "id": "2026-12-14-19",
     "date": "2026-12-14",
     "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
     "first": "Four statements on the page did not match its data or its own corrections.",
     "pages": 2
    },
    {
-    "id": "2026-12-14-5",
+    "id": "2026-12-14-18",
     "date": "2026-12-14",
     "title": "Laborshed: the years and places in the reproduction filters, laborshed, sources",
     "first": "The Reproduce this box gave the years as \"2022\" and the geography as \"workplace end bounded to PIC-12; home end any county, in any state\".",
+    "pages": 2
+   },
+   {
+    "id": "2026-12-14-16",
+    "date": "2026-12-14",
+    "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
+    "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
+    "pages": 3
+   },
+   {
+    "id": "2026-12-14-14",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
+    "pages": 3
+   },
+   {
+    "id": "2026-12-14-13",
+    "date": "2026-12-14",
+    "title": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources",
+    "first": "The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners.",
+    "pages": 2
+   },
+   {
+    "id": "2026-12-14-5",
+    "date": "2026-12-14",
+    "title": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources",
+    "first": "Six notes and labels on the Timeline page, and two cards on the Sources page, said more than their records support.",
     "pages": 2
    },
    {
@@ -3207,6 +3312,13 @@
   ],
   "timeline": [
    {
+    "id": "2026-12-14-5",
+    "date": "2026-12-14",
+    "title": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources",
+    "first": "Six notes and labels on the Timeline page, and two cards on the Sources page, said more than their records support.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-13-1",
     "date": "2026-12-13",
     "title": "Wordings about dates, gaps and the newest input, timeline",
@@ -3384,6 +3496,13 @@
   ],
   "unanswered": [
    {
+    "id": "2026-12-14-12",
+    "date": "2026-12-14",
+    "title": "A chart description and a method sentence that pointed to what scripts draw, unanswered",
+    "first": "With scripts off, the chart of reasons has no squares and the page lists no questions.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3420,6 +3539,13 @@
    }
   ],
   "value-per-worker": [
+   {
+    "id": "2026-12-14-14",
+    "date": "2026-12-14",
+    "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
+    "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
+    "pages": 3
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",

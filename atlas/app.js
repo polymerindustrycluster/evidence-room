@@ -275,7 +275,7 @@ document.getElementById("statestable").innerHTML = tableView("st",
     a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
     a.download = file;
   };
-  const SRC = "IPEDS completions under the three polymer subject codes (CIP 14.3201, 15.0607, 40.0507), via the Urban Institute Education Data Portal, accessed 21 August 2026, corrected 1 September 2026.";
+  const SRC = "IPEDS completions under the three polymer subject codes (CIP 14.3201, 15.0607, 40.0507), via the Urban Institute Education Data Portal, accessed 21 August 2026, corrected 1 September and 14 December 2026.";
   const SPAN = "Completions are summed 1991 to 2023 without 2022, which the federal mirror skipped.";
   offer("csv-records", "atlas-institution-records-1991-2023.csv",
     [`Every federal institution record with a polymer-coded completion, 1991 to 2023. ${SRC}`,

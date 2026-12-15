@@ -46,7 +46,7 @@
     ],
     [
      "ownership",
-     "own_code 5 (private) carries every industry row; own_code 0 (total, all ownerships) exists only on industry 10. Those are not two interchangeable choices: an industry row at own_code 0 does not exist to be picked."
+     "Industry rows are selected at own_code 5 (private); own_code 0 (total, all ownerships) exists only on industry 10. Those are not two interchangeable choices: an industry row at own_code 0 does not exist to be picked."
     ],
     [
      "aggregation",
@@ -54,7 +54,7 @@
     ],
     [
      "geography",
-     "county FIPS (the federal numeric code that identifies each county). The page\u2019s own footprint, PIC-12, is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
+     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
     ],
     [
      "exports per job",
@@ -149,15 +149,15 @@
     ],
     [
      "extraction",
-     "One register line per notice: the amount as signed, the award ID and the project it funds, transcribed by hand into funding-map/data/funding.json and summed to each award total."
+     "One register line per notice: the amount as signed and the award ID, transcribed by hand into funding-map/data/funding.json and summed to each award total."
     ],
     [
      "status",
-     "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount (the corroboration source below). ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified."
+     "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount. ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified."
     ],
     [
      "reproduction_limit",
-     "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site. What a reader can check in public is the USAspending record below."
+     "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site."
     ]
    ],
    "pages": [
@@ -1078,7 +1078,7 @@
    "terms": null,
    "is": "An open bibliographic index of published work and the institutions attached to it.",
    "good": "Seeing who a region\u2019s researchers publish with, and where the work travels.",
-   "cannot": "Attribution rests on a convention: credit goes to the corresponding author, which is where a lab is, not necessarily where the work was done. Affiliation strings are noisy enough that a public library appeared as a leading polymer partner until it was quarantined by hand. Coverage favours indexed venues, so silence is not absence of work.",
+   "cannot": "Attribution rests on a convention: credit goes to the corresponding author, which is where a lab is, not necessarily where the work was done. Affiliation strings are noisy. Coverage favours indexed venues, so silence is not absence of work.",
    "filters": [
     [
      "institutions",
@@ -1270,7 +1270,7 @@
    "terms": "Public domain United States government work.",
    "is": "The Patent Office\u2019s live record of patent applications, searchable by classification code and by the addresses on the filing, roughly eighteen months after each application is filed.",
    "good": "Whether a place still files inventions in a field: applications by filing year, cut by CPC class and by inventor or applicant address.",
-   "cannot": "It cannot see an application younger than the publication lag, so the newest years always look like a collapse and never are. An address is where the mail goes, not where the laboratory is: one Akron-assigned tire application carries a Luxembourg inventor, and the inventor and applicant bases differ by more than a factor of two. And an application is a filing, not a grant.",
+   "cannot": "It cannot see an application younger than the publication lag, so the newest years are undercounted and cannot show direction. An address is where the mail goes, not where the laboratory is: one Akron-assigned tire application carries a Luxembourg inventor, and the inventor and applicant bases differ by more than a factor of two. And an application is a filing, not a grant.",
    "filters": [
     [
      "method",
@@ -1419,11 +1419,11 @@
     ],
     [
      "acquisition",
-     "python _data/build/fetch_rpp.py --output-dir <fresh-cache>; optional --archive <held-MARPP.zip> extracts an already acquired official zip archive. The destination must be new. Exact CSV, footnotes and receipt are retained; no API key is needed."
+     "python _data/build/fetch_rpp.py --output-dir NEW_DIRECTORY; optional --archive ZIP_PATH extracts an acquired zip archive. The destination must be new. Exact CSV, footnotes and receipt are retained; no API key is needed."
     ],
     [
      "derivation",
-     "derive_realwage.py requires --rpp-csv, --rpp-footnotes and --rpp-receipt, plus --qcew-receipt and --qcew-adoption-notice for the annotated QCEW source. It verifies actual input bytes and compares the parsed BEA defining statement with the QCEW adoption. Local classification also requires --metro-counties and --metro-counties-receipt, derived from Census OMB 23-01 county delineations: https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx. Every intersecting area has an explicit disposition. The QCEW notice is a preserved web-tool rendering; its hash verifies custody, not agency accuracy. The annotation preserves its parent hash and data rows. The old keyed RPP cache is not this input. fetch_bea.py acquires county GDP (CAGDP2), a different measure."
+     "derive_realwage.py requires --rpp-receipt and either --rpp-zip or --rpp-csv with --rpp-footnotes, plus --qcew-receipt and --qcew-adoption-notice for the annotated QCEW source. It verifies input bytes and compares the BEA defining statement with the QCEW adoption. Local classification requires --metro-counties and --metro-counties-receipt, derived from Census OMB 23-01 county delineations: https://www2.census.gov/programs-surveys/metro-micro/geographies/reference-files/2023/delineation-files/list1_2023.xlsx. Every intersecting area has an explicit disposition. The QCEW notice is a preserved web-tool rendering; its hash verifies custody, not agency accuracy. The annotation preserves its parent hash and data rows. The old keyed RPP cache is not this input. fetch_bea.py acquires county GDP (CAGDP2), a different measure."
     ],
     [
      "snapshot",
@@ -1783,8 +1783,8 @@
    "licence_url": null,
    "attribution": null,
    "terms": null,
-   "is": "An internal register of what the region invented and what changed its capacity, of which only the rows its own index marks PROVEN are published.",
-   "good": "Naming a first, or a capability, with a public source attached to it.",
+   "is": "An internal register of research contributions and what changed the region\u2019s capacity, of which only the rows its own index marks PROVEN are published.",
+   "good": "Naming a capability, with a public source attached to it.",
    "cannot": "The register is internal and its builder cannot be run from a public clone, so the shipped file is the artifact rather than a reproducible output. Every published row carries its own public sources instead.",
    "filters": [
     [
@@ -1793,7 +1793,7 @@
     ],
     [
      "collections",
-     "heritage (what changed the region\u2019s capacity) and discoveries (what was first understood here). The shipped, licensed, living and pic-era collections are a different tense and are not on this page."
+     "heritage (what changed the region\u2019s capacity) and discoveries (papers and patents with regional connections). The shipped, licensed, living and pic-era collections are not on this page."
     ],
     [
      "sources_travel",
@@ -2450,7 +2450,7 @@
     ],
     [
      "basis",
-     "Award Amount is the award\u2019s WHOLE-LIFE obligation, not the slice inside the window: an award running since 2014 that the window touches carries every dollar since 2014. A different basis from the per-fiscal-year spending_by_category sums, and the two are never summed; the fed-award-basis-never-summed claim holds both surfaces to saying so."
+     "Award Amount is the award\u2019s WHOLE-LIFE obligation, not the slice inside the window: an award running since 2014 that the window touches carries every dollar since 2014. A different basis from the per-fiscal-year spending_by_category sums, and the two are never summed."
     ],
     [
      "geography",
@@ -4247,7 +4247,7 @@
    "yours": "unchanged",
    "where": "concentration, pay",
    "supply": false,
-   "note": "Industry rows exist only at own_code 5. The national denominator rows are own_code 0, and that asymmetry is the point of the basis note."
+   "note": "Industry rows are selected at own_code 5. The national denominator rows are own_code 0, and that asymmetry is the point of the basis note."
   },
   {
    "what": "The national comparison file",

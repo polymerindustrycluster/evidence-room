@@ -31,10 +31,10 @@
     <p class="byline">By <b>John Swanson</b> &middot; Analysis and graphics by Claude (Anthropic)</p>
     <!-- pv:static nojs-byline -->
 <noscript><div class="pv-nojs">
-<p>Revised <time datetime="2026-12-13">13 December 2026</time>. <span data-pv-corr-sum>20 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
+<p>Revised <time datetime="2026-12-14">14 December 2026</time>. <span data-pv-corr-sum>21 corrections since publication. Headline wording last changed 12 December 2026 (<a href="https://github.com/polymerindustrycluster/evidence-room/commits/main/chain/index.html">repository history</a>). See them in the <a href="../corrections/?page=chain">corrections log</a>.</span></p>
 <p>What the headline figures cover:</p><ul><li>register records · PIC-12+2 · Aug 2026 · GAC-PIC vault</li><li>value-chain stage · PIC-12+2 · Aug 2026 · GAC-PIC vault</li></ul>
 <p><b>This finding breaks if:</b> A fresh extract finds as many raw-material and feedstock records as converters.</p>
-<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The register lists 12 feedstock firms, 235 converters</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-13">13 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
+<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (2026). <cite>The register lists 12 feedstock firms, 235 converters</cite>. Polymer Industry Cluster (PIC) Evidence Room, version <time datetime="2026-12-14">14 December 2026</time>. <a href="https://polymerindustrycluster.github.io/evidence-room/chain/">https://polymerindustrycluster.github.io/evidence-room/chain/</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>
 </div></noscript>
     <!-- /pv:static -->
     <div data-hero-figure id="chainfig"></div>
@@ -61,7 +61,7 @@
     </div>
 
 
-    <div class="query">
+    <div class="query" id="query" hidden>
       <label class="qbox" for="q">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#656661" stroke-width="2.2"
              aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
@@ -70,7 +70,7 @@
         <button class="qclear" id="qclear" type="button" aria-label="Clear the query" hidden>&times;</button>
       </label>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Example queries" aria-describedby="ressub"></div>
+    <div class="chips" id="chips" role="group" aria-label="Example queries" aria-describedby="ressub" hidden></div>
   </div>
 </section>
 
@@ -88,7 +88,7 @@
 <section class="beat">
   <div class="wrap">
     <h2 id="maptitle">Where the register has classified companies</h2>
-    <p class="lede">Darker counties contain more classified company records in this register.</p>
+    <p class="lede">Darker counties contain more classified company records in this register, or more matching records when a search or stage filter is active.</p>
     <div class="legend" aria-label="Company records per county">
       <span><i style="background:#E4E0D8"></i> 0</span>
       <span><i style="background:#188295;opacity:.18"></i> 1–24</span>
