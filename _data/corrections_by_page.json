@@ -409,7 +409,7 @@
   ],
   "churn": [
    {
-    "id": "2026-12-14-3",
+    "id": "2026-12-14-4",
     "date": "2026-12-14",
     "title": "Churn: Michigan’s last quarter and the unit of the published rows, churn",
     "first": "The peer table said Michigan had “no records after 2021Q3”.",
@@ -2241,6 +2241,13 @@
   ],
   "programs": [
    {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Six method statements on Programs and its sources, programs, sources",
+    "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -2841,6 +2848,13 @@
   ],
   "sources": [
    {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Six method statements on Programs and its sources, programs, sources",
+    "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3416,7 +3430,7 @@
   ],
   "wages": [
    {
-    "id": "2026-12-14-2",
+    "id": "2026-12-14-3",
     "date": "2026-12-14",
     "title": "Wages: a withdrawn national total and the row definition, wages",
     "first": "The manufacturing figures file the page links still held the old national employment totals for 2025.",

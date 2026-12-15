@@ -81,7 +81,7 @@
     }
   },
   "churn": {
-    "inputs": "8810d312a3b2a03d3f7a80560e8be6dfa9b3f30fda306809053474e6316c0352",
+    "inputs": "32f25cf92cec7de0389dc655c1f3316e259def05f79271ec1c4453167b587fe1",
     "alt": "Quarterly turnover in plastics and rubber manufacturing across twelve counties, 2012Q1 to 2025Q3, with its yearly average and a dashed line at the 10.8% average of all 55 quarters. The yearly average peaks at 16.7% in 2022 and falls in every quarter after it, to 9.6% for 2024Q4 to 2025Q3.",
     "figure": {
       "value": "10.8%",
@@ -108,7 +108,7 @@
     }
   },
   "programs": {
-    "inputs": "c552c6036efe975639090777452f9e742204b8fef75a9685800ca896c3512aff",
+    "inputs": "15cc05e42e48403794b5b6cce70d1259108f0b57b9732fdf096ad2f1652389ed",
     "alt": "Among programs with more than ten recorded completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades combined (3,185 of 6,648).",
     "figure": {
       "value": "27%",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "4e57ec730e66e49b50b8a5296c5d797ce23ab6bd0440071efd3937846f9c32bb",
+    "inputs": "98732cad5536cdb35d33a61d8e228d3bb33d9c3b7a7f67b25b153a8ed6855615",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
