@@ -1,6 +1,18 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["chain"], "pattern": "classified company records in this register\\.",
+     "correction": "2026-12-14 Chain: the map, the stages, the footprint, the date and the search box"},
+    {"pages": ["chain"], "pattern": "appear in no chain view",
+     "correction": "2026-12-14 Chain: the map, the stages, the footprint, the date and the search box"},
+    {"pages": ["chain"], "pattern": "shows where on the chain they sit",
+     "correction": "2026-12-14 Chain: the map, the stages, the footprint, the date and the search box"},
+    {"pages": ["chain"], "pattern": "Six stages built from the vault[’']s",
+     "correction": "2026-12-14 Chain: the map, the stages, the footprint, the date and the search box"},
+    {"pages": ["chain"], "pattern": "federal-data pages use PIC-12",
+     "correction": "2026-12-14 Chain: the map, the stages, the footprint, the date and the search box"},
+    {"pages": ["chain"], "pattern": "Newest data retrieved 14 August 2026",
+     "correction": "2026-12-14 Chain: the map, the stages, the footprint, the date and the search box"},
     {"pages": ["realwage", "value-per-worker", "sources"], "pattern": "page.s own footprint, PIC-12",
      "correction": "2026-12-14 Reproduce notes on Real wage and Value per worker"},
     {"pages": ["realwage", "value-per-worker", "sources"], "pattern": "carries every industry row",
