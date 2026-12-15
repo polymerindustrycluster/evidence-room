@@ -56,18 +56,17 @@ SUSPECT = {
     # was excluded at a seventh of the size. A public lending library does not hold a
     # corresponding authorship on polymer chemistry; the plausible readings are a patron
     # address, a digitisation or ILL credit, or a name collision — all parser artifacts.
-    "I4210117756": "Shaker Heights Public Library: a municipal public library credited "
-                   "with SEVEN led works, which would make it a larger originating partner "
-                   "than most universities on this chart. A public lending library does not "
-                   "hold corresponding authorship on polymer chemistry. NOT YET CONFIRMED "
-                   "against raw affiliation strings; reversible.",
+    "I4210117756": "Shaker Heights Public Library: a municipal public library with 7 "
+                   "links on papers with a local contact. A paper's contact flag cannot "
+                   "show a partner's role. NOT YET CONFIRMED against raw affiliation "
+                   "strings; reversible.",
     "I4210088727": "Chester County Library System (Exton, PA) — a county public library "
-                   "system, 1 led work. Same class of artifact. NOT YET CONFIRMED; "
+                   "system, 1 link on a paper with a local contact. NOT YET CONFIRMED; "
                    "reversible.",
-    "I2803038395": "Nanjing Library — a provincial public library, 1 led work. Same class "
-                   "of artifact. NOT YET CONFIRMED; reversible. Flagged explicitly because "
-                   "this page reports a country breakdown and a spurious CN row is the one "
-                   "a hostile reader will find first.",
+    "I2803038395": "Nanjing Library — a provincial public library, 1 link on a paper with "
+                   "a local contact. NOT YET CONFIRMED; reversible. Flagged explicitly "
+                   "because this page reports a country breakdown and a spurious CN row is "
+                   "the one a hostile reader will find first.",
 }
 
 partners, quarantined = [], []

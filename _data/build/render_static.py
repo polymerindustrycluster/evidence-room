@@ -151,7 +151,7 @@ def nojs_html(page: str) -> str:
     if page == "defense-awards":
         return ('<noscript><div class="wrap pv-nojs"><p>The charts need JavaScript. '
                 'Read the figures below or download the <a href="../defense-awards/data/defense-awards.json">'
-                f'text version with all figures</a>.</p>{status}</div></noscript>')
+                f'text version</a>.</p>{status}</div></noscript>')
     if page == "unanswered":
         return ('<noscript><div class="wrap pv-nojs"><p>The chart and question list need JavaScript. '
                 'Read the <a href="../unanswered/data/questions.json">text version with all questions and figures</a>.</p>'
@@ -162,7 +162,7 @@ def nojs_html(page: str) -> str:
         return ('<noscript><div class="wrap pv-nojs">'
                 "<p>This page\u2019s charts and how-we-checked box need JavaScript; the figures below are the text version, and its partner tables work without it.</p>"
                 f"{status}</div></noscript>")
-    if page in ("value-per-worker", "forty-billion", "patents", "location-quotient", "cluster-health", "programs"):
+    if page in ("value-per-worker", "forty-billion", "patents", "location-quotient", "cluster-health", "programs", "collaboration", "reach"):
         charts = "chart" if page == "forty-billion" else "charts"
         return ('<noscript><div class="wrap pv-nojs">'
                 f"<p>To see this page’s {charts} you need JavaScript; the figures below are the text version.</p>"
@@ -721,8 +721,8 @@ def location_quotient_regions(data: dict) -> dict[str, str]:
                               "Counties with no row in the bureau’s file"],
                              [(c["year"], fx(c["lq"]), num(c["emp"]), num(c["estabs"]), c["counties_suppressed"],
                                c["counties_no_row"]) for c in trend]),
-        "twist-table": table("twist", "Paint concentration on a fixed base and on the disclosed base, by year",
-                             ["Year", "Same five counties", "All disclosed", "Counties disclosed", "Fixed-base jobs"],
+        "twist-table": table("twist", "Paint concentration against two sets of jobs, by year",
+                             ["Year", "Same five counties’ own jobs", "All twelve counties’ jobs", "Counties disclosed", "Fixed-base jobs"],
                              [(y, fx(lq), fx(comp[("3255", y)]["lq"]), comp[("3255", y)]["counties_counted"], num(emp))
                               for y, lq, emp in fixed]),
         "heat-table": table("heat", f'Location quotient by county and industry, {latest} · '

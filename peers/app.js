@@ -301,7 +301,7 @@ function dotTip(p) {
   return `<b>${p.name}</b><br><span class="v">${N(p.emp)}</span> jobs ·
     <span class="v">${N(p.estabs)}</span> establishments<br>
     <span class="v">${p.lq.toFixed(2)}</span>× the national share<br>
-    rank <span class="v">${rankOf(p.area)}</span> of ${M.of_disclosed} disclosed`;
+    jobs rank <span class="v">${rankOf(p.area)}</span> of ${M.of_disclosed} disclosed`;
 }
 
 function scatterDesktop() {
@@ -546,7 +546,7 @@ function visDesktop() {
     hoverable(el("rect", {x: 0, y: y - 4, width: W, height: bh + 8, fill: "transparent"},
       svg), `<b>${VLAB[k]}</b><br><span class="v">${v.disclosed}</span> disclosed of
       <span class="v">${tot}</span> (${pctf(v.disclosed, tot)})<br>
-      withheld areas hold <span class="v">${N(v.suppressed_estabs)}</span> establishments`,
+      areas with jobs withheld hold <span class="v">${N(v.suppressed_estabs)}</span> establishments`,
       `${VLAB[k]}: ${v.disclosed} of ${tot} disclosed`);
   });
 }
@@ -844,7 +844,7 @@ document.getElementById("viscover").innerHTML =
    a zero. Every ${FP.label} county is on the disclosed side of this chart.</p></details>`;
 document.getElementById("vistable").innerHTML = tableView("v",
   `Disclosure by geography level, NAICS 326, ${D.cross_year}`,
-  ["Level", "Disclosed", "Withheld", "Share visible", "Establishments withheld"],
+  ["Level", "Disclosed", "Withheld", "Share visible", "Establishments in areas with jobs withheld"],
   VKEYS.map(k => { const v = V[k], t = v.disclosed + v.suppressed;
     return [VLAB[k], N(v.disclosed), N(v.suppressed), pctf(v.disclosed, t),
             N(v.suppressed_estabs)]; }));
@@ -923,8 +923,7 @@ await PV.methodology({
      disclosed for ${D.cross_year}, so the ${N(picEmp)}-job regional total has nothing
      missing from it. Other regional work uses a different fourteen-county definition, which
      shares ten of these counties: it adds Crawford, Huron, Richland and Tuscarawas and leaves
-     out Ashtabula and Trumbull. Figures built on the two never reconcile, and every county on
-     this page is ${FP.label}.
+     out Ashtabula and Trumbull. Figures built on the two never reconcile.
      An earlier version of this page bounded Akron&rsquo;s metro rank at ${ord(M.rank_emp)}
      to ${ord(M.rank_emp + M.could_displace_n)} by counting the ${M.could_displace_n} withheld
      metros that run more establishments than Akron&rsquo;s ${N(M.subject_estabs)}. That bound

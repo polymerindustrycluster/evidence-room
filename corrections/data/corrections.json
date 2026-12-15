@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 151
+  "n_entries": 160
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-14-5",
+   "id": "2026-12-14-14",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Reproduce notes on Real wage and Value per worker, *realwage, value-per-worker, sources*",
    "label": "",
@@ -24,6 +24,145 @@
    "flags": {
     "realwage": {},
     "value-per-worker": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-13",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, *reach, sources*",
+   "label": "",
+   "title_html": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, <em>reach, sources</em>",
+   "pages": [
+    "reach",
+    "sources"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners. It said seven “led works” would make Shaker Heights Public Library “a larger originating partner than most universities on this chart”, that a public lending library does not hold corresponding authorship, and that two more libraries were the “same class of artifact”. A paper’s contact flag cannot show a partner’s role. Each of the three reasons now gives the links on papers with a local contact (7, 1 and 1) and keeps “NOT YET CONFIRMED”. The note under the map said the four set-aside partners were “holding 10 works between them”; the 10 adds each partner’s paper count and cannot show ten different papers, so it now says “10 links”. With scripts off, the notice said the page’s “charts and tables need JavaScript”. The four tables work without it. The notice now reads “To see this page’s charts you need JavaScript”. The OpenAlex card on the Sources page gave a library the same role. It said “Affiliation strings are noisy enough that a public library appeared as a leading polymer partner until it was quarantined by hand”, and now says “Affiliation strings are noisy.” The count 10 and every other figure stand.</p><p>Affected pages: <em>reach, sources</em>.</p>",
+   "flags": {
+    "reach": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-12",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — A chart description and a method sentence that pointed to what scripts draw, *unanswered*",
+   "label": "",
+   "title_html": "A chart description and a method sentence that pointed to what scripts draw, <em>unanswered</em>",
+   "pages": [
+    "unanswered"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> With scripts off, the chart of reasons has no squares and the page lists no questions. The chart’s description still said “The list below gives the questions in each group”, and the method fold said “Each question uses one of the reasons shown above”. Both pointed to content only scripts draw. The description now reads “Sixteen questions grouped by why the desk stopped.” The fold no longer has the sentence “Each question uses one of the reasons shown above.” No figure changed.</p><p>Affected pages: <em>unanswered</em>.</p>",
+   "flags": {
+    "unanswered": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-11",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — What the text version holds, *defense-awards*",
+   "label": "",
+   "title_html": "What the text version holds, <em>defense-awards</em>",
+   "pages": [
+    "defense-awards"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> With scripts off, the notice offered a “text version with all figures”. The file does not hold the pooled gaps the page prints, 15.8 points in award counts and 15.5 in dollars, or the 54% Defense share of the 50 Ohio awards matching the polymer word list. It holds the counts, dollars and shares they come from. The link now reads “text version”. No figure changed.</p><p>Affected pages: <em>defense-awards</em>.</p>",
+   "flags": {
+    "defense-awards": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-10",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — What the city counts match, and what the page counts, *patents*",
+   "label": "",
+   "title_html": "What the city counts match, and what the page counts, <em>patents</em>",
+   "pages": [
+    "patents"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> The source note under the city counts called Akron, Cleveland, Canton and Youngstown “the cities themselves”, but the place test is the city name, with no state, country or county filter. The note and the README now say so. The README and the claim <code>pat-two-bases</code> said the page counts inventors; they now say it counts applications by inventor address. The README also told readers not to read the 2024–2026 bars as a collapse; it now says they are still filling and cannot show direction. No figure changes.</p><p>Affected pages: <em>patents</em>.</p>",
+   "flags": {
+    "patents": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-9",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Script-off notes and README statements on Collaboration, *collaboration*",
+   "label": "",
+   "title_html": "Script-off notes and README statements on Collaboration, <em>collaboration</em>",
+   "pages": [
+    "collaboration"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> With scripts off, the notice at the top said the page's charts and tables need JavaScript, and the list headed \"What the headline figures cover\" named NSF. The three tables open without scripts, and the figures in the headline and standfirst are counts of papers naming both, from OpenAlex. The notice now says the charts need JavaScript, and the list holds the OpenAlex line alone; the NSF line moved under \"Other figures on this page\", labelled \"Joint NSF projects\". The README was also wrong in several places. It said \"Coauthorship: 208 works name both\", though one author listing both universities is enough to count a work; it now says \"Papers naming both\", and \"the papers naming both\" where it said \"the joint subset\". It said \"federal awards\", though the fetch queries the NSF Awards API only; it now says \"NSF awards\". Its count of joint NSF awards left out the end of the window and the different-lead rule; it now gives both, with \"Through 2025, the newest started in 2017\". It said the claims file holds 7 assertions, 1 of them manual; the file holds 8 claims, 7 automated and 1 manual. No chart, table or headline figure changes. <b>Cause:</b> the code that writes the script-off notice left this page out of the pages whose tables work without scripts, and two claims carried their NSF scope with no label.</p><p>Affected pages: <em>collaboration</em>.</p>",
+   "flags": {
+    "collaboration": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-8",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — First and last years on eleven records, *atlas*",
+   "label": "",
+   "title_html": "First and last years on eleven records, <em>atlas</em>",
+   "pages": [
+    "atlas"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Eleven records printed a first or last year one year late in the map hover, the screen-reader label and the records download. The federal mirror filed two collection years a year late (see the 4 December 2026 entry on the mirror), and these labels still carried its dates, though the page states its span in the corrected years. Five moved from 2021 to 2020: the last years of Terra State Community College, The Pennsylvania State University, Olympic College and Mount Wachusett Community College, and the first year of Edmonds College. Six moved from 2022 to 2021: the last years of Skagit Valley College, Elgin Community College, Davis Technical College, Schoolcraft Community College District and DePaul University, and the first year of the University of Wisconsin-Madison. The page said the data file was corrected once, on 1 September 2026, and the notes in its two downloads gave that date alone; the page and both notes now give 1 September and 14 December 2026. No record count, completions total or share changed. The record still lacks the 2022 cohort. The federal mirror, read again on 14 December 2026, now serves the 2022 collection year. It shows Elgin Community College, Davis Technical College and DePaul University each making an award in that year, which this record does not hold, so their last year reads 2021 here until the record is rebuilt.</p><p>Affected pages: <em>atlas</em>.</p>",
+   "flags": {
+    "atlas": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-7",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Names of the two bases in the paint table, *location-quotient*",
+   "label": "",
+   "title_html": "Names of the two bases in the paint table, <em>location-quotient</em>",
+   "pages": [
+    "location-quotient"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> The table under “Hold the county set still” was captioned “Paint concentration on a fixed base and on the disclosed base, by year”, and headed its second column “All disclosed”. That column divides the paint jobs of the counties that report by the jobs of all twelve counties, not by the jobs of the counties that report. Divided by the reporting counties’ own jobs, 2025 reads 7.47×, the figure the page gives under the chart; the column prints 5.96×. The caption now reads “Paint concentration against two sets of jobs, by year”, and the two column headings say which: the same five counties’ own jobs, and all twelve counties’ jobs. The chart above it named the grey line “all disclosed” (“5.96× all disclosed” on a phone, “5.96× all” over “disclosed” on a desktop), and its text description said “against the all-disclosed line”. They now read “5.96× twelve-county floor” (“5.96× twelve” over “county floor” on a desktop) and “against the twelve-county floor”. No figure, headline or key figure changed, and no line moved.</p><p>Affected pages: <em>location-quotient</em>.</p>",
+   "flags": {
+    "location-quotient": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-6",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Jobs rank in the metro tip, withheld establishments and a footprint sentence, *peers*",
+   "label": "",
+   "title_html": "Jobs rank in the metro tip, withheld establishments and a footprint sentence, <em>peers</em>",
+   "pages": [
+    "peers"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Three statements said more than the data supports. Each metro tip put a rank straight after its concentration; Akron’s read “4.69× the national share … rank 6 of 155 disclosed”, which read as a rank on concentration. It is the rank on jobs, and Akron is eighth on concentration. The disclosure table headed its last column “Establishments withheld”, and a tip said “withheld areas hold 6,142 establishments”; the bureau withholds the jobs of those areas, and their establishment counts are published. The “Reproduce this” notes said “every county on this page is PIC-12”; only the 18,594-job regional total is PIC-12, and the disclosure table counts 1,838 county areas. The tip now says “jobs rank”, the column heading and the tip say the establishments are in areas with jobs withheld, and the sentence is cut. No figure, chart, headline or key figure changed.</p><p>Affected pages: <em>peers</em>.</p>",
+   "flags": {
+    "peers": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-5",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Wordings about firsts, scheduled dates, spans, placement and the table buttons, *timeline, sources*",
+   "label": "",
+   "title_html": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, <em>timeline, sources</em>",
+   "pages": [
+    "timeline",
+    "sources"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Six notes and labels on the Timeline page, and two cards on the Sources page, said more than their records support. The source note for the register’s research contributions called them “what was first understood here”, the kind of blanket claim of firsts that the 11 September 2026 correction withdrew; it now describes them in the opening words of the chart key’s own gloss, which make no claim of firsts, and it no longer calls the register’s other collections “a different tense”; they are not on this page. The Sources page prints the same note. The panel for every scheduled date said the date was “drawn from the award or project record”, but three of them are PIC’s own; the note in the panel now says only that it is a scheduled date and not work already done. With scripts off, the page said the full record was in the table below and the heritage chart said its rows were in the table below it, but both tables are empty without scripts; both sentences are gone, and the event table’s two buttons are hidden until scripts load. The 2012 NASA Glenn mark, dated to one year, said it was recorded as a span of years; only the eight rows that cover more than one year say so now. The method note said events known only to a month, a quarter or a year are placed mid-period, but six dates in 2026 recorded only to the year are placed midway from the cut-off to the year’s end; the clause is cut. After a filtered table was expanded, its button read “Show the 12 most recent only” even when fewer than twelve delivered events remained; it now reads “Collapse table”. The Sources card for the register said it was good for “Naming a first, or a capability, with a public source attached to it” and was “An internal register of what the region invented and what changed its capacity”; it now says “Naming a capability, with a public source attached to it” and “An internal register of research contributions and what changed the region’s capacity”. The Sources card for the Patent Office’s application record said the newest years “always look like a collapse and never are”; that wording lagged the 13 December 2026 correction, and the card now says the newest years “are undercounted and cannot show direction”. No event, date, chart or key figure changed, and no count of events, records or rows; the corrections tally on each of the two pages rises by one.</p><p>Affected pages: <em>timeline, sources</em>.</p>",
+   "flags": {
+    "timeline": {},
     "sources": {}
    },
    "after_html": ""

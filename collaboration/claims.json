@@ -35,6 +35,7 @@
         "place": "Akron and Case Western",
         "period": "2012–2025",
         "source": "NSF",
+        "label": "Joint NSF projects",
         "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."
       },
       "assert": "200 < D['totals']['coauthored'] < 300 and D['totals']['joint_awards'] == 3 and sum(len(a['id'].split(' + ')) for a in D['joint_awards']) == 6 and sorted(a['id'] for a in D['joint_awards']) == ['1432891 + 1432950', '1711625 + 1711395', '1731722 + 1730946'] and all(a['via'] == 'separate awards, one project' and len(set(a['id'].split(' + '))) == len(a['id'].split(' + ')) == 2 for a in D['joint_awards'])",
@@ -104,6 +105,7 @@
         "place": "Akron and Case Western",
         "period": "2012–2025",
         "source": "NSF",
+        "label": "Joint NSF projects",
         "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."
       },
       "assert": "max(int((a['start'] or '0000')[-4:]) for a in D['joint_awards']) <= 2017 and D['meta']['years'][1] == 2025",

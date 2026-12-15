@@ -38,7 +38,7 @@
   },
   {
    "id": "question-census",
-   "text": "Sixteen questions grouped by why the desk stopped. The list below gives the questions in each group.",
+   "text": "Sixteen questions grouped by why the desk stopped.",
    "source": "questions.json, the Questions reading list",
    "assert": "len(D['questions']) == 16 and len({q['id'] for q in D['questions']}) == 16",
    "falsified_if": "The question list gains, loses or repeats an entry."
