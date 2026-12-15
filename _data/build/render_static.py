@@ -163,7 +163,7 @@ def nojs_html(page: str) -> str:
                 "<p>This page\u2019s charts and how-we-checked box need JavaScript; the figures below are the text version, and its partner tables work without it.</p>"
                 f"{status}</div></noscript>")
     if page in ("value-per-worker", "forty-billion", "patents", "location-quotient", "cluster-health", "programs", "collaboration", "reach",
-                "cost-scissors", "realwage", "revisions"):
+                "cost-scissors", "realwage", "revisions", "atlas"):
         charts = "chart" if page == "forty-billion" else "charts"
         return ('<noscript><div class="wrap pv-nojs">'
                 f"<p>To see this page’s {charts} you need JavaScript; the figures below are the text version.</p>"

@@ -3,6 +3,13 @@
  "pages": {
   "accountability": [
    {
+    "id": "2026-12-14-25",
+    "date": "2026-12-14",
+    "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
+    "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -138,6 +145,13 @@
    }
   ],
   "atlas": [
+   {
+    "id": "2026-12-14-26",
+    "date": "2026-12-14",
+    "title": "Atlas: method notes, the map caption and the no-script page, atlas",
+    "first": "Three method notes and the map caption said things the page and its data contradict, and with JavaScript off two download links had no file behind them.",
+    "pages": 1
+   },
    {
     "id": "2026-12-14-8",
     "date": "2026-12-14",
@@ -592,6 +606,13 @@
    }
   ],
   "cluster-health": [
+   {
+    "id": "2026-12-14-25",
+    "date": "2026-12-14",
+    "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
+    "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
+    "pages": 5
+   },
    {
     "id": "2026-12-14-24",
     "date": "2026-12-14",
@@ -1976,6 +1997,13 @@
   ],
   "occupations": [
    {
+    "id": "2026-12-14-25",
+    "date": "2026-12-14",
+    "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
+    "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-14-21",
     "date": "2026-12-14",
     "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
@@ -2887,6 +2915,13 @@
   ],
   "scorecard": [
    {
+    "id": "2026-12-14-25",
+    "date": "2026-12-14",
+    "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
+    "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -3008,6 +3043,13 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-14-25",
+    "date": "2026-12-14",
+    "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
+    "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
+    "pages": 5
+   },
    {
     "id": "2026-12-14-21",
     "date": "2026-12-14",
