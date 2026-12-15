@@ -411,7 +411,7 @@
     "method": "POST with a JSON body; keyless. Filters: one spanning time_period 2018-10-01 to 2026-09-30 (FY2019-FY2026), place_of_performance_locations listing the 12 PIC-12 county codes, award_type_codes A-D (prime contracts; grants, loans and direct payments excluded), and naics_codes.",
     "NAICS": "unlike the category endpoint, naics_codes IS sent to the API here, but it accepts only 2-, 4- or 6-digit codes: a 3-digit 325 returns 422 (‘only supported for lengths of 2, 4, and 6’). The pull sends the eleven 4-digit codes 3251-3259, 3261 and 3262, the same industry scope the category pull filters client-side.",
     "paging": "The held 2026-08-31 award-register snapshot recorded 6,630 rows over 67 pages at limit 100, walked while page_metadata.hasNext. The original fetcher retains a 4,000-row probe floor and duplicate checks. This separately dated award-lifetime register was not refreshed with the 2026-09-08 transaction-category acquisition and cannot repair missing category pages.",
-    "basis": "Award Amount is the award’s WHOLE-LIFE obligation, not the slice inside the window: an award running since 2014 that the window touches carries every dollar since 2014. A different basis from the per-fiscal-year spending_by_category sums, and the two are never summed; the fed-award-basis-never-summed claim holds both surfaces to saying so.",
+    "basis": "Award Amount is the award’s WHOLE-LIFE obligation, not the slice inside the window: an award running since 2014 that the window touches carries every dollar since 2014. A different basis from the per-fiscal-year spending_by_category sums, and the two are never summed.",
     "geography": "place of performance, a reported field on the award rather than an observation of where work happened",
     "snapshot": "Held 2026-08-31 award summaries, not the current fiscal-year flow and not a fresh acquisition in this update. Award Amount is whole-life obligations; do not add it to transaction-year totals or treat it as obligations inside the query window."
    },
@@ -428,9 +428,9 @@
    "filters": {
     "documents": "Eight signed Notices of Award. The seven Sustainable Polymers Tech Hub implementation awards, $51,001,413 together: ED25HDQ0G0038 (BioVerde), ED25HDQ0G0013 (Flexsys), ED25HDQ0G0036 (Goodyear), ED24HDQ0G0452 (University of Akron), ED25HDQ0G0009 (Huntsman), ED25HDQ0G0030 (Full Circle Technologies) and ED24HDQ0G0413 (Greater Akron Chamber). And the Good Jobs Challenge (APEX) award ED25OIE0G0108 to the Greater Akron Chamber, $3,084,371.",
     "date": "Register as of 13 August 2026. The award IDs carry a fiscal year (ED24, ED25), which does not establish the date of every signature; signing dates are not transcribed into this repository.",
-    "extraction": "One register line per notice: the amount as signed, the award ID and the project it funds, transcribed by hand into funding-map/data/funding.json and summed to each award total.",
-    "status": "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount (the corroboration source below). ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified.",
-    "reproduction_limit": "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site. What a reader can check in public is the USAspending record below."
+    "extraction": "One register line per notice: the amount as signed and the award ID, transcribed by hand into funding-map/data/funding.json and summed to each award total.",
+    "status": "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount. ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified.",
+    "reproduction_limit": "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site."
    },
    "script": null,
    "key_required": false

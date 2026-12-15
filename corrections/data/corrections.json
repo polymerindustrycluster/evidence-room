@@ -5,10 +5,29 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 161
+  "n_entries": 162
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-14-16",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Federal money, Funding map and the notices record: ten statements corrected, *federal-money, funding-map, sources*",
+   "label": "",
+   "title_html": "Federal money, Funding map and the notices record: ten statements corrected, <em>federal-money, funding-map, sources</em>",
+   "pages": [
+    "federal-money",
+    "funding-map",
+    "sources"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Ten statements in the downloads, method notes and notices were wrong or could not be shown. Four rows in the More figures download called totals for NAICS 325 and 326 “all industries”: the fall from fiscal 2022 to 2023 ($26,483,493), the rise from fiscal 2024 to 2025, and the two “except tires” rows. Across all prime contracts in the twelve counties, the same two years rose. The rows now say “NAICS 325 and 326”. The ratio row, which divides all prime contract dollars by the dollars in these industries, said “for each one” and now says “per dollar”. The contracts download called USAspending’s awarding subagency the “buying office”; all 73 rows carry the subagency, and the column now says “awarding subagency”. The More figures download said “Dollar values are unrounded”. Its dollar values come from cells already rounded to whole dollars, so sums differ by a few dollars: the 193 recipient totals add to $329,475,367 and the whole-contract total is $329,475,370. The sentence is deleted. The linked grants file said every figure in it is the figure the funding map’s file carries, and its source line said the figures were verified against the signed Notices of Award. Its 2025-dollar total ($51,257,220) restates two 2024 awards with the CPI-U in the federal.json file, so neither held; the note now says that, and the source line says “Award amounts”. With scripts off, the page said “The full searchable registers and detailed checks need JavaScript”. The registers are download files and are not searchable on the page; the notice now reads “Detailed checks need JavaScript.” The method note said “a claim fails if either surface stops saying so”, and the panel for the USAspending award-level contract search said “the fed-award-basis-never-summed claim holds both surfaces to saying so”. The claim checks a stored sentence and the totals, not what each surface says, so both clauses are deleted. The panel for the signed Notices of Award sent readers to “the corroboration source below” and “the USAspending record below”. Federal money lists no award lookup, so nothing was below. The parenthetical “(the corroboration source below)” and the sentence “What a reader can check in public is the USAspending record below.” are deleted. The lookup record itself still prints where it did. On Funding map, where it follows, the two lines were true; they go there too, because one record serves every page that prints it. The same panel said each register line holds “the project it funds”, transcribed from the notices. Two of those labels, Workforce (WISE) and Carbon black and nanotubes from methane, are inferred from a project list and are not in the notices; the phrase is deleted, and the line now says it holds the amount as signed and the award ID. The record also prints on three more pages, which now show the corrected lines. The Funding map recipient download gave Huntsman’s $5.97M with a blank Basis, though the award-line download records that no USAspending record was found, checked 1 September 2026, and that execution is not verified; the correction of 4 October 2026 had said that evidence travels with the amount. The Basis now carries it. With scripts off, the Funding map award table stayed at “Loading…” and the fold titled “The full reconciliation, and which signed document each figure comes from” held no document list. The table, its title and its count now stay hidden until the page script fills them, and the fold reads “How the amounts add up” until it has the list. No chart, headline or key figure changed.</p><p>Affected pages: <em>federal-money, funding-map, sources</em>.</p>",
+   "flags": {
+    "federal-money": {},
+    "funding-map": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
   {
    "id": "2026-12-14-15",
    "date": "2026-12-14",

@@ -241,7 +241,7 @@
       "id": "fed-award-basis",
       "text": "The seven direct awards total $51.3 million in 2025 dollars, about 1.2 years of fiscal 2019–2025 prime contract commitments at those prices. At original prices they equal 1.4 years.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations",
-      "assert": "tofixed(D['h']['award_2025_dollars']/1e6, 1) == '51.3' and tofixed(D['h']['award_2025_dollars']/(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7), 1) == '1.2' and tofixed(D['h']['award']*7/sum(r['amount'] for r in D['f']['naics'] if r['fy']<2026),1)=='1.4'",
+      "assert": "tofixed(D['h']['award_2025_dollars']/1e6, 1) == '51.3' and tofixed(D['h']['award_2025_dollars']/(sum(r['real'] for r in D['f']['naics'] if r['fy'] != 2026) / 7), 1) == '1.2' and tofixed(D['h']['award']*7/sum(r['amount'] for r in D['f']['naics'] if r['fy']<2026),1)=='1.4' and 'uses the CPI-U in federal.json' in D['h']['meta']['derived_note']",
       "actual": "D['h']['award_2025_dollars']",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [
@@ -467,7 +467,7 @@
       "id": "fed-award-basis-never-summed",
       "text": "The retained award-lifetime register totals $329.5M across 6,630 contracts, compared with $278.6M of fiscal-window transactions. The separately dated views use different time bases and are never summed.",
       "source": "Complete USAspending transaction-category pull, PIC-12, prime contracts A-D, FY2019–FY2026; BLS CUUR0000SA0 monthly observations",
-      "assert": "'NEVER summed' in D['a']['meta']['basis'] and tofixed(D['a']['meta']['total']/1e6, 1) == '329.5' and D['a']['meta']['award_count']==6630 and tofixed(sum(r['amount'] for r in D['f']['naics'])/1e6, 1) == '278.6'",
+      "assert": "'NEVER summed' in D['a']['meta']['basis'] and tofixed(D['a']['meta']['total']/1e6, 1) == '329.5' and D['a']['meta']['award_count']==6630 and tofixed(sum(r['amount'] for r in D['f']['naics'])/1e6, 1) == '278.6' and 'stops saying so' not in D['a']['meta']['basis']",
       "actual": "(D['a']['meta']['total'],sum(r['amount'] for r in D['f']['naics']))",
       "falsified_if": "The named quantity changes its stated rounded value, source scope changes, or the asserted source coverage fails. Recompute the prose and chart together before publishing a new vintage.",
       "counts": [

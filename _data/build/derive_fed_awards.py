@@ -13,8 +13,7 @@ WHAT ONE ROW IS. In recipients: one company (ledger punctuation variants merged)
 its whole-life total, award count, dominant industry code, chief buying agency, and
 largest single award. In register: one prime contract award, USAspending's own award
 page linked by generated_internal_id. In every view "amount"/"total" is the award's
-WHOLE-LIFE obligation: never summed with federal.json's per-fiscal-year rows, and a
-claim on the page fails if either surface stops saying so.
+WHOLE-LIFE obligation: never summed with federal.json's per-fiscal-year rows.
 
 TRAPS. The name merge is a conservative normalisation (case, punctuation, a movable
 "THE") on purpose: a fuzzy match is how two real firms become one row. Reconciliation
@@ -153,8 +152,7 @@ out = {
         "basis": "An award’s amount counts its whole life, including dollars obligated "
                  "outside FY2019-FY2026 on contracts the window touches, in the dollars "
                  "of the day. federal.json counts per-fiscal-year slices of the same "
-                 "ledger. The two bases are shown separately and are NEVER summed; a "
-                 "claim fails if either surface stops saying so.",
+                 "ledger. The two bases are shown separately and are NEVER summed.",
         "caution": "Place of performance is a reported field on the award, not an "
                    "observation of where work happened. An obligation is not an outlay.",
         "filters": rmeta["filters"],

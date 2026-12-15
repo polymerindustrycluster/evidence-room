@@ -112,7 +112,13 @@ function loadData(file) {
        core). It rides with the register it documents, one click away. */
     const pl = document.getElementById('prov-list');
     DATA.meta.provenance.forEach((t) => pl.appendChild(h('li', { text: t })));
+    /* Without scripts the fold holds only the rounded summary, so its title says only that. */
+    pl.closest('details').querySelector('summary').textContent =
+      'The full reconciliation, and which signed document each figure comes from';
   }
+
+  /* The register's title, count and table stay hidden until the rows are in. */
+  const reveal = () => document.querySelectorAll('[data-needs-js]').forEach((e) => { e.hidden = false; });
 
   function barRows(id, rows, key, mob) {
     const W = Math.max(300, Math.round(document.getElementById(id).parentElement.clientWidth));
@@ -275,6 +281,7 @@ function loadData(file) {
     }
     const recon = document.getElementById('recon-more');
     DATA.meta.reconciliation.forEach((t) => recon.appendChild(h('p', { text: t })));
+    reveal();
   }
 
   /* EVERY NUMBER ONE TAP AWAY. Two CSVs, each opening with "#" lines that state the basis;
@@ -288,6 +295,11 @@ function loadData(file) {
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     a.download = file;
   }
+  /* A recipient's Basis: its own, then the evidence of any award whose execution is not verified. */
+  const basisOf = (r) => [r.basis, ...r.awards.filter(unverified).map((w) => {
+    const ev = evidenceOf(w);
+    return `Execution: ${ev.execution}. Public record: ${ev.publicRecord}.`;
+  })].filter(Boolean).join('; ');
   function buildCsvs() {
     const asOf = longDate(DATA.meta.asOf);
     const PERIOD = `signed by ${asOf}`, PLACE = 'Greater Akron polymer cluster',
@@ -303,7 +315,7 @@ function loadData(file) {
       [BASIS, 'One row is one recipient: the total the page printed for it, the sum of its award lines in the other download, rounded. Award lines is given where there is more than one. A recipient is the final organization, facility or program on an award line.'],
       ['Recipient', 'Total', 'Award lines', 'Basis', 'Source', 'Period', 'Place', 'Unit'],
       DATA.recipients.slice().sort((a, b) => b.total - a.total).map((r) => [r.name, fmt(r.total),
-        r.awards.length > 1 ? r.awards.length : '', r.basis || '',
+        r.awards.length > 1 ? r.awards.length : '', basisOf(r),
         [...new Set(r.awards.map((w) => G.sources.get(G.programs.get(w.programId).sourceId).short))].join('; '),
         PERIOD, PLACE, UNIT]));
   }
@@ -419,6 +431,7 @@ function loadData(file) {
       DATA = await loadData('funding.json');
     } catch (err) {
       document.getElementById('data-tbody').textContent = 'The funding data could not be loaded (' + err.message + ').';
+      reveal();
       return;
     }
     G = index(DATA);

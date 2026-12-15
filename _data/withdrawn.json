@@ -337,6 +337,20 @@
     {"pages": ["sources"], "pattern": "library appeared as a leading polymer partner",
      "correction": "2026-12-14 Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources"},
     {"pages": ["unanswered"], "pattern": "reasons shown above|list below gives the questions",
-     "correction": "2026-12-14 A chart description and a method sentence that pointed to what scripts draw, unanswered"}
+     "correction": "2026-12-14 A chart description and a method sentence that pointed to what scripts draw, unanswered"},
+    {"pages": ["federal-money"], "pattern": "all industries, (?:fall|rise) from fiscal|all industries except tires",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money"], "pattern": "buying office",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money"], "pattern": "dollar values are unrounded",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money"], "pattern": "if either surface stops saying so",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money", "funding-map", "sources"], "pattern": "and the project it funds",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money", "funding-map", "sources"], "pattern": "the corroboration source below|the USAspending record below",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money", "sources"], "pattern": "holds both surfaces to saying so",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"}
   ]
 }

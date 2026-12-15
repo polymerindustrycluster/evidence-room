@@ -30,6 +30,7 @@ industries, the five largest recipients and the seven grants. No figure was with
   describe the earlier award-register snapshot. They are never added to the annual series.
 - `data/techhub.json`: seven EDA implementation awards reaggregated from
   `funding-map/data/funding.json`, totaling $51,001,413; $7.2M partner match is excluded.
+  Its 2025-dollar total uses the CPI-U in `data/federal.json`.
 - `claims.json`: runnable guards for the quantities the article prints.
 - `app.js` draws bars for the seven finished years, the five largest industries,
   the five largest recipients and all seven grant leads. The tables include all 37
