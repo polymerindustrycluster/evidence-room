@@ -266,7 +266,7 @@
     "segment": "JT00 all jobs, using S000 all-industry totals. LODES origin-destination has three broad industry groups, but cannot isolate polymer industries.",
     "files": "main (both ends in state) plus aux (work in state, home out of state). Omitting aux makes the region look artificially self-contained.",
     "years": "2022, with 2019 as a pre-pandemic baseline",
-    "geography": "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal; peer comparison reads twelve states’ main files",
+    "geography": "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal",
     "note": "Both ends are addresses on file. The home end is a residence record, not evidence anyone travelled."
    },
    "terms": "Public domain. The Census Bureau asks to be cited as the source of the original data: https://www.census.gov/about/policies/citation.html",
@@ -541,7 +541,7 @@
     "bins": "1-2 HS or less; 3-5 some college/associate; 6-7 bachelor’s; 8-12 graduate",
     "join": ".00 variant preferred, else equal-weight mean of variants; broad SOC (the Standard Occupational Classification, the federal job-title code) 51-2090 = mean of five-char stem",
     "job_zone": "30.x reports zones 1 and 2 as one band keyed 2; a zone-1 row reads the merged reference row",
-    "attribution": "required on the page, printed in the education source line",
+    "attribution": "required on the page",
     "fetch": "the .zip is the artifact and returns 200. The same path with the .zip trimmed off is a directory that returns 403 to every User-Agent tried, including a contact address, so a reader who shortens the URL to browse the files meets a wall rather than a listing."
    },
    "licence": "CC BY 4.0",
