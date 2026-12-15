@@ -11,6 +11,30 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, *reach, sources*
+
+**Correction, 14 December 2026:** The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners. It said seven “led works” would make Shaker Heights Public Library “a larger originating partner than most universities on this chart”, that a public lending library does not hold corresponding authorship, and that two more libraries were the “same class of artifact”. A paper’s contact flag cannot show a partner’s role. Each of the three reasons now gives the links on papers with a local contact (7, 1 and 1) and keeps “NOT YET CONFIRMED”. The note under the map said the four set-aside partners were “holding 10 works between them”; the 10 adds each partner’s paper count and cannot show ten different papers, so it now says “10 links”. With scripts off, the notice said the page’s “charts and tables need JavaScript”. The four tables work without it. The notice now reads “To see this page’s charts you need JavaScript”. The OpenAlex card on the Sources page gave a library the same role. It said “Affiliation strings are noisy enough that a public library appeared as a leading polymer partner until it was quarantined by hand”, and now says “Affiliation strings are noisy.” The count 10 and every other figure stand.
+
+Affected pages: *reach, sources*.
+
+## 2026-12-14 — A chart description and a method sentence that pointed to what scripts draw, *unanswered*
+
+**Correction, 14 December 2026:** With scripts off, the chart of reasons has no squares and the page lists no questions. The chart’s description still said “The list below gives the questions in each group”, and the method fold said “Each question uses one of the reasons shown above”. Both pointed to content only scripts draw. The description now reads “Sixteen questions grouped by why the desk stopped.” The fold no longer has the sentence “Each question uses one of the reasons shown above.” No figure changed.
+
+Affected pages: *unanswered*.
+
+## 2026-12-14 — What the text version holds, *defense-awards*
+
+**Correction, 14 December 2026:** With scripts off, the notice offered a “text version with all figures”. The file does not hold the pooled gaps the page prints, 15.8 points in award counts and 15.5 in dollars, or the 54% Defense share of the 50 Ohio awards matching the polymer word list. It holds the counts, dollars and shares they come from. The link now reads “text version”. No figure changed.
+
+Affected pages: *defense-awards*.
+
+## 2026-12-14 — What the city counts match, and what the page counts, *patents*
+
+**Correction, 14 December 2026:** The source note under the city counts called Akron, Cleveland, Canton and Youngstown “the cities themselves”, but the place test is the city name, with no state, country or county filter. The note and the README now say so. The README and the claim `pat-two-bases` said the page counts inventors; they now say it counts applications by inventor address. The README also told readers not to read the 2024–2026 bars as a collapse; it now says they are still filling and cannot show direction. No figure changes.
+
+Affected pages: *patents*.
+
 ## 2026-12-14 — Script-off notes and README statements on Collaboration, *collaboration*
 
 **Correction, 14 December 2026:** With scripts off, the notice at the top said the page's charts and tables need JavaScript, and the list headed "What the headline figures cover" named NSF. The three tables open without scripts, and the figures in the headline and standfirst are counts of papers naming both, from OpenAlex. The notice now says the charts need JavaScript, and the list holds the OpenAlex line alone; the NSF line moved under "Other figures on this page", labelled "Joint NSF projects". The README was also wrong in several places. It said "Coauthorship: 208 works name both", though one author listing both universities is enough to count a work; it now says "Papers naming both", and "the papers naming both" where it said "the joint subset". It said "federal awards", though the fetch queries the NSF Awards API only; it now says "NSF awards". Its count of joint NSF awards left out the end of the window and the different-lead rule; it now gives both, with "Through 2025, the newest started in 2017". It said the claims file holds 7 assertions, 1 of them manual; the file holds 8 claims, 7 automated and 1 manual. No chart, table or headline figure changes. **Cause:** the code that writes the script-off notice left this page out of the pages whose tables work without scripts, and two claims carried their NSF scope with no label.

@@ -225,8 +225,7 @@ PLAIN = {
   "good": "Seeing who a region’s researchers publish with, and where the work travels.",
   "cannot": "Attribution rests on a convention: credit goes to the corresponding author, "
             "which is where a lab is, not necessarily where the work was done. Affiliation "
-            "strings are noisy enough that a public library appeared as a leading polymer "
-            "partner until it was quarantined by hand. Coverage favours indexed venues, so "
+            "strings are noisy. Coverage favours indexed venues, so "
             "silence is not absence of work."},
  "nsf_awards": {
   "is": "The National Science Foundation’s own record of what it awarded, to whom, and when.",

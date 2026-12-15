@@ -1078,7 +1078,7 @@
    "terms": null,
    "is": "An open bibliographic index of published work and the institutions attached to it.",
    "good": "Seeing who a region\u2019s researchers publish with, and where the work travels.",
-   "cannot": "Attribution rests on a convention: credit goes to the corresponding author, which is where a lab is, not necessarily where the work was done. Affiliation strings are noisy enough that a public library appeared as a leading polymer partner until it was quarantined by hand. Coverage favours indexed venues, so silence is not absence of work.",
+   "cannot": "Attribution rests on a convention: credit goes to the corresponding author, which is where a lab is, not necessarily where the work was done. Affiliation strings are noisy. Coverage favours indexed venues, so silence is not absence of work.",
    "filters": [
     [
      "institutions",

@@ -211,7 +211,7 @@
     },
     {
       "id": "pat-cities-no-claim",
-      "text": "The metro-city section makes no ranking claim and says why: across complete years Akron's count ranges from 46 to 87 and Youngstown's touches zero (the section lede and the city table).",
+      "text": "The city section makes no ranking claim and says why: across complete years Akron's count ranges from 46 to 87 and Youngstown's touches zero (the section lede and the city table).",
       "source": "patents/data/patents.json rows, complete years, city fields",
       "assert": "(lambda C: min(r['akron'] for r in C) == 46 and max(r['akron'] for r in C) == 87 and min(r['youngstown'] for r in C) == 0)([r for r in D['p']['rows'] if r['complete']])",
       "actual": "[(r['year'], r['akron'], r['youngstown']) for r in D['p']['rows'] if r['complete']]",
@@ -225,7 +225,7 @@
     },
     {
       "id": "pat-two-bases",
-      "text": "Counted by inventor address Ohio has 8,854 polymer applications all-time; counted by applicant address, 3,948. The page counts inventors and prints both (the address band, the methodology box).",
+      "text": "Counted by inventor address Ohio has 8,854 polymer applications all-time; counted by applicant address, 3,948. The page counts applications by inventor address and prints both (the address band, the methodology box).",
       "source": "patents/data/patents.json bases",
       "assert": "D['p']['bases']['by_inventor'] == 8854 and D['p']['bases']['by_applicant'] == 3948",
       "actual": "D['p']['bases']",

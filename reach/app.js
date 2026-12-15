@@ -199,7 +199,7 @@ const drawMap = () => {
   const qCN = Q.filter(x => x.country === "CN");
   document.getElementById("mapsrc").innerHTML =
     `     <details class="pv-more"><summary>How the partners are bounded</summary><p>${D.meta.row[0].toUpperCase() + D.meta.row.slice(1)} <b>${D.meta.polymer_bound}</b>
-     An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} works between them:
+     An earlier version of this page searched for the word “polymer” in the text and returned 4,037 papers. ${Q.length ? `<b>${Q.length === 1 ? "One institution is" : N(Q.length) + " institutions are"} quarantined</b>, holding ${N(qWorks)} links between them:
      ${Q.map(x => `${x.name} (${x.country}, ${x.total})`).join("; ")}. Each is a
      library, an archive or a school OpenAlex lists on these papers;
      ${N(Q.filter(x => x.led > 0).length)} of them account for ${N(Q.reduce((a, x) => a + x.led, 0))} links on papers with a

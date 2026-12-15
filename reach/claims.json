@@ -204,9 +204,9 @@
       "id": "rch-quarantine-is-disclosed",
       "text": "Four institutions resolved implausibly by the affiliation parser are excluded, all four named, with their works reported and the one in China called out because this page publishes a country breakdown.",
       "source": "Method note; see derive_reach.py",
-      "assert": "D['totals']['quarantined'] == 4 and len(D['quarantined']) == 4 and D['totals']['quarantined_works'] == 10 and sum(1 for q in D['quarantined'] if q['country'] == 'CN') == 1",
+      "assert": "D['totals']['quarantined'] == 4 and len(D['quarantined']) == 4 and D['totals']['quarantined_works'] == 10 and sum(1 for q in D['quarantined'] if q['country'] == 'CN') == 1 and not any(w in q['why'] for q in D['quarantined'] for w in ('originating partner', 'led work', 'Same class of artifact')) and all(q['led'] == 0 or '%d link' % q['led'] in q['why'] for q in D['quarantined'])",
       "actual": "[(q['name'], q['total'], q['why'][:60]) for q in D['quarantined']]",
-      "falsified_if": "The count of exclusions changes without the page changing with it. Pinned at four because the page reported ONE for as long as the code read quarantined[0] beside the typed word 'One', and an assert of >= 1 could not see the difference."
+      "falsified_if": "The count of exclusions changes without the page changing with it. Pinned at four because the page reported ONE for as long as the code read quarantined[0] beside the typed word 'One', and an assert of >= 1 could not see the difference. A reason that calls a partner an originating partner or says it led work claims a role that a paper's contact flag cannot show (13 December 2026)."
     },
     {
       "id": "rch-bound-is-a-classification",

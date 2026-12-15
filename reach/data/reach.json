@@ -136,7 +136,7 @@
    "lon": -81.566,
    "city": "Shaker Heights",
    "type": "archive",
-   "why": "Shaker Heights Public Library: a municipal public library credited with SEVEN led works, which would make it a larger originating partner than most universities on this chart. A public lending library does not hold corresponding authorship on polymer chemistry. NOT YET CONFIRMED against raw affiliation strings; reversible."
+   "why": "Shaker Heights Public Library: a municipal public library with 7 links on papers with a local contact. A paper's contact flag cannot show a partner's role. NOT YET CONFIRMED against raw affiliation strings; reversible."
   },
   {
    "id": "I4210088727",
@@ -149,7 +149,7 @@
    "lon": -75.621,
    "city": "Exton",
    "type": "archive",
-   "why": "Chester County Library System (Exton, PA) — a county public library system, 1 led work. Same class of artifact. NOT YET CONFIRMED; reversible."
+   "why": "Chester County Library System (Exton, PA) — a county public library system, 1 link on a paper with a local contact. NOT YET CONFIRMED; reversible."
   },
   {
    "id": "I4210153792",
@@ -175,7 +175,7 @@
    "lon": 118.79,
    "city": "Nanjing",
    "type": "archive",
-   "why": "Nanjing Library — a provincial public library, 1 led work. Same class of artifact. NOT YET CONFIRMED; reversible. Flagged explicitly because this page reports a country breakdown and a spurious CN row is the one a hostile reader will find first."
+   "why": "Nanjing Library — a provincial public library, 1 link on a paper with a local contact. NOT YET CONFIRMED; reversible. Flagged explicitly because this page reports a country breakdown and a spurious CN row is the one a hostile reader will find first."
   }
  ],
  "map": [

@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25725
+   "words_total": 25708
   },
   "timeline": {
    "screens": 10,
@@ -262,7 +262,7 @@
   "unanswered": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 2513,
+   "words_total": 2504,
    "words_shown": 531,
    "screens": 4.5
   },

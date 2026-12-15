@@ -1048,6 +1048,13 @@
   ],
   "defense-awards": [
    {
+    "id": "2026-12-14-11",
+    "date": "2026-12-14",
+    "title": "What the text version holds, defense-awards",
+    "first": "With scripts off, the notice offered a “text version with all figures”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
     "title": "What the method box counted",
@@ -2006,6 +2013,13 @@
   ],
   "patents": [
    {
+    "id": "2026-12-14-10",
+    "date": "2026-12-14",
+    "title": "What the city counts match, and what the page counts, patents",
+    "first": "The source note under the city counts called Akron, Cleveland, Canton and Youngstown “the cities themselves”, but the place test is the city name, with no state, country or county filter.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-3",
     "date": "2026-12-13",
     "title": "What the unfinished 2024 count shows, patents",
@@ -2417,6 +2431,13 @@
    }
   ],
   "reach": [
+   {
+    "id": "2026-12-14-13",
+    "date": "2026-12-14",
+    "title": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources",
+    "first": "The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners.",
+    "pages": 2
+   },
    {
     "id": "2026-12-13-9",
     "date": "2026-12-13",
@@ -2875,6 +2896,13 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-14-13",
+    "date": "2026-12-14",
+    "title": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources",
+    "first": "The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners.",
+    "pages": 2
+   },
    {
     "id": "2026-12-14-5",
     "date": "2026-12-14",
@@ -3397,6 +3425,13 @@
    }
   ],
   "unanswered": [
+   {
+    "id": "2026-12-14-12",
+    "date": "2026-12-14",
+    "title": "A chart description and a method sentence that pointed to what scripts draw, unanswered",
+    "first": "With scripts off, the chart of reasons has no squares and the page lists no questions.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
