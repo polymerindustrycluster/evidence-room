@@ -428,9 +428,9 @@
    "filters": {
     "documents": "Eight signed Notices of Award. The seven Sustainable Polymers Tech Hub implementation awards, $51,001,413 together: ED25HDQ0G0038 (BioVerde), ED25HDQ0G0013 (Flexsys), ED25HDQ0G0036 (Goodyear), ED24HDQ0G0452 (University of Akron), ED25HDQ0G0009 (Huntsman), ED25HDQ0G0030 (Full Circle Technologies) and ED24HDQ0G0413 (Greater Akron Chamber). And the Good Jobs Challenge (APEX) award ED25OIE0G0108 to the Greater Akron Chamber, $3,084,371.",
     "date": "Register as of 13 August 2026. The award IDs carry a fiscal year (ED24, ED25), which does not establish the date of every signature; signing dates are not transcribed into this repository.",
-    "extraction": "One register line per notice: the amount as signed, the award ID and the project it funds, transcribed by hand into funding-map/data/funding.json and summed to each award total.",
-    "status": "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount (the corroboration source below). ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified.",
-    "reproduction_limit": "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site. What a reader can check in public is the USAspending record below."
+    "extraction": "One register line per notice: the amount as signed and the award ID, transcribed by hand into funding-map/data/funding.json and summed to each award total.",
+    "status": "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount. ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified.",
+    "reproduction_limit": "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site."
    },
    "script": null,
    "key_required": false

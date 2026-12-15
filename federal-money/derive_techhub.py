@@ -54,12 +54,13 @@ doc = {
         # check (the funding map, the Notices of Award) and not the file path it was copied
         # from. The path, the script and the as-of date live in `derived_note`, which the
         # generated methodology box files under METHOD.
-        "source": "PIC funding map, EDA Sustainable Polymers Tech Hub. Figures verified "
+        "source": "PIC funding map, EDA Sustainable Polymers Tech Hub. Award amounts verified "
                   "against the signed federal Notices of Award.",
         "row": "one EDA implementation award to one project lead",
         "derived_note": "Copied from the funding map's own shipped dataset as of %s and "
-                        "re-aggregated for this page. Nothing is fetched: every figure "
-                        "here is the figure that file carries." % f["meta"]["asOf"],
+                        "re-aggregated for this page. Nothing is fetched. The award amounts "
+                        "are the figures that file carries; the 2025-dollar total uses the "
+                        "CPI-U in federal.json." % f["meta"]["asOf"],
         "note": "The award is shown as awarded. %d of the %d implementation awards carry "
                 "FY2024 award IDs; restating those into 2025 dollars raises the award "
                 "total by %.1f%%, which does not move the published ratio."

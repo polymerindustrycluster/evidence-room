@@ -154,8 +154,8 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
   ["Lead", "Grant", "Project"], A.leads.map(l => [esc(l.name), short(l.amount), esc(l.funds)]));
 
 /* EVERY NUMBER ONE TAP AWAY (owner, 13 December 2026). What the short page no longer prints, as
-   CSV files built from the same data, each opening with "#" lines that state its basis. Dollar
-   values are unrounded; shares are rounded once, here, to two decimals. */
+   CSV files built from the same data, each opening with "#" lines that state its basis. Shares
+   are rounded once, here, to two decimals. */
 {
   const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
   const offer = (id, file, notes, head, rows) => {
@@ -177,7 +177,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
   offer("csv-contracts", "federal-money-contracts-500000-or-more.csv",
     [REG, WHOLE,
      `${R.meta.register.count} contracts reached $500,000; the ${R.meta.below_floor.count} smaller ones total ${usd(R.meta.below_floor.total)} and their median is ${usd(R.meta.below_floor.median)}. Years give the period of performance. The issuing office supplied the descriptions, some incomplete.`],
-    ["recipient", "commitments (dollars)", "agency", "buying office", "industry code",
+    ["recipient", "commitments (dollars)", "agency", "awarding subagency", "industry code",
      "start year", "end year", "description", "USAspending record"],
     R.register.map(r => [Cap(r.recipient), r.amount, r.agency, r.sub_agency, r.naics,
       Number(r.start.slice(0, 4)), Number(r.end.slice(0, 4)), r.what,
@@ -201,7 +201,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
   const top2 = codes.filter(c => [tire, other].includes(c.code)).reduce((a, c) => a + c.real, 0);
   offer("csv-figures", "federal-money-more-figures.csv",
     ["Figures from the longer version of this page. Annual series: USAspending prime contracts (A–D), NAICS 325 and 326, reported place of performance in PIC-12, net signed obligations by fiscal year, retrieved 8 September 2026, in 2025 dollars by CPI-U (2025 index from eleven months; October 2025 unpublished).",
-     "Each row names its basis. Dollar values are unrounded; shares are percent to two decimals."],
+     "Each row names its basis. Shares are percent to two decimals."],
     ["measure", "value", "basis"],
     [["seven Tech Hub grants, 2025 dollars", A.award_2025_dollars, "2024 awards adjusted by CPI-U"],
      ["seven Tech Hub grants, dollars as awarded", A.award, "face value"],
@@ -220,14 +220,14 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
      ["tires, fiscal 2022, 2025 dollars", codeYear(2022, tire), ANN],
      ["tires, fiscal 2023, 2025 dollars", codeYear(2023, tire), ANN],
      ["tires, fall from fiscal 2022 to 2023, 2025 dollars", codeYear(2022, tire) - codeYear(2023, tire), ANN],
-     ["all industries, fall from fiscal 2022 to 2023, 2025 dollars", yr(2022) - yr(2023), ANN],
+     ["NAICS 325 and 326, fall from fiscal 2022 to 2023, 2025 dollars", yr(2022) - yr(2023), ANN],
      ["tires’ share of that fall (%)", p1((codeYear(2022, tire) - codeYear(2023, tire)) / (yr(2022) - yr(2023))), ANN],
-     ["all industries, rise from fiscal 2024 to 2025, 2025 dollars", yr(2025) - yr(2024), ANN],
+     ["NAICS 325 and 326, rise from fiscal 2024 to 2025, 2025 dollars", yr(2025) - yr(2024), ANN],
      ["tires, rise from fiscal 2024 to 2025, 2025 dollars", codeYear(2025, tire) - codeYear(2024, tire), ANN],
-     ["all industries except tires, fiscal 2024, 2025 dollars", yr(2024) - codeYear(2024, tire), ANN],
-     ["all industries except tires, fiscal 2025, 2025 dollars", yr(2025) - codeYear(2025, tire), ANN],
+     ["NAICS 325 and 326 except tires, fiscal 2024, 2025 dollars", yr(2024) - codeYear(2024, tire), ANN],
+     ["NAICS 325 and 326 except tires, fiscal 2025, 2025 dollars", yr(2025) - codeYear(2025, tire), ANN],
      ["all prime contracts in the twelve counties, all industries, 2025 dollars", allPrime, "fiscal 2019 through partial 2026, same award types and place filter"],
-     ["all prime contracts for each one in these industries (ratio)", Math.round(allPrime / totalReal), "fiscal 2019 through partial 2026, 2025 dollars"],
+     ["all prime contract dollars per dollar in these industries (ratio)", Math.round(allPrime / totalReal), "fiscal 2019 through partial 2026, 2025 dollars"],
      ["whole-contract register: total, dollars", R.meta.total, "original dollars, " + WHOLE],
      ["whole-contract register: contracts", R.meta.award_count, "count"],
      ["whole-contract register: recipients", R.meta.recipient_count, "count, after combining spelling variants"],

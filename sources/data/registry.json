@@ -149,15 +149,15 @@
     ],
     [
      "extraction",
-     "One register line per notice: the amount as signed, the award ID and the project it funds, transcribed by hand into funding-map/data/funding.json and summed to each award total."
+     "One register line per notice: the amount as signed and the award ID, transcribed by hand into funding-map/data/funding.json and summed to each award total."
     ],
     [
      "status",
-     "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount (the corroboration source below). ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified."
+     "Held by PIC; not published in this repository. Six of the seven Tech Hub awards and the APEX award carry a public USAspending record whose obligation matches the signed amount. ED25HDQ0G0009, Huntsman, $5,970,805, has no USAspending record of any kind, so its execution is not verified."
     ],
     [
      "reproduction_limit",
-     "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site. What a reader can check in public is the USAspending record below."
+     "Transcribed from documents, not fetched, so there is no script, and a reader outside PIC cannot re-read the notices from this site."
     ]
    ],
    "pages": [

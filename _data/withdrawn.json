@@ -295,6 +295,18 @@
     {"pages": ["collaboration"], "pattern": "held near its high",
      "correction": "2026-08-31 A standfirst contradicted the chart beneath it, collaboration"},
     {"pages": ["federal-money"], "pattern": "worth more than the whole award on their own",
-     "correction": "2026-08-30 A chart described itself wrongly, federal-money"}
+     "correction": "2026-08-30 A chart described itself wrongly, federal-money"},
+    {"pages": ["federal-money"], "pattern": "all industries, (?:fall|rise) from fiscal|all industries except tires",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money"], "pattern": "buying office",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money"], "pattern": "dollar values are unrounded",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money"], "pattern": "if either surface stops saying so",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money", "funding-map", "sources"], "pattern": "and the project it funds",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money", "funding-map", "sources"], "pattern": "the corroboration source below|the USAspending record below",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"}
   ]
 }
