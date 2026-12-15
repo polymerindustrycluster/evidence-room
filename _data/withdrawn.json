@@ -446,7 +446,7 @@
      "correction": "2026-12-15 Cost-scissors: prices after inflation, divided by the same month"},
     {"pages": ["cost-scissors"], "pattern": "up about 11%|inflation, about 11%|about 101 percent of its real rise|roughly back to its January 2019 price|Under it, resin is roughly back",
      "correction": "2026-12-15 Cost-scissors: prices after inflation, divided by the same month"},
-    {"pages": ["sources"], "pattern": "use annual averages|carries the 2025 index into 2026|direction of error depends on subsequent prices|every link faces the same general inflation",
+    {"pages": ["sources"], "pattern": "use annual averages|general prices rose a quarter|carries the 2025 index into 2026|direction of error depends on subsequent prices|every link faces the same general inflation",
      "correction": "2026-12-15 Sources: the worked example of deflation"},
     {"pages": ["sources"], "pattern": "the page may stay nominal|a real rise of about 11 percent|sits essentially back at its 2019 level|forty percent became 11",
      "correction": "2026-12-15 Sources: the worked example of deflation"}

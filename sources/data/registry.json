@@ -387,7 +387,7 @@
     ],
     [
      "snapshot",
-     "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12-15, hashed in its deflator. CPI revisions may change results."
+     "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results."
     ],
     [
      "derivation",

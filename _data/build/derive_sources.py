@@ -1179,7 +1179,7 @@ def build():
     # ================================================== NOMINAL AGAINST REAL, D4
     # THE BASIS DECISION, which this site shipped a whole page without making. Every
     # series on cost-scissors was nominal and the page never said so, across years in
-    # which general prices rose a quarter, so "+40%" and "a record high" both read as
+    # which general prices rose a third, so "+40%" and "a record high" both read as
     # real gains. Three of that page's own readings change under deflation and one
     # reverses outright, which is the entire argument for stating a basis, made out of
     # the site's own mistake rather than a hypothetical.

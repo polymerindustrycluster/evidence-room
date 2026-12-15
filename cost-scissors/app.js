@@ -745,7 +745,7 @@ function drawSpreadMobile() {
 
 /* ------------------------------------------------------------- 4. after inflation
    The two makers' indexes in July 2026, in cash and after dividing by July 2026 consumer
-   prices: one pair of bars per link. A level below January 2019 draws no bar, only its label. Direct labels, no value axis, so the chart prints
+   prices: one pair of bars per link. A level below January 2019 draws its bar left of the baseline, on the same scale; its label stays right of it. Direct labels, no value axis, so the chart prints
    only figures the prose already prints. */
 const REAL = [[prodMfg, "Finished products, from their makers"], [resinMfg, "Resin, from its makers"]];
 const realRead = v => Math.abs(v) < 1 ? "roughly back to 100" : `about ${vsB(v + 100)}`;
@@ -754,7 +754,7 @@ function drawReal() {
   const {svg} = PV.chart("real", {W, H: 300});
   const LAB = face(svg, "pv-lab"), Q = face(svg, "pv-labq");
   const l = mob ? 124 : 200, r = mob ? 150 : 260, bh = mob ? 16 : 24, gap = 8;
-  const x = v => l + Math.max(v, 0) / 40 * (W - l - r);
+  const x = v => l + v / 40 * (W - l - r);
   const nameH = LAB.up + LAB.down + 8, groupH = nameH + 2 * bh + gap + 26;
   REAL.forEach(([s, name], i) => {
     const y0 = i * groupH, c = STAGE[s.stage].c;
@@ -765,7 +765,7 @@ function drawReal() {
      ["After inflation", realNow(s) - 100, 1, realRead(realNow(s) - 100)]].forEach(([lab, v, op, read], j) => {
       const y = y0 + nameH + j * (bh + gap), mid = y + bh / 2 + (Q.up - Q.down) / 2;
       txt(svg, lab, {x: 0, y: mid, class: "pv-labq"});
-      el("rect", {x: l, y, width: Math.max(x(v) - l, 0), height: bh, fill: c, "fill-opacity": op}, svg);
+      el("rect", {x: Math.min(x(v), l), y, width: Math.abs(x(v) - l), height: bh, fill: c, "fill-opacity": op}, svg);
       txt(svg, read, {x: Math.max(x(v), l + 3) + 8, y: mid, class: j ? "pv-lab" : "pv-labq"});
     });
   });
