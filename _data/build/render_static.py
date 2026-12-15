@@ -721,8 +721,8 @@ def location_quotient_regions(data: dict) -> dict[str, str]:
                               "Counties with no row in the bureau’s file"],
                              [(c["year"], fx(c["lq"]), num(c["emp"]), num(c["estabs"]), c["counties_suppressed"],
                                c["counties_no_row"]) for c in trend]),
-        "twist-table": table("twist", "Paint concentration on a fixed base and on the disclosed base, by year",
-                             ["Year", "Same five counties", "All disclosed", "Counties disclosed", "Fixed-base jobs"],
+        "twist-table": table("twist", "Paint concentration against two sets of jobs, by year",
+                             ["Year", "Same five counties’ own jobs", "All twelve counties’ jobs", "Counties disclosed", "Fixed-base jobs"],
                              [(y, fx(lq), fx(comp[("3255", y)]["lq"]), comp[("3255", y)]["counties_counted"], num(emp))
                               for y, lq, emp in fixed]),
         "heat-table": table("heat", f'Location quotient by county and industry, {latest} · '
