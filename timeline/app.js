@@ -920,7 +920,7 @@ function loadData(file) {
       h('div', {}, [h('dt', { text: 'Register row' }), h('dd', { text: `${e.id} · labeled ${e.label.toLowerCase()}` })]),
     ]));
     panel.appendChild(h('p', { class: 'p-note p-one', text: e.oneLiner }));
-    if (e.datePrecision === 'range' || e.dateDisplay.includes('–')) panel.appendChild(h('p', { class: 'p-note',
+    if (e.endYear > e.year) panel.appendChild(h('p', { class: 'p-note',
       text: 'Recorded as a span of years; the mark sits at its first year.' }));
     else if (e.datePrecision === 'year') panel.appendChild(h('p', { class: 'p-note',
       text: 'Recorded to the year only; placed mid-year.' }));
@@ -1000,7 +1000,7 @@ function loadData(file) {
     if (btn) {
       btn.hidden = del.length + sch.length <= cap;
       btn.textContent = tableExpanded
-        ? 'Show the 12 most recent only'
+        ? 'Collapse table'
         : `Show all ${del.length} delivered and ${sch.length} scheduled events`;
     }
   }
@@ -1018,6 +1018,8 @@ function loadData(file) {
     const a = h('a', { href: URL.createObjectURL(blob), download: 'pic-timeline.csv' });
     document.body.appendChild(a); a.click(); a.remove();
   });
+  // Both buttons need their handlers, so the paragraph stays hidden in the page until here.
+  document.getElementById('showall').parentElement.hidden = false;
 
   /* ------------------------------------------------------ 5 interaction */
 
@@ -1084,7 +1086,7 @@ function loadData(file) {
     if (e.amountNote) panel.appendChild(h('p', { class: 'p-note', text: e.amountNote }));
     if (e.amountSource) panel.appendChild(h('p', { class: 'p-note', text: e.amountSource }));
     if (!e.delivered) panel.appendChild(h('p', { class: 'p-note',
-      text: 'This is a scheduled date drawn from the award or project record. It is not work already done.' }));
+      text: 'This is a scheduled date. It is not work already done.' }));
     panel.hidden = false; scrim.hidden = false;
     panel.querySelector('.p-close').focus();
   }
@@ -1362,7 +1364,7 @@ function loadData(file) {
         'same size: color is the workstream, and a hollow ring with a center pip is a scheduled date. ' +
         'The chips filter by how long that kind of work takes to show a result.',
       bases: 'Dates are shown at the precision they were recorded. Some events are known only to a ' +
-        'month, a quarter or a year, and are placed mid-period rather than pretending to a day. An event ' +
+        'month, a quarter or a year. An event ' +
         'recorded as a span sits at the start of that span, so the table can sort it against the ' +
         'date a reader sees.',
       stages: 'Vertical rules and named labels mark the load-bearing events; every other dot opens ' +

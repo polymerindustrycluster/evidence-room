@@ -28,7 +28,8 @@ index.html          page shell
 app.js              the map, the largest-records chart, and their table twins
 claims.json         14 assertions — 12 machine-checked, 2 manual
 data/viz-data.json  THE DATA (~150 KB, mostly basemap paths). Its builder does not
-                    exist; corrections go through _data/build/atlas_reprojection_patch.py.
+                    exist; corrections go through _data/build/atlas_reprojection_patch.py
+                    and _data/build/atlas_year_label_patch.py.
 INTEGRATION-NOTE.md what the controller had to wire; all of it was done on 2026-08-31
 ```
 
@@ -55,11 +56,12 @@ by anyone who read it. So `data/viz-data.json` is a shipped file with no produce
 committed, idempotent, re-runnable patch — `_data/build/atlas_reprojection_patch.py`, which
 carries a `--check` that re-derives its table from the endpoint and fails on drift.
 
-**The page says so too** (since 4 October 2026, review F§12): the eyebrow reads "a dated
-snapshot, not refreshed", and a line under the map gives the build date (21 August 2026),
-the one patch (1 September 2026) and the missing producer. `atlas-dated-snapshot` binds
-both dates to the page. Writing the producer would retire the stamp; it is not trivial,
-because its input database is not in this tree either.
+**The page says so too** (since 4 October 2026, review F§12): a line under the map gives the
+build date (21 August 2026),
+the correction dates (1 September 2026, and 14 December 2026 since the year-label patch below)
+and the missing producer. `atlas-dated-snapshot` binds the dates to the page. Writing the
+producer would retire the stamp; it is not trivial, because its input database is not in this
+tree either.
 
 The projection constants in the shipped file are the us-atlas ones (975×610, scale 1300,
 translate [487.5, 305]) — NOT d3's defaults. Whoever writes the projector will need them.
@@ -151,6 +153,55 @@ nowhere. That correction has only been derived for three institutions and six CI
 this page is national and 33 years deep, so it carries the same one-year lag as the programs
 page does. Removing the duplicate is the part that is derivable today, and leaving it in
 because a larger correction exists would be the worse of the two errors.
+
+*Update 2026-12-14: the lag in the first and last years is repaired for eleven records (the
+next section). The totals still lack 2022.*
+
+## Year labels re-filed 2026-12-14
+
+**What was stale.** The federal mirror filed two collection years a year late
+(`_data/build/ipeds_mirror_fix.py`, `LAG`): its 2021 carries the cohort that belongs under
+2020, and its 2022 the cohort that belongs under 2021. The page states its span in the
+corrected years, "1991 to 2023 without 2022", but eleven `first_year` and `last_year`
+fields still carried the mirror's labels. The map hover ("last one 2022"), the screen-reader
+label and the records download print them. No record read 2020.
+
+**What moved.** `_data/build/atlas_year_label_patch.py` moves each of the eleven by `LAG` and
+by no other rule:
+
+- `last_year` **2021 → 2020**: Terra State Community College, The Pennsylvania State
+  University (495767), Olympic College, Mount Wachusett Community College
+- `last_year` **2022 → 2021**: Skagit Valley College, Elgin Community College, Davis
+  Technical College, Schoolcraft Community College District, DePaul University
+- `first_year` **2021 → 2020**: Edmonds College
+- `first_year` **2022 → 2021**: University of Wisconsin-Madison
+
+The file records it in `source_correction`: `years_refiled`, `years_refiled_on`,
+`years_refiled_by` and `fields_refiled`. The block's own `applied` and `by` still name the
+2026-09-01 patch, which `atlas-dated-snapshot` pins.
+
+**How it was checked.** The patch holds the eleven as an explicit list and refuses unless
+they are every first or last year of 2021 or 2022 in `dots` and `off_projection`. A blanket
+"move every 2021 and 2022" would move the five new 2021s again on a second run. It deep-copies
+the file, applies the edits and requires that the only differences are those eleven fields and
+its own record. Every count, total, share, order, flag and coordinate is compared, not sampled.
+`atlas-counts` pins the exact records at 2020 (four last years, one first year), the eleven
+values, and that no record reads 2022; it fails on the file as it stood before this patch.
+
+**What did not change.** A year label is not a count. 147 records, 41 conferring in 2023,
+35 jurisdictions, 20,052 completions, the top three and their 36.9%, every dot, colour and
+position are as they were. The twelve-row table in the page's no-script copy holds none of
+the eleven, so it is unchanged. The dated-snapshot line under the map said the file was
+corrected once, on 1 September 2026, and the notes in the downloads gave that date alone. The
+line and the notes now give both dates, 1 September and 14 December, and `atlas-dated-snapshot` pins the second through
+`source_correction.years_refiled_on`. The relabel is also dated in the file, the corrections log
+and the page footer.
+
+**What is still wrong here and is not fixed.** The record lacks the 2022 cohort. Adding it
+can keep a record's last year or raise it, never lower it. The mirror, read again on 14 December 2026,
+now serves 2022 and shows an award in that year for Elgin Community College, Davis Technical
+College and DePaul University, so their last year reads 2021 here until the record is rebuilt.
+The patch moves labels. It adds no year and changes no total.
 
 ## Phone layout revision, 2026-09-08
 
