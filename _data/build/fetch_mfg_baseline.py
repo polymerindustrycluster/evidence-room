@@ -116,7 +116,7 @@ out = {
     },
     "counties": mfg,
     "us_mfg_weekly_wage": us_mfg_wage,
-    "national_326_trend": tide,
+    # `tide` is no longer written: its 2025 pair was withdrawn on 2026-09-12 and no page read it.
 }
 p = os.path.join(WEB, "wages", "data", "mfg.json")
 json.dump(out, open(p, "w", encoding="utf-8"), indent=1)

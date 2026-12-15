@@ -8,8 +8,11 @@ sex-by-age table, not seasonal adjustment; adjustment is the separate `seasonadj
 and its default is `U`. Verified 2026-09-01 against the API: all 55 shipped quarters match
 `seasonadj=U` exactly, and `seasonadj=S` returns HTTP 204 at this industry and geography.
 
-**What a row is:** one (county, year, quarter) cell. `Emp` is a STOCK at quarter start; hires
-and separations are FLOWS during the quarter, so they never share an axis with employment.
+**What a row is:** the Census source row is one (county, year, quarter) cell. The data file
+publishes two series from it: each `quarters` row is one quarter summed across twelve counties,
+each `counties` row is one county across four quarters. `Emp` is a STOCK at quarter start;
+hires and separations are FLOWS during the quarter, so they never share an axis with
+employment.
 
 ```
 index.html         page shell
@@ -97,7 +100,7 @@ title and one subtitle.
 - QWI counts jobs, not people. A person moving between two plants in the same county appears
   as one separation and one hire, so churn includes movement *within* the cluster.
 - Every published quarter carries all twelve counties, so no bar on this page is a floor.
-  The `counties` field on each row is the check.
+  The `counties` field on each `quarters` row is the check.
 - The flow-derived net (+168) is not the change in the employment stock, which reads 18,444
   in 2012Q1 against 17,725 in 2025Q3. The Census publishes the headcount and the flows as
   separate estimates and they do not add up to one another. Aligning the

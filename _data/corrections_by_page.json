@@ -409,6 +409,13 @@
   ],
   "churn": [
    {
+    "id": "2026-12-14-4",
+    "date": "2026-12-14",
+    "title": "Churn: Michigan’s last quarter and the unit of the published rows, churn",
+    "first": "The peer table said Michigan had “no records after 2021Q3”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-13-5",
     "date": "2026-12-13",
     "title": "Peer chart heading, churn",
@@ -1708,7 +1715,7 @@
   ],
   "location-quotient": [
    {
-    "id": "2026-12-14-4",
+    "id": "2026-12-14-6",
     "date": "2026-12-14",
     "title": "Names of the two bases in the paint table, location-quotient",
     "first": "The table under “Hold the county set still” was captioned “Paint concentration on a fixed base and on the disclosed base, by year”, and headed its second column “All disclosed”.",
@@ -2085,7 +2092,7 @@
   ],
   "peers": [
    {
-    "id": "2026-12-14-3",
+    "id": "2026-12-14-5",
     "date": "2026-12-14",
     "title": "Jobs rank in the metro tip, withheld establishments and a footprint sentence, peers",
     "first": "Three statements said more than the data supports.",
@@ -3436,6 +3443,13 @@
    }
   ],
   "wages": [
+   {
+    "id": "2026-12-14-3",
+    "date": "2026-12-14",
+    "title": "Wages: a withdrawn national total and the row definition, wages",
+    "first": "The manufacturing figures file the page links still held the old national employment totals for 2025.",
+    "pages": 1
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
