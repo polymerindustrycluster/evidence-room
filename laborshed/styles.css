@@ -81,6 +81,7 @@
 .csv{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;
   background:var(--teal);color:#fff;font-weight:700;text-decoration:none}
 .csv:hover{background:#0A5462;color:#fff}
+.csv[hidden]{display:none}
 
 /* The limits heading sits under a table toggle; give it a section's air. */
 .beat h3{margin:40px auto 0;max-width:var(--measure)}

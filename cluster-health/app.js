@@ -299,6 +299,7 @@ function drawWorkplaces() {
   const a = document.getElementById("csv-measures");
   a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
   a.download = `cluster-health-five-measures-${D.asof.qcew_year}.csv`;
+  a.hidden = false;
 }
 
 /* -------------------------------------------------------------------------- assemble */

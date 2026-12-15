@@ -1167,7 +1167,7 @@ const CASES = [
    inject: s => s.replace('class="pv-mark" viewBox="-30 -30 289.182 294.048" aria-hidden="true"',
                           'class="pv-mark" viewBox="-30 -30 289.182 294.048" role="img" aria-label="Polymer Industry Cluster"')},
 
-  ...["value-per-worker", "forty-billion", "collaboration", "reach", "atlas"].map(page => ({
+  ...["value-per-worker", "forty-billion", "collaboration", "reach", "cost-scissors", "realwage", "revisions", "atlas"].map(page => ({
     gate: "verify", page, args: [page], expect: /nojs:notice says charts and tables need JavaScript/,
     defect: "the JavaScript-off notice says tables need scripting",
     inject: s => s.replace(/To see this page’s charts? you need JavaScript;/,
