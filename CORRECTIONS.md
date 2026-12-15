@@ -11,6 +11,18 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — Eleven download links that saved the page with scripts off, and the sentence that pointed to one, *laborshed, cluster-health, federal-money, funding-map*
+
+**Correction, 14 December 2026:** With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map. A script builds each file, so each link now stays hidden until the script has built it. With scripts on, the links and files are as before. Federal money also said “Two National Science Foundation awards fall outside the seven; the grants download lists them.” Without scripts there is no such download, so the sentence now ends at “fall outside the seven”. **Cause:** each link carried the address “#” until the script replaced it, and showed whether or not the script ran.
+
+Affected pages: *laborshed, cluster-health, federal-money, funding-map*.
+
+## 2026-12-14 — Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, *cost-scissors, realwage, revisions*
+
+**Correction, 14 December 2026:** With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript. Four tables on Cost-scissors, four on Real wage and one on Revisions, with all 259 revised readings, open without scripts and hold their rows. The notice now reads “To see this page’s charts you need JavaScript; the figures below are the text version”. No figure, chart or headline changes. **Cause:** the code that writes the script-off notice left these three pages off its list of pages that name charts alone.
+
+Affected pages: *cost-scissors, realwage, revisions*.
+
 ## 2026-12-14 — What the notice and the row definition say about the four cities, *patents*
 
 **Correction, 14 December 2026:** The methods box said “the regional city list on this page uses PIC-12, the earlier twelve-county footprint”, but the four cities are matched by name, with no state, country or county filter, so they do not use PIC-12. The match is on the city name in the inventor’s correspondence address, for Akron, Cleveland, Canton and Youngstown; under Limitations the same box already called the four cities anchors and never a regional total. The notice now reads “the four cities are anchors, not PIC-12, the earlier twelve-county footprint”. The row definition in the same box said “in each of the four metro anchor cities”, though the 2 December correction had withdrawn “metros” for these cities; it now says “in each of the four anchor cities”. Patents stays on the list of pages awaiting re-derivation on PIC-18. No figure, chart or headline changes. **Cause:** the sentence the shared script holds for this page said the city list used PIC-12.

@@ -324,6 +324,7 @@ document.getElementById("topsrc").innerHTML =
     const a = document.getElementById(id);
     a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
     a.download = file;
+    a.hidden = false;
   };
   const yr = D.meta.year, base = D.meta.baseline_year;
   offer("csv-pairs", `laborshed-largest-${PAIRS}-county-pairs-${yr}.csv`,
