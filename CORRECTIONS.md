@@ -11,12 +11,23 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-14 — Churn: Michigan’s last quarter and the unit of the published rows, *churn*
+
+**Correction, 14 December 2026:** The peer table said Michigan had “no records after 2021Q3”. Michigan’s 2021Q4 row carries employment with both flows missing, so what ends after 2021Q3 is its usable figures, not its records. The cell now reads “no usable figures after 2021Q3”, the words the page already used under the table; the rates beside it stay blank. The data file’s row definition, which the “What one row is” fold prints, read “one (county, year, quarter) cell”. That is the Census source row; the file publishes two series made from it. The definition now reads “one quarter summed across twelve counties, or one county across four quarters”. Each county row covers the last four published quarters. To hold the page’s word ceiling, one sentence and three words left the Limitations note in the same fold: “on each row”, after “the counties field” (county rows carry no counties field), and “Every published quarter carries all twelve.”, which a paragraph lower in the same methodology fold says in full. No chart shape, headline or key figure changed.
+
+Affected pages: *churn*.
+
+## 2026-12-14 — Wages: a withdrawn national total and the row definition, *wages*
+
+**Correction, 14 December 2026:** The manufacturing figures file the page links still held the old national employment totals for 2025. The correction of 12 September 2026 recorded a re-read of the 2025 rows for the United States and moved the national register total from 857,188 to 857,341; this file kept the old totals. It gave 700,170 jobs in NAICS 326 and 857,188 across NAICS 326, 3252 and 3255; the re-read rows give 700,297 and 857,341. No chart or table read them, but a reader who opened the file could quote them. That national series is now removed from the file; the weekly averages file holds the national rows. The weekly averages file’s row definition read “one (year, county, NAICS) cell”, but 66 of its 667 trend rows are for the United States (US000), not for a county. It now reads “one (year, area, NAICS) cell”. No chart shape, headline or key figure changed.
+
+Affected pages: *wages*.
+
 ## 2026-12-14 — Six method statements on Programs and its sources, *programs, sources*
 
 **Correction, 14 December 2026:** Six statements in the Programs method notes and the Sources page were wrong or could not be shown. The Sources page printed the refetched peer-trade control as "6,685/3,178"; it now reads 3,178/6,685, still 48%. A dated note on Programs gave the gap between the control's 48% and polymer technician programs' 27% as 20 points; it is 21 (3,185 of 6,648 against 20 of 73 is 20.5). The method said each program row holds its completions "each year from 1991 to 2023"; the per-program records lack 2022, so it now adds "without 2022". The source note said 2021 and 2022 were re-filed and 2022 taken from the NCES files; that repair covers the national and Akron series only, and the note now says so. A dated note called the 43% to 45% measure the "started-and-failed base rate"; no measure on the page shows failure, so it now says "small-and-brief share". The Sources page said the peer-trade control used "the same selected years and award-level canonicalisation as the polymer census". This repository cannot show that, so the sentence is deleted and nothing replaces it. The 48% comes from a separate held snapshot, and whether any difference in the rule changes it is not known. With JavaScript off, the page said its charts and tables need JavaScript; its tables work without it, so the notice now names the charts only. No chart, headline or key figure changed.
 
 Affected pages: *programs, sources*.
-
 ## 2026-12-14 — Labels on records placed at a city centre, *atlas*
 
 **Correction, 14 December 2026:** Six records placed by hand at a city centre carried the label "pre-2009 closure" in the map hover and the records download. For two of them the label was false, because they still operate (Westlawn Institute of Marine Technology and the Red Wing campus of Minnesota State College Southeast). For two it was unsupported, because no closure is established (Chicago Manufacturing Institute and Northwest Pennsylvania Technical Institute). Those four labels now read "left the federal directory before 2009", the wording the page already uses for all seven of these records. The labels on the three confirmed closures (Akron Machining Institute and the two Acme Institute of Technology rows) stand. No figure changed.

@@ -738,7 +738,7 @@ document.getElementById("peertable").innerHTML = tableView("p",
     pc1(r.churn_rate), pc1(r.hire_rate), pc1(r.sep_rate),
     pts2(r.gap_pts), N(r.emp / r.quarters)])
     .concat(MICH ? [[MICH.name, "—", "—", "—", "—",
-      `no records after ${MICH.last_usable}`]] : []));
+      `no usable figures after ${MICH.last_usable}`]] : []));
 document.getElementById("peersrc").textContent =
   `Source: ${D.meta.source}, NAICS ${NAICS}, ${PW.quarters[0]} to ` +
   `${PW.quarters.at(-1)}. States are published whole; this region is the ${FP.label} ` +
