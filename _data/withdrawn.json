@@ -307,6 +307,8 @@
     {"pages": ["federal-money", "funding-map", "sources"], "pattern": "and the project it funds",
      "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
     {"pages": ["federal-money", "funding-map", "sources"], "pattern": "the corroboration source below|the USAspending record below",
+     "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"},
+    {"pages": ["federal-money", "sources"], "pattern": "holds both surfaces to saying so",
      "correction": "2026-12-14 Federal money, Funding map and the notices record: ten statements corrected"}
   ]
 }

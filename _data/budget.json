@@ -128,7 +128,7 @@
   "federal-money": {
    "screens": 10,
    "words_shown": 900,
-   "words_total": 3451,
+   "words_total": 3442,
    "standfirst_words": 50,
    "type_sizes": 5,
    "text_colours": 4,
@@ -239,7 +239,7 @@
   "sources": {
    "type_sizes": 5,
    "text_colours": 4,
-   "words_total": 25715
+   "words_total": 25706
   },
   "timeline": {
    "screens": 10,
