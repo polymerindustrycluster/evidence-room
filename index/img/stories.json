@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "98732cad5536cdb35d33a61d8e228d3bb33d9c3b7a7f67b25b153a8ed6855615",
+    "inputs": "c9aa9daf11c0d0f3b4368747466c06f0a92ca67ad481d732a73b005a7891bf0f",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
@@ -207,7 +207,7 @@
     }
   },
   "timeline": {
-    "inputs": "6ef97237d50c495fbc6d518ecf96bf5f0c6fab0d74421db9e8b605b074222e5e",
+    "inputs": "e3b650a9187d28c80ad4eda1031810326bbae0daf927c4d9daf92b5ed786a3eb",
     "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
       "value": "67",

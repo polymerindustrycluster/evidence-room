@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 152
+  "n_entries": 153
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-14-6",
+   "id": "2026-12-14-7",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Names of the two bases in the paint table, *location-quotient*",
    "label": "",
@@ -25,7 +25,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-14-5",
+   "id": "2026-12-14-6",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Jobs rank in the metro tip, withheld establishments and a footprint sentence, *peers*",
    "label": "",
@@ -40,7 +40,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-14-4",
+   "id": "2026-12-14-5",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Churn: Michigan’s last quarter and the unit of the published rows, *churn*",
    "label": "",
@@ -55,7 +55,7 @@
    "after_html": ""
   },
   {
-   "id": "2026-12-14-3",
+   "id": "2026-12-14-4",
    "date": "2026-12-14",
    "heading": "2026-12-14 — Wages: a withdrawn national total and the row definition, *wages*",
    "label": "",
@@ -66,6 +66,23 @@
    "html": "<p><b>Correction, 14 December 2026:</b> The manufacturing figures file the page links still held the old national employment totals for 2025. The correction of 12 September 2026 recorded a re-read of the 2025 rows for the United States and moved the national register total from 857,188 to 857,341; this file kept the old totals. It gave 700,170 jobs in NAICS 326 and 857,188 across NAICS 326, 3252 and 3255; the re-read rows give 700,297 and 857,341. No chart or table read them, but a reader who opened the file could quote them. That national series is now removed from the file; the weekly averages file holds the national rows. The weekly averages file’s row definition read “one (year, county, NAICS) cell”, but 66 of its 667 trend rows are for the United States (US000), not for a county. It now reads “one (year, area, NAICS) cell”. No chart shape, headline or key figure changed.</p><p>Affected pages: <em>wages</em>.</p>",
    "flags": {
     "wages": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-3",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Wordings about firsts, scheduled dates, spans, placement and the table buttons, *timeline, sources*",
+   "label": "",
+   "title_html": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, <em>timeline, sources</em>",
+   "pages": [
+    "timeline",
+    "sources"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Six notes and labels on the Timeline page, and two cards on the Sources page, said more than their records support. The source note for the register’s research contributions called them “what was first understood here”, the kind of blanket claim of firsts that the 11 September 2026 correction withdrew; it now describes them in the opening words of the chart key’s own gloss, which make no claim of firsts, and it no longer calls the register’s other collections “a different tense”; they are not on this page. The Sources page prints the same note. The panel for every scheduled date said the date was “drawn from the award or project record”, but three of them are PIC’s own; the note in the panel now says only that it is a scheduled date and not work already done. With scripts off, the page said the full record was in the table below and the heritage chart said its rows were in the table below it, but both tables are empty without scripts; both sentences are gone, and the event table’s two buttons are hidden until scripts load. The 2012 NASA Glenn mark, dated to one year, said it was recorded as a span of years; only the eight rows that cover more than one year say so now. The method note said events known only to a month, a quarter or a year are placed mid-period, but six dates in 2026 recorded only to the year are placed midway from the cut-off to the year’s end; the clause is cut. After a filtered table was expanded, its button read “Show the 12 most recent only” even when fewer than twelve delivered events remained; it now reads “Collapse table”. The Sources card for the register said it was good for “Naming a first, or a capability, with a public source attached to it” and was “An internal register of what the region invented and what changed its capacity”; it now says “Naming a capability, with a public source attached to it” and “An internal register of research contributions and what changed the region’s capacity”. The Sources card for the Patent Office’s application record said the newest years “always look like a collapse and never are”; that wording lagged the 13 December 2026 correction, and the card now says the newest years “are undercounted and cannot show direction”. No event, date, chart or key figure changed, and no count of events, records or rows; the corrections tally on each of the two pages rises by one.</p><p>Affected pages: <em>timeline, sources</em>.</p>",
+   "flags": {
+    "timeline": {},
+    "sources": {}
    },
    "after_html": ""
   },

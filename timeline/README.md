@@ -125,8 +125,8 @@ showing what slipped is a different artifact with different consequences.
 
 ## Conventions worth keeping
 
-- **Precision is shown, never faked.** A year-only event says so in its panel and is
-  placed mid-period rather than pretending to a day. 73 of 104 are day-precise.
+- **Precision is shown, never faked.** A year-only event says so in its panel.
+  73 of 104 are day-precise.
 - **Forward events are hollow rings with a center pip, not faded dots.** Fading reads as
   "less important"; a scheduled award end is a *different kind of thing*, not a minor one.
   The ring color must be set through the `--c` custom property — an inline `stroke=""`

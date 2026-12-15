@@ -1270,7 +1270,7 @@
    "terms": "Public domain United States government work.",
    "is": "The Patent Office\u2019s live record of patent applications, searchable by classification code and by the addresses on the filing, roughly eighteen months after each application is filed.",
    "good": "Whether a place still files inventions in a field: applications by filing year, cut by CPC class and by inventor or applicant address.",
-   "cannot": "It cannot see an application younger than the publication lag, so the newest years always look like a collapse and never are. An address is where the mail goes, not where the laboratory is: one Akron-assigned tire application carries a Luxembourg inventor, and the inventor and applicant bases differ by more than a factor of two. And an application is a filing, not a grant.",
+   "cannot": "It cannot see an application younger than the publication lag, so the newest years are undercounted and cannot show direction. An address is where the mail goes, not where the laboratory is: one Akron-assigned tire application carries a Luxembourg inventor, and the inventor and applicant bases differ by more than a factor of two. And an application is a filing, not a grant.",
    "filters": [
     [
      "method",
@@ -1783,8 +1783,8 @@
    "licence_url": null,
    "attribution": null,
    "terms": null,
-   "is": "An internal register of what the region invented and what changed its capacity, of which only the rows its own index marks PROVEN are published.",
-   "good": "Naming a first, or a capability, with a public source attached to it.",
+   "is": "An internal register of research contributions and what changed the region\u2019s capacity, of which only the rows its own index marks PROVEN are published.",
+   "good": "Naming a capability, with a public source attached to it.",
    "cannot": "The register is internal and its builder cannot be run from a public clone, so the shipped file is the artifact rather than a reproducible output. Every published row carries its own public sources instead.",
    "filters": [
     [
@@ -1793,7 +1793,7 @@
     ],
     [
      "collections",
-     "heritage (what changed the region\u2019s capacity) and discoveries (what was first understood here). The shipped, licensed, living and pic-era collections are a different tense and are not on this page."
+     "heritage (what changed the region\u2019s capacity) and discoveries (papers and patents with regional connections). The shipped, licensed, living and pic-era collections are not on this page."
     ],
     [
      "sources_travel",
