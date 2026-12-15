@@ -5,12 +5,12 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 164
+  "n_entries": 168
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
   {
-   "id": "2026-12-14-18",
+   "id": "2026-12-14-22",
    "date": "2026-12-14",
    "heading": "2026-12-14 — What the notice and the row definition say about the four cities, *patents*",
    "label": "",
@@ -21,6 +21,70 @@
    "html": "<p><b>Correction, 14 December 2026:</b> The methods box said “the regional city list on this page uses PIC-12, the earlier twelve-county footprint”, but the four cities are matched by name, with no state, country or county filter, so they do not use PIC-12. The match is on the city name in the inventor’s correspondence address, for Akron, Cleveland, Canton and Youngstown; under Limitations the same box already called the four cities anchors and never a regional total. The notice now reads “the four cities are anchors, not PIC-12, the earlier twelve-county footprint”. The row definition in the same box said “in each of the four metro anchor cities”, though the 2 December correction had withdrawn “metros” for these cities; it now says “in each of the four anchor cities”. Patents stays on the list of pages awaiting re-derivation on PIC-18. No figure, chart or headline changes. <b>Cause:</b> the sentence the shared script holds for this page said the city list used PIC-12.</p><p>Affected pages: <em>patents</em>.</p>",
    "flags": {
     "patents": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-21",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Occupations: four notes and labels that did not match the data, *occupations, sources*",
+   "label": "",
+   "title_html": "Occupations: four notes and labels that did not match the data, <em>occupations, sources</em>",
+   "pages": [
+    "occupations",
+    "sources"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> Four statements on the page did not match its data or its own corrections. The note under the schooling table said that where one federal occupation code holds several database occupations, the row is the equal-weight mean of them. The sentence is deleted: each of the 26 rows reads one database occupation, so none is a mean. The pay chart, its hover tips and both tables still called two occupations \"Chemical equipment operators\" and \"Packaging machine operators\". Each covers operators and tenders, and the labels now say so. The list of occupation codes on the Sources page gave the same two as \"Chemical equipment operators\" and \"Packaging and filling machine operators\"; each now ends \"and tenders\". The degree trend's source line gave only \"IPEDS completions, via the Urban Institute’s Education Data Portal\", though the correction of 2 November 2026 says it gives the year split. It now adds that 2020 and 2021 are moved back a year and 2022 comes from NCES. The sentence under Counts and gaps that said this in other words, \"The 2020 and 2021 counts are the mirror’s, filed a year late; 2022, which the mirror never served, is read from the NCES completions files.\", now reads \"The mirror filed 2020 and 2021 a year late and never served 2022.\" The Reproduce this box on this page, and the Selections and source notes for O*NET on the Sources page, said its credit is \"printed in the education source line\". It prints in the page footer and in the Required attribution block of Reproduce this; the line now says only \"required on the page\". No figure changes.</p><p>Affected pages: <em>occupations, sources</em>.</p>",
+   "flags": {
+    "occupations": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-20",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Laborshed: the years and places in the reproduction filters, *laborshed, sources*",
+   "label": "",
+   "title_html": "Laborshed: the years and places in the reproduction filters, <em>laborshed, sources</em>",
+   "pages": [
+    "laborshed",
+    "sources"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> The Reproduce this box gave the years as \"2022\" and the geography as \"workplace end bounded to PIC-12; home end any county, in any state\". Two of the four CSV downloads read more than that: the outside-the-twelve file has 2019 and 2022 columns, and the both-directions file counts residents’ jobs in the files for seven states (Ohio, Pennsylvania, Michigan, West Virginia, Indiana, Kentucky and New York). The box now gives the years as \"2022, with 2019 as a pre-pandemic baseline\" and the geography as \"work in PIC-12, home in any state; residents’ jobs: home in PIC-12, work in seven states\". To keep the page within its word limit, the box no longer repeats the sentence \"LODES origin-destination has three broad industry groups, but cannot isolate polymer industries.\"; the Limitations note in the same Methodology fold says it. The Data sources line under that box, in the same Methodology fold, read \"LEHD LODES8 origin-destination, Ohio, 2022, segment JT00 (all jobs), main + aux\", which left out 2019 and the residents’ files. It now reads \"LEHD LODES8 origin-destination, Ohio, 2022, 2019 as baseline; six other states for residents’ jobs\". The words \"segment JT00 (all jobs), main + aux\" left the line; the segment and files rows of the Reproduce this box above it say the same. The Sources page gave the geography row of the same source as ending \"; peer comparison reads twelve states’ main files\". Laborshed no longer shows that comparison, and the clause is deleted. No figure changes.</p><p>Affected pages: <em>laborshed, sources</em>.</p>",
+   "flags": {
+    "laborshed": {},
+    "sources": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-19",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Revisions: the flat month’s series, the archive’s coverage and the newest months, *revisions*",
+   "label": "",
+   "title_html": "Revisions: the flat month’s series, the archive’s coverage and the newest months, <em>revisions</em>",
+   "pages": [
+    "revisions"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> A note under the first chart said “Plastic products for April 2025 was revised four times and ended a thousandth of a point from its start”. Plastics and rubber plants for April 2025 moved from 253.482 to 253.483, a thousandth of a point; plastic products for April 2025 moved from 273.616 to 273.988. The note now names the plants; to stay inside its 45-word line, “a thousandth of a point” became “0.001 index points”. The glossary said ALFRED keeps “every version of a series ever published”, and the row definition, here and in the README, said each row carries “every value ever published for it”. The Limitations already said nobody may have kept an earlier print. The glossary clause is gone, and the row definition now says “the versions on record”. The Limitations also said the newest vintage “will be revised again”, and that the newest months “carry the smallest revisions only because they have had the least time to be revised”. The archive cannot show a revision that has not happened, so the first now says “may”. The second does not hold in the data: two of the three June 2026 readings moved more than the 0.15 percent median, and chemicals for April 2026 moved 1.067 percent, the seventh largest of the 259 revised readings. It now reads “recent months have had less time for revisions”. The labels read aloud for the 14 readings with one version gave a change of 0.00 percent; they now say “one version on record”. No chart shape, headline or key figure changed.</p><p>Affected pages: <em>revisions</em>.</p>",
+   "flags": {
+    "revisions": {}
+   },
+   "after_html": ""
+  },
+  {
+   "id": "2026-12-14-18",
+   "date": "2026-12-14",
+   "heading": "2026-12-14 — Cost-scissors: the README’s cash-only line and the order it said holds, *cost-scissors*",
+   "label": "",
+   "title_html": "Cost-scissors: the README’s cash-only line and the order it said holds, <em>cost-scissors</em>",
+   "pages": [
+    "cost-scissors"
+   ],
+   "html": "<p><b>Correction, 14 December 2026:</b> The README told readers what to quote from this page: “Every plotted price series is NOMINAL” and “What is safe to quote across the inflation is the ORDERING between links”. The first is wrong for the fourth chart, whose after-inflation bars come from the CPI table; the opening chart, the ladder and the gap chart are in cash, as the page says. The second fails between two links: in cash, crude gave back about half its rise and resin about a third; after inflation, resin from its makers gave back about 101 percent and crude about three-quarters. Gas gave back the most and products the least on both bases. The README now says that. A README line about the data file’s note on cash prices said “the whole page is nominal”; it now names the three charts drawn in cash. The note in the data file said the CPI table was “Not used to redraw any chart”; that sentence is gone. No chart shape, headline or key figure changed.</p><p>Affected pages: <em>cost-scissors</em>.</p>",
+   "flags": {
+    "cost-scissors": {}
    },
    "after_html": ""
   },

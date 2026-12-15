@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "55b974ee487e89a815aac27a3f893c08c26d8933fdfcd51080d981390adf95a2",
+    "inputs": "ad66c6e73e3302072a631eb9a3ed9e6580088cf2faa22695246c6809f5cbb0c3",
     "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the twelve together hold 87.8 percent of the jobs there.",
     "figure": {
       "value": "87.8%",
@@ -90,7 +90,7 @@
     }
   },
   "occupations": {
-    "inputs": "a1295df55259a025fc06707ab4809a76e385d33c54c42b6ab18fa935d10cd57d",
+    "inputs": "3fc557d7d71688180c07b81fd31b4156ae4b2fc2d183a40ad5db7fd14b8b3fc9",
     "alt": "A bar puts production occupations at no less than 58.7% of the industry’s national jobs, past the half mark. Below it, the fourteen largest occupations by share of those jobs. The largest, molding and casting workers, holds more of the industry than all engineers, scientists and technicians combined.",
     "figure": {
       "value": "58.7%",
@@ -144,7 +144,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "7c422471f0b58c2454a7e63b6efd2a86cbeac29c85034e2ada442db269706945",
+    "inputs": "0afcf954200e52b2668e1766405db62bba606cfafd398a9945a1838e30b60f80",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices kept their gains and reached about 40% above their 2019 base in July 2026, their highest month.",
     "figure": {
       "value": "40%",
@@ -189,7 +189,7 @@
     }
   },
   "revisions": {
-    "inputs": "639ae6d2364bcb207b112f70d6a13963790bc8b7c06bc9db107d0982ac0bd647",
+    "inputs": "38fda4f875a6c8e21ed01e1041b425be82a362f6bc20dbb0a1e1e7f3c41fdd33",
     "alt": "Of 259 revised monthly readings, half moved less than 0.15 percent from their first published value, against an ordinary month-to-month price move of 0.34 percent. 137 were revised up, 121 down and one ended with no net change; the largest total revision was minus 1.41 percent.",
     "figure": {
       "value": "259 of 273",
@@ -198,7 +198,7 @@
     }
   },
   "sources": {
-    "inputs": "6cd46f7e5054ce29493a9436cc85b79b0740c157e1e12f61227fc5c2be1b5172",
+    "inputs": "504373d1d726d7bded7b3a6b4e6b9c1be2e53fdd7a5a0474cef80eb56874195e",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
