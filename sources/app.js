@@ -590,8 +590,8 @@ function drawAwards() {
        identifier sits under its lead instead, which fits every phone and costs nothing
        on a desktop. Found by rendering it at 390, not by a gate. */
     `<div class="pv-table awards"><table>
-      <caption>The ${word(A.eda.n)} implementation awards, largest first. Look any of
-        them up by the identifier under its lead.</caption>
+      <caption>The ${word(A.eda.n)} implementation awards, largest first. Huntsman&rsquo;s
+        has no USAspending record; look up the others by the identifier under its lead.</caption>
       <thead><tr><th>Lead and award identifier</th><th>Amount</th></tr></thead>
       <tbody>${A.eda.leads.map(l => `<tr>
         <th scope="row">${l.name}<b class="code">${l.id}</b></th>

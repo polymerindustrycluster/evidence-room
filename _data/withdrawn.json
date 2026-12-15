@@ -1,6 +1,14 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["sources"], "pattern": "concentration, pay, federal money|the basis section, federal money|numbers the same rungs 55 to 58",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
+    {"pages": ["sources"], "pattern": "USAspending publishes every federal award|Look any of them up by the identifier",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
+    {"pages": ["sources"], "pattern": "Count the adjacent codes too|from the same institutions in the same years",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
+    {"pages": ["sources"], "pattern": "the first award in the table above|The table lists common substitutions|Everything else on the list is a literal substitution",
+     "correction": "2026-12-14 Sources: the inputs table, award lookup, degree example and claim count"},
     {"pages": ["occupations"], "pattern": "the row is the equal-weight mean of them",
      "correction": "2026-12-14 Occupations: four notes and labels that did not match the data"},
     {"pages": ["occupations", "sources"], "pattern": "Chemical equipment operators(?! and tenders)|Packaging machine operators(?! and tenders)|Packaging and filling machine operators(?! and tenders)",
