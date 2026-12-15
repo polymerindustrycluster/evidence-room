@@ -16,6 +16,10 @@
     {"pages": ["peers"], "pattern": "by state, top 20 of 51 disclosed", "correction": "2026-12-05 State-level ranking and disclosure labels"},
     {"pages": ["peers"], "pattern": "States are visible, metros mostly are not", "correction": "2026-12-05 State-level ranking and disclosure labels"},
     {"pages": ["peers"], "pattern": "States are fully disclosed", "correction": "2026-12-05 State-level ranking and disclosure labels"},
+    {"pages": ["peers"], "pattern": "every county on this page is PIC-12", "correction": "2026-12-14 Jobs rank in the metro tip, withheld establishments and a footprint sentence"},
+    {"pages": ["peers"], "pattern": "Establishments withheld", "correction": "2026-12-14 Jobs rank in the metro tip, withheld establishments and a footprint sentence"},
+    {"pages": ["location-quotient"], "pattern": "on a fixed base and on the disclosed base", "correction": "2026-12-14 Names of the two bases in the paint table"},
+    {"pages": ["location-quotient"], "pattern": "all[\\s-]+disclosed", "correction": "2026-12-14 Names of the two bases in the paint table"},
     {"pages": ["scorecard"], "pattern": "among the fifty states and the District of Columbia", "correction": "2026-12-05 Geography in the national rank definition"},
     {"pages": ["patents"], "pattern": "every count on this page keys on the inventor['’]s correspondence address", "correction": "2026-12-05 Address filters in the application counts"},
     {"pages": ["peers"], "pattern": "It is what every number on this page counts",
@@ -295,6 +299,20 @@
     {"pages": ["collaboration"], "pattern": "held near its high",
      "correction": "2026-08-31 A standfirst contradicted the chart beneath it, collaboration"},
     {"pages": ["federal-money"], "pattern": "worth more than the whole award on their own",
-     "correction": "2026-08-30 A chart described itself wrongly, federal-money"}
+     "correction": "2026-08-30 A chart described itself wrongly, federal-money"},
+    {"pages": ["timeline", "sources"], "pattern": "what was first understood here",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["timeline"], "pattern": "drawn from the award or project record",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["timeline"], "pattern": "placed mid-period rather than pretending to a day",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["timeline"], "pattern": "Show the 12 most recent only",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["sources"], "pattern": "what the region invented",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["sources"], "pattern": "Naming a first",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"},
+    {"pages": ["sources"], "pattern": "always look like a collapse",
+     "correction": "2026-12-14 Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources"}
   ]
 }

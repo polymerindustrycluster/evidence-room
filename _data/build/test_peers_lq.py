@@ -28,6 +28,10 @@ CELL = {(c["year"], c["area"], c["naics"]): c for c in LQ["cells"]}
 YEAR = PEERS["cross_year"]
 
 
+def peers_app():
+    return re.sub(r"\s+", " ", (ROOT / "peers/app.js").read_text(encoding="utf-8"))
+
+
 def definitions():
     src = (ROOT / "peers/app.js").read_text(encoding="utf-8")
     m = re.search(r"definitions:\s*`(.*?)`\}\);", src, re.S)
@@ -64,6 +68,30 @@ class PeersLocationQuotient(unittest.TestCase):
         self.assertTrue(d, "peers/app.js definitions block not found")
         self.assertIn("every job in the area, public and private", d)
         self.assertNotRegex(d, r"divided by its share of private jobs nationwide")
+
+    def test_dot_tip_names_the_jobs_rank(self):
+        # rankOf ranks by jobs, and Akron's jobs rank is not its rank on concentration (6th, 8th),
+        # so the tip beside "× the national share" must name the jobs rank (audit, 14 Dec 2026)
+        src = peers_app()
+        m = PEERS["metros"]["326"]
+        self.assertIn("p.emp > SC.find(q => q.area === a).emp", src)
+        self.assertNotEqual(m["rank_emp"], m["rank_lq"])
+        tip = re.search(r"function dotTip\(p\) \{(.*?)`; \}", src).group(1)
+        self.assertIn("jobs rank <span", tip)
+        self.assertNotRegex(tip, r"(?<!jobs )rank <span")
+
+    def test_withheld_establishments_are_not_called_withheld(self):
+        # BLS withholds jobs; the establishment count of a withheld area is published (Chicago's 518)
+        src = peers_app()
+        self.assertTrue(all(x["estabs"] for x in PEERS["metros"]["326"]["could_displace"]))
+        self.assertIn('"Establishments in areas with jobs withheld"', src)
+        self.assertNotIn('"Establishments withheld"', src)
+        self.assertIn("areas with jobs withheld hold <span", src)
+        self.assertNotIn("withheld areas hold <span", src)
+
+    def test_only_the_regional_total_is_pic12(self):
+        # the disclosure table counts 1,838 county areas, nearly all outside the twelve
+        self.assertNotRegex(peers_app(), r"every county on this page is")
 
 
 if __name__ == "__main__":

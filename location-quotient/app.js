@@ -644,9 +644,9 @@ function drawTwistDesktop() {
     class: "pv-lab", fill: SUBJECT});
   txt(svg, "counties", {x: m.l + w + 10, y: ys(fixedNow.lq) + 21,
     class: "pv-labq", fill: SUBJECT});
-  txt(svg, `${fx(paint.lq)} all`, {x: m.l + w + 10, y: ys(paint.lq) + 4, class: "pv-lab",
+  txt(svg, `${fx(paint.lq)} twelve`, {x: m.l + w + 10, y: ys(paint.lq) + 4, class: "pv-lab",
     fill: "var(--pv-muted)"});
-  txt(svg, "disclosed", {x: m.l + w + 10, y: ys(paint.lq) + 21, class: "pv-labq",
+  txt(svg, "county floor", {x: m.l + w + 10, y: ys(paint.lq) + 21, class: "pv-labq",
     fill: "var(--pv-muted)"});
   /* The one thing that changed, marked where it happened. */
   const y0 = ys(comp("3255", LATEST - 1).lq), y1 = ys(paint.lq);
@@ -682,7 +682,7 @@ function drawTwistMobile() {
     `${p.year}, fixed five counties: ${fx(p.lq)}`));
   plated(svg, `${fx(fixedNow.lq)} same five`, m.l + w - 2, ys(fixedNow.lq) - 9,
     "pv-lab", SUBJECT, 7.6, "end");
-  plated(svg, `${fx(paint.lq)} all disclosed`, m.l + w - 2, ys(paint.lq) + 22,
+  plated(svg, `${fx(paint.lq)} twelve-county floor`, m.l + w - 2, ys(paint.lq) + 22,
     "pv-labq", "var(--pv-muted)", 7.2, "end");
   plated(svg, `${drop.name} withheld in ${LATEST}`, m.l + 2, m.t + 16, "pv-labq",
     "var(--hover)", 7.2);
