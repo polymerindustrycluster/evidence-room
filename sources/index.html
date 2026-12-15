@@ -693,7 +693,7 @@
           addition as well as the parts.</p>
         <div id="edalist"></div>
         <p class="warn"><b>The fiscal year in an identifier is the year of the award
-          action, not the year of the programme.</b> Two of the seven above carry
+          action, not the year of the programme.</b> Two of the seven carry
           <b class="code">ED24</b> rather than <b class="code">ED25</b>, on the same
           designation. Sorting or filtering by the digits in an id will silently split a
           programme in half.</p>
@@ -713,7 +713,7 @@
           identifier, and a real award number handed to it directly returns a bare
           <b class="code">404</b> rather than an error that explains itself. Ask the search
           endpoint for the internal id first. It is a POST, and it is a different endpoint
-          from the <b class="code">{category}</b> paths in the register below.</p>
+          from the <b class="code">{category}</b> paths.</p>
         <pre class="endpoint">POST https://api.usaspending.gov/api/v2/search/spending_by_award/
 {"filters": {"award_ids": ["ED25HDQ0G0038"],
              "award_type_codes": ["02", "03", "04", "05"]},
