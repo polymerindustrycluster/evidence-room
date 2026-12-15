@@ -1708,7 +1708,7 @@
   ],
   "location-quotient": [
    {
-    "id": "2026-12-14-3",
+    "id": "2026-12-14-4",
     "date": "2026-12-14",
     "title": "Names of the two bases in the paint table, location-quotient",
     "first": "The table under “Hold the county set still” was captioned “Paint concentration on a fixed base and on the disclosed base, by year”, and headed its second column “All disclosed”.",
@@ -2085,7 +2085,7 @@
   ],
   "peers": [
    {
-    "id": "2026-12-14-2",
+    "id": "2026-12-14-3",
     "date": "2026-12-14",
     "title": "Jobs rank in the metro tip, withheld establishments and a footprint sentence, peers",
     "first": "Three statements said more than the data supports.",
@@ -2247,6 +2247,13 @@
    }
   ],
   "programs": [
+   {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Six method statements on Programs and its sources, programs, sources",
+    "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
+    "pages": 2
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
@@ -2847,6 +2854,13 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-14-2",
+    "date": "2026-12-14",
+    "title": "Six method statements on Programs and its sources, programs, sources",
+    "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
+    "pages": 2
+   },
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
