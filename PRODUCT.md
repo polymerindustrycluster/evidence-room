@@ -2,12 +2,12 @@
 
 ## Readers, and what each must be able to finish
 
-| Reader | Must be able to finish | Where the 15 December review found them stuck |
-|---|---|---|
-| A plant, operations or HR manager at a polymer firm | Find the wage for an occupation in their county. Find a training programme that is still running. Find a supplier, or a person to call. | 4 of 12 stories were worth forwarding. No supplier names and no contact. |
-| A funder or programme officer | See what was promised, what was spent and what came of it. | No dollar spent and no job created appears anywhere. |
-| A journalist or board member | Take one checked number with its source, a chart they can reuse and a name to call. | No contact, no reusable graphic, no named expert. |
-| A first-time visitor | Learn in one screen what PIC is and what this site is for. | "PIC" is not spelled out where it first appears. |
+| Reader | Must be able to finish |
+|---|---|
+| A plant, operations or HR manager at a polymer firm | Find the wage for an occupation in their county. Find a training programme that is still running. Find a supplier, or a person to call. |
+| A funder or programme officer | See what was promised, what was spent and what came of it. |
+| A journalist or board member | Take one checked number with its source, a chart they can reuse and a name to call. |
+| A first-time visitor | Learn in one screen what PIC is and what this site is for. |
 
 ## What good looks like
 
