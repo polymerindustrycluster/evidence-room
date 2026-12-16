@@ -11,11 +11,11 @@
 
 ## What good looks like
 
-JOHN TO NAME: one site or page to match, and what about it to match.
+Every number shows its working: the source, the exact filters, the script that fetched it and the check behind the claim (README.md).
 
 ## What it is not
 
-JOHN TO CONFIRM: the review's order was numbers first, then a way in for each reader, then page titles and
+The review's order was numbers first, then a way in for each reader, then page titles and
 descriptions, then story structure. It ruled out more stories, a rebrand and dashboards.
 
 ## What proves a change is right
