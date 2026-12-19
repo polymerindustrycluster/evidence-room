@@ -74,6 +74,7 @@
  ],
  "limit": 900,
  "no_chart": {
+  "about": "publisher, contact, funding disclosures and AI-use explanation; a text reference page with no figure to draw",
   "corrections": "the rendered corrections log (DECISIONS.md D3): a text record of CORRECTIONS.md, filterable by page, with no figure to draw"
  },
  "fixed": [

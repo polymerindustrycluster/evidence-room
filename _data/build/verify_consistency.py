@@ -60,6 +60,7 @@ NO_CLAIMS_OK = {
     "timeline": "renders a date register; same reasoning as funding-map",
     "corrections": "renders CORRECTIONS.md as written; each figure an entry gives is checked "
                    "on the page it corrects, and check_corrections holds the rendering",
+    "about": "publisher, contact, funding disclosures and AI-use explanation; asserts no data figures",
 }
 
 # Number words a footprint might be spelled out as, mapped to the count they mean.

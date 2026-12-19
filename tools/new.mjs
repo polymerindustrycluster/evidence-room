@@ -39,7 +39,7 @@ const html = `<title>${title}</title>
 
 <header class="mast">
   <div class="wrap">
-    <strong>Polymer Industry Cluster</strong>
+    <strong>PIC Evidence Room</strong>
     <span>Cluster vitals &middot; ${slug}</span>
     <span class="proto">Prototype</span>
   </div>

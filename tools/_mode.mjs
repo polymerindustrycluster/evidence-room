@@ -3,7 +3,7 @@
  * Every page but the hub takes the one template in _shared/pic-viz.css. What differs is which
  * rules a page is held to, and that follows from its kind, named here by slug and never read
  * from the page itself. A slug not listed is a story, so a new page meets the story rules. */
-export const REFERENCE = new Set(["sources", "unanswered", "corrections", "scorecard", "accountability"]);
+export const REFERENCE = new Set(["about", "sources", "unanswered", "corrections", "scorecard", "accountability"]);
 export const kind = page => REFERENCE.has(page) ? "reference" : page === "index" ? "hub"
   : page === "key-figures" ? "key-figures" : "story";
 

@@ -1,14 +1,32 @@
 {
  "meta": {
   "status": "PUBLISHED",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-18",
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
-  "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Each page’s byline link counts the entries naming it and says whether one changed the page’s headline.",
+  "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Entries are grouped into data and finding corrections vs method and copy notes by an explicit list; unlisted entries default to data and finding corrections.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 179
+  "n_entries": 180,
+  "n_data": 159,
+  "n_notes": 21
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-18-1",
+   "date": "2026-12-18",
+   "heading": "2026-12-18 — Chain: the register section said company records stay private while the data file publishes 710 company summaries, *chain*",
+   "label": "",
+   "title_html": "Chain: the register section said company records stay private while the data file publishes 710 company summaries, <em>chain</em>",
+   "pages": [
+    "chain"
+   ],
+   "html": "<p><b>Correction, 18 December 2026:</b> The section “How the register is built” opened with “The company records stay private.” In fact, the page’s <code>data/chain-data.json</code> file publishes 710 public company summaries (name, city, county, website, value-chain roles, public capability summary, and PIC member flag) that power the page’s searchable company cards and CSV copy; what stays private are PIC’s internal vault notes. The sentence now states what the data file publishes and what stays private. No count, chart, or company row changed.</p><p>Affected pages: <em>chain</em>.</p>",
+   "flags": {
+    "chain": {}
+   },
+   "after_html": "",
+   "kind": "data"
+  },
   {
    "id": "2026-12-15-4",
    "date": "2026-12-15",
@@ -22,7 +40,8 @@
    "flags": {
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-15-3",
@@ -37,7 +56,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-15-2",
@@ -52,7 +72,8 @@
    "flags": {
     "programs": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-15-1",
@@ -85,7 +106,8 @@
     "value-per-worker": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-14-29",
@@ -100,7 +122,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-28",
@@ -115,7 +138,8 @@
    "flags": {
     "accountability": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-27",
@@ -130,7 +154,8 @@
    "flags": {
     "scorecard": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-26",
@@ -145,7 +170,8 @@
    "flags": {
     "atlas": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-25",
@@ -168,7 +194,8 @@
     "occupations": {},
     "scorecard": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-24",
@@ -189,7 +216,8 @@
     "federal-money": {},
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-14-23",
@@ -208,7 +236,8 @@
     "realwage": {},
     "revisions": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-14-22",
@@ -223,7 +252,8 @@
    "flags": {
     "patents": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-21",
@@ -240,7 +270,8 @@
     "occupations": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-20",
@@ -257,7 +288,8 @@
     "laborshed": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-14-19",
@@ -272,7 +304,8 @@
    "flags": {
     "revisions": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-18",
@@ -287,7 +320,8 @@
    "flags": {
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-17",
@@ -302,7 +336,8 @@
    "flags": {
     "chain": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-16",
@@ -321,7 +356,8 @@
     "funding-map": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-15",
@@ -336,7 +372,8 @@
    "flags": {
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-14",
@@ -355,7 +392,8 @@
     "value-per-worker": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-14-13",
@@ -372,7 +410,8 @@
     "reach": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-12",
@@ -387,7 +426,8 @@
    "flags": {
     "unanswered": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-14-11",
@@ -402,7 +442,8 @@
    "flags": {
     "defense-awards": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-14-10",
@@ -417,7 +458,8 @@
    "flags": {
     "patents": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-9",
@@ -432,7 +474,8 @@
    "flags": {
     "collaboration": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-8",
@@ -447,7 +490,8 @@
    "flags": {
     "atlas": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-7",
@@ -462,7 +506,8 @@
    "flags": {
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-6",
@@ -477,7 +522,8 @@
    "flags": {
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-5",
@@ -494,7 +540,8 @@
     "timeline": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-4",
@@ -509,7 +556,8 @@
    "flags": {
     "churn": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-3",
@@ -524,7 +572,8 @@
    "flags": {
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-2",
@@ -541,7 +590,8 @@
     "programs": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-14-1",
@@ -556,7 +606,8 @@
    "flags": {
     "atlas": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-14",
@@ -571,7 +622,8 @@
    "flags": {
     "occupations": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-13",
@@ -586,7 +638,8 @@
    "flags": {
     "occupations": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-12",
@@ -601,7 +654,8 @@
    "flags": {
     "occupations": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-11",
@@ -616,7 +670,8 @@
    "flags": {
     "chain": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-13-10",
@@ -631,7 +686,8 @@
    "flags": {
     "chain": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-9",
@@ -646,7 +702,8 @@
    "flags": {
     "reach": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-8",
@@ -661,7 +718,8 @@
    "flags": {
     "reach": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-7",
@@ -676,7 +734,8 @@
    "flags": {
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-13-6",
@@ -691,7 +750,8 @@
    "flags": {
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-5",
@@ -706,7 +766,8 @@
    "flags": {
     "churn": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-4",
@@ -721,7 +782,8 @@
    "flags": {
     "churn": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-3",
@@ -736,7 +798,8 @@
    "flags": {
     "patents": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-2",
@@ -751,7 +814,8 @@
    "flags": {
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-13-1",
@@ -766,7 +830,8 @@
    "flags": {
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-16",
@@ -781,7 +846,8 @@
    "flags": {
     "laborshed": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-15",
@@ -796,7 +862,8 @@
    "flags": {
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-14",
@@ -811,7 +878,8 @@
    "flags": {
     "realwage": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-13",
@@ -826,7 +894,8 @@
    "flags": {
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-12",
@@ -841,7 +910,8 @@
    "flags": {
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-11",
@@ -856,7 +926,8 @@
    "flags": {
     "patents": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-10",
@@ -871,7 +942,8 @@
    "flags": {
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-9",
@@ -886,7 +958,8 @@
    "flags": {
     "occupations": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-8",
@@ -901,7 +974,8 @@
    "flags": {
     "churn": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-7",
@@ -916,7 +990,8 @@
    "flags": {
     "atlas": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-6",
@@ -931,7 +1006,8 @@
    "flags": {
     "revisions": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-5",
@@ -946,7 +1022,8 @@
    "flags": {
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-4",
@@ -961,7 +1038,8 @@
    "flags": {
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-3",
@@ -976,7 +1054,8 @@
    "flags": {
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-2",
@@ -991,7 +1070,8 @@
    "flags": {
     "federal-money": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-12-1",
@@ -1006,7 +1086,8 @@
    "flags": {
     "freight": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-11-2",
@@ -1025,7 +1106,8 @@
     "index": {},
     "key-figures": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-11-1",
@@ -1092,7 +1174,8 @@
     "value-per-worker": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-05-10",
@@ -1107,7 +1190,8 @@
    "flags": {
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-05-9",
@@ -1122,7 +1206,8 @@
    "flags": {
     "patents": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-05-8",
@@ -1137,7 +1222,8 @@
    "flags": {
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-05-7",
@@ -1152,7 +1238,8 @@
    "flags": {
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-05-6",
@@ -1167,7 +1254,8 @@
    "flags": {
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-05-5",
@@ -1182,7 +1270,8 @@
    "flags": {
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-05-4",
@@ -1197,7 +1286,8 @@
    "flags": {
     "scorecard": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-05-3",
@@ -1212,7 +1302,8 @@
    "flags": {
     "value-per-worker": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-05-2",
@@ -1227,7 +1318,8 @@
    "flags": {
     "forty-billion": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-05-1",
@@ -1248,7 +1340,8 @@
     "cluster-health": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-04-4",
@@ -1269,7 +1362,8 @@
     "cluster-health": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-04-3",
@@ -1288,7 +1382,8 @@
     "sources": {},
     "key-figures": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-04-2",
@@ -1317,7 +1412,8 @@
     "sources": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-04-1",
@@ -1336,7 +1432,8 @@
     "programs": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-14",
@@ -1355,7 +1452,8 @@
     "sources": {},
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-13",
@@ -1386,7 +1484,8 @@
     "sources": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-12",
@@ -1453,7 +1552,8 @@
     "value-per-worker": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-03-11",
@@ -1480,7 +1580,8 @@
     "programs": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-03-10",
@@ -1495,7 +1596,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-9",
@@ -1516,7 +1618,8 @@
     "sources": {},
     "unanswered": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-03-8",
@@ -1533,7 +1636,8 @@
     "unanswered": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-03-7",
@@ -1548,7 +1652,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-6",
@@ -1563,7 +1668,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-5",
@@ -1630,7 +1736,8 @@
     "value-per-worker": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-03-4",
@@ -1691,7 +1798,8 @@
     "value-per-worker": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-03-3",
@@ -1706,7 +1814,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-2",
@@ -1721,7 +1830,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-03-1",
@@ -1736,7 +1846,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-12-02-12",
@@ -1751,7 +1862,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-11",
@@ -1766,7 +1878,8 @@
    "flags": {
     "chain": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-10",
@@ -1781,7 +1894,8 @@
    "flags": {
     "revisions": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-9",
@@ -1796,7 +1910,8 @@
    "flags": {
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-8",
@@ -1811,7 +1926,8 @@
    "flags": {
     "patents": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-7",
@@ -1826,7 +1942,8 @@
    "flags": {
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-6",
@@ -1841,7 +1958,8 @@
    "flags": {
     "churn": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-5",
@@ -1856,7 +1974,8 @@
    "flags": {
     "reach": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-4",
@@ -1871,7 +1990,8 @@
    "flags": {
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-3",
@@ -1886,7 +2006,8 @@
    "flags": {
     "laborshed": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-2",
@@ -1901,7 +2022,8 @@
    "flags": {
     "occupations": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-12-02-1",
@@ -1916,7 +2038,8 @@
    "flags": {
     "collaboration": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-11-18-1",
@@ -1941,7 +2064,8 @@
     "peers": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-11-02-2",
@@ -1968,7 +2092,8 @@
     "index": {},
     "accountability": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-11-02-1",
@@ -1989,7 +2114,8 @@
     "cluster-health": {},
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-11-01-1",
@@ -2030,7 +2156,8 @@
     "atlas": {},
     "scorecard": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-07-1",
@@ -2047,7 +2174,8 @@
     "churn": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-05-2",
@@ -2082,7 +2210,8 @@
     "timeline": {},
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-05-1",
@@ -2099,7 +2228,8 @@
     "funding-map": {},
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-04-6",
@@ -2114,7 +2244,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-04-5",
@@ -2125,7 +2256,8 @@
    "pages": [],
    "html": "<p><b>Was:</b> the hub said each story \"states what would contradict its claims\", but those conditions lived only in each page's claims file, written for the checker and read by no one else. <b>Is:</b> the twenty stories the hub lists, the three prototypes included, carry one line under the headline beginning \"This finding breaks if:\", and a closed \"What would prove this page wrong\" list before the methodology box that pairs each guarded sentence with the change in the data that would make it wrong. No figure changed; this is a presentation change. <code>tools/breaksif.mjs</code> fails a listed story that lacks the line or the list, or whose list quotes a sentence the page no longer prints.</p>",
    "flags": {},
-   "after_html": ""
+   "after_html": "",
+   "kind": "note"
   },
   {
    "id": "2026-10-04-4",
@@ -2146,7 +2278,8 @@
     "sources": {},
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-04-3",
@@ -2161,7 +2294,8 @@
    "flags": {
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-04-2",
@@ -2198,7 +2332,8 @@
     "atlas": {},
     "laborshed": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-10-04-1",
@@ -2229,7 +2364,8 @@
     "sources": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-30-6",
@@ -2244,7 +2380,8 @@
    "flags": {
     "accountability": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-30-5",
@@ -2259,7 +2396,8 @@
    "flags": {
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-30-4",
@@ -2274,7 +2412,8 @@
    "flags": {
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-30-3",
@@ -2295,7 +2434,8 @@
     "scorecard": {},
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-30-2",
@@ -2332,7 +2472,8 @@
     "patents": {},
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-30-1",
@@ -2353,7 +2494,8 @@
     "sources": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-29-3",
@@ -2368,7 +2510,8 @@
    "flags": {
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-29-2",
@@ -2389,7 +2532,8 @@
      "before_publication": true
     }
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-29-1",
@@ -2412,7 +2556,8 @@
     "sources": {},
     "revisions": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-9",
@@ -2439,7 +2584,8 @@
     "collaboration": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-8",
@@ -2458,7 +2604,8 @@
     "revisions": {},
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-7",
@@ -2493,7 +2640,8 @@
     "location-quotient": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-6",
@@ -2510,7 +2658,8 @@
     "wages": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-5",
@@ -2525,7 +2674,8 @@
    "flags": {
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-4",
@@ -2540,7 +2690,8 @@
    "flags": {
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-3",
@@ -2555,7 +2706,8 @@
    "flags": {
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-2",
@@ -2572,7 +2724,8 @@
     "churn": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-28-1",
@@ -2587,7 +2740,8 @@
    "flags": {
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-12-1",
@@ -2612,7 +2766,8 @@
     "index": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-11-6",
@@ -2629,7 +2784,8 @@
     "occupations": {},
     "chain": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-11-5",
@@ -2644,7 +2800,8 @@
    "flags": {
     "chain": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-11-4",
@@ -2659,7 +2816,8 @@
    "flags": {
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-11-3",
@@ -2688,7 +2846,8 @@
     "revisions": {},
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-11-2",
@@ -2703,7 +2862,8 @@
    "flags": {
     "atlas": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-11-1",
@@ -2724,7 +2884,8 @@
     "timeline": {},
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-10-2",
@@ -2741,7 +2902,8 @@
     "collaboration": {},
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-10-1",
@@ -2760,7 +2922,8 @@
     "sources": {},
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-09-1",
@@ -2775,7 +2938,8 @@
    "flags": {
     "federal-money": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-12",
@@ -2792,7 +2956,8 @@
     "sources": {},
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-11",
@@ -2807,7 +2972,8 @@
    "flags": {
     "cost-scissors": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-10",
@@ -2826,7 +2992,8 @@
     "programs": {},
     "realwage": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-9",
@@ -2841,7 +3008,8 @@
    "flags": {
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-8",
@@ -2858,7 +3026,8 @@
     "sources": {},
     "realwage": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-7",
@@ -2873,7 +3042,8 @@
    "flags": {
     "programs": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-6",
@@ -2900,7 +3070,8 @@
     "realwage": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-5",
@@ -2921,7 +3092,8 @@
     "index": {},
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-4",
@@ -2940,7 +3112,8 @@
     "peers": {},
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-3",
@@ -2955,7 +3128,8 @@
    "flags": {
     "programs": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-2",
@@ -2970,7 +3144,8 @@
    "flags": {
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-08-1",
@@ -2989,7 +3164,8 @@
     "programs": {},
     "atlas": {}
    },
-   "after_html": "<p><em>Edited 2026-09-01, the day they were written: the seven newest entries below were trimmed to this register — what the page said, what it says now, what caused it. Every figure, date and name in them is unchanged. What was removed is process: how the errors were found, by what, and in what order. That belongs in the project's working notes, not in front of a reader, and it is preserved there verbatim. The five older entries from the same day were already in this register and are untouched.</em></p>"
+   "after_html": "<p><em>Edited 2026-09-01, the day they were written: the seven newest entries below were trimmed to this register — what the page said, what it says now, what caused it. Every figure, date and name in them is unchanged. What was removed is process: how the errors were found, by what, and in what order. That belongs in the project's working notes, not in front of a reader, and it is preserved there verbatim. The five older entries from the same day were already in this register and are untouched.</em></p>",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-12",
@@ -3022,7 +3198,8 @@
     "peers": {},
     "scorecard": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-11",
@@ -3037,7 +3214,8 @@
    "flags": {
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-10",
@@ -3054,7 +3232,8 @@
     "sources": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-9",
@@ -3077,7 +3256,8 @@
     "sources": {},
     "cluster-health": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-8",
@@ -3094,7 +3274,8 @@
     "atlas": {},
     "programs": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-7",
@@ -3115,7 +3296,8 @@
     "index": {},
     "peers": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-6",
@@ -3154,7 +3336,8 @@
     "index": {},
     "revisions": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-5",
@@ -3173,7 +3356,8 @@
     "accountability": {},
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-4",
@@ -3188,7 +3372,8 @@
    "flags": {
     "atlas": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-3",
@@ -3217,7 +3402,8 @@
     "sources": {},
     "timeline": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-2",
@@ -3252,7 +3438,8 @@
     "funding-map": {},
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-09-01-1",
@@ -3281,7 +3468,8 @@
     "revisions": {},
     "sources": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-31-1",
@@ -3300,7 +3488,8 @@
     "cluster-health": {},
     "collaboration": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-30-1",
@@ -3321,7 +3510,8 @@
     "revisions": {},
     "laborshed": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-29-6",
@@ -3338,7 +3528,8 @@
     "sources": {},
     "location-quotient": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-29-5",
@@ -3355,7 +3546,8 @@
     "location-quotient": {},
     "funding-map": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-29-4",
@@ -3370,7 +3562,8 @@
    "flags": {
     "churn": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-29-3",
@@ -3385,7 +3578,8 @@
    "flags": {
     "wages": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-29-2",
@@ -3402,7 +3596,8 @@
     "cluster-health": {},
     "accountability": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-29-1",
@@ -3419,7 +3614,8 @@
     "timeline": {},
     "federal-money": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   },
   {
    "id": "2026-08-17-1",
@@ -3442,7 +3638,8 @@
     },
     "index": {}
    },
-   "after_html": ""
+   "after_html": "",
+   "kind": "data"
   }
  ]
 }

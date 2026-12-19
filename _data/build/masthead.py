@@ -38,6 +38,7 @@ MASTHEAD_FILE = {
     # the rendered corrections log: its date is the newest entry's
     "unanswered": "questions.json",
     "corrections": "corrections.json",
+    "about": "about.json",
 }
 # Published pages with no hub card, and why. Apparatus a reader reaches from links on every
 # page rather than a story the hub lists: not counted among the pieces, not given a card,
@@ -47,6 +48,7 @@ UNCARDED = {
     "key-figures": "the Key figures page, linked from the hub record; figures use each story's sources",
     "corrections": "the rendered corrections log, linked from every page's corrections link "
                    "and summary line (DECISIONS.md, 2026-10-04, D3); not a story",
+    "about": "about, contact, funding disclosures and AI-use policy, linked from the hub and footers",
 }
 
 # Files a derive script reads that neither the page's claims nor its app.js load.

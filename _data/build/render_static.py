@@ -201,12 +201,17 @@ def nojs_byline_html(page: str, spec: dict, corr: dict, title: str, url: str) ->
     hero = next((c for c in spec.get("claims") or [] if c["id"] == spec.get("hero")), None)
     if hero and hero.get("breaks_if") and hero.get("guards"):
         out.append(f'<p><b>This finding breaks if:</b> {hero["breaks_if"]}</p>')
-    pub_as = "Polymer Industry Cluster (PIC). Version" if page == "index" \
-        else "Polymer Industry Cluster (PIC) Evidence Room, version"
-    stop = "" if re.search(r"[?!.]$", title) else "."
-    out.append(f'<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster ({when[:4]}). <cite>{title}</cite>{stop} '
-               f'{pub_as} <time datetime="{when}">{long_date(when)}</time>. <a href="{url}">{url}</a>. '
-               "Creative Commons Attribution 4.0 (CC BY 4.0).</p>")
+    status = status_of(page)
+    if status == "INTERNAL":
+        out.append("<p>Internal working view for the Polymer Industry Cluster (PIC); "
+                   "deliberately unlisted and not for citation.</p>")
+    else:
+        pub_as = "Polymer Industry Cluster (PIC). Version" if page == "index" \
+            else "Polymer Industry Cluster (PIC) Evidence Room, version"
+        stop = "" if re.search(r"[?!.]$", title) else "."
+        out.append(f'<p><b>Cite as:</b> Swanson, J., Polymer Industry Cluster ({when[:4]}). <cite>{title}</cite>{stop} '
+                   f'{pub_as} <time datetime="{when}">{long_date(when)}</time>. <a href="{url}">{url}</a>. '
+                   "Creative Commons Attribution 4.0 (CC BY 4.0).</p>")
     return '<noscript><div class="pv-nojs">\n' + "\n".join(out) + "\n</div></noscript>"
 
 

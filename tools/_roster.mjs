@@ -5,7 +5,7 @@
 import {readFileSync} from "node:fs";
 
 export const ALSO_PITCHED = ["scorecard", "accountability"];
-export const EXEMPT = ["index", "key-figures", "unanswered", "corrections"];
+export const EXEMPT = ["index", "about", "key-figures", "unanswered", "corrections"];
 /* Pitched reference pages that sit outside the standard: they need a pitch record only (owner, December 2026). */
 export const OUTSIDE_STANDARD = ["scorecard", "accountability"];
 
