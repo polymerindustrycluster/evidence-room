@@ -6,6 +6,35 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-18 — Front-door nameplate, About page, noindex/no-cite on internal views, and corrections category split (John Swanson)
+
+Four reader-facing trust and navigation fixes:
+
+1. **Nameplate and front door:** Every page masthead now reads **PIC Evidence Room** rather than
+   **Polymer Industry Cluster** so the product name is visible on entry. On the hub, `#alltitle`
+   stays at the top of the 24-story list (per `DESIGN.md`) while the lower 20-story heading is
+   renamed to **More stories** so it does not claim to list all 24; a one-line publisher intro with
+   a link to `about/` sits at the top of the hub, the prototype-only group moves last, and every
+   public page carries canonical, description, and OpenGraph share metadata.
+2. **About page:** Added `about/` (published, uncarded reference page) with role-based entry
+   links matching `PRODUCT.md`, a named human contact, explicit Greater Akron Chamber / PIC
+   funding disclosures (also added directly above the Tech Hub grants chart on `federal-money/`),
+   and a plain-English AI-use and check-scope statement.
+3. **Internal working views (`accountability/`, `scorecard/`):** Both now carry
+   `<meta name="robots" content="noindex, nofollow">` and suppress the `"Cite as:"` citation block
+   in both scripted and `<noscript>` views, matching their `"deliberately unlisted and not for
+   citation"` banner. `tools/disclosure.mjs` and `tools/verify.mjs` enforce both `noindex, nofollow`
+   and the absence of `Cite as` on `INTERNAL` pages.
+4. **Corrections split (replaces the no-kind presentation in `2026-10-05 — How the corrections
+   log and summary lines implement D3`):** Every entry in `CORRECTIONS.md` remains verbatim and
+   present in page footers and the log, but `_data/build/derive_corrections.py` classifies an
+   explicit, conservative list of reproduction-box, script-off, README, label, and source-card
+   entries as `"note"` (`Method and copy notes`) while every other entry defaults to `"data"`
+   (`Data and finding corrections`). On `corrections/`, readers can filter by category and see
+   both counts; in individual page footers (`#footcorr`), method and copy notes fold under
+   `Method and copy notes` so shared housekeeping notes do not displace substantive data
+   corrections.
+
 ## 2026-12-18 — Adopt PRODUCT.md; retire the frozen-number lock and shrink-only word ratchet (John Swanson)
 
 Replaces the shrink-only phone length and word ceiling ratchet in `2026-12-01 — One design: a

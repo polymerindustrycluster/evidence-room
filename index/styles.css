@@ -24,6 +24,8 @@ body.hub {
 .hub .pv-mark #path10 { fill: #388BA1 !important; }
 
 .hub .card { color: var(--text); text-decoration: none; }
+.hub-intro { margin: 0; padding: 14px 0 0; font-size: var(--fs-4); line-height: 1.45; color: var(--body); }
+.hub-intro a { color: var(--teal); font-weight: 700; }
 .hub .card:hover :is(h1, h3), .picked .card.hit :is(h1, h3) { color: var(--teal); text-decoration: underline; }
 .hub-kicker { margin: 0 0 10px; font-size: var(--fs-4); line-height: 1.4; }
 .hub-scope { margin: 4px 0 0; font-size: var(--fs-4); line-height: 1.4; }

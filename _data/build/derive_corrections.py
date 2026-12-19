@@ -44,7 +44,7 @@ SRC = os.path.join(WEB, "CORRECTIONS.md")
 OUT_LOG = os.path.join(WEB, "corrections", "data", "corrections.json")
 OUT_PAGES = os.path.join(WEB, "_data", "corrections_by_page.json")
 REPO = "https://github.com/polymerindustrycluster/evidence-room/blob/main/"
-NOT_PAGES = {"_data", "_shared", "dist", "tools", "shots", "node_modules", "corrections"}
+NOT_PAGES = {"_data", "_shared", "dist", "tools", "shots", "node_modules", "corrections", "about"}
 
 # Entries that name their pages in prose rather than italics, read by hand. Keyed by the
 # whole heading, so an entry that is not here and names no page in italics fails loudly.
@@ -243,6 +243,25 @@ BEFORE_PUBLICATION = [
     ("2026-08-17 — the pre-publication review", "collaboration"),    # each sub-entry: "not published"
     ("2026-08-17 — the pre-publication review", "reach"),
 ]
+
+
+# Explicit, conservative list of pure apparatus, Reproduce-this metadata, script-off notice,
+# script-credit, masthead-date, and shared-boilerplate entries (DECISIONS.md, 18 December 2026).
+# Every entry that changed a figure, ratio, gap, rank, count, scope, or factual claim stays
+# "data" (the default) so a substantive correction is never downgraded.
+METHOD_AND_COPY_NOTES = {
+    "2026-12-15-1",
+    "2026-12-14-24", "2026-12-14-23", "2026-12-14-20", "2026-12-14-14",
+    "2026-12-14-12", "2026-12-14-11", "2026-12-14-9",
+    "2026-12-13-11", "2026-12-13-7",
+    "2026-12-11-1",
+    "2026-12-05-3", "2026-12-05-2",
+    "2026-12-04-2",
+    "2026-12-03-12", "2026-12-03-11", "2026-12-03-9", "2026-12-03-8",
+    "2026-12-03-5", "2026-12-03-4", "2026-12-03-1",
+    "2026-10-04-6", "2026-10-04-5",
+    "2026-09-30-2",
+}
 
 
 # ------------------------------------------------------------------------- markdown
@@ -485,10 +504,16 @@ def parse(text=None, history=True):
     for it in reversed(items):
         seen[it["date"]] = seen.get(it["date"], 0) + 1
         it["id"] = f"{it['date']}-{seen[it['date']]}"
+        it["kind"] = "note" if it["id"] in METHOD_AND_COPY_NOTES else "data"
+    unknown_notes = METHOD_AND_COPY_NOTES - {it["id"] for it in items}
+    if unknown_notes:
+        raise SystemExit(f"derive_corrections: METHOD_AND_COPY_NOTES names unknown id(s): {sorted(unknown_notes)}")
     dates = [it["date"] for it in items]
     if dates != sorted(dates, reverse=True):
         raise SystemExit("derive_corrections: CORRECTIONS.md is not newest first")
 
+    n_notes = sum(1 for it in items if it["kind"] == "note")
+    n_data = len(items) - n_notes
     log = {
         "meta": {
             "status": "PUBLISHED",
@@ -496,13 +521,16 @@ def parse(text=None, history=True):
             "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
             "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a "
                       "word. The pages an entry names are read from its italics, or listed by hand "
-                      "where an older entry names them in prose. Each page’s byline link counts "
-                      "the entries naming it and says whether one changed the page’s headline.",
+                      "where an older entry names them in prose. Entries are grouped into data and "
+                      "finding corrections vs method and copy notes by an explicit list; unlisted "
+                      "entries default to data and finding corrections.",
             "scope": "A log of corrections shows the errors someone found, not the ones still on "
                      "the site. A page with more entries has been checked harder, not necessarily "
                      "been wrong more often, and corrections made before a page was first "
                      "published are listed but left out of its count.",
             "n_entries": len(items),
+            "n_data": n_data,
+            "n_notes": n_notes,
         },
         "preamble_html": "".join(h for _, _, h in preamble),
         "entries": items,
@@ -511,7 +539,8 @@ def parse(text=None, history=True):
     for it in items:
         for p in it["pages"]:
             # title and first sentence for the page's footer (PV.correctionsSummary), and how many pages share the note
-            by_page.setdefault(p, []).append({"id": it["id"], "date": it["date"], "title": plain(it["title_html"]),
+            by_page.setdefault(p, []).append({"id": it["id"], "date": it["date"], "kind": it["kind"],
+                                              "title": plain(it["title_html"]),
                                               "first": first_sentence(it["html"]), "pages": len(it["pages"]),
                                               **it["flags"][p]})
     summary = {

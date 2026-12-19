@@ -533,7 +533,7 @@ return {async check(n, p, b) {
     return out;
   };
   const ARGS = {withdrawn: WITHDRAWN.filter(w => w.pages.includes(n)).map(w => w.pattern), foot: FOOT,
-      story: !["index", "corrections", "key-figures", "404"].includes(n),
+      story: !["index", "about", "corrections", "key-figures", "404"].includes(n),
       assumed: ACRO.assumed_known || [],
       debtOwn: Object.entries(ACRO.debt || {}).filter(([,v]) => v.includes(n)).map(([k]) => k),
       debtWild: Object.entries(ACRO.debt || {}).filter(([,v]) => v.includes("*")).map(([k]) => k)};

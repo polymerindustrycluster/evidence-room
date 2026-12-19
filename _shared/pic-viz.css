@@ -195,6 +195,7 @@ footer .pv-status{margin:0 auto 18px}
 .hero .pv-made,.hero .wrap > .pv-made{margin:8px auto 0;max-width:var(--measure);font-size:var(--fs-4);
   line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .pv-made p{margin:0 0 .5em}
+.pv-made .pv-nocite{margin:0}
 .pv-made a{color:inherit;text-underline-offset:2px}
 .pv-made a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 /* The corrections link at the end of the byline (PV.correctionsSummary, DECISIONS.md D3). */
@@ -742,7 +743,8 @@ body:not(.hub) .pv-axlab{text-transform:none;letter-spacing:0}
 
 /* the footer: dated corrections first, the newest shown and the rest under one link */
 body:not(.hub) footer .wrap{border-top:1px solid var(--line);padding-top:26px}
-body:not(.hub) #footcorr details.pv-earlier > summary{font-size:var(--fs-4)}
+body:not(.hub) #footcorr details.pv-earlier > summary,
+body:not(.hub) #footcorr details.pv-notes > summary{font-size:var(--fs-4)}
 
 /* THE FOLDS BEFORE THE CLOSER ARE ONE RUN OF ROWS (UI review, 11 December 2026): the
    methodology heading took a finding's size and three bands of padding sat between the last

@@ -33,8 +33,10 @@ for (const it of entries) {
   const art = tag("article", "corr-entry");
   art.id = it.id;
   art.dataset.pages = it.pages.join(" ");
+  art.dataset.kind = it.kind || "data";
+  const kindLabel = (it.kind === "note") ? "Method and copy note" : "Data and finding correction";
   const head = art.appendChild(tag("h3", "corr-head",
-    `<span class="corr-date">${it.date}${it.label ? `, ${it.label}` : ""}</span>` +
+    `<span class="corr-date">${it.date}${it.label ? `, ${it.label}` : ""} &middot; ${kindLabel}</span>` +
     `<span class="corr-title">${it.title_html}</span>`));
   art.appendChild(tag("p", "corr-pages", it.pages.length ? "Names " + it.pages.map(p =>
     `<a href="?page=${p}" data-page="${p}">${p}</a>`).join(", ")
@@ -60,34 +62,50 @@ for (const p of pages) {
   o.textContent = p;
   sel.appendChild(o);
 }
+const kindSel = document.getElementById("corr-kind");
 const count = document.getElementById("corr-count");
-const show = page => {
-  let n = 0;
+const show = (page, kind) => {
+  let n = 0, nData = 0, nNote = 0;
   for (const art of record.querySelectorAll("article.corr-entry")) {
-    const on = !page || art.dataset.pages.split(" ").includes(page);
+    const matchPage = !page || art.dataset.pages.split(" ").includes(page);
+    const matchKind = !kind || art.dataset.kind === kind;
+    const on = matchPage && matchKind;
     art.hidden = !on;
-    n += on;
+    if (on) {
+      n++;
+      if (art.dataset.kind === "note") nNote++; else nData++;
+    }
   }
-  for (const between of record.querySelectorAll(".corr-between")) between.hidden = !!page;
-  record.querySelector(".corr-preamble").hidden = !!page;
+  for (const between of record.querySelectorAll(".corr-between")) between.hidden = !!(page || kind);
+  record.querySelector(".corr-preamble").hidden = !!(page || kind);
   const list = BY && BY.pages && BY.pages[page];
+  const split = kind ? "" : ` (${nData} data and finding, ${nNote} method and copy)`;
+  const kindName = kind === "data" ? " data and finding entries" : kind === "note" ? " method and copy notes" : " entries";
   /* innerHTML: the sentence carries the repository-history link; page is one of `pages` */
   count.innerHTML = page
-    ? `${n} of the ${entries.length} entries name ${page}.` +
+    ? `${n} of the ${entries.length} entries name ${page}${split}.` +
       (list ? ` On that page: ${PV.correctionsSentence(list, (BY.headlines || {})[page], page)}` : "")
-    : `All ${entries.length} entries.`;
+    : `${kind ? `${n} of ${entries.length}` : `All ${entries.length}`}${kindName}${split}.`;
 };
-const asked = new URLSearchParams(location.search).get("page");
+const params = new URLSearchParams(location.search);
+const asked = params.get("page");
+const askedKind = params.get("kind");
 const start = pages.includes(asked) ? asked : "";
+const startKind = ["data", "note"].includes(askedKind) ? askedKind : "";
 sel.value = start;
-show(start);
-sel.addEventListener("change", () => {
+kindSel.value = startKind;
+show(start, startKind);
+const update = () => {
   const u = new URL(location.href);
   if (sel.value) u.searchParams.set("page", sel.value);
   else u.searchParams.delete("page");
+  if (kindSel.value) u.searchParams.set("kind", kindSel.value);
+  else u.searchParams.delete("kind");
   history.replaceState(null, "", u);
-  show(sel.value);
-});
+  show(sel.value, kindSel.value);
+};
+sel.addEventListener("change", update);
+kindSel.addEventListener("change", update);
 record.addEventListener("click", ev => {
   const a = ev.target.closest("a[data-page]");
   if (!a) return;
