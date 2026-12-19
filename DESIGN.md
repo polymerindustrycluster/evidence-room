@@ -163,47 +163,21 @@ key figure above, and every page but the hub to the ground and palette.
 
 ## Budgets
 
-`_data/budget.json` holds two numbers for each measure: the **target** a page should meet, and
-each page's **ceiling**, which is what it measures today and may only go down.
+`_data/budget.json` and `tools/budget.mjs` enforce visual discipline at `390 x 844`:
 
-| Measure (phone, 390 x 844) | Target |
+| Measure (phone, 390 x 844) | Enforced limit |
 |---|---|
-| Phone screens, story | 10 |
-| Words shown, story | 900 |
-| Words in the page, shown and folded | no target; the ceiling may not rise |
-| Standfirst | 35 words (50 until a page's pitch is done) |
 | Type sizes | 5 |
 | Text colours | 4 |
-| Method box | closed |
-| Hub: phone screens / words shown | 6 / 700 |
-| Key figures: phone screens / words shown | 6 / 740 |
 
-"Words shown" counts what a reader sees without opening anything. The total is held too, so the
-fold cannot become the place where cut text goes to live. The 900 and 7 are provisional until the
-patents worked example is reviewed; the ceilings are not. A page fails on length when it measures
-more than 0.2 of a screen over its ceiling, and must lower its ceiling when it measures more than 0.2
-under. The allowance covers rendering differences between machines.
+Page length (`screens`, `words_shown`, `words_total`) is still measured by `tools/budget.mjs --json`
+and `--summary`, with an advisory story guide of 10 screens / 900 words shown, but the shrink-only
+ceiling ratchet was retired on 18 December 2026 (`DECISIONS.md`) so factual clarifications and new
+concrete examples are no longer blocked by per-page word caps.
 
-## To add something
+## Claims and data checks
 
-Remove something, or record a decision. A new label, box, note, tile or paragraph needs one of:
-
-- an equal cut on the same page, so the page stays inside its ceiling; or
-- an entry in `DECISIONS.md` that names what it is for and raises the number in
-  `_data/budget.json` in the same change.
-
-A check that finds a problem should prefer a fix that removes words to one that adds them.
-
-## Every number stays
-
-New pages, and pages dropped from a batch, use the short shape: one question, an opening chart,
-a few short sections each with a chart, a closer and the plant box. Every number stays one tap
-away in a readable table or download (owner, 13 December 2026). A number a short page no longer
-prints goes in its chart's table or in a CSV the page offers, not in a link to the repository.
-
-A redesigned page may not print a number its page did not print before the redesign.
-`tools/numbers.mjs check` compares every number in the page's text, chart text, titles, labels
-and alt text, with its sign and unit, against `_data/numbers-frozen/`, a dump of every page at
-commit 4f1f213 with folds open, at both widths. Axis ticks drawn new go in
-`_data/numbers-ticks.json`, one list per page. It compares a page's set of numbers, not
-sentence by sentence.
+Every derived number is checked against its source data by `_data/build/verify_claims.py`,
+`_data/build/verify_nouns.py`, `_data/build/verify_series.py`, and `_data/build/verify_consistency.py`.
+The temporary December 2026 frozen-number diff (`tools/numbers.mjs` against commit `4f1f213`) and
+`tools/onetap.mjs` were retired on 18 December 2026 (`DECISIONS.md`) once the layout migration ended.

@@ -66,10 +66,6 @@ const pitchCase = (defect, expect, change) => ({
   file: "tools/fixtures/pitch.json", defect, expect, inject: s => JSON.stringify(change(JSON.parse(s))),
 });
 const budgetInsert = html => s => s.replace("</main>", `${html}</main>`);
-/* The fixture page is one screen long, so the gate compares a ceiling with the 10-screen target;
-   the recorded raise keeps the case about the allowance, not about an unrecorded raise. */
-const screensCeiling = to => ({ceilings: {words_total: 4, screens: to},
-  raises: [{page: "budget-story", measure: "screens", from: 10, to, decision: "2026-12-01"}]});
 
 const creditFixture = (defect, expect, change) => ({
   gate: "script-credit", page: "sources", file: "_data/SOURCES.json",
@@ -207,42 +203,14 @@ const CASES = [
    expect: /UNCREDITED.*sbir_directory/,
    defect: "the award directory comparison lost its source credit",
    inject: s => s.replace('"defense-awards": ["sbir", "sbir_directory"]', '"defense-awards": ["sbir"]')},
-  budgetPage("300 more words on the page", /FAIL  words_shown .* exceeds ceiling/,
-    budgetInsert("<p>" + "word ".repeat(300) + "</p>")),
   /* Two of each: a page one under its target may add one size or colour and still pass. */
-  budgetPage("new type size", /FAIL  type_sizes .* exceeds ceiling/,
+  budgetPage("new type size", /FAIL  type_sizes .* exceeds target/,
     budgetInsert('<p style="font-size:31.37px">More</p><p style="font-size:33.41px">More</p>')),
-  budgetPage("new text colour", /FAIL  text_colours .* exceeds ceiling/,
+  budgetPage("new text colour", /FAIL  text_colours .* exceeds target/,
     budgetInsert('<p style="color:rgb(1,2,3)">More</p><p style="color:rgb(3,2,1)">More</p>')),
-  budgetPage("a longer standfirst", /FAIL  standfirst_words .* exceeds ceiling/,
-    budgetInsert('<div class="hero"><p class="stand">' + "word ".repeat(100) + "</p></div>")),
-  budgetPage("extra scroll height", /FAIL  screens .* exceeds ceiling/,
-    budgetInsert('<div style="height:5000px"></div>')),  // six screens: past the target from any page under it
-  budgetPage("300 more words in a closed fold", /FAIL  words_total .* exceeds ceiling/,
-    budgetInsert("<details><summary></summary><p>" + "word ".repeat(300) + "</p></details>")),
   budgetPage("a bundle with no main", /FAIL  no <main>/, () => "<!doctype html><p>Evidence</p>"),
   budgetPage("a main with no words", /FAIL  zero words in <main>/, () => "<!doctype html><main></main>"),
-  budgetCase("method grid left open", /FAIL  method_closed false exceeds target true/,
-    d => ({...d, html: d.html.replace("<details>", "<details open>")})),
-  budgetCase("a new page over a target with no ceiling", /FAIL  words_shown .* exceeds target/,
-    d => ({...d, html: d.html.replace("Evidence", "word ".repeat(901))})),
-  budgetCase("a stale ceiling after a cut", /words_total can tighten .*node tools\/budget\.mjs --tighten/,
-    d => ({...d, html: d.html.replace("Folded text", "Folded")})),
-  budgetCase("a cut that --tighten records", /tightened 1 ceiling/,
-    d => ({...d, html: d.html.replace("Folded text", "Folded")}), {exempt: true, args: ["--tighten"]}),
-  budgetCase("a ceiling raised with no decision", /raised words_total ceiling from 4 to 5 without a matching decision/,
-    d => ({...d, ceilings: {words_total: 5}, html: d.html.replace("Folded text", "More folded text")})),
-  budgetCase("a ceiling raised with a dated decision", /Measured 1\/1 page folders; page budgets pass/,
-    d => ({...d, ceilings: {words_total: 5}, html: d.html.replace("Folded text", "More folded text"),
-      raises: [{page: "budget-story", measure: "words_total", from: 4, to: 5, decision: "2026-12-01"}]}), {exempt: true}),
-  budgetCase("a page three tenths of a screen under its ceiling", /screens can tighten from 10\.3 to 10;/,
-    d => ({...d, ...screensCeiling(10.3)})),
-  budgetCase("a page a tenth of a screen under its ceiling, as the CI image lays one out",
-    /Measured 1\/1 page folders; page budgets pass/,
-    d => ({...d, ...screensCeiling(10.1)}), {exempt: true}),
   budgetCase("a page folder with no bundle", /FAIL  no bundle/, d => ({...d, html: ""})),
-  budgetCase("Git cannot resolve origin/main", /NOT_INSPECTED origin\/main:_data\/budget.json/,
-    d => ({...d, ref: "refs/remotes/origin/other"})),
 
   {gate: "textsize", page: "laborshed", args: ["--sweep", "laborshed"],
    defect: "a chart collapsed to zero width, so its text cannot be measured at all",
@@ -1540,26 +1508,6 @@ const CASES = [
   {gate: "measure", page: "wages", args: ["wages"], expect: /OFF-CENTRE.* wages  <p class="lede"> centred at/,
    defect: "a lede pushed off the column's centre",
    inject: s => s.replace("</head>", "<style>body:not(.hub) section.beat .wrap > .lede{margin-inline:0!important}</style></head>")},
-
-  /* numbers.mjs: a number the frozen page never printed, a sign flipped, a unit changed */
-  ...[["41.7%", /not on the page at 4f1f213: .*41\.7%/, "a new number"],
-      ["−14.3 points", /not on the page at 4f1f213: .*−14\.3pt/, "a sign flipped (14.3 points over becomes under)"],
-      ["14.3%", /not on the page at 4f1f213: .*14\.3%/, "a unit changed (14.3 points read as 14.3%)"]].map(([n, expect, defect]) =>
-    ({gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect, defect,
-      inject: s => s.replace("</main>", `<p>Planted: ${n}.</p></main>`)})),
-  /* a date inside <time> is the revision date, not a figure; a number beside it still counts */
-  {gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect: /cost-scissors\s+PASS/, exempt: true,
-   defect: "a day number inside a <time> element",
-   inject: s => s.replace("</main>", "<p>Revised <time>31 December 2031</time>.</p></main>")},
-  {gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect: /cost-scissors\s+PASS/, exempt: true,
-   defect: "a day number in the correction line that names the revision date",
-   inject: s => s.replace("</main>", "<p data-pv-corr-sum>Headline wording last changed 31 December 2031.</p></main>")},
-  {gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect: /cost-scissors\s+PASS/, exempt: true,
-   defect: "a day number in the correction line the page script writes",
-   inject: s => s.replace("</main>", '<p class="pv-corr-sum">Headline wording last changed 31 December 2031.</p></main>')},
-  {gate: "numbers", page: "cost-scissors", args: ["check", "cost-scissors"], expect: /not on the page at 4f1f213: 77\.7(?!.*31)/, 
-   defect: "a number in body text beside a <time> date",
-   inject: s => s.replace("</main>", "<p>Revised <time>31 December 2031</time> and 77.7.</p></main>")},
 
 ];
 
