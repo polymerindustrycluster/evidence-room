@@ -6,6 +6,32 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-18 — Adopt PRODUCT.md; retire the frozen-number lock and shrink-only word ratchet (John Swanson)
+
+Replaces the shrink-only phone length and word ceiling ratchet in `2026-12-01 — One design: a
+picture-led hub, a numbers page, and reference matter folded` and `2026-12-02 — A story's target is
+ten phone screens`, the commit-`4f1f213` frozen-number lock in `2026-12-09 — A centred story page,
+Fraunces headlines, and how this redesign is checked`, and `2026-12-13 — The one-tap check runs
+before fact-check` / `2026-12-14 — A one-tap withdrawal list is checked against the recorded page,
+not only the run's base`.
+
+`PRODUCT.md` and `AGENTS.md` are adopted at the repository root. Operator and funder utility wins
+when it clashes with narrative style; a real human reader check replaces further synthetic rewrites.
+
+Why the two gates were retired:
+1. `tools/numbers.mjs` (`_data/numbers-frozen/`) and `tools/onetap.mjs` existed to guard a
+   layout-only redesign against silently dropping numbers from commit `4f1f213`. That migration is
+   over; holding every page to the `4f1f213` number set blocks concrete local examples and source
+   refreshes while `_data/build/verify_claims.py`, `verify_nouns.py`, `verify_series.py`, and
+   `verify_consistency.py` guard data accuracy directly.
+2. The shrink-only `words_shown`, `words_total`, and `screens` ceilings in `_data/budget.json`
+   blocked factual clarifications (even fixing an inaccurate sentence failed `words_total`) and
+   created churn whenever a page grew or shrank by a few words. `tools/budget.mjs` now enforces
+   `type_sizes` (<= 5) and `text_colours` (<= 4) and continues reporting length metrics under
+   `--json` and `--summary`.
+
+No published page prose or number changed, so there is no correction note.
+
 ## 2026-12-11 — One layout; a page's kind replaces the class test (the owner's spec, item 11.16)
 
 The old layout and the switch are gone. Every page but the hub takes the 9 December template

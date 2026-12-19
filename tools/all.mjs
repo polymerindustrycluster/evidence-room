@@ -93,7 +93,7 @@ const GATES = [
   ["alttext",     "node",   ["tools/alttext.mjs"],           "every chart carries a description"],
   ["furniture",   "node",   ["tools/furniture.mjs"],        "every number on a chart is said somewhere else on its page"],
   ["caveat",      "node",   ["tools/caveat.mjs"],           "apparatus ink under a chart, ratcheted"],
-  ["budget",      "node",   ["tools/budget.mjs"],           "phone length, type and colour budgets, ratcheted"],
+  ["budget",      "node",   ["tools/budget.mjs"],           "phone type and colour budgets (length measured, not ratcheted)"],
   ["fonts",       "node",   ["tools/fonts.mjs"],             "every font this site names, this site ships"],
   ["launchers",   "node",   ["tools/launchers.mjs"],         "every browser tool launches through the one deterministic helper"],
   ["classes",     "node",   ["tools/classes.mjs"],           "every class a page uses resolves to a rule"],
@@ -125,7 +125,7 @@ const partOf = name => name === "selftest" ? "selftest" : PAGE_GATES[name] ? "pa
    treated as site-wide. The only _data paths credited to a single page are its own raw
    folder and a derive_/fetch_ builder named for it; anything else under _data, and any
    root file but the prose docs below, puts every page back in scope. When unsure, all. */
-const NEUTRAL_ROOT = new Set(["README.md", "CONTRIBUTING.md", "DECISIONS.md", "DESIGN.md", "LICENSE", "LICENSE-CC-BY-4.0"]);
+const NEUTRAL_ROOT = new Set(["README.md", "CONTRIBUTING.md", "DECISIONS.md", "DESIGN.md", "PRODUCT.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "LICENSE-CC-BY-4.0"]);
 const NOT_PAGES = new Set(["dist", "tools", "node_modules", "shots"]);
 const allPages = () => readdirSync(".", {withFileTypes: true})
   .filter(d => d.isDirectory() && !/^[_.]/.test(d.name) && !NOT_PAGES.has(d.name) &&
