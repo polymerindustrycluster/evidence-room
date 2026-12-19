@@ -27,14 +27,14 @@
     "cost-scissors": "national",
     "freight": "Cleveland–Akron–Canton freight zone"
   },
-  "Who makes what, and who does the research?": {
-    "chain": "pic12plus2",
-    "reach": "national",
-    "collaboration": "Akron metro"
-  },
   "How do we know?": {
     "revisions": "national",
     "sources": "method",
     "timeline": "register"
+  },
+  "Who makes what, and who does the research?": {
+    "chain": "pic12plus2",
+    "reach": "national",
+    "collaboration": "Akron metro"
   }
 }

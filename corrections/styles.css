@@ -6,7 +6,8 @@
  * would drop the block off the rail. */
 
 .corr-filter{margin:22px auto 0;max-width:var(--measure);display:flex;flex-wrap:wrap;
-  align-items:baseline;gap:8px 12px;font-size:var(--fs-3);color:var(--text)}
+  align-items:baseline;gap:10px 18px;font-size:var(--fs-3);color:var(--text)}
+.corr-field{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
 .corr-filter select{font:inherit;font-size:var(--fs-3);padding:6px 10px;border:1px solid var(--pv-axis);
   border-radius:4px;background:#fff;color:var(--text)}
 .corr-filter select:focus-visible{outline:2px solid var(--action);outline-offset:2px}

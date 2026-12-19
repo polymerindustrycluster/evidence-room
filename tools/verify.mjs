@@ -330,7 +330,9 @@ for (const name of names) {
        the condition is render_static.py's, which prints it only with guards too. */
     const spec = owed ? JSON.parse(readFileSync(`${WEB}/${name}/claims.json`, "utf8")) : {};
     const hero = (spec.claims || []).find(c => c.id === spec.hero);
-    const want = ["need JavaScript", "Revised ", "Cite as:", ...(hero?.breaks_if && hero?.guards ? ["This finding breaks if:"] : [])];
+    const isInternal = existsSync(`${WEB}/${name}/.unlisted`);
+    const want = ["need JavaScript", "Revised ", isInternal ? "Internal working view:" : "Cite as:",
+      ...(hero?.breaks_if && hero?.guards ? ["This finding breaks if:"] : [])];
     const staticRoom = name === "index" || name === "key-figures";
     const stories = staticRoom ? Object.values(JSON.parse(readFileSync(`${WEB}/index/story-order.json`, "utf8")))
       .flatMap(Object.keys).sort() : [];
@@ -379,6 +381,8 @@ for (const name of names) {
       if (owed && (r.n !== 2 || r.shown !== 2)) out.push(`nojs:${r.shown} of ${r.n} text-version block(s) shown with scripting off, not 2 of 2`);
       else if (owed && !want.every(t => r.has.some(h => h.startsWith(t))))
         out.push(`nojs:text version lacks ${want.filter(t => !r.has.some(h => h.startsWith(t))).join(", ")}`);
+      if (owed && isInternal && r.has.includes("Cite as:"))
+        out.push("nojs:INTERNAL text version carries Cite as:");
       if (["value-per-worker", "forty-billion", "collaboration", "reach", "cost-scissors", "realwage", "revisions", "atlas"].includes(name) && /charts\s+and\s+tables/i.test(r.notice || ""))
         out.push("nojs:notice says charts and tables need JavaScript");
       if (owed) out.push(`nojs=${r.has.map(h => h.split(/[ :;]/)[0]).join("+")}`);

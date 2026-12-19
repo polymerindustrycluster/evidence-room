@@ -806,6 +806,7 @@ const PV = (() => {
     box.className = "pv-made";
     box.id = id;
     box.hidden = true;
+    const isInternal = document.body.dataset.status === "INTERNAL";
     box.innerHTML = `<p><b>How this was made and checked.</b> Written and edited by John
       Swanson, who is responsible for it. <span class="pv-made-credit">${credit}</span>.
       The site tests registered assertions against its data files.${manualReviewNote(nManual)}
@@ -814,12 +815,14 @@ const PV = (() => {
          names by verify_consistency.py [quote]; above the cite line, so the box reads
          "what to say, then how to cite it". */
       spec && spec.quote && spec.quote.text ? `
-      <p class="pv-quote"><b>Quote this:</b> \u201c<span class="pv-quote-text">${spec.quote.text}</span>\u201d</p>` : ""}
-      <p class="pv-cite"><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (${year}). <cite>${rec.title}</cite>${/[?!.]$/.test(rec.title) ? "" : "."}
+      <p class="pv-quote"><b>Quote this:</b> \u201c<span class="pv-quote-text">${spec.quote.text}</span>\u201d</p>` : ""}${
+      isInternal
+        ? `<p class="pv-nocite">Internal working view for the Polymer Industry Cluster (PIC); deliberately unlisted and not for citation.</p>`
+        : `<p class="pv-cite"><b>Cite as:</b> Swanson, J., Polymer Industry Cluster (${year}). <cite>${rec.title}</cite>${/[?!.]$/.test(rec.title) ? "" : "."}
       ${page === "index" ? "Polymer Industry Cluster (PIC). Version"
         : "Polymer Industry Cluster (PIC) Evidence Room, version"}
       <time datetime="${rec.revised}">${when}</time>. <a class="pv-cite-url"
-      href="${rec.url}">${rec.url}</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>`;
+      href="${rec.url}">${rec.url}</a>. Creative Commons Attribution 4.0 (CC BY 4.0).</p>`}`;
     if (by.dataset.dateline) box.insertAdjacentHTML("afterbegin", `<p class="dateline">${by.dataset.dateline}</p>`);
     by.after(box);
     const t = by.querySelector(".pv-made-toggle");
@@ -898,12 +901,25 @@ const PV = (() => {
     if (!add.length) return null;
     let h = sec.querySelector(":scope > h2");
     if (!h) { sec.insertAdjacentHTML("afterbegin", "<h2>Corrections</h2>"); h = sec.querySelector(":scope > h2"); }
-    h.insertAdjacentHTML("afterend", add.map(e => {
+    const fmt = (e, label) => {
       const shared = e.pages > 1 ? " This note is shared with other pages." : "";
-      return `<p><b>Correction, <time datetime="${e.date}">${longDate(e.date)}</time>:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
+      return `<p><b>${label}, <time datetime="${e.date}">${longDate(e.date)}</time>:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
         `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`;
-    }).join(""));
+    };
+    const dataAdd = add.filter(e => e.kind !== "note");
+    const noteAdd = add.filter(e => e.kind === "note");
+    if (dataAdd.length) h.insertAdjacentHTML("afterend", dataAdd.map(e => fmt(e, "Correction")).join(""));
     foldEarlierCorrections();
+    if (noteAdd.length) {
+      let nfold = sec.querySelector(":scope > details.pv-notes");
+      if (!nfold) {
+        nfold = document.createElement("details");
+        nfold.className = "pv-notes";
+        nfold.innerHTML = `<summary>Method and copy notes (${noteAdd.length})</summary>`;
+        sec.append(nfold);
+      }
+      nfold.insertAdjacentHTML("beforeend", noteAdd.map(e => fmt(e, "Correction")).join(""));
+    }
     return sec;
   }
   async function correctionsSummary(page) {
@@ -1549,13 +1565,14 @@ const PV = (() => {
     const sec = document.getElementById("footcorr");
     if (!sec) return null;
     let fold = sec.querySelector(":scope > details.pv-earlier");
-    const items = [...sec.children].filter(e => e !== fold && !e.matches("h2, h3"));
+    const notesFold = sec.querySelector(":scope > details.pv-notes");
+    const items = [...sec.children].filter(e => e !== fold && e !== notesFold && !e.matches("h2, h3"));
     if (fold) items.push(...[...fold.children].filter(e => e.localName !== "summary"));
     const first = items.findIndex(e => e.matches("p, .entry"));
     let shown = first + 1;
     while (items[shown] && items[shown].matches("details")) shown++;
     const rest = items.slice(shown);
-    if (!rest.length) return fold;
+    if (!rest.length) { if (notesFold) sec.append(notesFold); return fold; }
     if (!fold) {
       fold = document.createElement("details");
       fold.className = "pv-earlier";
@@ -1563,6 +1580,7 @@ const PV = (() => {
     }
     sec.append(fold);
     fold.append(...rest);
+    if (notesFold) sec.append(notesFold);
     return fold;
   }
 

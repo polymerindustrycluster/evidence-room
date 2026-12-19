@@ -2836,6 +2836,7 @@
   "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
+  "about": "PUBLISHED",
   "accountability": "INTERNAL",
   "atlas": "PUBLISHED",
   "chain": "PROTOTYPE",
@@ -4282,7 +4283,7 @@
   "n_auto": 561,
   "n_hub_claims": 7,
   "n_site_claims": 590,
-  "n_site_pages": 30
+  "n_site_pages": 31
  },
  "vintage": {
   "n_revised": 259,

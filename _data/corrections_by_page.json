@@ -5,6 +5,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -12,6 +13,7 @@
    {
     "id": "2026-12-14-28",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Accountability: a payment row under assignment headings, the footprint and fiscal-year wording, and two promises the checks do not keep, accountability",
     "first": "The table “Each public award” ended with a row “Paid out (federal lines)” that put $48,114,979 under “Awarded”, $11,642,402 under “Named recipient”, “not published” under “Not yet named” and 24.2% under “Share named”; the last three are payment figures under assignment headings.",
     "pages": 1
@@ -19,6 +21,7 @@
    {
     "id": "2026-12-14-25",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
     "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
     "pages": 5
@@ -26,6 +29,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -33,6 +37,7 @@
    {
     "id": "2026-12-03-14",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Timeline event count, accountability, sources, timeline",
     "first": "The source note counted 104 public events.",
     "pages": 3
@@ -40,6 +45,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -47,6 +53,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -54,6 +61,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -61,6 +69,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -68,6 +77,7 @@
    {
     "id": "2026-11-02-2",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Which years came from NCES, and a bare 4, scorecard, cluster-health, occupations, sources, timeline, index",
     "first": "The day's first fixes left two statements loose.",
     "pages": 7
@@ -75,6 +85,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -82,6 +93,7 @@
    {
     "id": "2026-09-30-6",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "The Chamber's wider figure, with the state grant's grantee, accountability",
     "first": "Was: band A and the closing line said the Greater Akron Chamber is named as destination or grantee on $7.6 million ($7,633,558), and band A said no file here names the grantee of the state grant.",
     "pages": 1
@@ -89,6 +101,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -96,6 +109,7 @@
    {
     "id": "2026-09-29-2",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "The scorecard and the accountability page before their first publication",
     "first": "A pre-publication audit read both pages against their own data.",
     "pages": 2,
@@ -104,6 +118,7 @@
    {
     "id": "2026-09-12-1",
     "date": "2026-09-12",
+    "kind": "data",
     "title": "The bureau revised 2025 after first publication, and six pages had not followed",
     "first": "Was: Every 2025 employment figure on cluster-health, location-quotient, wages, accountability, the hub and the sources guide was the Bureau of Labor Statistics' first publication of that year. cluster-health printed 24,030 jobs in the three-industry register, a balanced-panel total of 23,457 after a fall of 802, industry moves of 824 down, 393 down and 461 up (a net fall of 756 on every published cell), 12,896 jobs in the two-sided pay set, and a national register of 857,188 jobs, down 5.8 percent against the region's 8.0 percent.",
     "pages": 6
@@ -111,6 +126,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -118,6 +134,7 @@
    {
     "id": "2026-09-08-6",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparator and chronology follow-up",
     "first": "Was: The federal correction below gave the two rubber codes' 58% share without identifying its price basis.",
     "pages": 7
@@ -125,6 +142,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -132,6 +150,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -139,6 +158,7 @@
    {
     "id": "2026-09-01-5",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the money pages, corroborated against the record",
     "first": "An outside corroboration pass read four money pages against the federal record itself rather than against their own data.",
     "pages": 3
@@ -146,6 +166,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -153,6 +174,7 @@
    {
     "id": "2026-08-29-2",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "the disbursement claim and a subtraction, cluster-health",
     "first": "\"Signed, none of it spent\" — cluster-health, published Was: the fourth hero figure read $51.0M / SIGNED, NONE OF IT SPENT, the Capital tile said \"None of it is disbursement: every figure here is money committed, not money spent\", and the closer said the cluster was \"holding $51.0 million it has not spent\".",
     "pages": 2
@@ -162,6 +184,7 @@
    {
     "id": "2026-12-14-26",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Atlas: method notes, the map caption and the no-script page, atlas",
     "first": "Three method notes and the map caption said things the page and its data contradict, and with JavaScript off two download links had no file behind them.",
     "pages": 1
@@ -169,6 +192,7 @@
    {
     "id": "2026-12-14-8",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "First and last years on eleven records, atlas",
     "first": "Eleven records printed a first or last year one year late in the map hover, the screen-reader label and the records download.",
     "pages": 1
@@ -176,6 +200,7 @@
    {
     "id": "2026-12-14-1",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Labels on records placed at a city centre, atlas",
     "first": "Six records placed by hand at a city centre carried the label \"pre-2009 closure\" in the map hover and the records download.",
     "pages": 1
@@ -183,6 +208,7 @@
    {
     "id": "2026-12-12-7",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "The missing 2022 cohort and two map descriptions, atlas",
     "first": "The tip for plant owners said three records hold more than a third of every polymer degree and certificate in the federal record.",
     "pages": 1
@@ -190,6 +216,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -197,6 +224,7 @@
    {
     "id": "2026-12-04-1",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "IPEDS mirror years and state appendix, atlas, programs, sources",
     "first": "The Programs charts and tables skipped 2020.",
     "pages": 3
@@ -204,6 +232,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -211,6 +240,7 @@
    {
     "id": "2026-12-03-11",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Scripts that read local records, atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources",
     "first": "Script credits said that the local repair for the county business counts and company register fetched its inputs.",
     "pages": 7
@@ -218,6 +248,7 @@
    {
     "id": "2026-12-03-9",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Urban Institute portal credits, atlas, programs, sources, unanswered",
     "first": "Three portal entries lacked their licence fields.",
     "pages": 4
@@ -225,6 +256,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -232,6 +264,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -239,6 +272,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -246,6 +280,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -253,6 +288,7 @@
    {
     "id": "2026-09-11-2",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Institution records are not distinct schools",
     "first": "Was: Atlas disclosed duplicate federal institution identifiers in its methodology, but its headline still called the 147 records “places,” and several chart labels counted them as distinct institutions.",
     "pages": 1
@@ -260,6 +296,7 @@
    {
     "id": "2026-09-11-1",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Documentary descriptions and event-count fallbacks",
     "first": "Was: The Atlas attributed all four teaching examples outside its census to chemistry or chemical-engineering filing codes.",
     "pages": 4
@@ -267,6 +304,7 @@
    {
     "id": "2026-09-08-1",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Directory summaries and the scope of verification",
     "first": "Was: The hub said national patenting had barely moved while its article reported a 22% decline.",
     "pages": 3
@@ -274,6 +312,7 @@
    {
     "id": "2026-09-01-8",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the reader, who had no way in",
     "first": "An internal note naming a third party was published.",
     "pages": 2
@@ -281,6 +320,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -288,6 +328,7 @@
    {
     "id": "2026-09-01-4",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the atlas re-projection, and a page with no producer",
     "first": "The atlas carried a banner saying it was stale and must not be published until re-projected.",
     "pages": 1
@@ -295,6 +336,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -302,8 +344,17 @@
   ],
   "chain": [
    {
+    "id": "2026-12-18-1",
+    "date": "2026-12-18",
+    "kind": "data",
+    "title": "Chain: the register section said company records stay private while the data file publishes 710 company summaries, chain",
+    "first": "The section “How the register is built” opened with “The company records stay private.” In fact, the page’s data/chain-data.json file publishes 710 public company summaries (name, city, county, website, value-chain roles, public capability summary, and PIC member flag) that power the page’s searchable company cards and CSV copy; what stays private are PIC’s internal vault notes.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-14-17",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Chain: the map, the stages, the footprint, the date and the search box, chain",
     "first": "Six statements on the Chain page were wrong.",
     "pages": 1
@@ -311,6 +362,7 @@
    {
     "id": "2026-12-13-11",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Cuyahoga label and the CSV button without scripts, chain",
     "first": "The Cuyahoga county label on the map still touched the lake shore at phone and desktop widths; it now sits lower, on land.",
     "pages": 1
@@ -318,6 +370,7 @@
    {
     "id": "2026-12-13-10",
     "date": "2026-12-13",
+    "kind": "data",
     "title": "Stage totals, the Cuyahoga label and the no-script page, chain",
     "first": "The chain note said the six stages sum to more than the 710 regional records.",
     "pages": 1
@@ -325,6 +378,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -332,6 +386,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -339,6 +394,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -346,6 +402,7 @@
    {
     "id": "2026-12-03-11",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Scripts that read local records, atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources",
     "first": "Script credits said that the local repair for the county business counts and company register fetched its inputs.",
     "pages": 7
@@ -353,6 +410,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -360,6 +418,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -367,6 +426,7 @@
    {
     "id": "2026-12-02-11",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "Four labels on the value chain, chain",
     "first": "The page said a stage filter rescales the ribbon; it does not.",
     "pages": 1
@@ -374,6 +434,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -381,6 +442,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -388,6 +450,7 @@
    {
     "id": "2026-10-04-4",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "One name per county set, one status vocabulary, and who PIC is, index, chain, sources, peers",
     "first": "Chain's footprint, chain, index, sources.",
     "pages": 4
@@ -395,6 +458,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -402,6 +466,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -409,6 +474,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -416,6 +482,7 @@
    {
     "id": "2026-09-11-6",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Education scope, recruiting claims and chain captions",
     "first": "Was: The occupations opening and several captions described selected program conferrals as the region's training total.",
     "pages": 2
@@ -423,6 +490,7 @@
    {
     "id": "2026-09-11-5",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Chain geography and the invalid coverage comparison",
     "first": "Was: The chain page counted 785 regional records, using a county-name join that admitted 64 Wayne County, Michigan records, one nonregional company address and ten records without an address.",
     "pages": 1
@@ -430,6 +498,7 @@
    {
     "id": "2026-09-01-9",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "a name that should not have been here, and a register that had stopped being rebuilt",
     "first": "A named company published as an unsuccessful applicant, timeline.",
     "pages": 5
@@ -437,6 +506,7 @@
    {
     "id": "2026-09-01-7",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the register behind the site, and a county in the wrong state",
     "first": "Sixty-four Michigan companies counted as Northeast Ohio, chain.",
     "pages": 4
@@ -444,6 +514,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -453,6 +524,7 @@
    {
     "id": "2026-12-14-4",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Churn: Michigan’s last quarter and the unit of the published rows, churn",
     "first": "The peer table said Michigan had “no records after 2021Q3”.",
     "pages": 1
@@ -460,6 +532,7 @@
    {
     "id": "2026-12-13-5",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Peer chart heading, churn",
     "first": "The heading over the peer bars read “Starting or ending, each quarter”.",
     "pages": 1
@@ -467,6 +540,7 @@
    {
     "id": "2026-12-13-4",
     "date": "2026-12-13",
+    "kind": "data",
     "title": "Turnover wording, county job counts and the peer rank, churn",
     "first": "Four wordings on the churn page were wrong.",
     "pages": 1
@@ -474,6 +548,7 @@
    {
     "id": "2026-12-12-8",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Rounding in the turnover tables, churn",
     "first": "Four entries in the turnover tables were rounded twice, first in the stored rate and then for display.",
     "pages": 1
@@ -481,6 +556,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -488,6 +564,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -495,6 +572,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -502,6 +580,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -509,6 +588,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -516,6 +596,7 @@
    {
     "id": "2026-12-02-6",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "Quarterly turnover and its yearly average, churn",
     "first": "The yearly average fell every quarter after its 2022 peak.",
     "pages": 1
@@ -523,6 +604,7 @@
    {
     "id": "2026-11-18-1",
     "date": "2026-11-18",
+    "kind": "data",
     "title": "Quarterly turnover, factory pay and coverage, churn, wages, laborshed, location-quotient, peers, index",
     "first": "Quarterly turnover, churn.",
     "pages": 6
@@ -530,6 +612,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -537,6 +620,7 @@
    {
     "id": "2026-10-07-1",
     "date": "2026-10-07",
+    "kind": "data",
     "title": "A source churn never read, churn, sources",
     "first": "Was: churn credited the BLS payroll census (QCEW) as one of its two sources, and the sources page counted it among the pages QCEW feeds: nine of 23, with seven pages resting on a single dataset.",
     "pages": 2
@@ -544,6 +628,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -551,6 +636,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -558,6 +644,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -565,6 +652,7 @@
    {
     "id": "2026-09-30-3",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "A seat called the winner, a title that stopped short, and a grantee named",
     "first": "No figure changed.",
     "pages": 4
@@ -572,6 +660,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -579,6 +668,7 @@
    {
     "id": "2026-09-28-9",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Seven more statements on the corrected pages failed their own data",
     "first": "Codex re-read the pages corrected below against their own data.",
     "pages": 7
@@ -586,6 +676,7 @@
    {
     "id": "2026-09-28-2",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Churn said most hires come from other plastics employers, which the series cannot show",
     "first": "Was: The churn page said most of one plant's 58 hires \"are filled by people already working in plastics and rubber who moved from another employer\".",
     "pages": 2
@@ -593,6 +684,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -600,6 +692,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -607,6 +700,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -614,6 +708,7 @@
    {
     "id": "2026-08-29-4",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "two right numbers and no way to tell them apart, churn",
     "first": "A flow ledger read as a jobs gain — churn, published Was: the headline read The region recorded 111,529 hires to end up with 168 more job starts than job ends, the standfirst opened on the difference between a stock and a flow without saying which the page was reporting, and the fact that the Census headcount fell by 719 over the same span arrived in grey type on a hero card and in a source line under the chart.",
     "pages": 1
@@ -623,6 +718,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -630,6 +726,7 @@
    {
     "id": "2026-12-14-25",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
     "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
     "pages": 5
@@ -637,6 +734,7 @@
    {
     "id": "2026-12-14-24",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
     "pages": 4
@@ -644,6 +742,7 @@
    {
     "id": "2026-12-14-15",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Cluster health: six notes its own data contradict, cluster-health",
     "first": "Six notes on the page or its download said more than its data support.",
     "pages": 1
@@ -651,6 +750,7 @@
    {
     "id": "2026-12-13-7",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Which file the 11 September date belongs to, cluster-health",
     "first": "The method note gave the 11 September date to the by-industry extract.",
     "pages": 1
@@ -658,6 +758,7 @@
    {
     "id": "2026-12-13-6",
     "date": "2026-12-13",
+    "kind": "data",
     "title": "Three wordings and one ratio on the dashboard, cluster-health",
     "first": "Materials degrees rose from 21 in 2022 to 33; the Talent tile said they held.",
     "pages": 1
@@ -665,6 +766,7 @@
    {
     "id": "2026-12-12-13",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "County basis, region and plant wording, cluster-health",
     "first": "The page said the 800 jobs lost from 2024 to 2025 were counted on county figures published in both years.",
     "pages": 1
@@ -672,6 +774,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -679,6 +782,7 @@
    {
     "id": "2026-12-05-7",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Withheld count in the jobs tile, cluster-health",
     "first": "The Scale tile and glossary counted 12 of the 36 industry-county figures as withheld in 2025.",
     "pages": 1
@@ -686,6 +790,7 @@
    {
     "id": "2026-12-05-1",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Two producer price series carried the wrong names, cost-scissors, revisions, cluster-health, sources",
     "first": "The source entry for the Federal Reserve Bank of St.",
     "pages": 4
@@ -693,6 +798,7 @@
    {
     "id": "2026-12-04-4",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "WTI crude oil unit and source credit, cost-scissors, revisions, cluster-health, sources",
     "first": "The source note for the Federal Reserve Bank of St.",
     "pages": 4
@@ -700,6 +806,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -707,6 +814,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -714,6 +822,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -721,6 +830,7 @@
    {
     "id": "2026-12-03-11",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Scripts that read local records, atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources",
     "first": "Script credits said that the local repair for the county business counts and company register fetched its inputs.",
     "pages": 7
@@ -728,6 +838,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -735,6 +846,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -742,6 +854,7 @@
    {
     "id": "2026-11-02-2",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Which years came from NCES, and a bare 4, scorecard, cluster-health, occupations, sources, timeline, index",
     "first": "The day's first fixes left two statements loose.",
     "pages": 7
@@ -749,6 +862,7 @@
    {
     "id": "2026-11-02-1",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Caveats and sets stated where readers quote them, timeline, wages, cluster-health, location-quotient",
     "first": "Readers of the 1 November fixes found lines that were right but read wrong: two caveats sharing one reason, a set named narrower than it is, a clause that stopped short.",
     "pages": 4
@@ -756,6 +870,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -763,6 +878,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -770,6 +886,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -777,6 +894,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -784,6 +902,7 @@
    {
     "id": "2026-09-30-4",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "Two cluster-health sentences the data did not support",
     "first": "A direction typed instead of read, cluster-health.",
     "pages": 1
@@ -791,6 +910,7 @@
    {
     "id": "2026-09-28-8",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Two pages gave a broad chemicals price index the name of a narrower one",
     "first": "Was: cost-scissors called BLS series WPU06 \"industrial chemicals\" in its prose, chart labels, tables and data file; its gray line was \"resin against industrial chemicals\". revisions used the same name in its lede, which also called WPU06 \"the series a buyer quotes when negotiating a resin contract\", and in its data file.",
     "pages": 3
@@ -798,6 +918,7 @@
    {
     "id": "2026-09-12-1",
     "date": "2026-09-12",
+    "kind": "data",
     "title": "The bureau revised 2025 after first publication, and six pages had not followed",
     "first": "Was: Every 2025 employment figure on cluster-health, location-quotient, wages, accountability, the hub and the sources guide was the Bureau of Labor Statistics' first publication of that year. cluster-health printed 24,030 jobs in the three-industry register, a balanced-panel total of 23,457 after a fall of 802, industry moves of 824 down, 393 down and 461 up (a net fall of 756 on every published cell), 12,896 jobs in the two-sided pay set, and a national register of 857,188 jobs, down 5.8 percent against the region's 8.0 percent.",
     "pages": 6
@@ -805,6 +926,7 @@
    {
     "id": "2026-09-08-6",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparator and chronology follow-up",
     "first": "Was: The federal correction below gave the two rubber codes' 58% share without identifying its price basis.",
     "pages": 7
@@ -812,6 +934,7 @@
    {
     "id": "2026-09-08-5",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Federal categories and inflation",
     "first": "Was: Polymer contracting averaged $36.6M annually in 2025 dollars, making the $51.0M Tech Hub award about 1.4 years.",
     "pages": 4
@@ -819,6 +942,7 @@
    {
     "id": "2026-09-08-2",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Jobs, workplaces and the national comparison",
     "first": "Was: Cluster health opened with broader polymer job losses without a workplace comparison.",
     "pages": 1
@@ -826,6 +950,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -833,6 +958,7 @@
    {
     "id": "2026-09-01-9",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "a name that should not have been here, and a register that had stopped being rebuilt",
     "first": "A named company published as an unsuccessful applicant, timeline.",
     "pages": 5
@@ -840,6 +966,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -847,6 +974,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -854,6 +982,7 @@
    {
     "id": "2026-08-31-1",
     "date": "2026-08-31",
+    "kind": "data",
     "title": "three corrections, found by re-derivation",
     "first": "A companion pass re-derived the arithmetic behind every headline sentence, page by page, and three published statements did not survive their own numbers.",
     "pages": 3
@@ -861,6 +990,7 @@
    {
     "id": "2026-08-29-2",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "the disbursement claim and a subtraction, cluster-health",
     "first": "\"Signed, none of it spent\" — cluster-health, published Was: the fourth hero figure read $51.0M / SIGNED, NONE OF IT SPENT, the Capital tile said \"None of it is disbursement: every figure here is money committed, not money spent\", and the closer said the cluster was \"holding $51.0 million it has not spent\".",
     "pages": 2
@@ -870,6 +1000,7 @@
    {
     "id": "2026-12-14-9",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Script-off notes and README statements on Collaboration, collaboration",
     "first": "With scripts off, the notice at the top said the page's charts and tables need JavaScript, and the list headed \"What the headline figures cover\" named NSF.",
     "pages": 1
@@ -877,6 +1008,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -884,6 +1016,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -891,6 +1024,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -898,6 +1032,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -905,6 +1040,7 @@
    {
     "id": "2026-12-02-1",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "Distinct works in 2025, collaboration",
     "first": "Was: 7,023 works between the two universities.",
     "pages": 1
@@ -912,6 +1048,7 @@
    {
     "id": "2026-09-29-1",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "Labels and cards that said more than their data",
     "first": "A review of the 2026-09-28 corrections found these beside them.",
     "pages": 5
@@ -919,6 +1056,7 @@
    {
     "id": "2026-09-28-9",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Seven more statements on the corrected pages failed their own data",
     "first": "Codex re-read the pages corrected below against their own data.",
     "pages": 7
@@ -926,6 +1064,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -933,6 +1072,7 @@
    {
     "id": "2026-09-10-2",
     "date": "2026-09-10",
+    "kind": "data",
     "title": "Publication controls and historical attribution",
     "first": "Was: The collaboration page said indexing delay was excluded because one university's overall indexed output rose.",
     "pages": 2
@@ -940,6 +1080,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -947,6 +1088,7 @@
    {
     "id": "2026-08-31-1",
     "date": "2026-08-31",
+    "kind": "data",
     "title": "three corrections, found by re-derivation",
     "first": "A companion pass re-derived the arithmetic behind every headline sentence, page by page, and three published statements did not survive their own numbers.",
     "pages": 3
@@ -954,6 +1096,7 @@
    {
     "id": "2026-08-17-1",
     "date": "2026-08-17",
+    "kind": "data",
     "title": "the pre-publication review",
     "first": "This repository was reviewed page by page before anything was published.",
     "pages": 3,
@@ -964,6 +1107,7 @@
    {
     "id": "2026-12-15-4",
     "date": "2026-12-15",
+    "kind": "data",
     "title": "Cost-scissors: prices after inflation, divided by the same month, cost-scissors",
     "first": "The page put its July 2026 prices on a real basis with the ratio of consumer prices averaged over the eleven published months of 2025 to their average over all of 2019, though the bureau publishes the index for each month.",
     "pages": 1
@@ -971,6 +1115,7 @@
    {
     "id": "2026-12-14-23",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, cost-scissors, realwage, revisions",
     "first": "With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript.",
     "pages": 3
@@ -978,6 +1123,7 @@
    {
     "id": "2026-12-14-18",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Cost-scissors: the README’s cash-only line and the order it said holds, cost-scissors",
     "first": "The README told readers what to quote from this page: “Every plotted price series is NOMINAL” and “What is safe to quote across the inflation is the ORDERING between links”.",
     "pages": 1
@@ -985,6 +1131,7 @@
    {
     "id": "2026-12-12-5",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "A plateau label, a cash-only line and two descriptions, cost-scissors",
     "first": "A label on the opening chart said finished products plateaued near +40% from early 2024 and never came back down.",
     "pages": 1
@@ -992,6 +1139,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -999,6 +1147,7 @@
    {
     "id": "2026-12-05-1",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Two producer price series carried the wrong names, cost-scissors, revisions, cluster-health, sources",
     "first": "The source entry for the Federal Reserve Bank of St.",
     "pages": 4
@@ -1006,6 +1155,7 @@
    {
     "id": "2026-12-04-4",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "WTI crude oil unit and source credit, cost-scissors, revisions, cluster-health, sources",
     "first": "The source note for the Federal Reserve Bank of St.",
     "pages": 4
@@ -1013,6 +1163,7 @@
    {
     "id": "2026-12-04-3",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "Henry Hub unit and EIA price series, cost-scissors, sources, key-figures",
     "first": "Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf).",
     "pages": 3
@@ -1020,6 +1171,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1027,6 +1179,7 @@
    {
     "id": "2026-12-03-11",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Scripts that read local records, atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources",
     "first": "Script credits said that the local repair for the county business counts and company register fetched its inputs.",
     "pages": 7
@@ -1034,6 +1187,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1041,6 +1195,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -1048,6 +1203,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -1055,6 +1211,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -1062,6 +1219,7 @@
    {
     "id": "2026-10-05-1",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Two mastheads named an older date as the newest retrieval, funding-map, cost-scissors",
     "first": "Funding map.",
     "pages": 2
@@ -1069,6 +1227,7 @@
    {
     "id": "2026-09-30-3",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "A seat called the winner, a title that stopped short, and a grantee named",
     "first": "No figure changed.",
     "pages": 4
@@ -1076,6 +1235,7 @@
    {
     "id": "2026-09-30-1",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "More sentences that said more than their data",
     "first": "No figure changed.",
     "pages": 4
@@ -1083,6 +1243,7 @@
    {
     "id": "2026-09-28-8",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Two pages gave a broad chemicals price index the name of a narrower one",
     "first": "Was: cost-scissors called BLS series WPU06 \"industrial chemicals\" in its prose, chart labels, tables and data file; its gray line was \"resin against industrial chemicals\". revisions used the same name in its lede, which also called WPU06 \"the series a buyer quotes when negotiating a resin contract\", and in its data file.",
     "pages": 3
@@ -1090,6 +1251,7 @@
    {
     "id": "2026-09-28-3",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Cost scissors claimed a gain its price data cannot show, and an order it held only lately",
     "first": "Was: The standfirst's bold line said the 2022 spike means \"somebody in this chain ate the spike and somebody banked it\".",
     "pages": 1
@@ -1097,6 +1259,7 @@
    {
     "id": "2026-09-10-1",
     "date": "2026-09-10",
+    "kind": "data",
     "title": "Residence records, price gaps and source limits",
     "first": "Was: The labor-shed page said one group never traveled, treated adjacent residence as commuting, and ruled out a pandemic effect from a 2019 baseline.",
     "pages": 3
@@ -1104,6 +1267,7 @@
    {
     "id": "2026-09-08-12",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "The price page's second source",
     "first": "Was: The source registry listed only FRED for the price-spike page and counted nine pages as relying on a single registered dataset.",
     "pages": 2
@@ -1111,6 +1275,7 @@
    {
     "id": "2026-09-08-11",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Price-page inflation dependency",
     "first": "Was: The price-spike page copied a 2025 consumer-price index of 322.132 from the earlier federal-money data, reporting 26.0% inflation since 2019.",
     "pages": 1
@@ -1118,6 +1283,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -1125,6 +1291,7 @@
    {
     "id": "2026-08-30-1",
     "date": "2026-08-30",
+    "kind": "data",
     "title": "four corrections, and one this repository cannot make",
     "first": "Fifty-six independent reviews, four model families over every page, each reading only the rendered page with no access to this repository.",
     "pages": 4
@@ -1134,6 +1301,7 @@
    {
     "id": "2026-12-14-11",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "What the text version holds, defense-awards",
     "first": "With scripts off, the notice offered a “text version with all figures”.",
     "pages": 1
@@ -1141,6 +1309,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -1148,6 +1317,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1157,6 +1327,7 @@
    {
     "id": "2026-12-14-24",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
     "pages": 4
@@ -1164,6 +1335,7 @@
    {
     "id": "2026-12-14-16",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
     "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
     "pages": 3
@@ -1171,6 +1343,7 @@
    {
     "id": "2026-12-12-2",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Comparing contracts and Tech Hub grants at the same prices, federal-money",
     "first": "We overstated how far fiscal 2019 contracts exceeded the Tech Hub grants by comparing contracts in 2025 dollars with grants at face value.",
     "pages": 1
@@ -1178,6 +1351,7 @@
    {
     "id": "2026-12-11-2",
     "date": "2026-12-11",
+    "kind": "data",
     "title": "The question over the contract average",
     "first": "Federal money's question read “How big is the Tech Hub award?”, and the hub and Key figures printed it over $41.4M.",
     "pages": 3
@@ -1185,6 +1359,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -1192,6 +1367,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -1199,6 +1375,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1206,6 +1383,7 @@
    {
     "id": "2026-12-03-11",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Scripts that read local records, atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources",
     "first": "Script credits said that the local repair for the county business counts and company register fetched its inputs.",
     "pages": 7
@@ -1213,6 +1391,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1220,6 +1399,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -1227,6 +1407,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -1234,6 +1415,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -1241,6 +1423,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -1248,6 +1431,7 @@
    {
     "id": "2026-09-09-1",
     "date": "2026-09-09",
+    "kind": "data",
     "title": "Federal category-share check note",
     "first": "Was: The two-company claim's documentary check note still described the separate two-category share as 65% of eight-year contract dollars.",
     "pages": 1
@@ -1255,6 +1439,7 @@
    {
     "id": "2026-09-08-6",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparator and chronology follow-up",
     "first": "Was: The federal correction below gave the two rubber codes' 58% share without identifying its price basis.",
     "pages": 7
@@ -1262,6 +1447,7 @@
    {
     "id": "2026-09-08-5",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Federal categories and inflation",
     "first": "Was: Polymer contracting averaged $36.6M annually in 2025 dollars, making the $51.0M Tech Hub award about 1.4 years.",
     "pages": 4
@@ -1269,6 +1455,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -1276,6 +1463,7 @@
    {
     "id": "2026-09-01-5",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the money pages, corroborated against the record",
     "first": "An outside corroboration pass read four money pages against the federal record itself rather than against their own data.",
     "pages": 3
@@ -1283,6 +1471,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -1290,6 +1479,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -1297,6 +1487,7 @@
    {
     "id": "2026-08-30-1",
     "date": "2026-08-30",
+    "kind": "data",
     "title": "four corrections, and one this repository cannot make",
     "first": "Fifty-six independent reviews, four model families over every page, each reading only the rendered page with no access to this repository.",
     "pages": 4
@@ -1304,6 +1495,7 @@
    {
     "id": "2026-08-29-1",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "the NSF Engines figure, timeline",
     "first": "The NSF NEO-SMART award amount — timeline, published Was: the operating-record swimlane labelled the 14 July 2026 award \"NSF backs NEO-SMART with $160M\", and timeline/data/timeline.json event E205 was titled \"NSF awards the CWRU-led NEO-SMART Engine $160M\".",
     "pages": 2
@@ -1313,6 +1505,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -1320,6 +1513,7 @@
    {
     "id": "2026-12-05-2",
     "date": "2026-12-05",
+    "kind": "note",
     "title": "JavaScript notice on a page without tables, forty-billion",
     "first": "The notice for readers without JavaScript said the tables needed it.",
     "pages": 1
@@ -1327,6 +1521,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1336,6 +1531,7 @@
    {
     "id": "2026-12-12-1",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "How the freight gap was tested, freight",
     "first": "The page said the finding would break if either count in the national freight model reversed the dollar gap.",
     "pages": 1
@@ -1343,6 +1539,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -1350,6 +1547,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1357,6 +1555,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1364,6 +1563,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -1373,6 +1573,7 @@
    {
     "id": "2026-12-14-24",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
     "pages": 4
@@ -1380,6 +1581,7 @@
    {
     "id": "2026-12-14-16",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
     "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
     "pages": 3
@@ -1387,6 +1589,7 @@
    {
     "id": "2026-12-12-10",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "What a recipient is, and the sorted total, funding-map",
     "first": "The page counted its twenty-one recipients as organizations.",
     "pages": 1
@@ -1394,6 +1597,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -1401,6 +1605,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1408,6 +1613,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1415,6 +1621,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -1422,6 +1629,7 @@
    {
     "id": "2026-12-02-4",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "Match money in the recipient view, funding-map",
     "first": "The phone caption described hatched areas.",
     "pages": 1
@@ -1429,6 +1637,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -1436,6 +1645,7 @@
    {
     "id": "2026-10-05-1",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Two mastheads named an older date as the newest retrieval, funding-map, cost-scissors",
     "first": "Funding map.",
     "pages": 2
@@ -1443,6 +1653,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -1450,6 +1661,7 @@
    {
     "id": "2026-09-29-3",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "Federal money does reach PIC, funding-map",
     "first": "Was: the Tech Hub machine card said EDA obligates each implementation award straight to its project lead, \"so no federal dollar passes through PIC's hands\".",
     "pages": 1
@@ -1457,6 +1669,7 @@
    {
     "id": "2026-09-28-4",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "The funding map credited the state with promises that came from partners",
     "first": "Was: The standfirst and the second stat card said \"partners and the state\" promised $21.0 million beside the federal award.",
     "pages": 1
@@ -1464,6 +1677,7 @@
    {
     "id": "2026-09-11-1",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Documentary descriptions and event-count fallbacks",
     "first": "Was: The Atlas attributed all four teaching examples outside its census to chemistry or chemical-engineering filing codes.",
     "pages": 4
@@ -1471,6 +1685,7 @@
    {
     "id": "2026-09-01-5",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the money pages, corroborated against the record",
     "first": "An outside corroboration pass read four money pages against the federal record itself rather than against their own data.",
     "pages": 3
@@ -1478,6 +1693,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -1485,6 +1701,7 @@
    {
     "id": "2026-08-29-5",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "a hierarchy ranked and a total flattened, location-quotient and funding-map",
     "first": "One defect in two shapes, both found by a reader given nothing but the rendered page: a nesting published as a flat list, and a sum published as a simpler thing than it is.",
     "pages": 2
@@ -1494,6 +1711,7 @@
    {
     "id": "2026-12-11-2",
     "date": "2026-12-11",
+    "kind": "data",
     "title": "The question over the contract average",
     "first": "Federal money's question read “How big is the Tech Hub award?”, and the hub and Key figures printed it over $41.4M.",
     "pages": 3
@@ -1501,6 +1719,7 @@
    {
     "id": "2026-12-05-5",
     "date": "2026-12-05",
+    "kind": "note",
     "title": "State geography in the front-page chart description, index",
     "first": "The lead chart’s image description said the ranking was by state.",
     "pages": 1
@@ -1508,6 +1727,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1515,6 +1735,7 @@
    {
     "id": "2026-11-18-1",
     "date": "2026-11-18",
+    "kind": "data",
     "title": "Quarterly turnover, factory pay and coverage, churn, wages, laborshed, location-quotient, peers, index",
     "first": "Quarterly turnover, churn.",
     "pages": 6
@@ -1522,6 +1743,7 @@
    {
     "id": "2026-11-02-2",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Which years came from NCES, and a bare 4, scorecard, cluster-health, occupations, sources, timeline, index",
     "first": "The day's first fixes left two statements loose.",
     "pages": 7
@@ -1529,6 +1751,7 @@
    {
     "id": "2026-10-04-4",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "One name per county set, one status vocabulary, and who PIC is, index, chain, sources, peers",
     "first": "Chain's footprint, chain, index, sources.",
     "pages": 4
@@ -1536,6 +1759,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -1543,6 +1767,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -1550,6 +1775,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -1557,6 +1783,7 @@
    {
     "id": "2026-09-30-1",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "More sentences that said more than their data",
     "first": "No figure changed.",
     "pages": 4
@@ -1564,6 +1791,7 @@
    {
     "id": "2026-09-29-1",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "Labels and cards that said more than their data",
     "first": "A review of the 2026-09-28 corrections found these beside them.",
     "pages": 5
@@ -1571,6 +1799,7 @@
    {
     "id": "2026-09-28-9",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Seven more statements on the corrected pages failed their own data",
     "first": "Codex re-read the pages corrected below against their own data.",
     "pages": 7
@@ -1578,6 +1807,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -1585,6 +1815,7 @@
    {
     "id": "2026-09-28-6",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Wages said pay was level with manufacturing, and it is two families that are not",
     "first": "Was: The wages headline read \"Against manufacturing, pay is level.\" The factory band was titled \"Against the factory next door, polymer pay is level\", called the pooled 0.99 times \"dead level with the factory next door\", and closed that polymer pay against the factories \"is ordinary\".",
     "pages": 2
@@ -1592,6 +1823,7 @@
    {
     "id": "2026-09-28-2",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Churn said most hires come from other plastics employers, which the series cannot show",
     "first": "Was: The churn page said most of one plant's 58 hires \"are filled by people already working in plastics and rubber who moved from another employer\".",
     "pages": 2
@@ -1599,6 +1831,7 @@
    {
     "id": "2026-09-28-1",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "The front page sent the state question to a county page",
     "first": "Was: Below the state chart, the front page said which large states hold most of the industry and handed the reader on with \"That is the question the concentration page answers.\" Is: It links the rankings page, which sets each large state's concentration beside its count, and the concentration page for the twelve counties.",
     "pages": 1
@@ -1606,6 +1839,7 @@
    {
     "id": "2026-09-12-1",
     "date": "2026-09-12",
+    "kind": "data",
     "title": "The bureau revised 2025 after first publication, and six pages had not followed",
     "first": "Was: Every 2025 employment figure on cluster-health, location-quotient, wages, accountability, the hub and the sources guide was the Bureau of Labor Statistics' first publication of that year. cluster-health printed 24,030 jobs in the three-industry register, a balanced-panel total of 23,457 after a fall of 802, industry moves of 824 down, 393 down and 461 up (a net fall of 756 on every published cell), 12,896 jobs in the two-sided pay set, and a national register of 857,188 jobs, down 5.8 percent against the region's 8.0 percent.",
     "pages": 6
@@ -1613,6 +1847,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -1620,6 +1855,7 @@
    {
     "id": "2026-09-08-10",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparison units and the smaller regional metro",
     "first": "Was: The hub described Youngstown–Warren's exclusion from the 29-metro display without stating its adjusted wage position among all 155 matches.",
     "pages": 3
@@ -1627,6 +1863,7 @@
    {
     "id": "2026-09-08-9",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Hub coverage and the headline threshold",
     "first": "Was: the hub county selector and cost-of-living card marked only Akron and Cleveland as covered.",
     "pages": 1
@@ -1634,6 +1871,7 @@
    {
     "id": "2026-09-08-6",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparator and chronology follow-up",
     "first": "Was: The federal correction below gave the two rubber codes' 58% share without identifying its price basis.",
     "pages": 7
@@ -1641,6 +1879,7 @@
    {
     "id": "2026-09-08-5",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Federal categories and inflation",
     "first": "Was: Polymer contracting averaged $36.6M annually in 2025 dollars, making the $51.0M Tech Hub award about 1.4 years.",
     "pages": 4
@@ -1648,6 +1887,7 @@
    {
     "id": "2026-09-08-1",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Directory summaries and the scope of verification",
     "first": "Was: The hub said national patenting had barely moved while its article reported a 22% decline.",
     "pages": 3
@@ -1655,6 +1895,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -1662,6 +1903,7 @@
    {
     "id": "2026-09-01-10",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the lesson we told people to copy was wrong about its own record",
     "first": "The flagship self-correction misdescribed the error it teaches, sources.",
     "pages": 2
@@ -1669,6 +1911,7 @@
    {
     "id": "2026-09-01-9",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "a name that should not have been here, and a register that had stopped being rebuilt",
     "first": "A named company published as an unsuccessful applicant, timeline.",
     "pages": 5
@@ -1676,6 +1919,7 @@
    {
     "id": "2026-09-01-7",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the register behind the site, and a county in the wrong state",
     "first": "Sixty-four Michigan companies counted as Northeast Ohio, chain.",
     "pages": 4
@@ -1683,6 +1927,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -1690,6 +1935,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -1697,6 +1943,7 @@
    {
     "id": "2026-08-17-1",
     "date": "2026-08-17",
+    "kind": "data",
     "title": "the pre-publication review",
     "first": "This repository was reviewed page by page before anything was published.",
     "pages": 3
@@ -1706,6 +1953,7 @@
    {
     "id": "2026-12-11-2",
     "date": "2026-12-11",
+    "kind": "data",
     "title": "The question over the contract average",
     "first": "Federal money's question read “How big is the Tech Hub award?”, and the hub and Key figures printed it over $41.4M.",
     "pages": 3
@@ -1713,6 +1961,7 @@
    {
     "id": "2026-12-04-3",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "Henry Hub unit and EIA price series, cost-scissors, sources, key-figures",
     "first": "Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf).",
     "pages": 3
@@ -1720,6 +1969,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1729,6 +1979,7 @@
    {
     "id": "2026-12-14-24",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Eleven download links that saved the page with scripts off, and the sentence that pointed to one, laborshed, cluster-health, federal-money, funding-map",
     "first": "With scripts off, eleven download links saved the page itself, not a data file: four on Laborshed, one on Cluster health, four on Federal money and two on Funding map.",
     "pages": 4
@@ -1736,6 +1987,7 @@
    {
     "id": "2026-12-14-20",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Laborshed: the years and places in the reproduction filters, laborshed, sources",
     "first": "The Reproduce this box gave the years as \"2022\" and the geography as \"workplace end bounded to PIC-12; home end any county, in any state\".",
     "pages": 2
@@ -1743,6 +1995,7 @@
    {
     "id": "2026-12-12-16",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "County shares on part of the job records, and shares rounded twice, laborshed",
     "first": "The page gave each county's figures as shares of all its jobs.",
     "pages": 1
@@ -1750,6 +2003,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -1757,6 +2011,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -1764,6 +2019,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1771,6 +2027,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1778,6 +2035,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -1785,6 +2043,7 @@
    {
     "id": "2026-12-02-3",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "The phone chart and the outside-resident total, laborshed",
     "first": "The phone chart described a matrix instead of stacked bars.",
     "pages": 1
@@ -1792,6 +2051,7 @@
    {
     "id": "2026-11-18-1",
     "date": "2026-11-18",
+    "kind": "data",
     "title": "Quarterly turnover, factory pay and coverage, churn, wages, laborshed, location-quotient, peers, index",
     "first": "Quarterly turnover, churn.",
     "pages": 6
@@ -1799,6 +2059,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -1806,6 +2067,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -1813,6 +2075,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -1820,6 +2083,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -1827,6 +2091,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -1834,6 +2099,7 @@
    {
     "id": "2026-09-10-1",
     "date": "2026-09-10",
+    "kind": "data",
     "title": "Residence records, price gaps and source limits",
     "first": "Was: The labor-shed page said one group never traveled, treated adjacent residence as commuting, and ruled out a pandemic effect from a 2019 baseline.",
     "pages": 3
@@ -1841,6 +2107,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -1848,6 +2115,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -1855,6 +2123,7 @@
    {
     "id": "2026-08-30-1",
     "date": "2026-08-30",
+    "kind": "data",
     "title": "four corrections, and one this repository cannot make",
     "first": "Fifty-six independent reviews, four model families over every page, each reading only the rendered page with no access to this repository.",
     "pages": 4
@@ -1864,6 +2133,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -1871,6 +2141,7 @@
    {
     "id": "2026-12-14-7",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Names of the two bases in the paint table, location-quotient",
     "first": "The table under “Hold the county set still” was captioned “Paint concentration on a fixed base and on the disclosed base, by year”, and headed its second column “All disclosed”.",
     "pages": 1
@@ -1878,6 +2149,7 @@
    {
     "id": "2026-12-13-2",
     "date": "2026-12-13",
+    "kind": "data",
     "title": "Resin’s climb on the trend chart, location-quotient",
     "first": "The text under the trend chart called resin one of “the greys”.",
     "pages": 1
@@ -1885,6 +2157,7 @@
    {
     "id": "2026-12-12-12",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Labels, method and the paint fall, location-quotient",
     "first": "The opening charts labelled plastics and rubber products “All plastics”; they now say “Plastics & rubber”.",
     "pages": 1
@@ -1892,6 +2165,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -1899,6 +2173,7 @@
    {
     "id": "2026-12-05-8",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Absent county rows counted as withheld, location-quotient",
     "first": "The 2025 grid showed two resin cells as withheld.",
     "pages": 1
@@ -1906,6 +2181,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -1913,6 +2189,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -1920,6 +2197,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -1927,6 +2205,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -1934,6 +2213,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -1941,6 +2221,7 @@
    {
     "id": "2026-12-02-7",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "Both reported concentrations are floors, location-quotient",
     "first": "The headline treated paint’s floor as its full share.",
     "pages": 1
@@ -1948,6 +2229,7 @@
    {
     "id": "2026-11-18-1",
     "date": "2026-11-18",
+    "kind": "data",
     "title": "Quarterly turnover, factory pay and coverage, churn, wages, laborshed, location-quotient, peers, index",
     "first": "Quarterly turnover, churn.",
     "pages": 6
@@ -1955,6 +2237,7 @@
    {
     "id": "2026-11-02-1",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Caveats and sets stated where readers quote them, timeline, wages, cluster-health, location-quotient",
     "first": "Readers of the 1 November fixes found lines that were right but read wrong: two caveats sharing one reason, a set named narrower than it is, a clause that stopped short.",
     "pages": 4
@@ -1962,6 +2245,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -1969,6 +2253,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -1976,6 +2261,7 @@
    {
     "id": "2026-09-28-9",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Seven more statements on the corrected pages failed their own data",
     "first": "Codex re-read the pages corrected below against their own data.",
     "pages": 7
@@ -1983,6 +2269,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -1990,6 +2277,7 @@
    {
     "id": "2026-09-12-1",
     "date": "2026-09-12",
+    "kind": "data",
     "title": "The bureau revised 2025 after first publication, and six pages had not followed",
     "first": "Was: Every 2025 employment figure on cluster-health, location-quotient, wages, accountability, the hub and the sources guide was the Bureau of Labor Statistics' first publication of that year. cluster-health printed 24,030 jobs in the three-industry register, a balanced-panel total of 23,457 after a fall of 802, industry moves of 824 down, 393 down and 461 up (a net fall of 756 on every published cell), 12,896 jobs in the two-sided pay set, and a national register of 857,188 jobs, down 5.8 percent against the region's 8.0 percent.",
     "pages": 6
@@ -1997,6 +2285,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -2004,6 +2293,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -2011,6 +2301,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -2018,6 +2309,7 @@
    {
     "id": "2026-08-29-6",
     "date": "2026-08-29",
+    "kind": "note",
     "title": "the replication guide did not replicate, sources",
     "first": "Two outside reviewers were given the rendered page and the public internet, and asked to do the one thing the page exists to make possible: rebuild the number it publishes.",
     "pages": 2
@@ -2025,6 +2317,7 @@
    {
     "id": "2026-08-29-5",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "a hierarchy ranked and a total flattened, location-quotient and funding-map",
     "first": "One defect in two shapes, both found by a reader given nothing but the rendered page: a nesting published as a flat list, and a sum published as a simpler thing than it is.",
     "pages": 2
@@ -2034,6 +2327,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -2041,6 +2335,7 @@
    {
     "id": "2026-12-14-25",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
     "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
     "pages": 5
@@ -2048,6 +2343,7 @@
    {
     "id": "2026-12-14-21",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
     "first": "Four statements on the page did not match its data or its own corrections.",
     "pages": 2
@@ -2055,6 +2351,7 @@
    {
     "id": "2026-12-13-14",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Occupations method notes on survey error, metro areas and the occupation set, occupations",
     "first": "Three method notes were wrong.",
     "pages": 1
@@ -2062,6 +2359,7 @@
    {
     "id": "2026-12-13-13",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Occupation names in pay and schooling tips and tables, occupations",
     "first": "The tips and tables for pay and schooling still named some occupations by part of their federal title.",
     "pages": 1
@@ -2069,6 +2367,7 @@
    {
     "id": "2026-12-13-12",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Occupation labels that named setters alone, occupations",
     "first": "Seven occupation labels on the pay and staffing charts named setters, operators or tenders by only part of their federal title, such as Extruding machine setters.",
     "pages": 1
@@ -2076,6 +2375,7 @@
    {
     "id": "2026-12-12-9",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Occupation group, wage ratios and a missing survey error, occupations",
     "first": "The page called one occupation group \"molding-machine setters\".",
     "pages": 1
@@ -2083,6 +2383,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -2090,6 +2391,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -2097,6 +2399,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -2104,6 +2407,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -2111,6 +2415,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -2118,6 +2423,7 @@
    {
     "id": "2026-12-02-2",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "Coverage of the production share, occupations",
     "first": "The 58.7% sums the production occupations BLS itemizes, so it is a floor.",
     "pages": 1
@@ -2125,6 +2431,7 @@
    {
     "id": "2026-11-02-2",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Which years came from NCES, and a bare 4, scorecard, cluster-health, occupations, sources, timeline, index",
     "first": "The day's first fixes left two statements loose.",
     "pages": 7
@@ -2132,6 +2439,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -2139,6 +2447,7 @@
    {
     "id": "2026-09-11-6",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Education scope, recruiting claims and chain captions",
     "first": "Was: The occupations opening and several captions described selected program conferrals as the region's training total.",
     "pages": 2
@@ -2146,6 +2455,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -2153,6 +2463,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -2160,6 +2471,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -2169,6 +2481,7 @@
    {
     "id": "2026-12-14-22",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "What the notice and the row definition say about the four cities, patents",
     "first": "The methods box said “the regional city list on this page uses PIC-12, the earlier twelve-county footprint”, but the four cities are matched by name, with no state, country or county filter, so they do not use PIC-12.",
     "pages": 1
@@ -2176,6 +2489,7 @@
    {
     "id": "2026-12-14-10",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "What the city counts match, and what the page counts, patents",
     "first": "The source note under the city counts called Akron, Cleveland, Canton and Youngstown “the cities themselves”, but the place test is the city name, with no state, country or county filter.",
     "pages": 1
@@ -2183,6 +2497,7 @@
    {
     "id": "2026-12-13-3",
     "date": "2026-12-13",
+    "kind": "data",
     "title": "What the unfinished 2024 count shows, patents",
     "first": "The plant box on this page told readers to expect fewer new Ohio filings than in 2015, and the source note said the newest years “always look like a collapse”.",
     "pages": 1
@@ -2190,6 +2505,7 @@
    {
     "id": "2026-12-12-11",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "US filings overall and the newest years, patents",
     "first": "A chart note said American patenting did not fall.",
     "pages": 1
@@ -2197,6 +2513,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -2204,6 +2521,7 @@
    {
     "id": "2026-12-05-9",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Address filters in the application counts, patents",
     "first": "The address section said every count used the inventor’s correspondence address.",
     "pages": 1
@@ -2211,6 +2529,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -2218,6 +2537,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -2225,6 +2545,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -2232,6 +2553,7 @@
    {
     "id": "2026-12-02-8",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "City patent counts, patents",
     "first": "The heading called the four cities metros.",
     "pages": 1
@@ -2239,6 +2561,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -2246,6 +2569,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -2253,6 +2577,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -2260,6 +2585,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -2267,6 +2593,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -2274,6 +2601,7 @@
    {
     "id": "2026-08-31-1",
     "date": "2026-08-31",
+    "kind": "data",
     "title": "three corrections, found by re-derivation",
     "first": "A companion pass re-derived the arithmetic behind every headline sentence, page by page, and three published statements did not survive their own numbers.",
     "pages": 3
@@ -2283,6 +2611,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -2290,6 +2619,7 @@
    {
     "id": "2026-12-14-6",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Jobs rank in the metro tip, withheld establishments and a footprint sentence, peers",
     "first": "Three statements said more than the data supports.",
     "pages": 1
@@ -2297,6 +2627,7 @@
    {
     "id": "2026-12-12-15",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Ties in the metro ranking, peers",
     "first": "The metro finder and the table ranked metros by their place in the list, so tied metros got different ranks.",
     "pages": 1
@@ -2304,6 +2635,7 @@
    {
     "id": "2026-12-12-4",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Jobs, not people, and two chart descriptions, peers",
     "first": "The page said Akron averages about 59 people a site.",
     "pages": 1
@@ -2311,6 +2643,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -2318,6 +2651,7 @@
    {
     "id": "2026-12-05-10",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Scope of the NAICS 326 entry, peers",
     "first": "Under “Words on this page”, the NAICS 326 entry said the code is what every number on this page counts.",
     "pages": 1
@@ -2325,6 +2659,7 @@
    {
     "id": "2026-12-05-6",
     "date": "2026-12-05",
+    "kind": "note",
     "title": "State-level ranking and disclosure labels, peers",
     "first": "The rankings caption and disclosure chart described 51 areas as states.",
     "pages": 1
@@ -2332,6 +2667,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -2339,6 +2675,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -2346,6 +2683,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -2353,6 +2691,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -2360,6 +2699,7 @@
    {
     "id": "2026-11-18-1",
     "date": "2026-11-18",
+    "kind": "data",
     "title": "Quarterly turnover, factory pay and coverage, churn, wages, laborshed, location-quotient, peers, index",
     "first": "Quarterly turnover, churn.",
     "pages": 6
@@ -2367,6 +2707,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -2374,6 +2715,7 @@
    {
     "id": "2026-10-04-4",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "One name per county set, one status vocabulary, and who PIC is, index, chain, sources, peers",
     "first": "Chain's footprint, chain, index, sources.",
     "pages": 4
@@ -2381,6 +2723,7 @@
    {
     "id": "2026-10-04-3",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "The metro table now holds every metro its chart plots, peers",
     "first": "Was: the table under the metro scatter held the 25 largest of the 155 disclosed metros the chart plots, while the page footer said every chart has a table beneath it holding all the numbers it is drawn from; Youngstown, 52nd, could be found with the search box and nowhere in the table.",
     "pages": 1
@@ -2388,6 +2731,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -2395,6 +2739,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -2402,6 +2747,7 @@
    {
     "id": "2026-09-28-9",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Seven more statements on the corrected pages failed their own data",
     "first": "Codex re-read the pages corrected below against their own data.",
     "pages": 7
@@ -2409,6 +2755,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -2416,6 +2763,7 @@
    {
     "id": "2026-09-11-1",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Documentary descriptions and event-count fallbacks",
     "first": "Was: The Atlas attributed all four teaching examples outside its census to chemistry or chemical-engineering filing codes.",
     "pages": 4
@@ -2423,6 +2771,7 @@
    {
     "id": "2026-09-08-4",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Wage geography and the meaning of a wage statistic",
     "first": "Was: The cost-adjusted comparison joined 2023 wages to prices with different metro boundaries.",
     "pages": 3
@@ -2430,6 +2779,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -2437,6 +2787,7 @@
    {
     "id": "2026-09-01-7",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the register behind the site, and a county in the wrong state",
     "first": "Sixty-four Michigan companies counted as Northeast Ohio, chain.",
     "pages": 4
@@ -2446,6 +2797,7 @@
    {
     "id": "2026-12-15-2",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "Programs: what the peer-trade control is, programs",
     "first": "The page’s source list called the peer-trade control “the same IPEDS pull re-run for six peer technician CIPs as a control”.",
     "pages": 1
@@ -2453,6 +2805,7 @@
    {
     "id": "2026-12-14-2",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Six method statements on Programs and its sources, programs, sources",
     "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
     "pages": 2
@@ -2460,6 +2813,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -2467,6 +2821,7 @@
    {
     "id": "2026-12-04-1",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "IPEDS mirror years and state appendix, atlas, programs, sources",
     "first": "The Programs charts and tables skipped 2020.",
     "pages": 3
@@ -2474,6 +2829,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -2481,6 +2837,7 @@
    {
     "id": "2026-12-03-11",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Scripts that read local records, atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources",
     "first": "Script credits said that the local repair for the county business counts and company register fetched its inputs.",
     "pages": 7
@@ -2488,6 +2845,7 @@
    {
     "id": "2026-12-03-9",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Urban Institute portal credits, atlas, programs, sources, unanswered",
     "first": "Three portal entries lacked their licence fields.",
     "pages": 4
@@ -2495,6 +2853,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -2502,6 +2861,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -2509,6 +2869,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -2516,6 +2877,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -2523,6 +2885,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -2530,6 +2893,7 @@
    {
     "id": "2026-09-08-10",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparison units and the smaller regional metro",
     "first": "Was: The hub described Youngstown–Warren's exclusion from the 29-metro display without stating its adjusted wage position among all 155 matches.",
     "pages": 3
@@ -2537,6 +2901,7 @@
    {
     "id": "2026-09-08-7",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Program comparisons before rounding",
     "first": "Was: The technician-program comparison divided rounded percentages, giving ratios of 2.48 and 2.37 and describing the small-program comparison as about 2.5 times.",
     "pages": 1
@@ -2544,6 +2909,7 @@
    {
     "id": "2026-09-08-6",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparator and chronology follow-up",
     "first": "Was: The federal correction below gave the two rubber codes' 58% share without identifying its price basis.",
     "pages": 7
@@ -2551,6 +2917,7 @@
    {
     "id": "2026-09-08-3",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Programs: definitions, continuity and grant timing",
     "first": "Was: “Never took hold” described both 95 of 168 technician records and the 45% small-and-brief subset.",
     "pages": 1
@@ -2558,6 +2925,7 @@
    {
     "id": "2026-09-08-1",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Directory summaries and the scope of verification",
     "first": "Was: The hub said national patenting had barely moved while its article reported a 22% decline.",
     "pages": 3
@@ -2565,6 +2933,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -2572,6 +2941,7 @@
    {
     "id": "2026-09-01-8",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the reader, who had no way in",
     "first": "An internal note naming a third party was published.",
     "pages": 2
@@ -2579,6 +2949,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -2586,6 +2957,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -2593,6 +2965,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -2602,6 +2975,7 @@
    {
     "id": "2026-12-14-13",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources",
     "first": "The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners.",
     "pages": 2
@@ -2609,6 +2983,7 @@
    {
     "id": "2026-12-13-9",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Map legend and ties, reach",
     "first": "The map legend called teal dots “Contact mostly here”, but 47 of the 189 teal dots are ties, with contact here and elsewhere equally often.",
     "pages": 1
@@ -2616,6 +2991,7 @@
    {
     "id": "2026-12-13-8",
     "date": "2026-12-13",
+    "kind": "data",
     "title": "What the four set-aside partners are, reach",
     "first": "The note on the four institutions set aside from the map said each was a library, archive or school credited with corresponding authorship on polymer chemistry.",
     "pages": 1
@@ -2623,6 +2999,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -2630,6 +3007,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -2637,6 +3015,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -2644,6 +3023,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -2651,6 +3031,7 @@
    {
     "id": "2026-12-02-5",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "What the zero impact score measures, reach",
     "first": "The tenth percentile describes scored papers, not lifetime citations.",
     "pages": 1
@@ -2658,6 +3039,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -2665,6 +3047,7 @@
    {
     "id": "2026-09-28-9",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Seven more statements on the corrected pages failed their own data",
     "first": "Codex re-read the pages corrected below against their own data.",
     "pages": 7
@@ -2672,6 +3055,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -2679,6 +3063,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -2686,6 +3071,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -2693,6 +3079,7 @@
    {
     "id": "2026-08-17-1",
     "date": "2026-08-17",
+    "kind": "data",
     "title": "the pre-publication review",
     "first": "This repository was reviewed page by page before anything was published.",
     "pages": 3,
@@ -2703,6 +3090,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -2710,6 +3098,7 @@
    {
     "id": "2026-12-14-23",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, cost-scissors, realwage, revisions",
     "first": "With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript.",
     "pages": 3
@@ -2717,6 +3106,7 @@
    {
     "id": "2026-12-14-14",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
     "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
     "pages": 3
@@ -2724,6 +3114,7 @@
    {
     "id": "2026-12-12-14",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Two price indexes in the price strip and table, realwage",
     "first": "The all-metro price strip and its table showed Waco’s 2024 price index as 92.5 and Williamsport’s as 92.3.",
     "pages": 1
@@ -2731,6 +3122,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -2738,6 +3130,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -2745,6 +3138,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -2752,6 +3146,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -2759,6 +3154,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -2766,6 +3162,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -2773,6 +3170,7 @@
    {
     "id": "2026-09-28-7",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Ten sentences read firmer than their own data",
     "first": "Codex re-derived the hub's and pages' headline claims from each page's own data.",
     "pages": 11
@@ -2780,6 +3178,7 @@
    {
     "id": "2026-09-08-10",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparison units and the smaller regional metro",
     "first": "Was: The hub described Youngstown–Warren's exclusion from the 29-metro display without stating its adjusted wage position among all 155 matches.",
     "pages": 3
@@ -2787,6 +3186,7 @@
    {
     "id": "2026-09-08-8",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Local metro membership",
     "first": "Was: The source guide described three metropolitan areas overlapping PIC-12 and said each extended outside the footprint.",
     "pages": 2
@@ -2794,6 +3194,7 @@
    {
     "id": "2026-09-08-6",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparator and chronology follow-up",
     "first": "Was: The federal correction below gave the two rubber codes' 58% share without identifying its price basis.",
     "pages": 7
@@ -2801,6 +3202,7 @@
    {
     "id": "2026-09-08-4",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Wage geography and the meaning of a wage statistic",
     "first": "Was: The cost-adjusted comparison joined 2023 wages to prices with different metro boundaries.",
     "pages": 3
@@ -2808,6 +3210,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -2815,6 +3218,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -2824,6 +3228,7 @@
    {
     "id": "2026-12-14-23",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Script-off notices on Cost-scissors, Real wage and Revisions said their tables need scripts, cost-scissors, realwage, revisions",
     "first": "With scripts off, the notice at the top of these three pages said their charts and tables need JavaScript.",
     "pages": 3
@@ -2831,6 +3236,7 @@
    {
     "id": "2026-12-14-19",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Revisions: the flat month’s series, the archive’s coverage and the newest months, revisions",
     "first": "A note under the first chart said “Plastic products for April 2025 was revised four times and ended a thousandth of a point from its start”.",
     "pages": 1
@@ -2838,6 +3244,7 @@
    {
     "id": "2026-12-12-6",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "Single-version tooltips, panel medians and calendar months, revisions",
     "first": "Tooltips called readings with one version on record “never revised”; one version proves no such thing, and they now say “one version on record”.",
     "pages": 1
@@ -2845,6 +3252,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -2852,6 +3260,7 @@
    {
     "id": "2026-12-05-1",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Two producer price series carried the wrong names, cost-scissors, revisions, cluster-health, sources",
     "first": "The source entry for the Federal Reserve Bank of St.",
     "pages": 4
@@ -2859,6 +3268,7 @@
    {
     "id": "2026-12-04-4",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "WTI crude oil unit and source credit, cost-scissors, revisions, cluster-health, sources",
     "first": "The source note for the Federal Reserve Bank of St.",
     "pages": 4
@@ -2866,6 +3276,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -2873,6 +3284,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -2880,6 +3292,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -2887,6 +3300,7 @@
    {
     "id": "2026-12-02-10",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "The largest revision, revisions",
     "first": "A table row called 1.415% the largest single change.",
     "pages": 1
@@ -2894,6 +3308,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -2901,6 +3316,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -2908,6 +3324,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -2915,6 +3332,7 @@
    {
     "id": "2026-09-30-1",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "More sentences that said more than their data",
     "first": "No figure changed.",
     "pages": 4
@@ -2922,6 +3340,7 @@
    {
     "id": "2026-09-29-1",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "Labels and cards that said more than their data",
     "first": "A review of the 2026-09-28 corrections found these beside them.",
     "pages": 5
@@ -2929,6 +3348,7 @@
    {
     "id": "2026-09-28-8",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Two pages gave a broad chemicals price index the name of a narrower one",
     "first": "Was: cost-scissors called BLS series WPU06 \"industrial chemicals\" in its prose, chart labels, tables and data file; its gray line was \"resin against industrial chemicals\". revisions used the same name in its lede, which also called WPU06 \"the series a buyer quotes when negotiating a resin contract\", and in its data file.",
     "pages": 3
@@ -2936,6 +3356,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -2943,6 +3364,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -2950,6 +3372,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -2957,6 +3380,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -2964,6 +3388,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -2971,6 +3396,7 @@
    {
     "id": "2026-08-30-1",
     "date": "2026-08-30",
+    "kind": "data",
     "title": "four corrections, and one this repository cannot make",
     "first": "Fifty-six independent reviews, four model families over every page, each reading only the rendered page with no access to this repository.",
     "pages": 4
@@ -2980,6 +3406,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -2987,6 +3414,7 @@
    {
     "id": "2026-12-14-27",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Scorecard: degrees called credentials at every level, a source note, a fiscal-year word and a trend pointer, scorecard",
     "first": "Group C’s two definitions and the subtitle of the credentials chart said “Credentials at every level”, and the chart’s label on phones said “Polymer credentials, all levels, by year.” Both series count degrees only.",
     "pages": 1
@@ -2994,6 +3422,7 @@
    {
     "id": "2026-12-14-25",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
     "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
     "pages": 5
@@ -3001,6 +3430,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -3008,6 +3438,7 @@
    {
     "id": "2026-12-05-4",
     "date": "2026-12-05",
+    "kind": "note",
     "title": "Geography in the national rank definition, scorecard",
     "first": "The national rank row defined the comparison as the 50 states and the District of Columbia.",
     "pages": 1
@@ -3015,6 +3446,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -3022,6 +3454,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -3029,6 +3462,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -3036,6 +3470,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -3043,6 +3478,7 @@
    {
     "id": "2026-11-02-2",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Which years came from NCES, and a bare 4, scorecard, cluster-health, occupations, sources, timeline, index",
     "first": "The day's first fixes left two statements loose.",
     "pages": 7
@@ -3050,6 +3486,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -3057,6 +3494,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -3064,6 +3502,7 @@
    {
     "id": "2026-09-30-3",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "A seat called the winner, a title that stopped short, and a grantee named",
     "first": "No figure changed.",
     "pages": 4
@@ -3071,6 +3510,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -3078,6 +3518,7 @@
    {
     "id": "2026-09-29-2",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "The scorecard and the accountability page before their first publication",
     "first": "A pre-publication audit read both pages against their own data.",
     "pages": 2,
@@ -3086,6 +3527,7 @@
    {
     "id": "2026-09-11-3",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Narrative claims must match their denominators and limits",
     "first": "Was: Hub cards retained superseded claims about a flat headcount, six cluster industries, 721 classified companies, an Atlas size threshold and historical causation.",
     "pages": 8
@@ -3093,6 +3535,7 @@
    {
     "id": "2026-09-08-6",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Comparator and chronology follow-up",
     "first": "Was: The federal correction below gave the two rubber codes' 58% share without identifying its price basis.",
     "pages": 7
@@ -3100,6 +3543,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -3107,6 +3551,7 @@
    {
     "id": "2026-09-01-2",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's fix wave",
     "first": "A new review layer — the flip-risk and comparator census — attacked every headline interpretation with alternative cuts, and a fix wave re-derived each finding before touching anything.",
     "pages": 11
@@ -3114,6 +3559,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -3123,6 +3569,7 @@
    {
     "id": "2026-12-15-3",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "Sources: the worked example of deflation, sources",
     "first": "The basis section’s worked example deflated a monthly price index with yearly averages of consumer prices and carried the 2025 average into 2026, though the bureau publishes the index for each month.",
     "pages": 1
@@ -3130,6 +3577,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -3137,6 +3585,7 @@
    {
     "id": "2026-12-14-29",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Sources: the inputs table, award lookup, degree example and claim count, sources",
     "first": "Statements in five sections were wrong, or pointed to tables that only scripts draw.",
     "pages": 1
@@ -3144,6 +3593,7 @@
    {
     "id": "2026-12-14-25",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Four Sources cards, a gap and a program-code label, sources, accountability, cluster-health, occupations, scorecard",
     "first": "Statements in four cards and one gap on the Sources page, and a code label on five pages, were wrong.",
     "pages": 5
@@ -3151,6 +3601,7 @@
    {
     "id": "2026-12-14-21",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
     "first": "Four statements on the page did not match its data or its own corrections.",
     "pages": 2
@@ -3158,6 +3609,7 @@
    {
     "id": "2026-12-14-20",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Laborshed: the years and places in the reproduction filters, laborshed, sources",
     "first": "The Reproduce this box gave the years as \"2022\" and the geography as \"workplace end bounded to PIC-12; home end any county, in any state\".",
     "pages": 2
@@ -3165,6 +3617,7 @@
    {
     "id": "2026-12-14-16",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Federal money, Funding map and the notices record: ten statements corrected, federal-money, funding-map, sources",
     "first": "Ten statements in the downloads, method notes and notices were wrong or could not be shown.",
     "pages": 3
@@ -3172,6 +3625,7 @@
    {
     "id": "2026-12-14-14",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
     "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
     "pages": 3
@@ -3179,6 +3633,7 @@
    {
     "id": "2026-12-14-13",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources",
     "first": "The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners.",
     "pages": 2
@@ -3186,6 +3641,7 @@
    {
     "id": "2026-12-14-5",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources",
     "first": "Six notes and labels on the Timeline page, and two cards on the Sources page, said more than their records support.",
     "pages": 2
@@ -3193,6 +3649,7 @@
    {
     "id": "2026-12-14-2",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Six method statements on Programs and its sources, programs, sources",
     "first": "Six statements in the Programs method notes and the Sources page were wrong or could not be shown.",
     "pages": 2
@@ -3200,6 +3657,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -3207,6 +3665,7 @@
    {
     "id": "2026-12-05-1",
     "date": "2026-12-05",
+    "kind": "data",
     "title": "Two producer price series carried the wrong names, cost-scissors, revisions, cluster-health, sources",
     "first": "The source entry for the Federal Reserve Bank of St.",
     "pages": 4
@@ -3214,6 +3673,7 @@
    {
     "id": "2026-12-04-4",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "WTI crude oil unit and source credit, cost-scissors, revisions, cluster-health, sources",
     "first": "The source note for the Federal Reserve Bank of St.",
     "pages": 4
@@ -3221,6 +3681,7 @@
    {
     "id": "2026-12-04-3",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "Henry Hub unit and EIA price series, cost-scissors, sources, key-figures",
     "first": "Cost Scissors gave the Henry Hub price in dollars per thousand cubic feet of gas ($/mcf).",
     "pages": 3
@@ -3228,6 +3689,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -3235,6 +3697,7 @@
    {
     "id": "2026-12-04-1",
     "date": "2026-12-04",
+    "kind": "data",
     "title": "IPEDS mirror years and state appendix, atlas, programs, sources",
     "first": "The Programs charts and tables skipped 2020.",
     "pages": 3
@@ -3242,6 +3705,7 @@
    {
     "id": "2026-12-03-14",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Timeline event count, accountability, sources, timeline",
     "first": "The source note counted 104 public events.",
     "pages": 3
@@ -3249,6 +3713,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -3256,6 +3721,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -3263,6 +3729,7 @@
    {
     "id": "2026-12-03-11",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Scripts that read local records, atlas, chain, cluster-health, cost-scissors, federal-money, programs, sources",
     "first": "Script credits said that the local repair for the county business counts and company register fetched its inputs.",
     "pages": 7
@@ -3270,6 +3737,7 @@
    {
     "id": "2026-12-03-10",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Figures and instructions in the replication guide, sources",
     "first": "The disclosed job counts differ by 9,497.",
     "pages": 1
@@ -3277,6 +3745,7 @@
    {
     "id": "2026-12-03-9",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Urban Institute portal credits, atlas, programs, sources, unanswered",
     "first": "Three portal entries lacked their licence fields.",
     "pages": 4
@@ -3284,6 +3753,7 @@
    {
     "id": "2026-12-03-8",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Script credit for the SBA award file, unanswered, sources",
     "first": "The Sources register said “Fetched by” beside the script for the SBA award file and the labor-certification disclosures used on the Unanswered page.",
     "pages": 2
@@ -3291,6 +3761,7 @@
    {
     "id": "2026-12-03-7",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Downloading PDF reports, sources",
     "first": "The Sources page counted the state development annual report as a web portal query.",
     "pages": 1
@@ -3298,6 +3769,7 @@
    {
     "id": "2026-12-03-6",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Pages in the article claim tally, sources",
     "first": "The guide said its tally covered 25 pages.",
     "pages": 1
@@ -3305,6 +3777,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -3312,6 +3785,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -3319,6 +3793,7 @@
    {
     "id": "2026-12-03-3",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Attribution licences and terms, sources",
     "first": "The guide counted two entries with attribution licences and eighteen with terms instead.",
     "pages": 1
@@ -3326,6 +3801,7 @@
    {
     "id": "2026-12-03-2",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Counties in the worked examples, sources",
     "first": "The guide described the twelve counties in its examples as the site’s footprint and said every federal-data page used them.",
     "pages": 1
@@ -3333,6 +3809,7 @@
    {
     "id": "2026-12-03-1",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Files behind the guide, sources",
     "first": "The guide called five examples its full set of page files.",
     "pages": 1
@@ -3340,6 +3817,7 @@
    {
     "id": "2026-12-02-12",
     "date": "2026-12-02",
+    "kind": "note",
     "title": "How many pages use federal employment and wage counts, sources",
     "first": "Was: The chart description said the federal QCEW dataset fed nine of the twenty-three pages in the register.",
     "pages": 1
@@ -3347,6 +3825,7 @@
    {
     "id": "2026-11-02-2",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Which years came from NCES, and a bare 4, scorecard, cluster-health, occupations, sources, timeline, index",
     "first": "The day's first fixes left two statements loose.",
     "pages": 7
@@ -3354,6 +3833,7 @@
    {
     "id": "2026-10-07-1",
     "date": "2026-10-07",
+    "kind": "data",
     "title": "A source churn never read, churn, sources",
     "first": "Was: churn credited the BLS payroll census (QCEW) as one of its two sources, and the sources page counted it among the pages QCEW feeds: nine of 23, with seven pages resting on a single dataset.",
     "pages": 2
@@ -3361,6 +3841,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -3368,6 +3849,7 @@
    {
     "id": "2026-10-04-6",
     "date": "2026-10-04",
+    "kind": "note",
     "title": "The corrections log is a page on this site, and dated notes sit below each headline",
     "first": "Was: every link to the corrections log, in each page’s methods block, on the front page and in chain’s register methods, opened this file as Markdown on GitHub, and the “What we got wrong” blocks named it as a file.",
     "pages": 1
@@ -3375,6 +3857,7 @@
    {
     "id": "2026-10-04-4",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "One name per county set, one status vocabulary, and who PIC is, index, chain, sources, peers",
     "first": "Chain's footprint, chain, index, sources.",
     "pages": 4
@@ -3382,6 +3865,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -3389,6 +3873,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -3396,6 +3881,7 @@
    {
     "id": "2026-09-30-5",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Two replication recipes that described a different computation",
     "first": "No published figure changed.",
     "pages": 1
@@ -3403,6 +3889,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -3410,6 +3897,7 @@
    {
     "id": "2026-09-30-1",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "More sentences that said more than their data",
     "first": "No figure changed.",
     "pages": 4
@@ -3417,6 +3905,7 @@
    {
     "id": "2026-09-29-1",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "Labels and cards that said more than their data",
     "first": "A review of the 2026-09-28 corrections found these beside them.",
     "pages": 5
@@ -3424,6 +3913,7 @@
    {
     "id": "2026-09-28-9",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Seven more statements on the corrected pages failed their own data",
     "first": "Codex re-read the pages corrected below against their own data.",
     "pages": 7
@@ -3431,6 +3921,7 @@
    {
     "id": "2026-09-12-1",
     "date": "2026-09-12",
+    "kind": "data",
     "title": "The bureau revised 2025 after first publication, and six pages had not followed",
     "first": "Was: Every 2025 employment figure on cluster-health, location-quotient, wages, accountability, the hub and the sources guide was the Bureau of Labor Statistics' first publication of that year. cluster-health printed 24,030 jobs in the three-industry register, a balanced-panel total of 23,457 after a fall of 802, industry moves of 824 down, 393 down and 461 up (a net fall of 756 on every published cell), 12,896 jobs in the two-sided pay set, and a national register of 857,188 jobs, down 5.8 percent against the region's 8.0 percent.",
     "pages": 6
@@ -3438,6 +3929,7 @@
    {
     "id": "2026-09-10-1",
     "date": "2026-09-10",
+    "kind": "data",
     "title": "Residence records, price gaps and source limits",
     "first": "Was: The labor-shed page said one group never traveled, treated adjacent residence as commuting, and ruled out a pandemic effect from a 2019 baseline.",
     "pages": 3
@@ -3445,6 +3937,7 @@
    {
     "id": "2026-09-08-12",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "The price page's second source",
     "first": "Was: The source registry listed only FRED for the price-spike page and counted nine pages as relying on a single registered dataset.",
     "pages": 2
@@ -3452,6 +3945,7 @@
    {
     "id": "2026-09-08-8",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Local metro membership",
     "first": "Was: The source guide described three metropolitan areas overlapping PIC-12 and said each extended outside the footprint.",
     "pages": 2
@@ -3459,6 +3953,7 @@
    {
     "id": "2026-09-08-5",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Federal categories and inflation",
     "first": "Was: Polymer contracting averaged $36.6M annually in 2025 dollars, making the $51.0M Tech Hub award about 1.4 years.",
     "pages": 4
@@ -3466,6 +3961,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -3473,6 +3969,7 @@
    {
     "id": "2026-09-01-10",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the lesson we told people to copy was wrong about its own record",
     "first": "The flagship self-correction misdescribed the error it teaches, sources.",
     "pages": 2
@@ -3480,6 +3977,7 @@
    {
     "id": "2026-09-01-9",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "a name that should not have been here, and a register that had stopped being rebuilt",
     "first": "A named company published as an unsuccessful applicant, timeline.",
     "pages": 5
@@ -3487,6 +3985,7 @@
    {
     "id": "2026-09-01-7",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the register behind the site, and a county in the wrong state",
     "first": "Sixty-four Michigan companies counted as Northeast Ohio, chain.",
     "pages": 4
@@ -3494,6 +3993,7 @@
    {
     "id": "2026-09-01-6",
     "date": "2026-09-01",
+    "kind": "note",
     "title": "the chart furniture, the least-governed surface",
     "first": "Two independent figure audits swept every chart on the site and found the same thing: the defects were not in the numbers.",
     "pages": 13
@@ -3501,6 +4001,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -3508,6 +4009,7 @@
    {
     "id": "2026-09-01-1",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "nine corrections from the full-site first-read pass",
     "first": "The register audit and a per-page re-derivation fleet finished sweeping every page.",
     "pages": 8
@@ -3515,6 +4017,7 @@
    {
     "id": "2026-08-29-6",
     "date": "2026-08-29",
+    "kind": "note",
     "title": "the replication guide did not replicate, sources",
     "first": "Two outside reviewers were given the rendered page and the public internet, and asked to do the one thing the page exists to make possible: rebuild the number it publishes.",
     "pages": 2
@@ -3524,6 +4027,7 @@
    {
     "id": "2026-12-14-5",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Wordings about firsts, scheduled dates, spans, placement and the table buttons, timeline, sources",
     "first": "Six notes and labels on the Timeline page, and two cards on the Sources page, said more than their records support.",
     "pages": 2
@@ -3531,6 +4035,7 @@
    {
     "id": "2026-12-13-1",
     "date": "2026-12-13",
+    "kind": "note",
     "title": "Wordings about dates, gaps and the newest input, timeline",
     "first": "The page said a scheduled date is what the award record says is due.",
     "pages": 1
@@ -3538,6 +4043,7 @@
    {
     "id": "2026-12-12-3",
     "date": "2026-12-12",
+    "kind": "data",
     "title": "When the 66 events start, timeline",
     "first": "The page said 66 events were delivered in the 34 months after the Tech Hub designation.",
     "pages": 1
@@ -3545,6 +4051,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -3552,6 +4059,7 @@
    {
     "id": "2026-12-03-14",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Timeline event count, accountability, sources, timeline",
     "first": "The source note counted 104 public events.",
     "pages": 3
@@ -3559,6 +4067,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -3566,6 +4075,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -3573,6 +4083,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -3580,6 +4091,7 @@
    {
     "id": "2026-12-02-9",
     "date": "2026-12-02",
+    "kind": "data",
     "title": "Documented events after 2016, timeline",
     "first": "The chart said nothing followed the last documented event.",
     "pages": 1
@@ -3587,6 +4099,7 @@
    {
     "id": "2026-11-02-2",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Which years came from NCES, and a bare 4, scorecard, cluster-health, occupations, sources, timeline, index",
     "first": "The day's first fixes left two statements loose.",
     "pages": 7
@@ -3594,6 +4107,7 @@
    {
     "id": "2026-11-02-1",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Caveats and sets stated where readers quote them, timeline, wages, cluster-health, location-quotient",
     "first": "Readers of the 1 November fixes found lines that were right but read wrong: two caveats sharing one reason, a set named narrower than it is, a clause that stopped short.",
     "pages": 4
@@ -3601,6 +4115,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -3608,6 +4123,7 @@
    {
     "id": "2026-10-05-2",
     "date": "2026-10-05",
+    "kind": "data",
     "title": "Dated wording, keyboard focus, hero contrast and the grant documents as sources, cost-scissors, revisions, sources, churn, cluster-health, accountability, scorecard, federal-money, chain, timeline, funding-map, every hero",
     "first": "No figure changed.",
     "pages": 11
@@ -3615,6 +4131,7 @@
    {
     "id": "2026-10-04-2",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Evidence states, bases and labels the October reviews found unsaid, funding-map, cluster-health, federal-money, timeline and five more",
     "first": "Found by the three external reviews of 4 and 5 October 2026.",
     "pages": 12
@@ -3622,6 +4139,7 @@
    {
     "id": "2026-10-04-1",
     "date": "2026-10-04",
+    "kind": "data",
     "title": "Footprint, concentration, link and tense fixes, peers, churn, cluster-health, laborshed, federal-money, location-quotient, timeline, sources, front page",
     "first": "No published figure changed.",
     "pages": 9
@@ -3629,6 +4147,7 @@
    {
     "id": "2026-09-30-3",
     "date": "2026-09-30",
+    "kind": "data",
     "title": "A seat called the winner, a title that stopped short, and a grantee named",
     "first": "No figure changed.",
     "pages": 4
@@ -3636,6 +4155,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -3643,6 +4163,7 @@
    {
     "id": "2026-09-28-5",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "The timeline printed seventeen times as a measured pace, from a before count that is a floor",
     "first": "Was: The pace band's headline read \"After the designation the public record filled seventeen times as fast\", and its lede called \"the seventeenfold gap\" a change of pace.",
     "pages": 1
@@ -3650,6 +4171,7 @@
    {
     "id": "2026-09-11-4",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Historical contributions are not blanket scientific firsts",
     "first": "Was: All twelve research rows were labeled scientific firsts, including the 1940 Ameripol product introduction.",
     "pages": 1
@@ -3657,6 +4179,7 @@
    {
     "id": "2026-09-11-1",
     "date": "2026-09-11",
+    "kind": "data",
     "title": "Documentary descriptions and event-count fallbacks",
     "first": "Was: The Atlas attributed all four teaching examples outside its census to chemistry or chemical-engineering filing codes.",
     "pages": 4
@@ -3664,6 +4187,7 @@
    {
     "id": "2026-09-10-2",
     "date": "2026-09-10",
+    "kind": "data",
     "title": "Publication controls and historical attribution",
     "first": "Was: The collaboration page said indexing delay was excluded because one university's overall indexed output rose.",
     "pages": 2
@@ -3671,6 +4195,7 @@
    {
     "id": "2026-09-01-12",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "thirty corrections from a re-derivation of every open finding",
     "first": "Every outstanding finding about the world was re-derived from primary sources before anything changed.",
     "pages": 10
@@ -3678,6 +4203,7 @@
    {
     "id": "2026-09-01-11",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "a removed row, and the count that moved with it",
     "first": "Was: earlier in the day a row recording a named company's unsuccessful application was rewritten to describe the decision without naming the applicant, and kept, because it was one of the 68 events behind the page's exact seventeenfold cadence.",
     "pages": 1
@@ -3685,6 +4211,7 @@
    {
     "id": "2026-09-01-9",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "a name that should not have been here, and a register that had stopped being rebuilt",
     "first": "A named company published as an unsuccessful applicant, timeline.",
     "pages": 5
@@ -3692,6 +4219,7 @@
    {
     "id": "2026-09-01-3",
     "date": "2026-09-01",
+    "kind": "data",
     "title": "the depth audit's second wave",
     "first": "The flip-risk pass finished its sweep of the remaining ten pages.",
     "pages": 8
@@ -3699,6 +4227,7 @@
    {
     "id": "2026-08-29-1",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "the NSF Engines figure, timeline",
     "first": "The NSF NEO-SMART award amount — timeline, published Was: the operating-record swimlane labelled the 14 July 2026 award \"NSF backs NEO-SMART with $160M\", and timeline/data/timeline.json event E205 was titled \"NSF awards the CWRU-led NEO-SMART Engine $160M\".",
     "pages": 2
@@ -3708,6 +4237,7 @@
    {
     "id": "2026-12-14-12",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "A chart description and a method sentence that pointed to what scripts draw, unanswered",
     "first": "With scripts off, the chart of reasons has no squares and the page lists no questions.",
     "pages": 1
@@ -3715,6 +4245,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -3722,6 +4253,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -3729,6 +4261,7 @@
    {
     "id": "2026-12-03-9",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Urban Institute portal credits, atlas, programs, sources, unanswered",
     "first": "Three portal entries lacked their licence fields.",
     "pages": 4
@@ -3736,6 +4269,7 @@
    {
     "id": "2026-12-03-8",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Script credit for the SBA award file, unanswered, sources",
     "first": "The Sources register said “Fetched by” beside the script for the SBA award file and the labor-certification disclosures used on the Unanswered page.",
     "pages": 2
@@ -3743,6 +4277,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -3752,6 +4287,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -3759,6 +4295,7 @@
    {
     "id": "2026-12-14-14",
     "date": "2026-12-14",
+    "kind": "note",
     "title": "Reproduce notes on Real wage and Value per worker, realwage, value-per-worker, sources",
     "first": "Six lines in the “Reproduce this” notes and on the Sources page were wrong.",
     "pages": 3
@@ -3766,6 +4303,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -3773,6 +4311,7 @@
    {
     "id": "2026-12-05-3",
     "date": "2026-12-05",
+    "kind": "note",
     "title": "JavaScript notice for the capital spending table, value-per-worker",
     "first": "The notice for readers without JavaScript said the tables needed it.",
     "pages": 1
@@ -3780,6 +4319,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -3787,6 +4327,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -3794,6 +4335,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -3803,6 +4345,7 @@
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
+    "kind": "note",
     "title": "The national level codes in the QCEW record, sources, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, value-per-worker, wages",
     "first": "The Reproduce this box on Accountability, Cluster health, Location quotient, Occupations, Peers, Real wage, Scorecard, Value per worker and Wages, and the QCEW notes on the Sources page, listed seven county level codes and then said “The US000 file uses 10, 11, 15, 16 and 18 for the same rungs.” Five codes cannot be the same rungs as seven.",
     "pages": 10
@@ -3810,6 +4353,7 @@
    {
     "id": "2026-12-14-3",
     "date": "2026-12-14",
+    "kind": "data",
     "title": "Wages: a withdrawn national total and the row definition, wages",
     "first": "The manufacturing figures file the page links still held the old national employment totals for 2025.",
     "pages": 1
@@ -3817,6 +4361,7 @@
    {
     "id": "2026-12-11-1",
     "date": "2026-12-11",
+    "kind": "note",
     "title": "What the method box counted",
     "first": "The method box said how many sentences on the page carry a written condition tying each one to its data.",
     "pages": 27
@@ -3824,6 +4369,7 @@
    {
     "id": "2026-12-04-2",
     "date": "2026-12-04",
+    "kind": "note",
     "title": "County codes and the former footprint, chain, churn, cluster-health, federal-money, laborshed, location-quotient, sources, wages",
     "first": "The geography row said the repository supplied none of the county codes readers might need.",
     "pages": 8
@@ -3831,6 +4377,7 @@
    {
     "id": "2026-12-03-13",
     "date": "2026-12-03",
+    "kind": "data",
     "title": "Disclosed county wage groups, accountability, cluster-health, location-quotient, occupations, peers, realwage, scorecard, sources, wages",
     "first": "The source note called the wage comparison complete.",
     "pages": 9
@@ -3838,6 +4385,7 @@
    {
     "id": "2026-12-03-12",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "Records and error reports",
     "first": "The shared method statement attributed its descriptions of people and organisations to public records alone.",
     "pages": 27
@@ -3845,6 +4393,7 @@
    {
     "id": "2026-12-03-5",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the claim checks read",
     "first": "The byline box said every numbered sentence was checked against its data.",
     "pages": 27
@@ -3852,6 +4401,7 @@
    {
     "id": "2026-12-03-4",
     "date": "2026-12-03",
+    "kind": "note",
     "title": "What the reproduction box and source register list",
     "first": "The box attributed every figure to a listed record and described the filters as exact for the page.",
     "pages": 24
@@ -3859,6 +4409,7 @@
    {
     "id": "2026-11-18-1",
     "date": "2026-11-18",
+    "kind": "data",
     "title": "Quarterly turnover, factory pay and coverage, churn, wages, laborshed, location-quotient, peers, index",
     "first": "Quarterly turnover, churn.",
     "pages": 6
@@ -3866,6 +4417,7 @@
    {
     "id": "2026-11-02-1",
     "date": "2026-11-02",
+    "kind": "data",
     "title": "Caveats and sets stated where readers quote them, timeline, wages, cluster-health, location-quotient",
     "first": "Readers of the 1 November fixes found lines that were right but read wrong: two caveats sharing one reason, a set named narrower than it is, a clause that stopped short.",
     "pages": 4
@@ -3873,6 +4425,7 @@
    {
     "id": "2026-11-01-1",
     "date": "2026-11-01",
+    "kind": "data",
     "title": "Wrong and misleading sentences readers found, location-quotient, patents, laborshed, timeline, churn, peers, programs, cluster-health, wages, cost-scissors, revisions, chain, atlas, scorecard",
     "first": "Fresh readers found sentences that contradicted their own page or invited the wrong reading.",
     "pages": 14
@@ -3880,6 +4433,7 @@
    {
     "id": "2026-09-30-2",
     "date": "2026-09-30",
+    "kind": "note",
     "title": "Mastheads that showed no data date, or the wrong one",
     "first": "Was: seven pages printed no \"Data as of\" date at all: churn, laborshed, realwage, revisions, wages, the front page and chain.",
     "pages": 12
@@ -3887,6 +4441,7 @@
    {
     "id": "2026-09-29-1",
     "date": "2026-09-29",
+    "kind": "data",
     "title": "Labels and cards that said more than their data",
     "first": "A review of the 2026-09-28 corrections found these beside them.",
     "pages": 5
@@ -3894,6 +4449,7 @@
    {
     "id": "2026-09-28-6",
     "date": "2026-09-28",
+    "kind": "data",
     "title": "Wages said pay was level with manufacturing, and it is two families that are not",
     "first": "Was: The wages headline read \"Against manufacturing, pay is level.\" The factory band was titled \"Against the factory next door, polymer pay is level\", called the pooled 0.99 times \"dead level with the factory next door\", and closed that polymer pay against the factories \"is ordinary\".",
     "pages": 2
@@ -3901,6 +4457,7 @@
    {
     "id": "2026-09-12-1",
     "date": "2026-09-12",
+    "kind": "data",
     "title": "The bureau revised 2025 after first publication, and six pages had not followed",
     "first": "Was: Every 2025 employment figure on cluster-health, location-quotient, wages, accountability, the hub and the sources guide was the Bureau of Labor Statistics' first publication of that year. cluster-health printed 24,030 jobs in the three-industry register, a balanced-panel total of 23,457 after a fall of 802, industry moves of 824 down, 393 down and 461 up (a net fall of 756 on every published cell), 12,896 jobs in the two-sided pay set, and a national register of 857,188 jobs, down 5.8 percent against the region's 8.0 percent.",
     "pages": 6
@@ -3908,6 +4465,7 @@
    {
     "id": "2026-09-08-4",
     "date": "2026-09-08",
+    "kind": "data",
     "title": "Wage geography and the meaning of a wage statistic",
     "first": "Was: The cost-adjusted comparison joined 2023 wages to prices with different metro boundaries.",
     "pages": 3
@@ -3915,6 +4473,7 @@
    {
     "id": "2026-08-29-3",
     "date": "2026-08-29",
+    "kind": "data",
     "title": "a hierarchy published as a flat list, wages",
     "first": "\"The typical polymer job pays 1.2 times\" — wages, published Was: the H1 read The typical polymer job pays 1.2 times what the average job in its county pays, and the hero card beside it read 1.21× / MEDIAN PREMIUM.",
     "pages": 1

@@ -207,7 +207,7 @@ return {async check(n, p) {
                   items: [...b.querySelectorAll("li")].map(li => [li.dataset.claims || "", t(li)])})),
                 quote: q ? {text: t(q.querySelector(".pv-quote-text")),
                             inBox: !!q.closest(".pv-made"),
-                            aboveCite: !!q.nextElementSibling?.classList.contains("pv-cite")} : null,
+                            aboveCite: !!q.nextElementSibling?.matches(".pv-cite, .pv-nocite")} : null,
                 words: words.map(d => ({open: d.open, summary: t(d.querySelector("summary")),
                   items: [...d.querySelectorAll("li")].map(li => [li.dataset.term, t(li)])})),
                 rest: norm(rest.textContent).toLowerCase(),
@@ -307,19 +307,23 @@ return {async check(n, p) {
       if (!mk.beside || !mk.toggle) probs.push("the made-and-checked box is not the byline's own toggle and panel");
       if (!mk.checks) probs.push("the made-and-checked box does not link to what the checks catch and miss");
       const short = longDate(rec.revised).replace(/ ([A-Z][a-z]{2})[a-z]* /, " $1 ");
-      for (const [what, got, date] of [["byline Revised", mk.revised, [rec.revised, short]],
-                                       ["cite version", mk.version, [rec.revised, longDate(rec.revised)]]])
-        if (!got || got[0] !== date[0] || got[1] !== date[1])
-          probs.push(`${what} reads ${got ? got.join(" / ") : "nothing"}, the recorded revision date is ${date.join(" / ")}`);
-      const head = `Swanson, J., Polymer Industry Cluster (${rec.revised.slice(0, 4)}). ${rec.title}${/[?!.]$/.test(rec.title) ? "" : "."}`;   // no "?." (1 Nov 2026)
-      if (!mk.cite || !mk.cite.startsWith(`Cite as: ${head}`)) probs.push(`cite line does not open "${head}"`);
+      if (!mk.revised || mk.revised[0] !== rec.revised || mk.revised[1] !== short)
+        probs.push(`byline Revised reads ${mk.revised ? mk.revised.join(" / ") : "nothing"}, the recorded revision date is ${rec.revised} / ${short}`);
+      if (DECLARED[n] === "INTERNAL") {
+        if (mk.cite) probs.push("INTERNAL page carries a Cite as line");
+      } else {
+        if (!mk.version || mk.version[0] !== rec.revised || mk.version[1] !== longDate(rec.revised))
+          probs.push(`cite version reads ${mk.version ? mk.version.join(" / ") : "nothing"}, the recorded revision date is ${rec.revised} / ${longDate(rec.revised)}`);
+        const head = `Swanson, J., Polymer Industry Cluster (${rec.revised.slice(0, 4)}). ${rec.title}${/[?!.]$/.test(rec.title) ? "" : "."}`;   // no "?." (1 Nov 2026)
+        if (!mk.cite || !mk.cite.startsWith(`Cite as: ${head}`)) probs.push(`cite line does not open "${head}"`);
+        if (!want) probs.push("cannot inspect the cite URL: CITATION.cff carries no url");
+        else if (!mk.url || mk.url[0] !== want || mk.url[1] !== want)
+          probs.push(`cite URL is ${mk.url ? mk.url[0] : "missing"}, the canonical URL is ${want}`);
+      }
       if (!mk.boxModels) probs.push("the made-and-checked box credits no model");
       else if (mk.boxModels !== mk.byModels)
         probs.push(`the box credits ${mk.boxModels}; the byline credits ${mk.byModels || "none"}`);
       if (!mk.doc.startsWith(rec.title)) probs.push(`cite title "${rec.title}" is not the page's own title "${mk.doc}"`);
-      if (!want) probs.push("cannot inspect the cite URL: CITATION.cff carries no url");
-      else if (!mk.url || mk.url[0] !== want || mk.url[1] !== want)
-        probs.push(`cite URL is ${mk.url ? mk.url[0] : "missing"}, the canonical URL is ${want}`);
     }
   }
   /* W4 reader furniture: see the note above GLOSS */
