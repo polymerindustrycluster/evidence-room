@@ -55,8 +55,7 @@ structure below. The gates hold a page by its kind, named by slug in `tools/_mod
 1. Masthead: one white bar. The colour PIC mark and the name are one link home; "All stories"
    and "Key figures" sit beside it on every page. A status flag if the page is not Published.
 2. Opening, on white: the question (one line), a headline of at most eight words, a standfirst of
-   at most 35 words that carries the precise claim and its limits (a page still on
-   `_data/pitch-pending.json` keeps its budget row), and the credit (below).
+   at most 35 words that carries the precise claim and its limits, and the credit (below).
 3. The opening chart: the story's best chart. No dark panel and no number tiles above it. On a
    390 x 844 screen, with the fonts loaded, its drawn marks show on the first screen: the whole
    chart, or at least 200 px of it when it is taller. The chart is never stretched to pass.
@@ -147,8 +146,10 @@ Folding is not hiding: folded text stays in the page, is searchable, and opens w
 
 - **Headlines in Fraunces**, self-hosted under `_shared/fonts/` with its licence, set by one
   variable (`--display`). Everything else in Lato.
-- **Five sizes at most** on a phone, chart text included; nothing below 12 px. The template uses
-  34, 21, 17 and 13 on a phone, and 56, 28, 21, 18 and 13 on a desktop.
+- **Five sizes at most** for visible HTML prose inside `<main>` on a phone (checked by
+  `tools/budget.mjs`, which skips SVG chart elements); nothing below 12 px anywhere including
+  charts (checked by `tools/textsize.mjs`). The template uses 34, 21, 17 and 13 on a phone, and
+  56, 28, 21, 18 and 13 on a desktop.
 - **Four text colours at most.** The template uses three: headings `#141A1C`, body text in brand
   charcoal `#585955`, and teal for links and emphasis. Chart colours are separate.
 - **One palette.** Chart fills and strokes come only from the colour tokens in
@@ -177,7 +178,9 @@ concrete examples are no longer blocked by per-page word caps.
 
 ## Claims and data checks
 
-Every derived number is checked against its source data by `_data/build/verify_claims.py`,
-`_data/build/verify_nouns.py`, `_data/build/verify_series.py`, and `_data/build/verify_consistency.py`.
-The temporary December 2026 frozen-number diff (`tools/numbers.mjs` against commit `4f1f213`) and
-`tools/onetap.mjs` were retired on 18 December 2026 (`DECISIONS.md`) once the layout migration ended.
+Registered automated assertions are checked against shipped source data by
+`_data/build/verify_claims.py` (document-quoted claims marked `manual` are skipped by automation),
+alongside `_data/build/verify_nouns.py`, `_data/build/verify_series.py`, and
+`_data/build/verify_consistency.py`. The temporary December 2026 frozen-number diff
+(`tools/numbers.mjs` against commit `4f1f213`) and `tools/onetap.mjs` were retired on
+18 December 2026 (`DECISIONS.md`) once the layout migration ended.
