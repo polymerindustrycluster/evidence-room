@@ -1205,7 +1205,7 @@ document.getElementById("defnote").innerHTML =
    line sits above the grey one only because it counts five counties and the grey seven,
    &ldquo;not because it measures anything different&rdquo;.<details class="pv-more"><summary>What changed</summary><span> It does measure something
    different. The grey line divides the disclosed counties&rsquo; paint jobs by the jobs of
-   all twelve PIC-12 counties; the teal line divides five counties&rsquo; paint jobs by those five
+   all twelve of PIC-12&rsquo;s counties; the teal line divides five counties&rsquo; paint jobs by those five
    counties&rsquo; own jobs. The sentence now says so, with the
    7.47&times; the seven disclosed counties read on the teal line&rsquo;s basis.
    </span></details></div><div class="entry">Correction, 4 October 2026: the footprint line near the top of this page said only

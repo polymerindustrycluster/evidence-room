@@ -62,7 +62,7 @@
       "falsified_if": "Another industry tops paint in any year, paint's lead over second place drops to 1.8x or below in any year, or paint reads 4.8x or below in any year.",
       "counts": [
         {"figure": "4.8×", "noun": "Paint stayed above"},
-        {"figure": "1.8 times", "noun": "next line"}
+        {"figure": "1.8 times", "noun": ["next line", "every year"]}
       ]
     },
     {
@@ -309,7 +309,7 @@
       "counts": [
         {"figure": "a region of 1.89 million", "noun": "4,542 jobs"},
         {"figure": "about one in four hundred", "noun": "1.89 million"},
-        {"figure": "28,256", "noun": "million jobs"},
+        {"figure": "28,256", "noun": ["million jobs", "cluster count"]},
         {"figure": "1.89 million jobs", "noun": "28,256"},
         {"figure": "one in seventy", "noun": "million jobs"},
         {"figure": "4,542 of those", "noun": "Paint is"},
@@ -351,8 +351,8 @@
       "assert": "(lambda ys: (lambda f, l: all(len([c for c in D['composite'] if c['naics']==n and c['year']==y and c['lq']]) == 1 for n in [x['code'] for x in D['naics']] for y in (min(ys), max(ys))) and tofixed(f('3252'), 2) == '1.20' and tofixed(l('3252'), 2) == '1.80' and tofixed(f('3262'), 2) == '2.76' and tofixed(l('3262'), 2) == '2.79' and l('3261') < f('3261') and all(abs(l(n)-f(n)) < abs(l('3252')-f('3252')) for n in ('325','326','3261','3262')))(lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==min(ys)), lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==max(ys))))(sorted(set(c['year'] for c in D['composite'])))",
       "counts": [
         {"figure": "1.20×", "noun": "Resin climbed"},
-        {"figure": "1.80×", "noun": "non-paint lines"},
-        {"figure": "2.79×", "noun": "about level"}
+        {"figure": "1.80×", "noun": ["non-paint lines", "resin"]},
+        {"figure": "2.79×", "noun": ["about level", "rubber products"]}
       ],
       "actual": "sorted((n['code'], tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==min(x['year'] for x in D['composite'])), 2), tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==max(x['year'] for x in D['composite'])), 2)) for n in D['naics'])",
       "falsified_if": "Any series goes withheld in either endpoint year, which would print a right-hand label with no reading in it. Or resin's 2015 value stops rounding to 1.20 or its 2025 value to 1.80, or resin stops being the furthest-moving of the five context series, or rubber products stop rounding to 2.76 and 2.79, or plastics products stop ending below their 2015 reading. Restated 2026-12-24 for PIC-18."

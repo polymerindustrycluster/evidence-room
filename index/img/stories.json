@@ -45,7 +45,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "c5024218d4886f134739d5b28e848b3312a48f52adefd7f5279b56e6840f2a31",
+    "inputs": "eba4cc90fb8bb0f7e33b7819010669b81ae7b61fa008a2c7a21ee29a303c9d84",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the eighteen-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.72 times the national share, more than twice the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
       "value": "At least 5.72×",
@@ -171,7 +171,7 @@
     }
   },
   "sources": {
-    "inputs": "41b5da08e58284f2b4a3886d17a2e1c217291bfb54c9a304090f0989c69b72b1",
+    "inputs": "774a0f350102ef5dab34f8c695f8e195dcc3814327181bc6273ba822410cb192",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
