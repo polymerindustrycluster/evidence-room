@@ -1,0 +1,270 @@
+{
+ "meta": {
+  "status": "PUBLISHED",
+  "title": "The regional staffing estimate on the occupations page",
+  "source": "BLS QCEW 2024 annual averages, private ownership, NAICS 326, by county; national staffing shares from the BLS National Employment Matrix; for projection_region, BLS QCEW 2022 (NAICS 31-33, private) and the state's 2022-2032 industry projections",
+  "row": "one county: private plastics-and-rubber jobs and workplaces in 2024; a null job count is withheld by the bureau, never zero",
+  "fetched": "2026-12-24",
+  "footprint": {
+   "key": "pic18",
+   "n": 18,
+   "label": "PIC-18",
+   "counties": [
+    "Ashland",
+    "Ashtabula",
+    "Columbiana",
+    "Cuyahoga",
+    "Erie",
+    "Geauga",
+    "Huron",
+    "Lake",
+    "Lorain",
+    "Mahoning",
+    "Medina",
+    "Portage",
+    "Richland",
+    "Stark",
+    "Summit",
+    "Trumbull",
+    "Tuscarawas",
+    "Wayne"
+   ],
+   "note": "PIC’s 18-county footprint from 2026-11-03: the NEO-SMART region, equal to the JobsOhio Team NEO (14) and Lake to River (4) regions. Used for federal-data pages from that date.",
+   "differs": "Adds Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas to PIC-12, which it contains. Against the vault’s NEO-14 it adds Ashland, Ashtabula, Columbiana, Erie and Trumbull and leaves out Crawford; the two share thirteen counties."
+  }
+ },
+ "region": {
+  "year": 2024,
+  "naics": "326",
+  "emp": 22696,
+  "is_floor": true,
+  "counties_counted": 16,
+  "n_counties": 18,
+  "withheld": [
+   {
+    "area": "39043",
+    "name": "Erie",
+    "estabs": 1,
+    "emp_prior_year": null
+   },
+   {
+    "area": "39139",
+    "name": "Richland",
+    "estabs": 6,
+    "emp_prior_year": 1201
+   }
+  ],
+  "footprint": "PIC-18",
+  "setters_share_pct": 10.9,
+  "setters_estimate": 2500,
+  "eng_sci_share_pct": 4.2,
+  "eng_sci_estimate": 950,
+  "counties": [
+   {
+    "area": "39005",
+    "name": "Ashland",
+    "estabs": 6,
+    "emp": 539
+   },
+   {
+    "area": "39007",
+    "name": "Ashtabula",
+    "estabs": 19,
+    "emp": 1428
+   },
+   {
+    "area": "39029",
+    "name": "Columbiana",
+    "estabs": 7,
+    "emp": 844
+   },
+   {
+    "area": "39035",
+    "name": "Cuyahoga",
+    "estabs": 69,
+    "emp": 2192
+   },
+   {
+    "area": "39043",
+    "name": "Erie",
+    "estabs": 1,
+    "emp": null
+   },
+   {
+    "area": "39055",
+    "name": "Geauga",
+    "estabs": 28,
+    "emp": 1871
+   },
+   {
+    "area": "39077",
+    "name": "Huron",
+    "estabs": 13,
+    "emp": 1185
+   },
+   {
+    "area": "39085",
+    "name": "Lake",
+    "estabs": 23,
+    "emp": 1278
+   },
+   {
+    "area": "39093",
+    "name": "Lorain",
+    "estabs": 19,
+    "emp": 849
+   },
+   {
+    "area": "39099",
+    "name": "Mahoning",
+    "estabs": 19,
+    "emp": 627
+   },
+   {
+    "area": "39103",
+    "name": "Medina",
+    "estabs": 23,
+    "emp": 1179
+   },
+   {
+    "area": "39133",
+    "name": "Portage",
+    "estabs": 40,
+    "emp": 2950
+   },
+   {
+    "area": "39139",
+    "name": "Richland",
+    "estabs": 6,
+    "emp": null
+   },
+   {
+    "area": "39151",
+    "name": "Stark",
+    "estabs": 29,
+    "emp": 1192
+   },
+   {
+    "area": "39153",
+    "name": "Summit",
+    "estabs": 77,
+    "emp": 3960
+   },
+   {
+    "area": "39155",
+    "name": "Trumbull",
+    "estabs": 13,
+    "emp": 332
+   },
+   {
+    "area": "39157",
+    "name": "Tuscarawas",
+    "estabs": 23,
+    "emp": 1534
+   },
+   {
+    "area": "39169",
+    "name": "Wayne",
+    "estabs": 16,
+    "emp": 736
+   }
+  ]
+ },
+ "projection_region": {
+  "year": 2022,
+  "state_factory_jobs": 259556,
+  "pic18_factory_jobs": 259547,
+  "counties": [
+   {
+    "area": "39005",
+    "name": "Ashland",
+    "factory_jobs": 3886
+   },
+   {
+    "area": "39007",
+    "name": "Ashtabula",
+    "factory_jobs": 7579
+   },
+   {
+    "area": "39029",
+    "name": "Columbiana",
+    "factory_jobs": 6122
+   },
+   {
+    "area": "39035",
+    "name": "Cuyahoga",
+    "factory_jobs": 64784
+   },
+   {
+    "area": "39043",
+    "name": "Erie",
+    "factory_jobs": 5553
+   },
+   {
+    "area": "39055",
+    "name": "Geauga",
+    "factory_jobs": 7192
+   },
+   {
+    "area": "39077",
+    "name": "Huron",
+    "factory_jobs": 6197
+   },
+   {
+    "area": "39085",
+    "name": "Lake",
+    "factory_jobs": 21136
+   },
+   {
+    "area": "39093",
+    "name": "Lorain",
+    "factory_jobs": 15696
+   },
+   {
+    "area": "39099",
+    "name": "Mahoning",
+    "factory_jobs": 9493
+   },
+   {
+    "area": "39103",
+    "name": "Medina",
+    "factory_jobs": 8925
+   },
+   {
+    "area": "39133",
+    "name": "Portage",
+    "factory_jobs": 10251
+   },
+   {
+    "area": "39139",
+    "name": "Richland",
+    "factory_jobs": 9351
+   },
+   {
+    "area": "39151",
+    "name": "Stark",
+    "factory_jobs": 24262
+   },
+   {
+    "area": "39153",
+    "name": "Summit",
+    "factory_jobs": 27293
+   },
+   {
+    "area": "39155",
+    "name": "Trumbull",
+    "factory_jobs": 8325
+   },
+   {
+    "area": "39157",
+    "name": "Tuscarawas",
+    "factory_jobs": 8676
+   },
+   {
+    "area": "39169",
+    "name": "Wayne",
+    "factory_jobs": 14826
+   }
+  ]
+ }
+}

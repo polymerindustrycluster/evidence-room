@@ -6,6 +6,8 @@
     {"pages": ["laborshed"], "pattern": "In four counties, among them Summit", "correction": "2026-12-24 Laborshed moves from PIC-12 to PIC-18"},
     {"pages": ["laborshed"], "pattern": "six other states for residents[’'] jobs", "correction": "2026-12-24 Laborshed moves from PIC-12 to PIC-18"},
     {"pages": ["laborshed"], "pattern": "work in seven states", "correction": "2026-12-24 Laborshed moves from PIC-12 to PIC-18"},
+    {"pages": ["occupations"], "pattern": "twelve Northeast Ohio counties[’'] ", "correction": "2026-12-24 Occupations staffing estimate moves from PIC-12 to PIC-18"},
+    {"pages": ["occupations"], "pattern": "twelve Polymer Industry Cluster counties", "correction": "2026-12-24 Occupations staffing estimate moves from PIC-12 to PIC-18"},
     {"pages": ["wages"], "pattern": "happened in just one place, Stark County", "correction": "2026-12-24 Wages move from PIC-12 to PIC-18"},
     {"pages": ["wages"], "pattern": "about one in six private manufacturing jobs", "correction": "2026-12-24 Wages move from PIC-12 to PIC-18"},
     {"pages": ["wages"], "pattern": "the eleven highest pay ratios", "correction": "2026-12-24 Wages move from PIC-12 to PIC-18"},

@@ -11,7 +11,7 @@ Sources: BLS Employment Projections National Employment Matrix (2024–34, indus
 BLS Occupational Employment and Wage Statistics, May 2024, metropolitan and national files;
 O*NET 30.3 (U.S. Department of Labor, CC BY 4.0); IPEDS completions by CIP via the Urban
 Institute Education Data API, with 2020 and 2021 re-filed a year back and 2022, which the mirror
-never served, read from the NCES completions files (see `_data/build/ipeds_mirror_fix.py`); BLS QCEW 2024 (one regional estimate); Ohio Department of Job
+never served, read from the NCES completions files (see `_data/build/ipeds_mirror_fix.py`); BLS QCEW 2024, retrieved 24 December 2026 (one regional estimate); Ohio Department of Job
 and Family Services 2022–2032 occupation projections (JobsOhio Northeast).
 
 **What a row is:** one detailed occupation (six-digit SOC code) — its share of national
@@ -24,8 +24,9 @@ index.html          page shell (hero, five bands, closer, footer)
 styles.css          page-local chrome: figure titles, occupation selector, stat band,
                     band tint, mobile re-layout override
 app.js              five charts (desktop + mobile forms), selector, table twins
-claims.json         26 assertions, all machine-checked against data/viz-data.json
-data/viz-data.json  THE DATA (59 KB). Edit the builder, not this.
+claims.json         33 assertions, all machine-checked against the two data files
+data/viz-data.json  THE DATA (60 KB). Edit the builder, not this.
+data/staffing-estimate.json  the one county-scoped figure, with its own pull date. Same builder.
 shots/              desktop.png, mobile.png
 ```
 
@@ -38,7 +39,7 @@ python fetch_oews.py              # metro wages — the occupation SET is define
 python fetch_oews_national.py     # national wages, same set (reads oews.json)
 python fetch_onet_education.py    # O*NET title, Job Zone, education (reads oews.json)
 python fetch_ipeds_cip.py         # degrees by CIP (already wired site-wide)
-python derive_occupations.py      # -> ../../occupations/data/viz-data.json
+python derive_occupations.py      # -> viz-data.json and staffing-estimate.json in ../../occupations/data/
 ```
 
 The occupation set lives in ONE place — the `SOC` dictionary in `fetch_oews.py`. The
@@ -49,12 +50,14 @@ rest of the industry's fourteen largest occupations by national staffing share.
 
 ## Read before quoting anything from this page
 
-- **The metros are never summed and never called PIC-12.** Akron, Cleveland, Canton-Massillon
-  and Youngstown-Warren neither nest inside nor tile the twelve counties.
+- **The metros are never summed and never called PIC-18.** Akron, Cleveland, Canton-Massillon
+  and Youngstown-Warren neither nest inside nor tile the eighteen counties.
 - **The wages are all-industry.** A metro's median for a chemist is across every industry that
   employs one, not what a plastics plant pays. The staffing shares are national.
-- **The regional occupation counts are estimates** — national shares × the twelve counties'
-  2024 industry employment — under a stated assumption. The sentence says so.
+- **The regional occupation counts are estimates** — national shares × the 2024
+  industry jobs the bureau publishes for 16 of the 18 PIC-18 counties (22,696) — under a stated
+  assumption. Erie and Richland are withheld, so that job count is a floor. The sentence says so.
+  Until 24 December 2026 the estimate used PIC-12 (18,594 jobs, about 2,000 and 780 workers).
 - **Withheld is withheld, never zero.** Tire builders are published for none of the four
   metros; the page says so rather than drawing a zero.
 - **O*NET is not a requirement and not regional.** The education distribution is what surveyed
@@ -69,7 +72,10 @@ rest of the industry's fourteen largest occupations by national staffing share.
   people rather than about codes, confirm against the universities' own conferral counts
   (see the interview ask below).
 - **The projected openings are a projection** — a modelled path with no confidence band, for
-  the eighteen-county JobsOhio Northeast region, a superset of the footprint.
+  the JobsOhio Northeast region. The state's workbook lists no counties, and the state's October
+  2024 map shows a 14-county Northeast (Ashtabula, Columbiana, Mahoning and Trumbull apart). The
+  workbook still covers eighteen: its 2022 factory jobs are 259,556, against 259,547 in PIC-18 and
+  228,028 in those fourteen (BLS QCEW). The builder stops if the match breaks.
 - **The occupation selector** highlights one SOC row across the mix, pay and education
   charts and recomposes one templated sentence. Claims guard the DEFAULT sentence and the
   data join; per-occupation variants recompose from the same guarded fields.
