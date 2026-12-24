@@ -11,7 +11,7 @@ THE CENTRAL PROBLEM THIS FILE SOLVES
   claim; metro comparison is the interesting one that needs the caveat attached.
 """
 import json, os, collections
-from footprints import PIC12, META
+from footprints import PIC18, META
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -20,8 +20,8 @@ SRC = json.load(open(os.path.join(RAW, "peers.json"), encoding="utf-8"))
 T, ROWS = SRC["titles"], SRC["rows"]
 CROSS = SRC["meta"]["cross_year"]
 AKRON, OHIO, US = "C1042", "39000", "US000"
-FOOTPRINT = "pic12"
-NEO = set(PIC12)
+FOOTPRINT = "pic18"  # DECISIONS.md, 3 November 2026
+NEO = set(PIC18)
 
 
 def kind(a):
@@ -140,7 +140,7 @@ for naics in ("326", "3262"):
     top = [r["area"] for r in sorted(
         [x for x in idx[(CROSS, naics, "metro")] if not x["suppressed"] and x["emp"]],
         key=lambda r: -r["emp"])[:30]]
-    for a in set(top) | {AKRON}:
+    for a in sorted(set(top) | {AKRON}):
         s = peer_pool.get((naics, a))
         if s and len(s) >= 8:
             keep[f"{naics}|{a}"] = {"naics": naics, "area": a, "name": T.get(a, a),
@@ -154,6 +154,14 @@ out["footprint_counties"] = [
     {"area": r["area"], "name": r["name"], "emp": r["emp"], "lq": r["lq"],
      "rank": i, "of": len(cty_ranked)}
     for i, r in enumerate(cty_ranked, 1) if r["area"] in NEO]
+# The regional total is a floor when BLS withholds one of its counties, so name the withheld ones.
+out["footprint_withheld"] = sorted(
+    [{"area": r["area"], "name": r["name"], "estabs": r["estabs"]}
+     for r in idx[(CROSS, "326", "county")] if r["area"] in NEO and r["suppressed"]],
+    key=lambda r: r["area"])
+seen = {r["area"] for r in out["footprint_counties"] + out["footprint_withheld"]}
+if seen != NEO:
+    raise SystemExit(f"derive_peers: no {CROSS} row for {sorted(NEO - seen)}; re-run fetch_peers.py")
 
 p = os.path.join(WEB, "peers", "data", "peers.json")
 os.makedirs(os.path.dirname(p), exist_ok=True)

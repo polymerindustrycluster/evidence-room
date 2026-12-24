@@ -11,6 +11,14 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Rankings move from PIC-12 to PIC-18, *peers, index*
+
+**Correction, 24 December 2026:** The regional total on this page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The region held at least 22,696 of Ohio’s 54,846 plastics and rubber jobs in 2024, or 41 percent, not 18,594 or 34 percent. The total was complete for the twelve counties. It is now a floor, because the bureau withholds Erie and Richland counties, and the page says so where it said every county was disclosed. No state or metro rank changes, and no figure published before was revised.
+
+The front page’s table of job counts carries the new total and marks it as covering eighteen counties. Its county picker now counts this story for the six added counties. Cluster health and the Scorecard still use the twelve counties and keep 18,594 until they move.
+
+Affected pages: *peers, index*.
+
 ## 2026-12-24 — Laborshed moves from PIC-12 to PIC-18, *laborshed, index, key-figures, sources*
 
 **Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. In 2022 residents of the eighteen held 89.2 percent of the jobs there (1,711,804 of 1,918,149); for the twelve it was 87.8 percent. Both figures are for 2022, so the rise comes from the wider region, not from a change in where people live or work. Still no county’s own residents held 70 percent.
