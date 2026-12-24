@@ -37,6 +37,7 @@ import ast
 from functools import lru_cache
 from pathlib import Path
 
+import glob
 import hashlib
 import json
 import os
@@ -954,6 +955,17 @@ def check_hub(arts: list[str]) -> None:
                 err("hub", name, f"expected one per story: missing {dict(wanted - got)}, extra {dict(got - wanted)}")
         if not re.search(r'<a href="\.\./key-figures/" data-listed="key-figures">', blob):
             err("hub", "key-figures", "missing its listed link in the hub record strip")
+
+        # The county picker reads each card's county set, so it must match the page's own data.
+        geos = {slug: geo for group in story_groups().values() for slug, geo in group.items()}
+        for slug, geo in geos.items():
+            for path in sorted(glob.glob(os.path.join(WEB, slug, "data", "*.json"))):
+                data = load_json(path)
+                meta = data.get("meta") if isinstance(data, dict) else None
+                own = meta.get("footprint") if isinstance(meta, dict) else None
+                key = own.get("key") if isinstance(own, dict) else None
+                if key and key != geo:
+                    err("hub", slug, f"index/story-order.json says {geo}, but its {os.path.basename(path)} covers {key}")
 
     # The source guide uses this census; the story cards use the page folders directly.
     counts_path = os.path.join(hub, "data", "counts.json")

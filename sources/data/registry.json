@@ -90,7 +90,7 @@
     ],
     [
      "wage_comparison",
-     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
+     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Erie, Richland and Trumbull each lack a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
     ],
     [
      "cluster_health_workplaces",
