@@ -1,20 +1,40 @@
 {
  "meta": {
   "status": "PUBLISHED",
-  "fetched": "2026-11-18",
-  "baseline_retrieved": "2026-08-30",
-  "payroll_and_jobs_retrieved": "2026-11-18",
+  "fetched": "2026-12-24",
+  "baseline_retrieved": "2026-12-24",
+  "payroll_and_jobs_retrieved": "2026-12-24",
   "source": "BLS QCEW annual averages, data.bls.gov, fetched live; own_code 5 for industries, own_code 0 for the all-industry county totals",
   "year": 2025,
   "row": "one county: private manufacturing (NAICS 31-33) average weekly wage and employment, beside the county all-ownership all-industry average wage.",
   "why": "The pay pages compare polymer to the ALL-JOBS average, which cannot separate a polymer premium from a factory premium. Manufacturing as a whole is the comparator that separates them."
  },
  "counties": {
+  "Ashland": {
+   "fips": "39005",
+   "mfg_weekly_wage": 1197,
+   "mfg_emp": 3096,
+   "all_weekly_wage": 969,
+   "payroll_and_jobs": {
+    "31-33": [
+     192694742,
+     3096
+    ],
+    "325": [
+     15256960,
+     204
+    ],
+    "326": [
+     28945975,
+     493
+    ]
+   }
+  },
   "Ashtabula": {
    "fips": "39007",
    "mfg_weekly_wage": 1259,
-   "mfg_emp": 6755,
-   "all_weekly_wage": 955,
+   "mfg_emp": 6756,
+   "all_weekly_wage": 954,
    "payroll_and_jobs": {
     "31-33": [
      442279514,
@@ -30,10 +50,30 @@
     ]
    }
   },
+  "Columbiana": {
+   "fips": "39029",
+   "mfg_weekly_wage": 1149,
+   "mfg_emp": 5824,
+   "all_weekly_wage": 985,
+   "payroll_and_jobs": {
+    "31-33": [
+     347856366,
+     5824
+    ],
+    "325": [
+     3369892,
+     43
+    ],
+    "326": [
+     34264341,
+     693
+    ]
+   }
+  },
   "Cuyahoga": {
    "fips": "39035",
-   "mfg_weekly_wage": 1687,
-   "mfg_emp": 63761,
+   "mfg_weekly_wage": 1686,
+   "mfg_emp": 63799,
    "all_weekly_wage": 1486,
    "payroll_and_jobs": {
     "31-33": [
@@ -47,6 +87,22 @@
     "326": [
      136318653,
      2037
+    ]
+   }
+  },
+  "Erie": {
+   "fips": "39043",
+   "mfg_weekly_wage": 1399,
+   "mfg_emp": 5398,
+   "all_weekly_wage": 1002,
+   "payroll_and_jobs": {
+    "31-33": [
+     392643083,
+     5398
+    ],
+    "325": [
+     37324794,
+     518
     ]
    }
   },
@@ -67,6 +123,26 @@
     "326": [
      127275177,
      1865
+    ]
+   }
+  },
+  "Huron": {
+   "fips": "39077",
+   "mfg_weekly_wage": 1211,
+   "mfg_emp": 6110,
+   "all_weekly_wage": 1066,
+   "payroll_and_jobs": {
+    "31-33": [
+     384837438,
+     6110
+    ],
+    "325": [
+     14763429,
+     170
+    ],
+    "326": [
+     72630702,
+     1192
     ]
    }
   },
@@ -92,8 +168,8 @@
   },
   "Lorain": {
    "fips": "39093",
-   "mfg_weekly_wage": 1455,
-   "mfg_emp": 15342,
+   "mfg_weekly_wage": 1454,
+   "mfg_emp": 15360,
    "all_weekly_wage": 1116,
    "payroll_and_jobs": {
     "31-33": [
@@ -113,7 +189,7 @@
   "Mahoning": {
    "fips": "39099",
    "mfg_weekly_wage": 1305,
-   "mfg_emp": 9844,
+   "mfg_emp": 9846,
    "all_weekly_wage": 1036,
    "payroll_and_jobs": {
     "31-33": [
@@ -132,7 +208,7 @@
   },
   "Medina": {
    "fips": "39103",
-   "mfg_weekly_wage": 1387,
+   "mfg_weekly_wage": 1388,
    "mfg_emp": 8932,
    "all_weekly_wage": 1160,
    "payroll_and_jobs": {
@@ -153,8 +229,8 @@
   "Portage": {
    "fips": "39133",
    "mfg_weekly_wage": 1463,
-   "mfg_emp": 10310,
-   "all_weekly_wage": 1172,
+   "mfg_emp": 10309,
+   "all_weekly_wage": 1171,
    "payroll_and_jobs": {
     "31-33": [
      784245150,
@@ -170,10 +246,26 @@
     ]
    }
   },
+  "Richland": {
+   "fips": "39139",
+   "mfg_weekly_wage": 1266,
+   "mfg_emp": 9401,
+   "all_weekly_wage": 1016,
+   "payroll_and_jobs": {
+    "31-33": [
+     618995268,
+     9401
+    ],
+    "325": [
+     2798622,
+     52
+    ]
+   }
+  },
   "Stark": {
    "fips": "39151",
    "mfg_weekly_wage": 1415,
-   "mfg_emp": 23960,
+   "mfg_emp": 23966,
    "all_weekly_wage": 1103,
    "payroll_and_jobs": {
     "31-33": [
@@ -192,8 +284,8 @@
   },
   "Summit": {
    "fips": "39153",
-   "mfg_weekly_wage": 1391,
-   "mfg_emp": 26152,
+   "mfg_weekly_wage": 1392,
+   "mfg_emp": 26155,
    "all_weekly_wage": 1256,
    "payroll_and_jobs": {
     "31-33": [
@@ -213,7 +305,7 @@
   "Trumbull": {
    "fips": "39155",
    "mfg_weekly_wage": 1569,
-   "mfg_emp": 10196,
+   "mfg_emp": 10197,
    "all_weekly_wage": 1031,
    "payroll_and_jobs": {
     "31-33": [
@@ -226,10 +318,30 @@
     ]
    }
   },
+  "Tuscarawas": {
+   "fips": "39157",
+   "mfg_weekly_wage": 1302,
+   "mfg_emp": 8885,
+   "all_weekly_wage": 1027,
+   "payroll_and_jobs": {
+    "31-33": [
+     601482250,
+     8885
+    ],
+    "325": [
+     43469048,
+     444
+    ],
+    "326": [
+     102336232,
+     1561
+    ]
+   }
+  },
   "Wayne": {
    "fips": "39169",
    "mfg_weekly_wage": 1393,
-   "mfg_emp": 13576,
+   "mfg_emp": 13577,
    "all_weekly_wage": 1146,
    "payroll_and_jobs": {
     "31-33": [

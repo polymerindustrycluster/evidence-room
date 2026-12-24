@@ -30,7 +30,6 @@ def out(artifact, name, obj):
 # FEDERAL-data pages: PIC-12. QWI and QCEW are keyed on the 3-digit county code.
 FOOTPRINT = "pic12"
 NEO = {c[2:]: n for c, n in PIC12.items()}
-FIPS5 = set(PIC12)
 
 # ------------------------------------------------------------------ 1. CHURN
 print("churn")
@@ -167,56 +166,9 @@ out("cost-scissors", "scissors.json", {
 print(f"  {len(scissors)} series, indexed to {BASE}")
 
 # ------------------------------------------------- 3. WAGES vs CONCENTRATION
-print("patents-payroll")
-qcew = load("qcew.json")
-idx = {(r["year"], r["area"], r["own"], r["naics"]): r for r in qcew}
-NAMES = {r["area"]: r["area_name"] for r in qcew}
-YEARS = sorted({r["year"] for r in qcew})
-LATEST = YEARS[-1]
-NA = [("325", "Chemical manufacturing"), ("3252", "Resin, synthetic rubber & fibers"),
-      ("3255", "Paint, coating & adhesive"), ("326", "Plastics & rubber products"),
-      ("3261", "Plastics products"), ("3262", "Rubber products")]
-wage_rows, trend = [], []
-for y in YEARS:
-    us_all = idx.get((y, "US000", "5", "10"))
-    for naics, label in NA:
-        us = idx.get((y, "US000", "5", naics))
-        if us and us["weekly_wage"]:
-            trend.append({"year": y, "naics": naics, "label": label, "area": "US000",
-                          "name": "United States", "weekly_wage": us["weekly_wage"],
-                          "emp": us["emp"]})
-        for a in [k for k in NAMES if k in FIPS5]:
-            r = idx.get((y, a, "5", naics))
-            if not r or r["disclosure"] == "N" or not r["weekly_wage"]:
-                continue
-            rec = {"year": y, "naics": naics, "label": label, "area": a,
-                   "name": NAMES[a], "weekly_wage": r["weekly_wage"], "emp": r["emp"],
-                   "lq": r["lq_bls"],
-                   "vs_us": round(r["weekly_wage"] / us["weekly_wage"], 4)
-                            if us and us["weekly_wage"] else None,
-                   "vs_local_all": round(r["weekly_wage"] / idx[(y, a, "0", "10")]["weekly_wage"], 4)
-                            if idx.get((y, a, "0", "10")) and idx[(y, a, "0", "10")]["weekly_wage"] else None}
-            if y == LATEST:
-                wage_rows.append(rec)
-            trend.append(rec)
-out("wages", "wages.json", {
-    "meta": {"status": "PUBLISHED",
-             "source": "BLS QCEW annual averages",
-             # Masthead date: the newest input this page reads. Not in the raw pull's own
-             # meta; wages/README.md records that the 2025 averages were re-read from the
-             # bureau on 11 September 2026 (mfg.json, the page's other file, is 2026-08-30).
-             "fetched": "2026-09-11",
-             "footprint": META[FOOTPRINT],
-             "row": "one (year, area, NAICS) cell; weekly_wage is average weekly wage "
-                    "per covered job, not a salary and not per person",
-             "latest": LATEST,
-             "measures": {"vs_us": "county weekly wage ÷ the same industry nationally",
-                          "vs_local_all": "county weekly wage ÷ that county's all-industry "
-                                          "average: does the cluster pay above its own town"},
-             "caution": "Average weekly wage moves with hours and with the mix of occupations, "
-                        "not only with pay rates."},
-    "latest_rows": wage_rows, "trend": trend})
-print(f"  {len(wage_rows)} latest-year rows, {len(trend)} trend rows")
+# Its own script since 2026-12-24: the page is on PIC-18, the ones left here are not.
+from derive_wages import derive as derive_wages
+out("wages", "wages.json", derive_wages(load("qcew.json")))
 
 # ------------------------------------------------------------ 4. FEDERAL MONEY
 # A scoped producer also permits federal-only rebuilding from a private raw directory.

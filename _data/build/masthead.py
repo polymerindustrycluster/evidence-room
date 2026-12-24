@@ -55,7 +55,7 @@ UNCARDED = {
 # derive_sources.py reads these page files when building registry.json.
 EXTRA_READS = {
     "key-figures": ["index/data/counts.json"],
-    "sources": ["index/data/counts.json", "wages/data/wages.json", "laborshed/data/laborshed.json",
+    "sources": ["index/data/counts.json", "_data/reference/wages-pic12.json", "laborshed/data/laborshed.json",
                 "laborshed/data/bench.json", "timeline/data/timeline.json",
                 "revisions/data/revisions.json", "peers/data/peers.json",
                 "occupations/data/viz-data.json", "location-quotient/data/lq.json",

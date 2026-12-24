@@ -136,7 +136,7 @@ for (const name of [all, ...FP.counties]) {
 }
 document.getElementById("cover-count").insertAdjacentHTML("afterend", PV.differsLink());
 document.getElementById("premtable").innerHTML = tableView("prem",
-  "Weekly pay across twelve Northeast Ohio counties, 2025, as a multiple of all local jobs and the same US private industry. Groups include their subgroups. Adding jobs double counts some workers.",
+  "Weekly pay across eighteen Northeast Ohio counties, 2025, as a multiple of all local jobs and the same US private industry. Groups include their subgroups. Adding jobs double counts some workers.",
   ["County and industry", "Local", "US", "Weekly", "Jobs"],
   rows.map(r => [r.name + ", " + names[r.naics] + (r.naics.length === 3 ? " (group)" : ""),
     r.vs_local_all.toFixed(2), r.vs_us.toFixed(2), money(r.weekly_wage), N(r.emp)]),
@@ -165,7 +165,7 @@ sized("scat", (g, w) => {
   return groups.length * 48;
 });
 document.getElementById("scattable").innerHTML = tableView("scat",
-  "Pairings in twelve Northeast Ohio counties. Weekly pay compared with all county jobs and the same industry across the US, 2025",
+  "Pairings in eighteen Northeast Ohio counties. Weekly pay compared with all county jobs and the same industry across the US, 2025",
   ["Comparison", "Pairings"], groups, {label:"Local and national comparisons"});
 
 sized("trend", (g, w) => {
@@ -190,7 +190,7 @@ sized("trend", (g, w) => {
   return 252;
 });
 document.getElementById("trendtable").innerHTML = tableView("trend",
-  "Weekly pay relative to all jobs in each of twelve Northeast Ohio counties, 2015–2025. The low and high columns bound the middle half.",
+  "Weekly pay relative to all jobs in each of eighteen Northeast Ohio counties, 2015–2025. The low and high columns bound the middle half.",
   ["Year", "Median", "Low", "High", "Pairs"],
   pts.map(p => [p.year, p.med.toFixed(3) + "×", p.q1.toFixed(2), p.q3.toFixed(2), p.n]),
   {label:"Annual medians and spread"});
@@ -200,13 +200,13 @@ await PV.methodology({page:"wages", meta:D.meta, definitions:
   `The opening chart uses private annual payroll and average jobs in mfg.json from ${manufacturing.meta.payroll_and_jobs_retrieved}.
   Subtract both industries from manufacturing payroll and jobs before dividing. Each county counts once.
   The other charts use wages.json weekly averages from ${D.meta.fetched}. The comparison with all factories
-  uses manufacturing averages downloaded on ${manufacturing.meta.baseline_retrieved}. BLS can revise earlier releases.
+  uses the manufacturing averages in mfg.json from ${manufacturing.meta.baseline_retrieved}. BLS can revise earlier releases.
   The industry codes are 325 chemicals, 3252 resins, synthetic rubber and fibers, 3255 paint, coatings and adhesives,
   326 plastics and rubber, 3261 plastics products and 3262 rubber products.
   We count each published county and industry pair once, regardless of size. Weighting the two broad
-  groups’ county averages by employment gives a median of 1.26× local pay. Keeping only 3252, 3255 and 326
-  covers 24,032 jobs and gives 1.17×. Neither tells us the median worker’s pay.
-  Counties in this comparison are ${FP.counties.join(", ")}. The chain page adds Columbiana and Tuscarawas.
-  The older fourteen-county region instead includes Crawford, Huron, Richland and Tuscarawas and omits
-  Ashtabula and Trumbull.`});
+  groups’ county averages by employment gives a median of 1.23× local pay. Keeping only 3252, 3255 and 326
+  covers 28,256 jobs and gives 1.17×. Neither tells us the median worker’s pay.
+  Counties in this comparison are ${FP.counties.join(", ")}. In the fourteen of them that Team NEO (a regional development organization) serves,
+  chemicals outpaid other factories in 11 of 12 comparable counties, and plastics and rubber did so in two.
+  Stories not yet moved to these eighteen counties use PIC-12, a smaller set, so their totals differ.`});
 })();

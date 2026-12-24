@@ -62,7 +62,7 @@ python -m unittest discover -s cluster-health -p test_workplaces.py
 
 This mode writes only `data/workplaces.json`. Source-specific transformation lives in
 `derive_workplaces.py`; it fails on missing, duplicate, withheld or nonpositive required
-cells and checks local jobs against `wages.json`. Source hashes, county cells, six alternate
+cells and checks local jobs against `_data/reference/wages-pic12.json`. Source hashes, county cells, six alternate
 windows per comparator, and selection rules ship in the derived file. By-area and
 by-industry extracts agree on 154 overlapping area-years for jobs and establishments.
 The latter is dated 2026-08-14; the former has no recorded retrieval timestamp. Agreement
@@ -113,9 +113,9 @@ FY2026 remains excluded from the closed-year average and standing.
 
 | Tile | Measure | Source page | Source file |
 | --- | --- | --- | --- |
-| Scale | Jobs in NAICS 3252 + 3255 + 326, PIC-12 | `wages/` | `data/wages.json` |
+| Scale | Jobs in NAICS 3252 + 3255 + 326, PIC-12 | `wages/` (twelve-county snapshot) | `_data/reference/wages-pic12.json` |
 | Distinctiveness | Employment share against the national share | `location-quotient/` | `data/lq.json` |
-| Job quality | Pay against the county, and against the same industry nationally | `wages/` | `data/wages.json` |
+| Job quality | Pay against the county, and against the same industry nationally | `wages/` (twelve-county snapshot) | `_data/reference/wages-pic12.json` |
 | Talent supply | Polymer degree completions at two universities (Akron, Case Western) | `occupations/` | `data/viz-data.json` |
 | Capital | Federal awards written into signed awards, and routine contracting | `funding-map/`, `federal-money/` | `data/funding.json`, `data/federal.json` |
 
@@ -287,7 +287,7 @@ beats) is the product. Any change to it is dated and explained here, never silen
 - **No measure of output, productivity, exports, private investment or company
   formation.** No page in this room ships one yet, and five measures are not the health of
   an economy. The page says so in its own limitations.
-- **The local half of the Job quality tile has no shipped history.** `wages.json` carries
+- **The local half of the Job quality tile has no shipped history.** `_data/reference/wages-pic12.json` carries
   the county all-industry ratio for the latest year only, so only the national side gets a
   movement band. Adding the ratio to the wages trend rows would close it.
 - **The revision band for employment, degrees and spending is unmeasured.** Assembling

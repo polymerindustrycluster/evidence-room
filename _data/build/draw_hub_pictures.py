@@ -61,7 +61,7 @@ def wages():
             continue
         other = (p["31-33"][0] - p["325"][0] - p["326"][0]) / (p["31-33"][1] - p["325"][1] - p["326"][1])
         rows.append((p["325"][0] / p["325"][1] / other, p["326"][0] / p["326"][1] / other))
-    assert len(rows) == 11 and sum(r[0] > 1 for r in rows) == 10 and sum(r[1] > 1 for r in rows) == 3, \
+    assert len(rows) == 15 and sum(r[0] > 1 for r in rows) == 14 and sum(r[1] > 1 for r in rows) == 3, \
         "the wages picture no longer matches the story's headline"
     rows.sort(key=lambda r: -r[0])
     x = lambda v: 20 + (v - .6) / 1.1 * (W - 40)

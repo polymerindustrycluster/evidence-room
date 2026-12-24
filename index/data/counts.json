@@ -2,7 +2,7 @@
  "status": "PUBLISHED",
  "n_pieces": 26,
  "as_of": "2026-12-24",
- "total_claims": 584,
+ "total_claims": 586,
  "total_manual": 22,
  "pages": {
   "accountability": {
@@ -139,7 +139,7 @@
    "status": "PUBLISHED"
   },
   "wages": {
-   "claims": 38,
+   "claims": 40,
    "manual": 1,
    "status": "PUBLISHED"
   }

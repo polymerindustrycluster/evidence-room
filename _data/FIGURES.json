@@ -399,13 +399,13 @@
         "1.24 times"
       ],
       "unit": "ratio",
-      "basis": "Unweighted median across disclosed county-industry ratios of average weekly wages to each county all-industry average. wages uses six tracked NAICS codes; cluster-health uses the three-code register (3252 + 3255 + 326). Parent and child industry rows overlap and are not summed.",
+      "basis": "Unweighted median across disclosed county-industry ratios of average weekly wages to each county all-industry average. wages uses six tracked NAICS codes; cluster-health uses the three-code register (3252 + 3255 + 326). Since 2026-12-24 wages covers PIC-18 and cluster-health still covers PIC-12. Parent and child industry rows overlap and are not summed.",
       "vintage": "2025 annual averages",
-      "source": "wages/data/wages.json latest_rows, both industry sets independently recomputed 2026-09-08",
+      "source": "wages/data/wages.json latest_rows (six codes, PIC-18, recomputed 2026-12-24); _data/reference/wages-pic12.json latest_rows (three codes, PIC-12, 2026-09-08)",
       "observability": "public",
       "status": "agreed",
       "why": "The industry scopes yield different medians of group-average ratios. The six-code value rounds to 1.21 times; the three-code value rounds to 1.24 times. Neither is the median individual job or worker wage.",
-      "action": "Retain both explicitly scoped comparisons. The wages manufacturing comparison (0.99 times) uses a different denominator and must be labelled separately.",
+      "action": "Retain both explicitly scoped comparisons. The wages manufacturing comparison (0.98 times) uses a different denominator and must be labelled separately.",
       "pages": [
         "wages",
         "cluster-health"
@@ -437,7 +437,7 @@
         }
       ],
       "values_by_basis": {
-        "six_tracked_codes": 1.2078,
+        "six_tracked_codes": 1.2094,
         "three_code_register": 1.23685
       }
     }

@@ -59,8 +59,8 @@ reports a catalog-mtime error. That is a known exception, not a content failure.
 - Four entries use the Urban Institute portal under ODC-By 1.0. O*NET uses CC BY 4.0.
   The footer gives both credits and licence links. 22 entries record terms alone.
   Two record both terms and a licence.
-- **The double-count arithmetic reads `wages/data/wages.json`,** not this folder’s data.
-  Change wages and this page must be rebuilt.
+- **The double-count arithmetic reads `_data/reference/wages-pic12.json`,** not this folder’s data.
+  That file is frozen: the live wages page moved to PIC-18, and rebuilding it does not change this page.
 
 ## Corrections naming this page
 

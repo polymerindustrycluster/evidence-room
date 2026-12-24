@@ -7,8 +7,8 @@
     "date": "2026-12-24",
     "kind": "data",
     "title": "Concentration moves from PIC-12 to PIC-18, location-quotient, index, peers, sources",
-    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 6
+    "first": "The concentration page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
    },
    {
     "id": "2026-12-15-1",
@@ -723,14 +723,6 @@
    }
   ],
   "cluster-health": [
-   {
-    "id": "2026-12-24-1",
-    "date": "2026-12-24",
-    "kind": "data",
-    "title": "Concentration moves from PIC-12 to PIC-18, location-quotient, index, peers, sources",
-    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 6
-   },
    {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
@@ -1725,12 +1717,20 @@
   ],
   "index": [
    {
+    "id": "2026-12-24-2",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Wages move from PIC-12 to PIC-18, wages, index, key-figures, sources",
+    "first": "The wages page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-1",
     "date": "2026-12-24",
     "kind": "data",
     "title": "Concentration moves from PIC-12 to PIC-18, location-quotient, index, peers, sources",
-    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 6
+    "first": "The concentration page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
    },
    {
     "id": "2026-12-11-2",
@@ -1975,6 +1975,14 @@
   ],
   "key-figures": [
    {
+    "id": "2026-12-24-2",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Wages move from PIC-12 to PIC-18, wages, index, key-figures, sources",
+    "first": "The wages page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-11-2",
     "date": "2026-12-11",
     "kind": "data",
@@ -2159,8 +2167,8 @@
     "date": "2026-12-24",
     "kind": "data",
     "title": "Concentration moves from PIC-12 to PIC-18, location-quotient, index, peers, sources",
-    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 6
+    "first": "The concentration page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
    },
    {
     "id": "2026-12-15-1",
@@ -2645,8 +2653,8 @@
     "date": "2026-12-24",
     "kind": "data",
     "title": "Concentration moves from PIC-12 to PIC-18, location-quotient, index, peers, sources",
-    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 6
+    "first": "The concentration page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
    },
    {
     "id": "2026-12-15-1",
@@ -3607,12 +3615,20 @@
   ],
   "sources": [
    {
+    "id": "2026-12-24-2",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Wages move from PIC-12 to PIC-18, wages, index, key-figures, sources",
+    "first": "The wages page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-1",
     "date": "2026-12-24",
     "kind": "data",
     "title": "Concentration moves from PIC-12 to PIC-18, location-quotient, index, peers, sources",
-    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 6
+    "first": "The concentration page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
    },
    {
     "id": "2026-12-15-3",
@@ -4391,6 +4407,14 @@
   ],
   "wages": [
    {
+    "id": "2026-12-24-2",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Wages move from PIC-12 to PIC-18, wages, index, key-figures, sources",
+    "first": "The wages page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-15-1",
     "date": "2026-12-15",
     "kind": "note",
@@ -4680,7 +4704,8 @@
    "2026-09-28",
    "2026-11-18",
    "2026-12-10",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-24"
   ]
  }
 }

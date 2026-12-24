@@ -2,19 +2,22 @@
 "use strict";
 
 const CARDS = [...document.querySelectorAll(".card[data-slug]")];
-const COUNTIES = ["Ashtabula", "Cuyahoga", "Geauga", "Lake", "Lorain", "Mahoning",
+const PIC12 = ["Ashtabula", "Cuyahoga", "Geauga", "Lake", "Lorain", "Mahoning",
   "Medina", "Portage", "Stark", "Summit", "Trumbull", "Wayne"];
+const COUNTIES = [...PIC12, "Ashland", "Columbiana", "Erie", "Huron", "Richland", "Tuscarawas"].sort();
 /* Which of the four metropolitan areas in the occupations wage file contains each county.
    OMB delineations, the same ones BLS uses for the metro wage files. The shipped
    realwage.coverage.pic12_cbsa_dispositions records the source-backed county membership.
-   The 2024 Cleveland definition adds Ashtabula; Wayne remains outside these four metros. */
+   The 2024 Cleveland definition adds Ashtabula; Wayne and the six counties PIC-18 added
+   are outside these four metros. */
 const METRO = {Summit: "Akron", Portage: "Akron", Ashtabula: "Cleveland", Cuyahoga: "Cleveland", Geauga: "Cleveland",
   Lake: "Cleveland", Lorain: "Cleveland", Medina: "Cleveland", Stark: "Canton-Massillon",
   Mahoning: "Youngstown-Warren", Trumbull: "Youngstown-Warren"};
 
-/* PIC-12+2, the chain register's footprint, is the twelve plus Columbiana and Tuscarawas,
-   so it contains every county in the list above. */
-const covers = (geo, county) => geo === "pic12" || geo === "pic12plus2" ||
+/* PIC-12+2, the chain register's footprint, is the twelve plus Columbiana and Tuscarawas. */
+const covers = (geo, county) => geo === "pic18" ||
+  (["pic12", "pic12plus2"].includes(geo) && PIC12.includes(county)) ||
+  (geo === "pic12plus2" && ["Columbiana", "Tuscarawas"].includes(county)) ||
   (geo === "metros4" && METRO[county] !== undefined) ||
   (geo === "price-metros3" && ["Akron", "Cleveland", "Youngstown-Warren"].includes(METRO[county]));
 
@@ -47,7 +50,7 @@ const pending = CARDS.filter(card => PV.PIC18_PENDING[card.dataset.slug]);
 if (pending.length) {
   const notice = document.getElementById("footprint-switch");
   notice.textContent = "PIC adopted the eighteen-county NEO-SMART region (PIC-18) on 3 November 2026. " +
-    "Some figures still use PIC-12. The county picker covers the twelve counties.";
+    "Stories that still use the earlier twelve counties do not cover the six it added.";
   notice.hidden = false;
 }
 
