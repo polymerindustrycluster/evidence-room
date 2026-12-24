@@ -393,9 +393,9 @@
     "geography": "place of performance, a reported field on the award rather than an observation of where work happened",
     "note": "Obligations are money legally committed, not cash spent.",
     "award_types": "Primary NAICS rows and the same-basis all-industry contracting comparator use award_type_codes A, B, C, D (prime contracts). Separately labelled all-type county context has no award-type filter and must never be used as the contracting denominator.",
-    "time": "spending_level=transactions; one October 1-September 30 window per fiscal year FY2019-FY2026. FY2019-FY2025 are completed years; FY2026 is a partial snapshot excluded from the annual average.",
-    "reconciliation": "The all-type context separately queries contracts, indefinite-delivery vehicles (IDV), grants, loans, direct payments and other assistance. Their signed sum can differ from a separately queried live total; retain and disclose the unallocated remainder rather than asserting exact reconciliation.",
-    "snapshot": "Complete category acquisition dated 2026-09-08; request/response hashes and terminal pagination receipts identify the pull. derive_federal.py produces the public fiscal-year file; derive_rest.py delegates that transformation. A future request may revise obligations."
+    "time": "spending_level=transactions; one October 1-September 30 window per fiscal year FY2019-FY2026. FY2019-FY2025 are completed years. FY2026 is excluded from the annual average: on 2026-12-24 the ledger held no Defense Department contract in Ohio dated after 2026-09-25.",
+    "reconciliation": "The all-type context separately queries contracts, indefinite-delivery vehicles (IDV), grants, loans, direct payments and other assistance, including the newer F001-F010 assistance codes, grouped as in https://api.usaspending.gov/api/v2/references/award_types/. Their signed sum can differ from a separately queried live total; retain and disclose the unallocated remainder rather than asserting exact reconciliation.",
+    "snapshot": "Complete category acquisition dated 2026-12-24 for the eighteen PIC-18 counties (the 2026-09-08 twelve-county pull is kept in _data/reference/federal-pic12.json); request/response hashes and terminal pagination receipts identify the pull. derive_federal.py produces the public fiscal-year file; derive_rest.py delegates that transformation. A future request may revise obligations."
    },
    "terms": "Public domain federal spending data. USAspending states no additional licence.",
    "script": "_data/build/fetch_rest.py, fetch_fed_contracts.py, federal_categories.py",
@@ -408,12 +408,12 @@
    "url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
    "docs": "https://api.usaspending.gov/",
    "filters": {
-    "method": "POST with a JSON body; keyless. Filters: one spanning time_period 2018-10-01 to 2026-09-30 (FY2019-FY2026), place_of_performance_locations listing the 12 PIC-12 county codes, award_type_codes A-D (prime contracts; grants, loans and direct payments excluded), and naics_codes.",
+    "method": "POST with a JSON body; keyless. Filters: one spanning time_period 2018-10-01 to 2026-09-30 (FY2019-FY2026), place_of_performance_locations listing the 18 PIC-18 county codes, award_type_codes A-D (prime contracts; grants, loans and direct payments excluded), and naics_codes.",
     "NAICS": "unlike the category endpoint, naics_codes IS sent to the API here, but it accepts only 2-, 4- or 6-digit codes: a 3-digit 325 returns 422 (‘only supported for lengths of 2, 4, and 6’). The pull sends the eleven 4-digit codes 3251-3259, 3261 and 3262, the same industry scope the category pull filters client-side.",
-    "paging": "The held 2026-08-31 award-register snapshot recorded 6,630 rows over 67 pages at limit 100, walked while page_metadata.hasNext. The original fetcher retains a 4,000-row probe floor and duplicate checks. This separately dated award-lifetime register was not refreshed with the 2026-09-08 transaction-category acquisition and cannot repair missing category pages.",
+    "paging": "The 2026-12-24 award register holds 6,893 rows over 69 pages at limit 100, walked while page_metadata.hasNext, with no duplicates. The fetcher retains a 4,000-row probe floor and duplicate checks.",
     "basis": "Award Amount is the award’s WHOLE-LIFE obligation, not the slice inside the window: an award running since 2014 that the window touches carries every dollar since 2014. A different basis from the per-fiscal-year spending_by_category sums, and the two are never summed.",
     "geography": "place of performance, a reported field on the award rather than an observation of where work happened",
-    "snapshot": "Held 2026-08-31 award summaries, not the current fiscal-year flow and not a fresh acquisition in this update. Award Amount is whole-life obligations; do not add it to transaction-year totals or treat it as obligations inside the query window."
+    "snapshot": "Award summaries read 2026-12-24. Award Amount is whole-life obligations; do not add it to transaction-year totals or treat it as obligations inside the query window."
    },
    "terms": "Public domain federal spending data. USAspending states no additional licence.",
    "script": "_data/build/fetch_fed_awards.py",
@@ -809,7 +809,7 @@
     "series": "CUUR0000SA0, monthly not-seasonally-adjusted all-items CPI-U, U.S. city average.",
     "annual_means": "Exclude M13 summary rows and unavailable observations, then average the published monthly values and round to three decimals. Years 2019-2024 contain twelve months; 2025 contains eleven, with October unavailable, giving 321.943. Missing October is not imputed.",
     "price_basis": "Constant 2025 dollars: multiply signed nominal obligations by 2025 CPI / fiscal-year-labelled calendar CPI. Calendar-year prices approximate fiscal-year prices; FY2026 carries the 2025 index as an explicit approximation.",
-    "snapshot": "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results.",
+    "snapshot": "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations and reused unchanged on 2026-12-24. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results.",
     "derivation": "fetch_federal_cpi.py writes monthly response plus annual means into an explicit fresh output directory; derive_federal.py consumes these verified observations. The unrelated older long-history CPI cache is not overwritten."
    },
    "terms": "Public domain. BLS asks to be cited as the source: https://www.bls.gov/bls/linksite.htm",

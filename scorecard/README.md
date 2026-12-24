@@ -73,7 +73,7 @@ figure recomputed from public data; 7 are empty slots.
 | C | Completions of a PIC-funded training program | empty slot | PIC and APEX program records |
 | C | Member companies taking a program participant | empty slot | PIC program records |
 | D | Plastics and rubber jobs, PIC-12 | 18,594 | occupations (QCEW) |
-| D | Federal prime-contract obligations under chemical and plastics/rubber manufacturing codes | $41.4M a year, FY2019–FY2025 | federal-money |
+| D | Federal prime-contract obligations under chemical and plastics/rubber manufacturing codes | $41.4M a year, FY2019–FY2025, twelve counties | federal-money, before 24 December 2026 |
 | D | Ohio's national rank in plastics and rubber jobs | 1st | peers |
 
 ### Group B is an assignment test, not a payment test
@@ -130,7 +130,7 @@ node tools/textsize.mjs --mobile scorecard
 ```
 
 `derive_scorecard.py` fetches nothing. It reads `funding-map/data/funding.json`,
-`federal-money/data/techhub.json`, `federal-money/data/federal.json`,
+`federal-money/data/techhub.json`, `_data/reference/federal-pic12.json`,
 `occupations/data/viz-data.json` and `peers/data/peers.json`, and every claim re-runs
 against those same files rather than against the derived one alone, so a correction on a
 source page fails this page's gate instead of leaving a stale board number behind.

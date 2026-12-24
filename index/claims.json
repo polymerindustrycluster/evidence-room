@@ -8,7 +8,7 @@
     "ch": "../../churn/data/churn.json",
     "occ": "../../occupations/data/viz-data.json",
     "rw": "../../realwage/data/realwage.json",
-    "fed": "../../federal-money/data/federal.json",
+    "fed": "../../_data/reference/federal-pic12.json",
     "fm": "../../funding-map/data/funding.json",
     "ch2": "../../cluster-health/data/health.json",
     "workplaces": "../../cluster-health/data/workplaces.json"
@@ -55,7 +55,7 @@
     {
       "id": "picker-footprint",
       "text": "The county picker lists the eighteen PIC-18 counties. Stories still on PIC-12 count only for its twelve.",
-      "source": "PIC-18 as shipped in wages/data/wages.json meta and PIC-12 as shipped in federal-money/data/federal.json meta, both written by _data/build/footprints.py from pic-geo",
+      "source": "PIC-18 as shipped in wages/data/wages.json meta and PIC-12 as shipped in _data/reference/federal-pic12.json meta, both written by _data/build/footprints.py from pic-geo",
       "assert": "sorted(D['fed']['meta']['footprint']['counties']) == ['Ashtabula', 'Cuyahoga', 'Geauga', 'Lake', 'Lorain', 'Mahoning', 'Medina', 'Portage', 'Stark', 'Summit', 'Trumbull', 'Wayne'] and D['fed']['meta']['footprint']['n'] == 12 and sorted(set(D['wg']['meta']['footprint']['counties']) - set(D['fed']['meta']['footprint']['counties'])) == ['Ashland', 'Columbiana', 'Erie', 'Huron', 'Richland', 'Tuscarawas'] and D['wg']['meta']['footprint']['n'] == 18",
       "actual": "(D['fed']['meta']['footprint']['counties'], D['wg']['meta']['footprint']['counties'])",
       "falsified_if": "PIC-12 or PIC-18 changes in pic-geo and the picker's lists in index/app.js are not changed with it. The lists are hand-typed; this checks them against shipped data."

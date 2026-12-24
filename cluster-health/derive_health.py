@@ -180,12 +180,12 @@ def standing(series, better_end):
 
 
 # ---------------------------------------------------------------------------- sources
-# The dashboard is still PIC-12. The wages and concentration pages moved to PIC-18 on 2026-12-24, so
+# The dashboard is still PIC-12. The wages, concentration and federal-money pages moved to PIC-18 on 2026-12-24, so
 # this reads the files those pages last published on PIC-12 until the dashboard is re-derived.
 wg = load("_data", "reference", "wages-pic12.json")
 lq = load("_data", "reference", "lq-pic12.json")
 occ = load("occupations", "data", "viz-data.json")
-fed = load("federal-money", "data", "federal.json")
+fed = load("_data", "reference", "federal-pic12.json")
 hub = load("federal-money", "data", "techhub.json")
 fm = load("funding-map", "data", "funding.json")
 rev = load("revisions", "data", "revisions.json")

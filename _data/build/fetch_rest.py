@@ -172,7 +172,7 @@ def _i(v):
 
 # ------------------------------------------------------------- USAspending
 def usaspending():
-    """Federal obligations landing in the PIC-12 counties, broken out by NAICS.
+    """Federal obligations landing in the PIC-18 counties, broken out by NAICS.
 
     The naics_codes filter is what 422'd earlier; the working shape is to ask for the
     NAICS *category* over a county place-of-performance list and filter client-side.
@@ -185,9 +185,9 @@ def usaspending():
     footprints.py assigns FEDERAL sources to PIC-12. It was the one federal page on the
     wrong footprint — it included Crawford, Huron, Richland and Tuscarawas and OMITTED
     Ashtabula and Trumbull, so federal.json could not reconcile with the cluster-health
-    dashboard. Now imports the single definition rather than restating a list.
+    dashboard. Now imports the single definition rather than restating a list. PIC-18 since
+    2026-12-24; the county list sent is the one in federal_categories.request_payload.
     """
-    from footprints import PIC12
     from federal_categories import fetch_categories
     output = os.environ.get("FEDERAL_RAW_DIR")
     if not output:

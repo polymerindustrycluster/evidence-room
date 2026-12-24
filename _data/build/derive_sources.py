@@ -881,12 +881,12 @@ def build():
                   "gazetteer is the other option; check that whichever is chosen covers "
                   "out-of-state origins before wiring it in."},
         {"id": "award-parties", "page": "federal-money",
-         "what": "The award register is a separately dated snapshot", "n": None, "jobs": None,
-         "why": "The category totals were refreshed on 8 September 2026. The separate "
-                "recipient register is a 31 August snapshot whose original raw response "
-                "is unavailable; it is not a reconciliation of the refreshed totals.",
-         "close": "Refresh the award-level records with preserved raw responses and "
-                  "reconcile fiscal-year transactions before assigning the peaks to recipients."},
+         "what": "The award register counts whole contracts, not fiscal years", "n": None, "jobs": None,
+         "why": "The category totals and the recipient register were both pulled on "
+                "24 December 2026, but the register counts whole contract lives, so "
+                "it is not a reconciliation of the fiscal-year totals.",
+         "close": "Pull the contract transactions with preserved raw responses and "
+                  "reconcile each fiscal year before assigning the peaks to recipients."},
         {"id": "qwi-vintages", "page": "revisions",
          "what": "No archive of past QWI releases", "n": None, "jobs": None,
          "why": "The programme restates whole histories when it re-benchmarks, and "
@@ -1192,7 +1192,9 @@ def build():
     # for annual figures.
     SC = load(WEB, "cost-scissors", "data", "scissors.json")
     DEF = SC["deflator"]
-    FM = load(WEB, "federal-money", "data", "federal.json")
+    # The recipe works the twelve-county table through. The federal page moved to PIC-18 on
+    # 2026-12-24; this is the file it published until then, kept whole so every step still lands.
+    FM = load(WEB, "_data", "reference", "federal-pic12.json")
     observations = FM["cpi_observations"]
     cpi = {str(r["year"]): r["cpi"] for r in observations["rows"]}
     base, last = DEF["base"][:4], max(cpi)

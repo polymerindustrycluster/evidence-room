@@ -287,15 +287,15 @@
     ],
     [
      "time",
-     "spending_level=transactions; one October 1-September 30 window per fiscal year FY2019-FY2026. FY2019-FY2025 are completed years; FY2026 is a partial snapshot excluded from the annual average."
+     "spending_level=transactions; one October 1-September 30 window per fiscal year FY2019-FY2026. FY2019-FY2025 are completed years. FY2026 is excluded from the annual average: on 2026-12-24 the ledger held no Defense Department contract in Ohio dated after 2026-09-25."
     ],
     [
      "reconciliation",
-     "The all-type context separately queries contracts, indefinite-delivery vehicles (IDV), grants, loans, direct payments and other assistance. Their signed sum can differ from a separately queried live total; retain and disclose the unallocated remainder rather than asserting exact reconciliation."
+     "The all-type context separately queries contracts, indefinite-delivery vehicles (IDV), grants, loans, direct payments and other assistance, including the newer F001-F010 assistance codes, grouped as in https://api.usaspending.gov/api/v2/references/award_types/. Their signed sum can differ from a separately queried live total; retain and disclose the unallocated remainder rather than asserting exact reconciliation."
     ],
     [
      "snapshot",
-     "Complete category acquisition dated 2026-09-08; request/response hashes and terminal pagination receipts identify the pull. derive_federal.py produces the public fiscal-year file; derive_rest.py delegates that transformation. A future request may revise obligations."
+     "Complete category acquisition dated 2026-12-24 for the eighteen PIC-18 counties (the 2026-09-08 twelve-county pull is kept in _data/reference/federal-pic12.json); request/response hashes and terminal pagination receipts identify the pull. derive_federal.py produces the public fiscal-year file; derive_rest.py delegates that transformation. A future request may revise obligations."
     ]
    ],
    "pages": [
@@ -387,7 +387,7 @@
     ],
     [
      "snapshot",
-     "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results."
+     "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations and reused unchanged on 2026-12-24. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results."
     ],
     [
      "derivation",
@@ -2438,7 +2438,7 @@
    "filters": [
     [
      "method",
-     "POST with a JSON body; keyless. Filters: one spanning time_period 2018-10-01 to 2026-09-30 (FY2019-FY2026), place_of_performance_locations listing the 12 PIC-12 county codes, award_type_codes A-D (prime contracts; grants, loans and direct payments excluded), and naics_codes."
+     "POST with a JSON body; keyless. Filters: one spanning time_period 2018-10-01 to 2026-09-30 (FY2019-FY2026), place_of_performance_locations listing the 18 PIC-18 county codes, award_type_codes A-D (prime contracts; grants, loans and direct payments excluded), and naics_codes."
     ],
     [
      "NAICS",
@@ -2446,7 +2446,7 @@
     ],
     [
      "paging",
-     "The held 2026-08-31 award-register snapshot recorded 6,630 rows over 67 pages at limit 100, walked while page_metadata.hasNext. The original fetcher retains a 4,000-row probe floor and duplicate checks. This separately dated award-lifetime register was not refreshed with the 2026-09-08 transaction-category acquisition and cannot repair missing category pages."
+     "The 2026-12-24 award register holds 6,893 rows over 69 pages at limit 100, walked while page_metadata.hasNext, with no duplicates. The fetcher retains a 4,000-row probe floor and duplicate checks."
     ],
     [
      "basis",
@@ -2458,7 +2458,7 @@
     ],
     [
      "snapshot",
-     "Held 2026-08-31 award summaries, not the current fiscal-year flow and not a fresh acquisition in this update. Award Amount is whole-life obligations; do not add it to transaction-year totals or treat it as obligations inside the query window."
+     "Award summaries read 2026-12-24. Award Amount is whole-life obligations; do not add it to transaction-year totals or treat it as obligations inside the query window."
     ]
    ],
    "pages": [
@@ -2833,7 +2833,7 @@
    "wages"
   ],
   "n_build_scripts": 72,
-  "catalog_generated": "2026-12-24 20:41"
+  "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
   "about": "PUBLISHED",
@@ -4305,11 +4305,11 @@
   {
    "id": "award-parties",
    "page": "federal-money",
-   "what": "The award register is a separately dated snapshot",
+   "what": "The award register counts whole contracts, not fiscal years",
    "n": null,
    "jobs": null,
-   "why": "The category totals were refreshed on 8 September 2026. The separate recipient register is a 31 August snapshot whose original raw response is unavailable; it is not a reconciliation of the refreshed totals.",
-   "close": "Refresh the award-level records with preserved raw responses and reconcile fiscal-year transactions before assigning the peaks to recipients."
+   "why": "The category totals and the recipient register were both pulled on 24 December 2026, but the register counts whole contract lives, so it is not a reconciliation of the fiscal-year totals.",
+   "close": "Pull the contract transactions with preserved raw responses and reconcile each fiscal year before assigning the peaks to recipients."
   },
   {
    "id": "qwi-vintages",

@@ -5,7 +5,7 @@ federal polymer flow by industry code and county but not by party — the page's
 carried "recipient names behind the procurement peaks" as a known gap, and its Band 2
 headline is a category "defined by what it is not". This pull closes the gap: one row per
 prime CONTRACT award (award_type_codes A-D) with obligation activity in FY2019-FY2026, at
-place of performance in the PIC-12 counties, NAICS 3251-3259, 3261, 3262.
+place of performance in the PIC-18 counties, NAICS 3251-3259, 3261, 3262.
 
 WHAT ONE ROW IS. One prime award summary from USAspending spending_by_award: recipient
 name, the award's TOTAL obligation ("Award Amount"), awarding agency and sub-agency,
@@ -35,7 +35,7 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 from contact import UA  # noqa: E402  (one address, see contact.py)
-from footprints import PIC12, META  # noqa: E402
+from footprints import PIC18, META  # noqa: E402
 
 OUT = os.path.join(HERE, "fed_awards.json")
 
@@ -63,7 +63,7 @@ def fetch_all():
             "time_period": [{"start_date": f"{FY_FIRST - 1}-10-01",
                              "end_date": f"{FY_LAST}-09-30"}],
             "place_of_performance_locations": [
-                {"country": "USA", "state": "OH", "county": c[2:]} for c in PIC12],
+                {"country": "USA", "state": "OH", "county": c[2:]} for c in PIC18],
             "naics_codes": NAICS4,
             "award_type_codes": ["A", "B", "C", "D"],
         },
@@ -146,7 +146,7 @@ def main():
             "row": "one prime contract award (award_type_codes A-D) with obligation "
                    "activity in FY2019-FY2026; Award Amount is the award’s WHOLE-LIFE "
                    "obligation, not the slice inside the window",
-            "footprint": META["pic12"],
+            "footprint": META["pic18"],
             "basis": "Award amounts are award-lifetime obligations and are NEVER summed "
                      "with the per-fiscal-year spending_by_category figures in "
                      "usaspending.json/federal.json. Same ledger, two bases.",
@@ -154,7 +154,7 @@ def main():
                 "time_period": f"{FY_FIRST - 1}-10-01 to {FY_LAST}-09-30",
                 "naics_codes": NAICS4,
                 "award_type_codes": ["A", "B", "C", "D"],
-                "place_of_performance": "the 12 PIC-12 counties",
+                "place_of_performance": "the 18 PIC-18 counties",
             },
             "fetched": date.today().isoformat(),
             "count": len(out), "pages_walked": True, "duplicates_dropped": dupes,

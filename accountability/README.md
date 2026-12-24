@@ -85,7 +85,7 @@ node tools/columns.mjs accountability && node tools/textsize.mjs --mobile accoun
 
 `derive_accountability.py` reads and never re-fetches: `../funding-map/data/funding.json`,
 `../scorecard/data/scorecard.json`, `../timeline/data/timeline.json`,
-`../federal-money/data/techhub.json`, `../federal-money/data/federal.json`,
+`../federal-money/data/techhub.json`, `../_data/reference/federal-pic12.json`,
 `../location-quotient/data/lq.json`, `data/promises.json`, `data/recipient_types.json`.
 
 `claims.json` re-runs registered assertions against the **upstream** file, not against this page's

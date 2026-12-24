@@ -103,7 +103,8 @@ own prior median; degrees are the exception.
 
 These replace $38.98M for FY2025, $22.54M for FY2024, a $36.6M baseline and a 1.4-year
 award comparison. Complete federal category pagination and the corrected CPI input
-changed the figures. The producer reads `federal-money/data/federal.json`; the
+changed the figures. The producer reads `_data/reference/federal-pic12.json`, the last
+twelve-county file the federal page published (24 December 2026); the
 [federal-money article](../federal-money/) documents acquisition and inflation changes.
 Scope is prime contracts, award types A–D, NAICS 325 and 326, reported place of
 performance in PIC-12. These are signed obligations including de-obligations, not
@@ -117,7 +118,7 @@ FY2026 remains excluded from the closed-year average and standing.
 | Distinctiveness | Employment share against the national share | `location-quotient/` | `data/lq.json` |
 | Job quality | Pay against the county, and against the same industry nationally | `wages/` | `data/wages.json` |
 | Talent supply | Polymer degree completions at two universities (Akron, Case Western) | `occupations/` | `data/viz-data.json` |
-| Capital | Federal awards written into signed awards, and routine contracting | `funding-map/`, `federal-money/` | `data/funding.json`, `data/federal.json` |
+| Capital | Federal awards written into signed awards, and routine contracting | `funding-map/`, `_data/reference/` | `data/funding.json`, `federal-pic12.json` |
 
 The revision calibration in the tinted band comes from `revisions/data/revisions.json`.
 

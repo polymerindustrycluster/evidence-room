@@ -1,18 +1,42 @@
 # The Other Federal Money
 
 **How large are the seven Tech Hub grants beside federal orders?** Prime contracts
-under chemical, plastics and rubber manufacturing codes average **$41.4 million a year in
-2025 dollars** across FY2019–FY2025 in PIC-12. The seven direct grants total
-$51.3 million at those prices, about **1.2 average years**. Finished years range from $20.5 million to $59.9 million.
+under chemical, plastics and rubber manufacturing codes average **$41.7 million a year in
+2025 dollars** across FY2019–FY2025 in PIC-18. The seven direct grants total
+$51.3 million at those prices, about **1.2 average years**. Finished years range from $21.0 million to $60.3 million.
 The average alone says little about next year’s orders.
 
-The industry-year series was refreshed on 8 September 2026. The company register retains
-its separately dated 31 August 2026 snapshot.
+Both the industry-year series and the company register were downloaded on 24 December 2026.
+
+## Move to PIC-18, 24 December 2026
+
+The page covers eighteen counties instead of twelve. The last twelve-county file is kept in
+`_data/reference/federal-pic12.json`, which Cluster health, Scorecard, Accountability, Sources and
+the front page's county check still read. Figures in the dated notes below are for the twelve counties.
+
+The twelve-county download was repeated first. Of 200 industry totals in finished years, five had
+been revised since 8 September, none by more than $3,000, and the average fell by about $370. The other changes are fiscal 2026 orders reported since. In the register, every contract
+of $500,000 or more matched the 31 August snapshot to the dollar; the count grew by 178 smaller contracts.
+
+**Fiscal 2026 is still left out of the average.** The fiscal year ended on 30 September 2026, but on
+24 December 2026 a separate all-Ohio query of prime contracts by action date returned nothing from the
+Defense Department after 25 September: $0 for 26 to 30 September, against $271.3 million for those days in
+2024 and $261.5 million in 2025, while other agencies showed $117.8 million. Defense is 92% of this page's register. Add the year once
+those last days appear.
+
+**Newer assistance codes.** USAspending now files some assistance under codes F001 to F010. The
+all-type county context left them out until this pull. `fetch_fed_contracts.py` groups them as the
+[award type list](https://api.usaspending.gov/api/v2/references/award_types/) does. No figure on
+the page uses that context.
+
+**Inflation index.** BLS refused the index request on 24 December because its daily limit was used
+up, so the build reused the index read on 8 September (`--cpi-from`). It changes no closed year unless
+BLS has revised one.
 
 ## Short shape, 13 December 2026
 
 The page now answers one question for one reader, a board member weighing the Tech Hub grants:
-how big are the grants beside these contracts? The 193-recipient table, the 73 contracts of
+how big are the grants beside these contracts? The table of all recipients, the 73 contracts of
 $500,000 or more, the National Science Foundation awards and the figures the longer page printed
 in its folds are now CSV downloads on the page, built in `app.js` from the files below, each
 opening with lines that state its basis. The on-page tables keep the fiscal years, all 37
@@ -22,19 +46,19 @@ industries, the five largest recipients and the seven grants. No figure was with
 
 - `data/federal.json`: one signed transaction-obligation total per fiscal year and
   industry code. The primary NAICS rows and contracting comparator both use prime
-  contract award types A–D, reported place of performance in PIC-12, FY2019–FY2026.
+  contract award types A–D, reported place of performance in PIC-18, FY2019–FY2026.
   The seven-year average omits partial FY2026. Including it moves all other rubber
   products ahead of tires. Together they account for 58% through partial FY2026.
 - `data/awards.json`: a prime award's **whole-life obligation**, including obligations
-  outside the FY2019–FY2026 activity window. Its $329.5M, 6,630 contracts and 193 companies
-  describe the earlier award-register snapshot. They are never added to the annual series.
+  outside the FY2019–FY2026 activity window. It holds $333.6M, 6,893 contracts and 204 companies.
+  They are never added to the annual series.
 - `data/techhub.json`: seven EDA implementation awards reaggregated from
   `funding-map/data/funding.json`, totaling $51,001,413; $7.2M partner match is excluded.
   Its 2025-dollar total uses the CPI-U in `data/federal.json`.
 - `claims.json`: runnable guards for the quantities the article prints.
 - `app.js` draws bars for the seven finished years, the five largest industries,
   the five largest recipients and all seven grant leads. The tables include all 37
-  industries and the five largest recipients; all 193 recipients and the 73 contracts of
+  industries and the five largest recipients; all 204 recipients and the 73 contracts of
   $500,000 or more are CSV downloads.
   Industry and recipient rankings use different periods and prices.
 
@@ -93,7 +117,7 @@ the category rows and award-type totals before inflation adjustment. Only pagina
 summaries enter the public data file. The acquisition's 0.01% residual threshold and the
 producer's 10-to-100 comparator band are coarse review triggers; they do not establish
 reconciliation or validate the displayed figure. The residual is disclosed separately,
-and the article claim checks the printed one-in-29 contracting comparison.
+and the article claim checks the printed one-in-31 contracting comparison.
 
 From the repository root, with a fresh directory selected:
 
@@ -104,7 +128,7 @@ python _data/build/fetch_rest.py usaspending
 python _data/build/fetch_fed_contracts.py --output-dir $raw
 python _data/build/fetch_federal_cpi.py --output-dir $raw
 python _data/build/fetch_federal_research.py --output-dir $raw
-python _data/build/derive_federal.py --raw-dir $raw
+python _data/build/derive_federal.py --raw-dir $raw   # add --cpi-from FILE to reuse a shipped index
 python federal-money/derive_techhub.py
 python -m unittest discover -s _data/build -p test_federal_categories.py -v
 python -B _data/build/verify_claims.py federal-money
@@ -116,8 +140,7 @@ producer avoids rebuilding unrelated articles. The registry, `_data/SOURCES.json
 records the endpoints and filters.
 
 The award-register producer remains `fetch_fed_awards.py` → `derive_fed_awards.py`.
-For the December revision we rebuilt all 6,630 contracts from the saved register pull.
-The separate annual acquisition cannot check that register. A new award pull is a new source
+Both read `_data/build/fed_awards.json`, which is not committed. The separate annual acquisition cannot check that register. A new award pull is a new source
 vintage and must be reviewed before replacing those company amounts.
 
 ## Correction: 8 September 2026
@@ -165,17 +188,16 @@ the figure note and the table. No figure, filter or code changed. Guarded by
 
 ## Comparator and current limits
 
-The contracting denominator is $9.2B in 2025 dollars; chemical, plastics and rubber
-manufacturing work is about one dollar in every 29. Both sides use the same award types and fiscal-year window.
+The contracting denominator is $9.9B in 2025 dollars; chemical, plastics and rubber
+manufacturing work is about one dollar in every 31. Both sides use the same award types and fiscal-year window.
 
-The separately acquired all-type county context is $238.3B in 2025 dollars. It includes
+The separately acquired all-type county context is $271.6B in 2025 dollars. It includes
 grants, loans, direct payments and other assistance as well as contracts. Its six separately
-queried award groups leave an **unresolved $8.5M nominal remainder**, about 0.004% of the
-$214.6B nominal unfiltered total. We leave that difference unassigned. Direct payments and other assistance are about 85% of
-that nominal total. The historical September 1 correction retains its original $235.5B
+queried award groups add up to the $245.2B nominal unfiltered total with nothing left over.
+Direct payments and other assistance are about 86% of that nominal total. The historical September 1 correction retains its original $235.5B
 vintage; it is not the refreshed current total.
 
-The prime-contract award-type filter excludes research grants. The National Science Foundation named Ohio State University on award 2330145 for TARDISS. Its address outside the twelve counties cannot locate the research. The records cannot allocate company shares of a particular
+The prime-contract award-type filter excludes research grants. The National Science Foundation named Ohio State University on award 2330145 for TARDISS. Its address outside the eighteen counties cannot locate the research. The records cannot allocate company shares of a particular
 fiscal year's total or establish who would win a future procurement.
 
 TARDISS is excluded by the prime-contract award-type filter. The former article text
@@ -189,11 +211,11 @@ files under 61xxxx or 5417xx. That universal coding claim was unsupported.
 [FAR 19.102(b)](https://www.acquisition.gov/far/19.102) assigns contract NAICS by the
 principal purpose of the supplies or services acquired. A recipient's identity does
 not determine the contract code, and its address does not establish manufacturing
-activity in PIC-12. The producer and rebuilt metadata now state these limits.
+activity in PIC-18. The producer and rebuilt metadata now state these limits.
 
 ## Key figure
 
-“What do federal contracts bring in?” asks about the $41.4 million annual average
+“What do federal contracts bring in?” asks about the $41.7 million annual average
 in 2025 dollars for fiscal 2019–2025. The $51.0 million figure belongs to the
 one-time grant as awarded. The first chart uses separate labels for each and
 the text version preserves both.
