@@ -37,9 +37,9 @@ TRAPS
     the pages already carry. They are checked for completeness at build time and the
     build fails if a source is missing one, because a registry that silently drops the
     "what it cannot tell you" line drops the most useful line on the page.
-  - THE DOUBLE-COUNT FIGURES COME FROM _data/reference/wages-pic12.json, not from this file. If
-    that page’s data is refetched, these move, and the claims on sources/ are meant to
-    fail rather than quietly disagree with the page they were learned from.
+  - THE DOUBLE-COUNT FIGURES COME FROM _data/reference/wages-pic12.json, not from this file. It is
+    the twelve-county table the wages page published until 24 December 2026, frozen, so
+    a refetch of the live page does not move these figures.
   - 326 IS NOT ALWAYS 3261 + 3262 ACROSS COUNTIES. Within a county where all three are
     published it is, to rounding; across the footprint the parts are disclosed in fewer
     counties than the family, so the part rows sum to less. That is disclosure, not
