@@ -62,8 +62,7 @@
     svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svg.style.height = h + "px";
   }
-  draw();
-  new ResizeObserver(draw).observe(svg);
+  PV.onWidth(svg, draw);
   const [march, april, reissue] = data.editions;
   const month = value => new Date(value + "-01T00:00:00Z").toLocaleDateString("en-GB",
     {month: "long", year: "numeric", timeZone: "UTC"});
