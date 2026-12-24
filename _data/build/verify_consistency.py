@@ -484,7 +484,8 @@ def check_status(arts: list[str]) -> None:
 # and data, plus the shared method notes and source register. Not CORRECTIONS.md or
 # DECISIONS.md, which record the old name on purpose.
 NEO14_SHARED = ("_data/METHODS-SOP.md", "_data/SOURCES.json")
-NEO14 = re.compile(r"NEO-?14")
+# Team NEO-14 (TEAMNEO14) is a third set with its own name: Team NEO's fourteen counties.
+NEO14 = re.compile(r"(?<!TEAM)(?<!Team )NEO-?14")
 
 
 def check_neo14_name(arts: list[str]) -> None:

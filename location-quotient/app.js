@@ -473,7 +473,7 @@ function drawTrendDesktop() {
   el("circle", {cx: xs(paintPeak.year), cy: ys(paintPeak.lq), r: 5, fill: "none",
     stroke: col, "stroke-width": 2}, svg);
   plated(svg, `${fx(paintPeak.lq)} peak in ${paintPeak.year}`,
-    xs(paintPeak.year) + 10, ys(paintPeak.lq) + 18, "pv-labq", col, 6.9);
+    xs(paintPeak.year), ys(paintPeak.lq) - 13, "pv-labq", col, 6.9, "middle");
 }
 
 function drawTrendMobile() {
@@ -577,7 +577,7 @@ function trendCopy() {
      rubber products" without saying that rubber products is a slice of a line drawn on the
      same chart. */
   document.getElementById("trendtitle").textContent =
-    `Paint reaches at least ${fx(paint.lq)}, followed by ${PROSE[runnerUp.naics]} at ${runnerUp.counties_suppressed ? "at least " : ""}${fx(runnerUp.lq)}`;
+    `Paint reaches at least ${fx(paint.lq)}; ${PROSE[runnerUp.naics]} come next, ${runnerUp.counties_suppressed ? "at least" : "at"} ${fx(runnerUp.lq)}`;
 
   /* CAVEAT BUDGET: one source line plus one limitation sentence, ~30 words in the default
      state. What used to sit here — how a row is defined, what employment covers, that the
@@ -1205,7 +1205,7 @@ document.getElementById("defnote").innerHTML =
    line sits above the grey one only because it counts five counties and the grey seven,
    &ldquo;not because it measures anything different&rdquo;.<details class="pv-more"><summary>What changed</summary><span> It does measure something
    different. The grey line divides the disclosed counties&rsquo; paint jobs by the jobs of
-   all twelve counties; the teal line divides five counties&rsquo; paint jobs by those five
+   all twelve PIC-12 counties; the teal line divides five counties&rsquo; paint jobs by those five
    counties&rsquo; own jobs. The sentence now says so, with the
    7.47&times; the seven disclosed counties read on the teal line&rsquo;s basis.
    </span></details></div><div class="entry">Correction, 4 October 2026: the footprint line near the top of this page said only

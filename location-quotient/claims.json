@@ -281,12 +281,12 @@
     {
       "id": "lq-teamneo14-subtotal",
       "text": "On Team NEO's own fourteen counties, PIC-18 without Ashtabula, Columbiana, Mahoning and Trumbull, paint reads at least 6.45x and plastics and rubber products at least 2.48x in 2025. Both are floors: the bureau withholds three of those counties for paint and two for plastics and rubber products.",
-      "source": "location-quotient/data/lq.json subtotals.teamneo14, written by derive_lq.py with the same arithmetic as the eighteen-county composite; county set from pic-geo TEAMNEO14",
+      "source": "location-quotient/data/lq.json subtotals.teamneo14, written by derive_lq.py with the same arithmetic as the eighteen-county composite; county set from pic-geo, Team NEO’s own fourteen",
       "assert": "(lambda s, T: s['footprint']['n'] == 14 and T == set(D['meta']['footprint']['counties']) - set(['Ashtabula','Columbiana','Mahoning','Trumbull']) and all((lambda r, cs, nat: tofixed(r['lq'], 2) == want and r['counties_suppressed'] == sup and r['emp'] == sum(c['emp'] or 0 for c in cs) and len(cs) == 14 and abs(sum(c['emp'] or 0 for c in cs)/sum(c['local_total'] for c in cs)/nat - r['lq']) < 0.002)(one(r for r in s['composite'] if r['naics'] == n and r['year'] == 2025), [c for c in D['cells'] if c['year'] == 2025 and c['naics'] == n and c['name'] in T], (lambda f: (f['emp']/f['local_total'])/f['lq'])(max((c for c in D['cells'] if c['year'] == 2025 and c['naics'] == n and c['name'] in T and c['lq']), key=lambda c: c['emp']))) for n, want, sup in (('3255', '6.45', 3), ('326', '2.48', 2))))(D['subtotals']['teamneo14'], set(D['subtotals']['teamneo14']['footprint']['counties']))",
       "actual": "[(r['naics'], r['lq'], r['counties_counted'], r['counties_suppressed'], r['counties_no_row']) for r in D['subtotals']['teamneo14']['composite'] if r['year'] == 2025]",
       "falsified_if": "Either reading stops rounding to the printed figure, a county's disclosure changes, or Team NEO's county set stops being PIC-18 less the four Lake to River counties.",
       "counts": [
-        {"figure": "6.45×", "noun": "for paint"},
+        {"figure": "6.45×", "noun": "paint read"},
         {"figure": "2.48×", "noun": "plastics and rubber products"}
       ]
     },
