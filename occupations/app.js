@@ -42,6 +42,8 @@ const {el, txt, ticks, frame, hoverable, tableView, chart, face, N, CAT, INK} = 
    rest, and a three-step ladder of tokens for the four ordinal education levels. */
 const GRAY = "#BDB7AC", MUTED = "#6A716D";
 const D = await PV.data("viz-data.json");
+/* The one county-scoped figure, in its own file with its own pull date (24 December 2026). */
+const EST = await PV.data("staffing-estimate.json");
 const M = D.meta;
 const money = v => v == null ? "—" : "$" + Math.round(v).toLocaleString("en-US");
 const pct = (v, d = 1) => v == null ? "—" : (v.toFixed(d) + "%").replace(/^-/, "\u2212");
@@ -266,9 +268,9 @@ function drawMixMobile() {
      together are ${pct(D.mix_totals.eng_sci_share_pct)}. Four of the fourteen fall outside the high-school-majority group. Rows rank by job count before rounding. The 2034 projection has no confidence band.`);
   document.getElementById("mixsrc").innerHTML =
     `<p class="src">Source: Bureau of Labor Statistics (BLS) National Employment Matrix, its count of each job in each industry, 2024, retrieved ${MONTHS[+M.fetched.split("-")[1] - 1]}&nbsp;${M.fetched.split("-")[0]}.</p>`;
-  const R = D.region;
+  const R = EST.region;
   document.getElementById("mixnote").innerHTML =
-    `At national staffing shares, twelve Northeast Ohio counties’ ${N(R.emp)} plastics-and-rubber jobs in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians.`;
+    `At national staffing shares, the ${N(R.emp)} plastics-and-rubber jobs published for ${R.counties_counted} of ${R.n_counties} Northeast Ohio counties in ${R.year} would include about ${N(R.setters_estimate)} molding and casting workers and ${N(R.eng_sci_estimate)} engineers, scientists and technicians. The bureau withholds ${R.withheld.map(w => w.name).join(" and ")}, so the job count is a floor.`;
 }
 
 /* ------------------------------------------------------------ 2. what it pays */
@@ -530,7 +532,7 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
       AREAS.every(a => r.metros[a].absent) ? "withheld"
         : pct(Math.max(...AREAS.filter(a => !r.metros[a].absent).map(a => r.metros[a].mean_rse))),
       r.projection ? N(r.projection.openings_annual) : "—"])),
-    `The metro areas do not match the twelve Polymer Industry Cluster counties, so the
+    `The metro areas do not match the eighteen Polymer Industry Cluster counties, so the
      columns are never summed.
      ${Cap(WORDS[D.pay_totals.absent_everywhere.length] || String(D.pay_totals.absent_everywhere.length))}
      occupation is withheld in all four metros, and the rest of the gap between
@@ -550,8 +552,9 @@ const HIGH_RSE_SHOWN = HIGH_RSE.filter(([a, r]) => r.metros[a].mean_rse === rowW
      the dollar and count as neither
      (${LEVEL.map(([a, r]) => `${name(r)} in ${short(a)}`).join(", ")}). Projected
      openings are Ohio Department of Job and Family Services 2022&ndash;2032 modelled paths
-     with no confidence band, for the eighteen-county JobsOhio Northeast region, which
-     contains all twelve counties. What a dollar buys in each metro is the
+     with no confidence band, for the state&rsquo;s JobsOhio Northeast region. The state&rsquo;s file lists
+     no counties; its ${N(EST.projection_region.state_factory_jobs)} factory jobs in ${EST.projection_region.year}
+     nearly match the cluster counties&rsquo; ${N(EST.projection_region.pic18_factory_jobs)}, so we read the two as one area. What a dollar buys in each metro is the
      <a href="../realwage/">real-wage page</a>&rsquo;s question.`);
   document.getElementById("paysrc").innerHTML =
     `Pay: the bureau&rsquo;s survey of employers&rsquo; pay (Occupational Employment and Wage Statistics), May 2024. Schooling: O*NET.`;
@@ -742,5 +745,6 @@ const VERBATIM = new Set(["url", "docs", "fetched", "as_of"]);   // machine stri
    values, house punctuation. The file on disk is untouched. */
 for (const [k, v] of Object.entries(D.meta))
   if (typeof v === "string" && !VERBATIM.has(k)) D.meta[k] = housePunct(v);
+D.meta.as_of = EST.meta.fetched;   // the newest pull behind the page; "Retrieved" stays viz-data.json's own
 await PV.methodology({page: "occupations", meta: D.meta});
 })();

@@ -959,6 +959,8 @@ def check_hub(arts: list[str]) -> None:
         # The county picker reads each card's county set, so it must match the page's own data.
         geos = {slug: geo for group in story_groups().values() for slug, geo in group.items()}
         for slug, geo in geos.items():
+            if not geo.startswith("pic"):
+                continue  # a metro, state or national card may carry a side figure for a county set
             for path in sorted(glob.glob(os.path.join(WEB, slug, "data", "*.json"))):
                 data = load_json(path)
                 meta = data.get("meta") if isinstance(data, dict) else None

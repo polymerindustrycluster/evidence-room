@@ -8,7 +8,9 @@ INPUTS (all in this folder, all re-fetchable)
   oews_national.json   BLS OEWS May 2024, national, same set
   onet_education.json  O*NET 30.3 title/description, Job Zone, education distribution
   ipeds_cip.json       IPEDS completions by CIP, the three regional institutions
-  qcew.json            BLS QCEW county annual averages (for ONE regional estimate)
+  qcew.json            BLS QCEW county annual averages (for ONE regional estimate, written to its
+                       own file, occupations/data/staffing-estimate.json, because it is the only
+                       county-scoped figure here and the only one with its own pull date)
   odjfs_projections.json  Ohio LMI 2022-32 occupation projections, JobsOhio Northeast
 
 RUN ORDER: fetch_occmix.py, fetch_oews.py, fetch_oews_national.py, fetch_onet_education.py,
@@ -16,17 +18,21 @@ fetch_ipeds_cip.py, then this. The wage and O*NET pulls read the occupation set 
 oews.json, so the four files describe one list of occupations by construction.
 
 FOUR THINGS THIS FILE REFUSES TO DO, and the page inherits each refusal:
-  1. Sum the metros and call it PIC-12. Metros neither nest in nor tile the footprint.
+  1. Sum the metros and call it PIC-18. Metros neither nest in nor tile the footprint.
   2. Print a suppressed or absent cell as zero. Absent is absent; the page says so.
   3. Present the regional occupation count as a measurement. It is national staffing
      shares times regional industry employment: an ESTIMATE under a stated assumption.
   4. Present a projection as a forecast, or an O*NET Job Zone as an entry requirement.
 """
-import json, os, time
-from footprints import PIC12, META
+import json, os
+from footprints import PIC18, META
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "occupations", "data", "viz-data.json")
+OUT_EST = os.path.join(HERE, "..", "..", "occupations", "data", "staffing-estimate.json")
+# Pull dates, typed because the raw files do not all carry one. Change one only with a re-pull.
+FETCHED = "2026-08-31"          # the newest of the six inputs behind viz-data.json
+QCEW_FETCHED = "2026-12-24"     # the county job counts behind staffing-estimate.json
 
 
 import ipeds_mirror_fix as MF
@@ -93,18 +99,47 @@ setters = next(m for m in mix if m["soc"] == "51-4072")
 tire = next((r for r in detailed if r["soc"] == "51-9197"), None)
 
 # ---------------------------------------------------- 2. one regional estimate (QCEW)
+# A WITHHELD COUNTY IS MISSING, NOT ZERO. The bureau prints 0 beside disclosure code N, so the
+# code is read, never the 0. With any county withheld the regional job count is a floor.
 Y = 2024
-reg = [r for r in qcew if r.get("naics") == "326" and int(r.get("year", 0)) == Y
-       and str(r.get("own")) == "5" and r.get("area") in PIC12]
-reg_emp = sum(r["emp"] for r in reg if r.get("emp") is not None)
-counted = len({r["area"] for r in reg if r.get("emp") is not None})
-assert counted == len(PIC12), f"QCEW 326 {Y}: {counted} of {len(PIC12)} counties disclosed"
-region = {"year": Y, "naics": "326", "emp": int(reg_emp), "counties_counted": counted,
-          "footprint": META["pic12"]["label"], "n_counties": len(PIC12),
+cell = {(r["area"], int(r["year"])): r for r in qcew
+        if r.get("naics") == "326" and str(r.get("own")) == "5" and r.get("area") in PIC18}
+no_row = [n for a, n in PIC18.items() if (a, Y) not in cell]
+assert not no_row, f"qcew.json has no {Y} NAICS 326 row for {no_row}: re-run fetch_qcew.py"
+def disclosed_cell(r):
+    return r is not None and r.get("disclosure") != "N" and r.get("emp") is not None
+counties = [{"area": a, "name": n, "estabs": int(cell[(a, Y)]["estabs"]),
+             "emp": int(cell[(a, Y)]["emp"]) if disclosed_cell(cell[(a, Y)]) else None}
+            for a, n in PIC18.items()]
+reg_emp = sum(c["emp"] for c in counties if c["emp"] is not None)
+counted = sum(c["emp"] is not None for c in counties)
+withheld = [{"area": c["area"], "name": c["name"], "estabs": c["estabs"],
+             "emp_prior_year": int(cell[(c["area"], Y - 1)]["emp"])
+                               if disclosed_cell(cell.get((c["area"], Y - 1))) else None}
+            for c in counties if c["emp"] is None]
+region = {"year": Y, "naics": "326", "emp": reg_emp, "is_floor": bool(withheld),
+          "counties_counted": counted, "n_counties": len(PIC18), "withheld": withheld,
+          "footprint": META["pic18"]["label"],
           "setters_share_pct": setters["pct_of_industry"],
           "setters_estimate": int(round(reg_emp * setters["pct_of_industry"] / 100, -2)),
           "eng_sci_share_pct": eng_sci_share,
-          "eng_sci_estimate": int(round(reg_emp * eng_sci_share / 100, -1))}
+          "eng_sci_estimate": int(round(reg_emp * eng_sci_share / 100, -1)),
+          "counties": counties}
+
+# IS THE STATE'S PROJECTION REGION PIC-18? Its workbook names the region and lists no counties, and
+# the state's October 2024 map shows a 14-county Northeast. So its 2022 factory jobs are compared
+# with the census's for PIC-18: every county is published, and a different county set cannot match.
+state_mfg = next(r["emp_2022"] for r in odjfs["industries"]
+                 if r["geo"] == "jo_northeast" and r["title"] == "Manufacturing")
+mfg22 = {r["area"]: r for r in qcew if r.get("naics") == "31-33" and int(r["year"]) == 2022
+         and str(r.get("own")) == "5" and r.get("area") in PIC18}
+assert set(mfg22) == set(PIC18) and all(disclosed_cell(r) for r in mfg22.values()), \
+    "qcew.json needs a published 2022 factory-jobs row (31-33, private) for every PIC-18 county"
+pic18_mfg = int(sum(r["emp"] for r in mfg22.values()))
+assert abs(state_mfg - pic18_mfg) < 100, f"state region {state_mfg:,} v PIC-18 {pic18_mfg:,}: not one area"
+projection_region = {"year": 2022, "state_factory_jobs": int(state_mfg), "pic18_factory_jobs": pic18_mfg,
+                     "counties": [{"area": a, "name": n, "factory_jobs": int(mfg22[a]["emp"])}
+                                  for a, n in PIC18.items()]}
 
 # ------------------------------------------------------------------- 3. what it pays
 nat_by = {r["soc"]: r for r in nat["rows"]}
@@ -208,7 +243,13 @@ polymer_window = round(sum(sum(p["by_year"].get(str(y), 0) for p in programs
                                if p["group"] == "polymer") for y in WINDOW) / len(WINDOW), 1)
 
 # ------------------------------------------------------------------------ meta + write
-today = time.strftime("%Y-%m-%d")
+# Two labels carry the federal titles' "and tenders"; oews.json, the fetch output, does not.
+# (Was applied only by laborshed_occupations_notes_patch.py, so a rebuild wrote the old labels.)
+LABELS = {"51-9011": "Chemical equipment operators and tenders",
+          "51-9111": "Packaging and filling machine operators and tenders"}
+for row in pay + edu:
+    row["occupation"] = LABELS.get(row["soc"], row["occupation"])
+
 out = {
     "meta": {
         "status": "PUBLISHED",
@@ -216,15 +257,16 @@ out = {
         "source": "BLS Employment Projections National Employment Matrix (2024-34); BLS "
                   "Occupational Employment and Wage Statistics, May 2024, metropolitan and "
                   "national files; O*NET 30.3 (U.S. Department of Labor, CC BY 4.0); IPEDS "
-                  "completions by CIP via the Urban Institute; BLS QCEW 2024 annual averages "
-                  "for one regional estimate; Ohio Department of Job and Family Services "
+                  "completions by CIP via the Urban Institute, with 2020 and 2021 re-filed a year "
+                  "back and 2022 taken from the NCES completions files directly; BLS QCEW 2024 "
+                  "annual averages for one regional estimate; Ohio Department of Job and Family Services "
                   "2022-2032 long-term occupation projections",
         "row": "one detailed occupation (a six-digit federal occupation code): its share of "
                "national plastics-and-rubber employment, its annual median wage in each of four "
                "Northeast Ohio metros and nationally, and the education its workers report",
-        "fetched": today,
+        "fetched": FETCHED,
         "geography": "The wage figures are METROPOLITAN. Akron is exactly Summit and Portage "
-                     "counties, inside the twelve counties PIC measures against. The other "
+                     "counties, inside the eighteen counties PIC measures against. The other "
                      "three metros were not matched county by county. The four are never summed.",
         "not": "The metro and national wages are ALL-INDUSTRY: what a metro pays a chemist "
                "across every industry that employs one, not what a plastics plant pays. The "
@@ -240,12 +282,15 @@ out = {
                        "the industry's ninth-largest occupation — are published for none of "
                        "the four metros.",
         "uncertain": "The regional occupation counts are ESTIMATES: national staffing shares "
-                     "multiplied by the twelve counties' 2024 plastics-and-rubber employment, "
-                     "under the assumption that the region's plants have the national "
+                     "multiplied by the 2024 plastics-and-rubber jobs the bureau publishes for "
+                     f"{counted} of the eighteen PIC-18 counties, under the assumption that the region's plants have the national "
                      "occupational structure. A region with unusual research intensity may not. "
+                     "The bureau withholds Erie, with one workplace, and Richland, with six and "
+                     f"{withheld[1]['emp_prior_year']:,} jobs in {Y - 1}, so the eighteen-county job count is a floor. "
                      "The 2022-2032 openings are a state projection — a modelled path with no "
-                     "confidence band — for the eighteen-county JobsOhio Northeast region, a "
-                     "superset of the footprint.",
+                     "confidence band — for the JobsOhio Northeast region. The state's file lists no "
+                     f"counties; its {state_mfg:,} factory jobs in 2022 nearly match the {pic18_mfg:,} the "
+                     "bureau counts in PIC-18, so this page reads the two as one area.",
         "scope": "The occupation set is the fourteen largest detailed occupations in plastics and "
                  "rubber manufacturing by national staffing share, plus twelve with pay "
                  "data: seven in engineering, science or technician work, one in management and "
@@ -260,7 +305,9 @@ out = {
         "derived_note": "'Share of the occupation' is the plastics-and-rubber industry's share of "
                         "that occupation's national employment — how polymer-specific the job is. "
                         "'Metro median against the nation' divides the metro annual median by the "
-                        "national annual median for the same occupation.",
+                        "national annual median for the same occupation. The county job counts "
+                        "were retrieved on 24 December 2026; every "
+                        "other file on this page dates from August 2026.",
         "metros": {a: {"name": METROS[a], "short": SHORT[a], "disclosed": disclosed[a],
                        "beats_national": beats[a]} for a in METROS},
         "occupation_set": SOC,
@@ -273,7 +320,6 @@ out = {
                    "n_detailed": len(detailed),
                    "tire_builders_pct_of_occupation": f(tire["raw"][5]) if tire else None,
                    "setters_pct_of_occupation": setters["pct_of_occupation"]},
-    "region": region,
     "pay": pay,
     "pay_totals": {"occupations": len(pay), "disclosed": disclosed, "beats_national": beats,
                    "absent_everywhere": absent_all, "high_rse_cells": len(high_rse),
@@ -281,7 +327,9 @@ out = {
     "education": edu,
     "education_totals": {"ba_plus_majority": ba_plus_majority, "hs_majority": hs_majority,
                          "n": len(edu)},
-    "source_correction": {"why": MF.CAPTION,
+    "source_correction": {"applied": "2026-08-31", "by": "_data/build/mirror_fix_patch.py",
+                          "why": MF.CAPTION,
+                          "source": "NCES IPEDS completions C2021_A-C2024_A, via fetch_ipeds_nces.py",
                           "years_refiled": {str(k): v for k, v in MF.LAG.items()},
                           "year_backfilled": MF.BACKFILL_YEAR},
     "gaps": {"kind": "correction+sparse",
@@ -299,10 +347,21 @@ out = {
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(out, open(OUT, "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+est = {"meta": {"status": "PUBLISHED", "title": "The regional staffing estimate on the occupations page",
+                "source": "BLS QCEW 2024 annual averages, private ownership, NAICS 326, by county; "
+                          "national staffing shares from the BLS National Employment Matrix; for "
+                          "projection_region, BLS QCEW 2022 (NAICS 31-33, private) and the state's "
+                          "2022-2032 industry projections",
+                "row": "one county: private plastics-and-rubber jobs and workplaces in 2024; a null "
+                       "job count is withheld by the bureau, never zero",
+                "fetched": QCEW_FETCHED, "footprint": META["pic18"]},
+       "region": region, "projection_region": projection_region}
+assert [w["name"] for w in withheld] == ["Erie", "Richland"], withheld     # the prose above names them
+json.dump(est, open(OUT_EST, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(f"wrote {os.path.relpath(OUT, HERE)} {round(os.path.getsize(OUT)/1024)} KB")
 print(f"  mix: {len(mix)} occupations = {top_share}% of {industry_emp_k}k; production {production_share}%, "
       f"eng/sci {eng_sci_share}%; setters {setters['pct_of_industry']}% / {setters['pct_of_occupation']}% of occupation")
-print(f"  region {Y}: {int(reg_emp):,} jobs in {counted} counties -> ~{region['setters_estimate']:,} setters, "
+print(f"  region {Y}: {int(reg_emp):,} jobs in {counted} of {len(PIC18)} counties -> ~{region['setters_estimate']:,} setters, "
       f"~{region['eng_sci_estimate']:,} engineers/scientists/technicians (ESTIMATES)")
 print(f"  pay: {len(pay)} occupations; disclosed {disclosed}; beat US {beats}; absent everywhere {absent_all}; "
       f"{len(high_rse)} cells with mean RSE > 10%")

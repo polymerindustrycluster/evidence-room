@@ -11,6 +11,14 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Occupations staffing estimate moves from PIC-12 to PIC-18, *occupations, scorecard*
+
+**Correction, 24 December 2026:** The one regional figure on this page, an estimate of how many molding workers and engineers the region employs, now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The estimate rests on 22,696 plastics-and-rubber jobs published for 2024, not 18,594, and gives about 2,500 molding and casting workers, not 2,000, and about 950 engineers, scientists and technicians, not 780. The bureau withholds Erie and Richland, two of the six added counties, so the job count is now a floor; Richland had 1,201 of these jobs in 2023. No 2024 count for the first twelve counties was revised.
+
+The pay table’s note said the state’s JobsOhio Northeast region “contains all twelve counties”; it now says the region reads as the same area as PIC-18, because the state’s 259,556 factory jobs there in 2022 nearly match the 259,547 the bureau counts in PIC-18. The finding, the national shares, the metro pay figures and the degree counts are unchanged. The Scorecard keeps the twelve-county job count and now says so.
+
+Affected pages: *occupations, scorecard*.
+
 ## 2026-12-24 — Wages move from PIC-12 to PIC-18, *wages, index, key-figures, sources*
 
 **Correction, 24 December 2026:** The wages page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. In 2025 chemicals outpaid other factories in 14 of 15 comparable counties, not 10 of 11; plastics and rubber still did so in three. The bureau withholds plastics and rubber in Erie and Richland, so those two cannot be compared; against all private factories there, chemical pay was 0.99× and 0.82×. The closing line said chemical pay trailed other factories “in just one place, Stark County”; it now says one of the 15 comparable counties.
