@@ -869,7 +869,7 @@ def build():
 
     gaps = [
         {"id": "county-names", "page": "laborshed",
-         "what": "Twelve origin counties have no place name",
+         "what": "Nine origin counties have no place name",
          "n": len(unnamed),
          "jobs": round(sum(r["jobs_2022"] for r in unnamed)),
          "why": "The two local footprints are named and numbered on this page, but these "
@@ -1126,8 +1126,10 @@ def build():
     # are not a discrepancy and neither is wrong; they answer different questions, and
     # the identity that joins them is the lesson, because a replicator pulling LODES will
     # produce one of the two without noticing there was a choice.
-    LS = load(WEB, "laborshed", "data", "laborshed.json")
-    BN = load(WEB, "laborshed", "data", "bench.json")
+    # The labour-shed page moved to PIC-18 on 2026-12-24. This recipe works its last twelve-county
+    # files through, kept whole so every step still lands.
+    LS = load(WEB, "_data", "reference", "laborshed-pic12.json")
+    BN = load(WEB, "_data", "reference", "laborshed-bench-pic12.json")
     T = LS["totals"]
     all_res = T["jobs_worked_in_pic12"]
     in_state = [r for r in BN["regions"] if r["kind"] == "footprint"]

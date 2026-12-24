@@ -1,24 +1,22 @@
-/* Where the workers in twelve Northeast Ohio counties live: the short page.
+/* Where the workers in eighteen Northeast Ohio counties live: the short page.
  *
  * ONE DECISION. A plant manager deciding how far to recruit. The opening chart answers it:
- * each county's own-resident share against the twelve counted as one place, with the 70%
- * line no county reaches. One beat shows where the rest come from (the other eleven before
- * anywhere beyond), and one says what the records cannot show. The peer comparison, the
+ * each county's own-resident share against the eighteen counted as one place, with the 70%
+ * line no county reaches. One beat shows where the rest come from (the other seventeen before
+ * anywhere beyond, in all but two counties), and one says what the records cannot show. The peer comparison, the
  * two-direction chart, the outside-source groups and the full matrix left the page on
  * 12 December 2026 (owner's short-shape pilot); their data stay in data/ and the README.
  *
- * TWO BASES, NAMED WHERE THEY PRINT. The top bar counts every home-work county pair
- * (D.totals). The county rows are built from the 4,000 largest pairs, so they come to
- * 2,552 jobs short; every missing job is held by someone living outside the twelve
- * (ls-tail-reconciles). A county's own share on every pair can only be lower, so the 70%
- * line holds on both; the printed county figures say which basis they use.
+ * ONE BASIS. Every bar counts every home-work county pair, so the county rows add up to the
+ * region total (ls-rows-reconcile). Until 24 December 2026 the county rows held only the 4,000
+ * largest pairs and came to 2,552 jobs short.
  *
  * COLOR. Orange (CAT[1]) means one thing: a county whose own residents hold under half
  * its jobs. Teal is magnitude; the region bar is the darkest teal.
  */
 (async () => {
 "use strict";
-const {el, txt, frame, hoverable, tableView, chart, N, CAT} = PV;
+const {el, txt, frame, hoverable, tableView, chart, CAT} = PV;
 /* Greys and the teal ramp come from the colour tokens in _shared/pic-viz.css, not from PV.GRAY and PV.SEQ. */
 const tealA = a => `rgba(12, 100, 115, ${a})`;
 const SEQ = [tealA(.12), tealA(.3), tealA(.45), tealA(.65), "#188295", "#0C6473"];
@@ -27,7 +25,7 @@ const D = await PV.data("laborshed.json");
 const FP = PV.footprint(D.meta);
 const M = D.matrix;
 /* ONE ROUNDING. The builder stores shares already rounded to four places, so printing them
-   at one decimal rounded twice: Wayne's 10,685 outside jobs of 47,389 printed 22.6%, not
+   at one decimal rounded twice: in the older twelve-county file, Wayne's 10,685 outside jobs of 47,389 printed 22.6%, not
    22.5%. Every share is recomputed here from the integer counts and rounded once, by pct(). */
 M.forEach(r => {
   r.in_county = r.cells.find(c => c.diagonal).jobs / r.jobs_total;
@@ -39,13 +37,12 @@ const pct = v => (v * 100).toFixed(1) + "%";
 /* ---------------------------------------------------------------- derived facts */
 const CEIL = 0.70;
 const CEIL_PCT = Math.round(CEIL * 100);
-const PAIRS = 4000;                       // the builder's cut: fetch_lodes.py keeps rows[:4000]
-const rowsTotal = M.reduce((a, r) => a + r.jobs_total, 0);
-const TAIL = D.totals.jobs_worked_in_pic12 - rowsTotal;
 /* The page's two sections rest on these; a revision that breaks one stops the page. */
 if (!M.every(r => r.in_county < CEIL)) throw new Error("laborshed: a county reached the 70% line");
-if (!M.every(r => r.rest_share > r.outside_share)) throw new Error("laborshed: a county draws more from outside the twelve than from its neighbors");
-const mostOutside = M.reduce((a, r) => r.outside_share > a.outside_share ? r : a);
+/* The counties that draw more from beyond the eighteen than from the other seventeen. The
+   heading and the plant box count and name them in static text. */
+const EDGE = M.filter(r => r.outside_share >= r.rest_share).map(r => r.work_name).sort();
+if (EDGE.join() !== "Richland,Tuscarawas") throw new Error(`laborshed: the page names Richland and Tuscarawas, the data says ${EDGE.join()}`);
 /* THE VISIBLE CITATION, cut from the full one so the two cannot drift (ls-citation-fields). */
 const CITE = "Census job records: " + D.meta.source.split(",").slice(0, 3).join(",").trim() + ".";
 
@@ -128,12 +125,12 @@ function gutter(id, W, labels, gap = GUT) {
 
 
 /* --------------------------------------------------------- 1. the opening chart */
-/* THE OPENING CHART TESTS THE HEADLINE. The top bar is the twelve counties counted as one
-   place (home_inside_pic12 over jobs_worked_in_pic12, every pair); each county bar below is
-   the same measure for one county, on the 4,000 largest pairs. The rule is the 70% line. */
+/* THE OPENING CHART TESTS THE HEADLINE. The top bar is the eighteen counties counted as one
+   place (home_inside_region over jobs_worked_in_region); each county bar below is
+   the same measure for one county. The rule is the 70% line. */
 const diagRows = [...M].sort((a, b) => b.in_county - a.in_county);
-const REGION_ROW = {work_name: "All twelve together", in_county: D.totals.home_inside_pic12 /
-  D.totals.jobs_worked_in_pic12, region: true};
+const REGION_ROW = {work_name: "All eighteen together", in_county: D.totals.home_inside_region /
+  D.totals.jobs_worked_in_region, region: true};
 const diagAll = [REGION_ROW, ...diagRows];
 const barFill = r => r.region ? SEQ[5] : r.in_county < 0.5 ? CAT[1] : SEQ[2];
 function drawDiag() { MOBILE.matches ? drawDiagMobile() : drawDiagDesktop(); }
@@ -162,7 +159,7 @@ function drawDiagDesktop() {
     hoverable(el("rect", {x: 0, y: y - 6, width: W, height: bh + 12,
       fill: "transparent"}, g),
       `<b>${r.work_name}</b><br><span class="v">${pct(r.in_county)}</span> held by
-       ${r.region ? "residents of the twelve" : r.work_name + " residents"}`,
+       ${r.region ? "residents of the eighteen" : r.work_name + " residents"}`,
       `${r.work_name}: ${pct(r.in_county)}`);
   });
   /* The rule is drawn per county row so it never crosses a label or the region bar. */
@@ -193,7 +190,7 @@ function drawDiagMobile() {
       stroke: "var(--hover)", "stroke-width": 1.4}, svg);
     hoverable(el("rect", {x: 0, y: y0, width: W, height: rowH, fill: "transparent"}, g),
       `<b>${r.work_name}</b><br><span class="v">${pct(r.in_county)}</span> held by
-       ${r.region ? "residents of the twelve" : "its own residents"}`, `${r.work_name}: ${pct(r.in_county)}`);
+       ${r.region ? "residents of the eighteen" : "its own residents"}`, `${r.work_name}: ${pct(r.in_county)}`);
   });
   axisFoot(svg, H, m, [0, CEIL, 1].map(v =>
       [xs(v), Math.round(v * 100) + "%", v ? (v === 1 ? "end" : "middle") : "start"]),
@@ -203,7 +200,7 @@ document.getElementById("diagfigtitle").textContent =
   `No county’s residents held ${CEIL_PCT}% of its jobs`;
 
 /* ----------------------------------------------------------- 2. the three-way split */
-/* One stacked bar per county, own residents / the other eleven / outside the twelve, the
+/* One stacked bar per county, own residents / the other seventeen / outside the eighteen, the
    same form at every width (it was the phone form of the old matrix). Order follows the
    opening chart so a reader keeps their county's place. */
 function drawSplit() {
@@ -211,7 +208,7 @@ function drawSplit() {
   const H = m.t + diagRows.length * rowH + m.b;
   const {svg} = chart("split", {W, H});
   const w = W - m.l - m.r;
-  const leg = [["own residents", SEQ[4]], ["other eleven", SEQ[1]],
+  const leg = [["own residents", SEQ[4]], ["other seventeen", SEQ[1]],
                ["outside", OUTSIDE_FILL]];
   let lx = m.l;
   leg.forEach(([s, c]) => {
@@ -243,42 +240,42 @@ function drawSplit() {
       class: "pv-labq"});
     hoverable(el("rect", {x: m.l, y: y0, width: w, height: rowH, fill: "transparent"}, g),
       `<b>${r.work_name}</b><br><span class="v">${pct(r.in_county)}</span> held by its own residents<br>
-       <span class="v">${pct(r.rest_share)}</span> by residents of the other eleven<br>
-       <span class="v">${pct(r.outside_share)}</span> from outside the twelve`,
-      `${r.work_name}: ${pct(r.in_county)} own, ${pct(r.rest_share)} other eleven, ${pct(r.outside_share)} outside`);
+       <span class="v">${pct(r.rest_share)}</span> by residents of the other seventeen<br>
+       <span class="v">${pct(r.outside_share)}</span> from outside the eighteen`,
+      `${r.work_name}: ${pct(r.in_county)} own, ${pct(r.rest_share)} other seventeen, ${pct(r.outside_share)} outside`);
   });
 }
 
 /* -------------------------------------------------------- tables + prose slots */
 document.getElementById("diagtable").innerHTML = tableView("dg",
-  `Share of 2022 jobs held by people living in the same place (counties: largest ${N(PAIRS)} pairs)`,
+  "Share of 2022 jobs held by people living in the same place",
   ["Place", "Held by residents"],
   [[REGION_ROW.work_name, pct(REGION_ROW.in_county)],
    ...diagRows.map(r => [r.work_name, pct(r.in_county)])]);
 document.getElementById("diagsrc").innerHTML =
-  `<p class="src">${CITE} Counties: largest ${N(PAIRS)} pairs; top bar: every pair.</p>`;
+  `<p class="src">${CITE}</p>`;
 document.getElementById("fold-diag").innerHTML =
-  `<p>The counts come from the Census Bureau’s Origin-Destination Employment Statistics (LODES): the home and work county of each job held at the start of April, in every industry and from any state, covering jobs reported for unemployment insurance and federal civilian jobs but not the self-employed. A two-job worker counts twice. County bars use the ${N(PAIRS)} largest home-work pairs; the ${N(TAIL)} jobs left out are held from outside the twelve, so counting every pair would only lower a county’s own share.</p>`;
+  `<p>The counts come from the Census Bureau’s Origin-Destination Employment Statistics (LODES): the home and work county of each job held at the start of April, in every industry and from any state, covering jobs reported for unemployment insurance and federal civilian jobs but not the self-employed. A two-job worker counts twice. Every bar counts every home-work county pair.</p>`;
 
 document.getElementById("splitlede").textContent =
-  `In every county, residents of the other eleven held more of its jobs than people from beyond the twelve, even in ${mostOutside.work_name}, where outsiders held the largest share.`;
+  `In ${EDGE.join(" and ")}, people from beyond the eighteen held more of the jobs than residents of the other seventeen did. In every other county it was the reverse.`;
 document.getElementById("splittable").innerHTML = tableView("sp",
   "Share of each county’s 2022 jobs by where the jobholder lives",
-  ["County", "Own residents", "Other eleven", "Outside the twelve"],
+  ["County", "Own residents", "Other seventeen", "Outside the eighteen"],
   diagRows.map(r => [r.work_name, pct(r.in_county), pct(r.rest_share),
     pct(r.outside_share)]));
 document.getElementById("splitsrc").innerHTML =
-  `<p class="src">${CITE} Largest ${N(PAIRS)} home-work pairs.</p>`;
+  `<p class="src">${CITE}</p>`;
 
 
 /* ------------------------------------------------- 3. the largest single supplier */
-/* For each county, the one other county of the twelve whose residents held the most of its
-   jobs. Pairs inside the twelve all survive the 4,000-pair cut, so each count is whole; the
-   denominator is the cut total, as in the bars above. */
+/* For each county, the one other county of the eighteen whose residents held the most of its
+   jobs. Where a county outside the eighteen held more, the note under the source line says so. */
 const TENTH = 0.1;
 const topRows = M.map(r => {
   const c = r.cells.filter(c => !c.diagonal).reduce((a, b) => b.jobs > a.jobs ? b : a);
-  return {work_name: r.work_name, from: c.home_name, share: c.jobs / r.jobs_total};
+  return {work_name: r.work_name, from: c.home_name, share: c.jobs / r.jobs_total,
+    beyond: r.top_outside.jobs > c.jobs ? {name: r.top_outside.home_name, share: r.top_outside.jobs / r.jobs_total} : null};
 }).sort((a, b) => b.share - a.share);
 const tenthPlus = topRows.filter(r => r.share >= TENTH).length;
 function drawTop() {
@@ -301,13 +298,19 @@ function drawTop() {
     "the line is one job in ten");
 }
 document.getElementById("toplede").textContent =
-  `In ${"zero one two three four five six seven eight nine ten eleven twelve".split(" ")[tenthPlus]} of the twelve counties, residents of one other county held at least one job in ten.`;
+  `In ${"zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen".split(" ")[tenthPlus]} of the eighteen counties, residents of one other county held at least one job in ten.`;
 document.getElementById("toptable").innerHTML = tableView("tp",
-  "Largest share of each county’s jobs held from one other county",
+  "Largest share of each county’s jobs held from one other county of the eighteen",
   ["County", "Other county", "Share of jobs"],
   topRows.map(r => [r.work_name, r.from, pct(r.share)]));
 document.getElementById("topsrc").innerHTML =
-  `<p class="src">${CITE} Largest ${N(PAIRS)} home-work pairs.</p>`;
+  `<p class="src">${CITE}</p>`;
+
+/* The chart ranks counties inside the eighteen only, so it must say where that hides a larger one. */
+const beyond = topRows.filter(r => r.beyond);
+if (beyond.length !== 1) throw new Error(`laborshed: the note names one county, the data has ${beyond.length}`);
+document.getElementById("topbeyond").textContent =
+  `${beyond[0].work_name}’s largest supplier is outside the eighteen: ${beyond[0].beyond.name} County, with ${pct(beyond[0].beyond.share)} of its jobs.`;
 
 /* EVERY NUMBER ONE TAP AWAY (owner, 13 December 2026). What the page no longer draws, as CSV
    files built from the same data files, each opening with "#" lines that state its basis.
@@ -327,18 +330,17 @@ document.getElementById("topsrc").innerHTML =
     a.hidden = false;
   };
   const yr = D.meta.year, base = D.meta.baseline_year;
-  offer("csv-pairs", `laborshed-largest-${PAIRS}-county-pairs-${yr}.csv`,
-    [`Jobs in each of the twelve counties by the home county of the jobholder, ${yr}. ${CITE}`,
-     `Built from the ${N(PAIRS)} largest home-work county pairs, which leave out ${N(TAIL)} jobs, all held by people living outside the twelve.`,
+  offer("csv-pairs", `laborshed-county-pairs-${yr}.csv`,
+    [`Jobs in each of the eighteen counties by the home county of the jobholder, ${yr}. ${CITE}`,
      "Jobs, not people: a worker with two jobs counts twice. A home county is not a commute."],
     ["work county", "home county", "jobs", "share of the work county’s jobs (%)"],
     M.flatMap(r => [...r.cells.map(c => [r.work_name, c.home_name, c.jobs, p1(c.jobs / r.jobs_total)]),
-      [r.work_name, "outside the twelve", r.outside, p1(r.outside / r.jobs_total)]]));
+      [r.work_name, "outside the eighteen", r.outside, p1(r.outside / r.jobs_total)]]));
   const X = D.external;
-  offer("csv-outside", `laborshed-from-outside-the-twelve-${base}-${yr}.csv`,
-    [`Jobs in the twelve counties held by people living outside them, ${base} and ${yr}. Census job records: LEHD LODES8 origin-destination, Ohio, ${base} and ${yr}.`,
-     `Built from the ${N(PAIRS)} largest home-work county pairs in each year. Rows name the largest home counties; the group rows add up all of them.`,
-     "Adjacent and distant are this page’s judgment about distance, not a field the Census publishes. Codes are county FIPS codes where the data gives no name.",
+  offer("csv-outside", `laborshed-from-outside-the-eighteen-${base}-${yr}.csv`,
+    [`Jobs in the eighteen counties held by people living outside them, ${base} and ${yr}. Census job records: LEHD LODES8 origin-destination, Ohio, ${base} and ${yr}.`,
+     `Rows name the home counties with 2,000 jobs or more in ${yr}; the group rows add up every outside county.`,
+     "Adjacent means sharing a border with one of the eighteen, by the Census county adjacency file. Distant is this page’s judgment: seven Ohio metro counties. Codes are county FIPS codes where the data gives no name.",
      D.meta.baseline,
      "Rows of kind subtotal add up other rows of this file and are not part of any group row. Each names its rows. Only the 2022 column is summed."],
     ["home county or group", "kind", `jobs ${base}`, `jobs ${yr}`, "change in jobs", "change (%)"],
@@ -357,33 +359,32 @@ document.getElementById("topsrc").innerHTML =
         .map(([n, k, a, b]) => a === "" ? [n, k, a, b, "", ""] : [n, k, a, b, b - a, p1((b - a) / a)]);
     })());
   offer("csv-both", `laborshed-both-directions-${yr}.csv`,
-    [`Each county measured both ways, ${yr}: the jobs located in it, and the jobs held by its residents in the job files for Ohio, Pennsylvania, Michigan, West Virginia, Indiana, Kentucky and New York. Census job records: LEHD LODES8 origin-destination, ${yr}.`,
-     `Jobs located use the ${N(PAIRS)} largest home-work county pairs. Shares are as stored in the data, to two decimals of a percent.`],
+    [`Each county measured both ways, ${yr}: the jobs located in it, and the jobs held by its residents in the job files for Ohio, Pennsylvania, West Virginia, Indiana, Kentucky and New York. Census job records: LEHD LODES8 origin-destination, ${yr}.`,
+     `The Census has published no ${yr} file for Michigan, so residents’ jobs there are missing. So are their jobs in states not named above. The shares of residents’ jobs therefore run slightly high.`,
+     "Shares are as stored in the data, to two decimals of a percent."],
     ["county", "jobs located in the county", "share held by its own residents (%)",
      "jobs held by its residents", "share of residents’ jobs in their own county (%)",
-     "share of residents’ jobs in the twelve (%)"],
+     "share of residents’ jobs in the eighteen (%)"],
     B.pairs.map(r => [r.name, r.work_jobs, p2(r.work_own), r.res_jobs, p2(r.res_own), p2(r.res_region)]));
-  /* THE PEER COMPARISON IS RETIRED, NOT REPUBLISHED (DECISIONS.md, 13 December 2026): its
-     peer values, region results and county percentiles are not offered (DECISIONS.md, 13 December
-     2026, second entry). The twelve counties' in-state shares are, with that basis named. */
-  const T = D.totals, ohio = B.benchmark.pic12_counties;
+  /* THE PEER COMPARISON IS RETIRED, NOT REPUBLISHED (DECISIONS.md, 13 December 2026, two
+     entries); since 24 December 2026 its results are not in bench.json either. Each county's
+     share on Ohio residents alone is offered, with that basis named. */
+  const T = D.totals, ohio = B.ohio_only;
   const jobsOhio = ohio.reduce((a, r) => a + r.jobs_located, 0);
   const ANY = "workers living in any state; every home-work county pair";
   offer("csv-totals", `laborshed-totals-${yr}.csv`,
-    [`Totals for the twelve counties, ${yr}, and each county’s share counted on Ohio residents only. ${CITE}`,
+    [`Totals for the eighteen counties, ${yr}, and each county’s share counted on Ohio residents only. ${CITE}`,
      "Each row names its basis. Shares from counts are rounded once; stored shares are printed as stored."],
     ["measure", "value", "basis"],
-    [["jobs located in the twelve counties", T.jobs_worked_in_pic12, ANY],
-     ["jobs held by residents of the twelve", T.home_inside_pic12, ANY],
-     ["share held by residents of the twelve (%)", p1(T.home_inside_pic12 / T.jobs_worked_in_pic12), ANY],
-     ["jobs held by people living outside the twelve", T.home_outside_pic12, ANY],
-     ["share held by people living outside the twelve (%)", p1(T.home_outside_pic12 / T.jobs_worked_in_pic12), ANY],
-     ["jobs located in the twelve counties, counting only Ohio residents", jobsOhio, "workers living in Ohio"],
-     ["jobs held by residents of other states", T.jobs_worked_in_pic12 - jobsOhio, "the any-state total less the Ohio-only total"],
-     ["subtotal: jobs held by Ohio residents living beyond the twelve", jobsOhio - T.home_inside_pic12, "workers living in Ohio: the Ohio-only jobs located in the twelve counties less the jobs held by residents of the twelve"],
-     ["share of Ohio-resident jobs held by Ohio residents living beyond the twelve (%)", p1((jobsOhio - T.home_inside_pic12) / jobsOhio), "workers living in Ohio: that subtotal divided by the Ohio-only jobs located in the twelve counties"],
-     ["jobs in the largest home-work county pairs", rowsTotal, `the ${N(PAIRS)} largest pairs`],
-     ["jobs left out of the largest pairs, all held from outside the twelve", TAIL, ANY],
+    [["jobs located in the eighteen counties", T.jobs_worked_in_region, ANY],
+     ["jobs held by residents of the eighteen", T.home_inside_region, ANY],
+     ["share held by residents of the eighteen (%)", p1(T.home_inside_region / T.jobs_worked_in_region), ANY],
+     ["jobs held by people living outside the eighteen", T.home_outside_region, ANY],
+     ["share held by people living outside the eighteen (%)", p1(T.home_outside_region / T.jobs_worked_in_region), ANY],
+     ["jobs located in the eighteen counties, counting only Ohio residents", jobsOhio, "workers living in Ohio"],
+     ["jobs held by residents of other states", T.jobs_worked_in_region - jobsOhio, "the any-state total less the Ohio-only total"],
+     ["subtotal: jobs held by Ohio residents living beyond the eighteen", jobsOhio - T.home_inside_region, "workers living in Ohio: the Ohio-only jobs located in the eighteen counties less the jobs held by residents of the eighteen"],
+     ["share of Ohio-resident jobs held by Ohio residents living beyond the eighteen (%)", p1((jobsOhio - T.home_inside_region) / jobsOhio), "workers living in Ohio: that subtotal divided by the Ohio-only jobs located in the eighteen counties"],
      ...ohio.map(r => [`${r.name}: share of its jobs held by its own residents (%)`, p2(r.own_share_work), "workers living in Ohio; share as stored"])]);
 }
 
@@ -430,7 +431,7 @@ MOBILE.addEventListener ? MOBILE.addEventListener("change", drawAll)
 /* Footprint banner: one line, below the hero rather than above the headline — the
    scope disclosure follows the story's first screen instead of preceding it. */
 /* THREE NAMES FOR ONE THING, TIED TOGETHER WHERE THE READER FIRST MEETS ANY OF THEM.
-   The page says PIC-12, "the twelve counties" and "the footprint" interchangeably, and
+   The page says PIC-18, "the eighteen counties" and "the footprint" interchangeably, and
    the banner defined only the first. It also said "work end" and "home end", which are
    the register's words for two ordinary ideas. Both fixed here, at first contact. */
 {
@@ -464,7 +465,7 @@ try {
      said twice. */
   if (e) {
     e.segment = "JT00 all jobs, using S000 all-industry totals.";
-    e.geography = "work in PIC-12, home in any state; residents\u2019 jobs: home in PIC-12, work in seven states";
+    e.geography = "work in PIC-18, home in any state; residents\u2019 jobs: home in PIC-18, work in six states (Ohio, Pennsylvania, West Virginia, Indiana, Kentucky and New York)";
   }
 } catch (err) { REGISTRY = null; }
 /* The call keeps its literal-object shape: verify_consistency.py matches

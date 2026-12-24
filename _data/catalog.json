@@ -656,13 +656,13 @@
   {
    "script": "derive_laborshed.py",
    "kind": "derive",
-   "what_it_adds": "The commute matrix — where the people who work in each PIC-12 county live.",
-   "what_one_row_is": "One (home county, work county) count of JOBS. Not people: a worker holding two jobs is counted twice. Not commuters: both ends are addresses on file, so the home end is a residence on file, not evidence that anyone travelled.  THE FORM DECISION The instinct for origin-destination data is a flow map or a chord diagram. Twelve counties makes both illegible and neither answers the question. The quest",
+   "what_it_adds": "The commute matrix — where the people who work in each PIC-18 county live.",
+   "what_one_row_is": "One (home county, work county) count of JOBS. Not people: a worker holding two jobs is counted twice. Not commuters: both ends are addresses on file, so the home end is a residence on file, not evidence that anyone travelled.  THE FORM DECISION The question is \"what share of each county's jobs are held by its own residents\", which is a value per (home, work) cell — a matrix. The finding is the WEAK DIAGONAL.",
    "traps": "",
    "docstring": {
     "has_house_docstring": false,
     "has_traps": false,
-    "length": 1272
+    "length": 1508
    },
    "hosts": [],
    "outputs": [],
@@ -695,13 +695,13 @@
   {
    "script": "derive_laborshed_bench.py",
    "kind": "derive",
-   "what_it_adds": "The reciprocal and the benchmark — the two things the commute matrix cannot say.",
+   "what_it_adds": "The other direction, and the Ohio-only basis: two things the commute matrix cannot say.",
    "what_one_row_is": "",
    "traps": "",
    "docstring": {
     "has_house_docstring": false,
     "has_traps": false,
-    "length": 1597
+    "length": 1094
    },
    "hosts": [],
    "outputs": [],
@@ -2393,7 +2393,7 @@
    "docstring": {
     "has_house_docstring": false,
     "has_traps": false,
-    "length": 1253
+    "length": 1562
    },
    "hosts": [
     "lehd.ces.census.gov"
@@ -2524,7 +2524,7 @@
    "docstring": {
     "has_house_docstring": false,
     "has_traps": false,
-    "length": 1807
+    "length": 1813
    },
    "hosts": [
     "lehd.ces.census.gov"

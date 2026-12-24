@@ -56,7 +56,7 @@ UNCARDED = {
 EXTRA_READS = {
     "key-figures": ["index/data/counts.json"],
     "sources": ["index/data/counts.json", "_data/reference/wages-pic12.json", "laborshed/data/laborshed.json",
-                "laborshed/data/bench.json", "timeline/data/timeline.json",
+                "_data/reference/laborshed-pic12.json", "_data/reference/laborshed-bench-pic12.json", "timeline/data/timeline.json",
                 "revisions/data/revisions.json", "peers/data/peers.json",
                 "occupations/data/viz-data.json", "location-quotient/data/lq.json",
                 "federal-money/data/techhub.json", "federal-money/data/federal.json",

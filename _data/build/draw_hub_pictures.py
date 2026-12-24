@@ -35,12 +35,13 @@ def _svg(body):
 
 
 def laborshed():
-    """Twelve by twelve: share of each work county's jobs held by each home county."""
+    """Eighteen by eighteen: share of each work county's jobs held by each home county."""
     data = _json("laborshed/data/laborshed.json")
     names = [o["name"] for o in data["order"]]
     rows = sorted(data["matrix"], key=lambda r: names.index(r["work_name"]))
-    assert len(names) == 12 and len(rows) == 12
-    cw, ch, out = (W - 32) / 12, (H - 24) / 12, []
+    n = len(names)
+    assert n == 18 and len(rows) == n
+    cw, ch, out = (W - 32) / n, (H - 24) / n, []
     for i, row in enumerate(rows):
         share = {c["home_name"]: c["share"] for c in row["cells"]}
         for j, name in enumerate(names):
