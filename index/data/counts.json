@@ -1,8 +1,8 @@
 {
  "status": "PUBLISHED",
  "n_pieces": 26,
- "as_of": "2026-12-15",
- "total_claims": 583,
+ "as_of": "2026-12-24",
+ "total_claims": 584,
  "total_manual": 22,
  "pages": {
   "accountability": {
@@ -75,7 +75,7 @@
    "status": "PUBLISHED"
   },
   "location-quotient": {
-   "claims": 31,
+   "claims": 32,
    "manual": 1,
    "status": "PUBLISHED"
   },

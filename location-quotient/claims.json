@@ -3,17 +3,14 @@
   "data": "lq.json",
   "kicker": true,
   "quote": {
-    "text": "In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.96 times the national share of local jobs across the twelve PIC-12 counties, a floor because the bureau withholds paint jobs in 5 of the 12 counties while all twelve counties’ jobs stay in the base (BLS QCEW, annual average).",
-    "claims": [
-      "lq-paint-latest",
-      "lq-paint-suppression"
-    ]
+    "text": "In 2025, paint, coating and adhesive manufacturing (NAICS 3255) held at least 5.72 times the national share of local jobs across the eighteen PIC-18 counties, a floor because the bureau withholds paint jobs in 7 of the 18 counties while all eighteen counties’ jobs stay in the base (BLS QCEW, annual average).",
+    "claims": ["lq-paint-latest", "lq-paint-suppression"]
   },
   "glossary": {
     "terms": [
       "QCEW",
       "NAICS 326",
-      "PIC-12",
+      "PIC-18",
       "location quotient",
       "concentration",
       "withheld",
@@ -21,104 +18,99 @@
       "annual average"
     ],
     "notes": {
-      "location quotient": "Paint accounts for at least 5.96× its national share of jobs here.",
-      "withheld": "Paint is withheld in 5 of the 12 counties in the latest year, leaving 7 readings in that column of the heatmap."
+      "location quotient": "Paint accounts for at least 5.72× its national share of jobs here.",
+      "withheld": "Paint is withheld in 7 of the 18 counties in the latest year and has no row in 3 more, leaving 8 readings in that column of the heatmap."
     }
   },
-  "key_figure": {"value": "At least 5.96×", "label": "paint’s job concentration", "claim": "lq-paint-latest"},
+  "key_figure": {"value": "At least 5.72×", "label": "paint’s job concentration", "claim": "lq-paint-latest"},
   "plant": [
     {
-      "text": "Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.96× the national share of local jobs, a floor because seven of the twelve counties report paint jobs while all twelve count in the base, and Cuyahoga holds 76 percent of the paint jobs the bureau publishes.",
-      "claims": [
-        "lq-paint-latest",
-        "lq-cuyahoga-paint",
-        "lq-paint-suppression"
-      ]
+      "text": "Expect to compete for paint and coatings staff: paint, coating and adhesive runs at least 5.72× the national share of local jobs, a floor because eight of the eighteen counties report paint jobs while all eighteen count in the base, and Cuyahoga holds 72 percent of the paint jobs the bureau publishes.",
+      "claims": ["lq-paint-latest", "lq-cuyahoga-paint", "lq-paint-suppression"]
     },
     {
-      "text": "Count rubber as a local strength too: rubber products, the industry Akron is named for, runs at least 2.44× the national share of local jobs, a floor because the bureau withholds some counties’ rubber jobs.",
-      "claims": [
-        "lq-rubber-latest",
-        "lq-paint-suppression"
-      ]
+      "text": "Count rubber as a local strength too: rubber products, the industry Akron is named for, runs at least 2.79× the national share of local jobs, a floor because the bureau withholds some counties’ rubber jobs.",
+      "claims": ["lq-rubber-latest", "lq-paint-suppression"]
     },
     {
-      "text": "Expect gaps if you benchmark paint jobs county by county: paint is withheld in 5 of the 12 counties in the latest year.",
-      "claims": [
-        "lq-paint-suppression"
-      ]
+      "text": "Expect gaps if you benchmark paint jobs county by county: paint is withheld in 7 of the 18 counties in the latest year.",
+      "claims": ["lq-paint-suppression"]
     }
   ],
   "claims": [
     {
       "id": "lq-paint-latest",
-      "text": "Paint, coating and adhesive runs 5.96x the national share of local jobs in the latest year — an employment location quotient, not a count of sites, suppliers or skilled workers. The H1 states this in plain words ('six times as big a share of the jobs here as it is of the country's'); the standfirst, hero key card, trend figure title and closer carry the 5.96x figure itself. The latest year is pinned to 2025 because the peers page's Read next restates this figure with that year (added 2026-09-28).",
-      "source": "QCEW composite summed from the disclosed PIC-12 counties, latest year; NAICS 3255; BLS QCEW",
-      "assert": "max(x['year'] for x in D['composite']) == 2025 and abs(one(c for c in D['composite'] if c['naics']=='3255' and c['year']==max(x['year'] for x in D['composite']))['lq'] - 5.9594) <= 0.005 and tofixed(one(c for c in D['composite'] if c['naics']=='3255' and c['year']==max(x['year'] for x in D['composite']))['lq'], 2) == '5.96'",
+      "text": "Paint, coating and adhesive runs 5.72x the national share of local jobs in the latest year — an employment location quotient, not a count of sites, suppliers or skilled workers. The H1, the standfirst, hero key card, trend figure title and closer carry the 5.72x figure itself. The latest year is pinned to 2025 because the peers page's Read next restates this figure with that year (added 2026-09-28).",
+      "source": "QCEW composite summed from the disclosed PIC-18 counties, latest year; NAICS 3255; BLS QCEW",
+      "assert": "max(x['year'] for x in D['composite']) == 2025 and abs(one(c for c in D['composite'] if c['naics']=='3255' and c['year']==max(x['year'] for x in D['composite']))['lq'] - 5.7181) <= 0.005 and tofixed(one(c for c in D['composite'] if c['naics']=='3255' and c['year']==max(x['year'] for x in D['composite']))['lq'], 2) == '5.72'",
       "actual": "[(c['year'], round(c['lq'],4), tofixed(c['lq'], 2)) for c in D['composite'] if c['naics']=='3255'][-3:]",
-      "falsified_if": "A disclosure flip changes which counties enter the paint composite, or a QCEW revision moves the value outside 5.9544-5.9644, at which point the hand-typed '5.96' in the standfirst no longer rounds from the data. The band also has to round to 'six times' at one significant figure for the headline to hold, which it does across 5.5-6.49; a value below 5.5 breaks the headline before it breaks the standfirst. Corrected 2026-09-28: the stand paragraph used to read this employment quotient as 'more paint sites, more suppliers and more people who know the work'; an employment LQ does not establish establishment counts or supplier density on its own, so it now reads as job share alone. This assert cannot read that HTML sentence directly, only the 5.96 figure behind it. Extended 2026-09-28 (round 4): the figure must also round to the 5.96 the pages print; the 0.005 tolerance alone accepted 5.9545.",
-      "breaks_if": "Revised county figures put paint below 5.96× its national share.",
-      "guards": "At least 5.96×: paint leads Northeast Ohio’s cluster",
+      "falsified_if": "A disclosure flip changes which counties enter the paint composite, or a QCEW revision moves the value outside 5.7131-5.7231, at which point the hand-typed '5.72' in the H1 and the standfirst no longer rounds from the data; the figure must also round to 5.72 exactly. An employment LQ does not establish establishment counts or supplier density, so the page reads it as job share alone (corrected 2026-09-28). Restated 2026-12-24 for PIC-18. It was 5.96x on PIC-12; no county figure behind either was revised.",
+      "breaks_if": "Revised county figures put paint below 5.72× its national share.",
+      "guards": "At least 5.72×: paint leads Northeast Ohio’s cluster",
       "counts": [
-        {"figure": "5.96 times", "noun": ["national share", "national job share"]},
-        {"figure": "That 5.96× is summed", "noun": "across the seven counties"}
+        {"figure": "5.72 times", "noun": ["national share", "national job share"]},
+        {"figure": "That 5.72× is summed", "noun": "across the eight counties"}
       ],
-      "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025", "source": "BLS QCEW", "unchipped": "The key figure is stated in the standfirst, which names the industry, the twelve counties and the year; the scope prints in the page's no-script list of what the headline figures cover."}
+      "scope": {"industry": "NAICS 3255", "place": "PIC-18", "period": "2025", "source": "BLS QCEW", "unchipped": "The key figure is stated in the standfirst, which names the industry, the eighteen counties and the year; the scope prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-paint-leads-every-year",
-      "text": "Paint has the highest location quotient of the six series drawn on this page in every year of the series, by at least double the next-highest (the standfirst's 'Paint has led every year since 2015', the section H2, the trend lede's 'more than double whichever line is next', the trend annotation and the mobile trend takeaway). The wording moved off 'all six industries' on 2026-08-29: three of the six are a slice of a fourth or sit outside the cluster, so a rank across six asserts a comparison that does not exist. What the picture actually shows, and what these sentences now say, is that paint runs above every LINE drawn here. The ranking sentences (H2, hero card, cold-open reading line, trend figure title) rank the three core codes only. The hero card that repeated this as '11 of 11' was removed: the same fact was already printed three times above the fold, and the card slot went to the magnitude the page had nowhere.",
+      "text": "Paint has the highest location quotient of the six series drawn on this page in every year of the series, and never less than 1.8 times the next-highest (the section H2, the trend lede's 'more than 1.8 times the next line', the trend annotation and the mobile trend takeaway), and paint stays above 4.8x throughout. Three of the six are a slice of a fourth or sit outside the cluster, so the page says paint runs above every LINE drawn here and ranks only the three core codes. On PIC-12 the margin was at least double in every year; on PIC-18 it is below double in 2015, 2016 and 2020, so 'more than double' came off the page on 2026-12-24.",
       "source": "QCEW composite, all years",
-      "assert": "(lambda ys: all((lambda r: r[0]['naics']=='3255' and r[0]['lq'] >= 2*r[1]['lq'])(sorted([c for c in D['composite'] if c['year']==y and c['lq']], key=lambda c: -c['lq'])) for y in ys) and len(ys)==11)(sorted(set(c['year'] for c in D['composite'])))",
+      "assert": "(lambda ys: all((lambda r: r[0]['naics']=='3255' and r[0]['lq'] > 1.8*r[1]['lq'] and r[0]['lq'] > 4.8)(sorted([c for c in D['composite'] if c['year']==y and c['lq']], key=lambda c: -c['lq'])) for y in ys) and len(ys)==11)(sorted(set(c['year'] for c in D['composite'])))",
       "actual": "[(y, sorted([(c['naics'], round(c['lq'],2)) for c in D['composite'] if c['year']==y and c['lq']], key=lambda t: -t[1])[:2]) for y in sorted(set(c['year'] for c in D['composite']))]",
-      "falsified_if": "Another industry tops paint in any year, or paint's lead over second place drops below 2x in any year, which would break both the 'every year since 2015' claim and the 'more than double' annotation."
+      "falsified_if": "Another industry tops paint in any year, paint's lead over second place drops to 1.8x or below in any year, or paint reads 4.8x or below in any year.",
+      "counts": [
+        {"figure": "4.8×", "noun": "Paint stayed above"},
+        {"figure": "1.8 times", "noun": ["next line", "every year"]}
+      ]
     },
     {
       "id": "lq-paint-lead-margin",
-      "text": "The narrowest year's lead is 2.1x the next-highest series on the chart (trend annotation, 'always at least 2.1 times the next line'). The annotation names what is being divided rather than printing a bare 'x' because this is a ratio of two location quotients sitting beside a chart whose every other number is a ratio to the nation. It says 'the next line' and not 'the second industry': the second-highest series in most years is rubber products, which is a slice of the plastics and rubber line drawn beside it, so calling it the second INDUSTRY ranks two things that overlap.",
-      "source": "QCEW composite, ratio of first to second rank per year; the tightest year is 2015",
-      "assert": "abs(min((lambda r: r[0]['lq']/r[1]['lq'])(sorted([c for c in D['composite'] if c['year']==y and c['lq']], key=lambda c: -c['lq'])) for y in set(c['year'] for c in D['composite'])) - 2.113) <= 0.04",
+      "text": "The narrowest year's lead is 1.84x the next-highest series on the chart (trend annotation, 'always at least 1.8 times the next line'; the page rounds it down, because the sentence says 'at least'). The annotation names what is being divided rather than printing a bare 'x' because this is a ratio of two location quotients sitting beside a chart whose every other number is a ratio to the nation. It says 'the next line' and not 'the second industry': the second-highest series in most years is rubber products, which is a slice of the plastics and rubber line drawn beside it, so calling it the second INDUSTRY ranks two things that overlap.",
+      "source": "QCEW composite, ratio of first to second rank per year; the tightest year is 2016",
+      "assert": "abs(min((lambda r: r[0]['lq']/r[1]['lq'])(sorted([c for c in D['composite'] if c['year']==y and c['lq']], key=lambda c: -c['lq'])) for y in set(c['year'] for c in D['composite'])) - 1.844) <= 0.04",
       "actual": "sorted((round((lambda r: r[0]['lq']/r[1]['lq'])(sorted([c for c in D['composite'] if c['year']==y and c['lq']], key=lambda c: -c['lq'])),3), y) for y in set(c['year'] for c in D['composite']))[:3]",
-      "falsified_if": "The tightest year's margin moves outside 2.073-2.153, so the drawn annotation would print a different first decimal."
+      "falsified_if": "The tightest year's margin moves outside 1.804-1.884, so the drawn annotation would print a different first decimal."
     },
     {
       "id": "lq-rubber-latest",
-      "text": "Rubber products, the industry Akron is named for, runs 2.44x in the latest year (standfirst, hero card, closer).",
+      "text": "Rubber products, the industry Akron is named for, runs 2.79x in the latest year (standfirst, hero card, closer).",
       "source": "QCEW composite, NAICS 3262, latest year; 2025; BLS QCEW",
-      "assert": "abs(one(c for c in D['composite'] if c['naics']=='3262' and c['year']==max(x['year'] for x in D['composite']))['lq'] - 2.4424) <= 0.005",
+      "assert": "abs(one(c for c in D['composite'] if c['naics']=='3262' and c['year']==max(x['year'] for x in D['composite']))['lq'] - 2.7889) <= 0.005",
       "actual": "[(c['year'], round(c['lq'],4)) for c in D['composite'] if c['naics']=='3262'][-3:]",
-      "falsified_if": "The value moves outside 2.4374-2.4474 and '2.44x' stops rounding from the data. 4 of 12 counties are withheld for rubber products, so a disclosure change moves this directly.",
+      "falsified_if": "The value moves outside 2.7839-2.7939 and '2.79x' stops rounding from the data. 6 of 18 counties are withheld for rubber products and 2 have no row, so a disclosure change moves this directly.",
       "counts": [
-        {"figure": "2.44 times", "noun": "Rubber products reached"}
+        {"figure": "2.79 times", "noun": "Rubber products reached"}
       ],
-      "scope": {"industry": "NAICS 3262", "place": "PIC-12", "period": "2025", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
+      "scope": {"industry": "NAICS 3262", "place": "PIC-18", "period": "2025", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-paint-beats-rubber",
-      "text": "Paint outranks rubber products and outranks the plastics and rubber group in the latest year (the page's organizing finding). It is also the strongest of the three CORE codes, and its bar is about two and a half times the length of the next bar in that ranking, which is plastics and rubber products at 2.32x: the standfirst's 'strongest of the three industries this page counts as the cluster', the H2, the hero key card, the cold open's reading line and its text alternative ('about two and a half times the next bar in that ranking'), and the trend figure title's 'more than double'. The 'about two and a half' was 'about four times' in the shipped text alternative until 2026-08-29 and had never been derived: paint's bar is 2.57 times the next CLUSTER bar and 2.44 times the longest bar of any kind on the strip, and neither is four.",
+      "text": "Paint outranks rubber products and outranks the plastics and rubber group in the latest year (the page's organizing finding). It is also the strongest of the three CORE codes, and its bar is more than twice the length of the next bar in that ranking, which is plastics and rubber products at 2.55x (2.24 times): the H2, the cold open's reading line and its text alternative ('more than twice the next bar in that ranking'), and the trend figure title.",
       "source": "QCEW composite, latest year; ratio of the two highest core codes",
-      "assert": "(lambda y: (lambda p, core: p['lq'] > max(one(c for c in D['composite'] if c['naics']==n and c['year']==y)['lq'] for n in ('3262','326','3252','3261','325')) and core[0]['naics']=='3255' and len(core)==3 and p['lq'] > 2*core[1]['lq'] and 2.45 <= p['lq']/core[1]['lq'] < 2.75 and round(p['lq']/max(c['lq'] for c in D['composite'] if c['year']==y and c['lq'] and c['naics']!='3255'), 2) < 4)(one(c for c in D['composite'] if c['naics']=='3255' and c['year']==y), sorted([c for c in D['composite'] if c['year']==y and c['lq'] and c['register']=='core'], key=lambda c: -c['lq'])))(max(x['year'] for x in D['composite']))",
+      "assert": "(lambda y: (lambda p, core: p['lq'] > max(one(c for c in D['composite'] if c['naics']==n and c['year']==y)['lq'] for n in ('3262','326','3252','3261','325')) and core[0]['naics']=='3255' and len(core)==3 and p['lq'] > 2*core[1]['lq'] and 2.14 <= p['lq']/core[1]['lq'] < 2.34 and round(p['lq']/max(c['lq'] for c in D['composite'] if c['year']==y and c['lq'] and c['naics']!='3255'), 2) == 2.05)(one(c for c in D['composite'] if c['naics']=='3255' and c['year']==y), sorted([c for c in D['composite'] if c['year']==y and c['lq'] and c['register']=='core'], key=lambda c: -c['lq'])))(max(x['year'] for x in D['composite']))",
       "counts": [
-        {"figure": "two and a half times", "noun": "next bar"}
+        {"figure": "twice", "noun": "next bar"}
       ],
       "actual": "sorted([(c['naics'], c['register'], round(c['lq'],2)) for c in D['composite'] if c['year']==max(x['year'] for x in D['composite']) and c['lq']], key=lambda t: -t[2])",
-      "falsified_if": "Any other industry overtakes paint in the latest year, or the paint-to-second-core ratio leaves the 2.45-2.75 band so 'about two and a half times' stops rounding, or a fourth code is classified core. Paint and resin each have five withheld counties in 2025."
+      "falsified_if": "Any other industry overtakes paint in the latest year, or the paint-to-second-core ratio leaves 2.14-2.34, or a fourth code is classified core. In 2025 the bureau withholds seven paint counties and nine resin counties, and two for plastics and rubber products, so every bar compared here is a floor. The order still holds if every withheld cell is filled to the most the state and county totals allow: neither resin nor plastics and rubber products can then reach paint's floor. Restated 2026-12-24 for PIC-18."
     },
     {
       "id": "lq-326-latest",
-      "text": "PIC-12 plastics and rubber sits at 2.32x the national share in the latest year, on all twelve counties disclosed. It is the second of the three cluster codes, which is the figure the trend title prints against paint ('more than double the 2.32x of plastics and rubber products, the next of the three') and the second bar of the cold open's ranking block. The latest year is pinned to 2025 because the peers page's Read next restates this figure with that year, beside peers' own 2024 metro figures (added 2026-09-28).",
-      "source": "QCEW composite summed from 12 counties",
-      "assert": "max(x['year'] for x in D['composite']) == 2025 and (lambda c: tofixed(c['lq'], 2) == '2.32' and c['counties_suppressed'] == 0 and c['counties_counted'] == 12)(one(c for c in D['composite'] if c['naics']=='326' and c['year']==max(x['year'] for x in D['composite'])))",
+      "text": "PIC-18 plastics and rubber sits at 2.55x the national share in the latest year, on sixteen of eighteen counties disclosed; the bureau withholds Erie and Richland, so the figure is a floor. It is the second of the three cluster codes, which is the figure the trend title prints after paint and the second bar of the cold open's ranking block.",
+      "source": "QCEW composite summed from the disclosed PIC-18 counties",
+      "assert": "max(x['year'] for x in D['composite']) == 2025 and (lambda c: tofixed(c['lq'], 2) == '2.55' and c['counties_suppressed'] == 2 and c['counties_counted'] == 16)(one(c for c in D['composite'] if c['naics']=='326' and c['year']==max(x['year'] for x in D['composite']))) and sorted(c['name'] for c in D['cells'] if c['year']==2025 and c['naics']=='326' and c['suppressed']) == ['Erie','Richland']",
       "actual": "[(c['year'],c['lq'],c['counties_counted'],c['counties_suppressed']) for c in D['composite'] if c['naics']=='326'][-3:]",
-      "falsified_if": "Any county disclosure flips for 326, which would also break the claim that this is the one column disclosed everywhere. Changed from 2.43 to 2.32 when the footprint moved from NEO-14 to PIC-12."
+      "falsified_if": "Any county disclosure flips for 326, or the figure stops rounding to 2.55. On PIC-12 it was 2.32x with every county disclosed. The peers page's Read next no longer restates this figure."
     },
     {
       "id": "lq-326-flat",
-      "text": "Plastics and rubber products stayed inside a 2.22x to 2.39x band across all eleven years (the persistence behind 'the concentration is not eroding').",
-      "source": "QCEW composite, NAICS 326, all years, zero suppression in every year",
-      "assert": "(lambda s: min(s) >= 2.22 and max(s) <= 2.39 and len(s) == 11)([c['lq'] for c in D['composite'] if c['naics']=='326' and c['lq']]) and all(c['counties_suppressed']==0 for c in D['composite'] if c['naics']=='326')",
+      "text": "Plastics and rubber products stayed inside a 2.41x to 2.62x band across all eleven years, on fifteen or sixteen of the eighteen counties disclosed in each.",
+      "source": "QCEW composite, NAICS 326, all years",
+      "assert": "(lambda s: min(s) >= 2.41 and max(s) <= 2.62 and len(s) == 11)([c['lq'] for c in D['composite'] if c['naics']=='326' and c['lq']]) and all(c['counties_suppressed'] in (2, 3) and c['counties_counted'] in (15, 16) for c in D['composite'] if c['naics']=='326')",
       "actual": "[(c['year'], round(c['lq'],3)) for c in D['composite'] if c['naics']=='326']",
-      "falsified_if": "Any year of the 326 series leaves the 2.22-2.39 band, or a county goes withheld for 326 and the series stops being a like-for-like eleven-year comparison."
+      "falsified_if": "Any year of the 326 series leaves the 2.41-2.62 band, or the number of counties withheld in any year leaves two or three."
     },
     {
       "id": "lq-paint-fixed-base",
@@ -126,11 +118,11 @@
       "source": "Derived in app.js from D['cells']: national paint share recovered as (emp/local_total)/lq from any disclosed county, then the fixed-base composite = sum(emp)/sum(local_total) over the always-disclosed counties, divided by that national share. Re-computed here by the same arithmetic.",
       "assert": "(lambda ys, always: (lambda ser: abs(ser[-1][1] - 7.677) <= 0.01 and abs(ser[0][1] - 7.137) <= 0.01 and max(s[1] for s in ser) == ser[-1][1] and len(always) == 5)([(y, (lambda sel, nat: (sum(c['emp'] for c in sel)/sum(c['local_total'] for c in sel))/nat)([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['name'] in always], (lambda v: sum(v)/len(v))([(c['emp']/c['local_total'])/c['lq'] for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000','US000')]))) for y in ys]))(sorted(set(c['year'] for c in D['cells'])), sorted(a['name'] for a in D['areas'] if a['code'] not in ('39000','US000') and all(any(c['year']==y and c['area']==a['code'] and c['naics']=='3255' and c['lq'] for c in D['cells']) for y in sorted(set(x['year'] for x in D['cells'])))))",
       "actual": "sorted(a['name'] for a in D['areas'] if a['code'] not in ('39000','US000') and all(any(c['year']==y and c['area']==a['code'] and c['naics']=='3255' and c['lq'] for c in D['cells']) for y in sorted(set(x['year'] for x in D['cells']))))",
-      "falsified_if": "The always-disclosed set stops being exactly five counties, the 2025 fixed-base value leaves 7.667-7.687 or the 2015 value leaves 7.127-7.147, or the latest year stops being the series maximum. Any of those breaks the 'eleven-year high' headline of that section. This is a subset of PIC-12 chosen for continuity, not a second footprint."
+      "falsified_if": "The always-disclosed set stops being exactly five counties, the 2025 fixed-base value leaves 7.667-7.687 or the 2015 value leaves 7.127-7.147, or the latest year stops being the series maximum. Any of those breaks the 'eleven-year high' headline of that section. This is a subset of PIC-18 chosen for continuity, not a second footprint."
     },
     {
       "id": "lq-resin-fixed-base",
-      "text": "The trend chart's how-to-read line scopes resin's climb. The moving-base reading goes 1.33x in 2015 to 2.00x in 2025, but those endpoints sit on different county sets (six then, five now, four in 2023 and 2024), so part of the climb is disclosure. On the four counties BLS discloses for resin in all eleven years (Geauga, Medina, Portage, Summit) resin goes 5.04x to 6.47x, the latest year is that series' maximum, and the rise is real but smaller in proportion than the moving-base one.",
+      "text": "The trend chart's how-to-read line scopes resin's climb. The moving-base reading goes 1.20x in 2015 to 1.80x in 2025, but those endpoints sit on different county sets (six then, five now, four in 2023 and 2024), so part of the climb is disclosure. On the four counties BLS discloses for resin in all eleven years (Geauga, Medina, Portage, Summit) resin goes 5.04x to 6.47x, the latest year is that series' maximum, and the rise is real but smaller in proportion than the moving-base one.",
       "source": "Derived by the same arithmetic as lq-paint-fixed-base, on NAICS 3252: national share recovered as (emp/local_total)/lq from the disclosed counties, then sum(emp)/sum(local_total) over the always-disclosed set, divided by that share. County counts read from the composite's own counties_counted.",
       "assert": "(lambda ys, always: (lambda ser, counts: len(always) == 4 and abs(ser[0][1] - 5.040) <= 0.010 and abs(ser[-1][1] - 6.470) <= 0.010 and max(s[1] for s in ser) == ser[-1][1] and counts[0] == 6 and counts[-1] == 5 and min(counts) == 4)([(y, (lambda sel, nat: (sum(c['emp'] for c in sel) / sum(c['local_total'] for c in sel)) / nat)([c for c in D['cells'] if c['year'] == y and c['naics'] == '3252' and c['name'] in always], (lambda v: sum(v) / len(v))([(c['emp'] / c['local_total']) / c['lq'] for c in D['cells'] if c['year'] == y and c['naics'] == '3252' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000', 'US000')]))) for y in ys], [one(c['counties_counted'] for c in D['composite'] if c['naics'] == '3252' and c['year'] == y) for y in ys]))(sorted(set(c['year'] for c in D['composite'])), sorted(a['name'] for a in D['areas'] if a['code'] not in ('39000', 'US000') and all(any(c['year'] == y and c['area'] == a['code'] and c['naics'] == '3252' and c['lq'] for c in D['cells']) for y in sorted(set(x['year'] for x in D['cells'])))))",
       "counts": [
@@ -138,7 +130,7 @@
         {"figure": "6.47×", "noun": "narrower base"}
       ],
       "actual": "(lambda ys, always: (always, [(y, round(v, 4)) for y, v in [(y, (lambda sel, nat: (sum(c['emp'] for c in sel) / sum(c['local_total'] for c in sel)) / nat)([c for c in D['cells'] if c['year'] == y and c['naics'] == '3252' and c['name'] in always], (lambda v: sum(v) / len(v))([(c['emp'] / c['local_total']) / c['lq'] for c in D['cells'] if c['year'] == y and c['naics'] == '3252' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000', 'US000')]))) for y in ys]], [one(c['counties_counted'] for c in D['composite'] if c['naics'] == '3252' and c['year'] == y) for y in ys]))(sorted(set(c['year'] for c in D['composite'])), sorted(a['name'] for a in D['areas'] if a['code'] not in ('39000', 'US000') and all(any(c['year'] == y and c['area'] == a['code'] and c['naics'] == '3252' and c['lq'] for c in D['cells']) for y in sorted(set(x['year'] for x in D['cells'])))))",
-      "falsified_if": "The always-disclosed resin set stops being exactly four counties, the 2015 fixed-base value leaves 5.030-5.050 or the 2025 value leaves 6.460-6.480, the latest year stops being the series maximum, or the moving-base county counts stop being six in 2015, five in 2025 and four at their thinnest. Any of those breaks a number the how-to-read line now prints. The fixed base is four of the twelve counties and is not a second footprint; it is not comparable with the 1.33x and 2.00x beside it, which is exactly what the sentence says."
+      "falsified_if": "The always-disclosed resin set stops being exactly four counties, the 2015 fixed-base value leaves 5.030-5.050 or the 2025 value leaves 6.460-6.480, the latest year stops being the series maximum, or the moving-base county counts stop being six in 2015, five in 2025 and four at their thinnest. Any of those breaks a number the how-to-read line now prints. The fixed base is four of the eighteen counties and is not a second footprint; it is not comparable with the 1.20x and 1.80x beside it, which is exactly what the sentence says."
     },
     {
       "id": "lq-paint-dropout",
@@ -150,23 +142,23 @@
     },
     {
       "id": "lq-cuyahoga-paint",
-      "text": "Cuyahoga's paint cell is 11.2x on 3,256 jobs across 39 separate sites and is 76 percent of every paint job the bureau publishes in the region (hero card, heatmap lede and callout, closer). The hero card's sub-line reads '3,256 of the 4,257 paint jobs the bureau publishes' rather than '3,256 of 4,257 disclosed': 'disclosed' did its first work on the opening screen, four screens before the page explained that the bureau withholds small counts, and one reader took it to mean 'confirmed' and read 4,257 as the region's whole paint workforce. Reader-facing prose says 'separate sites' throughout; the note beside the grid says what a site is.",
+      "text": "Cuyahoga's paint cell is 11.2x on 3,256 jobs across 39 separate sites and is 72 percent of every paint job the bureau publishes in the region (the section heading's 'about seven in ten', heatmap lede and callout). Reader-facing prose says 'separate sites' throughout; the note beside the grid says what a site is.",
       "source": "QCEW county cell, NAICS 3255, latest year, against the paint composite; 2025; BLS QCEW",
-      "assert": "(lambda y: (lambda c, tot: abs(c['lq'] - 11.1984) <= 0.01 and c['emp'] == 3256 and c['estabs'] == 39 and abs(c['emp']/tot - 0.765) <= 0.005)(one(c for c in D['cells'] if c['year']==y and c['name']=='Cuyahoga' and c['naics']=='3255'), one(c for c in D['composite'] if c['naics']=='3255' and c['year']==y)['emp']))(max(x['year'] for x in D['cells']))",
+      "assert": "(lambda y: (lambda c, tot: abs(c['lq'] - 11.1984) <= 0.01 and c['emp'] == 3256 and c['estabs'] == 39 and 0.715 <= c['emp']/tot < 0.72)(one(c for c in D['cells'] if c['year']==y and c['name']=='Cuyahoga' and c['naics']=='3255'), one(c for c in D['composite'] if c['naics']=='3255' and c['year']==y)['emp']))(max(x['year'] for x in D['cells']))",
       "actual": "[(c['name'], c['lq'], c['emp'], c['estabs']) for c in D['cells'] if c['naics']=='3255' and c['year']==max(x['year'] for x in D['cells']) and c['lq']]",
-      "falsified_if": "The Cuyahoga cell is revised or withheld, or the disclosed paint total moves so the share leaves 76.0-77.0 percent and the '76%' card and 'three of every four' phrasing stop being true.",
-      "scope": {"industry": "NAICS 3255", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
+      "falsified_if": "The Cuyahoga cell is revised or withheld, or the disclosed paint total moves so the share leaves 71.5-72.0 percent and '72%' stops rounding from the data. Restated 2026-12-24 for PIC-18. It was 76 percent on PIC-12.",
+      "scope": {"industry": "NAICS 3255", "place": "PIC-18", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-grid-darkest-shade",
-      "text": "Six county cells reach the heatmap's darkest shade (the 11x-and-up bin); Cuyahoga paint is not the highest of them, four are higher, and it is the one with the most jobs behind it, the other five running between 491 and 2,829 (grid band lede, grid figure title, grid SVG text alternative, footer correction).",
+      "text": "Ten county cells reach the heatmap's darkest shade (the 11x-and-up bin); Cuyahoga paint is not the highest of them, eight are higher, and it is the one with the most jobs behind it, the other nine running between 285 and 2,829 (grid figure title, grid fold, grid SVG text alternative).",
       "source": "QCEW county cells, latest year, binned by the ramp the chart draws: STEPS = [0,1,2,4,7,11], so the darkest bin is every disclosed cell at or above 11x",
-      "assert": "(lambda y: (lambda band: len(band) == 6 and max(band, key=lambda c: c['emp'])['name'] == 'Cuyahoga' and max(band, key=lambda c: c['emp'])['naics'] == '3255' and len([c for c in band if c['lq'] > one(x for x in band if x['name']=='Cuyahoga' and x['naics']=='3255')['lq']]) == 4 and min(c['emp'] for c in band if not (c['name']=='Cuyahoga' and c['naics']=='3255')) == 491 and max(c['emp'] for c in band if not (c['name']=='Cuyahoga' and c['naics']=='3255')) == 2829)([c for c in D['cells'] if c['year']==y and c['lq'] and c['emp'] and c['area'] not in ('39000','US000') and c['lq'] >= 11]))(max(x['year'] for x in D['cells']))",
+      "assert": "(lambda y: (lambda band: len(band) == 10 and max(band, key=lambda c: c['emp'])['name'] == 'Cuyahoga' and max(band, key=lambda c: c['emp'])['naics'] == '3255' and len([c for c in band if c['lq'] > one(x for x in band if x['name']=='Cuyahoga' and x['naics']=='3255')['lq']]) == 8 and min(c['emp'] for c in band if not (c['name']=='Cuyahoga' and c['naics']=='3255')) == 285 and max(c['emp'] for c in band if not (c['name']=='Cuyahoga' and c['naics']=='3255')) == 2829)([c for c in D['cells'] if c['year']==y and c['lq'] and c['emp'] and c['area'] not in ('39000','US000') and c['lq'] >= 11]))(max(x['year'] for x in D['cells']))",
       "counts": [
-        {"figure": "Six cells reach", "noun": "darkest shade"}
+        {"figure": "Ten cells reach", "noun": "darkest shade"}
       ],
       "actual": "sorted([(c['name'], c['naics'], round(c['lq'],2), c['emp']) for c in D['cells'] if c['year']==max(x['year'] for x in D['cells']) and c['lq'] and c['emp'] and c['area'] not in ('39000','US000') and c['lq'] >= 11], key=lambda t: -t[2])",
-      "falsified_if": "The darkest bin stops holding exactly six cells, or Cuyahoga paint stops being the largest of them by employment, or the count of cells above it moves off four, or the other five stop spanning 491 to 2,829 jobs. Any of those breaks a sentence that is printed three times. This claim exists because the page previously said Cuyahoga paint was the darkest cell in the grid while five other cells rendered the identical colour and one of them was 22.7x: if the STEPS array in app.js changes, this assertion's hard-coded 11 must change with it or the prose and the encoding part company again."
+      "falsified_if": "The darkest bin stops holding exactly ten cells, or Cuyahoga paint stops being the largest of them by employment, or the count of cells above it moves off eight, or the other nine stop spanning 285 to 2,829 jobs. If the STEPS array in app.js changes, this assertion's hard-coded 11 must change with it or the prose and the encoding part company again. Restated 2026-12-24 for PIC-18."
     },
     {
       "id": "lq-largest-base-cell",
@@ -178,9 +170,9 @@
     },
     {
       "id": "lq-byline",
-      "text": "The source line under the opening chart reads 'BLS QCEW annual averages, 2015-2025, retrieved September 2026' (moved from the byline, 9 December 2026); the agency, the span and the month are all read from the data file's own meta rather than typed. The month moved from August to September on 2026-09-12 when the 2025 rows' re-read date was stamped into the file's fetched field.",
+      "text": "The source line under the opening chart reads 'BLS QCEW annual averages, 2015-2025, retrieved December 2026' (moved from the byline, 9 December 2026); the agency, the span and the month are all read from the data file's own meta rather than typed. The month moved from August to September on 2026-09-12 when the 2025 rows' re-read date was stamped into the file's fetched field. The month moved to December with the 2026-12-24 pull that added the six counties; no figure published before for the twelve counties changed in it.",
       "source": "meta.source, meta.years and meta.fetched in lq.json, which the fetch script writes",
-      "assert": "D['meta']['source'].split(' ')[0] == 'BLS' and D['meta']['source'].split(' ')[1] == 'QCEW' and D['meta']['fetched'][:7] == '2026-09' and D['meta']['years'] == [2015, 2025]",
+      "assert": "D['meta']['source'].split(' ')[0] == 'BLS' and D['meta']['source'].split(' ')[1] == 'QCEW' and D['meta']['fetched'][:7] == '2026-12' and D['meta']['years'] == [2015, 2025]",
       "actual": "(D['meta']['source'], D['meta']['fetched'], D['meta']['years'])",
       "falsified_if": "A refetch moves the vintage into a different month, and the source line's date silently follows it while the page's prose still describes the old pull; or the source string stops starting with the two tokens the byline slices off it, at which point the byline prints something that is not an agency name."
     },
@@ -194,18 +186,18 @@
     },
     {
       "id": "lq-medina-paint",
-      "text": "Medina posts the region's fifth paint reading at 2.9x (the human-scale note beside the heatmap).",
+      "text": "Medina posts the region's sixth paint reading at 2.9x (the human-scale note beside the heatmap).",
       "source": "QCEW county cells, NAICS 3255, latest year",
-      "assert": "(lambda y: (lambda ranked: tofixed(one(c for c in D['cells'] if c['year']==y and c['name']=='Medina' and c['naics']=='3255')['lq'], 1) == '2.9' and [c['name'] for c in ranked].index('Medina') == 4)(sorted([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')], key=lambda c: -c['lq'])))(max(x['year'] for x in D['cells']))",
+      "assert": "(lambda y: (lambda ranked: tofixed(one(c for c in D['cells'] if c['year']==y and c['name']=='Medina' and c['naics']=='3255')['lq'], 1) == '2.9' and [c['name'] for c in ranked].index('Medina') == 5)(sorted([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')], key=lambda c: -c['lq'])))(max(x['year'] for x in D['cells']))",
       "counts": [
-        {"figure": "2.9×", "noun": "fifth paint reading"}
+        {"figure": "2.9×", "noun": "sixth paint reading"}
       ],
       "actual": "sorted([(c['name'], round(c['lq'],2), tofixed(c['lq'], 1)) for c in D['cells'] if c['year']==max(x['year'] for x in D['cells']) and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')], key=lambda t: -t[1])",
-      "falsified_if": "Medina's paint reading leaves 2.85-2.95, or its rank among disclosed paint counties moves off fifth. Summit sits at 2.90 immediately behind it, so a small revision can swap the two."
+      "falsified_if": "Medina's paint reading leaves 2.85-2.95, or its rank among disclosed paint counties moves off sixth. Summit sits at 2.90 immediately behind it, so a small revision can swap the two."
     },
     {
       "id": "lq-ohio-paint",
-      "text": "Ohio as a whole runs 3.78x in paint, which is the benchmark the region's 5.96x is read against in the trend lede.",
+      "text": "Ohio as a whole runs 3.78x in paint, which is the benchmark the region's 5.72x is read against in the trend lede.",
       "source": "QCEW state cell, area 39000, NAICS 3255, latest year",
       "assert": "abs(one(c for c in D['cells'] if c['year']==max(x['year'] for x in D['cells']) and c['area']=='39000' and c['naics']=='3255')['lq'] - 3.7771) <= 0.005",
       "counts": [
@@ -215,55 +207,58 @@
       "falsified_if": "Ohio's published paint location quotient moves outside 3.7721-3.7821 and '3.78x' stops rounding from the data."
     },
     {
-      "id": "lq-geauga-resin",
-      "text": "Geauga's resin cell, 22.7x on 491 jobs at 7 sites, is the highest location quotient on the page (scatter lede and on-chart label).",
+      "id": "lq-top-cell",
+      "text": "Tuscarawas's rubber products cell, 25.1x on 753 jobs at 6 sites, is the highest location quotient on the page, and Geauga's resin cell is second at 22.7x on 491 jobs at 7 sites (section heading, scatter lede, on-chart labels and text alternative).",
       "source": "QCEW county cells, latest year",
-      "assert": "(lambda y: (lambda c: c['name']=='Geauga' and c['naics']=='3252' and abs(c['lq'] - 22.70) <= 0.05 and c['emp'] == 491 and c['estabs'] == 7)(max([c for c in D['cells'] if c['year']==y and c['lq'] and c['emp'] and c['area'] not in ('39000','US000')], key=lambda c: c['lq'])))(max(x['year'] for x in D['cells']))",
+      "assert": "(lambda y: (lambda r: [(c['name'], c['naics'], tofixed(c['lq'], 1), c['emp'], c['estabs']) for c in r[:2]] == [('Tuscarawas','3262','25.1',753,6), ('Geauga','3252','22.7',491,7)])(sorted([c for c in D['cells'] if c['year']==y and c['lq'] and c['emp'] and c['area'] not in ('39000','US000')], key=lambda c: -c['lq'])))(max(x['year'] for x in D['cells']))",
       "actual": "sorted([(c['name'], c['naics'], c['lq'], c['emp'], c['estabs']) for c in D['cells'] if c['year']==max(x['year'] for x in D['cells']) and c['lq'] and c['area'] not in ('39000','US000')], key=lambda t: -t[2])[:3]",
-      "falsified_if": "Another cell overtakes it, or its jobs and establishment counts are revised. The label prints all three numbers."
+      "falsified_if": "Another cell overtakes either, or their jobs and establishment counts are revised. The labels print all of these numbers. On PIC-12, which leaves out Tuscarawas, Geauga resin was the highest.",
+      "counts": [
+        {"figure": "25.1 times", "noun": "national share"}
+      ]
     },
     {
       "id": "lq-disclosed-share",
-      "text": "In 2025 the bureau disclosed 51 of 72 possible county and industry combinations and withheld 19. For 2 combinations, there is no row in the bureau’s file.",
-      "source": "QCEW disclosure across 12 counties and 6 industries, latest year",
-      "assert": "(lambda cs: (lambda ys: (sum(c['emp'] is not None for c in ys), sum(c['suppressed'] for c in ys), sum(c['emp'] is None and not c['suppressed'] for c in ys), len(ys)) == (51, 19, 2, 72) and max(c['year'] for c in cs) == 2025 and all(c['lq'] and c['emp'] for c in ys if c['emp'] is not None) and sorted(c['area'] for c in ys if c['naics']=='3252' and c['emp'] is None and not c['suppressed']) == ['39099','39155'] and len(D['composite']) == len(set((r['year'],r['naics']) for r in D['composite'])) == 66 and all((lambda cells: len(cells) == len(set(c['area'] for c in cells)) == 12 and (r['counties_counted'], r['counties_suppressed'], r['counties_no_row']) == (sum(c['emp'] is not None for c in cells), sum(c['suppressed'] for c in cells), sum(c['emp'] is None and not c['suppressed'] for c in cells)) and sum((r['counties_counted'], r['counties_suppressed'], r['counties_no_row'])) == 12)([c for c in cs if (c['year'],c['naics']) == (r['year'],r['naics'])]) for r in D['composite']))([c for c in cs if c['year']==2025]))([c for c in D['cells'] if c['area'] not in ('39000','US000')])",
+      "text": "In 2025 the bureau disclosed 67 of 108 possible county and industry combinations and withheld 32. For 9 combinations, there is no row in the bureau’s file.",
+      "source": "QCEW disclosure across 18 counties and 6 industries, latest year",
+      "assert": "(lambda cs: (lambda ys: (sum(c['emp'] is not None for c in ys), sum(c['suppressed'] for c in ys), sum(c['emp'] is None and not c['suppressed'] for c in ys), len(ys)) == (67, 32, 9, 108) and max(c['year'] for c in cs) == 2025 and all(c['lq'] and c['emp'] for c in ys if c['emp'] is not None) and sorted(c['area'] for c in ys if c['naics']=='3252' and c['emp'] is None and not c['suppressed']) == ['39029','39077','39099','39155'] and len(D['composite']) == len(set((r['year'],r['naics']) for r in D['composite'])) == 66 and all((lambda cells: len(cells) == len(set(c['area'] for c in cells)) == 18 and (r['counties_counted'], r['counties_suppressed'], r['counties_no_row']) == (sum(c['emp'] is not None for c in cells), sum(c['suppressed'] for c in cells), sum(c['emp'] is None and not c['suppressed'] for c in cells)) and sum((r['counties_counted'], r['counties_suppressed'], r['counties_no_row'])) == 18)([c for c in cs if (c['year'],c['naics']) == (r['year'],r['naics'])]) for r in D['composite']))([c for c in cs if c['year']==2025]))([c for c in D['cells'] if c['area'] not in ('39000','US000')])",
       "actual": "(lambda cs: (lambda ys: (sum(c['emp'] is not None for c in ys), sum(c['suppressed'] for c in ys), sum(c['emp'] is None and not c['suppressed'] for c in ys), len(ys)))([c for c in cs if c['year']==2025]))([c for c in D['cells'] if c['area'] not in ('39000','US000')])",
       "falsified_if": "Any county cell or composite changes the split between published employment, withholding and no row."
     },
     {
       "id": "lq-paint-suppression",
-      "text": "Paint is withheld in 5 of the 12 counties in the latest year, leaving 7 readings in that heatmap column (heatmap lede, trend source line, closer). A withheld county leaves the numerator only: every composite ratio with a withheld county divides by the all-industry jobs of all twelve counties, so it is a floor; dividing by the reporting counties instead would give paint 7.47x in 2025, not 5.96x (sources replication guide, location quotient recipe). The grey moving-base paint line divides the disclosed counties' paint jobs by the jobs of all twelve counties; the teal fixed-base line divides the five always-disclosed counties' paint jobs by those five counties' own jobs. Divided the teal way, the seven counties disclosed in 2025 read 7.47x, so the denominator (5.96x to 7.47x) is most of the gap to the teal line's 7.68x and the county set (7.47x to 7.68x) the rest (disclosure-twist lede). Added 2026-11-01: the lede had said the teal line sat higher only because it counted five counties against seven, 'not because it measures anything different'.",
-      "source": "QCEW disclosure_code across the PIC-12 counties, NAICS 3255",
-      "assert": "(lambda y: one(c for c in D['composite'] if c['naics']=='3255' and c['year']==y)['counties_suppressed'] == 5 and len([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['emp'] is not None and c['area'] not in ('39000','US000')]) == 7)(max(x['year'] for x in D['cells'])) and all((lambda cs, ns: len(cs) == 12 and abs((r['emp']/sum(c['local_total'] for c in cs))/ns/r['lq'] - 1) < 0.001 and (r['emp']/sum(c['local_total'] for c in cs if c['emp'] is not None))/ns > r['lq']*1.001 and (r['naics'] != '3255' or r['year'] != 2025 or (r['emp'] == 4257 and sum(c['local_total'] for c in cs) == 1701837 and sum(c['local_total'] for c in cs if c['emp'] is not None) == 1357804 and tofixed(r['lq'], 2) == '5.96' and tofixed((r['emp']/sum(c['local_total'] for c in cs if c['emp'] is not None))/ns, 2) == '7.47')))([c for c in D['cells'] if c['year']==r['year'] and c['naics']==r['naics'] and c['area'] not in ('39000','US000')], (lambda f: (f['emp']/f['local_total'])/f['lq'])(max((c for c in D['cells'] if c['year']==r['year'] and c['naics']==r['naics'] and c['area'] not in ('39000','US000') and not c['suppressed'] and c['lq']), key=lambda c: c['emp']))) for r in D['composite'] if r['lq'] and (r['counties_suppressed'] or r['counties_no_row'])) and any(r['naics'] == '3255' and r['year'] == 2025 and r['counties_suppressed'] for r in D['composite']) and (lambda y: (lambda cs, nat, al: (lambda own, five, grey: len(cs) == 7 and tofixed(own, 2) == '7.47' and tofixed(grey, 2) == '5.96' and tofixed(five, 2) == '7.68' and (own - grey) > (five - own))(sum(c['emp'] for c in cs)/sum(c['local_total'] for c in cs)/nat, sum(c['emp'] for c in al)/sum(c['local_total'] for c in al)/nat, one(r['lq'] for r in D['composite'] if r['naics']=='3255' and r['year']==y)))([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['emp'] is not None and c['area'] not in ('39000','US000')], (lambda v: sum(v)/len(v))([(c['emp']/c['local_total'])/c['lq'] for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000','US000')]), [c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['area'] not in ('39000','US000') and all(any(d['year']==yy and d['area']==c['area'] and d['naics']=='3255' and d['lq'] for d in D['cells']) for yy in set(x['year'] for x in D['cells']))]))(max(x['year'] for x in D['cells']))",
+      "text": "Paint is withheld in 7 of the 18 counties in the latest year and has no row in 3, leaving 8 readings in that heatmap column (trend source line, closer). A withheld county leaves the numerator only: every composite ratio with a withheld county divides by the all-industry jobs of all eighteen counties, so it is a floor; dividing by the reporting counties instead would give paint 7.76x in 2025, not 5.72x. The grey moving-base paint line divides the disclosed counties' paint jobs by the jobs of all eighteen counties; the teal fixed-base line divides the five always-disclosed counties' paint jobs by those five counties' own jobs. Divided the teal way, the eight counties disclosed in 2025 read 7.76x, above the teal line's 7.68x, so the denominator accounts for the whole gap between the lines (disclosure-twist body).",
+      "source": "QCEW disclosure_code across the PIC-18 counties, NAICS 3255",
+      "assert": "(lambda y: one(c for c in D['composite'] if c['naics']=='3255' and c['year']==y)['counties_suppressed'] == 7 and len([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['emp'] is not None and c['area'] not in ('39000','US000')]) == 8)(max(x['year'] for x in D['cells'])) and all((lambda cs, ns: len(cs) == 18 and abs((r['emp']/sum(c['local_total'] for c in cs))/ns/r['lq'] - 1) < 0.001 and (r['emp']/sum(c['local_total'] for c in cs if c['emp'] is not None))/ns > r['lq']*1.001 and (r['naics'] != '3255' or r['year'] != 2025 or (r['emp'] == 4542 and sum(c['local_total'] for c in cs) == 1892389 and sum(c['local_total'] for c in cs if c['emp'] is not None) == 1394178 and tofixed(r['lq'], 2) == '5.72' and tofixed((r['emp']/sum(c['local_total'] for c in cs if c['emp'] is not None))/ns, 2) == '7.76')))([c for c in D['cells'] if c['year']==r['year'] and c['naics']==r['naics'] and c['area'] not in ('39000','US000')], (lambda f: (f['emp']/f['local_total'])/f['lq'])(max((c for c in D['cells'] if c['year']==r['year'] and c['naics']==r['naics'] and c['area'] not in ('39000','US000') and not c['suppressed'] and c['lq']), key=lambda c: c['emp']))) for r in D['composite'] if r['lq'] and (r['counties_suppressed'] or r['counties_no_row'])) and any(r['naics'] == '3255' and r['year'] == 2025 and r['counties_suppressed'] for r in D['composite']) and (lambda y: (lambda cs, nat, al: (lambda own, five, grey: len(cs) == 8 and tofixed(own, 2) == '7.76' and tofixed(grey, 2) == '5.72' and tofixed(five, 2) == '7.68' and own >= five)(sum(c['emp'] for c in cs)/sum(c['local_total'] for c in cs)/nat, sum(c['emp'] for c in al)/sum(c['local_total'] for c in al)/nat, one(r['lq'] for r in D['composite'] if r['naics']=='3255' and r['year']==y)))([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['emp'] is not None and c['area'] not in ('39000','US000')], (lambda v: sum(v)/len(v))([(c['emp']/c['local_total'])/c['lq'] for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000','US000')]), [c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['area'] not in ('39000','US000') and all(any(d['year']==yy and d['area']==c['area'] and d['naics']=='3255' and d['lq'] for d in D['cells']) for yy in set(x['year'] for x in D['cells']))]))(max(x['year'] for x in D['cells']))",
       "actual": "[(c['name'], c['lq']) for c in D['cells'] if c['naics']=='3255' and c['year']==max(x['year'] for x in D['cells']) and c['area'] not in ('39000','US000')]",
-      "falsified_if": "A disclosure change moves the withheld count off 5, which also moves the paint composite itself. [2026-09-30: extended to tie the sources guide's denominator rule to the computation. The guide had said a withheld county leaves numerator and denominator together; the all() clause fails if any composite with a withheld county stops matching the all-twelve denominator, or if the reporting-counties version stops being higher.]"
+      "falsified_if": "A disclosure change moves the withheld count off 7, which also moves the paint composite itself; or any composite with a withheld county stops matching the all-county denominator, or the reporting-counties version stops being higher; or the eight disclosed counties stop reading at or above the fixed five on the same basis, which breaks 'the wider base, not weaker paint'. Restated 2026-12-24 for PIC-18."
     },
     {
       "id": "lq-residual-bound",
-      "text": "No checked cell differs from the bureau's published location quotient by more than 0.005, which is half of the last digit BLS prints (verification lede, the figure title '667 checked cells, none off the bureau's figure by more than 0.005', on-chart bound).",
+      "text": "No checked cell differs from the bureau's published location quotient by more than 0.005, which is half of the last digit BLS prints (verification lede, the figure title '835 checked cells, none off the bureau's figure by more than 0.005', on-chart bound).",
       "source": "derive_lq.py cross-check against lq_annual_avg_emplvl, rounded to five decimals in the shipped cells",
-      "assert": "max(abs(c['residual']) for c in D['cells'] if c['residual'] is not None) <= 0.005 and D['meta']['verification']['max_abs_residual'] <= 0.005 and len([c for c in D['cells'] if c['residual'] is not None]) == D['meta']['verification']['cells_checked'] == 667",
+      "assert": "max(abs(c['residual']) for c in D['cells'] if c['residual'] is not None) <= 0.005 and D['meta']['verification']['max_abs_residual'] <= 0.005 and len([c for c in D['cells'] if c['residual'] is not None]) == D['meta']['verification']['cells_checked'] == 835",
       "counts": [
         {"figure": "0.005", "noun": ["plus and minus", "bureau’s own rounding"]}
       ],
       "actual": "(max(abs(c['residual']) for c in D['cells'] if c['residual'] is not None), D['meta']['verification'])",
-      "falsified_if": "Any cell exceeds 0.005, which would mean the computation no longer agrees with the published figure inside the bureau's own rounding, or the checked-cell count moves off 667 and the drawn 'all 667 cells land inside' annotation is wrong.",
+      "falsified_if": "Any cell exceeds 0.005, which would mean the computation no longer agrees with the published figure inside the bureau's own rounding, or the checked-cell count moves off 835 and the drawn 'all 835 cells land inside' annotation is wrong.",
       "official_check": "This IS the official cross-check."
     },
     {
       "id": "lq-reproduces-bls",
-      "text": "The computed location quotient reproduces BLS published figures with a mean absolute error of 0.0025 across enough cells to cover the footprint.",
+      "text": "The computed location quotient reproduces BLS published figures with a mean absolute error of 0.0025 across every county and Ohio cell the bureau publishes a quotient for.",
       "source": "derive_lq.py cross-check against lq_annual_avg_emplvl",
-      "assert": "D['meta']['verification']['mean_abs_residual'] <= 0.003 and D['meta']['verification']['cells_checked'] >= len(D['meta']['footprint']['counties']) * 6 * 8",
+      "assert": "D['meta']['verification']['mean_abs_residual'] <= 0.003 and D['meta']['verification']['cells_checked'] == len([c for c in D['cells'] if c['lq_published'] is not None and c['emp'] is not None]) and all(c['residual'] is not None for c in D['cells'] if c['emp'] is not None and c['lq_published'] is not None)",
       "actual": "D['meta']['verification']",
-      "falsified_if": "BLS changes its LQ denominator, or our own_code 0 denominator drifts. The cell-count floor scales with the footprint — it dropped from 726 to 667 when NEO-14 became PIC-12, which is arithmetic, not error.",
+      "falsified_if": "BLS changes its LQ denominator, our own_code 0 denominator drifts, or a published cell goes unchecked. Until 2026-12-24 this asked for at least 48 checked cells per county; that floor assumed the twelve larger counties' disclosure, so on PIC-18 it is replaced by the stricter test that no published cell is skipped.",
       "official_check": "This IS the official cross-check."
     },
     {
       "id": "lq-suppression",
-      "text": "167 cells are withheld by BLS and carry no value.",
+      "text": "321 cells are withheld by BLS and carry no value.",
       "source": "QCEW disclosure_code across all years and counties",
-      "assert": "len([c for c in D['cells'] if c['suppressed']]) == 167",
+      "assert": "len([c for c in D['cells'] if c['suppressed']]) == 321",
       "actual": "len([c for c in D['cells'] if c['suppressed']])",
       "falsified_if": "A refetch changes the disclosure pattern."
     },
@@ -277,11 +272,23 @@
     },
     {
       "id": "lq-footprint",
-      "text": "This page uses the PIC-12 footprint.",
-      "source": "John's decision 2026-08-14 — federal-data pages adopt PIC-12",
-      "assert": "D['meta']['footprint']['label'] == 'PIC-12' and D['meta']['footprint']['n'] == 12",
+      "text": "This page uses the PIC-18 footprint, and the banner under the opening says it contains the former twelve counties.",
+      "source": "Owner ruling 2026-11-03 (DECISIONS.md): federal-data pages move from PIC-12 to PIC-18, one page at a time",
+      "assert": "D['meta']['footprint']['label'] == 'PIC-18' and D['meta']['footprint']['n'] == 18 and set(['Ashtabula','Cuyahoga','Geauga','Lake','Lorain','Mahoning','Medina','Portage','Stark','Summit','Trumbull','Wayne']) < set(D['meta']['footprint']['counties'])",
       "actual": "D['meta']['footprint']",
-      "falsified_if": "FOOTPRINT: this page uses PIC-12, matching the cluster-health dashboard. It does NOT reconcile with the vault-sourced pages, which use NEO-14 — the two share only 10 counties."
+      "falsified_if": "The data file is rebuilt on another county set. PIC-18 does NOT reconcile with the vault-sourced pages, which use NEO-14: NEO-14 holds Crawford, which PIC-18 leaves out. Pages not yet re-derived still use PIC-12, so their totals differ from this page's."
+    },
+    {
+      "id": "lq-teamneo14-subtotal",
+      "text": "On Team NEO's own fourteen counties, PIC-18 without Ashtabula, Columbiana, Mahoning and Trumbull, paint reads at least 6.45x and plastics and rubber products at least 2.48x in 2025. Both are floors: the bureau withholds three of those counties for paint and two for plastics and rubber products.",
+      "source": "location-quotient/data/lq.json subtotals.teamneo14, written by derive_lq.py with the same arithmetic as the eighteen-county composite; county set from pic-geo, Team NEO’s own fourteen",
+      "assert": "(lambda s, T: s['footprint']['n'] == 14 and T == set(D['meta']['footprint']['counties']) - set(['Ashtabula','Columbiana','Mahoning','Trumbull']) and all((lambda r, cs, nat: tofixed(r['lq'], 2) == want and r['counties_suppressed'] == sup and r['emp'] == sum(c['emp'] or 0 for c in cs) and len(cs) == 14 and abs(sum(c['emp'] or 0 for c in cs)/sum(c['local_total'] for c in cs)/nat - r['lq']) < 0.002)(one(r for r in s['composite'] if r['naics'] == n and r['year'] == 2025), [c for c in D['cells'] if c['year'] == 2025 and c['naics'] == n and c['name'] in T], (lambda f: (f['emp']/f['local_total'])/f['lq'])(max((c for c in D['cells'] if c['year'] == 2025 and c['naics'] == n and c['name'] in T and c['lq']), key=lambda c: c['emp']))) for n, want, sup in (('3255', '6.45', 3), ('326', '2.48', 2))))(D['subtotals']['teamneo14'], set(D['subtotals']['teamneo14']['footprint']['counties']))",
+      "actual": "[(r['naics'], r['lq'], r['counties_counted'], r['counties_suppressed'], r['counties_no_row']) for r in D['subtotals']['teamneo14']['composite'] if r['year'] == 2025]",
+      "falsified_if": "Either reading stops rounding to the printed figure, a county's disclosure changes, or Team NEO's county set stops being PIC-18 less the four Lake to River counties.",
+      "counts": [
+        {"figure": "6.45×", "noun": "paint read"},
+        {"figure": "2.48×", "noun": "plastics and rubber products"}
+      ]
     },
     {
       "id": "lq-coatings-anchor",
@@ -294,60 +301,61 @@
     },
     {
       "id": "lq-cluster-size",
-      "text": "The polymer cluster is 24,032 jobs out of 1.70 million in PIC-12, about one job in seventy, and paint is 4,257 of those, 18 percent of the cluster and about one job in four hundred in the region (hero stat card, the standfirst's size clause, the second lede of the finding section, and the closer's verdict). The cluster is the three CORE codes only: adding plastics products and rubber products would count jobs already inside plastics and rubber products twice.",
+      "text": "The polymer cluster is 28,256 jobs out of 1.89 million in PIC-18, about one job in seventy, and paint is 4,542 of those, 16 percent of the cluster and about one job in four hundred in the region (the fold on how the cluster is counted). The cluster is the three CORE codes only: adding plastics products and rubber products would count jobs already inside plastics and rubber products twice.",
       "source": "QCEW, latest year. Regional employment is the location quotient's own denominator, total-all-ownership employment, summed once per county; the cluster is the summed employment of the three core NAICS composites.; 2025; NAICS 3252, 3255, 326; BLS QCEW",
-      "assert": "(lambda y, cn, core: (lambda region, cluster, pnt: region == 1701837 and cluster == 24032 and tofixed(region/1e6, 2) == '1.70' and tofixed(region/cluster/10, 0) == '7' and tofixed(region/pnt/10, 0) == '40' and tofixed(100*pnt/cluster, 0) == '18')(sum(one(set(c['local_total'] for c in D['cells'] if c['year']==y and c['area']==a)) for a in cn), sum(one(c['emp'] for c in D['composite'] if c['naics']==n and c['year']==y) for n in core), one(c['emp'] for c in D['composite'] if c['naics']=='3255' and c['year']==y)))(max(x['year'] for x in D['cells']), [a['code'] for a in D['areas'] if a['code'] not in ('39000','US000')], sorted(n['code'] for n in D['naics'] if n['register']=='core'))",
+      "assert": "(lambda y, cn, core: (lambda region, cluster, pnt: region == 1892389 and cluster == 28256 and tofixed(region/1e6, 2) == '1.89' and tofixed(region/cluster/10, 0) == '7' and tofixed(region/pnt/100, 0) == '4' and tofixed(100*pnt/cluster, 0) == '16')(sum(one(set(c['local_total'] for c in D['cells'] if c['year']==y and c['area']==a)) for a in cn), sum(one(c['emp'] for c in D['composite'] if c['naics']==n and c['year']==y) for n in core), one(c['emp'] for c in D['composite'] if c['naics']=='3255' and c['year']==y)))(max(x['year'] for x in D['cells']), [a['code'] for a in D['areas'] if a['code'] not in ('39000','US000')], sorted(n['code'] for n in D['naics'] if n['register']=='core'))",
       "actual": "(lambda y, cn, core: (lambda region, cluster, pnt: (region, cluster, pnt, tofixed(region/1e6, 2), tofixed(region/cluster/10, 0), tofixed(region/pnt/10, 0), tofixed(100*pnt/cluster, 0)))(sum(one(set(c['local_total'] for c in D['cells'] if c['year']==y and c['area']==a)) for a in cn), sum(one(c['emp'] for c in D['composite'] if c['naics']==n and c['year']==y) for n in core), one(c['emp'] for c in D['composite'] if c['naics']=='3255' and c['year']==y)))(max(x['year'] for x in D['cells']), [a['code'] for a in D['areas'] if a['code'] not in ('39000','US000')], sorted(n['code'] for n in D['naics'] if n['register']=='core'))",
-      "falsified_if": "Regional employment leaves 1,695,000-1,708,000, at which point '1.70 million' stops rounding from the data and 'one job in four hundred' and 'one in seventy' stop being the nearest ten. Or a disclosure flip moves the cluster total off 24,032, which moves both ratios at once because paint sits inside the cluster. Or local_total stops being single-valued within a county-year, which the assertion tests directly through one(set(...)): if it ever holds two values the regional denominator is being summed from rows that disagree, and the whole size anchor is wrong. The withheld counties are excluded from the cluster numerator and not from the regional denominator, so 24,032 is a floor and the page says so at every printing.",
+      "falsified_if": "Regional employment stops rounding to 1.89 million, or 'one in seventy' stops being the nearest ten or 'one in four hundred' the nearest hundred. Or a disclosure flip moves the cluster total off 28,256, which moves both ratios at once because paint sits inside the cluster. Or local_total stops being single-valued within a county-year, which the assertion tests directly through one(set(...)). The withheld counties are excluded from the cluster numerator and not from the regional denominator, so 28,256 is a floor and the page says so. Restated 2026-12-24 for PIC-18.",
       "counts": [
-        {"figure": "a region of 1.70 million", "noun": "4,257 jobs"},
-        {"figure": "about one in four hundred", "noun": "1.70 million"},
-        {"figure": "24,032", "noun": "million jobs"},
-        {"figure": "1.70 million jobs", "noun": "24,032"},
+        {"figure": "a region of 1.89 million", "noun": "4,542 jobs"},
+        {"figure": "about one in four hundred", "noun": "1.89 million"},
+        {"figure": "28,256", "noun": ["million jobs", "cluster count"]},
+        {"figure": "1.89 million jobs", "noun": "28,256"},
         {"figure": "one in seventy", "noun": "million jobs"},
-        {"figure": "4,257 of those", "noun": "Paint is"},
-        {"figure": "18%", "noun": "4,257 of those"}
+        {"figure": "4,542 of those", "noun": "Paint is"},
+        {"figure": "16%", "noun": "4,542 of those"}
       ],
-      "scope": {"industry": "NAICS 3252, 3255, 326", "place": "PIC-12", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
+      "scope": {"industry": "NAICS 3252, 3255, 326", "place": "PIC-18", "period": "2025 annual avg", "source": "BLS QCEW", "unchipped": "One key figure per story under the 9 December template (DESIGN.md), and this is not it; the scope still prints in the page's no-script list of what the headline figures cover."}
     },
     {
       "id": "lq-paint-outside-cuyahoga",
-      "text": "The six disclosed paint counties other than Cuyahoga hold 1,001 paint jobs between them (the heatmap's second lede, printed so the 76 percent has its complement beside it rather than left as arithmetic the reader has to do).",
+      "text": "The seven disclosed paint counties other than Cuyahoga hold 1,286 paint jobs between them (the heatmap's second lede, printed so the 72 percent has its complement beside it rather than left as arithmetic the reader has to do).",
       "source": "QCEW county cells, NAICS 3255, latest year, disclosed only, against the paint composite",
-      "assert": "(lambda y: (lambda rows: len(rows) == 7 and sum(c['emp'] for c in rows if c['name'] != 'Cuyahoga') == 1001 and one(c['emp'] for c in rows if c['name']=='Cuyahoga') == 3256 and one(c['emp'] for c in D['composite'] if c['naics']=='3255' and c['year']==y) == 4257)([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')]))(max(x['year'] for x in D['cells']))",
+      "assert": "(lambda y: (lambda rows: len(rows) == 8 and sum(c['emp'] for c in rows if c['name'] != 'Cuyahoga') == 1286 and one(c['emp'] for c in rows if c['name']=='Cuyahoga') == 3256 and one(c['emp'] for c in D['composite'] if c['naics']=='3255' and c['year']==y) == 4542)([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')]))(max(x['year'] for x in D['cells']))",
       "actual": "sorted([(c['name'], c['emp']) for c in D['cells'] if c['year']==max(x['year'] for x in D['cells']) and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')], key=lambda t: -t[1])",
-      "falsified_if": "A disclosure flip changes how many counties report paint, or any of the three printed numbers moves so that 4,257 minus 3,256 no longer equals the 1,001 the sentence prints. This claim exists to keep the subtraction visible: a reader who checks it and finds it does not close has caught the page, and that has to stay impossible.",
+      "falsified_if": "A disclosure flip changes how many counties report paint, or any of the three printed numbers moves so that 4,542 minus 3,256 no longer equals the 1,286 the sentence prints. This claim exists to keep the subtraction visible: a reader who checks it and finds it does not close has caught the page, and that has to stay impossible.",
       "counts": [
-        {"figure": "Paint is 4,257 jobs", "noun": "in a region of"}
+        {"figure": "Paint is 4,542 jobs", "noun": "in a region of"}
       ]
     },
     {
       "id": "lq-below-one",
-      "text": "Six disclosed county-and-industry cells sit below 1.0x in the latest year, three of them in Cuyahoga (the scatter lede). These are the pairs the region holds LESS of, for its size, than the country does, and the page had drawn them under its own reference line without ever saying what they were.",
+      "text": "Eight disclosed county-and-industry cells sit below 1.0x in the latest year, three of them in Cuyahoga (the scatter lede). These are the pairs the region holds LESS of, for its size, than the country does, and the page had drawn them under its own reference line without ever saying what they were.",
       "source": "QCEW county cells, latest year, disclosed only",
-      "assert": "(lambda y: (lambda b: len(b) == 6 and len([c for c in b if c['name']=='Cuyahoga']) == 3)([c for c in D['cells'] if c['year']==y and c['lq'] and c['emp'] and c['area'] not in ('39000','US000') and c['lq'] < 1]))(max(x['year'] for x in D['cells']))",
+      "assert": "(lambda y: (lambda b: len(b) == 8 and len([c for c in b if c['name']=='Cuyahoga']) == 3)([c for c in D['cells'] if c['year']==y and c['lq'] and c['emp'] and c['area'] not in ('39000','US000') and c['lq'] < 1]))(max(x['year'] for x in D['cells']))",
       "actual": "sorted([(c['name'], c['naics'], round(c['lq'],2), c['emp']) for c in D['cells'] if c['year']==max(x['year'] for x in D['cells']) and c['lq'] and c['emp'] and c['area'] not in ('39000','US000') and c['lq'] < 1], key=lambda t: t[2])",
-      "falsified_if": "The count of sub-1.0x cells moves off six, or Cuyahoga's share of them moves off three. Both numbers are spoken in the lede, and both move on any revision that crosses 1.0x in either direction, which is a boundary several of these cells sit close to."
+      "falsified_if": "The count of sub-1.0x cells moves off eight, or Cuyahoga's share of them moves off three. Both numbers are spoken in the lede, and both move on any revision that crosses 1.0x in either direction, which is a boundary several of these cells sit close to."
     },
     {
       "id": "lq-grid-sort",
-      "text": "Cuyahoga is the highest disclosed paint reading of the twelve counties, which is why sorting the grid by the paint column puts the outlined cell and the callout in the top row. The grid was previously sorted by the plastics-and-rubber column, which put Cuyahoga last.",
+      "text": "Erie is the highest disclosed paint reading of the eighteen counties, 18.7x on 285 jobs, and Cuyahoga is second at 11.2x, so sorting the grid by the paint column puts the outlined cell and its callout in the second row.",
       "source": "QCEW county cells, NAICS 3255, latest year, disclosed only",
-      "assert": "(lambda y: (lambda disc: len(disc) == 7 and disc[0]['name'] == 'Cuyahoga')(sorted([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')], key=lambda c: -c['lq'])))(max(x['year'] for x in D['cells']))",
+      "assert": "(lambda y: (lambda disc: len(disc) == 8 and [c['name'] for c in disc[:2]] == ['Erie','Cuyahoga'] and tofixed(disc[0]['lq'], 1) == '18.7' and disc[0]['emp'] == 285)(sorted([c for c in D['cells'] if c['year']==y and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')], key=lambda c: -c['lq'])))(max(x['year'] for x in D['cells']))",
       "actual": "sorted([(c['name'], round(c['lq'],2)) for c in D['cells'] if c['year']==max(x['year'] for x in D['cells']) and c['naics']=='3255' and c['lq'] and c['area'] not in ('39000','US000')], key=lambda t: -t[1])",
-      "falsified_if": "Another county overtakes Cuyahoga's paint reading, at which point the sort silently moves the outlined cell out of the top row and the caption's promise that the sort puts the section's subject first stops holding. The caption states the sort, so the reader would not be misled about the ORDER, but the visual hierarchy would once again be arguing against the prose, which is the defect this sort was changed to fix."
+      "falsified_if": "Another county overtakes Cuyahoga's paint reading, or Erie's is withheld or falls below it, at which point the outlined cell changes rows. The fold's sentence that other dark cells hold 285 jobs or more reads the same cell. On PIC-12 Cuyahoga led the column."
     },
     {
       "id": "lq-trend-endpoints",
-      "text": "Every one of the six series carries a disclosed value in both 2015 and 2025, so the trend chart's right-hand labels can print a 2015 reading under every 2025 one. Of the five non-paint series, resin moved furthest, 1.33x in 2015 to 2.00x in 2025, and both rubber products and plastics products end below where they started (the trend chart's how-to-read line). Those three facts exist in prose because all five context lines are drawn in one grey: a reader could read their 2025 endpoints and could not tell which of them had risen.",
+      "text": "Every one of the six series carries a disclosed value in both 2015 and 2025, so the trend chart's right-hand labels can print a 2015 reading under every 2025 one. Of the five non-paint series, resin moved furthest, 1.20x in 2015 to 1.80x in 2025; plastics products end below where they started, and rubber products end about level, 2.76x to 2.79x (the trend section's body and the counting fold). Those three facts exist in prose because all five context lines are drawn in one grey: a reader could read their 2025 endpoints and could not tell which of them had risen.",
       "source": "QCEW composite, first and last year of the series",
-      "assert": "(lambda ys: (lambda f, l: all(len([c for c in D['composite'] if c['naics']==n and c['year']==y and c['lq']]) == 1 for n in [x['code'] for x in D['naics']] for y in (min(ys), max(ys))) and tofixed(f('3252'), 2) == '1.33' and tofixed(l('3252'), 2) == '2.00' and l('3262') < f('3262') and l('3261') < f('3261') and all(abs(l(n)-f(n)) < abs(l('3252')-f('3252')) for n in ('325','326','3261','3262')))(lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==min(ys)), lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==max(ys))))(sorted(set(c['year'] for c in D['composite'])))",
+      "assert": "(lambda ys: (lambda f, l: all(len([c for c in D['composite'] if c['naics']==n and c['year']==y and c['lq']]) == 1 for n in [x['code'] for x in D['naics']] for y in (min(ys), max(ys))) and tofixed(f('3252'), 2) == '1.20' and tofixed(l('3252'), 2) == '1.80' and tofixed(f('3262'), 2) == '2.76' and tofixed(l('3262'), 2) == '2.79' and l('3261') < f('3261') and all(abs(l(n)-f(n)) < abs(l('3252')-f('3252')) for n in ('325','326','3261','3262')))(lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==min(ys)), lambda n: one(c['lq'] for c in D['composite'] if c['naics']==n and c['year']==max(ys))))(sorted(set(c['year'] for c in D['composite'])))",
       "counts": [
-        {"figure": "1.33×", "noun": "Resin climbed"},
-        {"figure": "2.00×", "noun": "non-paint lines"}
+        {"figure": "1.20×", "noun": "Resin climbed"},
+        {"figure": "1.80×", "noun": ["non-paint lines", "resin"]},
+        {"figure": "2.79×", "noun": ["about level", "rubber products", "national share"]}
       ],
       "actual": "sorted((n['code'], tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==min(x['year'] for x in D['composite'])), 2), tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==max(x['year'] for x in D['composite'])), 2)) for n in D['naics'])",
-      "falsified_if": "Any series goes withheld in either endpoint year, which would print a right-hand label with no reading in it. Or resin's 2015 value leaves 1.325-1.335 or its 2025 value leaves 1.995-2.005, at which point the two figures printed in the how-to-read line stop rounding from the data. Or resin stops being the furthest-moving of the five context series, or rubber products or plastics products stops ending below its 2015 reading, at which point the caption is describing a chart that is not there."
+      "falsified_if": "Any series goes withheld in either endpoint year, which would print a right-hand label with no reading in it. Or resin's 2015 value stops rounding to 1.20 or its 2025 value to 1.80, or resin stops being the furthest-moving of the five context series, or rubber products stop rounding to 2.76 and 2.79, or plastics products stop ending below their 2015 reading. Restated 2026-12-24 for PIC-18."
     }
   ]
 }

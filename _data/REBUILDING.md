@@ -80,7 +80,7 @@ revisions and release-year changes can legitimately move results.
 |-|-|-|
 | `patents/data/patents.json` | `fetch_patents.py` | **Producer corrected 2026-11-02; result not re-verified.** This row credited `derive_patents.py`, which writes `_data/build/patents.json` in a different shape (no `rows` or `bases`). `fetch_patents.py` writes the page's file, and a copy at `_data/patents.json`. The "Exact" recorded here on 2026-08-31 does not say which script's output was compared, so it is not carried forward. |
 | `patents/data/patents-no-us-inventor.json` | `derive_patents_no_us_inventor.py` | Offline recount from the held PatentsView archives. The builder verifies source hashes and archive CRCs before comparing the snapshot. See `patents/README.md`. |
-| `location-quotient/data/lq.json` | `derive_lq.py` | Data exact (`naics`, `areas`, `cells`, `composite` all identical). `meta` prose is older than the page. |
+| `location-quotient/data/lq.json` | `derive_lq.py` | Data and `meta` both come from the script since 2026-12-24 (PIC-18). `_data/reference/lq-pic12.json` is the last PIC-12 file, kept unchanged for the pages not yet re-derived; delete it when none reads it. |
 | `churn/data/churn.json` | `derive_rest.py` | Data exact; `meta` prose older. |
 | `federal-money/data/federal.json` | `derive_rest.py` | Data exact; `meta` prose older. |
 | `federal-money/data/awards.json` | `fetch_fed_awards.py` → `derive_fed_awards.py` | **Exact by construction** — committed from the first end-to-end run, 2026-08-31. The fetch is keyless, so a clean clone can re-run it; a refetch will differ wherever USAspending has since restated an award, and the fetcher fails loudly below its 4,000-row probe floor rather than writing a truncated register. |

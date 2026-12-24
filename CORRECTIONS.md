@@ -11,6 +11,14 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Concentration moves from PIC-12 to PIC-18, *location-quotient, index, peers, sources*
+
+**Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. For 2025, paint changes from at least 5.96× to at least 5.72×, rubber products from 2.44× to 2.79×, plastics and rubber products from 2.32× to 2.55×, and resin from 2.00× to 1.80×. Plastics and rubber products are now a floor too, because the bureau withholds Erie and Richland. The cluster count changes from 24,032 to 28,256 jobs and published paint jobs from 4,257 to 4,542. Paint’s lead over the next line on the chart is now at least 1.8 times in every year; it was more than double on PIC-12. Rubber products no longer end below where they started. Erie, not Cuyahoga, now has the highest paint reading, and Tuscarawas rubber products, not Geauga resin, have the highest reading of all. No county figure published before was revised: every change comes from the wider region.
+
+The front page’s table of job counts carries the new cluster count and says it is for eighteen counties; the other six totals in it stay on PIC-12 until their pages are re-derived. Peers quotes the new paint reading. In Sources, the location quotient recipe’s example changes from 5.96 to 5.72 times the national share, and from 7.47 to 7.76 if the denominator is shrunk to the reporting counties; its check now covers 835 cells, not 667; and Geauga County resin is no longer the most concentrated cell the site publishes. Cluster health and Accountability still use PIC-12 and none of their figures change.
+
+Affected pages: *location-quotient, index, peers, sources*.
+
 ## 2026-12-18 — Chain: the register section said company records stay private while the data file publishes 710 company summaries, *chain*
 
 **Correction, 18 December 2026:** The section “How the register is built” opened with “The company records stay private.” In fact, the page’s `data/chain-data.json` file publishes 710 public company summaries (name, city, county, website, value-chain roles, public capability summary, and PIC member flag) that power the page’s searchable company cards and CSV copy; what stays private are PIC’s internal vault notes. The sentence now states what the data file publishes and what stays private. No count, chart, or company row changed.

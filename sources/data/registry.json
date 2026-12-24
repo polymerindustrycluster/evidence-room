@@ -3,7 +3,7 @@
   "status": "PUBLISHED",
   "source": "This page\u2019s own dataset is _data/SOURCES.json (the source registry) and _data/catalog.json (the generated inventory of build scripts), joined to files from other pages, including wages for the concentration reading and the industry-code arithmetic, occupations for the education-boundary example, peers for the disclosure rates, revisions for how far these series move after publication, and laborshed for the measured gap.",
   "row": "One row of the register is one source: its endpoint, its selections and source notes, whether it needs a key, and every page here that rests on it.",
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-24",
   "definition": "We classify a missing endpoint as an internal record. A recognised file extension means a bulk download. Next, an api hostname prefix or /api/ path means an API request. A remaining directory URL means a bulk download. Other URLs count as portal queries.",
   "why": "The register lists only the sources behind the analyses published in this repository. The internal series has more pages and more sources, and their absence is stated rather than left to be discovered.",
   "scope": "This page hands over method, not data. It does not republish any source, and following it will not give you these numbers: it will give you the same numbers for your own region, which is the point.",
@@ -54,7 +54,7 @@
     ],
     [
      "geography",
-     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
+     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The PIC-18 set, used by the concentration page since 2026-12-24, adds 39005 Ashland, 39029 Columbiana, 39043 Erie, 39077 Huron, 39139 Richland, 39157 Tuscarawas. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
     ],
     [
      "exports per job",
@@ -3404,9 +3404,9 @@
    "our_value_full": 3.2721,
    "residual": 0.00208,
    "verification": {
-    "cells_checked": 667,
-    "mean_abs_residual": 0.002529,
-    "max_abs_residual": 0.004982
+    "cells_checked": 835,
+    "mean_abs_residual": 0.002547,
+    "max_abs_residual": 0.004986
    }
   }
  },
@@ -4277,12 +4277,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 583,
+  "n_claims": 584,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 561,
+  "n_auto": 562,
   "n_hub_claims": 7,
-  "n_site_claims": 590,
+  "n_site_claims": 591,
   "n_site_pages": 31
  },
  "vintage": {

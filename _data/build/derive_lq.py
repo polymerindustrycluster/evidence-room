@@ -19,12 +19,9 @@ SUPPRESSION
   disclosure_code 'N' means BLS will not release the cell. It is carried through as
   suppressed=true with value null — never zero, never interpolated.
 """
-import argparse
 import json
 import os
-from collections import defaultdict
-from pathlib import Path
-from footprints import PIC12, META
+from footprints import PIC18, TEAMNEO14, META
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "qcew.json")
@@ -32,8 +29,9 @@ OUT = os.path.join(HERE, "..", "..", "location-quotient", "data", "lq.json")
 
 
 def coverage(counties, rows):
-    if len(counties) != 12 or set(counties) != set(PIC12):
-        raise ValueError(f"expected the twelve distinct PIC-12 counties, got {counties}")
+    """Split a county list into disclosed, withheld and absent rows for one year and industry."""
+    if set(counties) not in (set(PIC18), set(TEAMNEO14)) or len(counties) != len(set(counties)):
+        raise ValueError(f"expected each PIC-18 or Team NEO-14 county once, got {counties}")
     counted = suppressed = no_row = 0
     for county, (present, withheld, emp) in zip(counties, rows, strict=True):
         if not present:
@@ -47,40 +45,6 @@ def coverage(counties, rows):
     return {"counties_counted": counted, "counties_suppressed": suppressed,
             "counties_no_row": no_row}
 
-
-def coverage_only():
-    path = Path(OUT)
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if data["meta"]["fetched"] != "2026-09-11" or data["meta"]["years"] != [2015, 2025]:
-        raise ValueError("coverage-only requires the shipped September 2026 vintage")
-    groups = defaultdict(list)
-    for c in data["cells"]:
-        if c["area"] not in ("39000", "US000"):
-            groups[c["year"], c["naics"]].append(c)
-    keys = [(c["year"], c["naics"]) for c in data["composite"]]
-    if len(keys) != 66 or len(set(keys)) != 66 or set(keys) != set(groups):
-        raise ValueError("expected the same 66 year and industry keys in cells and composites")
-    changed = 0
-    for c in data["composite"]:
-        key = c["year"], c["naics"]
-        cells = groups[key]
-        counts = coverage([r["area"] for r in cells],
-                          [(r["suppressed"] or r["emp"] is not None, r["suppressed"], r["emp"])
-                           for r in cells])
-        if counts["counties_counted"] != c["counties_counted"]:
-            raise ValueError(f"{key}: counted counties changed")
-        changed += counts["counties_suppressed"] != c["counties_suppressed"]
-        c.update(counties_suppressed=counts["counties_suppressed"],
-                 counties_no_row=counts["counties_no_row"])
-    path.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"coverage-only: {len(keys)} composites, {changed} withheld counts changed")
-
-
-parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-parser.add_argument("--coverage-only", action="store_true")
-if parser.parse_args().coverage_only:
-    coverage_only()
-    raise SystemExit(0)
 
 rows = json.load(open(SRC, encoding="utf-8"))
 idx = {(r["year"], r["area"], r["own"], r["naics"]): r for r in rows}
@@ -101,9 +65,13 @@ NAICS = [
     ("3261", "Plastics products",                  "detail"),
     ("3262", "Rubber products",                    "detail"),
 ]
-# FEDERAL-data page: PIC-12, so it reconciles with cluster-health.
-FOOTPRINT = "pic12"
-COUNTIES = [a for a in PIC12 if a in NAME]
+# FEDERAL-data page: PIC-18 (DECISIONS.md, 3 November 2026). Team NEO-14, the Team NEO half of
+# PIC-18, is carried as a subtotal so the region can be read against Team NEO's own figures.
+FOOTPRINT = "pic18"
+COUNTIES = list(PIC18)
+SUBTOTALS = {"teamneo14": list(TEAMNEO14)}
+if absent := [PIC18[a] for a in PIC18 if a not in NAME]:
+    raise SystemExit(f"qcew.json has no rows for {absent}; re-run fetch_qcew.py")
 YEARS = sorted({r["year"] for r in rows})
 
 
@@ -145,24 +113,30 @@ for y in YEARS:
 
 # The composite: BLS publishes no LQ for a custom geography, so it is summed
 # from county components and flagged as ours, not BLS's.
-composite = []
-for y in YEARS:
-    ut = cell(y, "US000", "0", "10")
-    tot = sum(c["emp"] for a in COUNTIES if (c := cell(y, a, "0", "10")))
-    for naics, label, register in NAICS:
-        un = cell(y, "US000", "5", naics)
-        parts = [idx.get((y, a, "5", naics)) for a in COUNTIES]
-        counts = coverage(COUNTIES, [(p is not None, p["disclosure"] == "N", p["emp"])
-                                     if p is not None else (False, False, None) for p in parts])
-        known = [p for p in parts if p is not None and p["disclosure"] != "N"]
-        emp = sum(p["emp"] for p in known)
-        composite.append({
-            "year": y, "naics": naics, "label": label, "register": register, "emp": emp,
-            "estabs": sum(p["estabs"] for p in known if p["estabs"]),
-            **counts,
-            "lq": round((emp / tot) / (un["emp"] / ut["emp"]), 4)
-                  if (tot and un and ut and emp) else None,
-        })
+def composite_of(counties):
+    out = []
+    for y in YEARS:
+        ut = cell(y, "US000", "0", "10")
+        tot = sum(c["emp"] for a in counties if (c := cell(y, a, "0", "10")))
+        for naics, label, register in NAICS:
+            un = cell(y, "US000", "5", naics)
+            parts = [idx.get((y, a, "5", naics)) for a in counties]
+            counts = coverage(counties, [(p is not None, p["disclosure"] == "N", p["emp"])
+                                         if p is not None else (False, False, None) for p in parts])
+            known = [p for p in parts if p is not None and p["disclosure"] != "N"]
+            emp = sum(p["emp"] for p in known)
+            out.append({
+                "year": y, "naics": naics, "label": label, "register": register, "emp": emp,
+                "estabs": sum(p["estabs"] for p in known if p["estabs"]),
+                **counts,
+                "lq": round((emp / tot) / (un["emp"] / ut["emp"]), 4)
+                      if (tot and un and ut and emp) else None,
+            })
+    return out
+
+
+composite = composite_of(COUNTIES)
+subtotals = {k: {"footprint": META[k], "composite": composite_of(v)} for k, v in SUBTOTALS.items()}
 
 data = {
     "meta": {
@@ -171,15 +145,18 @@ data = {
         "url": "https://data.bls.gov/cew/data/api/{year}/a/area/{fips}.csv",
         "row": "one (year, area, NAICS) annual-average cell; emp counts JOBS, not people or companies",
         "definition": ("LQ = (local private NAICS employment / local total-all-ownership employment) "
-                       "/ (same ratio nationally). Denominator is own_code 0, verified against BLS's "
-                       "published lq_annual_avg_emplvl."),
+                       "/ (same ratio nationally). The top and the bottom of that fraction deliberately "
+                       "differ, private employment above and employment of every ownership type below, "
+                       "because that is the denominator BLS itself uses. It was established here by "
+                       "testing rather than assumed: own_code 0 reproduces BLS’s published "
+                       "lq_annual_avg_emplvl to within half of the last digit the bureau prints."),
         "years": [YEARS[0], YEARS[-1]],
         "verification": {
             "cells_checked": len(residuals),
             "mean_abs_residual": round(sum(residuals) / len(residuals), 6) if residuals else None,
             "max_abs_residual": round(max(residuals), 6) if residuals else None,
         },
-        "suppression": "disclosure_code 'N' → suppressed:true, value null. Never zero.",
+        "suppression": "disclosure_code ‘N’ → suppressed:true, value null. Never zero.",
         "registers": {"core": "3252 + 3255 + 326, the decided measurement register",
                       "detail": "a sub-slice of a core code; never add it to its parent",
                       "context": "outside the register. 325 sweeps in pharma, ag chemicals, "
@@ -199,36 +176,38 @@ data = {
                            "ours, not BLS’s: the bureau publishes no location quotient for a custom "
                            "geography. When a county is withheld for an industry it leaves the "
                            "NUMERATOR only. The denominator is that county’s total employment across "
-                           "all owners, which the bureau does not withhold, so all twelve counties "
+                           "all owners, which the bureau does not withhold, so all eighteen counties "
                            "stay in it whatever happens to the industry cell. Both kinds of number "
                            "here are therefore floors. The job and site counts are floors because the "
                            "withheld counties’ jobs are simply missing from the total. The ratio is a "
                            "floor that sags: it divides the jobs of the counties that report by the "
-                           "workforce of all twelve, so a county leaving the disclosed set pushes it "
+                           "workforce of all eighteen, so a county leaving the disclosed set pushes it "
                            "down with no employer changing what it does. Changing coverage accounts for "
-                           "most of paint’s published fall in 2025, from 6.40 times the national share "
-                           "to 5.96; what happened in the withheld counties is unknown. It is why the "
+                           "most of paint’s published fall in 2025, from 6.13 times the national share "
+                           "to 5.72; what happened in the withheld counties is unknown. It is why the "
                            "page also draws a fixed "
                            "five-county line: holding the county set still is the only basis on which "
                            "a movement in this ratio is a movement in the region, and on that basis "
                            "paint rose to an eleven-year high in the same year."),
-        "fetched": "2026-08-14",
+        "fetched": "2026-12-24",
         "footprint": META[FOOTPRINT],
     },
     "naics": [{"code": c, "label": l, "register": r} for c, l, r in NAICS],
     "areas": [{"code": a, "name": NAME[a]} for a in COUNTIES + ["39000", "US000"]],
     "cells": out_cells,
     "composite": composite,
+    "subtotals": subtotals,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
-json.dump(data, open(OUT, "w", encoding="utf-8"), separators=(",", ":"))
+with open(OUT, "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=1, ensure_ascii=False)
 print("wrote", os.path.abspath(OUT), round(os.path.getsize(OUT) / 1024), "KB")
 print("cells", len(out_cells), "| composite", len(composite))
 v = data["meta"]["verification"]
 print(f"verification: {v['cells_checked']} cells, MAE {v['mean_abs_residual']}, max {v['max_abs_residual']}")
 print("suppressed cells:", sum(1 for c in out_cells if c["suppressed"]))
 print()
-print("NEO-14 composite LQ by year:")
+print("PIC-18 composite LQ by year:")
 for naics, label, register in NAICS:
     s = [c for c in composite if c["naics"] == naics]
     line = "  ".join(f"{c['year']}:{c['lq']:.2f}" for c in s if c["lq"])
