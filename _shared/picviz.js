@@ -703,11 +703,10 @@ const PV = (() => {
     "laborshed": "the figures on this page use",
     "peers": "the figures on this page use",
     "churn": "the figures on this page use",
-    "occupations": "the staffing estimate on this page uses",
     "scorecard": "the two county-scoped rows on this page use",
     "patents": "the four cities are anchors, not",
   };
-  const PIC18_SWITCHED = {"location-quotient": "2026-12-24", "wages": "2026-12-24"};   // slug: "YYYY-MM-DD" the page's data was rebuilt on PIC-18
+  const PIC18_SWITCHED = {"location-quotient": "2026-12-24", "wages": "2026-12-24", "occupations": "2026-12-24"};   // slug: "YYYY-MM-DD" the page's data was rebuilt on PIC-18
   /* WHERE IT RENDERS. In the methodology box, under "Data sources", not in the masthead. A
      masthead line was tried first (2026-11-03) and failed three house gates: `disclosure`
      reserves the masthead banner for PROTOTYPE and INTERNAL pages, `coldopen` found six

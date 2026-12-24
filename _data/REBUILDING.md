@@ -88,7 +88,8 @@ revisions and release-year changes can legitimately move results.
 | `wages/data/wages.json` | `derive_wages.py` | Data and `meta` both come from the script since 2026-12-24 (PIC-18). `_data/reference/wages-pic12.json` is the last PIC-12 file, kept unchanged for Cluster health and Sources; delete it when neither reads it. |
 | `cost-scissors/data/scissors.json` | `derive_rest.py` | **Stale.** Output has no `deflator` block; the page ships one. |
 | `laborshed/data/bench.json` | `derive_laborshed_bench.py` | **Stale.** `regions` differs from the shipped file. |
-| `occupations/data/viz-data.json` | `derive_occupations.py` | Rebuilt in anger on 2026-08-31; see that commit. |
+| `occupations/data/viz-data.json` | `derive_occupations.py` | Data and `meta` both come from the script since 2026-12-24; before that a rebuild lost two labels and one source line that patch scripts had added. |
+| `occupations/data/staffing-estimate.json` | `derive_occupations.py` | The page’s one county-scoped figure, on PIC-18 since 2026-12-24. Needs a `qcew.json` holding all eighteen counties (NAICS 326 for 2023 and 2024, and 31-33 for 2022): the shared cache lacked Ashland, Columbiana and Erie on that date, so re-run `fetch_qcew.py` first. `_data/reference/occupations-pic12.json` is the last PIC-12 count, kept unchanged for the Scorecard; delete it when the Scorecard stops reading it. |
 | `peers/data/peers.json` | `derive_peers.py` | Rebuilt 2026-08-31. Needs `peers.json` in the build cache; `fetch_peers.py` now ships. |
 
 Read the middle rows carefully. **A producer that reproduces the numbers can still be

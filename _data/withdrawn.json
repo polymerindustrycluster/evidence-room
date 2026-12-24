@@ -1,6 +1,8 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["occupations"], "pattern": "twelve Northeast Ohio counties[’'] ", "correction": "2026-12-24 Occupations staffing estimate moves from PIC-12 to PIC-18"},
+    {"pages": ["occupations"], "pattern": "twelve Polymer Industry Cluster counties", "correction": "2026-12-24 Occupations staffing estimate moves from PIC-12 to PIC-18"},
     {"pages": ["wages"], "pattern": "happened in just one place, Stark County", "correction": "2026-12-24 Wages move from PIC-12 to PIC-18"},
     {"pages": ["wages"], "pattern": "about one in six private manufacturing jobs", "correction": "2026-12-24 Wages move from PIC-12 to PIC-18"},
     {"pages": ["wages"], "pattern": "the eleven highest pay ratios", "correction": "2026-12-24 Wages move from PIC-12 to PIC-18"},
