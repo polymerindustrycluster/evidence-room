@@ -11,6 +11,20 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Churn moves from PIC-12 to PIC-18, *churn, index, key-figures, sources, unanswered*
+
+**Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The Census withholds Erie in every quarter, so the figures are for seventeen counties and each count is a floor. Average quarterly turnover from 2012 to 2025Q3 is 11.3%, about one job in nine, not 10.8%, about one in ten. The four quarters to 2025Q3 average 9.8%, not 9.6%.
+
+Four findings changed. Averaged over a year, separations have led hires in every quarter since 2024Q1, not 2023Q1. The rise since 2012 is all on the leaving side, not almost all: the separation rate rose 1.7 points, not 1.9, and the hire rate barely moved where it had risen 0.2. The headcount rose by 772 between 2012Q1 and 2025Q3, where the page said it fell by 719; one added county, Richland, accounts for all of that rise, and outside it the headcount fell by 419. And Huron, at 13.3%, and Trumbull, at 13.2%, have the highest county turnover, too close to rank; the page had put Trumbull first.
+
+Richland’s own record breaks: 1,047 separations in 2022Q3, when it had 1,005 jobs, and 1,530 hires in 2023Q1, when it had 116. The page now says so and gives the average without that county, 11.0%. The region turned over more slowly than Ohio in four of the five periods tested, not all five; in 2012 it ran just above Ohio. Jobs held by people 55 and older are 26.2% of those the Census discloses by age, up from 20.3% in 2012, not 28.3% and 21.6%. About 480 of these jobs a year, not 400, are held by someone reaching 65. Hiring falls nearly ninefold with age, not nearly tenfold.
+
+The Census also revised its figures in November 2026. On the first twelve counties alone, all 55 quarters moved slightly and the average is still 10.8%; the changes above come from the wider region. The revision alone moved Trumbull’s rate from 13.5% to 13.2% and Mahoning’s, the lowest, from 6.2% to 6.3%. It moved the six states’ median lead of separations over hires from 0.29 to 0.27 points; the region’s own lead is 0.75, not 0.74. That release adds 2025Q4, which the page does not draw; it says that the yearly average rose about 0.1 points in it.
+
+The front page’s table of job counts carries the new headcounts, 23,040 and 23,314, not 17,725 and 17,943, and says they are for eighteen counties. Key figures carries the new average. Sources describes the new counties and the bulk files the figures now come from.
+
+Affected pages: *churn, index, key-figures, sources, unanswered*.
+
 ## 2026-12-24 — Wages move from PIC-12 to PIC-18, *wages, index, key-figures, sources*
 
 **Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. In 2025 chemicals outpaid other factories in 14 of 15 comparable counties, not 10 of 11; plastics and rubber still did so in three. The bureau withholds plastics and rubber in Erie and Richland, so those two cannot be compared; against all private factories there, chemical pay was 0.99× and 0.82×. The closing line said chemical pay trailed other factories “in just one place, Stark County”; it now says one of the 15 comparable counties.

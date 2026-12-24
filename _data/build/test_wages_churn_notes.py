@@ -32,7 +32,7 @@ class WagesChurnNotes(unittest.TestCase):
         rows = {t.id: ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                 for t in n.targets if isinstance(t, ast.Name) and t.id in ("WAGES_ROW", "CHURN_ROW")}
         self.assertEqual(sorted(rows), ["CHURN_ROW", "WAGES_ROW"])
-        for name, script in (("CHURN_ROW", "derive_rest.py"), ("WAGES_ROW", "derive_wages.py")):
+        for name, script in (("CHURN_ROW", "derive_churn.py"), ("WAGES_ROW", "derive_wages.py")):
             self.assertIn(rows[name], strings(script), name)
 
     def test_producer_drops_the_withdrawn_series(self):

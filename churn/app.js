@@ -10,7 +10,7 @@
    The page's first act is now the COMPARISON, because the magnitude question was being
    asked in the hero and answered nowhere. bench.json carries the same measure, same
    industry code and same quarters for Ohio and the five other states with the biggest
-   plastics-and-rubber payrolls, plus the eight age bands for the same twelve counties.
+   plastics-and-rubber payrolls, plus the eight age bands for the same seventeen counties.
    Both are the identical instrument with one parameter changed, which is what makes them
    comparable at all; the county-sum-against-whole-state check that licenses the geography
    comparison runs in the fetch and prints under the chart.
@@ -25,10 +25,12 @@ const {el, txt, ticks, frame, hoverable, tableView, CAT, INK} = PV;
 const HIRE = CAT[0], GRAY = "#BDB7AC";
 const D = await PV.data("churn.json");
 /* The comparator and the age structure. A second file rather than a second block inside
-   churn.json, so churn.json keeps one producer (derive_rest.py) and this keeps its own
-   (fetch_qwi_bench.py then derive_churn_bench.py). claims.json reads both. */
+   churn.json, so each keeps one producer (derive_churn.py and derive_churn_bench.py, both
+   from the fetch_qwi_bench.py pull). claims.json reads both. */
 const BN = await PV.data("bench.json");
 const FP = PV.footprint(D.meta);
+/* Erie is withheld in every quarter, so the region is the seventeen counties the Census publishes. */
+const PUBLISHED = "seventeen", WITHHELD = D.meta.withheld.join(" and ");
 /* The industry code and its name, split on the FIRST comma. `meta.naics` is one field
    holding both ("326, plastics and rubber products manufacturing"), and splitting it on
    whitespace kept the comma — so three captions shipped "NAICS 326,,". A caption string
@@ -84,12 +86,12 @@ const netMin = Q.reduce((a, q) => q.net < a.net ? q : a), netMax = Q.reduce((a, 
 
 /* ------------------------------------------- TWO INSTRUMENTS, TWO QUESTIONS
    The page publishes two Census numbers for the same industry and the same span, and
-   they disagree in sign: the flow ledger nets +168 while the headcount falls 719. A
+   they do not agree: the flow ledger nets +1,422 while the headcount rises 772. A
    reader met both, could not tell which one answered "did jobs grow", and finished
    unsure. Neither is wrong. QWI counts hires and separations as EVENTS during a quarter
    and counts Emp as a HEADCOUNT on one day at the start of it; the Census publishes the
    two as separate estimates and they are not required to add up, which across this
-   series they do not, by about 1,100 jobs. The one that answers whether there are more
+   series they do not, by about 830 jobs. The one that answers whether there are more
    jobs is the headcount.
    Everything below derives that comparison rather than asserting it in prose.
 
@@ -98,8 +100,14 @@ const netMin = Q.reduce((a, q) => q.net < a.net ? q : a), netMax = Q.reduce((a, 
    with is only what the shipped file can show. What the page still cannot say is WHY the
    two part company, because the answer needs a column this pull does not carry; the
    REFER is recorded in README.md. */
-const stockFall = first.emp - last.emp;                    // 719, a FALL, printed unsigned
-const stockPct = stockFall / first.emp * 100;
+const stockRise = last.emp - first.emp;                    // 772, a RISE, all of it Richland
+const stockPct = stockRise / first.emp * 100;
+/* Richland's record swings by more than its own headcount in 2022Q3 and 2023Q1, so the page
+   prints what the region looks like without it. Derived, never typed. */
+const RICH = D.richland, exRich = Q.map((q, i) => ({emp: q.emp - RICH[i].emp,
+  hires: q.hires - RICH[i].hires, seps: q.seps - RICH[i].seps}));
+const exMean = avg(exRich.map(q => (q.hires + q.seps) / 2 / q.emp));
+const exChange = exRich.at(-1).emp - exRich[0].emp;
 /* Emp is the stock at quarter START, so the flows DURING quarter i are the ones that
    would have to carry the stock from Q[i] to Q[i+1]. That is the honest pairing, and it
    is the one a reader makes by eye when they difference the Jobs column of the table. */
@@ -112,22 +120,23 @@ const clashes = pairs.filter(r => (r.q.net > 0) !== (r.d > 0));
    which a revision could empty and take the whole page down with a TypeError. As shipped
    the widest gap is also a sign disagreement, and the claim asserts both. */
 const clash = pairs.reduce((a, r) => r.gap > a.gap ? r : a);
-/* Aligned to the same 54 quarters the two stock readings bracket, the flows still net
-   positive against a stock that fell. The mismatch is not an end-effect. */
+/* Aligned to the same 54 quarters the two stock readings bracket, the flows still net about
+   twice what the stock rose. The mismatch is not an end-effect. */
 const netAligned = Q.slice(0, -1).reduce((a, q) => a + q.net, 0);
 
-/* Counties: twelve same-method readings of the same measure. */
+/* Counties: seventeen same-method readings of the same measure; Erie carries no rate. */
 const CO = D.counties.filter(c => c.churn_rate);
 const nCO = CO.length;
 const byRate = [...CO].sort((a, b) => b.churn_rate - a.churn_rate);
 const hiCo = byRate[0], loCo = byRate.at(-1);
 const bigCo = CO.reduce((a, c) => c.emp > a.emp ? c : a);
+const smallCo = CO.reduce((a, c) => c.emp < a.emp ? c : a);
 const ev = c => c.hires + c.seps;
 const outflowCo = CO.filter(c => c.seps > c.hires).length;
-const evRatio = ev(bigCo) / ev(hiCo);
+const evRatio = ev(bigCo) / ev(smallCo);
 /* The county panel covers the last four quarters; the hero covers all 55. A
-   reader who reads "nine of twelve ended more jobs than they started" next to a headline
-   +168 stops to check whether the two contradict. They do not, because they are different
+   reader who reads "13 of 17 ended more jobs than they started" next to a
+   55-quarter +1,422 stops to check whether the two contradict. They do not, because they are different
    periods, and the verdict line now says so with the four-quarter figure. */
 const last4Net = Q.slice(-4).reduce((a, q) => a + q.net, 0);
 
@@ -225,13 +234,13 @@ function rateVariant(W, H, mob) {
      dot's own height, and says which line it belongs to. */
   {
     const s = mob ? `${pc1(rChurn[peakI])} peak` : `${pc1(rChurn[peakI])} peak, averaged over a year`;
-    const px = mob ? xs(peakI) : xs(peakI) + 13;
-    const py = ys(rChurn[peakI]) + (mob ? 22 : 4);
+    /* Right of the dot, pulled back where the label would run off a phone's plot. */
+    const px = Math.min(xs(peakI) + (mob ? 10 : 13), m.l + w - s.length * 7.2);
+    const py = ys(rChurn[peakI]) + (mob ? -11 : 4);
     el("circle", {cx: xs(peakI), cy: ys(rChurn[peakI]), r: 3.5, fill: INK,
       stroke: "var(--paper)", "stroke-width": 1.2}, svg);
-    plate(svg, s, mob ? px - s.length * 3.6 : px, py, 7.2);
-    txt(svg, s, {x: px, y: py, class: mob ? "pv-labq" : "pv-lab", fill: INK,
-      "text-anchor": mob ? "middle" : "start"});
+    plate(svg, s, px, py, 7.2);
+    txt(svg, s, {x: px, y: py, class: mob ? "pv-labq" : "pv-lab", fill: INK});
   }
 
 }
@@ -370,13 +379,13 @@ function countyVariant(W, H, mob) {
   /* Labels go right of their dot unless that would run off the plot, then left. Widths
      are estimated from the character count, which is what the de-collision loop needs. */
   const rDot = mob ? 6 : 8, cw = mob ? 6.7 : 7.0, off = rDot + 6;
-  /* WHICH DOTS GET NAMES. Twelve labels fit 1,100px and do not fit 375px: at the rendered
+  /* WHICH DOTS GET NAMES. Seventeen labels fit 1,100px and do not fit 375px: at the rendered
      narrow size the reference label printed over Cuyahoga, the 10% gridline ran through
      Lorain and Geauga, Lake sat on the dashed rule and Portage touched Summit. Thinning
      the labels is the documented mobile move for a scatter, so the narrow rendering names
-     only the three counties the annotations argue about, plus whichever county the reader
-     has selected. Every dot keeps its hover value, and all twelve are in the table. */
-  const NAMED = new Set([hiCo.county, loCo.county, bigCo.county]);
+     only the four counties the text argues about. Every dot keeps its hover value, and all
+     of them are in the table. */
+  const NAMED = new Set([hiCo.county, loCo.county, bigCo.county, smallCo.county]);
   const shown = mob ? CO.filter(c => NAMED.has(c.county)) : CO;
   const spots = placeLabels(shown.map(c => {
     const tw = c.county.length * cw, right = xs(c.emp) + off;
@@ -394,7 +403,10 @@ function countyVariant(W, H, mob) {
     const left = flip && !above;
     const x = above ? xs(c.emp) : left ? xs(c.emp) - off : right;
     return {c, tw, left, above, x,
-            y: ys(c.churn_rate) + (above ? -(rDot + 7) : 4),
+            /* Below instead, where another county's dot sits under the name (Columbiana, by Mahoning). */
+            y: ys(c.churn_rate) + (!above ? 4 : CO.some(o => o !== c &&
+              Math.abs(xs(o.emp) - x) < tw / 2 + rDot && ys(o.churn_rate) < ys(c.churn_rate) &&
+              ys(c.churn_rate) - ys(o.churn_rate) < rDot + 20) ? rDot + 14 : -(rDot + 7)),
             w: above ? tw : tw + off};
   }).map(s => Object.assign(s,
     {x0: s.above ? s.x - s.tw / 2 : s.left ? s.x - s.tw : s.x})),
@@ -436,26 +448,27 @@ function countyVariant(W, H, mob) {
      had a typo. The percentage now stays on the y-axis and in the fig-sub, where the
      ×4 and the ×2 are spelled out once in prose; the annotations print only counts, and
      the one derived number left on the chart — Summit against Trumbull — divides two
-     figures printed beside it. */
+     figures printed beside it. The small-base note belongs to the smallest county, which on
+     PIC-18 is no longer the one with the highest rate. */
   const aHi = [`high rate, small base`,
-    `${N(ev(hiCo))} starts and ends in a year`];
+    `${N(ev(smallCo))} starts and ends in a year`];
   const aBig = mob
     ? [`low rate, largest base`, `${N(ev(bigCo))} in a year, on ${N(bigCo.emp)} jobs`]
     : [`low rate, largest base`,
        `${N(ev(bigCo))} in a year, on ${N(bigCo.emp)} jobs,`,
-       `${evRatio.toFixed(1)} times ${hiCo.county}’s ${N(ev(hiCo))}`];
+       `${evRatio.toFixed(1)} times ${smallCo.county}’s ${N(ev(smallCo))}`];
   if (mob) {
-    aHi.forEach((s, i) => txt(svg, s, {x: xs(hiCo.emp) + 12,
-      y: ys(hiCo.churn_rate) + 26 + i * 18, class: i ? "pv-labq" : "pv-lab",
+    aHi.forEach((s, i) => txt(svg, s, {x: xs(smallCo.emp) + 12,
+      y: ys(smallCo.churn_rate) + 26 + i * 18, class: i ? "pv-labq" : "pv-lab",
       fill: i ? null : CAT[1]}));
     aBig.forEach((s, i) => txt(svg, s, {x: m.l + w,
       y: ys(bigCo.churn_rate) + 34 + i * 18, "text-anchor": "end", class: "pv-labq"}));
   } else {
-    el("line", {x1: xs(hiCo.emp) + 10, y1: ys(hiCo.churn_rate) + 6,
-      x2: xs(hiCo.emp) + 40, y2: ys(hiCo.churn_rate) + 30, stroke: "var(--pv-axis)",
+    el("line", {x1: xs(smallCo.emp) + 10, y1: ys(smallCo.churn_rate) + 6,
+      x2: xs(smallCo.emp) + 40, y2: ys(smallCo.churn_rate) + 30, stroke: "var(--pv-axis)",
       "stroke-width": 1}, svg);
-    aHi.forEach((s, i) => txt(svg, s, {x: xs(hiCo.emp) + 44,
-      y: ys(hiCo.churn_rate) + 34 + i * 17, class: i ? "pv-labq" : "pv-lab",
+    aHi.forEach((s, i) => txt(svg, s, {x: xs(smallCo.emp) + 44,
+      y: ys(smallCo.churn_rate) + 34 + i * 17, class: i ? "pv-labq" : "pv-lab",
       fill: i ? null : CAT[1]}));
     /* Summit's callout gets the same leader Trumbull's has. Without one it floated
        between the Portage and Summit dots and could have named either. */
@@ -469,7 +482,7 @@ function countyVariant(W, H, mob) {
 }
 
 function verdict() {
-  document.getElementById("verdict").innerHTML = `<b>All ${FP.words} counties:</b> ${pc1(loCo.churn_rate)} in ${loCo.county} to ${pc1(hiCo.churn_rate)} in ${hiCo.county}. Separations exceeded hires in ${outflowCo} of ${nCO} counties, by ${N(Math.abs(last4Net))} regionwide over four quarters.`;
+  document.getElementById("verdict").innerHTML = `<b>All ${PUBLISHED} published counties:</b> ${pc1(loCo.churn_rate)} in ${loCo.county} to ${pc1(hiCo.churn_rate)} in ${hiCo.county}. Separations exceeded hires in ${outflowCo} of ${nCO} counties, by ${N(Math.abs(last4Net))} across all ${PUBLISHED} over four quarters.`;
 }
 verdict();
 
@@ -486,6 +499,8 @@ verdict();
    neighbourhood, and the region is in the middle of it. */
 const PW = BN.windows.now;
 const PROWS = PW.rows;                                   // already sorted, fastest first
+/* Round once, at display, from the counts. */
+PROWS.forEach(r => { r.gap_pts = (r.seps - r.hires) / r.emp * 100; });
 const PME = PROWS.find(r => r.kind === "region");
 const PRANK = PROWS.indexOf(PME) + 1;
 const PGAPRANK = [...PROWS].sort((a, b) => b.gap_pts - a.gap_pts).indexOf(PME) + 1;
@@ -495,7 +510,7 @@ const AGGC = BN.aggregation_check;
 /* Every window the region's position was tested on, so persistence is drawn from the data
    rather than asserted. `slower` is the count of states below it. */
 const PWINS = Object.entries(BN.windows);
-const ALWAYS_SLOWER = Math.min(...PWINS.map(([, w]) => w.slower));
+const ALWAYS_SLOWER = Math.min(...PWINS.map(([, w]) => w.slower));   // 3; 4 in 2012
 const BELOW_OHIO = PWINS.filter(([, w]) => {
   const me = w.rows.find(r => r.kind === "region");
   const oh = w.rows.find(r => r.geo === "39");
@@ -616,7 +631,7 @@ const AGE = BN.age.now, AGEB = BN.age.base;
 const AOLD = AGE.older, AOLDB = AGEB.older;
 const LAD = BN.ladder;
 const RET = BN.retirement;
-const bandChurn = b => (b.hire_rate + b.sep_rate) / 2;
+const bandChurn = b => (b.hires + b.seps) / 2 / b.emp;   // from the counts: 31.45028% prints 31.5, not 31.4
 const ATOP = AGE.bands.find(b => b.band === LAD.top);
 const ABOT = AGE.bands.find(b => b.band === LAD.bottom);
 
@@ -624,9 +639,9 @@ const ABOT = AGE.bands.find(b => b.band === LAD.bottom);
 function drawAge() { ageVariant(colW("age"), true); }
 
 function ageVariant(W, mob) {
-  /* THE TEENAGE BAND IS OFF THIS SCALE, ON PURPOSE AND IN WRITING. It starts 74.7% of its
-     jobs in a quarter, twice the next band, and it is one job in a thousand here, drawn
-     from 11 of its 48 possible county-quarter cells. Drawn in, it took 60% of the plot for 0.1% of the
+  /* THE TEENAGE BAND IS OFF THIS SCALE, ON PURPOSE AND IN WRITING. It starts 77.8% of its
+     jobs in a quarter, twice the next band, and it is two jobs in a thousand here, drawn
+     from 21 of its 68 possible county-quarter cells. Drawn in, it took 60% of the plot for 0.2% of the
      workforce and squeezed the other seven bands into the left quarter. It keeps its row
      in the table and its numbers in the figure's own note; what it does not get is the
      resolution of every band a reader came for. */
@@ -688,8 +703,8 @@ function ageVariant(W, mob) {
   const fit = (str, x, fs) => Math.max(m.l, Math.min(x, W - 6 - str.length * fs * 0.92));
   {
     const iBot = rows.indexOf(ABOT);
-    const s = mob ? `a tenth of the top band`
-                  : `a ${pc1(ABOT.hire_rate)} hire rate, about a tenth of the ${ATOP.label} band’s ${pc1(ATOP.hire_rate)}`;
+    const s = mob ? `a ninth of the top band`
+                  : `a ${pc1(ABOT.hire_rate)} hire rate, about a ninth of the ${ATOP.label} band’s ${pc1(ATOP.hire_rate)}`;
     const ax = fit(s, xs(ABOT.sep_rate) + 16, mob ? 6.6 : 7.2);
     plate(svg, s, ax, yr(iBot) + 4, mob ? 6.6 : 7.2);
     txt(svg, s, {x: ax, y: yr(iBot) + 4, class: "pv-lab", fill: HIRE});
@@ -731,22 +746,22 @@ function ageVariant(W, mob) {
    cells are empty, because a state the selection rule picks and the data cannot serve is
    a fact about the comparison rather than a state to leave out of it. */
 document.getElementById("peertable").innerHTML = tableView("p",
-  "Turnover by geography, last four published quarters",
+  "Turnover by geography, 2024Q4 to 2025Q3",
   ["Where", "Churn rate", "Hire rate", "Separation rate", "Separations ahead by, points",
    "Average jobs"],
-  PROWS.map(r => [r.kind === "region" ? "This region, 12 counties" : r.name,
+  PROWS.map(r => [r.kind === "region" ? "This region, 17 of 18 counties" : r.name,
     pc1(r.churn_rate), pc1(r.hire_rate), pc1(r.sep_rate),
     pts2(r.gap_pts), N(r.emp / r.quarters)])
     .concat(MICH ? [[MICH.name, "—", "—", "—", "—",
       `no usable figures after ${MICH.last_usable}`]] : []));
 document.getElementById("peersrc").textContent =
   `Source: ${D.meta.source}, NAICS ${NAICS}, ${PW.quarters[0]} to ` +
-  `${PW.quarters.at(-1)}. States are published whole; this region is the ${FP.label} ` +
-  `counties summed. The six states are Ohio and the five others with the largest ` +
+  `${PW.quarters.at(-1)}. States are published whole; this region is ${PUBLISHED} of the ` +
+  `${FP.words} ${FP.label} counties summed, ${WITHHELD} being withheld. The six states are Ohio and the five others with the largest ` +
   `plastics and rubber payrolls, the same six at both ends of this page’s window. The ` +
-  `position holds: in all ${PWINS.length} windows tested, including 2012 alone and the ` +
-  `whole 2012 to 2025 span, ${ALWAYS_SLOWER} states sit below this region and it sits ` +
-  `below Ohio in ${BELOW_OHIO} of ${PWINS.length}. ${MICH.name} has no usable figures ` +
+  `position mostly holds: in all ${PWINS.length} windows tested, including 2012 alone and the ` +
+  `whole 2012 to 2025 span, at least ${ALWAYS_SLOWER} states sit below this region, and it sits ` +
+  `below Ohio in ${BELOW_OHIO} of ${PWINS.length}. In 2012 it ran just above Ohio. ${MICH.name} has no usable figures ` +
   `after ${MICH.last_usable}: the state stopped supplying records to the program, at ` +
   `every industry, not only this one.`;
 
@@ -754,13 +769,13 @@ document.getElementById("peersrc").textContent =
    them; the residual is printed here rather than spread across the bands, and the
    55-and-older finding is given as the range that residual allows. */
 document.getElementById("agetable").innerHTML = tableView("a",
-  "Turnover by age band, last four published quarters",
+  "Turnover by age band, 2024Q4 to 2025Q3",
   ["Age band", "Share of disclosed jobs", "Hire rate", "Separation rate", "Churn rate",
    "County-quarters disclosed"],
   AGE.bands.map(b => [b.label, pcT(b.share), pc1(b.hire_rate), pc1(b.sep_rate),
     pc1(bandChurn(b)), `${b.cells} of ${b.cells_expected}`]));
 document.getElementById("agesrc").textContent =
-  `Source: ${D.meta.source}, NAICS ${NAICS}, ${FP.label} counties summed by age band, ` +
+  `Source: ${D.meta.source}, NAICS ${NAICS}, ${PUBLISHED} ${FP.label} counties summed by age band, ` +
   `${PW.quarters[0]} to ${PW.quarters.at(-1)}. Bands do not sum to the all-ages total: ` +
   `withheld county-quarter cells leave ${pc1(AGE.residual_share)} of jobs outside them, ` +
   `so shares here are of the ${N(AGE.disclosed_emp / 4)} jobs the Census does disclose ` +
@@ -769,7 +784,7 @@ document.getElementById("agesrc").textContent =
   `${pc1(AOLDB.share_lo)} to ${pc1(AOLDB.share_hi)}, and the two do not overlap, so the ` +
   `rise survives the worst reading of the withheld cells.`;
 
-/* The job-count link (W4) follows the sentence that prints the 17,725 headcount. */
+/* The job-count link (W4) follows the sentence that prints the 23,040 headcount. */
 document.getElementById("headcount").insertAdjacentHTML("afterend", PV.differsLink());
 
 /* The measure and its direction now sit on the axis, and the dashed line names itself, so
@@ -787,7 +802,7 @@ document.getElementById("ratetable").innerHTML = tableView("r",
 /* The arithmetic the lede used to open with lives here instead: a reader who wants the
    formula can find it, and a reader who wants the reading gets it on the axis. */
 document.getElementById("ratesrc").textContent =
-  `Source: ${D.meta.source}, NAICS ${NAICS}, ${FP.label} summed, ${D.meta.span[0]} to ` +
+  `Source: ${D.meta.source}, NAICS ${NAICS}, ${PUBLISHED} ${FP.label} counties summed, ${D.meta.span[0]} to ` +
   `${D.meta.span[1]}. Churn rate is hires and separations averaged, over jobs at quarter ` +
   `start. The Census revises these figures as later payroll records arrive, so read the ` +
   `${gapPts.toFixed(1)}-point rise as an estimate rather than a settled number.`;
@@ -806,20 +821,21 @@ document.getElementById("splittable").innerHTML = tableView("s",
 /* This figure names its own source. It used to open "Derived from the same series",
    which is a reference to a caption 800px above and leaves the figure unreadable alone. */
 document.getElementById("splitsrc").textContent =
-  `Source: ${D.meta.source}, NAICS ${NAICS}, ${FP.label} summed. Hires and separations ` +
+  `Source: ${D.meta.source}, NAICS ${NAICS}, ${PUBLISHED} ${FP.label} counties summed. Hires and separations ` +
   `are each divided by jobs, averaged over the four quarters to date, then differenced; ` +
   `2012’s first three quarters have no full year behind them and are not drawn.`;
 
 document.getElementById("countytable").innerHTML = tableView("c",
-  "Churn by county, last four published quarters",
+  "Churn by county, 2024Q4 to 2025Q3",
   ["County", "Churn rate", "Hires", "Separations", "Job events", "Peak jobs", "Quarters not published"],
   byRate.map(c => [c.county, pc1(c.churn_rate), N(c.hires), N(c.seps), N(ev(c)), N(c.emp),
-    c.quarters_missing]));
+    c.quarters_missing]).concat(D.counties.filter(c => c.churn_rate == null)
+    .map(c => [c.county, "withheld", "—", "—", "—", "—", c.quarters_missing])));
 /* "cell" was analyst language for the one row of the source table this rate is computed
    from; a reader does not hold it, and "number" loses nothing here. */
 document.getElementById("countysrc").textContent =
   `Source: ${D.meta.source}, NAICS ${NAICS}, by county, 2024Q4 to ${label(last)}. ` +
-  `${hiCo.county}’s rate rests on ${N(hiCo.emp)} jobs, the smallest base here, so it is ` +
+  `${smallCo.county}’s rate rests on ${N(smallCo.emp)} jobs, the smallest base here, so it is ` +
   `the number most likely to move on revision and the ranking is unstable at the edges.`;
 
 
@@ -886,8 +902,9 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       headcount and the flows as separate estimates and they do not add up to one another,
       so their net is a ledger of flows rather than the change in the stock.</p>
     <p><b>Which of the two answers whether employment grew.</b> The headcount does. It is
-      a count of jobs on a day, so a fall in it is fewer jobs; ${N(stockFall)} fewer here,
-      about ${stockPct.toFixed(1)}% of the ${label(first)} level. The flow ledger answers
+      a count of jobs on a day, so a rise in it is more jobs; ${N(stockRise)} more here,
+      about ${stockPct.toFixed(1)}% of the ${label(first)} level. Richland County’s count rose by
+      ${N(RICH.at(-1).emp - RICH[0].emp)}; the other sixteen together fell by ${N(-exChange)}. The flow ledger answers
       a different question, how the quarter&rsquo;s starts came out against its ends, and
       ${N(Math.abs(tNet))} is what is left of ${N(tHires + tSeps)} events after they
       cancel. The
@@ -899,19 +916,21 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       ${netAligned >= 0 ? "+" : "−"}${N(Math.abs(netAligned))}. Neither
       series here is seasonally adjusted, so the quarterly swing is real movement in the
       data and every trend on this page is read off a four-quarter average.</p>
-    <p>Every published quarter carries all ${FP.words} counties, so no quarterly figure
-      here is a floor. ${last.year}Q4 is absent rather than zero: the Census has not
-      published it.</p>
-    <p><b>${FP.label}</b> is the earlier ${FP.words}-county region used for the local totals on this page. PIC&rsquo;s
-      internal files also carry a different fourteen-county definition called NEO-14, which
-      adds Crawford, Huron, Richland and Tuscarawas and leaves out Ashtabula and Trumbull. The
-      two share ten counties and never reconcile, so a total from this page and a total from a NEO-14 page are not
-      comparable.</p>
+    <p><b>What is missing.</b> The Census withholds ${WITHHELD} County for this industry in every quarter, so
+      each regional count is a floor. The other ${PUBLISHED} counties are published in every
+      quarter. The figures come from Census release ${D.meta.release}, November 2026, which also
+      carries ${label(D.later)}: ${N(D.later.hires)} hires and ${N(D.later.seps)} separations on
+      ${N(D.later.emp)} jobs. The page stops a quarter earlier so that its move to the
+      wider region can be read on one period.</p>
+    <p><b>What Richland does to the averages.</b> Leaving that county out moves average turnover
+      from ${pc1(meanChurn)} to ${pc1(exMean)}, still about one job in nine.</p>
+    <p><b>${FP.label}</b> is the ${FP.words}-county region used for the local totals on this page. Stories
+      not yet moved to it use PIC-12, a smaller set, so their totals differ from these.</p>
     <p>On the gap chart, one point of separation rate on a ${N(last.emp)}-job base is about
       ${N(last.emp / 100)} jobs a quarter.</p>
     <p>On the county chart the horizontal scale starts at zero, so a county with twice the
       jobs sits twice as far right. The vertical scale starts a point below the lowest
-      county rather than at zero, because zero-based it crowded all twelve into the top third. Heights
+      county rather than at zero, because zero-based it crowded every county into the upper part. Heights
       on it are therefore differences in rate rather than multiples of it, and the dashed
       line at the regional rate is the anchor. Each county’s rate divides its
       average hires and separations by its peak jobs; peaks total
@@ -931,7 +950,7 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       ${(100 - meanChurn * 50).toFixed(0)}%, a real gap and nothing like
       &ldquo;twice as well.&rdquo;</p>
     <p><b>Two.</b> The peer was selected to match the Akron metro on scale and
-      concentration, then measured as a single county against twelve summed ones.</p>
+      concentration, then measured as a single county against twelve summed ones, the region this page used then.</p>
     <p><b>Three.</b> Summing counties counts a worker moving from Summit to Stark as a
       separation and a hire, and a one-county peer records only one end of that move. It is measurable against a whole
       state, which is the comparison the page now publishes: summing every Ohio county the
@@ -940,7 +959,7 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       publishes as one unit, and the county sum lands
       ${N(AGGC.state.emp - AGGC.county_sum.emp)} jobs SHORT of the state total rather than
       over it, which is about the employment in the ${AGGC.counties_withheld} counties
-      withheld. Summing does not inflate the flows. That licenses a twelve-county rate
+      withheld. Summing does not inflate the flows. That licenses a county-sum rate
       beside a whole-state rate; it does not license one beside a single county, where the
       lost end of each cross-boundary move is a real difference and still unquantified.</p>
   </details>
@@ -948,7 +967,7 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
     <summary><h3>What the state comparison is, and three it still is not</h3></summary>
     <p>It is <span class="mono">industry=326</span> on <span class="mono">for=state:</span>
       for seven states, unadjusted, over ${PW.quarters[0]} to ${PW.quarters.at(-1)}: the
-      identical request the county pull makes with the geography changed. The six states
+      same measure the county pull uses with the geography changed. The six states
       are Ohio and the five others with the largest plastics and rubber payrolls, a rule
       that picks the same six in 2012Q1, 2021Q4 and 2025Q3, so the peer group is not an
       artefact of the quarter it was chosen in. ${MICH.name} ranks next by the same rule
@@ -958,11 +977,10 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
     <p>Three comparisons this page still does not carry:</p>
     <ul>
       <li>The same series with <span class="mono">industry=00</span> (all industries) and
-        <span class="mono">industry=31-33</span> (all manufacturing) for the same twelve
+        <span class="mono">industry=31-33</span> (all manufacturing) for the same
         counties, which would say whether plastics and rubber churns unlike its neighbours
-        rather than unlike itself elsewhere. The site pulls
-        <span class="mono">industry=00</span> for earnings, but only
-        <span class="mono">Emp,EarnBeg</span>, so the flow variables are missing.</li>
+        rather than unlike itself elsewhere. The site pulls all industries
+        for earnings only, so the flow variables are missing.</li>
       <li>A single county against a single county, which is the only way to remove the
         lost end of a cross-boundary move rather than bound it.</li>
       <li>Census Job-to-Job Flows, a separate product, which is what separates a worker
@@ -974,13 +992,13 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
     <p><b>The plant illustration.</b> At the 55-quarter average the same plant would hire
       about ${N(150 * meanChurn * 4)} a year. If everyone turning 65 retired and was replaced,
       about ${N(RET.plant.from_age)} of its ${N(RET.plant.replacement_hires)} hires would replace them.</p>
-    <p><b>The age estimate, stated as arithmetic.</b> ${N(RET.avg_jobs_5564)} of the
-      region&rsquo;s ${N(RET.avg_jobs)} jobs are held by someone 55 to 64. Spread evenly
+    <p><b>The age estimate, stated as arithmetic.</b> At least ${N(RET.avg_jobs_5564)} of the
+      seventeen published counties&rsquo; ${N(RET.avg_jobs)} jobs are held by someone 55 to 64. Spread evenly
       over ten single-year cohorts, ${N(RET.annual)} of them reach 65 a year, which is
       ${(RET.annual_share * 100).toFixed(1)}% of all jobs here. Only if each of them retired
       and the job were refilled would they account for about ${N(RET.annual)} of the
-      ${N(RET.hires_year)} hires the region makes in a year. The even spread is an
-      assumption and the Census cannot check it: QWI records separations, not retirements. The 65-and-older band recorded ${N(RET.observed_65plus_seps)}
+      ${N(RET.hires_year)} hires the seventeen published counties make in a year. The even spread is an
+      assumption and the Census cannot check it: QWI records separations, not retirements. The 65-and-older band recorded at least ${N(RET.observed_65plus_seps)}
       separations across the same four quarters, which is the size a flow of about
       ${N(RET.annual)} a year into that band would have to support. Read that as coherence
       and not as confirmation: the 65-and-older share of these jobs has roughly tripled

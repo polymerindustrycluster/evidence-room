@@ -947,10 +947,10 @@ const CASES = [
    expect: /\(0 could not be inspected, [1-9]\d* of \d+ occurrence\(s\) missing/,
    defect: "the right number, the wrong noun beside it — the atlas shape " +
            "(41 institutions printed as '41 recorded polymer awards', 2026-09-28)",
-   /* Dropping "headcount" from beside churn's 17,725 reproduces the atlas shape: a true
+   /* Dropping "headcount" from beside churn's 23,040 reproduces the atlas shape: a true
       number, now missing the word it counts. */
-   inject: s => s.replace("by the headcount at the start of each quarter, 17,725",
-                          "by the total at the start of each quarter, 17,725")},
+   inject: s => s.replace("by the headcount at the start of each quarter, 23,040",
+                          "by the total at the start of each quarter, 23,040")},
 
   /* A date is not a figure: timeline binds 11 to "research contributions", and the
      generated "Revised 11 December 2026" line read as a second, unbound 11. */
@@ -1270,9 +1270,9 @@ const CASES = [
   /* 1 November 2026: the check holds the hub's table to every row of the file, not to a count. */
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 17,770, 18,594, 17,725, 28,256/,
-   defect: "a job-count row (churn's 17,943) missing from the hub's rendered table while its data file lists it",
-   inject: s => s.replace(/<tr><th scope="row">17,943<\/th>.*?<\/tr>\n/s, "")},
+   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 17,770, 18,594, 23,040, 28,256/,
+   defect: "a job-count row (churn's 23,314) missing from the hub's rendered table while its data file lists it",
+   inject: s => s.replace(/<tr><th scope="row">23,314<\/th>.*?<\/tr>\n/s, "")},
 
   {gate: "disclosure", page: "index", args: ["index"],
    expect: /job-count table differs from _data\/jobcounts\.json: 17,707/,

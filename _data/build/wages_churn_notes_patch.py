@@ -2,7 +2,7 @@
 """Apply three corrections to the shipped wages and churn data files (14 December 2026).
 
 WHY A PATCH AND NOT A REBUILD, the argument qcew_2025_vintage_patch.py makes. The files are
-written by derive_rest.py (churn.json; wages.json until derive_wages.py on 2026-12-24) and fetch_mfg_baseline.py (mfg.json). The
+written by derive_rest.py (churn.json until derive_churn.py and wages.json until derive_wages.py, both on 2026-12-24) and fetch_mfg_baseline.py (mfg.json). The
 first reads qcew.json and qwi.json, build caches that are not in this repository (see
 .gitignore and _data/REBUILDING.md), and one run also rewrites four other pages' files with
 older prose; the second fetches live and would re-date the August factory baselines. Both
@@ -35,13 +35,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 CHECK = "--check" in sys.argv
 
-# The strings are copied into derive_wages.py and derive_rest.py; test_wages_churn_notes.py compares them.
+# The strings are copied into derive_wages.py and derive_churn.py; test_wages_churn_notes.py compares them.
 WAGES_ROW = ("one (year, area, NAICS) cell; weekly_wage is average weekly wage per covered job, "
              "not a salary and not per person")
-CHURN_ROW = ("one quarter summed across twelve counties, or one county across four quarters; "
+CHURN_ROW = ("one quarter summed across the seventeen published counties, or one county across four quarters; "
              "Emp is a STOCK at quarter start, hires and separations are FLOWS during the "
              "quarter, so they never share an axis with employment")
-# The note's last sentence repeats the paragraph "Every published quarter carries all twelve
+# Until the page moved to PIC-18 (2026-12-24) the note's last sentence repeated the paragraph "Every published quarter carries all twelve
 # counties, so no quarterly figure here is a floor." in the same method box: cut to hold the
 # page's word ceiling. "on each row" goes too: only the quarterly rows carry a `counties`
 # field, and the new row definition names two kinds of row.
