@@ -1288,6 +1288,13 @@ const CASES = [
            "an empty mount where the glossary was (PR #54 as first pushed)",
    inject: s => s.replace(/(<!-- pv:static words -->)[\s\S]*?(<!-- \/pv:static -->)/, "$1\n    $2")},
 
+  {gate: "consistency", page: "index", file: "index/story-order.json",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[hub\] wages\s+index\/story-order\.json says pic12, but its wages\.json covers pic18/,
+   defect: "the wages card still tagged with twelve counties after the page moved to eighteen, so the " +
+           "county picker told a reader in Erie that no story covers it (review of PR #166)",
+   inject: s => s.replace('"wages": "pic18"', '"wages": "pic12"')},
+
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static jobcounts region is stale/,

@@ -17,17 +17,21 @@ WHAT A ROW IS
   contain finer sectors but do not supply polymer-specific origin-destination links.
   Census specification: https://lehd.ces.census.gov/data/lodes/LODES8/LODESTechDoc8.0.pdf p5.
 
-FOOTPRINT: PIC-12 work end, per footprints.py — federal source. The HOME end is
-deliberately unbounded: the whole point is to see how much labor arrives from outside.
+FOOTPRINT: PIC-18 work end, per footprints.py — federal source (PIC-12 until 2026-12-24). The
+HOME end is deliberately unbounded: the whole point is to see how much labor arrives from outside.
+
+EVERY COUNTY PAIR IS KEPT. Until 2026-12-24 the output held the 4,000 largest pairs, which left
+2,552 jobs out of the county rows. On eighteen counties the same cut would drop 5,397 and move
+county shares (Ashtabula 68.5 to 69.0 percent) with no record changed, so the cut is gone.
 """
 import csv, gzip, io, json, os, sys, time, urllib.request, collections
-from footprints import PIC12, META
+from footprints import PIC18, META
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 from contact import UA  # noqa: E402  (one address, see contact.py)
 # Year is an argument so a PRE-PANDEMIC baseline can be pulled with the same code path.
 # That baseline is not optional colour: the 2022 shed shows Franklin County (Columbus,
-# a two-hour drive) as the largest external source of PIC-12 jobs. If Franklin was
+# a two-hour drive) as the largest external source of the region's jobs. If Franklin was
 # already large in 2019 the "remote work broke the labor shed" reading is dead and the
 # pattern is an administrative artifact. One fetch decides it, so it gets a code path.
 #   python fetch_lodes.py          -> 2022, writes lodes.json
@@ -74,20 +78,20 @@ for label, url in (("main", URL), ("aux", AUX)):
     got = 0
     for h, w, jobs in stream(url):
         got += 1
-        if w in PIC12:                      # work end must be in the footprint
+        if w in PIC18:                      # work end must be in the footprint
             flows[(h, w)] += jobs
     n_rows += got
     print(f"  {label}: {got:,} block pairs in {time.time()-t0:.0f}s", flush=True)
 
 if not flows:
-    raise SystemExit("FATAL: no flows with a work end in PIC-12. Either the file layout "
+    raise SystemExit("FATAL: no flows with a work end in PIC-18. Either the file layout "
                      "changed or the GEOID slice is wrong — a zero result here is a bug, "
                      "not an empty labor shed.")
 
 total = sum(flows.values())
-inside = sum(v for (h, w), v in flows.items() if h in PIC12)
-rows = [{"home": h, "home_name": OH_COUNTY.get(h, h), "work": w, "work_name": PIC12[w],
-         "jobs": v, "home_in_footprint": h in PIC12}
+inside = sum(v for (h, w), v in flows.items() if h in PIC18)
+rows = [{"home": h, "home_name": OH_COUNTY.get(h, h), "work": w, "work_name": PIC18[w],
+         "jobs": v, "home_in_footprint": h in PIC18}
         for (h, w), v in flows.items() if v > 0]
 rows.sort(key=lambda r: -r["jobs"])
 
@@ -96,8 +100,8 @@ out = {"meta": {
               "main + aux",
     "row": "one (home county, work county) count of JOBS — not people, not commuters. "
            "A two-job worker appears twice.",
-    "footprint": META["pic12"],
-    "footprint_note": "The WORK end is bounded to PIC-12. The HOME end is deliberately "
+    "footprint": META["pic18"],
+    "footprint_note": "The WORK end is bounded to PIC-18. The HOME end is deliberately "
                       "unbounded, because the question is how much labor arrives from "
                       "outside the footprint.",
     "no_industry": "This page uses all-job totals for the whole economy. LODES "
@@ -107,15 +111,15 @@ out = {"meta": {
                            "commute. Adjacent counties and distant metros are both "
                            "residence-of-record groups. Distance alone does not establish "
                            "travel frequency, remote work or hybrid arrangements.",
-    "totals": {"jobs_worked_in_pic12": total,
-               "home_inside_pic12": inside,
-               "home_outside_pic12": total - inside,
+    "totals": {"jobs_worked_in_region": total,
+               "home_inside_region": inside,
+               "home_outside_region": total - inside,
                "share_imported": round((total - inside) / total, 4)},
     "year": YEAR,
-    "fetched": time.strftime("%Y-%m-%d")}, "rows": rows[:4000]}
+    "fetched": time.strftime("%Y-%m-%d")}, "rows": rows}
 
 p = os.path.join(HERE, "lodes.json" if YEAR == 2022 else f"lodes_{YEAR}.json")
 json.dump(out, open(p, "w", encoding="utf-8"), separators=(",", ":"))
-print(f"wrote {p} {round(os.path.getsize(p)/1024)} KB — {total:,} jobs worked in PIC-12, "
+print(f"wrote {p} {round(os.path.getsize(p)/1024)} KB — {total:,} jobs worked in PIC-18, "
       f"{inside:,} live inside ({inside/total:.1%}), {total-inside:,} imported "
       f"({(total-inside)/total:.1%}), {len(rows):,} county pairs")

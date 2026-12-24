@@ -294,7 +294,7 @@
    "group": "D",
    "status": "context",
    "metric": "Plastics and rubber jobs, PIC-12",
-   "definition": "Covered employment in NAICS 326 across the twelve counties, from the federal employment census. Moves with plant-level hiring decisions PIC does not make.",
+   "definition": "Covered employment in NAICS 326 across the twelve counties, from the federal employment census. The Occupations page now counts PIC’s eighteen counties instead. Moves with plant-level hiring decisions PIC does not make.",
    "owner": "outside PIC",
    "cadence": "Annual, on the QCEW release",
    "current": "18,594",

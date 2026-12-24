@@ -54,7 +54,7 @@
     ],
     [
      "geography",
-     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The PIC-18 set, used by the concentration, wages and peers pages since 2026-12-24, adds 39005 Ashland, 39029 Columbiana, 39043 Erie, 39077 Huron, 39139 Richland, 39157 Tuscarawas. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
+     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The PIC-18 set, used by the concentration, wages, occupations and peers pages since 2026-12-24, adds 39005 Ashland, 39029 Columbiana, 39043 Erie, 39077 Huron, 39139 Richland, 39157 Tuscarawas. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
     ],
     [
      "exports per job",
@@ -90,7 +90,7 @@
     ],
     [
      "wage_comparison",
-     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
+     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Erie, Richland and Trumbull each lack a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
     ],
     [
      "cluster_health_workplaces",
@@ -954,7 +954,7 @@
     ],
     [
      "geography",
-     "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal"
+     "work end bounded to PIC-18 for the commute matrix; home end bounded to PIC-18 for the reciprocal. Until 2026-12-24 both used PIC-12, and the worked example on the sources page still does. Census has published no 2022 file for Michigan, so the reciprocal has no jobs there."
     ],
     [
      "note",
@@ -4296,9 +4296,9 @@
   {
    "id": "county-names",
    "page": "laborshed",
-   "what": "Twelve origin counties have no place name",
-   "n": 12,
-   "jobs": 31433,
+   "what": "Nine origin counties have no place name",
+   "n": 9,
+   "jobs": 27092,
    "why": "The two local footprints are named and numbered on this page, but these origins are anywhere in the country and no NATIONAL county FIPS-to-name crosswalk ships in this repository, so those rows print a five-digit code a reader cannot use.",
    "close": "Add a national county crosswalk to the build. LEHD publishes a per-state geography crosswalk beside the LODES files, and the Census gazetteer is the other option; check that whichever is chosen covers out-of-state origins before wiring it in."
   },

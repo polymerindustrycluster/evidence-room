@@ -29,7 +29,7 @@ MASTHEAD_FILE = {
     "value-per-worker": ["edition.json", "exports-per-job.json"],
     "freight": "edition.json",
     "key-figures": "edition.json",
-    "occupations": "viz-data.json", "patents": ["patents.json", "patents-no-us-inventor.json"], "peers": ["peers.json", "plastics-rank.json"],
+    "occupations": ["viz-data.json", "staffing-estimate.json"], "patents": ["patents.json", "patents-no-us-inventor.json"], "peers": ["peers.json", "plastics-rank.json"],
     "programs": "viz-data.json", "reach": "reach.json", "realwage": "realwage.json",
     "revisions": "revisions.json", "scorecard": "scorecard.json",
     "sources": "registry.json", "wages": ["wages.json", "mfg.json"],
@@ -56,7 +56,7 @@ UNCARDED = {
 EXTRA_READS = {
     "key-figures": ["index/data/counts.json"],
     "sources": ["index/data/counts.json", "_data/reference/wages-pic12.json", "laborshed/data/laborshed.json",
-                "laborshed/data/bench.json", "timeline/data/timeline.json",
+                "_data/reference/laborshed-pic12.json", "_data/reference/laborshed-bench-pic12.json", "timeline/data/timeline.json",
                 "revisions/data/revisions.json", "peers/data/peers.json",
                 "occupations/data/viz-data.json", "location-quotient/data/lq.json",
                 "federal-money/data/techhub.json", "federal-money/data/federal.json",
