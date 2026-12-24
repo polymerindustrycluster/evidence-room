@@ -1,13 +1,13 @@
 {
   "Start here": {
-    "peers": "pic12",
-    "laborshed": "pic12",
-    "wages": "pic12",
-    "federal-money": "pic12"
+    "peers": "pic18",
+    "laborshed": "pic18",
+    "wages": "pic18",
+    "federal-money": "pic18"
   },
   "How big is the industry here?": {
     "cluster-health": "pic12",
-    "location-quotient": "pic12",
+    "location-quotient": "pic18",
     "forty-billion": "ohio",
     "value-per-worker": "ohio",
     "patents": "ohio"

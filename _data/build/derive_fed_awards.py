@@ -145,8 +145,8 @@ out = {
         "source": "USAspending.gov spending_by_award, place of performance",
         "row": "one prime contract award (award types A-D) with obligation activity "
                "in FY2019-FY2026; amount is the award’s whole-life obligation",
-        "footprint": META["pic12"],
-        "scope": "Prime contracts at place of performance in the 12 PIC-12 counties, "
+        "footprint": META["pic18"],
+        "scope": "Prime contracts at place of performance in the 18 PIC-18 counties, "
                  "NAICS 3251-3259, 3261 and 3262 filtered by the API itself. Grants, "
                  "loans and direct payments are not in this file.",
         "basis": "An award’s amount counts its whole life, including dollars obligated "

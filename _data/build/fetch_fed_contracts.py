@@ -1,7 +1,7 @@
 """The COMPARATOR the federal-money page needs: contracting against contracting.
 
 WHY THIS FILE EXISTS. federal-money's Band 2 set the size of the polymer flow against
-"every industry in these twelve counties", a figure taken from fetch_rest.py's
+"every industry in these twelve counties" (PIC-12 then), a figure taken from fetch_rest.py's
 spending_by_category county pull. That pull carries NO award_type_codes filter, so its
 county rows are every federal award type there is: contracts, grants, loans, direct
 payments and other financial assistance. The polymer numerator beside it is NAICS
@@ -16,7 +16,7 @@ cluster look smaller.
 WHAT THIS PULLS. The same endpoint, the same footprint, the same fiscal years, with the
 award-type filter the comparison always needed:
   - county rows, award_type_codes A-D, one row per (fiscal year, county): prime
-    contracting of every industry in the twelve counties;
+    contracting of every industry in the PIC-18 counties;
   - NAICS rows, award_type_codes A-D, filtered client-side to 325*/326*: the polymer
     numerator on the SAME basis as its own denominator;
   - and the six award-type groups of the all-types county total, so the page can say what
@@ -40,7 +40,7 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from contact import UA  # noqa: E402  (one address, see contact.py)
-from footprints import PIC12, META  # noqa: E402
+from footprints import META  # noqa: E402
 from federal_categories import fetch_categories  # noqa: E402
 
 OUT = os.path.join(HERE, "usaspending_contracts.json")
@@ -52,15 +52,17 @@ FY_FIRST, FY_LAST = 2019, 2026
 # USAspending's own award-type taxonomy, split into the groups its award search enforces.
 # "direct" is direct payments and "other" is other financial assistance; together they are
 # the benefit spending that made the old denominator meaningless as a contracting figure.
+# The F codes are the ledger's newer assistance types. Without them the 2026-12-24 pull fell
+# 1.3 percent short of the unfiltered total, nearly all of it in FY2026. Grouped as in
+# https://api.usaspending.gov/api/v2/references/award_types/
 GROUPS = {
     "contracts": ["A", "B", "C", "D"],
     "idv": ["IDV_A", "IDV_B", "IDV_B_A", "IDV_B_B", "IDV_B_C", "IDV_C", "IDV_D", "IDV_E"],
-    "grants": ["02", "03", "04", "05"],
-    "loans": ["07", "08"],
-    "direct": ["06", "10"],
-    "other": ["09", "11"],
+    "grants": ["02", "03", "04", "05", "F001", "F002"],
+    "loans": ["07", "08", "F003", "F004"],
+    "direct": ["06", "10", "F006", "F007"],
+    "other": ["09", "11", "F005", "F008", "F009", "F010"],
 }
-NEO = {c[2:]: n for c, n in PIC12.items()}
 
 
 def ask(cat, fy, codes):
@@ -113,12 +115,12 @@ def main():
         "source": "USAspending.gov spending_by_category, place of performance, "
                   "award_type_codes A-D",
         "row": "one (fiscal year, category, code) signed PRIME CONTRACT transaction obligation total",
-        "footprint": META["pic12"],
+        "footprint": META["pic18"],
         "why": "the contracting denominator for a contracting numerator",
         "filters": {"time_period": f"{FY_FIRST - 1}-10-01 to {FY_LAST}-09-30",
                     "award_type_codes": GROUPS["contracts"],
                     "spending_level": "transactions",
-                    "place_of_performance": "the 12 PIC-12 counties"},
+                    "place_of_performance": "the 18 PIC-18 counties"},
         "fetched": date.today().isoformat()},
         "pagination": PAGINATION,
         "reconciliation": {"unallocated_nominal": round(totals["all"] - parts, 2),

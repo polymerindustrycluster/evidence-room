@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from contact import UA
-from footprints import PIC12
+from footprints import PIC18
 
 URL = "https://api.usaspending.gov/api/v2/search/spending_by_category/{category}/"
 
@@ -18,7 +18,7 @@ def request_payload(fy, codes=None):
     payload = {"filters": {
         "time_period": [{"start_date": f"{fy - 1}-10-01", "end_date": f"{fy}-09-30"}],
         "place_of_performance_locations": [
-            {"country": "USA", "state": "OH", "county": c[2:]} for c in PIC12]},
+            {"country": "USA", "state": "OH", "county": c[2:]} for c in PIC18]},
         "spending_level": "transactions", "limit": 100}
     if codes:
         payload["filters"]["award_type_codes"] = codes

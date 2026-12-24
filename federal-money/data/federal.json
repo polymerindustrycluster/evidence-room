@@ -3,32 +3,38 @@
   "status": "PUBLISHED",
   "source": "USAspending.gov spending_by_category, place of performance",
   "row": "one (fiscal year, category, code) signed transaction obligation total",
-  "fetched": "2026-09-08",
+  "fetched": "2026-12-24",
   "note": "NAICS rows are prime contracts only (award types A-D), exhaustively paginated. Signed obligations retain de-obligations. Calendar-year CPI approximates fiscal-year prices; FY2026 is carried at the 2025 index. The 2025 index averages eleven published months because October was unavailable.",
   "footprint": {
-   "key": "pic12",
-   "n": 12,
-   "label": "PIC-12",
+   "key": "pic18",
+   "n": 18,
+   "label": "PIC-18",
    "counties": [
+    "Ashland",
     "Ashtabula",
+    "Columbiana",
     "Cuyahoga",
+    "Erie",
     "Geauga",
+    "Huron",
     "Lake",
     "Lorain",
     "Mahoning",
     "Medina",
     "Portage",
+    "Richland",
     "Stark",
     "Summit",
     "Trumbull",
+    "Tuscarawas",
     "Wayne"
    ],
-   "note": "PIC’s former twelve-county footprint. PIC adopted its eighteen-county region on 3 November 2026.",
-   "differs": "Excludes Crawford, Huron, Richland and Tuscarawas, which the vault’s NEO-14 includes; NEO-14 in turn leaves out Ashtabula and Trumbull. The two share ten counties."
+   "note": "PIC’s 18-county footprint from 2026-11-03: the NEO-SMART region, equal to the JobsOhio Team NEO (14) and Lake to River (4) regions. Used for federal-data pages from that date.",
+   "differs": "Adds Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas to PIC-12, which it contains. Against the vault’s NEO-14 it adds Ashland, Ashtabula, Columbiana, Erie and Trumbull and leaves out Crawford; the two share thirteen counties."
   },
-  "scope": "Obligations at place of performance in the 12 PIC-12 counties. NAICS rows are filtered to 325* and 326*, chemical and plastics/rubber. County rows are ALL industries and are an order of magnitude larger; the two are shown separately and never summed.",
+  "scope": "Obligations at place of performance in the 18 PIC-18 counties. NAICS rows are filtered to 325* and 326*, chemical and plastics/rubber. County rows are ALL industries and are an order of magnitude larger; the two are shown separately and never summed.",
   "caution": "Place of performance is a REPORTED FIELD on the award, not an observation of where work happened: a centrally administered contract or a prime performing through a subaward can put the code somewhere other than the activity. An obligation is not an outlay.",
-  "excludes": "Research grants are excluded by this view’s prime-contract award-type filter (A-D). Contract NAICS classifies the supplies or services acquired; a university’s identity does not determine that code. The view also filters to 325*/326* manufacturing codes and reported PIC-12 place of performance. An awardee address does not establish manufacturing activity in PIC-12. The NSF NEO-SMART Engine ($14,999,983 estimated, $7,499,984 obligated) and TARDISS do not appear in the NAICS rows. The all-type county view can include research grants when their reported performance location is within the footprint.",
+  "excludes": "Research grants are excluded by this view’s prime-contract award-type filter (A-D). Contract NAICS classifies the supplies or services acquired; a university’s identity does not determine that code. The view also filters to 325*/326* manufacturing codes and reported PIC-18 place of performance. An awardee address does not establish manufacturing activity in PIC-18. The NSF NEO-SMART Engine ($14,999,983 estimated, $7,499,984 obligated) and TARDISS do not appear in the NAICS rows. The all-type county view can include research grants when their reported performance location is within the footprint.",
   "comparator": "The county rows carry no award-type filter and are therefore every federal instrument: contracts, grants, loans, direct payments and other financial assistance. They are not a contracting figure and must never be the denominator under a contracting numerator. The contracts block does that job."
  },
  "inflation": "Dollars from different years are not the same dollars. Every row carries BOTH the nominal obligation and the same figure restated in 2025 dollars using BLS CPI-U annual averages. Any total spanning more than one year must use the real column; the nominal one is kept so a reader can reconcile against USAspending itself.",
@@ -206,12 +212,12 @@
    {
     "fy": 2019,
     "category": "naics",
-    "pages": 5,
-    "rows": 489,
+    "pages": 6,
+    "rows": 507,
     "terminal": {
-     "page": 5,
+     "page": 6,
      "next": null,
-     "previous": 4,
+     "previous": 5,
      "hasNext": false,
      "hasPrevious": true
     }
@@ -220,7 +226,7 @@
     "fy": 2019,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -233,7 +239,7 @@
     "fy": 2020,
     "category": "naics",
     "pages": 5,
-    "rows": 488,
+    "rows": 500,
     "terminal": {
      "page": 5,
      "next": null,
@@ -246,7 +252,7 @@
     "fy": 2020,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -259,7 +265,7 @@
     "fy": 2021,
     "category": "naics",
     "pages": 5,
-    "rows": 455,
+    "rows": 467,
     "terminal": {
      "page": 5,
      "next": null,
@@ -272,7 +278,7 @@
     "fy": 2021,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -285,7 +291,7 @@
     "fy": 2022,
     "category": "naics",
     "pages": 5,
-    "rows": 442,
+    "rows": 450,
     "terminal": {
      "page": 5,
      "next": null,
@@ -298,7 +304,7 @@
     "fy": 2022,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -311,7 +317,7 @@
     "fy": 2023,
     "category": "naics",
     "pages": 5,
-    "rows": 446,
+    "rows": 459,
     "terminal": {
      "page": 5,
      "next": null,
@@ -324,7 +330,7 @@
     "fy": 2023,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -337,7 +343,7 @@
     "fy": 2024,
     "category": "naics",
     "pages": 5,
-    "rows": 446,
+    "rows": 451,
     "terminal": {
      "page": 5,
      "next": null,
@@ -350,7 +356,7 @@
     "fy": 2024,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -363,7 +369,7 @@
     "fy": 2025,
     "category": "naics",
     "pages": 5,
-    "rows": 421,
+    "rows": 428,
     "terminal": {
      "page": 5,
      "next": null,
@@ -376,7 +382,7 @@
     "fy": 2025,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -389,7 +395,7 @@
     "fy": 2026,
     "category": "naics",
     "pages": 4,
-    "rows": 359,
+    "rows": 395,
     "terminal": {
      "page": 4,
      "next": null,
@@ -402,7 +408,7 @@
     "fy": 2026,
     "category": "county",
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -423,7 +429,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -441,12 +447,12 @@
      "C",
      "D"
     ],
-    "pages": 5,
-    "rows": 489,
+    "pages": 6,
+    "rows": 507,
     "terminal": {
-     "page": 5,
+     "page": 6,
      "next": null,
-     "previous": 4,
+     "previous": 5,
      "hasNext": false,
      "hasPrevious": true
     }
@@ -461,7 +467,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -480,7 +486,7 @@
      "D"
     ],
     "pages": 5,
-    "rows": 488,
+    "rows": 500,
     "terminal": {
      "page": 5,
      "next": null,
@@ -499,7 +505,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -518,7 +524,7 @@
      "D"
     ],
     "pages": 5,
-    "rows": 455,
+    "rows": 467,
     "terminal": {
      "page": 5,
      "next": null,
@@ -537,7 +543,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -556,7 +562,7 @@
      "D"
     ],
     "pages": 5,
-    "rows": 442,
+    "rows": 450,
     "terminal": {
      "page": 5,
      "next": null,
@@ -575,7 +581,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -594,7 +600,7 @@
      "D"
     ],
     "pages": 5,
-    "rows": 446,
+    "rows": 459,
     "terminal": {
      "page": 5,
      "next": null,
@@ -613,7 +619,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -632,7 +638,7 @@
      "D"
     ],
     "pages": 5,
-    "rows": 446,
+    "rows": 451,
     "terminal": {
      "page": 5,
      "next": null,
@@ -651,7 +657,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -670,7 +676,7 @@
      "D"
     ],
     "pages": 5,
-    "rows": 421,
+    "rows": 428,
     "terminal": {
      "page": 5,
      "next": null,
@@ -689,7 +695,7 @@
      "D"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -708,7 +714,7 @@
      "D"
     ],
     "pages": 4,
-    "rows": 359,
+    "rows": 395,
     "terminal": {
      "page": 4,
      "next": null,
@@ -721,158 +727,6 @@
     "fy": 2019,
     "category": "county",
     "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2020,
-    "category": "county",
-    "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2021,
-    "category": "county",
-    "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2022,
-    "category": "county",
-    "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2023,
-    "category": "county",
-    "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2024,
-    "category": "county",
-    "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2025,
-    "category": "county",
-    "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2026,
-    "category": "county",
-    "award_type_codes": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2019,
-    "category": "county",
-    "award_type_codes": [
      "IDV_A",
      "IDV_B",
      "IDV_B_A",
@@ -1056,14 +910,128 @@
    {
     "fy": 2019,
     "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2020,
+    "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2021,
+    "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2022,
+    "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2023,
+    "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2024,
+    "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2025,
+    "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2026,
+    "category": "county",
+    "award_type_codes": null,
+    "pages": 1,
+    "rows": 18,
+    "terminal": {
+     "page": 1,
+     "next": null,
+     "previous": null,
+     "hasNext": false,
+     "hasPrevious": false
+    }
+   },
+   {
+    "fy": 2019,
+    "category": "county",
     "award_type_codes": [
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1079,10 +1047,12 @@
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1098,10 +1068,12 @@
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1117,10 +1089,12 @@
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1136,10 +1110,12 @@
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1155,10 +1131,12 @@
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1174,10 +1152,12 @@
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1193,10 +1173,12 @@
      "02",
      "03",
      "04",
-     "05"
+     "05",
+     "F001",
+     "F002"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1210,10 +1192,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1227,10 +1211,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1244,10 +1230,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1261,10 +1249,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1278,10 +1268,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1295,10 +1287,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1312,10 +1306,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1329,10 +1325,12 @@
     "category": "county",
     "award_type_codes": [
      "07",
-     "08"
+     "08",
+     "F003",
+     "F004"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1346,10 +1344,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1363,10 +1363,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1380,10 +1382,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1397,10 +1401,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1414,10 +1420,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1431,10 +1439,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1448,10 +1458,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1465,10 +1477,12 @@
     "category": "county",
     "award_type_codes": [
      "06",
-     "10"
+     "10",
+     "F006",
+     "F007"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1482,10 +1496,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1499,10 +1517,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1516,10 +1538,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1533,10 +1559,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1550,10 +1580,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1567,10 +1601,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1584,10 +1622,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1601,122 +1643,14 @@
     "category": "county",
     "award_type_codes": [
      "09",
-     "11"
+     "11",
+     "F005",
+     "F008",
+     "F009",
+     "F010"
     ],
     "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2019,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2020,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2021,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2022,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2023,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2024,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2025,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
-    "terminal": {
-     "page": 1,
-     "next": null,
-     "previous": null,
-     "hasNext": false,
-     "hasPrevious": false
-    }
-   },
-   {
-    "fy": 2026,
-    "category": "county",
-    "award_type_codes": null,
-    "pages": 1,
-    "rows": 12,
+    "rows": 18,
     "terminal": {
      "page": 1,
      "next": null,
@@ -1739,8 +1673,8 @@
    "fy": 2019,
    "code": "325120",
    "name": "Industrial Gas Manufacturing",
-   "amount": 960425,
-   "real": 1209441
+   "amount": 1214233,
+   "real": 1529056
   },
   {
    "fy": 2019,
@@ -1755,6 +1689,13 @@
    "name": "Plastics Material and Resin Manufacturing",
    "amount": 25202,
    "real": 31737
+  },
+  {
+   "fy": 2019,
+   "code": "325212",
+   "name": "Synthetic Rubber Manufacturing",
+   "amount": 42560,
+   "real": 53595
   },
   {
    "fy": 2019,
@@ -1858,8 +1799,8 @@
    "fy": 2019,
    "code": "326112",
    "name": "Plastics Packaging Film and Sheet (including Laminated) Manufacturing",
-   "amount": 11800,
-   "real": 14859
+   "amount": 25553,
+   "real": 32179
   },
   {
    "fy": 2019,
@@ -1879,8 +1820,8 @@
    "fy": 2019,
    "code": "326122",
    "name": "Plastics Pipe and Pipe Fitting Manufacturing",
-   "amount": 17226407,
-   "real": 21692819
+   "amount": 17232514,
+   "real": 21700510
   },
   {
    "fy": 2019,
@@ -1914,15 +1855,15 @@
    "fy": 2019,
    "code": "326211",
    "name": "Tire Manufacturing (except Retreading)",
-   "amount": 3901504,
-   "real": 4913074
+   "amount": 3903044,
+   "real": 4915014
   },
   {
    "fy": 2019,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 719619,
-   "real": 906200
+   "amount": 747414,
+   "real": 941201
   },
   {
    "fy": 2019,
@@ -1949,8 +1890,8 @@
    "fy": 2020,
    "code": "325120",
    "name": "Industrial Gas Manufacturing",
-   "amount": 1364585,
-   "real": 1697449
+   "amount": 1339434,
+   "real": 1666163
   },
   {
    "fy": 2020,
@@ -1986,6 +1927,13 @@
    "name": "Plastics Material and Resin Manufacturing",
    "amount": 180073,
    "real": 223999
+  },
+  {
+   "fy": 2020,
+   "code": "325212",
+   "name": "Synthetic Rubber Manufacturing",
+   "amount": 229594,
+   "real": 285600
   },
   {
    "fy": 2020,
@@ -2075,8 +2023,8 @@
    "fy": 2020,
    "code": "326112",
    "name": "Plastics Packaging Film and Sheet (including Laminated) Manufacturing",
-   "amount": 14329,
-   "real": 17824
+   "amount": 25774,
+   "real": 32061
   },
   {
    "fy": 2020,
@@ -2096,15 +2044,15 @@
    "fy": 2020,
    "code": "326122",
    "name": "Plastics Pipe and Pipe Fitting Manufacturing",
-   "amount": 645163,
-   "real": 802538
+   "amount": 655171,
+   "real": 814987
   },
   {
    "fy": 2020,
    "code": "326130",
    "name": "Laminated Plastics Plate, Sheet (except Packaging), and Shape Manufacturing",
-   "amount": 29045,
-   "real": 36131
+   "amount": 42181,
+   "real": 52471
   },
   {
    "fy": 2020,
@@ -2138,8 +2086,8 @@
    "fy": 2020,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 664796,
-   "real": 826960
+   "amount": 834772,
+   "real": 1038398
   },
   {
    "fy": 2020,
@@ -2185,6 +2133,13 @@
   },
   {
    "fy": 2021,
+   "code": "325212",
+   "name": "Synthetic Rubber Manufacturing",
+   "amount": 23940,
+   "real": 28443
+  },
+  {
+   "fy": 2021,
    "code": "325220",
    "name": "Artificial and Synthetic Fibers and Filaments Manufacturing",
    "amount": 155641,
@@ -2222,8 +2177,8 @@
    "fy": 2021,
    "code": "325510",
    "name": "Paint and Coating Manufacturing",
-   "amount": 3018029,
-   "real": 3585759
+   "amount": 3027693,
+   "real": 3597241
   },
   {
    "fy": 2021,
@@ -2271,8 +2226,8 @@
    "fy": 2021,
    "code": "326111",
    "name": "Plastics Bag and Pouch Manufacturing",
-   "amount": 176162,
-   "real": 209300
+   "amount": 210767,
+   "real": 250415
   },
   {
    "fy": 2021,
@@ -2285,8 +2240,8 @@
    "fy": 2021,
    "code": "326122",
    "name": "Plastics Pipe and Pipe Fitting Manufacturing",
-   "amount": 1520450,
-   "real": 1806466
+   "amount": 1522671,
+   "real": 1809106
   },
   {
    "fy": 2021,
@@ -2313,8 +2268,8 @@
    "fy": 2021,
    "code": "326199",
    "name": "All Other Plastics Product Manufacturing",
-   "amount": 735961,
-   "real": 874405
+   "amount": 751041,
+   "real": 892322
   },
   {
    "fy": 2021,
@@ -2327,8 +2282,8 @@
    "fy": 2021,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 840192,
-   "real": 998243
+   "amount": 844504,
+   "real": 1003367
   },
   {
    "fy": 2021,
@@ -2425,8 +2380,8 @@
    "fy": 2022,
    "code": "325510",
    "name": "Paint and Coating Manufacturing",
-   "amount": 3119729,
-   "real": 3431941
+   "amount": 3119476,
+   "real": 3431663
   },
   {
    "fy": 2022,
@@ -2481,8 +2436,8 @@
    "fy": 2022,
    "code": "326111",
    "name": "Plastics Bag and Pouch Manufacturing",
-   "amount": 39955,
-   "real": 43954
+   "amount": 58755,
+   "real": 64635
   },
   {
    "fy": 2022,
@@ -2495,8 +2450,8 @@
    "fy": 2022,
    "code": "326122",
    "name": "Plastics Pipe and Pipe Fitting Manufacturing",
-   "amount": 418660,
-   "real": 460558
+   "amount": 419315,
+   "real": 461278
   },
   {
    "fy": 2022,
@@ -2537,8 +2492,8 @@
    "fy": 2022,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 1874100,
-   "real": 2061654
+   "amount": 2151088,
+   "real": 2366362
   },
   {
    "fy": 2022,
@@ -2565,8 +2520,8 @@
    "fy": 2023,
    "code": "325120",
    "name": "Industrial Gas Manufacturing",
-   "amount": 1539453,
-   "real": 1626560
+   "amount": 1614105,
+   "real": 1705436
   },
   {
    "fy": 2023,
@@ -2696,6 +2651,13 @@
   },
   {
    "fy": 2023,
+   "code": "326111",
+   "name": "Plastics Bag and Pouch Manufacturing",
+   "amount": 0,
+   "real": 0
+  },
+  {
+   "fy": 2023,
    "code": "326121",
    "name": "Unlaminated Plastics Profile Shape Manufacturing",
    "amount": 2939,
@@ -2705,8 +2667,8 @@
    "fy": 2023,
    "code": "326122",
    "name": "Plastics Pipe and Pipe Fitting Manufacturing",
-   "amount": 16602,
-   "real": 17542
+   "amount": 16970,
+   "real": 17930
   },
   {
    "fy": 2023,
@@ -2733,15 +2695,15 @@
    "fy": 2023,
    "code": "326211",
    "name": "Tire Manufacturing (except Retreading)",
-   "amount": 1175829,
-   "real": 1242361
+   "amount": 1176329,
+   "real": 1242889
   },
   {
    "fy": 2023,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 2036164,
-   "real": 2151376
+   "amount": 2481270,
+   "real": 2621669
   },
   {
    "fy": 2023,
@@ -2768,8 +2730,8 @@
    "fy": 2024,
    "code": "325120",
    "name": "Industrial Gas Manufacturing",
-   "amount": 1644745,
-   "real": 1688022
+   "amount": 1946851,
+   "real": 1998078
   },
   {
    "fy": 2024,
@@ -2796,8 +2758,8 @@
    "fy": 2024,
    "code": "325212",
    "name": "Synthetic Rubber Manufacturing",
-   "amount": 79162,
-   "real": 81245
+   "amount": 89662,
+   "real": 92021
   },
   {
    "fy": 2024,
@@ -2901,8 +2863,8 @@
    "fy": 2024,
    "code": "326122",
    "name": "Plastics Pipe and Pipe Fitting Manufacturing",
-   "amount": 106119,
-   "real": 108911
+   "amount": 106129,
+   "real": 108922
   },
   {
    "fy": 2024,
@@ -2922,22 +2884,22 @@
    "fy": 2024,
    "code": "326199",
    "name": "All Other Plastics Product Manufacturing",
-   "amount": 116799,
-   "real": 119872
+   "amount": 119768,
+   "real": 122919
   },
   {
    "fy": 2024,
    "code": "326211",
    "name": "Tire Manufacturing (except Retreading)",
-   "amount": 12468847,
-   "real": 12796935
+   "amount": 12470172,
+   "real": 12798295
   },
   {
    "fy": 2024,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 2366157,
-   "real": 2428417
+   "amount": 2367279,
+   "real": 2429568
   },
   {
    "fy": 2024,
@@ -2964,8 +2926,8 @@
    "fy": 2025,
    "code": "325120",
    "name": "Industrial Gas Manufacturing",
-   "amount": 2809934,
-   "real": 2809934
+   "amount": 2809098,
+   "real": 2809098
   },
   {
    "fy": 2025,
@@ -3013,8 +2975,8 @@
    "fy": 2025,
    "code": "325510",
    "name": "Paint and Coating Manufacturing",
-   "amount": 1476955,
-   "real": 1476955
+   "amount": 1479455,
+   "real": 1479455
   },
   {
    "fy": 2025,
@@ -3069,8 +3031,15 @@
    "fy": 2025,
    "code": "326111",
    "name": "Plastics Bag and Pouch Manufacturing",
-   "amount": 4268,
-   "real": 4268
+   "amount": 16848,
+   "real": 16848
+  },
+  {
+   "fy": 2025,
+   "code": "326112",
+   "name": "Plastics Packaging Film and Sheet (including Laminated) Manufacturing",
+   "amount": 1270,
+   "real": 1270
   },
   {
    "fy": 2025,
@@ -3097,22 +3066,22 @@
    "fy": 2025,
    "code": "326199",
    "name": "All Other Plastics Product Manufacturing",
-   "amount": 169070,
-   "real": 169070
+   "amount": 169990,
+   "real": 169990
   },
   {
    "fy": 2025,
    "code": "326211",
    "name": "Tire Manufacturing (except Retreading)",
-   "amount": 31051228,
-   "real": 31051228
+   "amount": 31053265,
+   "real": 31053265
   },
   {
    "fy": 2025,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 1305842,
-   "real": 1305842
+   "amount": 1310354,
+   "real": 1310354
   },
   {
    "fy": 2025,
@@ -3130,10 +3099,17 @@
   },
   {
    "fy": 2026,
+   "code": "325110",
+   "name": "Petrochemical Manufacturing",
+   "amount": 15280,
+   "real": 15280
+  },
+  {
+   "fy": 2026,
    "code": "325120",
    "name": "Industrial Gas Manufacturing",
-   "amount": 22361,
-   "real": 22361
+   "amount": 270844,
+   "real": 270844
   },
   {
    "fy": 2026,
@@ -3146,22 +3122,22 @@
    "fy": 2026,
    "code": "325199",
    "name": "All Other Basic Organic Chemical Manufacturing",
-   "amount": 5208,
-   "real": 5208
+   "amount": 295572,
+   "real": 295572
   },
   {
    "fy": 2026,
    "code": "325211",
    "name": "Plastics Material and Resin Manufacturing",
-   "amount": 7562,
-   "real": 7562
+   "amount": 71062,
+   "real": 71062
   },
   {
    "fy": 2026,
    "code": "325411",
    "name": "Medicinal and Botanical Manufacturing",
-   "amount": 93134,
-   "real": 93134
+   "amount": 97120,
+   "real": 97120
   },
   {
    "fy": 2026,
@@ -3188,15 +3164,15 @@
    "fy": 2026,
    "code": "325510",
    "name": "Paint and Coating Manufacturing",
-   "amount": 1429552,
-   "real": 1429552
+   "amount": 1802766,
+   "real": 1802766
   },
   {
    "fy": 2026,
    "code": "325520",
    "name": "Adhesive Manufacturing",
-   "amount": 3003,
-   "real": 3003
+   "amount": 3603,
+   "real": 3603
   },
   {
    "fy": 2026,
@@ -3209,8 +3185,8 @@
    "fy": 2026,
    "code": "325612",
    "name": "Polish and Other Sanitation Good Manufacturing",
-   "amount": 53593,
-   "real": 53593
+   "amount": 68837,
+   "real": 68837
   },
   {
    "fy": 2026,
@@ -3230,22 +3206,29 @@
    "fy": 2026,
    "code": "325992",
    "name": "Photographic Film, Paper, Plate, Chemical, and Copy Toner Manufacturing",
-   "amount": 2590,
-   "real": 2590
+   "amount": 4532,
+   "real": 4532
   },
   {
    "fy": 2026,
    "code": "325998",
    "name": "All Other Miscellaneous Chemical Product and Preparation Manufacturing",
-   "amount": 31310,
-   "real": 31310
+   "amount": 181960,
+   "real": 181960
+  },
+  {
+   "fy": 2026,
+   "code": "326111",
+   "name": "Plastics Bag and Pouch Manufacturing",
+   "amount": 1238,
+   "real": 1238
   },
   {
    "fy": 2026,
    "code": "326122",
    "name": "Plastics Pipe and Pipe Fitting Manufacturing",
-   "amount": 30705,
-   "real": 30705
+   "amount": 50976,
+   "real": 50976
   },
   {
    "fy": 2026,
@@ -3258,29 +3241,29 @@
    "fy": 2026,
    "code": "326191",
    "name": "Plastics Plumbing Fixture Manufacturing",
-   "amount": 2500,
-   "real": 2500
+   "amount": 5000,
+   "real": 5000
   },
   {
    "fy": 2026,
    "code": "326199",
    "name": "All Other Plastics Product Manufacturing",
-   "amount": 306460,
-   "real": 306460
+   "amount": 307395,
+   "real": 307395
   },
   {
    "fy": 2026,
    "code": "326211",
    "name": "Tire Manufacturing (except Retreading)",
-   "amount": 3209383,
-   "real": 3209383
+   "amount": 3236373,
+   "real": 3236373
   },
   {
    "fy": 2026,
    "code": "326220",
    "name": "Rubber and Plastics Hoses and Belting Manufacturing",
-   "amount": 1358259,
-   "real": 1358259
+   "amount": 1373463,
+   "real": 1373463
   },
   {
    "fy": 2026,
@@ -3293,16 +3276,28 @@
    "fy": 2026,
    "code": "326299",
    "name": "All Other Rubber Product Manufacturing",
-   "amount": 17218441,
-   "real": 17218441
+   "amount": 17672095,
+   "real": 17672095
   }
  ],
  "counties": [
   {
    "fy": 2019,
+   "county": "ASHLAND COUNTY",
+   "amount": 253621446,
+   "real": 319379673
+  },
+  {
+   "fy": 2019,
    "county": "ASHTABULA COUNTY",
-   "amount": 558188210,
-   "real": 702913619
+   "amount": 558240666,
+   "real": 702979675
+  },
+  {
+   "fy": 2019,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 559043687,
+   "real": 703990901
   },
   {
    "fy": 2019,
@@ -3312,63 +3307,93 @@
   },
   {
    "fy": 2019,
+   "county": "ERIE COUNTY",
+   "amount": 436660756,
+   "real": 549876882
+  },
+  {
+   "fy": 2019,
    "county": "GEAUGA COUNTY",
-   "amount": 422469171,
-   "real": 532005744
+   "amount": 422490871,
+   "real": 532033069
+  },
+  {
+   "fy": 2019,
+   "county": "HURON COUNTY",
+   "amount": 304697733,
+   "real": 383698870
   },
   {
    "fy": 2019,
    "county": "LAKE COUNTY",
-   "amount": 1206801734,
-   "real": 1519697762
+   "amount": 1206840653,
+   "real": 1519746771
   },
   {
    "fy": 2019,
    "county": "LORAIN COUNTY",
-   "amount": 1496236761,
-   "real": 1884176656
+   "amount": 1496256236,
+   "real": 1884201182
   },
   {
    "fy": 2019,
    "county": "MAHONING COUNTY",
-   "amount": 1236281896,
-   "real": 1556821454
+   "amount": 1236392199,
+   "real": 1556960357
   },
   {
    "fy": 2019,
    "county": "MEDINA COUNTY",
-   "amount": 786995067,
-   "real": 991044848
+   "amount": 787004308,
+   "real": 991056485
   },
   {
    "fy": 2019,
    "county": "PORTAGE COUNTY",
-   "amount": 767331525,
-   "real": 966283001
+   "amount": 767347902,
+   "real": 966303624
+  },
+  {
+   "fy": 2019,
+   "county": "RICHLAND COUNTY",
+   "amount": 618296752,
+   "real": 778606928
   },
   {
    "fy": 2019,
    "county": "STARK COUNTY",
-   "amount": 2077865479,
-   "real": 2616608369
+   "amount": 2077899078,
+   "real": 2616650679
   },
   {
    "fy": 2019,
    "county": "SUMMIT COUNTY",
-   "amount": 4370358110,
-   "real": 5503491791
+   "amount": 4370365606,
+   "real": 5503501231
   },
   {
    "fy": 2019,
    "county": "TRUMBULL COUNTY",
-   "amount": 1120962864,
-   "real": 1411602841
+   "amount": 1121059419,
+   "real": 1411724430
+  },
+  {
+   "fy": 2019,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 446214280,
+   "real": 561907415
   },
   {
    "fy": 2019,
    "county": "WAYNE COUNTY",
-   "amount": 507268087,
-   "real": 638791075
+   "amount": 507391306,
+   "real": 638946242
+  },
+  {
+   "fy": 2020,
+   "county": "ASHLAND COUNTY",
+   "amount": 339085122,
+   "real": 421798461
   },
   {
    "fy": 2020,
@@ -3378,15 +3403,33 @@
   },
   {
    "fy": 2020,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 685490491,
+   "real": 852702803
+  },
+  {
+   "fy": 2020,
    "county": "CUYAHOGA COUNTY",
-   "amount": 10914278694,
-   "real": 13576608511
+   "amount": 10914356629,
+   "real": 13576705458
+  },
+  {
+   "fy": 2020,
+   "county": "ERIE COUNTY",
+   "amount": 554890092,
+   "real": 690244932
   },
   {
    "fy": 2020,
    "county": "GEAUGA COUNTY",
    "amount": 640850341,
    "real": 797173541
+  },
+  {
+   "fy": 2020,
+   "county": "HURON COUNTY",
+   "amount": 395109118,
+   "real": 491488441
   },
   {
    "fy": 2020,
@@ -3420,6 +3463,12 @@
   },
   {
    "fy": 2020,
+   "county": "RICHLAND COUNTY",
+   "amount": 865963905,
+   "real": 1077199259
+  },
+  {
+   "fy": 2020,
    "county": "STARK COUNTY",
    "amount": 2763220765,
    "real": 3437255692
@@ -3438,81 +3487,129 @@
   },
   {
    "fy": 2020,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 596928093,
+   "real": 742537299
+  },
+  {
+   "fy": 2020,
    "county": "WAYNE COUNTY",
-   "amount": 697849483,
-   "real": 868076535
+   "amount": 698035597,
+   "real": 868308048
+  },
+  {
+   "fy": 2021,
+   "county": "ASHLAND COUNTY",
+   "amount": 338431384,
+   "real": 402094753
   },
   {
    "fy": 2021,
    "county": "ASHTABULA COUNTY",
-   "amount": 721920940,
-   "real": 857723708
+   "amount": 722070311,
+   "real": 857901178
+  },
+  {
+   "fy": 2021,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 663432836,
+   "real": 788233227
   },
   {
    "fy": 2021,
    "county": "CUYAHOGA COUNTY",
-   "amount": 10651521021,
-   "real": 12655211397
+   "amount": 10651684841,
+   "real": 12655406033
+  },
+  {
+   "fy": 2021,
+   "county": "ERIE COUNTY",
+   "amount": 554111571,
+   "real": 658347202
   },
   {
    "fy": 2021,
    "county": "GEAUGA COUNTY",
-   "amount": 559354054,
-   "real": 664575865
+   "amount": 559378265,
+   "real": 664604631
+  },
+  {
+   "fy": 2021,
+   "county": "HURON COUNTY",
+   "amount": 369749286,
+   "real": 439303962
   },
   {
    "fy": 2021,
    "county": "LAKE COUNTY",
-   "amount": 1591184712,
-   "real": 1890507361
+   "amount": 1591207578,
+   "real": 1890534529
   },
   {
    "fy": 2021,
    "county": "LORAIN COUNTY",
-   "amount": 1960115774,
-   "real": 2328839180
+   "amount": 1960127387,
+   "real": 2328852978
   },
   {
    "fy": 2021,
    "county": "MAHONING COUNTY",
-   "amount": 1676188521,
-   "real": 1991501499
+   "amount": 1676198199,
+   "real": 1991512997
   },
   {
    "fy": 2021,
    "county": "MEDINA COUNTY",
-   "amount": 1089957012,
-   "real": 1294992177
+   "amount": 1089968142,
+   "real": 1295005401
   },
   {
    "fy": 2021,
    "county": "PORTAGE COUNTY",
-   "amount": 1072807195,
-   "real": 1274616256
+   "amount": 1072923180,
+   "real": 1274754059
+  },
+  {
+   "fy": 2021,
+   "county": "RICHLAND COUNTY",
+   "amount": 799927418,
+   "real": 950404225
   },
   {
    "fy": 2021,
    "county": "STARK COUNTY",
-   "amount": 2658936623,
-   "real": 3159117368
+   "amount": 2659085129,
+   "real": 3159293810
   },
   {
    "fy": 2021,
    "county": "SUMMIT COUNTY",
-   "amount": 6520645413,
-   "real": 7747264074
+   "amount": 6520605449,
+   "real": 7747216592
   },
   {
    "fy": 2021,
    "county": "TRUMBULL COUNTY",
-   "amount": 1452983180,
-   "real": 1726308314
+   "amount": 1453333315,
+   "real": 1726724314
+  },
+  {
+   "fy": 2021,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 545129019,
+   "real": 647674915
   },
   {
    "fy": 2021,
    "county": "WAYNE COUNTY",
-   "amount": 641526379,
-   "real": 762205879
+   "amount": 641755940,
+   "real": 762478623
+  },
+  {
+   "fy": 2022,
+   "county": "ASHLAND COUNTY",
+   "amount": 279107401,
+   "real": 307039600
   },
   {
    "fy": 2022,
@@ -3522,15 +3619,33 @@
   },
   {
    "fy": 2022,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 611365348,
+   "real": 672548886
+  },
+  {
+   "fy": 2022,
    "county": "CUYAHOGA COUNTY",
-   "amount": 7972298890,
-   "real": 8770141708
+   "amount": 7972298462,
+   "real": 8770141238
+  },
+  {
+   "fy": 2022,
+   "county": "ERIE COUNTY",
+   "amount": 478074804,
+   "real": 525919039
   },
   {
    "fy": 2022,
    "county": "GEAUGA COUNTY",
    "amount": 507431314,
    "real": 558213458
+  },
+  {
+   "fy": 2022,
+   "county": "HURON COUNTY",
+   "amount": 336639525,
+   "real": 370329359
   },
   {
    "fy": 2022,
@@ -3564,6 +3679,12 @@
   },
   {
    "fy": 2022,
+   "county": "RICHLAND COUNTY",
+   "amount": 697811300,
+   "real": 767646079
+  },
+  {
+   "fy": 2022,
    "county": "STARK COUNTY",
    "amount": 2272099509,
    "real": 2499484145
@@ -3582,9 +3703,21 @@
   },
   {
    "fy": 2022,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 485671835,
+   "real": 534276358
+  },
+  {
+   "fy": 2022,
    "county": "WAYNE COUNTY",
-   "amount": 553158184,
-   "real": 608516531
+   "amount": 553654440,
+   "real": 609062451
+  },
+  {
+   "fy": 2023,
+   "county": "ASHLAND COUNTY",
+   "amount": 312609225,
+   "real": 330297641
   },
   {
    "fy": 2023,
@@ -3594,15 +3727,33 @@
   },
   {
    "fy": 2023,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 667630211,
+   "real": 705406834
+  },
+  {
+   "fy": 2023,
    "county": "CUYAHOGA COUNTY",
-   "amount": 8152947311,
-   "real": 8614266779
+   "amount": 8152938504,
+   "real": 8614257474
+  },
+  {
+   "fy": 2023,
+   "county": "ERIE COUNTY",
+   "amount": 515798047,
+   "real": 544983527
   },
   {
    "fy": 2023,
    "county": "GEAUGA COUNTY",
    "amount": 546027158,
    "real": 576923097
+  },
+  {
+   "fy": 2023,
+   "county": "HURON COUNTY",
+   "amount": 360932846,
+   "real": 381355565
   },
   {
    "fy": 2023,
@@ -3631,20 +3782,26 @@
   {
    "fy": 2023,
    "county": "PORTAGE COUNTY",
-   "amount": 927341396,
-   "real": 979813296
+   "amount": 927302881,
+   "real": 979772602
+  },
+  {
+   "fy": 2023,
+   "county": "RICHLAND COUNTY",
+   "amount": 741420383,
+   "real": 783372286
   },
   {
    "fy": 2023,
    "county": "STARK COUNTY",
-   "amount": 2406394097,
-   "real": 2542555463
+   "amount": 2406381597,
+   "real": 2542542256
   },
   {
    "fy": 2023,
    "county": "SUMMIT COUNTY",
-   "amount": 5366989566,
-   "real": 5670670760
+   "amount": 5367692440,
+   "real": 5671413404
   },
   {
    "fy": 2023,
@@ -3654,9 +3811,21 @@
   },
   {
    "fy": 2023,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 513829490,
+   "real": 542903583
+  },
+  {
+   "fy": 2023,
    "county": "WAYNE COUNTY",
-   "amount": 627206632,
-   "real": 662695961
+   "amount": 627748582,
+   "real": 663268576
+  },
+  {
+   "fy": 2024,
+   "county": "ASHLAND COUNTY",
+   "amount": 328779636,
+   "real": 337430711
   },
   {
    "fy": 2024,
@@ -3666,15 +3835,33 @@
   },
   {
    "fy": 2024,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 696926840,
+   "real": 715264857
+  },
+  {
+   "fy": 2024,
    "county": "CUYAHOGA COUNTY",
-   "amount": 8712982624,
-   "real": 8942244595
+   "amount": 8712720053,
+   "real": 8941975115
+  },
+  {
+   "fy": 2024,
+   "county": "ERIE COUNTY",
+   "amount": 558057967,
+   "real": 572741970
   },
   {
    "fy": 2024,
    "county": "GEAUGA COUNTY",
    "amount": 603180180,
    "real": 619051470
+  },
+  {
+   "fy": 2024,
+   "county": "HURON COUNTY",
+   "amount": 363633788,
+   "real": 373201969
   },
   {
    "fy": 2024,
@@ -3691,8 +3878,8 @@
   {
    "fy": 2024,
    "county": "MAHONING COUNTY",
-   "amount": 1508448037,
-   "real": 1548139356
+   "amount": 1510948037,
+   "real": 1550705138
   },
   {
    "fy": 2024,
@@ -3703,8 +3890,14 @@
   {
    "fy": 2024,
    "county": "PORTAGE COUNTY",
-   "amount": 967844400,
-   "real": 993310985
+   "amount": 967443077,
+   "real": 992899102
+  },
+  {
+   "fy": 2024,
+   "county": "RICHLAND COUNTY",
+   "amount": 768223112,
+   "real": 788437126
   },
   {
    "fy": 2024,
@@ -3721,26 +3914,50 @@
   {
    "fy": 2024,
    "county": "TRUMBULL COUNTY",
-   "amount": 1379283032,
-   "real": 1415575673
+   "amount": 1379244203,
+   "real": 1415535822
+  },
+  {
+   "fy": 2024,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 531409651,
+   "real": 545392466
   },
   {
    "fy": 2024,
    "county": "WAYNE COUNTY",
-   "amount": 625392828,
-   "real": 641848593
+   "amount": 625458807,
+   "real": 641916308
+  },
+  {
+   "fy": 2025,
+   "county": "ASHLAND COUNTY",
+   "amount": 361788635,
+   "real": 361788635
   },
   {
    "fy": 2025,
    "county": "ASHTABULA COUNTY",
-   "amount": 699413517,
-   "real": 699413517
+   "amount": 699422908,
+   "real": 699422908
+  },
+  {
+   "fy": 2025,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 746736993,
+   "real": 746736993
   },
   {
    "fy": 2025,
    "county": "CUYAHOGA COUNTY",
-   "amount": 9886822618,
-   "real": 9886822618
+   "amount": 9887509852,
+   "real": 9887509852
+  },
+  {
+   "fy": 2025,
+   "county": "ERIE COUNTY",
+   "amount": 615355076,
+   "real": 615355076
   },
   {
    "fy": 2025,
@@ -3750,155 +3967,215 @@
   },
   {
    "fy": 2025,
+   "county": "HURON COUNTY",
+   "amount": 398155212,
+   "real": 398155212
+  },
+  {
+   "fy": 2025,
    "county": "LAKE COUNTY",
-   "amount": 1748459154,
-   "real": 1748459154
+   "amount": 1748459249,
+   "real": 1748459249
   },
   {
    "fy": 2025,
    "county": "LORAIN COUNTY",
-   "amount": 2271127969,
-   "real": 2271127969
+   "amount": 2271128355,
+   "real": 2271128355
   },
   {
    "fy": 2025,
    "county": "MAHONING COUNTY",
-   "amount": 1627004267,
-   "real": 1627004267
+   "amount": 1626977807,
+   "real": 1626977807
   },
   {
    "fy": 2025,
    "county": "MEDINA COUNTY",
-   "amount": 1205241812,
-   "real": 1205241812
+   "amount": 1205241296,
+   "real": 1205241296
   },
   {
    "fy": 2025,
    "county": "PORTAGE COUNTY",
-   "amount": 1093134994,
-   "real": 1093134994
+   "amount": 1095102828,
+   "real": 1095102828
+  },
+  {
+   "fy": 2025,
+   "county": "RICHLAND COUNTY",
+   "amount": 833557317,
+   "real": 833557317
   },
   {
    "fy": 2025,
    "county": "STARK COUNTY",
-   "amount": 2786078501,
-   "real": 2786078501
+   "amount": 2786081748,
+   "real": 2786081748
   },
   {
    "fy": 2025,
    "county": "SUMMIT COUNTY",
-   "amount": 4558868369,
-   "real": 4558868369
+   "amount": 4558868222,
+   "real": 4558868222
   },
   {
    "fy": 2025,
    "county": "TRUMBULL COUNTY",
-   "amount": 1480465619,
-   "real": 1480465619
+   "amount": 1480659428,
+   "real": 1480659428
+  },
+  {
+   "fy": 2025,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 568426171,
+   "real": 568426171
   },
   {
    "fy": 2025,
    "county": "WAYNE COUNTY",
-   "amount": 677393813,
-   "real": 677393813
+   "amount": 677776464,
+   "real": 677776464
+  },
+  {
+   "fy": 2026,
+   "county": "ASHLAND COUNTY",
+   "amount": 379195683,
+   "real": 379195683
   },
   {
    "fy": 2026,
    "county": "ASHTABULA COUNTY",
-   "amount": 602627964,
-   "real": 602627964
+   "amount": 720084328,
+   "real": 720084328
+  },
+  {
+   "fy": 2026,
+   "county": "COLUMBIANA COUNTY",
+   "amount": 760922124,
+   "real": 760922124
   },
   {
    "fy": 2026,
    "county": "CUYAHOGA COUNTY",
-   "amount": 8561751851,
-   "real": 8561751851
+   "amount": 10180815866,
+   "real": 10180815866
+  },
+  {
+   "fy": 2026,
+   "county": "ERIE COUNTY",
+   "amount": 680727764,
+   "real": 680727764
   },
   {
    "fy": 2026,
    "county": "GEAUGA COUNTY",
-   "amount": 579924506,
-   "real": 579924506
+   "amount": 697626711,
+   "real": 697626711
+  },
+  {
+   "fy": 2026,
+   "county": "HURON COUNTY",
+   "amount": 419275073,
+   "real": 419275073
   },
   {
    "fy": 2026,
    "county": "LAKE COUNTY",
-   "amount": 1491552160,
-   "real": 1491552160
+   "amount": 1808271003,
+   "real": 1808271003
   },
   {
    "fy": 2026,
    "county": "LORAIN COUNTY",
-   "amount": 1908906453,
-   "real": 1908906453
+   "amount": 2316955747,
+   "real": 2316955747
   },
   {
    "fy": 2026,
    "county": "MAHONING COUNTY",
-   "amount": 1441115390,
-   "real": 1441115390
+   "amount": 1707887786,
+   "real": 1707887786
   },
   {
    "fy": 2026,
    "county": "MEDINA COUNTY",
-   "amount": 1067889719,
-   "real": 1067889719
+   "amount": 1276108409,
+   "real": 1276108409
   },
   {
    "fy": 2026,
    "county": "PORTAGE COUNTY",
-   "amount": 975524523,
-   "real": 975524523
+   "amount": 1149184109,
+   "real": 1149184109
+  },
+  {
+   "fy": 2026,
+   "county": "RICHLAND COUNTY",
+   "amount": 884808461,
+   "real": 884808461
   },
   {
    "fy": 2026,
    "county": "STARK COUNTY",
-   "amount": 2451962154,
-   "real": 2451962154
+   "amount": 2940371820,
+   "real": 2940371820
   },
   {
    "fy": 2026,
    "county": "SUMMIT COUNTY",
-   "amount": 3607279764,
-   "real": 3607279764
+   "amount": 4255202385,
+   "real": 4255202385
   },
   {
    "fy": 2026,
    "county": "TRUMBULL COUNTY",
-   "amount": 1274471777,
-   "real": 1274471777
+   "amount": 1518059677,
+   "real": 1518059677
+  },
+  {
+   "fy": 2026,
+   "county": "TUSCARAWAS COUNTY",
+   "amount": 591023360,
+   "real": 591023360
   },
   {
    "fy": 2026,
    "county": "WAYNE COUNTY",
-   "amount": 596140933,
-   "real": 596140933
+   "amount": 716745295,
+   "real": 716745295
   }
  ],
  "contracts": {
   "meta": {
    "source": "USAspending.gov spending_by_category, place of performance, award_type_codes A-D",
-   "row": "one (fiscal year, category, code) PRIME CONTRACT obligation total",
+   "row": "one (fiscal year, category, code) signed PRIME CONTRACT transaction obligation total",
    "footprint": {
-    "key": "pic12",
-    "n": 12,
-    "label": "PIC-12",
+    "key": "pic18",
+    "n": 18,
+    "label": "PIC-18",
     "counties": [
+     "Ashland",
      "Ashtabula",
+     "Columbiana",
      "Cuyahoga",
+     "Erie",
      "Geauga",
+     "Huron",
      "Lake",
      "Lorain",
      "Mahoning",
      "Medina",
      "Portage",
+     "Richland",
      "Stark",
      "Summit",
      "Trumbull",
+     "Tuscarawas",
      "Wayne"
     ],
-    "note": "PIC’s former twelve-county footprint. PIC adopted its eighteen-county region on 3 November 2026.",
-    "differs": "Excludes Crawford, Huron, Richland and Tuscarawas, which the vault’s NEO-14 includes; NEO-14 in turn leaves out Ashtabula and Trumbull. The two share ten counties."
+    "note": "PIC’s 18-county footprint from 2026-11-03: the NEO-SMART region, equal to the JobsOhio Team NEO (14) and Lake to River (4) regions. Used for federal-data pages from that date.",
+    "differs": "Adds Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas to PIC-12, which it contains. Against the vault’s NEO-14 it adds Ashland, Ashtabula, Columbiana, Erie and Trumbull and leaves out Crawford; the two share thirteen counties."
    },
    "why": "PRIME CONTRACTING ONLY, award_type_codes A-D, so the polymer numerator and the all-industry denominator are the same kind of money. Same CPI-U restatement as every other total on this page.",
    "filters": {
@@ -3909,104 +4186,105 @@
      "C",
      "D"
     ],
-    "place_of_performance": "the 12 PIC-12 counties"
+    "spending_level": "transactions",
+    "place_of_performance": "the 18 PIC-18 counties"
    },
-   "fetched": "2026-09-08",
+   "fetched": "2026-12-24",
    "vintage": "The NAICS chart and this comparison use the same complete prime-contract pull. All-type county context was acquired separately on the same date.",
-   "note": "The separately queried award-type groups fall $8,547,907.48 short of the unfiltered nominal total. This unresolved difference is not assigned to an award type."
+   "note": "The separately queried award-type groups equal the unfiltered nominal total."
   },
-  "unallocated_nominal": 8547907.48,
+  "unallocated_nominal": 0.0,
   "award_type_totals": {
-   "contracts": 8252635210.95,
-   "idv": 0.0,
-   "grants": 13669030076.39,
-   "loans": 9333041098.23,
-   "direct": 179559821411.43,
-   "other": 3811417871.13,
-   "all": 214634493575.61
+   "contracts": 8931756897.35,
+   "idv": 0,
+   "grants": 15423552389.35,
+   "loans": 10254276272.57,
+   "direct": 206229294235.3,
+   "other": 4347207904.01,
+   "all": 245186087698.58
   },
   "counties": [
    {
     "fy": 2019,
-    "amount": 948982214,
-    "real": 1195031549
+    "amount": 988344146,
+    "real": 1244599129
    },
    {
     "fy": 2020,
-    "amount": 1216743494,
-    "real": 1513544828
+    "amount": 1290125091,
+    "real": 1604826465
    },
    {
     "fy": 2021,
-    "amount": 1042584114,
-    "real": 1238707818
+    "amount": 1084594699,
+    "real": 1288621143
    },
    {
     "fy": 2022,
-    "amount": 1065310069,
-    "real": 1171922979
+    "amount": 1106586296,
+    "real": 1217330002
    },
    {
     "fy": 2023,
-    "amount": 1384189418,
-    "real": 1462511221
+    "amount": 1446033726,
+    "real": 1527854874
    },
    {
     "fy": 2024,
-    "amount": 856703490,
-    "real": 879245660
+    "amount": 921293329,
+    "real": 945535030
    },
    {
     "fy": 2025,
-    "amount": 996662741,
-    "real": 996662741
+    "amount": 1036559056,
+    "real": 1036559056
    },
    {
     "fy": 2026,
-    "amount": 741459670,
-    "real": 741459670
+    "amount": 1058220554,
+    "real": 1058220554
    }
   ],
   "naics": [
    {
     "fy": 2019,
-    "amount": 47560965,
-    "real": 59892433
+    "amount": 47906528,
+    "real": 60327592
    },
    {
     "fy": 2020,
-    "amount": 32323894,
-    "real": 40208690
+    "amount": 32732902,
+    "real": 40717469
    },
    {
     "fy": 2021,
-    "amount": 46895881,
-    "real": 55717609
+    "amount": 46985704,
+    "real": 55824329
    },
    {
     "fy": 2022,
-    "amount": 42687080,
-    "real": 46959070
+    "amount": 42983271,
+    "real": 47284902
    },
    {
     "fy": 2023,
-    "amount": 19379051,
-    "real": 20475579
+    "amount": 19899677,
+    "real": 21025664
    },
    {
     "fy": 2024,
-    "amount": 24364239,
-    "real": 25005328
+    "amount": 24682272,
+    "real": 25331729
    },
    {
     "fy": 2025,
-    "amount": 41216607,
-    "real": 41216607
+    "amount": 41239590,
+    "real": 41239590
    },
    {
     "fy": 2026,
-    "amount": 24167219,
-    "real": 24167219
+    "amount": 25851275,
+    "real": 25851275
    }
   ]
  }

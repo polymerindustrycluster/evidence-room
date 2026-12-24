@@ -166,7 +166,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
     a.hidden = false;
   };
   const p1 = v => Number((v * 100).toFixed(2));
-  const REG = `USAspending prime contracts (award types A–D), NAICS 325 and 326, reported place of performance in the twelve PIC-12 counties of Northeast Ohio, with activity in fiscal 2019 through partial 2026 (register retrieved 31 August 2026).`;
+  const REG = `USAspending prime contracts (award types A–D), NAICS 325 and 326, reported place of performance in the eighteen PIC-18 counties of Northeast Ohio, with activity in fiscal 2019 through partial 2026 (register retrieved 24 December 2026).`;
   const WHOLE = "Amounts are commitments over each contract’s whole life, in original dollars, including years outside fiscal 2019–2026. Never add them to the annual series.";
   offer("csv-recipients", "federal-money-recipients.csv",
     [REG, WHOLE,
@@ -200,7 +200,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
   const dod = R.agencies.find(a => a.agency === "Department of Defense");
   const top2 = codes.filter(c => [tire, other].includes(c.code)).reduce((a, c) => a + c.real, 0);
   offer("csv-figures", "federal-money-more-figures.csv",
-    ["Figures from the longer version of this page. Annual series: USAspending prime contracts (A–D), NAICS 325 and 326, reported place of performance in PIC-12, net signed obligations by fiscal year, retrieved 8 September 2026, in 2025 dollars by CPI-U (2025 index from eleven months; October 2025 unpublished).",
+    ["Figures from the longer version of this page. Annual series: USAspending prime contracts (A–D), NAICS 325 and 326, reported place of performance in PIC-18, net signed obligations by fiscal year, retrieved 24 December 2026, in 2025 dollars by CPI-U (2025 index from eleven months; October 2025 unpublished).",
      "Each row names its basis. Shares are percent to two decimals."],
     ["measure", "value", "basis"],
     [["seven Tech Hub grants, 2025 dollars", A.award_2025_dollars, "2024 awards adjusted by CPI-U"],
@@ -226,7 +226,7 @@ table("leads", "Project leads and grants", "Sustainable Polymers Tech Hub grants
      ["tires, rise from fiscal 2024 to 2025, 2025 dollars", codeYear(2025, tire) - codeYear(2024, tire), ANN],
      ["NAICS 325 and 326 except tires, fiscal 2024, 2025 dollars", yr(2024) - codeYear(2024, tire), ANN],
      ["NAICS 325 and 326 except tires, fiscal 2025, 2025 dollars", yr(2025) - codeYear(2025, tire), ANN],
-     ["all prime contracts in the twelve counties, all industries, 2025 dollars", allPrime, "fiscal 2019 through partial 2026, same award types and place filter"],
+     ["all prime contracts in the eighteen counties, all industries, 2025 dollars", allPrime, "fiscal 2019 through partial 2026, same award types and place filter"],
      ["all prime contract dollars per dollar in these industries (ratio)", Math.round(allPrime / totalReal), "fiscal 2019 through partial 2026, 2025 dollars"],
      ["whole-contract register: total, dollars", R.meta.total, "original dollars, " + WHOLE],
      ["whole-contract register: contracts", R.meta.award_count, "count"],
@@ -249,6 +249,6 @@ D.meta.basis = R.meta.basis;
 D.meta.sources = R.meta.source;
 D.meta.caution += " " + A.meta.caution;
 await PV.methodology({page:"federal-money", meta:D.meta, definitions:
-  `We use the former PIC-12 counties of Northeast Ohio. They are ${FP.counties.join(", ")}.
-  ${FP.differs.replace("the vault’s", "the older")}`});
+  `We use the PIC-18 counties of Northeast Ohio. They are ${FP.counties.join(", ")}.
+  Stories not yet moved to these eighteen counties use PIC-12, a smaller set, so their totals differ.`});
 })();

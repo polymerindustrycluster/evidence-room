@@ -12,8 +12,9 @@ WHY THIS EXISTS
 
       funding-map/data/funding.json        the award register
       federal-money/data/techhub.json      the EDA award, re-aggregated
-      federal-money/data/federal.json      routine federal obligations (context)
-      occupations/data/viz-data.json       IPEDS completions and regional employment
+      _data/reference/federal-pic12.json   routine federal obligations, twelve counties (context)
+      occupations/data/viz-data.json       IPEDS completions
+      _data/reference/occupations-pic12.json   regional employment, the last PIC-12 count
       peers/data/peers.json                Ohio's national rank (context)
 
   Run it from this folder after any change to those files:
@@ -39,8 +40,9 @@ OUT = os.path.join(HERE, "data", "scorecard.json")
 load = lambda *p: json.load(open(os.path.join(WEB, *p), encoding="utf-8"))
 FM = load("funding-map", "data", "funding.json")
 TH = load("federal-money", "data", "techhub.json")
-FED = load("federal-money", "data", "federal.json")
+FED = load("_data", "reference", "federal-pic12.json")  # PIC-12 until this page is re-derived
 OCC = load("occupations", "data", "viz-data.json")
+OCC12 = load("_data", "reference", "occupations-pic12.json")   # the job count, still PIC-12 here
 PEERS = load("peers", "data", "peers.json")
 
 money = lambda n: "$%s" % f"{round(n):,}"
@@ -203,7 +205,7 @@ FED_CLOSED = [r for r in FED["naics"] if r["fy"] in FED_FYS]
 if sorted({r["fy"] for r in FED_CLOSED}) != FED_FYS:
     raise SystemExit("federal context requires every completed fiscal year FY2019-FY2025")
 FED_AVG = sum(r["real"] for r in FED_CLOSED) / len(FED_FYS)
-REGION_EMP = OCC["region"]["emp"]
+REGION_EMP = OCC12["region"]["emp"]
 OHIO_RANK = PEERS["states"]["326"]
 
 # ---------------------------------------------------------------------------- the rows
@@ -420,12 +422,12 @@ row(id="c-placements", group="C", status="vault",
 row(id="d-emp", group="D", status="context",
     metric="Plastics and rubber jobs, PIC-12",
     definition="Covered employment in NAICS 326 across the twelve counties, from the "
-               "federal employment census. Moves with plant-level hiring decisions PIC "
-               "does not make.",
+               "federal employment census. The Occupations page now counts PIC’s eighteen counties "
+               "instead. Moves with plant-level hiring decisions PIC does not make.",
     owner="outside PIC",
     cadence="Annual, on the QCEW release",
     current=f"{REGION_EMP:,}",
-    sub="%d counties, %d" % (OCC["region"]["n_counties"], OCC["region"]["year"]),
+    sub="%d counties, %d" % (OCC12["region"]["n_counties"], OCC12["region"]["year"]),
     trend="see the cluster-health page",
     source="Occupations page",
     href="../occupations/")
@@ -486,7 +488,7 @@ doc = {
         "row": "one scorecard metric: its definition, who owns it, how often it is read, "
                "the target, and the latest reading where a public record can supply one.",
         # The masthead date is the newest input this page reads, by the site rule that a
-        # page shows its own data date (federal.json is the newest today). The award
+        # page shows its own data date (federal-pic12.json is the newest today). The award
         # register's own date stays separate: the captions say "Register as of".
         "fetched": max(FM["meta"]["asOf"], FED["meta"]["fetched"],
                        OCC["meta"]["fetched"], PEERS["meta"]["fetched"]),

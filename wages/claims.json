@@ -155,7 +155,7 @@
       "source": "employment-weighted median of vs_local_all over the group rows (NAICS 325 and 326), 2025",
       "assert": "(lambda G: len(G) == 33 and len(set((r['area'],r['naics']) for r in G)) == len(G) and all(r['emp']>0 for r in G) and sum(r['emp'] for r in G) == 38899 and sum(r['emp'] for r in G if r['vs_local_all'] > 1) == 33758 and abs(min(r['vs_local_all'] for r in G if sum(q['emp'] for q in G if q['vs_local_all'] <= r['vs_local_all']) >= sum(q['emp'] for q in G) / 2) - 1.2278) <= 0.004)([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325', '326')])",
       "actual": "(lambda G: (len(G), sum(r['emp'] for r in G), sum(r['emp'] for r in G if r['vs_local_all'] > 1), min(r['vs_local_all'] for r in G if sum(q['emp'] for q in G if q['vs_local_all'] <= r['vs_local_all']) >= sum(q['emp'] for q in G) / 2)))([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325', '326')])",
-      "falsified_if": "The weighted median no longer rounds to 1.26 or either named job count changes. Group means cannot identify the individual wage distribution, regardless of this numerical check."
+      "falsified_if": "The weighted median no longer rounds to 1.23 or either named job count changes. Group means cannot identify the individual wage distribution, regardless of this numerical check."
     },
     {
       "id": "jobs-counted-once",
@@ -179,7 +179,7 @@
       "source": "vs_local_all <= 1 cells, 2025",
       "assert": "(lambda b: len(b) == 13 and all(r['naics'] in ('326','3261','3262') for r in b))([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['vs_local_all'] <= 1])",
       "actual": "sorted((r['name'], r['naics']) for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['vs_local_all'] <= 1)",
-      "falsified_if": "Any chemistry-side cell (325, 3252, 3255) drops below 1.0x, or the below count leaves 11."
+      "falsified_if": "Any chemistry-side cell (325, 3252, 3255) drops below 1.0x, or the below count leaves 13."
     },
     {
       "id": "top17-all-chemistry",
@@ -209,7 +209,7 @@
       "source": "NAICS 326, 3261, 3262 cells, 2025",
       "assert": "(lambda c: len(c) == 37 and len([v for v in c if v > 1]) == 24 and abs((lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))(c) - 1.0448) <= 0.004)([r['vs_local_all'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('326','3261','3262')])",
       "actual": "(lambda c: (len(c), len([v for v in c if v > 1]), (lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))(c)))([r['vs_local_all'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('326','3261','3262')])",
-      "falsified_if": "The products-side median leaves 1.010-1.018 (no longer rounds to 1.01), or the 17-of-28 tally changes.",
+      "falsified_if": "The products-side median leaves 1.041-1.049 (no longer rounds to 1.04), or the 24-of-37 tally changes.",
       "counts": [
         {
           "figure": "1.04 times",
@@ -223,7 +223,7 @@
       "source": "employment totals over deduplicated cells (child level preferred to its parent group)",
       "assert": "(lambda R: (lambda dd: sum(r['emp'] for r in dd if r['vs_local_all']>1) == 24909 and sum(r['emp'] for r in dd) == 31541)([r for r in R if not ((r['naics']=='325' and any(x['name']==r['name'] and x['naics'] in ('3252','3255') for x in R)) or (r['naics']=='326' and any(x['name']==r['name'] and x['naics'] in ('3261','3262') for x in R)))]))([r for r in D['w']['latest_rows'] if r.get('vs_local_all')])",
       "actual": "(lambda R: (lambda dd: (sum(r['emp'] for r in dd if r['vs_local_all']>1), sum(r['emp'] for r in dd)))([r for r in R if not ((r['naics']=='325' and any(x['name']==r['name'] and x['naics'] in ('3252','3255') for x in R)) or (r['naics']=='326' and any(x['name']==r['name'] and x['naics'] in ('3261','3262') for x in R)))]))([r for r in D['w']['latest_rows'] if r.get('vs_local_all')])",
-      "falsified_if": "Either printed employment total moves off 20,464 or 26,403, in which case the sentence states a fraction the data no longer support."
+      "falsified_if": "Either printed employment total moves off 24,909 or 31,541, in which case the sentence states a fraction the data no longer support."
     },
     {
       "id": "dedup-count",
@@ -279,7 +279,7 @@
       "source": "vs_us: county weekly wage / same-industry US average; 2025 annual averages; NAICS 325 and 326; BLS QCEW",
       "assert": "len([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us') and r['vs_us'] < 1]) == 59 and abs((lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_us'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us')]) - 0.8294) <= 0.004",
       "actual": "(len([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us') and r['vs_us'] < 1]), (lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_us'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us')]))",
-      "falsified_if": "The below-US count leaves 44 or the median leaves 0.877-0.885 (no longer rounds to 0.88).",
+      "falsified_if": "The below-US count leaves 59 or the median leaves 0.825-0.833 (no longer rounds to 0.83).",
       "counts": [
         {
           "figure": "59 of the 67",
@@ -304,7 +304,7 @@
       "source": "joint sign of vs_local_all-1 and vs_us-1, 2025",
       "assert": "((lambda R: len([r for r in R if r['vs_local_all']>1 and r['vs_us']<=1])==46 and len([r for r in R if r['vs_local_all']>1 and r['vs_us']>1])==8 and len([r for r in R if r['vs_local_all']<=1 and r['vs_us']<=1])==13 and len([r for r in R if r['vs_local_all']<=1 and r['vs_us']>1])==0)([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us')])) and (all(r['vs_local_all']!=1 and r['vs_us']!=1 for r in D['w']['latest_rows']))",
       "actual": "(lambda R: (len([r for r in R if r['vs_local_all']>1 and r['vs_us']<=1]), len([r for r in R if r['vs_local_all']>1 and r['vs_us']>1]), len([r for r in R if r['vs_local_all']<=1 and r['vs_us']<=1]), len([r for r in R if r['vs_local_all']<=1 and r['vs_us']>1])))([r for r in D['w']['latest_rows'] if r.get('vs_local_all') and r.get('vs_us')])",
-      "falsified_if": "Any quadrant count moves off 33 / 7 / 11 / 0.",
+      "falsified_if": "Any quadrant count moves off 46 / 8 / 13 / 0.",
       "counts": [
         {
           "figure": "46 of 67",
@@ -318,7 +318,7 @@
       "source": "per-year median of vs_local_all across all disclosed cells",
       "assert": "((lambda M: min(M.values()) >= 1.15 and max(M.values()) <= 1.245 and abs(M[2015]-1.1963) <= 0.006 and abs(M[2025]-1.2094) <= 0.006 and min(M, key=M.get) == 2023)({y: (lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_local_all'] for r in D['w']['trend'] if r.get('vs_local_all') and r['year']==y]) for y in set(r['year'] for r in D['w']['trend'] if r.get('vs_local_all'))})) and ((lambda y: min(y,key=y.get)==2023 and tofixed(y[2023],2)=='1.16' and all(v>1 for v in y.values()))({t:(lambda v:(v[(len(v)-1)//2]+v[len(v)//2])/2)(sorted(r['vs_local_all'] for r in D['w']['trend'] if r['year']==t and r.get('vs_local_all'))) for t in range(2015,2026)}))",
       "actual": "{y: round((lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['vs_local_all'] for r in D['w']['trend'] if r.get('vs_local_all') and r['year']==y]), 3) for y in sorted(set(r['year'] for r in D['w']['trend'] if r.get('vs_local_all')))}",
-      "falsified_if": "Any yearly median leaves the stated 1.12-1.25 band, the endpoints stop rounding to 1.20 and 1.21, or the minimum year moves off 2023 - each would change the 'held, not eroding' calibration."
+      "falsified_if": "Any yearly median leaves the stated 1.15-1.245 band, the endpoints stop rounding to 1.20 and 1.21, or the minimum year moves off 2023 - each would change the 'held, not eroding' calibration."
     },
     {
       "id": "trend-cells-range",
@@ -326,7 +326,7 @@
       "source": "per-year cell counts",
       "assert": "(lambda C: min(C) == 64 and max(C) == 74)([len([r for r in D['w']['trend'] if r.get('vs_local_all') and r['year']==y]) for y in set(r['year'] for r in D['w']['trend'] if r.get('vs_local_all'))]) and sum(1 for r in D['w']['trend'] if r['area'] == 'US000') == 66 and D['w']['meta']['row'].startswith('one (year, area, NAICS) cell')",
       "actual": "sorted((y, len([r for r in D['w']['trend'] if r.get('vs_local_all') and r['year']==y])) for y in set(r['year'] for r in D['w']['trend'] if r.get('vs_local_all')))",
-      "falsified_if": "A revision changes the yearly disclosure counts outside 48-58. Added 2026-12-14: the file's row definition must say area, not county: 66 of its trend rows are the national benchmark, US000."
+      "falsified_if": "A revision changes the yearly disclosure counts outside 64-74. Added 2026-12-14: the file's row definition must say area, not county: 66 of its trend rows are the national benchmark, US000."
     },
     {
       "id": "human-lake-chem",
@@ -378,7 +378,7 @@
       "source": "median of weekly_wage across disclosed 2025 cells; NAICS 325 and 326; BLS QCEW",
       "assert": "(lambda m: abs(m - 1367) <= 1 and abs(m*52 - 71000) <= 600)((lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['weekly_wage'] for r in D['w']['latest_rows'] if r.get('vs_local_all')]))",
       "actual": "(lambda a:(lambda s,n: s[n//2] if n%2 else (s[n//2-1]+s[n//2])/2)(sorted(a),len(a)))([r['weekly_wage'] for r in D['w']['latest_rows'] if r.get('vs_local_all')])",
-      "falsified_if": "The median weekly wage leaves $1,368-1,370, so '$71,000 a year' no longer rounds from it.",
+      "falsified_if": "The median weekly wage leaves $1,366-1,368, so '$71,000 a year' no longer rounds from it.",
       "scope": {
         "industry": "NAICS 325 and 326",
         "place": "PIC-18",
@@ -512,7 +512,7 @@
       "source": "wages/data/wages.json cover against wages/data/mfg.json county mfg_emp",
       "assert": "(lambda cover, mfg: tofixed(cover / mfg * 100, 0) == '15' and cover == 38899 and mfg == 255118)(sum(r['emp'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325', '326')), sum(c['mfg_emp'] for c in D['m']['counties'].values())) and all((lambda e: n['us_326_emp'] == e['326'] and n['us_register_emp'] == e['326'] + e['3252'] + e['3255'])({r['naics']: r['emp'] for r in D['w']['trend'] if r['area'] == 'US000' and r['year'] == n['year']}) for n in D['m'].get('national_326_trend', []))",
       "actual": "(sum(r['emp'] for r in D['w']['latest_rows'] if r.get('vs_local_all') and r['naics'] in ('325','326')), sum(c['mfg_emp'] for c in D['m']['counties'].values()))",
-      "falsified_if": "The share leaves the one-in-six band on a refetch. Added 2026-08-30 after a naive reader asked whether the county manufacturing wage includes the polymer jobs themselves. It does, and a comparator that contains the compared has to say so. Added 2026-12-14: any national employment series in mfg.json must equal the US000 rows of wages.json, year by year. The first-release 2025 pair stayed in mfg.json for three months after the 12 September 2026 correction; the series is now removed and this keeps it from returning stale."
+      "falsified_if": "The share no longer rounds to 15 percent on a refetch. Added 2026-08-30 after a naive reader asked whether the county manufacturing wage includes the polymer jobs themselves. It does, and a comparator that contains the compared has to say so. Added 2026-12-14: any national employment series in mfg.json must equal the US000 rows of wages.json, year by year. The first-release 2025 pair stayed in mfg.json for three months after the 12 September 2026 correction; the series is now removed and this keeps it from returning stale."
     }
   ],
   "key_figure": {

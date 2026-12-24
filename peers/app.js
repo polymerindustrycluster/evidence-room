@@ -5,7 +5,7 @@
    series says what it found instead of leaving the reader to squint.
 
    Two subjects, not one. Cleveland is 4th of the 155 disclosed metros and Akron is 6th,
-   and both metros' core counties sit inside PIC-12 — so the page argues the pair, and
+   and both metros' counties sit inside PIC-18 — so the page argues the pair, and
    colour carries exactly that: orange = Akron, plum = Cleveland, teal = every other
    disclosed metro, grey hatch = withheld. Every chart re-lays itself out per form below
    760px: no sideways-scroll hint, subject and reference line in the first paint. */
@@ -143,16 +143,23 @@ const top20 = S.top.slice(0, 20);
 const top20Share = top20.reduce((s, r) => s + r.emp, 0) / V.state.disclosed_emp;
 const stateLead = S.subject_emp - S.top[1].emp;
 /* The page is headed "where Northeast Ohio actually sits", so it owes a Northeast Ohio
-   number. The footprint block carries every PIC-12 county that BLS discloses, and all
-   twelve are disclosed, so the region total is a plain sum with nothing missing from it.
+   number. The footprint block carries every PIC-18 county that BLS discloses and names the
+   ones it withholds, so the region total is a floor and the sentence says whose jobs are missing.
    County cells and metro cells are different geographies and are never added together. */
 const FC = D.footprint_counties;
 const picEmp = FC.reduce((s, c) => s + c.emp, 0);
 const picShare = picEmp / S.subject_emp;
+const PIC_HELD = D.footprint_withheld.map(c => c.name.replace(" County, Ohio", ""));
+if (PIC_HELD.length !== 2 || FC.length + PIC_HELD.length !== FP.n)
+  throw new Error("peers: the regional total is worded as a floor with two withheld counties");
+const picHeld = PIC_HELD.join(" and ");
+/* Team NEO's own region is PIC-18 less these four Lake to River counties (footprints.py). */
+const L2R = ["39007", "39029", "39099", "39155"];
+const neoEmp = FC.filter(c => !L2R.includes(c.area)).reduce((s, c) => s + c.emp, 0);
 
 /* The key figure (#1) lives in claims.json key_figure: the standfirst states the rank, so no tile. */
 document.getElementById("picnote").innerHTML =
-  `<p class="body">The twelve PIC counties held ${N(picEmp)} of Ohio&rsquo;s ${N(S.subject_emp)} plastics and rubber jobs, ${pctf(picShare, 1)}. A county total, not a sum of metros.</p>` + PV.differsLink();
+  `<p class="body">PIC&rsquo;s ${FP.words} counties held at least ${N(picEmp)} of Ohio&rsquo;s ${N(S.subject_emp)} plastics and rubber jobs, or ${pctf(picShare, 1)}. The bureau withholds the counts for ${picHeld} counties, so this one is a floor. It adds counties, not metros.</p>` + PV.differsLink();
 
 /* ------------------------------------------------------------- 1. states */
 function drawStates() { MOBILE.matches ? statesMobile() : statesDesktop(); }
@@ -841,7 +848,7 @@ document.getElementById("viscover").innerHTML =
   `<details class="pv-more"><summary>What withheld areas hold</summary><p class="src">The withheld areas are not empty:
    ${N(V.metro.suppressed_estabs)} establishments sit in withheld metro cells and
    ${N(V.county.suppressed_estabs)} in withheld county cells, so a withheld cell is never
-   a zero. Every ${FP.label} county is on the disclosed side of this chart.</p></details>`;
+   a zero. ${picHeld} are the only two of PIC&rsquo;s ${FP.words} counties on the withheld side of this chart.</p></details>`;
 document.getElementById("vistable").innerHTML = tableView("v",
   `Disclosure by geography level, NAICS 326, ${D.cross_year}`,
   ["Level", "Disclosed", "Withheld", "Share visible", "Establishments in areas with jobs withheld"],
@@ -875,15 +882,15 @@ onFonts(drawAll);
 /* Footprint banner, cut to one line. The first thing a reader met on this page used to be
    130px of apparatus naming a rival county definition by its internal label; the footprint
    still has to be stated at the top, but its detail belongs in the methods. It also has to
-   say what the label MEANS, because a reader who cannot decode "PIC-12" in the first line
+   say what the label MEANS, because a reader who cannot decode "PIC-18" in the first line
    of the page reads it as a filing code and stops. */
 /* The counties themselves are named here since 2026-10-04: the hub's first question now asks
-   where Ohio ranks, and a reader arriving from it should see at once which twelve counties
+   where Ohio ranks, and a reader arriving from it should see at once which counties
    the regional figures below add up. */
 const fpBanner = PV.footprintBanner(
   {...FP, note: `The Northeast Ohio counties this page adds up as one region: ${FP.counties.slice(0, -1).join(", ")} and ${FP.counties.at(-1)}.`,
    differs: ""},
-  "How it compares with wider regional definitions: see the methodology.");
+  "How it compares with other regional definitions: see the methodology.");
 // A paragraph, so the line sits on the centred column like every other block of a converted page.
 fpBanner.firstElementChild.innerHTML = `<p>${fpBanner.firstElementChild.innerHTML}</p>`;
 
@@ -902,7 +909,7 @@ await PV.methodology({
       "Employment is withheld far more often than establishment counts, so a ranking built " +
       "on employment alone systematically omits the largest metros.",
     geography: "Counties and metro areas are separate geographies in this file and their " +
-      "figures do not sum into one another, so the twelve-county total is never added to " +
+      `figures do not sum into one another, so the ${FP.words}-county total is never added to ` +
       "the metro counts and no figure on this page mixes the two levels.",
     row: "One row is one area&rsquo;s figure for one year in one industry, private employers " +
       "only: the annual average of the twelve monthly counts. The employment column counts " +
@@ -919,11 +926,11 @@ await PV.methodology({
      jobs on a square-root scale, so the crowd of small metros can separate. The two lines
      that cut its corner, ${N(JOBCUT)} jobs and ${LQCUT.toFixed(1)}&times;, are round numbers
      chosen to name a group, not the output of a test.
-     The ${FP.label} footprint is ${FP.counties.join(", ")}, and all ${FP.words} are
-     disclosed for ${D.cross_year}, so the ${N(picEmp)}-job regional total has nothing
-     missing from it. Other regional work uses a different fourteen-county definition, which
-     shares ten of these counties: it adds Crawford, Huron, Richland and Tuscarawas and leaves
-     out Ashtabula and Trumbull. Figures built on the two never reconcile.
+     The ${FP.label} counties are ${FP.counties.join(", ")}. The bureau withholds
+     ${picHeld} counties for ${D.cross_year}, so the ${N(picEmp)}-job regional total is a floor. The
+     fourteen of them that Team NEO (a regional development organization) serves held at least
+     ${N(neoEmp)}. Stories not yet moved to these ${FP.words} counties use PIC-12, the earlier
+     twelve, so their totals differ.
      An earlier version of this page bounded Akron&rsquo;s metro rank at ${ord(M.rank_emp)}
      to ${ord(M.rank_emp + M.could_displace_n)} by counting the ${M.could_displace_n} withheld
      metros that run more establishments than Akron&rsquo;s ${N(M.subject_estabs)}. That bound
@@ -931,7 +938,7 @@ await PV.methodology({
      among the ${M.of_disclosed} metros that disclose and nothing wider.
      <br>The published figures divide
      private industry jobs by all jobs, public and private, as the definition above now
-     says; no figure changed. It also said the wider fourteen-county definition adds
-     Crawford, Huron, Richland and Tuscarawas and stopped there; that definition also leaves
-     out Ashtabula and Trumbull.`});
+     says; no figure changed. It also said that another definition, of fourteen
+     counties, adds Crawford, Huron, Richland and Tuscarawas to PIC-12 and stopped there; that
+     definition also leaves out Ashtabula and Trumbull.`});
 })();

@@ -54,7 +54,7 @@
     ],
     [
      "geography",
-     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The PIC-18 set, used by the concentration and wages pages since 2026-12-24, adds 39005 Ashland, 39029 Columbiana, 39043 Erie, 39077 Huron, 39139 Richland, 39157 Tuscarawas. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
+     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The PIC-18 set, used by the concentration, wages, occupations and peers pages since 2026-12-24, adds 39005 Ashland, 39029 Columbiana, 39043 Erie, 39077 Huron, 39139 Richland, 39157 Tuscarawas. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
     ],
     [
      "exports per job",
@@ -90,7 +90,7 @@
     ],
     [
      "wage_comparison",
-     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Trumbull lacks a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
+     "The wages page includes broad chemical manufacturing 325 and plastics/rubber 326, plus their separately disclosed parts. Broad 325 includes pharmaceuticals and agricultural chemicals. The comparison of disclosed industry groups weights county/group-average pay ratios by jobs; it is not an individual wage distribution. For the opening wage chart, fetch_mfg_baseline.py subtracts disclosed private 325 and 326 payroll and annual average employment from county private manufacturing before comparing average pay. Erie, Richland and Trumbull each lack a complete pair in 2025. Private manufacturing 31-33 is a separate inclusive comparator; industry 10 all-ownership county pay is the local all-jobs benchmark."
     ],
     [
      "cluster_health_workplaces",
@@ -287,15 +287,15 @@
     ],
     [
      "time",
-     "spending_level=transactions; one October 1-September 30 window per fiscal year FY2019-FY2026. FY2019-FY2025 are completed years; FY2026 is a partial snapshot excluded from the annual average."
+     "spending_level=transactions; one October 1-September 30 window per fiscal year FY2019-FY2026. FY2019-FY2025 are completed years. FY2026 is excluded from the annual average: on 2026-12-24 the ledger held no Defense Department contract in Ohio dated after 2026-09-25."
     ],
     [
      "reconciliation",
-     "The all-type context separately queries contracts, indefinite-delivery vehicles (IDV), grants, loans, direct payments and other assistance. Their signed sum can differ from a separately queried live total; retain and disclose the unallocated remainder rather than asserting exact reconciliation."
+     "The all-type context separately queries contracts, indefinite-delivery vehicles (IDV), grants, loans, direct payments and other assistance, including the newer F001-F010 assistance codes, grouped as in https://api.usaspending.gov/api/v2/references/award_types/. Their signed sum can differ from a separately queried live total; retain and disclose the unallocated remainder rather than asserting exact reconciliation."
     ],
     [
      "snapshot",
-     "Complete category acquisition dated 2026-09-08; request/response hashes and terminal pagination receipts identify the pull. derive_federal.py produces the public fiscal-year file; derive_rest.py delegates that transformation. A future request may revise obligations."
+     "Complete category acquisition dated 2026-12-24 for the eighteen PIC-18 counties (the 2026-09-08 twelve-county pull is kept in _data/reference/federal-pic12.json); request/response hashes and terminal pagination receipts identify the pull. derive_federal.py produces the public fiscal-year file; derive_rest.py delegates that transformation. A future request may revise obligations."
     ]
    ],
    "pages": [
@@ -387,7 +387,7 @@
     ],
     [
      "snapshot",
-     "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results."
+     "Federal money: 2019-2025, pulled 2026-09-08, hashed in federal-money/data/federal.json cpi_observations and reused unchanged on 2026-12-24. Cost-scissors: 2019-01 to 2026-07, pulled 2026-12, hashed in its deflator. CPI revisions may change results."
     ],
     [
      "derivation",
@@ -954,7 +954,7 @@
     ],
     [
      "geography",
-     "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal"
+     "work end bounded to PIC-18 for the commute matrix; home end bounded to PIC-18 for the reciprocal. Until 2026-12-24 both used PIC-12, and the worked example on the sources page still does. Census has published no 2022 file for Michigan, so the reciprocal has no jobs there."
     ],
     [
      "note",
@@ -2438,7 +2438,7 @@
    "filters": [
     [
      "method",
-     "POST with a JSON body; keyless. Filters: one spanning time_period 2018-10-01 to 2026-09-30 (FY2019-FY2026), place_of_performance_locations listing the 12 PIC-12 county codes, award_type_codes A-D (prime contracts; grants, loans and direct payments excluded), and naics_codes."
+     "POST with a JSON body; keyless. Filters: one spanning time_period 2018-10-01 to 2026-09-30 (FY2019-FY2026), place_of_performance_locations listing the 18 PIC-18 county codes, award_type_codes A-D (prime contracts; grants, loans and direct payments excluded), and naics_codes."
     ],
     [
      "NAICS",
@@ -2446,7 +2446,7 @@
     ],
     [
      "paging",
-     "The held 2026-08-31 award-register snapshot recorded 6,630 rows over 67 pages at limit 100, walked while page_metadata.hasNext. The original fetcher retains a 4,000-row probe floor and duplicate checks. This separately dated award-lifetime register was not refreshed with the 2026-09-08 transaction-category acquisition and cannot repair missing category pages."
+     "The 2026-12-24 award register holds 6,893 rows over 69 pages at limit 100, walked while page_metadata.hasNext, with no duplicates. The fetcher retains a 4,000-row probe floor and duplicate checks."
     ],
     [
      "basis",
@@ -2458,7 +2458,7 @@
     ],
     [
      "snapshot",
-     "Held 2026-08-31 award summaries, not the current fiscal-year flow and not a fresh acquisition in this update. Award Amount is whole-life obligations; do not add it to transaction-year totals or treat it as obligations inside the query window."
+     "Award summaries read 2026-12-24. Award Amount is whole-life obligations; do not add it to transaction-year totals or treat it as obligations inside the query window."
     ]
    ],
    "pages": [
@@ -4296,20 +4296,20 @@
   {
    "id": "county-names",
    "page": "laborshed",
-   "what": "Twelve origin counties have no place name",
-   "n": 12,
-   "jobs": 31433,
+   "what": "Nine origin counties have no place name",
+   "n": 9,
+   "jobs": 27092,
    "why": "The two local footprints are named and numbered on this page, but these origins are anywhere in the country and no NATIONAL county FIPS-to-name crosswalk ships in this repository, so those rows print a five-digit code a reader cannot use.",
    "close": "Add a national county crosswalk to the build. LEHD publishes a per-state geography crosswalk beside the LODES files, and the Census gazetteer is the other option; check that whichever is chosen covers out-of-state origins before wiring it in."
   },
   {
    "id": "award-parties",
    "page": "federal-money",
-   "what": "The award register is a separately dated snapshot",
+   "what": "The award register counts whole contracts, not fiscal years",
    "n": null,
    "jobs": null,
-   "why": "The category totals were refreshed on 8 September 2026. The separate recipient register is a 31 August snapshot whose original raw response is unavailable; it is not a reconciliation of the refreshed totals.",
-   "close": "Refresh the award-level records with preserved raw responses and reconcile fiscal-year transactions before assigning the peaks to recipients."
+   "why": "The category totals and the recipient register were both pulled on 24 December 2026, but the register counts whole contract lives, so it is not a reconciliation of the fiscal-year totals.",
+   "close": "Pull the contract transactions with preserved raw responses and reconcile each fiscal year before assigning the peaks to recipients."
   },
   {
    "id": "qwi-vintages",

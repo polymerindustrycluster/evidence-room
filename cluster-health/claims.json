@@ -7,7 +7,7 @@
   "wg": "../../_data/reference/wages-pic12.json",
   "lq": "../../_data/reference/lq-pic12.json",
   "occ": "../../occupations/data/viz-data.json",
-  "fed": "../../federal-money/data/federal.json",
+  "fed": "../../_data/reference/federal-pic12.json",
   "fm": "../../funding-map/data/funding.json",
   "rev": "../../revisions/data/revisions.json",
   "tide": "tide.json",
@@ -235,7 +235,7 @@
   {
    "id": "capital-move",
    "text": "Capital tile: routine prime-contract obligations rose to $41.22M in FY2025 from $25.01M, 65 percent higher. The move exceeds the median earlier annual move, beating three of five earlier moves.",
-   "source": "USAspending obligations at place of performance, NAICS 325 and 326, 2025 dollars, via federal-money/data/federal.json",
+   "source": "USAspending obligations at place of performance, NAICS 325 and 326, 2025 dollars, via _data/reference/federal-pic12.json",
    "assert": "(lambda fy: fy(2025) == 41216606 and fy(2024) == 25005326 and tofixed((fy(2025) / fy(2024) - 1) * 100, 0) == '65')(lambda y: sum(r['real'] for r in D['fed']['naics'] if r['fy'] == y)) and D['h']['tiles'][4]['band']['verdict'] == 'above' and D['h']['tiles'][4]['band']['beats'] == 3 and D['h']['tiles'][4]['band']['n_prior'] == 5 and D['h']['tiles'][4]['band']['median_prior']==15508917 and D['h']['tiles'][4]['band']['latest']==16211280",
    "actual": "(sum(r['real'] for r in D['fed']['naics'] if r['fy'] == 2025), sum(r['real'] for r in D['fed']['naics'] if r['fy'] == 2024), D['h']['tiles'][4]['band'])",
    "falsified_if": "A revised source total changes either printed endpoint or the count of earlier changes beaten. Complete pagination and the corrected CPI moved this series above its prior median; the previous ordinary-move interpretation must not return."
@@ -243,7 +243,7 @@
   {
    "id": "capital-baseline",
    "text": "Capital tile: the baseline is $41.4M a year of routine prime-contract obligations, averaged over FY2019–FY2025, with open FY2026 excluded.",
-   "source": "USAspending obligations, FY2019-FY2025 closed years, 2025 dollars, via federal-money/data/federal.json",
+   "source": "USAspending obligations, FY2019-FY2025 closed years, 2025 dollars, via _data/reference/federal-pic12.json",
    "assert": "(lambda closed: tofixed(sum(r['real'] for r in D['fed']['naics'] if r['fy'] != 2026) / len(closed) / 1e6, 1) == '41.4' and closed == set(range(2019,2026)) and max(set(r['fy'] for r in D['fed']['naics'])) == 2026)(set(r['fy'] for r in D['fed']['naics'] if r['fy'] != 2026)) and D['h']['asof']['open_fiscal_year'] == 2026 and '$41.4 million' in D['h']['tiles'][4]['baseline']['name']",
    "actual": "(sum(r['real'] for r in D['fed']['naics'] if r['fy'] != 2026) / 7, sorted(set(r['fy'] for r in D['fed']['naics'])))",
    "falsified_if": "FY2026 closing, at which point excluding it becomes wrong and the average has to be rebuilt over eight years. That is a scheduled event, not a hypothetical: this claim is the alarm for it."
@@ -284,7 +284,7 @@
   {
    "id": "footprint-is-twelve-counties",
    "text": "Regional employment, wage, concentration and contracting figures use PIC's twelve-county footprint. The opening's Ohio, US and neighboring-state comparators are labelled separately; the wider fourteen-county regional definition is not mixed into the PIC total.",
-   "source": "footprint blocks in _data/reference/wages-pic12.json, _data/reference/lq-pic12.json and federal-money/data/federal.json",
+   "source": "footprint blocks in _data/reference/wages-pic12.json, _data/reference/lq-pic12.json and _data/reference/federal-pic12.json",
    "assert": "D['wg']['meta']['footprint']['n'] == 12 and D['lq']['meta']['footprint']['n'] == 12 and D['fed']['meta']['footprint']['n'] == 12 and D['h']['meta']['footprint']['n'] == 12 and D['wg']['meta']['footprint']['counties'] == D['h']['meta']['footprint']['counties']",
    "actual": "(D['h']['meta']['footprint']['n'], len(D['h']['meta']['footprint']['counties']))",
    "falsified_if": "Any source page moving to a different county set. The dashboard copies its footprint block from the wages file rather than declaring one, so a divergence upstream shows up here as a failed assertion instead of as two pages quietly counting different places."
@@ -316,7 +316,7 @@
   {
    "id": "capital-award-in-years-of-contracting",
    "text": "Capital driver strip: $51.3M, the signed awards in 2025 dollars ($51.0M at face value), equals 1.2 years of the $41.4M annual average of routine prime-contract obligations.",
-   "source": "USAspending obligations and signed federal awards, via federal-money/data/federal.json and funding-map/data/funding.json",
+   "source": "USAspending obligations and signed federal awards, via _data/reference/federal-pic12.json and funding-map/data/funding.json",
    "assert": "(lambda award, closed: (lambda base: tofixed(award / base, 1) == '1.2' and tofixed(award / 1e6, 1) == '51.3' and tofixed(base / 1e6, 1) == '41.4')(sum(r['real'] for r in closed) / len(closed)))(D['h']['federal_awards']['eda_in_base_dollars'], [r for r in D['h']['obligations'] if not r['open']]) and D['h']['tiles'][4]['drivers'][2]['value'] == '1.2 years'",
    "actual": "(D['h']['federal_awards']['eda_in_base_dollars'], [r for r in D['h']['obligations'] if not r['open']], D['h']['tiles'][4]['drivers'][2])",
    "falsified_if": "A closed fiscal year or award revision changes the ratio's displayed one-decimal value, or either printed operand. Both operands must still support the displayed 1.2 years."
@@ -324,7 +324,7 @@
   {
    "id": "capital-move-subtracts",
    "text": "Capital tile and movement-chart caption: routine contracting rose to $41.22M in FY2025 from $25.01M, a rise of $16.21M and 65 percent higher. The printed endpoints subtract to the printed change.",
-   "source": "USAspending obligations at place of performance, NAICS 325 and 326, 2025 dollars, via federal-money/data/federal.json",
+   "source": "USAspending obligations at place of performance, NAICS 325 and 326, 2025 dollars, via _data/reference/federal-pic12.json",
    "assert": "(lambda fy, ys: (lambda a, b: tofixed(float(tofixed(a / 1e6, 2)) - float(tofixed(b / 1e6, 2)), 2) == tofixed((a - b) / 1e6, 2) and all(s in D['h']['tiles'][4]['direction']['words'] for s in ('$%.2fM' % (a / 1e6), '$%.2fM' % (b / 1e6), '$%.2fM' % ((a - b) / 1e6))) and D['h']['tiles'][4]['direction']['short_move'] == 'Contracting up $%.2fM' % ((a - b) / 1e6) and D['h']['tiles'][4]['drivers'][1]['value'] == '$%.2fM' % (a / 1e6) and '$%.2fM' % (b / 1e6) in D['h']['tiles'][4]['drivers'][1]['note'])(fy(ys[-1]), fy(ys[-2])))(lambda y: sum(r['real'] for r in D['fed']['naics'] if r['fy'] == y), sorted(r['fy'] for r in D['h']['obligations'] if not r['open']))",
    "actual": "[(r['fy'], tofixed(r['real'] / 1e6, 2)) for r in D['h']['obligations']] + [D['h']['tiles'][4]['direction']['words']]",
    "falsified_if": "Either level rounding to a pair whose difference is not the printed difference. This is the defect a reader found at one decimal: 39.0 minus 22.5 is 16.5, not the 16.4 printed beside it, and both ends were correctly rounded. The precision is chosen so the subtraction closes; if a revision breaks that, the sentence has to be rewritten, not re-rounded."
@@ -380,7 +380,7 @@
   {
    "id": "standing-capital",
    "text": "Standing chart and Capital tile: routine prime-contract obligations of $41.22M in FY2025 sit in the middle of the seven closed years, between $20.48M in FY2023 and $59.89M in FY2019; open FY2026 is excluded.",
-   "source": "USAspending obligations, FY2019-FY2025 closed years, 2025 dollars, via federal-money/data/federal.json",
+   "source": "USAspending obligations, FY2019-FY2025 closed years, 2025 dollars, via _data/reference/federal-pic12.json",
    "assert": "(lambda ser, s: s['value'] == ser[max(ser)] and s['low']['value'] == min(ser.values()) and s['low']['year'] == 2023 and s['high']['value'] == max(ser.values()) and s['high']['year'] == 2019 and s['rank_from_low'] == 4 and s['n_years'] == len(ser) == 7 and s['better_end'] == 'high' and s['year_prefix'] == 'FY' and 2026 not in ser)({y: round(sum(r['real'] for r in D['fed']['naics'] if r['fy'] == y), 6) for y in sorted(set(r['fy'] for r in D['fed']['naics'])) if y != max(set(r['fy'] for r in D['fed']['naics']))}, D['h']['tiles'][4]['standing'])",
    "actual": "D['h']['tiles'][4]['standing']",
    "falsified_if": "FY2026 closing, which adds an eighth year to the rail and changes the rank; the same scheduled event the baseline claim is the alarm for. Also falsified if the open year is ever drawn on this rail, which would put a partial year beside seven full ones."

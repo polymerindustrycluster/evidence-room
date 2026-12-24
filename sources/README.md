@@ -60,7 +60,9 @@ reports a catalog-mtime error. That is a known exception, not a content failure.
   The footer gives both credits and licence links. 22 entries record terms alone.
   Two record both terms and a licence.
 - **The double-count arithmetic reads `_data/reference/wages-pic12.json`,** not this folder’s data.
-  Change wages and this page must be rebuilt.
+  That file is frozen: the live wages page moved to PIC-18, and rebuilding it does not change this page.
+- **The federal contracting recipe and the CPI table read `_data/reference/federal-pic12.json`,** the
+  twelve-county file the federal page published until 24 December 2026.
 
 ## Corrections naming this page
 
