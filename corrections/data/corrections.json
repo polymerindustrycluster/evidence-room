@@ -5,12 +5,36 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Entries are grouped into data and finding corrections vs method and copy notes by an explicit list; unlisted entries default to data and finding corrections.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 181,
-  "n_data": 160,
+  "n_entries": 182,
+  "n_data": 161,
   "n_notes": 21
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-24-2",
+   "date": "2026-12-24",
+   "heading": "2026-12-24 — Wages move from PIC-12 to PIC-18, *wages, index, key-figures, sources*",
+   "label": "",
+   "title_html": "Wages move from PIC-12 to PIC-18, <em>wages, index, key-figures, sources</em>",
+   "pages": [
+    "wages",
+    "index",
+    "key-figures",
+    "sources",
+    "cluster-health"
+   ],
+   "html": "<p><b>Correction, 24 December 2026:</b> This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. In 2025 chemicals outpaid other factories in 14 of 15 comparable counties, not 10 of 11; plastics and rubber still did so in three. The bureau withholds plastics and rubber in Erie and Richland, so those two cannot be compared; against all private factories there, chemical pay was 0.99× and 0.82×. The closing line said chemical pay trailed other factories “in just one place, Stark County”; it now says one of the 15 comparable counties.</p><p>Weekly pay beat the county average in 54 of 67 published pairings, not 40 of 51, and trailed the same US industry in 59 of 67, not 44 of 51. The middle ratio to the US industry is 0.83×, not 0.88×. The middle ratio to local pay is still 1.21×; its 2023 low is 1.16×, not 1.12×. Against all local factories, 24 of 30 chemical pairings and 5 of 37 plastics and rubber pairings beat the average, not 19 of 23 and 4 of 28. The two groups hold at least 38,899 jobs, not 33,529, and the page now says that count is a floor. No weekly wage or job count for the first twelve counties was revised. The all-factory averages now come from the bureau’s current release instead of August’s, which moves some by a dollar.</p><p>The front page and Key figures carry the new count, and the front page’s job total is marked as covering eighteen counties. Sources keeps the twelve-county table as its worked example and now says so. Cluster health still uses PIC-12 and none of its figures change.</p><p>Affected pages: <em>wages, index, key-figures, sources</em>.</p>",
+   "flags": {
+    "wages": {},
+    "index": {},
+    "key-figures": {},
+    "sources": {},
+    "cluster-health": {}
+   },
+   "after_html": "",
+   "kind": "data"
+  },
   {
    "id": "2026-12-24-1",
    "date": "2026-12-24",

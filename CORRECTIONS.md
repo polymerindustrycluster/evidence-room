@@ -11,6 +11,16 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Wages move from PIC-12 to PIC-18, *wages, index, key-figures, sources*
+
+**Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. In 2025 chemicals outpaid other factories in 14 of 15 comparable counties, not 10 of 11; plastics and rubber still did so in three. The bureau withholds plastics and rubber in Erie and Richland, so those two cannot be compared; against all private factories there, chemical pay was 0.99× and 0.82×. The closing line said chemical pay trailed other factories “in just one place, Stark County”; it now says one of the 15 comparable counties.
+
+Weekly pay beat the county average in 54 of 67 published pairings, not 40 of 51, and trailed the same US industry in 59 of 67, not 44 of 51. The middle ratio to the US industry is 0.83×, not 0.88×. The middle ratio to local pay is still 1.21×; its 2023 low is 1.16×, not 1.12×. Against all local factories, 24 of 30 chemical pairings and 5 of 37 plastics and rubber pairings beat the average, not 19 of 23 and 4 of 28. The two groups hold at least 38,899 jobs, not 33,529, and the page now says that count is a floor. No weekly wage or job count for the first twelve counties was revised. The all-factory averages now come from the bureau’s current release instead of August’s, which moves some by a dollar.
+
+The front page and Key figures carry the new count, and the front page’s job total is marked as covering eighteen counties. Sources keeps the twelve-county table as its worked example and now says so. Cluster health still uses PIC-12 and none of its figures change.
+
+Affected pages: *wages, index, key-figures, sources*.
+
 ## 2026-12-24 — Concentration moves from PIC-12 to PIC-18, *location-quotient, index, peers, sources*
 
 **Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. For 2025, paint changes from at least 5.96× to at least 5.72×, rubber products from 2.44× to 2.79×, plastics and rubber products from 2.32× to 2.55×, and resin from 2.00× to 1.80×. Plastics and rubber products are now a floor too, because the bureau withholds Erie and Richland. The cluster count changes from 24,032 to 28,256 jobs and published paint jobs from 4,257 to 4,542. Paint’s lead over the next line on the chart is now at least 1.8 times in every year; it was more than double on PIC-12. Rubber products no longer end below where they started. Erie, not Cuyahoga, now has the highest paint reading, and Tuscarawas rubber products, not Geauga resin, have the highest reading of all. No county figure published before was revised: every change comes from the wider region.

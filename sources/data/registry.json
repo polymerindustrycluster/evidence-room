@@ -54,7 +54,7 @@
     ],
     [
      "geography",
-     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The PIC-18 set, used by the concentration page since 2026-12-24, adds 39005 Ashland, 39029 Columbiana, 39043 Erie, 39077 Huron, 39139 Richland, 39157 Tuscarawas. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
+     "county FIPS (the federal numeric code that identifies each county). The PIC-12 county set is 39007 Ashtabula, 39035 Cuyahoga, 39055 Geauga, 39085 Lake, 39093 Lorain, 39099 Mahoning, 39103 Medina, 39133 Portage, 39151 Stark, 39153 Summit, 39155 Trumbull, 39169 Wayne. The PIC-18 set, used by the concentration and wages pages since 2026-12-24, adds 39005 Ashland, 39029 Columbiana, 39043 Erie, 39077 Huron, 39139 Richland, 39157 Tuscarawas. The chain page uses a separate 14-county company-register boundary, documented in its data. The legacy NEO14 constant in footprints.py is a different county set and must not be substituted for that boundary."
     ],
     [
      "exports per job",
@@ -2832,8 +2832,8 @@
    "revisions",
    "wages"
   ],
-  "n_build_scripts": 71,
-  "catalog_generated": "2026-09-12 19:16"
+  "n_build_scripts": 72,
+  "catalog_generated": "2026-12-24 20:41"
  },
  "statuses": {
   "about": "PUBLISHED",
@@ -4277,12 +4277,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 584,
+  "n_claims": 586,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 562,
+  "n_auto": 564,
   "n_hub_claims": 7,
-  "n_site_claims": 591,
+  "n_site_claims": 593,
   "n_site_pages": 31
  },
  "vintage": {

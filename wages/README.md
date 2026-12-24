@@ -1,23 +1,27 @@
 # Where factory pay was higher
 
 In 2025, chemical manufacturing paid more per job than private manufacturing outside
-both industry groups in 10 of 11 comparable Northeast Ohio counties. Plastics and rubber
-products did so in three. Trumbull has no published chemical payroll in the data.
+both industry groups in 14 of 15 comparable Northeast Ohio counties. Plastics and rubber
+products did so in three. Erie and Richland have no published plastics and rubber payroll,
+and Trumbull has no published chemical payroll.
 
 To reproduce the comparison, start with each county’s private manufacturing totals
 (NAICS 31–33) in `data/mfg.json`. Subtract both chemicals (325) and plastics and rubber
 products (326) from annual wages and from annual average employment. Divide the remaining
 payroll by the remaining jobs. Compare each group’s own payroll per job with that figure.
-This calculation uses the payroll and jobs retrieved on 18 November 2026.
+This calculation uses the payroll and jobs retrieved on 24 December 2026.
 
 The later charts use published average weekly pay in `data/wages.json`. The separate
-check that includes both groups in factory pay uses the August manufacturing averages
-in `data/mfg.json`. In Ashtabula and Portage, the earlier all-jobs average differs
-from the September release by a dollar. The charts keep each release’s own denominators.
+check that includes both groups in factory pay uses the manufacturing averages in
+`data/mfg.json`. Both files were retrieved on 24 December 2026.
 
-For the share of private manufacturing jobs, sum `mfg_emp` across the twelve counties
-in `data/mfg.json`. The two broad groups in `data/wages.json` cover 33,529 of those
-216,335 jobs, about one in six. Count each broad group once in each county.
+For the share of private manufacturing jobs, sum `mfg_emp` across the eighteen counties
+in `data/mfg.json`. The two broad groups in `data/wages.json` cover at least 38,899 of those
+255,118 jobs, about 15 percent. Three county groups are withheld, so that count is a floor. Count each broad group once in each county.
+
+Move to PIC-18, 2026-12-24: the page covers eighteen counties instead of twelve. The last
+twelve-county file is kept in `_data/reference/wages-pic12.json`, which Cluster health and
+Sources still read. Figures in the dated notes below are for the twelve counties.
 
 Revision, 2026-09-12: the 2025 annual averages were re-read from the bureau on 11 September
 2026 after the first publication was found to have been revised. The job totals on this page
@@ -36,9 +40,9 @@ of 51 county-industry wage ratios is **0.99× county private manufacturing**, ve
 or controls for occupational mix or hours. Historical revision notes below describe the
 previous framing and are superseded on this point.
 
-Source: BLS QCEW annual averages, 2015–2025. Coverage: the PIC-12 footprint — twelve
-Northeast Ohio counties (Ashtabula, Cuyahoga, Geauga, Lake, Lorain, Mahoning, Medina,
-Portage, Stark, Summit, Trumbull, Wayne).
+Source: BLS QCEW annual averages, 2015–2025. Coverage: the PIC-18 footprint — eighteen
+Northeast Ohio counties (Ashland, Ashtabula, Columbiana, Cuyahoga, Erie, Geauga, Huron, Lake,
+Lorain, Mahoning, Medina, Portage, Richland, Stark, Summit, Trumbull, Tuscarawas, Wayne).
 
 **What a row is:** one (year, area, NAICS) cell, where the area is a county or `US000`, the
 national benchmark; `weekly_wage` is average weekly wage per covered job — not a salary and
@@ -56,15 +60,15 @@ claims.json        checks on each comparison
 ## Rebuild the data
 
 `_data/build/fetch_mfg_baseline.py` supplies the private payroll and employment rows.
-`_data/build/derive_rest.py` derives the weekly comparisons from the saved QCEW pull.
+`python3 _data/build/derive_wages.py <qcew.json>` derives the weekly comparisons from a saved QCEW pull.
 Run the checks from the repository root with `python3 _data/build/verify_claims.py wages`.
 
 ## Which factories enter the comparison
 
 The opening counts use private manufacturing outside both broad industries. In the
 weekly comparison, the private manufacturing average includes both. Its median ratio
-to the all-jobs county average across the twelve counties is 1.25×. Of 51 published
-pairings, 19 of 23 chemical pairings and 4 of 28 plastics and rubber pairings beat that
+to the all-jobs county average across the eighteen counties is 1.25×. Of 67 published
+pairings, 24 of 30 chemical pairings and 5 of 37 plastics and rubber pairings beat that
 broader factory average. The six codes are 325, 3252, 3255, 326, 3261 and 3262.
 
 ## Read before quoting anything from this page
@@ -74,16 +78,16 @@ broader factory average. The six codes are 325, 3252, 3255, 326, 3261 and 3262.
   The manufacturing comparison uses private ownership on both industry sides.
 - Average weekly wage moves with hours and occupational mix, not only pay rates. A plant on
   overtime looks like a pay rise.
-- Withheld cells are absent, not zero, which is why 2025 has 51 rows and not 72 (6 tracked
-  industries × 12 counties); across 2015–2025 a year carries 48–58 rows.
+- Withheld cells are absent, not zero, which is why 2025 has 67 rows and not 108 (6 tracked
+  industries × 18 counties); across 2015–2025 a year carries 64–74 rows.
 - **Parent/child overlap:** the data ship industry families (325 chemical mfg, 326 plastics &
   rubber) alongside their disclosed sub-industries (3252, 3255, 3261, 3262), so a county can
-  appear at both levels and the 51 cells are not 51 separate places. Counted at each
-  county’s finest disclosed level, 27 of 35 pay above the county average, or 77%.
-  Across all published pairings, 40 of 51 do, or 78%. The finer cut drops jobs
+  appear at both levels and the 67 cells are not 67 separate places. Counted at each
+  county’s finest disclosed level, 38 of 47 pay above the county average, or 81%.
+  Across all published pairings, 54 of 67 do, also 81%. The finer cut drops jobs
   where only some subgroups have published figures.
 - Weekly pay fell short of the national private average for the same industry in
-  44 of 51 cases. The median ratio across all 51 was 0.88×.
+  59 of 67 cases. The median ratio across all 67 was 0.83×.
 
 ## What a paycheck comparison tells us
 

@@ -2,7 +2,7 @@
 """Apply three corrections to the shipped wages and churn data files (14 December 2026).
 
 WHY A PATCH AND NOT A REBUILD, the argument qcew_2025_vintage_patch.py makes. The files are
-written by derive_rest.py (wages.json, churn.json) and fetch_mfg_baseline.py (mfg.json). The
+written by derive_rest.py (churn.json; wages.json until derive_wages.py on 2026-12-24) and fetch_mfg_baseline.py (mfg.json). The
 first reads qcew.json and qwi.json, build caches that are not in this repository (see
 .gitignore and _data/REBUILDING.md), and one run also rewrites four other pages' files with
 older prose; the second fetches live and would re-date the August factory baselines. Both
@@ -35,7 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 CHECK = "--check" in sys.argv
 
-# Both strings are copied into derive_rest.py; test_wages_churn_notes.py compares them.
+# The strings are copied into derive_wages.py and derive_rest.py; test_wages_churn_notes.py compares them.
 WAGES_ROW = ("one (year, area, NAICS) cell; weekly_wage is average weekly wage per covered job, "
              "not a salary and not per person")
 CHURN_ROW = ("one quarter summed across twelve counties, or one county across four quarters; "

@@ -4,7 +4,7 @@
  "_note": "This page restates a number from every page it links to, so every claim here re-runs against THAT PAGE'S OWN shipped data file and then checks the derived file this page renders from against the same recomputation. A correction upstream fails this page's gate instead of leaving a stale tile behind, and a derive script that was not re-run fails it too. The pattern is index/claims.json's; the paths climb out of cluster-health/data/ on purpose.",
  "data": {
   "h": "health.json",
-  "wg": "../../wages/data/wages.json",
+  "wg": "../../_data/reference/wages-pic12.json",
   "lq": "../../_data/reference/lq-pic12.json",
   "occ": "../../occupations/data/viz-data.json",
   "fed": "../../federal-money/data/federal.json",
@@ -97,7 +97,7 @@
   {
    "id": "scale-level",
    "text": "Scale tile: 24,032 jobs in the three-industry measurement register across the twelve counties in 2025, counted in 24 of the 36 industry-county cells.",
-   "source": "BLS QCEW annual averages, NAICS 3252 + 3255 + 326, PIC-12, via wages/data/wages.json",
+   "source": "BLS QCEW annual averages, NAICS 3252 + 3255 + 326, PIC-12, via _data/reference/wages-pic12.json",
    "assert": "(lambda rows, ly: tofixed(sum(r['emp'] for r in rows if r['year'] == ly), 0) == '24032' and len([r for r in rows if r['year'] == ly]) == 24 and len(set(r['area'] for r in rows)) * 3 == 36)([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], max(r['year'] for r in D['wg']['trend'])) and D['h']['tiles'][0]['value'] == '24,032' and D['h']['register']['possible_cells'] == 36",
    "actual": "(sum(r['emp'] for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326') and r['year'] == max(x['year'] for x in D['wg']['trend'])), D['h']['tiles'][0]['value'])",
    "falsified_if": "A QCEW revision moves the register total by one job, BLS discloses or withholds one more cell, or derive_health.py is not re-run after either. The hero prints the total to the job, so the tolerance is zero."
@@ -105,7 +105,7 @@
   {
    "id": "scale-withheld-is-not-zero",
    "text": "Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.",
-   "source": "BLS QCEW disclosure behaviour, via wages/data/wages.json and _data/reference/lq-pic12.json",
+   "source": "BLS QCEW disclosure behaviour, via _data/reference/wages-pic12.json and _data/reference/lq-pic12.json",
    "assert": "(lambda w, cs, comp: len(w) == 24 and len(cs) == 36 and len(set((r['area'],r['naics']) for r in cs)) == 36 and sorted((r['area'],r['naics']) for r in w) == sorted((r['area'],r['naics']) for r in cs if r['emp'] is not None) and sum(r['suppressed'] for r in cs) == sum(r['counties_suppressed'] for r in comp) == 10 and sum(r['emp'] is None and not r['suppressed'] for r in cs) == sum(r['counties_no_row'] for r in comp) == 2 and max(r['year'] for r in D['wg']['trend']) == max(r['year'] for r in D['lq']['composite']) == 2025 and D['h']['tiles'][0]['reading'].endswith('The count is a floor. The bureau withheld 10 of the 36 county-industry figures. For 2 combinations, there is no row in the bureau’s file.') and D['h']['tiles'][0]['blind'] == 'Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.')([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['composite'] if r['register'] == 'core' and r['year'] == 2025])",
    "actual": "(lambda w, cs: (len(w), sum(r['suppressed'] for r in cs), sum(r['emp'] is None and not r['suppressed'] for r in cs)))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025])",
    "falsified_if": "The wage and concentration files disagree on the published rows, the disclosure split changes, or the reading, limit or glossary prints a stale split."
@@ -113,7 +113,7 @@
   {
    "id": "scale-direction",
    "text": "Scale tile: three-industry employment fell for a third straight year, and the fall on the fixed disclosed county-industry set is 800 jobs, 3.3 percent.",
-   "source": "BLS QCEW annual averages, cells present in all eleven years, via wages/data/wages.json",
+   "source": "BLS QCEW annual averages, cells present in all eleven years, via _data/reference/wages-pic12.json",
    "assert": "(lambda rows, ys: (lambda bal: bal[ys[-1]] - bal[ys[-2]] == -800 and bal[ys[-2]] < bal[ys[-3]] and bal[ys[-3]] < bal[ys[-4]] and bal[ys[-4]] > bal[ys[-5]] and tofixed((bal[ys[-1]] / bal[ys[-2]] - 1) * 100, 1) == '-3.3')({y: sum(r['emp'] for r in rows if r['year'] == y and len(set(q['year'] for q in rows if q['area'] == r['area'] and q['naics'] == r['naics'])) == len(ys)) for y in ys}))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], sorted(set(r['year'] for r in D['wg']['trend']))) and D['h']['tiles'][0]['direction']['value'] == -800 and D['h']['tiles'][0]['direction']['streak'] == 3",
    "actual": "(D['h']['tiles'][0]['direction'], [(r['year'], r['balanced']) for r in D['h']['register']['disclosed']][-5:])",
    "falsified_if": "Any revision that turns one of the three falls into a rise, or moves the latest step off exactly 800 jobs. The streak is counted on the balanced panel, so a disclosure change alone cannot create or destroy it; a real revision can."
@@ -121,7 +121,7 @@
   {
    "id": "scale-band",
    "text": "Scale tile: the 800-job fall is larger than seven of the nine earlier year-to-year moves. A typical year moves 341 jobs; the furthest it has ever moved is 1,047.",
-   "source": "Derived in cluster-health/derive_health.py from the balanced panel in wages/data/wages.json",
+   "source": "Derived in cluster-health/derive_health.py from the balanced panel in _data/reference/wages-pic12.json",
    "assert": "D['h']['tiles'][0]['band']['median_prior'] == 341 and D['h']['tiles'][0]['band']['max_prior'] == 1047 and D['h']['tiles'][0]['band']['beats'] == 7 and D['h']['tiles'][0]['band']['n_prior'] == 9 and D['h']['tiles'][0]['band']['verdict'] == 'above' and abs(D['h']['tiles'][0]['band']['typicals'] - 800 / 341) < 0.001",
    "actual": "D['h']['tiles'][0]['band']",
    "falsified_if": "Any revision to any year of the balanced panel. This is the claim most exposed to a routine QCEW refresh, because it depends on every year in the series and not only on the latest two.",
@@ -130,7 +130,7 @@
   {
    "id": "scale-drivers",
    "text": "Scale driver strip: plastics and rubber products lost 824 jobs with all twelve counties disclosed in both years, while resin and synthetic rubber gained 465 with a county returning to disclosure, from four counties to five. Paint lost 395 across seven published counties in each year, but not the same seven: Lorain was withheld and Geauga published, and on the six published in both years paint fell 30. Until 2026-11-01 the paint row said 'the same count as last year', which read as jobs unchanged. Since 2026-11-02 the row also says the change compares each year's published counties, so the 395, most of it Lorain's 465 withheld, is not read as a fall on one fixed set.",
-   "source": "BLS QCEW annual averages by NAICS, via wages/data/wages.json",
+   "source": "BLS QCEW annual averages by NAICS, via _data/reference/wages-pic12.json",
    "assert": "(lambda rows, ly: (lambda g: g('326', ly) - g('326', ly - 1) == -824 and g('3252', ly) - g('3252', ly - 1) == 465)(lambda n, y: sum(r['emp'] for r in rows if r['naics'] == n and r['year'] == y)) and len([r for r in rows if r['naics'] == '326' and r['year'] == ly]) == 12 and len([r for r in rows if r['naics'] == '326' and r['year'] == ly - 1]) == 12 and len([r for r in rows if r['naics'] == '3252' and r['year'] == ly]) == 5 and len([r for r in rows if r['naics'] == '3252' and r['year'] == ly - 1]) == 4 and (lambda pc: sorted(set(pc(ly - 1)) - set(pc(ly))) == ['Lorain'] and sorted(set(pc(ly)) - set(pc(ly - 1))) == ['Geauga'] and len(pc(ly)) == 7 and sum(pc(ly).values()) - sum(pc(ly - 1).values()) == -395 and sum(pc(ly)[c] - pc(ly - 1)[c] for c in set(pc(ly)) & set(pc(ly - 1))) == -30)(lambda y: {r['name']: r['emp'] for r in rows if r['naics'] == '3255' and r['year'] == y}) and one(d['note'] for d in D['h']['tiles'][0]['drivers'] if d['label'].startswith('Paint')) == '4,257 jobs across seven published counties; the change compares each year’s published counties, which differ: Lorain was withheld and Geauga published, and on the six in both years paint fell 30')([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], max(r['year'] for r in D['wg']['trend']))",
    "actual": "[(t['label'], t['value'], t['note'][:40]) for t in D['h']['tiles'][0]['drivers']]",
    "falsified_if": "The resin driver's note says the rise is partly the bureau publishing more. That sentence dies the moment the disclosed-county count for 3252 is the same in both years, whatever the employment change does."
@@ -162,7 +162,7 @@
   {
    "id": "pay-two-sided",
    "text": "Job quality tile: median ratios across the 24 published county-industry average wages are 1.24 times the county all-industry average and 0.90 times the same industry's national average. These are group-average wage comparisons, not individual pay ratios.",
-   "source": "BLS QCEW 2025 annual averages, county by NAICS, via wages/data/wages.json",
+   "source": "BLS QCEW 2025 annual averages, county by NAICS, via _data/reference/wages-pic12.json",
    "assert": "(lambda rows, med: len(rows) == 24 and abs(med([r['vs_local_all'] for r in rows]) - 1.2375) <= 0.0005 and abs(med([r['vs_us'] for r in rows]) - 0.8952) <= 0.0005 and len([r for r in rows if r['vs_local_all'] > 1]) == 20 and len([r for r in rows if r['vs_us'] >= 1]) == 5)([r for r in D['wg']['latest_rows'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], (lambda a: (lambda s, n: s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2)(sorted(a), len(a)))) and D['h']['tiles'][2]['value'] == '1.24\u00d7 / 0.90\u00d7' and 1.20 <= float(D['h']['tiles'][2]['value_parts'][0]['v'].rstrip('\u00d7')) <= 1.30 and 0.85 <= float(D['h']['tiles'][2]['value_parts'][1]['v'].rstrip('\u00d7')) <= 0.95",
    "actual": "(len([r for r in D['wg']['latest_rows'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')]), D['h']['tiles'][2]['value'])",
    "falsified_if": "A QCEW wage revision moving either median off its printed two decimals, or a change from the three-code register basis (NAICS 3252, 3255 and 326). These unweighted medians describe county-industry average-wage ratios, not a typical individual job."
@@ -170,7 +170,7 @@
   {
    "id": "pay-overlap",
    "text": "Job quality tile: 15 of the 24 published county-industry pairings, holding 12,900 of the 24,032 jobs, have average wages above their county all-industry average and below their national industry average at the same time.",
-   "source": "BLS QCEW 2025 annual averages, via wages/data/wages.json",
+   "source": "BLS QCEW 2025 annual averages, via _data/reference/wages-pic12.json",
    "assert": "(lambda both, rows: len(both) == 15 and tofixed(sum(r['emp'] for r in both), 0) == '12900' and tofixed(sum(r['emp'] for r in rows), 0) == '24032')([r for r in D['wg']['latest_rows'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326') and r['vs_local_all'] > 1 and r['vs_us'] < 1], [r for r in D['wg']['latest_rows'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')])",
    "actual": "(len([r for r in D['wg']['latest_rows'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326') and r['vs_local_all'] > 1 and r['vs_us'] < 1]), sum(r['emp'] for r in D['wg']['latest_rows'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326') and r['vs_local_all'] > 1 and r['vs_us'] < 1))",
    "falsified_if": "One cell crossing either line. This is also the internal-consistency check between the two tiles: the job total here is the same 24,032 the scale tile prints, computed from a different table in the same file."
@@ -178,7 +178,7 @@
   {
    "id": "pay-move",
    "text": "Job quality tile: the national side rose 0.034, from 0.861 to 0.895, a move larger than five of its nine earlier ones.",
-   "source": "County weekly wage divided by the same industry's U.S. weekly wage, both from wages/data/wages.json",
+   "source": "County weekly wage divided by the same industry's U.S. weekly wage, both from _data/reference/wages-pic12.json",
    "assert": "(lambda rows, us, med: (lambda ratio: abs(ratio(2025) - 0.8952) <= 0.0005 and abs(ratio(2024) - 0.8612) <= 0.0005 and abs(round(ratio(2025) - ratio(2024), 3) - 0.034) <= 0.0005)(lambda y: med([r['weekly_wage'] / one(u for u in us if u['year'] == y and u['naics'] == r['naics'])['weekly_wage'] for r in rows if r['year'] == y])))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], [r for r in D['wg']['trend'] if r['area'] == 'US000' and r['naics'] in ('3252', '3255', '326')], (lambda a: (lambda s, n: s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2)(sorted(a), len(a)))) and D['h']['tiles'][2]['band']['beats'] == 5 and D['h']['tiles'][2]['band']['n_prior'] == 9",
    "actual": "D['h']['tiles'][2]['band']",
    "falsified_if": "A wage revision on either side of the ratio. The band is built on the same statistic the tile prints, a median across disclosed cells, so a change of statistic would falsify it as surely as a change of data. [2026-09-01: the 0.034 move was printed in the chart caption and asserted nowhere. tools/furniture.mjs found it: it was the one number on the whole site stated only inside chart furniture, derived from two figures the caption prints but itself unchecked. The assertion now reads the difference rather than only the endpoints.]"
@@ -268,7 +268,7 @@
   {
    "id": "human-scale-translation",
    "text": "The translation under the last band: 800 jobs is close to the whole disclosed plastics-and-rubber payroll of Lorain County, 896 jobs, and BioVerde's $11.1M is the largest of the seven signed awards.",
-   "source": "wages/data/wages.json for the county payroll; funding-map/data/funding.json for the award",
+   "source": "_data/reference/wages-pic12.json for the county payroll; funding-map/data/funding.json for the award",
    "assert": "(lambda rows: one(r for r in rows if r['name'] == 'Lorain')['emp'] == 896 and min(rows, key=lambda r: abs(r['emp'] - 800))['name'] == 'Lorain')([r for r in D['wg']['trend'] if r['year'] == 2025 and r['naics'] == '326' and r['area'] != 'US000']) and D['h']['human_scale']['largest_award'] == 11122386 and D['h']['human_scale']['largest_award_name'] == 'BioVerde'",
    "actual": "(D['h']['human_scale'], sorted((r['name'], r['emp']) for r in D['wg']['trend'] if r['year'] == 2025 and r['naics'] == '326' and r['area'] != 'US000'))",
    "falsified_if": "A revision moving another county's plastics-and-rubber payroll nearer to the size of the loss, which would make Lorain the wrong comparison. The county is picked by the data rather than chosen, so the sentence has to be regenerated rather than edited."
@@ -284,7 +284,7 @@
   {
    "id": "footprint-is-twelve-counties",
    "text": "Regional employment, wage, concentration and contracting figures use PIC's twelve-county footprint. The opening's Ohio, US and neighboring-state comparators are labelled separately; the wider fourteen-county regional definition is not mixed into the PIC total.",
-   "source": "footprint blocks in wages/data/wages.json, _data/reference/lq-pic12.json and federal-money/data/federal.json",
+   "source": "footprint blocks in _data/reference/wages-pic12.json, _data/reference/lq-pic12.json and federal-money/data/federal.json",
    "assert": "D['wg']['meta']['footprint']['n'] == 12 and D['lq']['meta']['footprint']['n'] == 12 and D['fed']['meta']['footprint']['n'] == 12 and D['h']['meta']['footprint']['n'] == 12 and D['wg']['meta']['footprint']['counties'] == D['h']['meta']['footprint']['counties']",
    "actual": "(D['h']['meta']['footprint']['n'], len(D['h']['meta']['footprint']['counties']))",
    "falsified_if": "Any source page moving to a different county set. The dashboard copies its footprint block from the wages file rather than declaring one, so a divergence upstream shows up here as a failed assertion instead of as two pages quietly counting different places."
@@ -292,7 +292,7 @@
   {
    "id": "scale-three-year-run",
    "text": "Scale tile history: on the 21 county-industry figures published in every year, the three industries held 25,281 jobs in 2023, 24,259 in 2024 and 23,459 in 2025, three consecutive falls.",
-   "source": "BLS QCEW annual averages, the cells present in all eleven years, via wages/data/wages.json",
+   "source": "BLS QCEW annual averages, the cells present in all eleven years, via _data/reference/wages-pic12.json",
    "assert": "(lambda rows, ys: (lambda bal: [bal[y] for y in ys[-3:]] == [25281, 24259, 23459] and bal[ys[-1]] < bal[ys[-2]] < bal[ys[-3]] < bal[ys[-4]])({y: sum(r['emp'] for r in rows if r['year'] == y and len(set(q['year'] for q in rows if q['area'] == r['area'] and q['naics'] == r['naics'])) == len(ys)) for y in ys}))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], sorted(set(r['year'] for r in D['wg']['trend']))) and [r['balanced'] for r in D['h']['register']['disclosed'][-3:]] == [25281, 24259, 23459]",
    "actual": "[(r['year'], r['balanced']) for r in D['h']['register']['disclosed'][-4:]]",
    "falsified_if": "Any QCEW revision moving one of the three printed totals off the job, or turning one of the three falls into a rise. The headline says a third straight year and these are the only three numbers on the page that show it, so the tolerance is zero on each."
@@ -308,7 +308,7 @@
   {
    "id": "scale-drivers-do-not-sum",
    "text": "Scale driver strip: the three industry changes add to a fall of 754 across every county published this year, while the headline 800 is measured on the smaller set published in both years, so the three do not sum to it.",
-   "source": "BLS QCEW annual averages, all disclosed cells against the balanced panel, via wages/data/wages.json",
+   "source": "BLS QCEW annual averages, all disclosed cells against the balanced panel, via _data/reference/wages-pic12.json",
    "assert": "(lambda rows, ys: tofixed(sum(r['emp'] for r in rows if r['year'] == ys[-1]) - sum(r['emp'] for r in rows if r['year'] == ys[-2]), 0) == '-754')([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], sorted(set(r['year'] for r in D['wg']['trend']))) and D['h']['tiles'][0]['direction']['raw'] == -754 and D['h']['tiles'][0]['direction']['value'] == -800 and '754' in D['h']['tiles'][0]['drivers_note'] and '800' in D['h']['tiles'][0]['drivers_note']",
    "actual": "(D['h']['tiles'][0]['direction']['raw'], D['h']['tiles'][0]['direction']['value'], [d['value'] for d in D['h']['tiles'][0]['drivers']])",
    "falsified_if": "Either total moving, or the two coming to agree. If a disclosure change ever made the all-cells and balanced-panel falls identical, the note explaining why they differ would be describing a difference that is not there."
@@ -332,7 +332,7 @@
   {
    "id": "two-bases-for-the-same-year",
    "text": "Scale tile: 24,032 is the three-industry total for all county figures published for 2025; 23,459 is the total for the 21 figures published in every year since 2015. Two bases, both labelled separately from the opening's NAICS326-only total.",
-   "source": "BLS QCEW annual averages, all published cells and the balanced panel, via wages/data/wages.json",
+   "source": "BLS QCEW annual averages, all published cells and the balanced panel, via _data/reference/wages-pic12.json",
    "assert": "(lambda rows, ys: (lambda lvl, bal: tofixed(lvl, 0) == '24032' and tofixed(bal, 0) == '23459' and tofixed(lvl, 0) != tofixed(bal, 0) and tofixed(D['h']['tiles'][0]['bases']['level']['value'], 0) == tofixed(lvl, 0) and tofixed(D['h']['tiles'][0]['bases']['trend']['value'], 0) == tofixed(bal, 0) and D['h']['tiles'][0]['bases']['level']['cells'] == len([r for r in rows if r['year'] == ys[-1]]) and D['h']['tiles'][0]['bases']['trend']['cells'] == 21 and D['h']['tiles'][0]['bases']['level']['label'] != D['h']['tiles'][0]['bases']['trend']['label'] and D['h']['tiles'][0]['bases']['level']['display'] in D['h']['tiles'][0]['reading'] and D['h']['tiles'][0]['bases']['trend']['display'] in D['h']['tiles'][0]['means'])(sum(r['emp'] for r in rows if r['year'] == ys[-1]), sum(r['emp'] for r in rows if r['year'] == ys[-1] and len(set(q['year'] for q in rows if q['area'] == r['area'] and q['naics'] == r['naics'])) == len(ys))))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], sorted(set(r['year'] for r in D['wg']['trend'])))",
    "actual": "(D['h']['tiles'][0]['bases']['level'], D['h']['tiles'][0]['bases']['trend'])",
    "falsified_if": "The two totals coming to agree, which would mean every county figure was published in every year and the distinction had gone; or either figure appearing on the page without its basis named. A reader met both unlabelled and read them as a contradiction."
@@ -348,7 +348,7 @@
   {
    "id": "standing-scale",
    "text": "Standing chart and Scale tile: on the balanced panel, 23,459 in 2025 is the lowest of the eleven published years, against a high of 25,485 in 2022.",
-   "source": "BLS QCEW annual averages, balanced panel, via wages/data/wages.json",
+   "source": "BLS QCEW annual averages, balanced panel, via _data/reference/wages-pic12.json",
    "assert": "(lambda bal, s: s['value'] == min(bal.values()) and s['low']['value'] == min(bal.values()) and s['low']['year'] == 2025 and s['high']['value'] == max(bal.values()) and s['high']['year'] == 2022 and s['position'] == 0.0 and s['rank_from_low'] == 1 and s['n_years'] == len(bal) == 11 and s['better_end'] == 'high')((lambda rows, ys: {y: sum(r['emp'] for r in rows if r['year'] == y and len(set(q['year'] for q in rows if q['area'] == r['area'] and q['naics'] == r['naics'])) == len(ys)) for y in ys})([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], sorted(set(r['year'] for r in D['wg']['trend']))), D['h']['tiles'][0]['standing'])",
    "actual": "D['h']['tiles'][0]['standing']",
    "falsified_if": "Any revision lifting 2025 off the floor of its own eleven years, at which point the standfirst, the chart and the closer all say the wrong thing together. The rank is exact and carries no tolerance."
@@ -364,7 +364,7 @@
   {
    "id": "standing-pay-top-of-range-is-not-parity",
    "text": "Standing chart and Job quality tile: the median county-industry wage ratio against the national industry average is at the highest of its eleven published years and under 1.0 in every one of them, so a range position is not a grade.",
-   "source": "BLS QCEW weekly wages, local cells against the same industry nationally, via wages/data/wages.json",
+   "source": "BLS QCEW weekly wages, local cells against the same industry nationally, via _data/reference/wages-pic12.json",
    "assert": "(lambda ser, s: s['position'] == 1.0 and s['rank_from_low'] == s['n_years'] == 11 and s['better_end'] == 'high' and abs(s['value'] - max(ser.values())) < 1e-6 and all(v < 1.0 for v in ser.values()) and abs(s['low']['value'] - min(ser.values())) < 1e-6 and s['low']['year'] == 2015)((lambda rows, ys: (lambda us: {y: (lambda v: sorted(v)[len(v) // 2] if len(v) % 2 else (sorted(v)[len(v) // 2 - 1] + sorted(v)[len(v) // 2]) / 2)([r['weekly_wage'] / us[(y, r['naics'])] for r in rows if r['year'] == y]) for y in ys})({(r['year'], r['naics']): r['weekly_wage'] for r in D['wg']['trend'] if r['area'] == 'US000' and r['naics'] in ('3252', '3255', '326')}))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252', '3255', '326')], sorted(set(r['year'] for r in D['wg']['trend']))), D['h']['tiles'][2]['standing'])",
    "actual": "D['h']['tiles'][2]['standing']",
    "falsified_if": "The ratio reaching or passing 1.0 in any published year, at which point 'the best year in this range is still a year paying less than the country' is false and the note that uses this row as its worked example has to be rewritten."

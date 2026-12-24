@@ -1,7 +1,7 @@
 {
  "_readme": [
   "WHY THE JOB COUNTS DIFFER (DECISIONS.md, W4, 7 October 2026). Five stories print seven job",
-  "totals, six for the twelve PIC-12 counties and one, Concentration's, for the eighteen of PIC-18. The hub renders this file as a seven-row table",
+  "totals, five for the twelve PIC-12 counties and two, Concentration's and Wages', for the eighteen of PIC-18. The hub renders this file as a seven-row table",
   "(PV.jobCounts, index/#job-counts), and a story whose number is a row here prints a one-line",
   "link to it at the foot of that number (PV.differsLink) once its row is marked linked.",
   "Each row names the story's claim that prints the total. verify_consistency.py [jobcounts]",
@@ -73,8 +73,8 @@
    "linked": true
   },
   {
-   "total": "33,529",
-   "industry": "All chemical manufacturing plus plastics and rubber (NAICS 325 and 326), counted once",
+   "total": "38,899",
+   "industry": "All chemical manufacturing plus plastics and rubber (NAICS 325 and 326), counted once, in the eighteen PIC-18 counties; a floor, because some counties are withheld",
    "year": "2025",
    "source": "BLS payroll census (QCEW)",
    "story": "wages",

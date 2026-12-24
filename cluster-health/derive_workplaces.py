@@ -60,7 +60,7 @@ def build(source_dir):
     if not peers.get('meta', {}).get('row', '').startswith(
             'one (year, area, NAICS) annual-average cell, private ownership.'):
         raise ValueError('Peer extract must declare its legacy private ownership scope')
-    wages = json.loads((HERE.parent / 'wages/data/wages.json').read_text(encoding='utf-8'))
+    wages = json.loads((HERE.parent / '_data/reference/wages-pic12.json').read_text(encoding='utf-8'))
     names = wages['meta']['footprint']['counties']
     areas = {r['area']: r['area_name'] for r in raw if r['area_name'] in names}
     if len(areas) != 12 or set(areas.values()) != set(names):

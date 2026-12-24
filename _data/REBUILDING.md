@@ -85,7 +85,7 @@ revisions and release-year changes can legitimately move results.
 | `federal-money/data/federal.json` | `derive_rest.py` | Data exact; `meta` prose older. |
 | `federal-money/data/awards.json` | `fetch_fed_awards.py` → `derive_fed_awards.py` | **Exact by construction** — committed from the first end-to-end run, 2026-08-31. The fetch is keyless, so a clean clone can re-run it; a refetch will differ wherever USAspending has since restated an award, and the fetcher fails loudly below its 4,000-row probe floor rather than writing a truncated register. |
 | `revisions/data/revisions.json` | `derive_rest.py` | Data exact; `meta` prose older. |
-| `wages/data/wages.json` | `derive_rest.py` | Data exact; `meta` prose older. |
+| `wages/data/wages.json` | `derive_wages.py` | Data and `meta` both come from the script since 2026-12-24 (PIC-18). `_data/reference/wages-pic12.json` is the last PIC-12 file, kept unchanged for Cluster health and Sources; delete it when neither reads it. |
 | `cost-scissors/data/scissors.json` | `derive_rest.py` | **Stale.** Output has no `deflator` block; the page ships one. |
 | `laborshed/data/bench.json` | `derive_laborshed_bench.py` | **Stale.** `regions` differs from the shipped file. |
 | `occupations/data/viz-data.json` | `derive_occupations.py` | Rebuilt in anger on 2026-08-31; see that commit. |

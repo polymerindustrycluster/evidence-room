@@ -26,7 +26,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
-from footprints import PIC12  # noqa: E402
+from footprints import PIC18  # noqa: E402
 
 YEAR = 2025
 TREND_YEARS = [2022, 2023, 2024, 2025]
@@ -47,7 +47,7 @@ def pick(rs, industry, own="5"):
 
 
 mfg = {}
-for fips, name in sorted(PIC12.items(), key=lambda kv: kv[1]):
+for fips, name in sorted(PIC18.items(), key=lambda kv: kv[1]):
     rs = rows(fips, YEAR)
     m = pick(rs, "31-33")
     a = pick(rs, "10", own="0")

@@ -37,7 +37,7 @@ TRAPS
     the pages already carry. They are checked for completeness at build time and the
     build fails if a source is missing one, because a registry that silently drops the
     "what it cannot tell you" line drops the most useful line on the page.
-  - THE DOUBLE-COUNT FIGURES COME FROM wages/data/wages.json, not from this file. If
+  - THE DOUBLE-COUNT FIGURES COME FROM _data/reference/wages-pic12.json, not from this file. If
     that page’s data is refetched, these move, and the claims on sources/ are meant to
     fail rather than quietly disagree with the page they were learned from.
   - 326 IS NOT ALWAYS 3261 + 3262 ACROSS COUNTIES. Within a county where all three are
@@ -604,7 +604,9 @@ def build():
     }
 
     # ------------------------------------------------- the industry-code decision
-    W = load(WEB, "wages", "data", "wages.json")
+    # The recipes work one twelve-county table through. The pay page moved to PIC-18 on 2026-12-24;
+    # this is the table it published until then, kept whole so every step still lands.
+    W = load(WEB, "_data", "reference", "wages-pic12.json")
     rows = [r for r in W["latest_rows"] if r.get("vs_local_all")]
     emp = {}
     npairs = {}
@@ -1051,7 +1053,7 @@ def build():
     #
     # Every number below is read from the pay page's own shipped file, so this recipe
     # cannot teach a value that page has stopped publishing.
-    WG = load(WEB, "wages", "data", "wages.json")
+    WG = W
     pay_rows = [r for r in WG["latest_rows"] if r.get("vs_local_all")]
     pay_naics = sorted({r["naics"] for r in pay_rows})
     pay_counties = sorted({r["name"] for r in pay_rows})
