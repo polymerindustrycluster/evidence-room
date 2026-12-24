@@ -11,6 +11,18 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Laborshed moves from PIC-12 to PIC-18, *laborshed, index, key-figures, sources*
+
+**Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. In 2022 residents of the eighteen held 89.2 percent of the jobs there (1,711,804 of 1,918,149); for the twelve it was 87.8 percent. Both figures are for 2022, so the rise comes from the wider region, not from a change in where people live or work. Still no county’s own residents held 70 percent.
+
+The page said every county drew more from the rest of the region than from beyond it. That is no longer true: in Richland and Tuscarawas, people from beyond the eighteen held more of the jobs than residents of the other seventeen did. Seven counties, not four, are under half: Ashland, Erie and Huron join Geauga, Medina, Portage and Summit. In 12 of 18 counties, not 8 of 12, one other county’s residents held at least one job in ten.
+
+County figures now count every home-work county pair, not only the 4,000 largest. That lowers ten of the first twelve counties’ shares by 0.1 or 0.2 of a point: Summit reads 48.3 percent, not 48.4, and Wayne 52.1, not 52.3. The Census revised none of the twelve-county counts. The both-directions download and the methods box said residents’ jobs included Michigan. The Census has published no 2022 file for Michigan, so no figure ever included it, and the page no longer says so. In the outside download, “adjacent” now means sharing a border with one of the eighteen.
+
+The front page and Key figures carry the new figure. Sources keeps the twelve-county example in its labour-shed recipe and now says so; its list of gaps counts nine origin counties with no place name, not twelve.
+
+Affected pages: *laborshed, index, key-figures, sources*.
+
 ## 2026-12-24 — Wages move from PIC-12 to PIC-18, *wages, index, key-figures, sources*
 
 **Correction, 24 December 2026:** This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. In 2025 chemicals outpaid other factories in 14 of 15 comparable counties, not 10 of 11; plastics and rubber still did so in three. The bureau withholds plastics and rubber in Erie and Richland, so those two cannot be compared; against all private factories there, chemical pay was 0.99× and 0.82×. The closing line said chemical pay trailed other factories “in just one place, Stark County”; it now says one of the 15 comparable counties.

@@ -954,7 +954,7 @@
     ],
     [
      "geography",
-     "work end bounded to PIC-12 for the commute matrix; home end bounded to PIC-12 for the reciprocal"
+     "work end bounded to PIC-18 for the commute matrix; home end bounded to PIC-18 for the reciprocal. Until 2026-12-24 both used PIC-12, and the worked example on the sources page still does. Census has published no 2022 file for Michigan, so the reciprocal has no jobs there."
     ],
     [
      "note",
@@ -2833,7 +2833,7 @@
    "wages"
   ],
   "n_build_scripts": 72,
-  "catalog_generated": "2026-12-24 20:41"
+  "catalog_generated": "2026-09-12 19:16"
  },
  "statuses": {
   "about": "PUBLISHED",
@@ -4296,9 +4296,9 @@
   {
    "id": "county-names",
    "page": "laborshed",
-   "what": "Twelve origin counties have no place name",
-   "n": 12,
-   "jobs": 31433,
+   "what": "Nine origin counties have no place name",
+   "n": 9,
+   "jobs": 27092,
    "why": "The two local footprints are named and numbered on this page, but these origins are anywhere in the country and no NATIONAL county FIPS-to-name crosswalk ships in this repository, so those rows print a five-digit code a reader cannot use.",
    "close": "Add a national county crosswalk to the build. LEHD publishes a per-state geography crosswalk beside the LODES files, and the Census gazetteer is the other option; check that whichever is chosen covers out-of-state origins before wiring it in."
   },

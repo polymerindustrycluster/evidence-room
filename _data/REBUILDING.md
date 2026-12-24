@@ -87,7 +87,7 @@ revisions and release-year changes can legitimately move results.
 | `revisions/data/revisions.json` | `derive_rest.py` | Data exact; `meta` prose older. |
 | `wages/data/wages.json` | `derive_wages.py` | Data and `meta` both come from the script since 2026-12-24 (PIC-18). `_data/reference/wages-pic12.json` is the last PIC-12 file, kept unchanged for Cluster health and Sources; delete it when neither reads it. |
 | `cost-scissors/data/scissors.json` | `derive_rest.py` | **Stale.** Output has no `deflator` block; the page ships one. |
-| `laborshed/data/bench.json` | `derive_laborshed_bench.py` | **Stale.** `regions` differs from the shipped file. |
+| `laborshed/data/laborshed.json`, `laborshed/data/bench.json` | `derive_laborshed_bench.py`, then `derive_laborshed.py` | Data and `meta` both come from the scripts since 2026-12-24 (PIC-18). `_data/reference/laborshed-pic12.json` and `laborshed-bench-pic12.json` are the last PIC-12 files, kept unchanged for the Sources recipe; delete them when it no longer reads them. The bench file there also holds the retired peer comparison. |
 | `occupations/data/viz-data.json` | `derive_occupations.py` | Rebuilt in anger on 2026-08-31; see that commit. |
 | `peers/data/peers.json` | `derive_peers.py` | Rebuilt 2026-08-31. Needs `peers.json` in the build cache; `fetch_peers.py` now ships. |
 

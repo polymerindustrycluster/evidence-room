@@ -1733,6 +1733,14 @@
   ],
   "index": [
    {
+    "id": "2026-12-24-3",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Laborshed moves from PIC-12 to PIC-18, laborshed, index, key-figures, sources",
+    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-2",
     "date": "2026-12-24",
     "kind": "data",
@@ -1991,6 +1999,14 @@
   ],
   "key-figures": [
    {
+    "id": "2026-12-24-3",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Laborshed moves from PIC-12 to PIC-18, laborshed, index, key-figures, sources",
+    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-2",
     "date": "2026-12-24",
     "kind": "data",
@@ -2024,6 +2040,14 @@
    }
   ],
   "laborshed": [
+   {
+    "id": "2026-12-24-3",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Laborshed moves from PIC-12 to PIC-18, laborshed, index, key-figures, sources",
+    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
    {
     "id": "2026-12-14-24",
     "date": "2026-12-14",
@@ -3631,6 +3655,14 @@
   ],
   "sources": [
    {
+    "id": "2026-12-24-3",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Laborshed moves from PIC-12 to PIC-18, laborshed, index, key-figures, sources",
+    "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-2",
     "date": "2026-12-24",
     "kind": "data",
@@ -4720,7 +4752,8 @@
    "2026-09-28",
    "2026-11-18",
    "2026-12-10",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-24"
   ]
  }
 }

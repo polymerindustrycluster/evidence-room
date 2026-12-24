@@ -4,84 +4,140 @@
     "ls": "laborshed.json"
   },
   "kicker": true,
-  "quote": {"text": "In 2022, counting payroll jobs in all industries and workers from any state, residents of PIC-12, twelve Northeast Ohio counties, held 87.8 percent of the jobs there, while no county’s own residents held 70 percent of its jobs (Census Bureau job records, LEHD LODES8).", "claims": ["ls-no-county-is-a-market", "ls-region-is-a-market"]},
-  "key_figure": {"value": "87.8%", "label": "jobs held by PIC-12 residents", "claim": "ls-region-is-a-market"},
-  "glossary": {"terms": ["LODES", "PIC-12"]},
-  "plant": [{"text": "Plan on hiring across county lines: in 2022 no county’s own residents held 70 percent of its payroll jobs, counting every industry and workers from any state.", "claims": ["ls-no-county-is-a-market", "ls-not-the-cluster"]}, {"text": "Look first to the rest of the twelve, whose residents held more of each county’s jobs than outsiders did; residents of the twelve held 87.8 percent of the jobs in them.", "claims": ["ls-neighbors-beat-outside", "ls-region-is-a-market"]}],
+  "quote": {
+    "text": "In 2022, counting payroll jobs in all industries and workers from any state, residents of PIC-18, eighteen Northeast Ohio counties, held 89.2 percent of the jobs there, while no county’s own residents held 70 percent of its jobs (Census Bureau job records, LEHD LODES8).",
+    "claims": [
+      "ls-no-county-is-a-market",
+      "ls-region-is-a-market"
+    ]
+  },
+  "key_figure": {
+    "value": "89.2%",
+    "label": "jobs held by PIC-18 residents",
+    "claim": "ls-region-is-a-market"
+  },
+  "glossary": {
+    "terms": [
+      "LODES",
+      "PIC-18"
+    ]
+  },
+  "plant": [
+    {
+      "text": "Plan on hiring across county lines: in 2022 no county’s own residents held 70 percent of its payroll jobs, counting every industry and workers from any state.",
+      "claims": [
+        "ls-no-county-is-a-market",
+        "ls-not-the-cluster"
+      ]
+    },
+    {
+      "text": "Look first to the rest of the eighteen, whose residents held more jobs than outsiders did in every county but Richland and Tuscarawas; residents of the eighteen held 89.2 percent of the jobs in them.",
+      "claims": [
+        "ls-neighbors-beat-outside",
+        "ls-region-is-a-market"
+      ]
+    }
+  ],
   "claims": [
     {
       "id": "ls-no-county-is-a-market",
-      "text": "Not one of the twelve counties had 70 percent of its 2022 covered jobs held by its own residents, counting all industries and workers from any state (standfirst, opening chart title and 70% line, closer, plant box). County shares are computed once from job counts on the 4,000 largest home-work county pairs. The 2,552 jobs that cut leaves out are all held by people living outside the twelve (ls-tail-reconciles), so counting every pair can only lower a county's own share: the line holds on both counts.",
+      "text": "Not one of the eighteen counties had 70 percent of its 2022 covered jobs held by its own residents, counting all industries and workers from any state (standfirst, opening chart title and 70% line, closer, plant box). County shares are computed once from job counts over every home-work county pair.",
       "source": "derived: laborshed.json matrix, diagonal jobs over jobs_total per work county; LEHD LODES8 2022 JT00, Ohio main + aux, all industries",
-      "scope": {"industry": "all industries", "place": "PIC-12", "period": "2022", "source": "LEHD LODES8", "unchipped": "The standfirst names the year, the industry scope and the residence basis; the opening chart's source line names the source."},
-      "assert": "max([c for c in r['cells'] if c['diagonal']][0]['jobs'] / r['jobs_total'] for r in D['ls']['matrix']) < 0.70 and len(D['ls']['matrix']) == 12",
+      "scope": {
+        "industry": "all industries",
+        "place": "PIC-18",
+        "period": "2022",
+        "source": "LEHD LODES8",
+        "unchipped": "The standfirst names the year, the industry scope and the residence basis; the opening chart's source line names the source."
+      },
+      "assert": "max([c for c in r['cells'] if c['diagonal']][0]['jobs'] / r['jobs_total'] for r in D['ls']['matrix']) < 0.70 and len(D['ls']['matrix']) == 18 and D['ls']['meta']['footprint']['key'] == 'pic18'",
       "actual": "sorted(((r['work_name'], round([c for c in r['cells'] if c['diagonal']][0]['jobs'] / r['jobs_total'], 4)) for r in D['ls']['matrix']), key=lambda t: -t[1])[:2]",
       "falsified_if": "Any county's own residents hold 70 percent or more of its jobs.",
       "counts": [
-       {"figure": "70%", "noun": ["county", "counties"]}
+        {
+          "figure": "70%",
+          "noun": [
+            "county",
+            "counties"
+          ]
+        }
       ]
     },
     {
       "id": "ls-region-is-a-market",
-      "scope": {"industry": "all industries", "place": "PIC-12", "period": "2022", "source": "LEHD LODES8", "unchipped": "The standfirst names the industry scope, place and year; the opening chart's source line names the source. The key figure lives in this file, not in a tile."},
-      "text": "Residents of the twelve counties held 87.8 percent of the covered jobs in them in 2022: 1,524,279 of 1,735,169, every home-work county pair counted, workers from any state (headline, standfirst, opening chart's top bar, closer, plant box, quote).",
+      "scope": {
+        "industry": "all industries",
+        "place": "PIC-18",
+        "period": "2022",
+        "source": "LEHD LODES8",
+        "unchipped": "The standfirst names the industry scope, place and year; the opening chart's source line names the source. The key figure lives in this file, not in a tile."
+      },
+      "text": "Residents of the eighteen counties held 89.2 percent of the covered jobs in them in 2022: 1,711,804 of 1,918,149, every home-work county pair counted, workers from any state (headline, standfirst, opening chart's top bar, closer, plant box, quote).",
       "source": "LEHD LODES8 2022 JT00, Ohio main + aux, all industries; laborshed.json totals",
-      "assert": "(lambda T: T['home_inside_pic12'] == 1524279 and T['jobs_worked_in_pic12'] == 1735169 and tofixed(100 * T['home_inside_pic12'] / T['jobs_worked_in_pic12'], 1) == '87.8')(D['ls']['totals'])",
+      "assert": "(lambda T: T['home_inside_region'] == 1711804 and T['jobs_worked_in_region'] == 1918149 and tofixed(100 * T['home_inside_region'] / T['jobs_worked_in_region'], 1) == '89.2')(D['ls']['totals'])",
       "actual": "D['ls']['totals']",
-      "falsified_if": "A LODES revision moves the share off 87.8 at one decimal, or either total changes.",
-      "breaks_if": "Any one county’s own residents hold as large a share of its jobs as residents of the twelve hold of all the jobs in the twelve.",
-      "guards": "Twelve counties’ residents held 87.8% of jobs there",
+      "falsified_if": "A LODES revision moves the share off 89.2 at one decimal, or either total changes.",
+      "breaks_if": "Any one county’s own residents hold as large a share of its jobs as residents of the eighteen hold of all the jobs in the eighteen.",
+      "guards": "Eighteen counties’ residents held 89.2% of jobs there",
       "counts": [
-        {"figure": "87.8 percent", "noun": ["jobs in them", "jobs in the twelve counties", "jobs there", "every job"]}
+        {
+          "figure": "89.2 percent",
+          "noun": [
+            "jobs in them",
+            "jobs in the eighteen counties",
+            "jobs there",
+            "every job"
+          ]
+        }
       ]
     },
     {
       "id": "ls-neighbors-beat-outside",
-      "text": "In every one of the twelve counties, residents of the other eleven held a larger share of the county's jobs than people living outside the twelve, including Wayne, where people living outside the twelve hold the largest share of any county (second section heading, lede, split chart, plant box). On the 4,000-pair cut. Checked on every pair as well, from the full LODES 8.5 Ohio files for 2022 (same 1,735,169 jobs and 6,552 pairs): Wayne is closest, 11,899 against 10,882.",
-      "source": "derived: laborshed.json matrix, per work county, jobs held by residents of the other eleven against jobs held from outside the twelve",
-      "assert": "all(r['jobs_total'] - [c for c in r['cells'] if c['diagonal']][0]['jobs'] - r['outside'] > r['outside'] for r in D['ls']['matrix']) and max(D['ls']['matrix'], key=lambda r: r['outside'] / r['jobs_total'])['work_name'] == 'Wayne' and min(D['ls']['matrix'], key=lambda r: (r['jobs_total'] - [c for c in r['cells'] if c['diagonal']][0]['jobs'] - r['outside']) - r['outside'])['work_name'] == 'Wayne'",
+      "text": "In sixteen of the eighteen counties, residents of the other seventeen held a larger share of the county's jobs than people living outside the eighteen. Richland (7,971 against 14,016 jobs) and Tuscarawas (6,525 against 8,222) are the exceptions; in Richland people from beyond the eighteen held about three jobs in ten (second section heading, lede, split chart, body, plant box). On PIC-12, until 2026-12-24, it was true of every county.",
+      "source": "derived: laborshed.json matrix, per work county, jobs held by residents of the other seventeen against jobs held from outside the eighteen",
+      "assert": "(lambda rows: sorted(n for n, rest, out, t in rows if out >= rest) == ['Richland', 'Tuscarawas'] and len(rows) == 18 and [(rest, out) for n, rest, out, t in rows if n in ('Richland', 'Tuscarawas')] == [(7971, 14016), (6525, 8222)] and [round(10 * out / t) for n, rest, out, t in rows if n == 'Richland'] == [3])([(r['work_name'], r['jobs_total'] - [c for c in r['cells'] if c['diagonal']][0]['jobs'] - r['outside'], r['outside'], r['jobs_total']) for r in D['ls']['matrix']])",
       "actual": "[(r['work_name'], r['jobs_total'] - [c for c in r['cells'] if c['diagonal']][0]['jobs'] - r['outside'], r['outside']) for r in D['ls']['matrix']]",
-      "falsified_if": "Any county draws at least as many jobs from outside the twelve as from the other eleven, or Wayne stops having the largest outside share."
+      "falsified_if": "Any county besides Richland and Tuscarawas draws at least as many jobs from outside the eighteen as from the other seventeen, or either of the two stops doing so."
     },
     {
       "id": "ls-top-supplier",
-      "text": "In eight of the twelve counties, residents of a single other county of the twelve held at least one job in ten; the largest such share is Portage's, 21.9 percent held by Summit residents (third section heading, lede, chart and table). Pairs inside the twelve all survive the 4,000-pair cut; the denominator is the cut total, so counting every pair can only lower these shares.",
-      "source": "derived: laborshed.json matrix, per work county, the largest off-diagonal cell over jobs_total",
-      "assert": "(lambda rows: sum(1 for t in rows if t[2] >= 0.1) == 8 and max(rows, key=lambda t: t[2])[:2] == ('Portage', 'Summit') and tofixed(100 * max(t[2] for t in rows), 1) == '21.9')([(r['work_name'], max((c for c in r['cells'] if not c['diagonal']), key=lambda c: c['jobs'])['home_name'], max(c['jobs'] for c in r['cells'] if not c['diagonal']) / r['jobs_total']) for r in D['ls']['matrix']])",
+      "text": "In twelve of the eighteen counties, residents of a single other county of the eighteen held at least one job in ten; the largest such share is Portage's, 21.9 percent held by Summit residents. Richland is the one county whose largest supplier lies outside the eighteen: Crawford County residents held 5.9 percent of its jobs (third section heading, lede, chart, note under it and table).",
+      "source": "derived: laborshed.json matrix, per work county, the largest off-diagonal cell and top_outside over jobs_total",
+      "assert": "(lambda rows: sum(1 for t in rows if t[2] >= 0.1) == 12 and max(rows, key=lambda t: t[2])[:2] == ('Portage', 'Summit') and tofixed(100 * max(t[2] for t in rows), 1) == '21.9')([(r['work_name'], max((c for c in r['cells'] if not c['diagonal']), key=lambda c: c['jobs'])['home_name'], max(c['jobs'] for c in r['cells'] if not c['diagonal']) / r['jobs_total']) for r in D['ls']['matrix']]) and [(r['work_name'], r['top_outside']['home_name'], tofixed(100 * r['top_outside']['jobs'] / r['jobs_total'], 1)) for r in D['ls']['matrix'] if r['top_outside']['jobs'] > max(c['jobs'] for c in r['cells'] if not c['diagonal'])] == [('Richland', 'Crawford', '5.9')]",
       "actual": "sorted(((r['work_name'], max((c for c in r['cells'] if not c['diagonal']), key=lambda c: c['jobs'])['home_name'], round(max(c['jobs'] for c in r['cells'] if not c['diagonal']) / r['jobs_total'], 4)) for r in D['ls']['matrix']), key=lambda t: -t[2])",
-      "falsified_if": "The count of counties at one job in ten or more moves off eight, or Portage and Summit stop being the largest pair, or the share moves off 21.9."
+      "falsified_if": "The count of counties at one job in ten or more moves off twelve, or Portage and Summit stop being the largest pair, or the share moves off 21.9, or a county other than Richland gets its largest supplier from outside the eighteen."
     },
     {
       "id": "ls-extremes",
-      "text": "Ashtabula is the highest at 68.5 percent and Geauga the lowest, where about three jobs in ten were held by Geauga residents and about six in ten by residents of the other eleven (hero body, second section vignette). Ashtabula's 68.5 percent is the same counting every pair (19,362 of 28,275: no pair is cut from Ashtabula).",
+      "text": "Ashtabula is the highest at 68.5 percent and Geauga the lowest, where about three jobs in ten were held by Geauga residents and about six in ten by residents of the other seventeen (hero body, second section body). Ashtabula is 19,362 of 28,275 jobs.",
       "source": "derived: laborshed.json matrix, computed once from counts",
       "assert": "(lambda rows: max(rows, key=lambda t: t[1])[0] == 'Ashtabula' and tofixed(100 * max(t[1] for t in rows), 1) == '68.5' and min(rows, key=lambda t: t[1])[0] == 'Geauga')([(r['work_name'], [c for c in r['cells'] if c['diagonal']][0]['jobs'] / r['jobs_total']) for r in D['ls']['matrix']]) and (lambda g: round(10 * [c for c in g['cells'] if c['diagonal']][0]['jobs'] / g['jobs_total']) == 3 and round(10 * (g['jobs_total'] - [c for c in g['cells'] if c['diagonal']][0]['jobs'] - g['outside']) / g['jobs_total']) == 6)([r for r in D['ls']['matrix'] if r['work_name'] == 'Geauga'][0])",
       "actual": "[(r['work_name'], r['jobs_total'], r['outside']) for r in D['ls']['matrix'] if r['work_name'] in ('Ashtabula', 'Geauga')]",
       "falsified_if": "A revision changes which county is highest or lowest, moves Ashtabula off 68.5, or moves Geauga's shares off three and six in ten."
     },
     {
-      "id": "ls-four-under-half",
-      "text": "Four counties are under half, and they are Summit, Medina, Portage and Geauga (hero body, orange bars).",
+      "id": "ls-seven-under-half",
+      "text": "Seven counties are under half, and they are Ashland, Erie, Geauga, Huron, Medina, Portage and Summit (hero body, orange bars).",
       "source": "derived: laborshed.json matrix, own share computed once from counts",
-      "assert": "set(r['work_name'] for r in D['ls']['matrix'] if [c for c in r['cells'] if c['diagonal']][0]['jobs'] / r['jobs_total'] < 0.5) == {'Summit', 'Medina', 'Portage', 'Geauga'}",
+      "assert": "set(r['work_name'] for r in D['ls']['matrix'] if [c for c in r['cells'] if c['diagonal']][0]['jobs'] / r['jobs_total'] < 0.5) == {'Ashland', 'Erie', 'Geauga', 'Huron', 'Medina', 'Portage', 'Summit'}",
       "actual": "sorted((r['work_name'], round([c for c in r['cells'] if c['diagonal']][0]['jobs'] / r['jobs_total'], 4)) for r in D['ls']['matrix'])",
       "falsified_if": "A county crosses one half in either direction."
     },
     {
       "id": "ls-share-imported",
-      "text": "12.2 percent of the 1,735,169 jobs in the twelve counties were held by people living outside them: 210,890 jobs in 2022 (opening table's top row).",
-      "source": "LODES 2022, jobs located in PIC-12, home county open",
-      "assert": "D['ls']['totals']['home_outside_pic12'] == 210890 and D['ls']['totals']['jobs_worked_in_pic12'] == 1735169 and tofixed(D['ls']['totals']['home_outside_pic12'] / D['ls']['totals']['jobs_worked_in_pic12'] * 100, 1) == '12.2'",
+      "text": "10.8 percent of the 1,918,149 jobs in the eighteen counties were held by people living outside them: 206,345 jobs in 2022 (the totals download).",
+      "source": "LODES 2022, jobs located in PIC-18, home county open",
+      "assert": "D['ls']['totals']['home_outside_region'] == 206345 and D['ls']['totals']['jobs_worked_in_region'] == 1918149 and tofixed(D['ls']['totals']['home_outside_region'] / D['ls']['totals']['jobs_worked_in_region'] * 100, 1) == '10.8'",
       "actual": "D['ls']['totals']",
-      "falsified_if": "The share computed from the two counts stops rounding to 12.2."
+      "falsified_if": "The share computed from the two counts stops rounding to 10.8."
     },
     {
-      "id": "ls-tail-reconciles",
-      "text": "The county rows use the 4,000 largest home-work county pairs and come to 2,552 jobs fewer than the regional total; every one of those jobs is held by someone living outside the twelve, because the twelve-by-twelve cells sum exactly to the jobs held by residents of the twelve (opening chart subtitle, its fold, the split chart's source line).",
+      "id": "ls-rows-reconcile",
+      "text": "The county rows count every home-work county pair: they add up to the regional total, and the eighteen-by-eighteen cells add up to the jobs held by residents of the eighteen (opening chart's fold). Until 2026-12-24 the rows held the 4,000 largest pairs and came to 2,552 jobs short.",
       "source": "derived: laborshed.json matrix rows against meta totals",
-      "assert": "(lambda rows, inner, tot: tot['jobs_worked_in_pic12'] - rows == 2552 and inner == tot['home_inside_pic12'])(sum(r['jobs_total'] for r in D['ls']['matrix']), sum(c['jobs'] for r in D['ls']['matrix'] for c in r['cells']), D['ls']['totals'])",
+      "assert": "(lambda rows, inner, out, tot: rows == tot['jobs_worked_in_region'] and inner == tot['home_inside_region'] and out == tot['home_outside_region'] == sum(D['ls']['external']['2022'][k] for k in ('adjacent', 'distant', 'other')))(sum(r['jobs_total'] for r in D['ls']['matrix']), sum(c['jobs'] for r in D['ls']['matrix'] for c in r['cells']), sum(r['outside'] for r in D['ls']['matrix']), D['ls']['totals'])",
       "actual": "(sum(r['jobs_total'] for r in D['ls']['matrix']), D['ls']['totals'])",
-      "falsified_if": "The residual changes size, or the interior cells stop summing to the jobs held by residents of the twelve, at which point the cut would touch the counties' own shares from above as well as below."
+      "falsified_if": "A cut or a missing pair comes back, so the rows stop adding up to the total."
     },
     {
       "id": "ls-not-the-cluster",
