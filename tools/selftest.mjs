@@ -1270,7 +1270,7 @@ const CASES = [
   /* 1 November 2026: the check holds the hub's table to every row of the file, not to a count. */
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 17,770, 18,594, 17,725, 24,032/,
+   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 17,770, 18,594, 17,725, 28,256/,
    defect: "a job-count row (churn's 17,943) missing from the hub's rendered table while its data file lists it",
    inject: s => s.replace(/<tr><th scope="row">17,943<\/th>.*?<\/tr>\n/s, "")},
 
