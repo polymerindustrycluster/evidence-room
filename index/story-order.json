@@ -3,7 +3,7 @@
     "peers": "pic18",
     "laborshed": "pic18",
     "wages": "pic18",
-    "federal-money": "pic12"
+    "federal-money": "pic18"
   },
   "How big is the industry here?": {
     "cluster-health": "pic12",

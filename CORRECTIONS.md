@@ -11,6 +11,18 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Federal money moves from PIC-12 to PIC-18, *federal-money, index, key-figures, sources*
+
+**Correction, 24 December 2026:** The federal money page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The finding stands: the seven Tech Hub grants equal about 1.2 average years of federal prime contracts for chemical, plastics and rubber manufacturing. The average is $41.7 million a year in 2025 dollars, not $41.4 million, and annual totals range from $21.0 million to $60.3 million, not $20.5 million to $59.9 million. Without tires and “all other rubber products” the average is $18.4 million, not $18.1 million. All commitments from fiscal 2019 through partial 2026 total $317.6 million, not $313.6 million. All other rubber products led with $98.7 million, not $98.2 million, and tires followed with $85.3 million, not $85.2 million.
+
+The register of whole contracts was downloaded again on 24 December 2026, in place of the 31 August download. It holds 6,893 contracts worth $333.6 million, not 6,630 worth $329.5 million, and 204 recipients, not 193. RFD Beaufort holds $104.6 million, not $104.1 million. RFD Beaufort and Goodyear together hold 55%, not 56%. The 73 contracts of $500,000 or more are the same, to the dollar. About half of the rise in the total, all of RFD Beaufort’s, and the change from 56% to 55% come from newer records in the first twelve counties, not from the added six.
+
+Repeating the twelve-county download first showed what USAspending had revised since 8 September. Five industry totals in finished years moved, none by more than $3,000, and the average fell by about $370. Orders reported since then for fiscal 2026 added about $1.7 million to the total through partial 2026. Fiscal 2026 is still left out of the average: on 24 December the ledger held no Defense Department contract in Ohio dated after 25 September.
+
+The front page and Key figures now mark this story as covering eighteen counties. Sources keeps the twelve-county pull as its worked example and now says so. Cluster health, Scorecard and Accountability still use PIC-12 and none of their figures change.
+
+Affected pages: *federal-money, index, key-figures, sources*.
+
 ## 2026-12-24 — Rankings move from PIC-12 to PIC-18, *peers, index*
 
 **Correction, 24 December 2026:** The regional total on this page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The region held at least 22,696 of Ohio’s 54,846 plastics and rubber jobs in 2024, or 41 percent, not 18,594 or 34 percent. The total was complete for the twelve counties. It is now a floor, because the bureau withholds Erie and Richland counties, and the page says so where it said every county was disclosed. No state or metro rank changes, and no figure published before was revised.

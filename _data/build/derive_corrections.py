@@ -112,6 +112,9 @@ SITE_WIDE = {
 # which found cluster-health's WPU06 label correction counted only on two other pages).
 # An exclusion that no longer matches a mention fails the build.
 MENTION_EXCLUDED = {
+    ("2026-12-24 — Federal money moves from PIC-12", "accountability"): "named as still on PIC-12; its figures and text are unchanged",
+    ("2026-12-24 — Federal money moves from PIC-12", "cluster-health"): "named as still on PIC-12; its figures and text are unchanged",
+    ("2026-12-24 — Federal money moves from PIC-12", "scorecard"): "named as still on PIC-12; its figures and text are unchanged",
     ("2026-12-24 — Wages move", "cluster-health"): "said to still use PIC-12; cluster-health unchanged",
     ("2026-12-24 — Concentration moves", "cluster-health"): "said to still use PIC-12; cluster-health unchanged",
     ("2026-12-13 — Which file the 11 September date belongs to", "peers"): "\"the five peers\" are the bordering states of the jobs comparison; peers unchanged",

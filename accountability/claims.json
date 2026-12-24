@@ -8,7 +8,7 @@
   "sc": "../../scorecard/data/scorecard.json",
   "tl": "../../timeline/data/timeline.json",
   "hub": "../../federal-money/data/techhub.json",
-  "fed": "../../federal-money/data/federal.json",
+  "fed": "../../_data/reference/federal-pic12.json",
   "lq": "../../_data/reference/lq-pic12.json"
  },
  "claims": [
@@ -380,7 +380,7 @@
   {
    "id": "acc-defects",
    "text": "Band A's source line quotes the Tech Hub restatement note verbatim, and the page data carries all five instrument defects verbatim from the shipped files that own them, not paraphrased here. The scorecard's IPEDS note is carried but no longer printed under band F, which has no IPEDS series (2026-09-29).",
-   "source": "federal-money/data/techhub.json meta.note and meta.caution; federal-money/data/federal.json meta.caution; scorecard/data/scorecard.json meta.excludes and meta.small_numbers",
+   "source": "federal-money/data/techhub.json meta.note and meta.caution; _data/reference/federal-pic12.json meta.caution; scorecard/data/scorecard.json meta.excludes and meta.small_numbers",
    "assert": "len(D['acc']['context']['defects']) == 5 and D['acc']['context']['defects'][0]['text'] == D['hub']['meta']['note'] and D['acc']['context']['defects'][1]['text'] == D['hub']['meta']['caution'] and D['acc']['context']['defects'][2]['text'] == D['fed']['meta']['caution'] and D['acc']['context']['defects'][3]['text'] == D['sc']['meta']['excludes'] and D['acc']['context']['defects'][4]['text'] == D['sc']['meta']['small_numbers']",
    "actual": "[d['from'] for d in D['acc']['context']['defects']]",
    "falsified_if": "An upstream page rewrites one of these disclosures and this page keeps printing the old wording. The five are copied at build time rather than restated, because a paraphrased caveat drifts from its original in exactly the direction that flatters the page quoting it."
@@ -396,7 +396,7 @@
   {
    "id": "acc-additionality",
    "text": "Band F, closing prose: the Tech Hub award is $51,001,413 against $41.4 million a year in federal prime-contract obligations under chemical and plastics/rubber manufacturing codes across the same twelve counties, averaged over the seven completed fiscal years FY2019-FY2025 in constant 2025 dollars. Partial FY2026 is excluded. No ratio is computed.",
-   "source": "federal-money/data/techhub.json award; federal-money/data/federal.json naics rows, real column, PIC-12 footprint",
+   "source": "federal-money/data/techhub.json award; _data/reference/federal-pic12.json naics rows, real column, PIC-12 footprint",
    "assert": "D['hub']['award'] == D['acc']['context']['techhub_award'] == 51001413 and sorted(set(r['fy'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025)) == list(range(2019, 2026)) and abs(D['acc']['context']['background_rate'] - sum(r['real'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025) / 7) < 0.01 and tofixed(D['acc']['context']['background_rate'] / 1e6, 1) == '41.4' and D['acc']['context']['background_years'] == [2019, 2025] and D['fed']['meta']['footprint']['n'] == D['acc']['context']['background_counties'] == 12",
    "actual": "(D['hub']['award'], D['acc']['context']['background_rate'], D['acc']['context']['background_years'], D['fed']['meta']['footprint']['n'])",
    "falsified_if": "A revision moves the completed-year average off $41.4 million, any of the seven years is missing, FY2026 enters the average, or the local derived rate differs from the upstream computation. The instrument caveat must remain beside this comparison: it establishes scale, not additionality.",

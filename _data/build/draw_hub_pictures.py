@@ -83,7 +83,7 @@ def federal_money():
     award = _json("federal-money/data/techhub.json")["award_2025_dollars"]
     closed = [(r["fy"], r["real"]) for r in contracts if r["fy"] <= 2025]
     avg = sum(v for _, v in closed) / len(closed)
-    assert 40.5e6 < avg < 41.5e6, "the federal picture no longer matches the story's $41 million"
+    assert 41.6e6 < avg < 41.8e6, "the federal picture no longer matches the story's $41.7 million"
     n = len(closed) + 1.6
     top = max(award, *(v for _, v in closed))
     bw = (W - 40) / n

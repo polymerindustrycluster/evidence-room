@@ -1,6 +1,6 @@
 {
   "peers": {
-    "inputs": "c5ae9249df39fc7786fd9a4ba868f0eea63db370319771e30556262163beaa00",
+    "inputs": "b940034ae444d1ac58328d4760fe29d90f245e15d36904c32925e08eae8304fd",
     "alt": "Plastics and rubber products employment by state geography, top 20 of 51 disclosed, 2024. Ohio leads.",
     "figure": {
       "value": "#1",
@@ -9,7 +9,7 @@
     }
   },
   "laborshed": {
-    "inputs": "4b18d571a71104996ee19f1eb8135fa611b5959c21ea7d2344e882fa4750b97c",
+    "inputs": "4b0e90e18de8b16acfc120960ec21453e7fd6c5437b0b7595045b1b9c15f720d",
     "alt": "Bars of each county’s jobs held by its own residents; no county reaches a 70 percent line. Above them, residents of the eighteen together hold 89.2 percent of the jobs there.",
     "figure": {
       "value": "89.2%",
@@ -18,7 +18,7 @@
     }
   },
   "wages": {
-    "inputs": "f2c4fbc3fcee984e5e8b417816e99cafb16edfcb26e09e7b8d7f6860603daf75",
+    "inputs": "248b041c01b3ca372972ea57aeecdb776c0f821dae96df6f66e479373c444719",
     "alt": "In 2025, chemical plants paid more per job than private factories outside both groups in 14 of 15 comparable Northeast Ohio counties. In Stark they paid 0.98× as much. Plastics and rubber plants paid more only in Ashtabula, Geauga and Portage.",
     "figure": {
       "value": "14 of 15",
@@ -27,8 +27,8 @@
     }
   },
   "federal-money": {
-    "inputs": "043275ed9cd199ae13947419c80c86c0cf3737ad23455e20fd6cace0e2756887",
-    "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in twelve Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.4 million average for the seven finished years, fiscal 2019 to 2025.",
+    "inputs": "714347c7e7b6bc58a1d68680ad1ea2554ce2e659b779083832c263c92c925f35",
+    "alt": "In 2025 dollars, federal prime contract commitments for chemical, plastics and rubber manufacturing in eighteen Northeast Ohio counties topped the seven Tech Hub awards in fiscal 2019 and 2021. The solid line marks the awards at $51.3 million in 2025 dollars. The dashed line marks the $41.7 million average for the seven finished years, fiscal 2019 to 2025.",
     "figure": {
       "value": "1.2 years",
       "label": "of federal contracts: the Tech Hub grants",
@@ -36,7 +36,7 @@
     }
   },
   "cluster-health": {
-    "inputs": "3f7a4ea8b7610d7e067d4846645e6383cc6d2666e5ce2d27af85b68efb884fb5",
+    "inputs": "cfaf230de22051bb7adebce0c0f848ae6cde27c30cecac43ee72f937002ea713",
     "alt": "PIC-12 private plastics-and-rubber jobs fell 10.3 percent from 2022 to 2025, while annual-average establishments rose 1.1 percent. Both series are indexed to 2022.",
     "figure": {
       "value": "10.3%",
@@ -45,7 +45,7 @@
     }
   },
   "location-quotient": {
-    "inputs": "0bddad2e599f4c19fc65b38a169b75b408463f193acff7d4b0bf270b0545afb7",
+    "inputs": "7693e9ec8abb900cf789ea7b1ef5ff67e22d856e1382ab04caab30bd72664828",
     "alt": "The three industries this page counts as the polymer cluster, ranked, in the eighteen-county region in 2025, drawn as bars against the share of jobs the same industry holds nationally. Paint runs at least 5.72 times the national share, more than twice the next bar in that ranking. Set apart below them are the two slices already counted inside plastics and rubber products, drawn as outlines, and the wider chemical manufacturing industry, which sits outside the cluster and is drawn only for comparison. Every bar passes the 1.0 times line where the two shares match.",
     "figure": {
       "value": "At least 5.72×",
@@ -54,7 +54,7 @@
     }
   },
   "forty-billion": {
-    "inputs": "b998140ec5ad0264399436b65d828b1fc588561d4941d16da583ff34f05c7cee",
+    "inputs": "2172a6b43b391a698794f020ec7d80d265c63f9d5d608f23a0beea805f747c17",
     "alt": "Ohio GDP, manufacturing value added and revenue, in billions of dollars Claimed contribution to GDP, no year: $40+ billion. 2017 GDP, plastics and rubber products: $6.03 billion. 2012 manufacturing value added, products, resins, synthetic rubber and custom compounding: $10.29 billion. 2016 manufacturing value added, products and the broader resins and synthetics group: $11.911 billion. 2020 revenue estimate, Ohio share of two US markets: $42.3 billion.",
     "figure": {
       "value": "$6.03B",
@@ -63,7 +63,7 @@
     }
   },
   "value-per-worker": {
-    "inputs": "23225e85eb335d1bd9493db6dee759604a5fb2ce7a749bc02bcecbc5de035961",
+    "inputs": "98e61f3bbb84b74ec80411f3c725d4f396bd89748ccc2d865e3fe3df39a5598f",
     "alt": "Ohio trails the national benchmark for its industry mix in both 2017 and 2022.",
     "figure": {
       "value": "About 6%",
@@ -72,7 +72,7 @@
     }
   },
   "patents": {
-    "inputs": "3e89f88b789a4dcd426b915ddd4c98ad01ea6e12e6eeab8582417f239613bb23",
+    "inputs": "9eff201e3301a20b19d953e0e01beaa9e66b94b1f9e5b8fc01068d05f76d7e76",
     "alt": "Line chart of patent applications indexed to 2015, on a vertical scale cropped to the lines and not starting at zero, with a dashed rule at the 2015 level of 100. American all-technology filings end 2023 at 98.4 and Ohio’s at 87.5; American polymer filings end at 78.2 and Ohio’s at 75.2, the two polymer lines falling together far below the other pair.",
     "figure": {
       "value": "342",
@@ -81,7 +81,7 @@
     }
   },
   "churn": {
-    "inputs": "afd255ecc181f302ef91c4f91aeb0c884a70abc6982105cc6f20320cd06af2af",
+    "inputs": "e7a8b96c570be275e6e9d8a07adc8d2c4829e8ea351743bf760001eb56b23581",
     "alt": "Quarterly turnover in plastics and rubber manufacturing across twelve counties, 2012Q1 to 2025Q3, with its yearly average and a dashed line at the 10.8% average of all 55 quarters. The yearly average peaks at 16.7% in 2022 and falls in every quarter after it, to 9.6% for 2024Q4 to 2025Q3.",
     "figure": {
       "value": "10.8%",
@@ -90,7 +90,7 @@
     }
   },
   "occupations": {
-    "inputs": "91715c17c02c1a64d167535fbc413ced87786730ff179f53ea3affa444b4b1ea",
+    "inputs": "f6e1b76e3085e2750443a9d7c2d87379e44b861d831494eb2ba00c8c792aeb6b",
     "alt": "A bar puts production occupations at no less than 58.7% of the industry’s national jobs, past the half mark. Below it, the fourteen largest occupations by share of those jobs. The largest, molding and casting workers, holds more of the industry than all engineers, scientists and technicians combined.",
     "figure": {
       "value": "58.7%",
@@ -99,7 +99,7 @@
     }
   },
   "realwage": {
-    "inputs": "a5fa34ac137c1c70916721e0067a6d77384b2acb818da247cf301edfd8395a96",
+    "inputs": "2eb0994572bf1d3d00b9df0f0227d979e0b80c8d78d7ffadfc224b37c4049092",
     "alt": "The 29 metros with at least 2,000 plastics and rubber jobs, ranked by what the 2024 average weekly wage buys at US-average prices. Akron’s $1,291 a week buys like $1,383, 8th; on the wage alone it ranks 13th.",
     "figure": {
       "value": "#8",
@@ -108,7 +108,7 @@
     }
   },
   "programs": {
-    "inputs": "ce8b363f7dabedb6cfbd47e25c6b3de353f04425cd17ccbc6754ac513b5bbdaf",
+    "inputs": "9797da35e0a08ff9cbffa0c21c009d104cd772fafacbed7a61ebf8809a319df1",
     "alt": "Among programs with more than ten recorded completions, 27% of polymer technician programs reported a completion in 2023 (20 of 73), against 48% of polymer degree programs (37 of 77) and 48% of programs in six peer trades combined (3,185 of 6,648).",
     "figure": {
       "value": "27%",
@@ -117,7 +117,7 @@
     }
   },
   "atlas": {
-    "inputs": "232dc99406ec369499d6ae164cb66b6cce0a0a37e152ac3c25e29a1044bb1093",
+    "inputs": "5c96ab670c72c7a8b918d7152d344c7c0d7c70a47d676e22d4934848ac4c6928",
     "alt": "The twelve institution records with the most polymer-coded completions from 1991 to 2023. UMass Lowell, Ferris State and the University of Akron lead; the fourth, Penn State Behrend, is just over half the size of the third.",
     "figure": {
       "value": "7,401 of the 20,052",
@@ -126,7 +126,7 @@
     }
   },
   "defense-awards": {
-    "inputs": "1900f0c0d289e63d11d0124975b51873c8c5f68554f2fafa8cce7c2998b06123",
+    "inputs": "8aa0506fff1d1f954337971ea0ed65c8627e3dc12aee7edf90491765b3283a28",
     "alt": "Defense made 66.7% of SBIR and STTR awards to Ohio firms in 2020–23 and 50.9% nationwide. Its shares of award dollars were 65.5% and 50.0%.",
     "figure": {
       "value": "66.7%",
@@ -135,7 +135,7 @@
     }
   },
   "funding-map": {
-    "inputs": "8789ea9aac1b4f4b1da0c7b07f1e3a8e624bf2c478a046f01b34d109e3d7b9c2",
+    "inputs": "757f9fbbe2ea3909b6ae01e9c6c6081c21d46522300140c66552efa5d61b494e",
     "alt": "Bar chart of the $85.3M in signed awards: $79.2M names a recipient, $3.52M is committed to Bounce Innovation Hub for Synthe6 with no named awards yet, and $2.64M of Translational R&D has no sub-grant yet.",
     "figure": {
       "value": "$85.3M",
@@ -144,7 +144,7 @@
     }
   },
   "cost-scissors": {
-    "inputs": "be1bb21d219f6253eeab7c5d5ccd161728c50898fed6500d46a09044107e08ba",
+    "inputs": "b8c7e1d10db3ed5c06c152e440501215e9eeb2abc321418223b9678a969f4957",
     "alt": "Chart showing the 2022 feedstock spike collapsing while finished-product prices kept their gains and reached about 40% above their 2019 base in July 2026, their highest month.",
     "figure": {
       "value": "40%",
@@ -153,7 +153,7 @@
     }
   },
   "freight": {
-    "inputs": "494de0021a67dcb1ac8b7550f5b257452ed959eb96b525d7fd16ef9703affbf8",
+    "inputs": "4b93b049ccbd8712895c45c5b44bf965e1247c6ef3c0607602f58837274592db",
     "alt": "The whole range for plastics and rubber shipped from the zone lies above the range for shipments to it.",
     "figure": {
       "value": "$5.8 billion",
@@ -162,7 +162,7 @@
     }
   },
   "revisions": {
-    "inputs": "e658f381b53a545fb02cbe3a6b98b041969efd19fdd0290730bfce56974deb01",
+    "inputs": "d1bb6599102a8136f66d86e8432b054a80788f48c2b9700ae952a519bbe38158",
     "alt": "Of 259 revised monthly readings, half moved less than 0.15 percent from their first published value, against an ordinary month-to-month price move of 0.34 percent. 137 were revised up, 121 down and one ended with no net change; the largest total revision was minus 1.41 percent.",
     "figure": {
       "value": "259 of 273",
@@ -171,7 +171,7 @@
     }
   },
   "sources": {
-    "inputs": "d44e1c67c2e7da43d53e0dcf96759a3be8b1cd45aaf94fea16181611201f0a03",
+    "inputs": "35c1f09c07ab10d95a5aecc86097a69b7e9336f852e40f3c1676f7aa8dc597b0",
     "alt": "The bureau publishes 3.27 for Summit County plastics and rubber in 2025, on 3,824 private jobs; this page’s rebuild on the bureau’s basis gives 3.272, and counting private jobs throughout gives 3.124. All three sit far above 1.0.",
     "figure": {
       "value": "3.27",
@@ -180,7 +180,7 @@
     }
   },
   "timeline": {
-    "inputs": "a4b437377103d754c17390c0cf7c21c3c581334b7c54d979774a35e39f85ddb7",
+    "inputs": "295076afde17ef33fa56190f6d8fe2b200cd1823ee0dcc2b63325319d6a12537",
     "alt": "Bar chart of delivered public events a year, 2021 to 2026: 2021: 1, 2022: 2, 2023: 4, 2024: 14, 2025: 29, 2026: 20, 2026 counted through 13 August. 67 were delivered from January 2023, and a hollow bar shows 18 dates scheduled after the 13 August 2026 cut-off.",
     "figure": {
       "value": "67",
@@ -189,7 +189,7 @@
     }
   },
   "chain": {
-    "inputs": "b65b78e5cfdae6503428394aa50ef57d6f2fdea9a117f3b6456637d15dd909ab",
+    "inputs": "734d86b6e8a0294b1cf55b12b3ad66e865883b4c5a6aa8c7a68b74dbe6172352",
     "alt": "The polymer value chain across fourteen Northeast Ohio counties, drawn as a ribbon whose width is the number of classified companies at each stage.",
     "figure": {
       "value": "12",
@@ -198,7 +198,7 @@
     }
   },
   "reach": {
-    "inputs": "646b0665a8374044bc64f3d2b84a4c55ac6eea146cfe5708b1f23c8a12062e48",
+    "inputs": "ee5069e00f8462354659840583a4bfaa049bb6c83d0ab30c7a3a9b942b474228",
     "alt": "Of 1,222 polymer papers naming a corresponding author, 985 name one at Akron or Case Western and 237 name none there. Another 226 name none and are left out of the count.",
     "figure": {
       "value": "81%",
@@ -207,7 +207,7 @@
     }
   },
   "collaboration": {
-    "inputs": "d27c9bb901e0907db34782c4ebfd7a3643a62966a02aa6d90044a61ede987620",
+    "inputs": "3e43e1d246c0efeeb4322a77798c0275be468411f1cc90e37fa11d45109bd1ce",
     "alt": "Each year from 2012 to 2025, papers naming both the University of Akron and Case Western Reserve. Papers naming both peaked at 29 in 2018, came back to 22 in 2020, fell four years running to two papers in 2024 and rose to six papers in 2025.",
     "figure": {
       "value": "six",

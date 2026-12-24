@@ -232,24 +232,65 @@
       ]
     },
     "routine_federal_per_year": {
-      "value": 41353615,
-      "display": "$41.4M",
+      "value": 41678753,
+      "display": "$41.7M",
       "unit": "USD/year",
-      "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-12, closed FY2019-FY2025, in 2025 dollars.",
+      "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-18, closed FY2019-FY2025, in 2025 dollars. Cluster health still covers PIC-12, where the same mean is $41.4M ($41,353,615, pulled 2026-09-08, _data/reference/federal-pic12.json).",
       "status": "agreed",
-      "action": "Federal money and cluster health compare the award with the annual mean. Key figures repeats the mean.",
+      "action": "Federal money and Key figures use the PIC-18 mean. Cluster health compares the award with the PIC-12 mean until it moves. Both give about 1.2 years. Name the region with each mean.",
       "pages": [
         "key-figures",
         "cluster-health",
         "federal-money"
       ],
       "observability": "public",
-      "resolved": "2026-09-08: the complete signed-transaction series totals $289,475,308 over seven closed years, a mean of $41,353,615.43 in 2025 dollars. The nominal $51,001,413 award is about 1.2 years of that flow. The former $36.6M / 1.4-year resolution used incomplete responses and is retracted; the history retains its reasoning.",
+      "resolved": "2026-12-24: the complete signed-transaction series for PIC-18 totals $291,751,269 over seven closed years, a mean of $41,678,752.71 in 2025 dollars. The $51,257,220 award in 2025 dollars is about 1.2 years of that flow.",
       "also_printed_as": [
-        "$41.4 million",
-        "$41,353,615"
+        "$41.7 million",
+        "$41,678,753",
+        "$41.4M",
+        "$41.4 million"
       ],
       "history": [
+        {
+          "superseded_on": "2026-12-24",
+          "reason": "federal-money moved from PIC-12 to PIC-18. The PIC-12 mean stays in use on cluster-health.",
+          "prior": {
+            "value": 41353615,
+            "display": "$41.4M",
+            "unit": "USD/year",
+            "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-12, closed FY2019-FY2025, in 2025 dollars.",
+            "status": "agreed",
+            "action": "Federal money and cluster health compare the award with the annual mean. Key figures repeats the mean.",
+            "pages": [
+              "key-figures",
+              "cluster-health",
+              "federal-money"
+            ],
+            "observability": "public",
+            "resolved": "2026-09-08: the complete signed-transaction series totals $289,475,308 over seven closed years, a mean of $41,353,615.43 in 2025 dollars. The nominal $51,001,413 award is about 1.2 years of that flow. The former $36.6M / 1.4-year resolution used incomplete responses and is retracted; the history retains its reasoning.",
+            "also_printed_as": [
+              "$41.4 million",
+              "$41,353,615"
+            ],
+            "vintage": "Recomputed 2026-09-08; FY2026 remains partial and excluded.",
+            "source": "federal-money/data/federal.json naics[].real",
+            "calculation": {
+              "closed_years": [
+                2019,
+                2020,
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "sum_2025_dollars": 289475308,
+              "divisor": 7,
+              "rounding": "Nearest dollar for this pin; public NAICS-year cells are themselves rounded to dollars."
+            }
+          }
+        },
         {
           "superseded_on": "2026-09-08",
           "reason": "Complete pagination and current CPI replaced the earlier capped-response resolution. The closed-year rule remains valid; its former numerical result does not.",
@@ -275,7 +316,7 @@
           }
         }
       ],
-      "vintage": "Recomputed 2026-09-08; FY2026 remains partial and excluded.",
+      "vintage": "Recomputed 2026-12-24; FY2026 remains incomplete for defense contracts and is excluded.",
       "source": "federal-money/data/federal.json naics[].real",
       "calculation": {
         "closed_years": [
@@ -287,7 +328,7 @@
           2024,
           2025
         ],
-        "sum_2025_dollars": 289475308,
+        "sum_2025_dollars": 291751269,
         "divisor": 7,
         "rounding": "Nearest dollar for this pin; public NAICS-year cells are themselves rounded to dollars."
       }

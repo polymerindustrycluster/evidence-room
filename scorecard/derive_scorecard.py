@@ -12,7 +12,7 @@ WHY THIS EXISTS
 
       funding-map/data/funding.json        the award register
       federal-money/data/techhub.json      the EDA award, re-aggregated
-      federal-money/data/federal.json      routine federal obligations (context)
+      _data/reference/federal-pic12.json   routine federal obligations, twelve counties (context)
       occupations/data/viz-data.json       IPEDS completions
       _data/reference/occupations-pic12.json   regional employment, the last PIC-12 count
       peers/data/peers.json                Ohio's national rank (context)
@@ -40,7 +40,7 @@ OUT = os.path.join(HERE, "data", "scorecard.json")
 load = lambda *p: json.load(open(os.path.join(WEB, *p), encoding="utf-8"))
 FM = load("funding-map", "data", "funding.json")
 TH = load("federal-money", "data", "techhub.json")
-FED = load("federal-money", "data", "federal.json")
+FED = load("_data", "reference", "federal-pic12.json")  # PIC-12 until this page is re-derived
 OCC = load("occupations", "data", "viz-data.json")
 OCC12 = load("_data", "reference", "occupations-pic12.json")   # the job count, still PIC-12 here
 PEERS = load("peers", "data", "peers.json")
@@ -488,7 +488,7 @@ doc = {
         "row": "one scorecard metric: its definition, who owns it, how often it is read, "
                "the target, and the latest reading where a public record can supply one.",
         # The masthead date is the newest input this page reads, by the site rule that a
-        # page shows its own data date (federal.json is the newest today). The award
+        # page shows its own data date (federal-pic12.json is the newest today). The award
         # register's own date stays separate: the captions say "Register as of".
         "fetched": max(FM["meta"]["asOf"], FED["meta"]["fetched"],
                        OCC["meta"]["fetched"], PEERS["meta"]["fetched"]),

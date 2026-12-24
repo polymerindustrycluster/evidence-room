@@ -1,6 +1,8 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["federal-money"], "pattern": "a \\$41\\.4 ?M(?:illion)? annual average|of the \\$329\\.5 ?M|58% of \\$313\\.6 ?M|as low as \\$20\\.5 ?M", "correction": "2026-12-24 Federal money moves from PIC-12 to PIC-18"},
+    {"pages": ["federal-money"], "pattern": "contracts? (?:for|under) [^.]{0,80}twelve Northeast Ohio counties", "correction": "2026-12-24 Federal money moves from PIC-12 to PIC-18"},
     {"pages": ["peers"], "pattern": "The twelve PIC counties held", "correction": "2026-12-24 Rankings move from PIC-12 to PIC-18"},
     {"pages": ["peers"], "pattern": "Every PIC-1[28] county is on the disclosed side", "correction": "2026-12-24 Rankings move from PIC-12 to PIC-18"},
     {"pages": ["peers"], "pattern": "regional total has\\s+nothing\\s+missing from it", "correction": "2026-12-24 Rankings move from PIC-12 to PIC-18"},

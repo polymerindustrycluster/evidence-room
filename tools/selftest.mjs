@@ -798,8 +798,10 @@ const CASES = [
   /* From the 2026-10-04 review fixes (PR A). Each puts back the exact text that shipped. */
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /footprint-relationship/,
    defect: "the footprint line naming the four counties NEO-14 adds and not the two it leaves " +
-           "out, so twelve plus four reads as fourteen (six pages until 2026-10-04)",
-   inject: s => s.replaceAll("; NEO-14 in turn leaves out Ashtabula and Trumbull. The two share ten counties.", ".")},
+           "out, so twelve plus four reads as fourteen (six pages until 2026-10-04). Re-anchored " +
+           "24 December 2026 on the method note's last sentence when the page moved to PIC-18",
+   inject: s => s.replace("Stories not yet moved to these eighteen counties",
+     "The older NEO-14 adds Crawford, Huron, Richland and Tuscarawas. $&")},
 
   {gate: "style", page: "sources", args: ["sources"], unrendered: "a link address", expect: /href-template: https:\/\/educationdata/,
    defect: "a dataset name linked to an API pattern with a literal {year}, a server error " +
@@ -853,7 +855,7 @@ const CASES = [
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /withdrawn:still running/,
    defect: "a fiscal year called \"still running\" on a snapshot taken before it ended, false " +
            "from 30 September 2026 with every number on the page unchanged",
-   inject: s => s.replace("covers part of fiscal 2026.", "$& Fiscal 2026 is still running.")},
+   inject: s => s.replace("Fiscal 2026 ended on 30 September,", "Fiscal 2026 is still running. $&")},
 
   {gate: "claims", page: "cost-scissors", file: "cost-scissors/data/gas-coverage.json",
    command: "python3", args: ["_data/build/verify_claims.py", "cost-scissors"],

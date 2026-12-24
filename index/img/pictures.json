@@ -1,14 +1,14 @@
 {
  "laborshed": {
-  "inputs": "d9b25fcb33a697b483036eb866bb9c95880a8c26c452a3c0644d859525f2a905",
+  "inputs": "27dc791323c9e4cad85c22f006b50567abe4883517f95adcedf251dce264dce4",
   "image": "070b8700bdfa53ecbb2113deb967ea7a345fb9108f8c64294dd727b10c507ae1"
  },
  "wages": {
-  "inputs": "d7268941e572cf287ef397a807f41ececa0b1575b57eddbb4fdb57ad76fc8e88",
+  "inputs": "21f0f4a68e2d72ce6ccb45c8d7f7e5d679e2946dd8cbe1cb5a662bb1d5b67b56",
   "image": "bd695b014d4a9e5578e3f83e267a9e2481201d3e691025b39749abc8eeb343b7"
  },
  "federal-money": {
-  "inputs": "27d6697e832cde9695694f8dea44f51b4a3cd8111e2336acd6c93edb3ed744fe",
-  "image": "e8042a9b2342e31b9c874171a119d0c24d877e161c3a3acfe11a488398eeae7c"
+  "inputs": "1e44ca52c827041f9f012b286d9a8218e23c47c935336e5fa1c50956fce841a9",
+  "image": "f7721b9abe2af31b1ba8fcaa44600ae209a3af2bfc6cb1e8d16f5fdf015d5caa"
  }
 }

@@ -10,7 +10,7 @@ from federal_categories import validate_receipts
 from fetch_fed_contracts import GROUPS
 
 CPI_BASE = 2025
-FOOTPRINT = "pic12"
+FOOTPRINT = "pic18"  # DECISIONS.md, 3 November 2026
 
 
 def reconciliation_note(residual):
@@ -78,10 +78,13 @@ def validate_pagination(doc, contracts):
                 raise ValueError(f"Award-type total does not reproduce source pages: {group}")
 
 
-def derive(raw_dir):
+def derive(raw_dir, cpi_from=None):
     load = lambda name: json.loads((Path(raw_dir) / name).read_text(encoding="utf-8"))
-    cpi_doc = load("federal_cpi.json")
-    if cpi_doc["rows"] != annual_rows(load("cpi-bls-response.json")):
+    if cpi_from:  # keep the CPI observations already shipped, with their own retrieval date
+        cpi_doc = json.loads(Path(cpi_from).read_text(encoding="utf-8"))["cpi_observations"]
+    else:
+        cpi_doc = load("federal_cpi.json")
+    if not cpi_from and cpi_doc["rows"] != annual_rows(load("cpi-bls-response.json")):
         raise ValueError("CPI annual values do not reproduce the monthly source observations")
     research = []
     for award in ("2532460", "2330145"):
@@ -159,8 +162,8 @@ def derive(raw_dir):
                  "excludes": "Research grants are excluded by this view’s prime-contract award-type "
                              "filter (A-D). Contract NAICS classifies the supplies or services acquired; "
                              "a university’s identity does not determine that code. The view also filters "
-                             "to 325*/326* manufacturing codes and reported PIC-12 place of performance. "
-                             "An awardee address does not establish manufacturing activity in PIC-12. "
+                             f"to 325*/326* manufacturing codes and reported {META[FOOTPRINT]['label']} place of performance. "
+                             f"An awardee address does not establish manufacturing activity in {META[FOOTPRINT]['label']}. "
                              "The NSF NEO-SMART Engine "
                              "($14,999,983 estimated, $7,499,984 obligated) and TARDISS do not "
                              "appear in the NAICS rows. The all-type county view can include "
@@ -204,8 +207,9 @@ def derive(raw_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", required=True)
+    parser.add_argument("--cpi-from", help="reuse the cpi_observations block of an earlier federal.json")
     parser.add_argument("--output", default=str(Path(__file__).resolve().parents[2] / "federal-money/data/federal.json"))
     args = parser.parse_args()
-    result = derive(args.raw_dir)
+    result = derive(args.raw_dir, args.cpi_from)
     Path(args.output).write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {args.output}: {len(result['naics'])} NAICS-year rows")
