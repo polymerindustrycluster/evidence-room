@@ -1733,6 +1733,14 @@
   ],
   "index": [
    {
+    "id": "2026-12-24-3",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Rankings move from PIC-12 to PIC-18, peers, index",
+    "first": "The regional total on this page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-24-2",
     "date": "2026-12-24",
     "kind": "data",
@@ -2664,6 +2672,14 @@
    }
   ],
   "peers": [
+   {
+    "id": "2026-12-24-3",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Rankings move from PIC-12 to PIC-18, peers, index",
+    "first": "The regional total on this page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 2
+   },
    {
     "id": "2026-12-24-1",
     "date": "2026-12-24",
@@ -4720,7 +4736,8 @@
    "2026-09-28",
    "2026-11-18",
    "2026-12-10",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-24"
   ]
  }
 }

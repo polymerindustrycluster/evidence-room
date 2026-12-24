@@ -89,7 +89,7 @@ revisions and release-year changes can legitimately move results.
 | `cost-scissors/data/scissors.json` | `derive_rest.py` | **Stale.** Output has no `deflator` block; the page ships one. |
 | `laborshed/data/bench.json` | `derive_laborshed_bench.py` | **Stale.** `regions` differs from the shipped file. |
 | `occupations/data/viz-data.json` | `derive_occupations.py` | Rebuilt in anger on 2026-08-31; see that commit. |
-| `peers/data/peers.json` | `derive_peers.py` | Rebuilt 2026-08-31. Needs `peers.json` in the build cache; `fetch_peers.py` now ships. |
+| `peers/data/peers.json` | `derive_peers.py` | Rebuilt 2026-12-24 on PIC-18 from a fresh pull; every cell shipped before came back unchanged. Needs `peers.json` in the build cache; `fetch_peers.py` now ships. |
 
 Read the middle rows carefully. **A producer that reproduces the numbers can still be
 behind the page.** Four pages regenerate their data exactly but carry `meta` prose written

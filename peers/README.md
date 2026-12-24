@@ -5,6 +5,10 @@
 Source: BLS QCEW *by-industry* files — every US county, metro and state for one
 industry-year. This endpoint is what makes any peer comparison possible.
 
+> **Footprint:** PIC-18 since 2026-12-24 (eighteen counties; PIC-12 before). Only the regional total and
+> its county rows are scoped to it: every rank is national and did not move. Dated notes further down keep
+> the PIC-12 wording they were written with.
+
 **What a row is:** one (year, area, NAICS) annual-average cell, private ownership.
 `emp` counts JOBS covered by unemployment insurance. Private ownership leaves out
 government employers.
@@ -26,6 +30,11 @@ python fetch_peers.py     # ~26 requests, writes peers.json (5.4 MB raw)
 python derive_peers.py
 ```
 
+Rebuilt 2026-12-24 from a fresh pull. Every cell in the previous file, dated 14 August 2026, came back
+unchanged, so only the footprint, the county rows and the date moved. No page needs a frozen PIC-12 copy:
+the others that read `peers.json` use its state, metro and disclosure figures only. The front page also
+reads the regional total and carries the new one.
+
 ## Read before quoting anything from this page
 
 - **The state claim covers all 50 states plus Puerto Rico.** All 51 state-level records
@@ -43,6 +52,10 @@ python derive_peers.py
   plants beats Akron on jobs. The page now states the disclosed-only rank and shows the
   withheld field on the scatter instead of printing a bound. Corrections here are dated and
   append-only; the previous wording is quoted above rather than deleted.
+- **The regional total is a floor.** PIC-18 held at least 22,696 of Ohio's 54,846 jobs in 2024, 41%.
+  BLS withholds Erie (1 establishment) and Richland (6), listed in `footprint_withheld`. Keep "at least".
+  Team NEO's fourteen counties held at least 19,465, with the same two withheld. On PIC-12 the total was
+  18,594, 34%, with all twelve published.
 - **Suppression is not random.** BLS withholds cells that could identify an employer,
   which systematically removes large diversified metros. A ranking built on disclosed data
   alone leans toward mid-size specialized regions, which is exactly what Akron is. The
