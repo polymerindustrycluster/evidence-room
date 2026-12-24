@@ -62,8 +62,7 @@ const HALO = {stroke: "#ffffff", "stroke-width": 4, "paint-order": "stroke", "st
 /* Redraw an svg from its own width on load, on resize and once the web fonts land. */
 function sized(id, draw) {
   const svg = document.getElementById(id), g = el("g", {}, svg);
-  const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
-  run(); new ResizeObserver(run).observe(svg); document.fonts.ready.then(run);
+  PV.onWidth(svg, () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; });
 }
 const T = D.totals;
 const Cap = s => s === s.toUpperCase()

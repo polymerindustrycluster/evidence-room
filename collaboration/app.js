@@ -21,7 +21,7 @@ const usd = n => "$" + N(n);
 function sized(id, draw) {
   const svg = document.getElementById(id), g = PV.el("g", {}, svg);
   const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
-  run(); new ResizeObserver(run).observe(svg);
+  PV.onWidth(svg, run);
 }
 
 /* One bar a year on a zero-based axis, with values printed at the years the text names. */

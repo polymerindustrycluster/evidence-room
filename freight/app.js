@@ -15,7 +15,7 @@ const range90 = (v, cv) => [v * (1 - 1.833 * cv / 100), v * (1 + 1.833 * cv / 10
 function sized(id, draw) {
   const svg = document.getElementById(id), g = PV.el("g", {}, svg);
   const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
-  run(); new ResizeObserver(run).observe(svg);
+  PV.onWidth(svg, run);
 }
 /* Keep a label inside the chart: shift it left if it runs past the right edge. */
 function fit(node, w) { const b = node.getBBox(); if (b.x + b.width > w - 2) node.setAttribute("x", +node.getAttribute("x") - (b.x + b.width - w + 2)); }

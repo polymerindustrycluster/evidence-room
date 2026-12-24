@@ -8,7 +8,7 @@ const count = n => n.toLocaleString("en-US");
 function chart(id, draw) {
   const svg = document.getElementById(id), g = PV.el("g", {}, svg);
   const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
-  run(); new ResizeObserver(run).observe(svg);
+  PV.onWidth(svg, run);
 }
 const table = (id, ...args) => { document.getElementById(id).innerHTML = PV.tableView(...args); };
 

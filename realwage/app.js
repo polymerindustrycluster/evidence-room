@@ -15,7 +15,7 @@ const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s
 function sized(id, draw) {
   const svg = document.getElementById(id), g = PV.el("g", {}, svg);
   const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
-  run(); new ResizeObserver(run).observe(svg);
+  PV.onWidth(svg, run);
   document.fonts.addEventListener("loadingdone", run);
 }
 const width = (g, s, cls) => { const t = PV.txt(g, s, {class: cls}), w = t.getBBox().width; t.remove(); return w; };

@@ -15,8 +15,7 @@ function plot(svg, height, draw) {
     marks.replaceChildren();
     draw(marks, w);
   }
-  resize();
-  new ResizeObserver(resize).observe(svg);
+  PV.onWidth(svg, resize);
 }
 /* Paired bars on one dollar scale: each year's gap as its heading, the value at each bar's end. */
 const GREY = "#5f6663";
