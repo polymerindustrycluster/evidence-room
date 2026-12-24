@@ -59,11 +59,21 @@ const GREY = "#656661", GRID = "#E4E0D8", AXIS = "#BDB7AC", PALE = "#BDB7AC";
 /* a white outline keeps a label readable where a gridline runs behind it */
 const HALO = {stroke: "#ffffff", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round"};
 
-/* Redraw an svg from its own width on load, on resize and once the web fonts land. */
+/* Redraw an svg from its own width on load, on resize and once the web fonts land. A draw sets
+   the svg's height, so the observer waits for the next frame and ignores a height-only change:
+   drawing inside its callback resizes the element it watches, which browsers report as a loop. */
 function sized(id, draw) {
   const svg = document.getElementById(id), g = el("g", {}, svg);
-  const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
-  run(); new ResizeObserver(run).observe(svg); document.fonts.ready.then(run);
+  let drawn = 0;
+  const run = () => {
+    const w = drawn = svg.clientWidth;
+    g.replaceChildren();
+    const h = draw(g, w);
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px";
+  };
+  run();
+  new ResizeObserver(() => requestAnimationFrame(() => { if (svg.clientWidth !== drawn) run(); })).observe(svg);
+  document.fonts.ready.then(run);
 }
 const T = D.totals;
 const Cap = s => s === s.toUpperCase()
