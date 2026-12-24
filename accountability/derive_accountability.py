@@ -17,7 +17,7 @@ READS (never re-fetches)
   ../timeline/data/timeline.json          the forward commitments and the R&D counts
   ../federal-money/data/techhub.json      the EDA award and its two instrument defects
   ../federal-money/data/federal.json      the background rate of routine federal money
-  ../location-quotient/data/lq.json       the establishment count behind one context line
+  ../_data/reference/lq-pic12.json       the establishment count behind one context line
   data/promises.json                      the promise register, append-only, hand-seeded
   data/recipient_types.json               the recipient typing the upstream file lacks
 
@@ -67,7 +67,7 @@ SC = load(WEB, "scorecard", "data", "scorecard.json")
 TL = load(WEB, "timeline", "data", "timeline.json")
 HUB = load(WEB, "federal-money", "data", "techhub.json")
 FED = load(WEB, "federal-money", "data", "federal.json")
-LQ = load(WEB, "location-quotient", "data", "lq.json")
+LQ = load(WEB, "_data", "reference", "lq-pic12.json")  # PIC-12 until this page is re-derived
 PR = load(HERE, "data", "promises.json")
 RT = load(HERE, "data", "recipient_types.json")
 

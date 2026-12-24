@@ -76,11 +76,8 @@ const runnerUp = rankCore(LATEST)[1];
    so the ranking is not the winner of a 3,000-cell lottery (SKILL stage 3). The margin is
    against the next LINE on the chart, which is what the annotation says. */
 const leadYears = YEARS.filter(y => rankIn(y)[0].naics === "3255");
-const leadRatio = Math.min(...YEARS.map(y => rankIn(y)[0].lq / rankIn(y)[1].lq));
-/* How much longer paint's bar is than the next one in the cluster ranking, printed in the
-   cold open's text alternative. It was "about four times" there for as long as the strip
-   existed, and it was never four: the inherited number nobody re-derived. */
-const clusterLead = paint.lq / runnerUp.lq;
+/* Rounded DOWN to one decimal, because the sentences say "at least" and "more than". */
+const leadRatio = Math.floor(10 * Math.min(...YEARS.map(y => rankIn(y)[0].lq / rankIn(y)[1].lq))) / 10;
 /* Reader names for an industry inside a sentence. SHORT is for a chart's name gutter and
    WORD for a plot label; neither is prose ("All plastics", "plastics & rubber"). */
 const PROSE = {"325": "chemical manufacturing", "3252": "resin",
@@ -127,7 +124,8 @@ const below1Cuy = below1.filter(p => p.name === "Cuyahoga");
 /* Number words for counts a sentence has to speak. Digits below ten read as data in a
    line of prose, and these are prose. */
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight",
-               "nine", "ten", "eleven", "twelve"];
+               "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+               "seventeen", "eighteen"];
 const word = n => WORDS[n] || N(n);
 const countyCount = n => `${n} ${n === 1 ? "county" : "counties"}`;
 const Cap = s => s[0].toUpperCase() + s.slice(1);
@@ -156,7 +154,7 @@ const fixed = YEARS.map(y => {
 });
 const fixedNow = fixed.at(-1), fixedThen = fixed[0];
 /* The disclosed counties on the fixed line's own basis: their paint jobs over THEIR OWN
-   workforce, not all twelve counties'. The grey line divides by all twelve, which is why it
+   workforce, not the whole footprint's. The grey line divides by every county, which is why it
    sits lowest; this is the figure that separates the denominator from the county set. */
 const disclosedOwn = (paintCounties.reduce((s, c) => s + c.emp, 0) /
   paintCounties.reduce((s, c) => s + c.local_total, 0)) / natShare(LATEST, "3255");
@@ -579,7 +577,7 @@ function trendCopy() {
      rubber products" without saying that rubber products is a slice of a line drawn on the
      same chart. */
   document.getElementById("trendtitle").textContent =
-    `Paint reaches at least ${fx(paint.lq)}, followed by ${PROSE[runnerUp.naics]} at ${fx(runnerUp.lq)}`;
+    `Paint reaches at least ${fx(paint.lq)}, followed by ${PROSE[runnerUp.naics]} at ${runnerUp.counties_suppressed ? "at least " : ""}${fx(runnerUp.lq)}`;
 
   /* CAVEAT BUDGET: one source line plus one limitation sentence, ~30 words in the default
      state. What used to sit here — how a row is defined, what employment covers, that the
@@ -596,7 +594,7 @@ function trendCopy() {
     (supp || absent
       ? `For ${last.label.toLowerCase()} in ${LATEST}, the bureau withheld ${supp} of the ${FP.n} county figures.` +
         (absent ? ` For ${countyCount(absent)}, there is no row in the bureau’s file.` : "") +
-        " The ratio divides by jobs in all twelve counties."
+        ` The ratio divides by jobs in all ${FP.words} counties.`
       : `All ${FP.words} counties are disclosed for this industry in ${LATEST}.`) + `</p></details>`;
 
   document.getElementById("trendtable").innerHTML = tableView("trend",
@@ -644,7 +642,7 @@ function drawTwistDesktop() {
     class: "pv-lab", fill: SUBJECT});
   txt(svg, "counties", {x: m.l + w + 10, y: ys(fixedNow.lq) + 21,
     class: "pv-labq", fill: SUBJECT});
-  txt(svg, `${fx(paint.lq)} twelve`, {x: m.l + w + 10, y: ys(paint.lq) + 4, class: "pv-lab",
+  txt(svg, `${fx(paint.lq)} ${FP.words}`, {x: m.l + w + 10, y: ys(paint.lq) + 4, class: "pv-lab",
     fill: "var(--pv-muted)"});
   txt(svg, "county floor", {x: m.l + w + 10, y: ys(paint.lq) + 21, class: "pv-labq",
     fill: "var(--pv-muted)"});
@@ -682,7 +680,7 @@ function drawTwistMobile() {
     `${p.year}, fixed five counties: ${fx(p.lq)}`));
   plated(svg, `${fx(fixedNow.lq)} same five`, m.l + w - 2, ys(fixedNow.lq) - 9,
     "pv-lab", SUBJECT, 7.6, "end");
-  plated(svg, `${fx(paint.lq)} twelve-county floor`, m.l + w - 2, ys(paint.lq) + 22,
+  plated(svg, `${fx(paint.lq)} ${FP.words}-county floor`, m.l + w - 2, ys(paint.lq) + 22,
     "pv-labq", "var(--pv-muted)", 7.2, "end");
   plated(svg, `${drop.name} withheld in ${LATEST}`, m.l + 2, m.t + 16, "pv-labq",
     "var(--hover)", 7.2);
@@ -696,7 +694,7 @@ function twistCopy() {
        highest value in the series" — two numbers, two baselines and a qualifier in one
        breath, and "the series" could mean either line on the chart. Split, and the
        ambiguous phrase replaced by the thing it meant. The level gap between the two lines
-       is now accounted for too: a reader who is not told why 7.68× and 5.96× differ will
+       is now accounted for too: a reader who is not told why the two lines differ will
        assume one of them is wrong. */
     `Among the same ${word(alwaysOn.length)} counties, paint peaked at ${fx(fixedNow.lq)} in ${LATEST}.`;
   document.getElementById("twisttitle").textContent =
@@ -706,7 +704,7 @@ function twistCopy() {
      purpose: they sit in the disclosure below, not in the caption. */
   document.getElementById("twistbody").innerHTML =
     `<p class="src">Source: BLS QCEW annual averages, ${FIRST}&ndash;${LATEST}, county by county.</p>
-     <p class="body">Using their own workforce puts the ${word(paintCounties.length)} reporting counties at ${fx(disclosedOwn)} in ${LATEST}, explaining most of the gap.</p>
+     <p class="body">Using their own workforce puts the ${word(paintCounties.length)} reporting counties at ${fx(disclosedOwn)} in ${LATEST}. The wider base, not weaker paint, puts the grey line lower.</p>
      `;
   document.getElementById("clustersize").insertAdjacentHTML("afterend", PV.differsLink());
   document.getElementById("twistmore").innerHTML =
@@ -750,11 +748,8 @@ const shade = lq => ({fill: INK, "fill-opacity": STRENGTH[Math.max(0, STEPS.find
    off this array, so the prose cannot drift from the encoding again. */
 const topBand = pts.filter(p => p.lq >= STEPS.at(-1)).sort((a, b) => b.emp - a.emp);
 const topOthers = topBand.filter(p => p !== cuyPaint);
-/* SORTING IS EDITORIAL AND THIS SORT WAS ARGUING AGAINST THE PAGE. Rows used to be ordered
-   by the plastics-and-rubber column, on the reasonable ground that it is the one industry
-   disclosed in all twelve counties — which put Cuyahoga, the county this whole section is
-   about and the only outlined cell, in the LAST row, where a reader scans it as the least
-   of the twelve. Paint is the sort key now. Counties whose paint cell is withheld have no
+/* Rows sort by paint, the section's subject. On PIC-18 Erie leads the column on 285 jobs and
+   Cuyahoga, the outlined cell, is second (claim lq-grid-sort). Counties whose paint cell is withheld have no
    key, so they sit beneath the disclosed ones in the old order, and the caption states
    both halves of the rule. */
 const heatRows = () => {
@@ -851,8 +846,8 @@ function drawHeatDesktop() {
     });
   });
 
-  /* The story cell, named — and named for what it IS. It is not the darkest cell; five
-     others share its shade and four of them are higher. What is true, and what the
+  /* The story cell, named — and named for what it IS. It is not the darkest cell;
+     others share its shade and most of them are higher. What is true, and what the
      callout says, is that it is the one carrying real employment. */
   const cr = rows.findIndex(a => a.name === "Cuyahoga");
   const ci = NAICS.indexOf("3255");
@@ -1024,10 +1019,10 @@ function heatCopy(rows) {
      darkest cells) a screen before it said what one is. */
   document.getElementById("heatlede").innerHTML =
     `Cuyahoga holds ${Math.round(cuyShare * 100)}% of the region&rsquo;s published paint jobs: ${N(cuyPaint.emp)} across ${N(cuyPaint.estabs)} separate sites. The other ${word(paintOtherCounties)} reporting counties hold ${N(paintElsewhere)}.`;
-  /* WHICH HALF OF THE SENTENCE IS THE GOOD HALF. A reader at the Akron end of a
-     twelve-county region reads "76% of it is in Cleveland" as bad news; the page presented
+  /* WHICH HALF OF THE SENTENCE IS THE GOOD HALF. A reader at the Akron end of the
+     region reads "most of it is in Cleveland" as bad news; the page presented
      it as an achievement and offered neither reading. Both are printed now, with the
-     complement of the 76% beside it so the arithmetic closes. */
+     complement of the share beside it so the arithmetic closes. */
   document.getElementById("heatlede2").innerHTML =
     `Of the ${word(topBand.length)} darkest cells, the other ${word(topOthers.length)} hold ${N(lo)} to ${N(hi)} jobs.`;
   /* The claim the evidence supports, in the words the encoding uses. The binned ramp puts
@@ -1146,7 +1141,7 @@ function drawScatterMobile() {
     `<b>${p.name} County · ${p.label}</b><br><span class="v">${fx(p.lq)}</span> the national
      share<br><span class="v">${N(p.emp)}</span> jobs`,
     `${p.name}, ${p.label}: ${fx(p.lq)} on ${N(p.emp)} jobs`));
-  plated(svg, `${topLQ[0].name} ${SHORT[topLQ[0].naics].toLowerCase()}, ${fx(topLQ[0].lq)}`,
+  plated(svg, `${topLQ[0].name} ${SHORT[topLQ[0].naics].replace(" prod.", "").toLowerCase()}, ${fx(topLQ[0].lq)}`,
     xs(topLQ[0].emp) + 10, ys(topLQ[0].lq) + 5, "pv-labq", "var(--pv-ink)", 7.2);
   plated(svg, `on ${N(topLQ[0].emp)} jobs`, xs(topLQ[0].emp) + 10,
     ys(topLQ[0].lq) + 21, "pv-labq", "var(--pv-muted)", 7.2);
@@ -1158,7 +1153,7 @@ function drawScatterMobile() {
 
 function scatterCopy() {
   document.getElementById("scatterlede").innerHTML =
-    `${topLQ[0].name} County&rsquo;s ${fx(topLQ[0].lq)} in resin rests on ${N(topLQ[0].emp)} jobs at ${N(topLQ[0].estabs)} sites. ${bigAbove10.name} paint reaches ${fx(bigAbove10.lq)} on ${N(bigAbove10.emp)} jobs.`;
+    `${topLQ[0].name} County&rsquo;s ${fx(topLQ[0].lq)} in ${WORD[topLQ[0].naics]} rests on ${N(topLQ[0].emp)} jobs at ${N(topLQ[0].estabs)} sites. ${bigAbove10.name} paint reaches ${fx(bigAbove10.lq)} on ${N(bigAbove10.emp)} jobs.`;
   document.getElementById("scattertitle").textContent =
     `${bigAbove10.name} paint has the most jobs above 10×`;
   /* The colour mapping stated in the figure, not left to be inferred from one labelled
@@ -1184,7 +1179,7 @@ const BOUND = 0.005;
 /* ------------------------------------------------------------- copy, once */
 document.getElementById("defnote").innerHTML =
   `<b>Which denominator, and how we know.</b> ${D.meta.definition} The intuitive
-   alternative, private employment over private employment, is wrong by 0.16 on average
+   alternative, private employment over private employment, is wrong by 0.15 on average
    across these same ${N(D.meta.verification.cells_checked)} cells, and by as much as 1.44
    at the worst: Geauga County resin in 2025, which the bureau&rsquo;s basis puts at
    22.70&times; and the intuitive one at 21.27&times;.
@@ -1212,7 +1207,7 @@ document.getElementById("defnote").innerHTML =
    different. The grey line divides the disclosed counties&rsquo; paint jobs by the jobs of
    all twelve counties; the teal line divides five counties&rsquo; paint jobs by those five
    counties&rsquo; own jobs. The sentence now says so, with the
-   ${fx(disclosedOwn)} the seven disclosed counties read on the teal line&rsquo;s basis.
+   7.47&times; the seven disclosed counties read on the teal line&rsquo;s basis.
    </span></details></div><div class="entry">Correction, 4 October 2026: the footprint line near the top of this page said only
    that a wider fourteen-county definition includes Crawford, Huron, Richland and
    Tuscarawas.<details class="pv-more"><summary>What changed</summary><span> That definition also leaves out Ashtabula and Trumbull, so the two share ten
@@ -1221,19 +1216,17 @@ document.getElementById("defnote").innerHTML =
    industries, and drew the six as one ranked strip.<details class="pv-more"><summary>What changed</summary><span> Two of the six, plastics products and
    rubber products, sit inside the third, and chemical manufacturing sits outside the
    cluster, so the six were never one ranking. Paint is the strongest of the
-   ${word(CORE.length)} the page counts as the cluster; the opening strip now draws those
-   ${word(CORE.length)} as the ranking and sets the other ${word(NAICS.length - CORE.length)}
+   three the page counts as the cluster; the opening strip now draws those
+   three as the ranking and sets the other three
    apart under headings that say why they are not in it. The same version said paint&rsquo;s
    bar ran about four times further right than any other. It runs
-   ${clusterLead.toFixed(2)} times the next bar of the ${word(CORE.length)} and
-   ${(paint.lq / Math.max(...D.composite.filter(c => c.year === LATEST && c.lq &&
-      c.naics !== "3255").map(c => c.lq))).toFixed(2)} times the longest bar of any kind on
-   the strip, which the picture&rsquo;s text alternative now calls about two and a half
+   2.57 times the next bar of the three and 2.44 times the longest bar of any kind on
+   the strip, which the picture&rsquo;s text alternative then called about two and a half
    times. Neither is four.
    </span></details></div><div class="entry">Correction: an earlier version of this page called Cuyahoga&rsquo;s paint cell the
-   darkest in the grid.<details class="pv-more"><summary>What changed</summary><span> ${Cap(word(topBand.length))}
-   cells share that shade and ${word(topOthers.filter(p => p.lq > cuyPaint.lq).length)} of
-   them are higher, so the claim is now the one the evidence carries: of the cells in the
+   darkest in the grid.<details class="pv-more"><summary>What changed</summary><span> Six
+   cells shared that shade and four of
+   them were higher, so the claim is now the one the evidence carries: of the cells in the
    darkest shade, Cuyahoga paint has the most jobs behind it.
    </span></details></div>`);
   PV.foldEarlierCorrections();
@@ -1301,7 +1294,7 @@ addEventListener("resize", () => {
 {
   /* The shared banner sets its label and note as bare inline text in the wrap; centres.mjs
      reads a bare <b> off the column's centre, so the text goes in one paragraph. */
-  const w = PV.footprintBanner({...FP, note: "The figures use PIC’s former region.", differs: ""}).querySelector(".wrap");
+  const w = PV.footprintBanner({...FP, note: "The region PIC adopted on 3 November 2026; it contains the former twelve.", differs: ""}).querySelector(".wrap");
   w.innerHTML = `<p>${w.innerHTML}</p>`;
 }
 

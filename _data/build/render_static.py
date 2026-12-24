@@ -97,7 +97,7 @@ def jobcounts_html(jc: dict) -> str:
         for r in jc["rows"])
     return (f'<div class="pv-jobcounts-mount" id="{jc["anchor"]}"><div class="pv-jobcounts-scroll">'
             '<table class="pv-jobcounts">\n'
-            f'<caption>Why the job counts differ: {n} totals for the same twelve counties</caption>\n'
+            f'<caption>Why the job counts differ: {n} totals, for twelve counties unless the row says eighteen</caption>\n'
             f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody></table></div></div>")
 
 
@@ -728,7 +728,7 @@ def location_quotient_regions(data: dict) -> dict[str, str]:
                              [(c["year"], fx(c["lq"]), num(c["emp"]), num(c["estabs"]), c["counties_suppressed"],
                                c["counties_no_row"]) for c in trend]),
         "twist-table": table("twist", "Paint concentration against two sets of jobs, by year",
-                             ["Year", "Same five counties’ own jobs", "All twelve counties’ jobs", "Counties disclosed", "Fixed-base jobs"],
+                             ["Year", "Same five counties’ own jobs", "All eighteen counties’ jobs", "Counties disclosed", "Fixed-base jobs"],
                              [(y, fx(lq), fx(comp[("3255", y)]["lq"]), comp[("3255", y)]["counties_counted"], num(emp))
                               for y, lq, emp in fixed]),
         "heat-table": table("heat", f'Location quotient by county and industry, {latest} · '

@@ -102,15 +102,15 @@
   },
   {
    "id": "src-lq-provenance",
-   "text": "The 3.27 this page prints is BLS's own lq_annual_avg_emplvl column, not this site's recomputation of it. The two agree on all 601 comparable cells for the published figure and part on 2 of them for our own, which is what settles which one is being printed; our independent value for the worked cell is 3.272, and across 667 checked cells the two never differ by more than 0.005, half of the last digit the bureau prints (recipe step 3, the provenance paragraph).",
+   "text": "The 3.27 this page prints is BLS's own lq_annual_avg_emplvl column, not this site's recomputation of it. The two agree on all 601 comparable cells for the published figure and part on 2 of them for our own, which is what settles which one is being printed; our independent value for the worked cell is 3.272, and across 835 checked cells the two never differ by more than 0.005, half of the last digit the bureau prints (recipe step 3, the provenance paragraph).",
    "source": "wages/data/wages.json trend against location-quotient/data/lq.json cells, which ship both the computed lq and BLS's lq_published",
-   "assert": "(lambda P: P['published_is'] == 'bls_column' and P['match_bls_column'] == P['cells_compared'] and P['cells_compared'] > 500 and P['separating_cells'] > 0 and P['match_our_recomputation'] == P['cells_compared'] - P['separating_cells'] and abs(P['residual']) <= P['verification']['max_abs_residual'] and P['verification']['max_abs_residual'] < 0.005 and P['verification']['cells_checked'] > 600)(D['lq']['provenance']) and (lambda P: P['cells_compared'] == 601 and P['separating_cells'] == 2 and P['match_our_recomputation'] == 599 and P['our_value_full'] == 3.2721 and P['residual'] == 0.00208 and P['verification']['cells_checked'] == 667 and P['verification']['max_abs_residual'] == 0.004982)(D['lq']['provenance'])",
+   "assert": "(lambda P: P['published_is'] == 'bls_column' and P['match_bls_column'] == P['cells_compared'] and P['cells_compared'] > 500 and P['separating_cells'] > 0 and P['match_our_recomputation'] == P['cells_compared'] - P['separating_cells'] and abs(P['residual']) <= P['verification']['max_abs_residual'] and P['verification']['max_abs_residual'] < 0.005 and P['verification']['cells_checked'] > 600)(D['lq']['provenance']) and (lambda P: P['cells_compared'] == 601 and P['separating_cells'] == 2 and P['match_our_recomputation'] == 599 and P['our_value_full'] == 3.2721 and P['residual'] == 0.00208 and P['verification']['cells_checked'] == 835 and P['verification']['max_abs_residual'] == 0.004986)(D['lq']['provenance'])",
    "actual": "D['lq']['provenance']",
    "falsified_if": "The published figure stops matching BLS's column on any cell, or the two series stop disagreeing anywhere, at which point this page could no longer tell a reader which of the two it prints and the provenance sentence would be a guess. The separating clause is the load-bearing one: if the computed and published series agreed everywhere, the claim 'we print the bureau's' would be untestable from shipped data, and a replication guide is not entitled to assert a provenance it cannot demonstrate. The literals in this assertion were added on 2026-09-01, when this sentence stopped being rendered from the registry at runtime and became text in index.html. While app.js printed it, the sentence could not disagree with the data; now it can, and this is the only thing standing between a refetch and a paragraph nobody re-read.",
    "counts": [
     {"figure": "The 3.27 above", "noun": "lq_annual_avg_emplvl"},
     {"figure": "601", "noun": ["cells", "bureau’s"]},
-    {"figure": "667", "noun": "checked cells"}
+    {"figure": "835", "noun": "checked cells"}
    ]
   },
   {

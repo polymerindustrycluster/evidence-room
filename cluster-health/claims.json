@@ -5,7 +5,7 @@
  "data": {
   "h": "health.json",
   "wg": "../../wages/data/wages.json",
-  "lq": "../../location-quotient/data/lq.json",
+  "lq": "../../_data/reference/lq-pic12.json",
   "occ": "../../occupations/data/viz-data.json",
   "fed": "../../federal-money/data/federal.json",
   "fm": "../../funding-map/data/funding.json",
@@ -105,7 +105,7 @@
   {
    "id": "scale-withheld-is-not-zero",
    "text": "Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.",
-   "source": "BLS QCEW disclosure behaviour, via wages/data/wages.json and location-quotient/data/lq.json",
+   "source": "BLS QCEW disclosure behaviour, via wages/data/wages.json and _data/reference/lq-pic12.json",
    "assert": "(lambda w, cs, comp: len(w) == 24 and len(cs) == 36 and len(set((r['area'],r['naics']) for r in cs)) == 36 and sorted((r['area'],r['naics']) for r in w) == sorted((r['area'],r['naics']) for r in cs if r['emp'] is not None) and sum(r['suppressed'] for r in cs) == sum(r['counties_suppressed'] for r in comp) == 10 and sum(r['emp'] is None and not r['suppressed'] for r in cs) == sum(r['counties_no_row'] for r in comp) == 2 and max(r['year'] for r in D['wg']['trend']) == max(r['year'] for r in D['lq']['composite']) == 2025 and D['h']['tiles'][0]['reading'].endswith('The count is a floor. The bureau withheld 10 of the 36 county-industry figures. For 2 combinations, there is no row in the bureau’s file.') and D['h']['tiles'][0]['blind'] == 'Of the 36 county-industry figures, 10 are withheld. For 2 combinations, there is no row in the bureau’s file. The 24,032 counts jobs in the 24 disclosed figures.')([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['composite'] if r['register'] == 'core' and r['year'] == 2025])",
    "actual": "(lambda w, cs: (len(w), sum(r['suppressed'] for r in cs), sum(r['emp'] is None and not r['suppressed'] for r in cs)))([r for r in D['wg']['trend'] if r['area'] != 'US000' and r['naics'] in ('3252','3255','326') and r['year'] == 2025], [r for r in D['lq']['cells'] if r['area'] not in ('39000','US000') and r['naics'] in ('3252','3255','326') and r['year'] == 2025])",
    "falsified_if": "The wage and concentration files disagree on the published rows, the disclosure split changes, or the reading, limit or glossary prints a stale split."
@@ -138,7 +138,7 @@
   {
    "id": "concentration-lead",
    "text": "Distinctiveness tile: paint and coatings runs 5.96 times the national share, the highest of the three register industries, and it has been the highest in all eleven years.",
-   "source": "BLS QCEW components, 2015-2025, via location-quotient/data/lq.json",
+   "source": "BLS QCEW components, 2015-2025, via _data/reference/lq-pic12.json",
    "assert": "(lambda ys, core: abs(one(c for c in core if c['naics'] == '3255' and c['year'] == ys[-1])['lq'] - 5.9594) <= 0.0005 and all(sorted([c for c in core if c['year'] == y], key=lambda c: -c['lq'])[0]['naics'] == '3255' for y in ys) and len(ys) == 11)(sorted(set(c['year'] for c in D['lq']['composite'])), [c for c in D['lq']['composite'] if c['register'] == 'core']) and D['h']['tiles'][1]['value'] == '5.96\u00d7'",
    "actual": "(one(c for c in D['lq']['composite'] if c['naics'] == '3255' and c['year'] == 2025)['lq'], D['h']['tiles'][1]['value'])",
    "falsified_if": "A QCEW revision moves paint's concentration by more than 0.0005, or another register industry outranks it in any of the eleven years. The tile's whole point is that the strongest concentration is not the industry the region is known for, so a single year of rubber leading would need the sentence rewritten."
@@ -146,7 +146,7 @@
   {
    "id": "concentration-move",
    "text": "Distinctiveness tile: the tile's MOVE is read on the five counties BLS publishes for paint in every year, where paint rose from 7.57 to 7.68 times the national share, a move larger than five of its nine earlier ones. On the published-every-county basis the same year reads as a fall from 6.40 to 5.96, and that fall is a disclosure artefact: Lorain went withheld and its whole workforce stayed in the composite's denominator. Both readings appear on the tile and this claim requires each one to carry its basis wherever it is printed.",
-   "source": "BLS QCEW components via location-quotient/data/lq.json. The fixed-set series is recomputed here by the same arithmetic as location-quotient's own lq-paint-fixed-base, and cross-checked against the band cluster-health/derive_health.py wrote.",
+   "source": "BLS QCEW components via _data/reference/lq-pic12.json. The fixed-set series is recomputed here by the same arithmetic as location-quotient's own lq-paint-fixed-base, and cross-checked against the band cluster-health/derive_health.py wrote.",
    "assert": "(lambda ys, always: (lambda ser, t, mv: len(always) == 5 and abs(ser[-1][1] - 7.6774) <= 0.01 and abs(ser[-2][1] - 7.5683) <= 0.01 and abs(mv[2025] - 5.9594) <= 0.0005 and abs(mv[2024] - 6.4005) <= 0.0005 and mv[2025] < mv[2024] and ser[-1][1] > ser[-2][1] and abs(t['band']['latest'] - (ser[-1][1] - ser[-2][1])) < 5e-4 and t['band']['beats'] == 5 and t['band']['n_prior'] == 9 and abs(t['band']['max_prior'] - 0.3166) < 5e-4 and t['direction']['value'] == 0.11 and t['direction']['raw'] == -0.44 and t['value'] == '5.96\u00d7' and t['bases']['level']['display'] == '5.96\u00d7' and t['bases']['trend']['display'] == '7.68\u00d7' and '5.96' in t['bases']['note'] and '7.68' in t['bases']['note'] and 'every year' in t['direction']['words'] and 'every year' in t['direction']['of'] and 'every year' in t['standing']['basis'] and t['bases']['trend']['cells'] == len(always) and t['bases']['level']['cells'] == 7)([(y, (lambda sel, nat: (sum(c['emp'] for c in sel) / sum(c['local_total'] for c in sel)) / nat)([c for c in D['lq']['cells'] if c['year'] == y and c['naics'] == '3255' and c['name'] in always], (lambda v: sum(v) / len(v))([(c['emp'] / c['local_total']) / c['lq'] for c in D['lq']['cells'] if c['year'] == y and c['naics'] == '3255' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000', 'US000')]))) for y in ys], D['h']['tiles'][1], {c['year']: c['lq'] for c in D['lq']['composite'] if c['naics'] == '3255'}))(sorted(set(c['year'] for c in D['lq']['composite'])), sorted(a['name'] for a in D['lq']['areas'] if a['code'] not in ('39000', 'US000') and all(any(c['year'] == y and c['area'] == a['code'] and c['naics'] == '3255' and c['lq'] for c in D['lq']['cells']) for y in sorted(set(x['year'] for x in D['lq']['cells'])))))",
    "actual": "(lambda ys, always: (always, [(y, round(v, 4)) for y, v in [(y, (lambda sel, nat: (sum(c['emp'] for c in sel) / sum(c['local_total'] for c in sel)) / nat)([c for c in D['lq']['cells'] if c['year'] == y and c['naics'] == '3255' and c['name'] in always], (lambda v: sum(v) / len(v))([(c['emp'] / c['local_total']) / c['lq'] for c in D['lq']['cells'] if c['year'] == y and c['naics'] == '3255' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000', 'US000')]))) for y in ys]], D['h']['tiles'][1]['band'], D['h']['tiles'][1]['direction'], D['h']['tiles'][1]['bases']['note']))(sorted(set(c['year'] for c in D['lq']['composite'])), sorted(a['name'] for a in D['lq']['areas'] if a['code'] not in ('39000', 'US000') and all(any(c['year'] == y and c['area'] == a['code'] and c['naics'] == '3255' and c['lq'] for c in D['lq']['cells']) for y in sorted(set(x['year'] for x in D['lq']['cells'])))))",
    "falsified_if": "The always-disclosed paint set stops being five counties, the fixed-set 2024 or 2025 value moves off 7.57 or 7.68, the two bases stop disagreeing in SIGN (at which point the tile's prose about a disclosure artefact must be rewritten, and the derive script writes a different paragraph for that case), the band stops being computed on the fixed set, or either basis loses its label on the tile. This claim replaces one that asserted the moving-basis fall of 0.44 and passed while the page published a disclosure artefact as the largest move on the chart: a guard that re-runs the defective arithmetic cannot see the defect, which is why it now asserts BOTH bases and their divergence."
@@ -154,7 +154,7 @@
   {
    "id": "concentration-blind",
    "text": "Distinctiveness tile: five of the twelve counties are withheld for paint and coatings, so the figure is a reading on the seven that report.",
-   "source": "BLS QCEW disclosure codes, via location-quotient/data/lq.json",
+   "source": "BLS QCEW disclosure codes, via _data/reference/lq-pic12.json",
    "assert": "(lambda c: c['counties_suppressed'] == 5 and c['counties_counted'] == 7 and c['counties_counted'] + c['counties_suppressed'] == 12)(one(c for c in D['lq']['composite'] if c['naics'] == '3255' and c['year'] == 2025))",
    "actual": "one(c for c in D['lq']['composite'] if c['naics'] == '3255' and c['year'] == 2025)",
    "falsified_if": "BLS discloses or withholds one more county for paint. The tile prints both halves of the split, so either number moving falsifies it."
@@ -276,7 +276,7 @@
   {
    "id": "register-is-three-industries",
    "text": "The employment register is NAICS 3252, 3255 and 326. NAICS 325 is not added to it; contracting separately uses the broader 325 and 326 scope, and the opening jobs/workplaces comparison uses 326 alone.",
-   "source": "_data/METHODS-SOP register definition, carried in location-quotient/data/lq.json",
+   "source": "_data/METHODS-SOP register definition, carried in _data/reference/lq-pic12.json",
    "assert": "sorted(n['code'] for n in D['lq']['naics'] if n['register'] == 'core') == ['3252', '3255', '326'] and one(n for n in D['lq']['naics'] if n['code'] == '325')['register'] == 'context' and len(D['h']['tiles'][0]['drivers']) == 3",
    "actual": "[(n['code'], n['register']) for n in D['lq']['naics']]",
    "falsified_if": "The register changing. Every employment, concentration and pay figure on this page would have to be rebuilt, and the driver strip on the scale tile carries one row per register industry so it would be visibly wrong first."
@@ -284,7 +284,7 @@
   {
    "id": "footprint-is-twelve-counties",
    "text": "Regional employment, wage, concentration and contracting figures use PIC's twelve-county footprint. The opening's Ohio, US and neighboring-state comparators are labelled separately; the wider fourteen-county regional definition is not mixed into the PIC total.",
-   "source": "footprint blocks in wages/data/wages.json, location-quotient/data/lq.json and federal-money/data/federal.json",
+   "source": "footprint blocks in wages/data/wages.json, _data/reference/lq-pic12.json and federal-money/data/federal.json",
    "assert": "D['wg']['meta']['footprint']['n'] == 12 and D['lq']['meta']['footprint']['n'] == 12 and D['fed']['meta']['footprint']['n'] == 12 and D['h']['meta']['footprint']['n'] == 12 and D['wg']['meta']['footprint']['counties'] == D['h']['meta']['footprint']['counties']",
    "actual": "(D['h']['meta']['footprint']['n'], len(D['h']['meta']['footprint']['counties']))",
    "falsified_if": "Any source page moving to a different county set. The dashboard copies its footprint block from the wages file rather than declaring one, so a divergence upstream shows up here as a failed assertion instead of as two pages quietly counting different places."
@@ -356,7 +356,7 @@
   {
    "id": "standing-concentration-has-no-better-end",
    "text": "Standing chart and Distinctiveness tile: on the five counties published in every year, paint and coatings at 7.68 times the national share is the HIGHEST of its eleven published years, against a low of 7.04 in 2020, and it is the one measure drawn with no better end. The tile's headline 5.96 times is the reading on every county published this year, a different geography, and the standing rail says which basis it is drawn on.",
-   "source": "Location quotient cells, via location-quotient/data/lq.json, on the always-disclosed county set",
+   "source": "Location quotient cells, via _data/reference/lq-pic12.json, on the always-disclosed county set",
    "assert": "(lambda ys, always: (lambda ser, s: len(always) == 5 and s['n_years'] == 11 and s['better_end'] is None and abs(s['value'] - ser[-1][1]) < 5e-6 and abs(s['low']['value'] - min(v for _, v in ser)) < 5e-6 and s['low']['year'] == 2020 and abs(s['high']['value'] - max(v for _, v in ser)) < 5e-6 and s['high']['year'] == 2025 and s['rank_from_low'] == 11 and s['position'] == 1.0 and s['rank_words'] == 'highest of eleven years' and 'every year' in s['basis'] and abs(s['value'] - 7.6774) <= 0.01 and abs(s['low']['value'] - 7.0377) <= 0.01)([(y, (lambda sel, nat: (sum(c['emp'] for c in sel) / sum(c['local_total'] for c in sel)) / nat)([c for c in D['lq']['cells'] if c['year'] == y and c['naics'] == '3255' and c['name'] in always], (lambda v: sum(v) / len(v))([(c['emp'] / c['local_total']) / c['lq'] for c in D['lq']['cells'] if c['year'] == y and c['naics'] == '3255' and c['lq'] and c['emp'] and c['local_total'] and c['area'] not in ('39000', 'US000')]))) for y in ys], D['h']['tiles'][1]['standing']))(sorted(set(c['year'] for c in D['lq']['composite'])), sorted(a['name'] for a in D['lq']['areas'] if a['code'] not in ('39000', 'US000') and all(any(c['year'] == y and c['area'] == a['code'] and c['naics'] == '3255' and c['lq'] for c in D['lq']['cells']) for y in sorted(set(x['year'] for x in D['lq']['cells'])))))",
    "actual": "D['h']['tiles'][1]['standing']",
    "falsified_if": "A better_end being assigned to this measure, or the standing rail reverting to the moving-basis composite. On that basis this dot sat fourth lowest of eleven while the like-for-like series stood at its high, which is the reading the page shipped until 2026-09-01. The page says a high share is the region's distinction and its exposure at once, so giving it a merit direction would contradict its own tile."

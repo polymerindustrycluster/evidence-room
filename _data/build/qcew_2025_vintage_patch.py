@@ -5,7 +5,7 @@ WHY A PATCH AND NOT A REBUILD, the same argument `mirror_fix_patch.py` makes. On
 2026-09-11 the 2025 annual averages for Ohio, the United States and the twelve PIC counties
 were re-read from the bureau's area files after the first publication of that year was found
 revised (80 of 154 cells moved; receipt: qcew_refresh.json beside the canonical qcew.json).
-`location-quotient/data/lq.json` and `cluster-health/data/workplaces.json` carry the re-read
+`location-quotient/data/lq.json` (since 2026-12-24 `_data/reference/lq-pic12.json`) and `cluster-health/data/workplaces.json` carry the re-read
 rows but still say `fetched: 2026-08-14`, so each page's data-as-of line predates a row it
 carries. The location-quotient deriver no longer reproduces the shipped file's metadata text
 (the file carries a longer, hand-polished definition than the script writes), and a
@@ -33,7 +33,7 @@ CHECK = "--check" in sys.argv
 REREAD_DATE = "2026-09-11"
 CLAUSE = ("; the 2025 rows for Ohio, the United States and the twelve counties re-read from "
           "the bureau on 2026-09-11 after the first publication of that year was found revised")
-FILES = ["location-quotient/data/lq.json", "cluster-health/data/workplaces.json"]
+FILES = ["_data/reference/lq-pic12.json", "cluster-health/data/workplaces.json"]
 
 
 def indent_of(text):

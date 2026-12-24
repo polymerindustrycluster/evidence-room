@@ -688,7 +688,6 @@ const PV = (() => {
   const PIC18_PENDING = {
     "cluster-health": "the figures on this page use",
     "federal-money": "the figures on this page use",
-    "location-quotient": "the figures on this page use",
     "wages": "the figures on this page use",
     "laborshed": "the figures on this page use",
     "peers": "the figures on this page use",
@@ -697,7 +696,7 @@ const PV = (() => {
     "scorecard": "the two county-scoped rows on this page use",
     "patents": "the four cities are anchors, not",
   };
-  const PIC18_SWITCHED = {};   // slug: "YYYY-MM-DD" the page's data was rebuilt on PIC-18
+  const PIC18_SWITCHED = {"location-quotient": "2026-12-24"};   // slug: "YYYY-MM-DD" the page's data was rebuilt on PIC-18
   /* WHERE IT RENDERS. In the methodology box, under "Data sources", not in the masthead. A
      masthead line was tried first (2026-11-03) and failed three house gates: `disclosure`
      reserves the masthead banner for PROTOTYPE and INTERNAL pages, `coldopen` found six
@@ -1012,7 +1011,7 @@ const PV = (() => {
     mount.id = JOBCOUNTS;
     mount.innerHTML = `<div class="pv-jobcounts-scroll"><table class="pv-jobcounts">
       <caption>Why the job counts differ: ${["zero", "one", "two", "three", "four", "five", "six", "seven",
-        "eight", "nine", "ten"][J.rows.length] || J.rows.length} totals for the same twelve counties</caption>
+        "eight", "nine", "ten"][J.rows.length] || J.rows.length} totals, for twelve counties unless the row says eighteen</caption>
       <thead><tr>${["Total", "Industry", "Year", "Source", "Story"].map(h =>
         `<th scope="col">${h}</th>`).join("")}</tr></thead>
       <tbody>${J.rows.map(r => `<tr><th scope="row">${r.total}</th><td>${r.industry}</td>

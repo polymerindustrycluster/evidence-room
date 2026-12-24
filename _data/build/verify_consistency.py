@@ -495,7 +495,8 @@ def check_neo14_name(arts: list[str]) -> None:
     Richland and Tuscarawas to ten PIC-12 counties. The chain set is now PIC-12+2.
     Two rules. Anywhere: Columbiana is the tell, in PIC-12+2 and not in the vault set, so a
     sentence naming both NEO-14 and Columbiana describes the chain set by the wrong name,
-    unless it names PIC-12+2 as well (a sentence contrasting the two). On chain's own
+    unless it names PIC-12+2 as well, or says the vault set differs by Crawford, a county the
+    chain set never held (the PIC-18 definition; both are sentences contrasting two sets). On chain's own
     surfaces, which describe only the chain set: NEO-14 may appear only within 300
     characters of PIC-12+2, that is, only where the two are being told apart.
     """
@@ -519,7 +520,8 @@ def check_neo14_name(arts: list[str]) -> None:
         text = read(path)
         flat = " ".join(text.split())
         for sent in re.split(r"(?<=[.;!?])[\s\"”]+", flat):
-            if NEO14.search(sent) and "Columbiana" in sent and "PIC-12+2" not in sent:
+            if (NEO14.search(sent) and "Columbiana" in sent and "PIC-12+2" not in sent
+                    and "leaves out Crawford" not in sent):
                 err("neo14-name", rel, f"NEO-14 labels the chain register's PIC-12+2 set: "
                     f"\"{sent[:200]}\". NEO-14 is the vault's set only.")
                 break
