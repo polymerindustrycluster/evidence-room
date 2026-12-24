@@ -352,7 +352,7 @@
       "counts": [
         {"figure": "1.20×", "noun": "Resin climbed"},
         {"figure": "1.80×", "noun": ["non-paint lines", "resin"]},
-        {"figure": "2.79×", "noun": ["about level", "rubber products"]}
+        {"figure": "2.79×", "noun": ["about level", "rubber products", "national share"]}
       ],
       "actual": "sorted((n['code'], tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==min(x['year'] for x in D['composite'])), 2), tofixed(one(c['lq'] for c in D['composite'] if c['naics']==n['code'] and c['year']==max(x['year'] for x in D['composite'])), 2)) for n in D['naics'])",
       "falsified_if": "Any series goes withheld in either endpoint year, which would print a right-hand label with no reading in it. Or resin's 2015 value stops rounding to 1.20 or its 2025 value to 1.80, or resin stops being the furthest-moving of the five context series, or rubber products stop rounding to 2.76 and 2.79, or plastics products stop ending below their 2015 reading. Restated 2026-12-24 for PIC-18."
