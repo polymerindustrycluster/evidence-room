@@ -6,6 +6,7 @@
     "th": "../../federal-money/data/techhub.json",
     "fed": "../../_data/reference/federal-pic12.json",
     "occ": "../../occupations/data/viz-data.json",
+    "occ12": "../../_data/reference/occupations-pic12.json",
     "peers": "../../peers/data/peers.json",
     "chain": "../../chain/data/chain-data.json"
   },
@@ -191,9 +192,9 @@
     {
       "id": "sc-context-emp",
       "text": "Row d-emp: 18,594 plastics and rubber jobs across the twelve PIC-12 counties in 2024.",
-      "source": "BLS QCEW 2024, NAICS 326, PIC-12, via occupations/data/viz-data.json",
-      "assert": "D['occ']['region']['emp'] == 18594 and D['occ']['region']['n_counties'] == 12 and D['occ']['region']['year'] == 2024 and D['occ']['region']['naics'] == '326' and D['occ']['region']['footprint'] == 'PIC-12'",
-      "actual": "D['occ']['region']",
+      "source": "BLS QCEW 2024, NAICS 326, PIC-12, via _data/reference/occupations-pic12.json",
+      "assert": "D['occ12']['region']['emp'] == 18594 and D['occ12']['region']['n_counties'] == 12 and D['occ12']['region']['year'] == 2024 and D['occ12']['region']['naics'] == '326' and D['occ12']['region']['footprint'] == 'PIC-12'",
+      "actual": "D['occ12']['region']",
       "falsified_if": "A QCEW revision moves the count by one job, or the footprint changes. The row sits in group D because a plant opening or closing moves it and no PIC decision does; if this number ever became something PIC could be held to, it would have to leave group D, which is a definition change rather than a data change."
     },
     {

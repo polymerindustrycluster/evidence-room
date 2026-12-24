@@ -1242,9 +1242,9 @@ const CASES = [
 
   {gate: "consistency", page: "index", file: "_data/jobcounts.json",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[jobcounts\] peers:18,549/,
+   expect: /\[jobcounts\] peers:22,669/,
    defect: "a job-count table total that no longer matches the claim on the story it names",
-   inject: s => s.replace('"total": "18,594"', '"total": "18,549"')},
+   inject: s => s.replace('"total": "22,696"', '"total": "22,669"')},
 
   {gate: "disclosure", page: "sources", args: ["sources"],
    expect: /claim src-register-size carries a scope and no scope chip renders it/,
@@ -1265,14 +1265,14 @@ const CASES = [
                  .replace('await wordsOnPage(claims, document.querySelector(".pv-breaks-all") || sec);', "")},
 
   {gate: "disclosure", page: "peers", args: ["peers"],
-   expect: /its total 18,594 is in the job-count table and the page has no link to it/,
+   expect: /its total 22,696 is in the job-count table and the page has no link to it/,
    defect: "a story whose total is in the hub's job-count table with no link to it",
    inject: s => s.replace("` + PV.differsLink();", "`;")},
 
   /* 1 November 2026: the check holds the hub's table to every row of the file, not to a count. */
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 17,770, 18,594, 17,725, 28,256/,
+   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 17,770, 22,696, 17,725, 28,256/,
    defect: "a job-count row (churn's 17,943) missing from the hub's rendered table while its data file lists it",
    inject: s => s.replace(/<tr><th scope="row">17,943<\/th>.*?<\/tr>\n/s, "")},
 
@@ -1290,11 +1290,18 @@ const CASES = [
            "an empty mount where the glossary was (PR #54 as first pushed)",
    inject: s => s.replace(/(<!-- pv:static words -->)[\s\S]*?(<!-- \/pv:static -->)/, "$1\n    $2")},
 
+  {gate: "consistency", page: "index", file: "index/story-order.json",
+   command: "python3", args: ["_data/build/verify_consistency.py"],
+   expect: /\[hub\] wages\s+index\/story-order\.json says pic12, but its wages\.json covers pic18/,
+   defect: "the wages card still tagged with twelve counties after the page moved to eighteen, so the " +
+           "county picker told a reader in Erie that no story covers it (review of PR #166)",
+   inject: s => s.replace('"wages": "pic18"', '"wages": "pic12"')},
+
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
    expect: /\[static\] index\s+the static jobcounts region is stale/,
    defect: "the hub's static job-count table edited by hand away from _data/jobcounts.json",
-   inject: s => s.replace('<th scope="row">18,594</th>', '<th scope="row">18,549</th>')},
+   inject: s => s.replace('<th scope="row">22,696</th>', '<th scope="row">22,669</th>')},
 
   {gate: "verify", page: "index", args: ["index"], expect: /(390|360):overflow-open/,
    defect: "the job-count table, opened on a phone, widening the whole page past the viewport " +

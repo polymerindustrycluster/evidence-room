@@ -1,0 +1,19 @@
+{
+ "meta": {
+  "title": "The occupations page's staffing-estimate base on PIC-12, frozen",
+  "why": "The twelve-county block occupations/data/viz-data.json carried until 2026-12-24, when the page moved to PIC-18. Kept unchanged for the Scorecard, which is still on PIC-12. Delete it when nothing reads it.",
+  "source": "BLS QCEW 2024 annual averages, private ownership, NAICS 326, the twelve PIC-12 counties"
+ },
+ "region": {
+  "year": 2024,
+  "naics": "326",
+  "emp": 18594,
+  "counties_counted": 12,
+  "footprint": "PIC-12",
+  "n_counties": 12,
+  "setters_share_pct": 10.9,
+  "setters_estimate": 2000,
+  "eng_sci_share_pct": 4.2,
+  "eng_sci_estimate": 780
+ }
+}

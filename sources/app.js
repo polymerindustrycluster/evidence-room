@@ -408,7 +408,7 @@ function drawTree() {
       N(c.emp), String(c.pairings)]));
   document.getElementById("treesrc").innerHTML =
     `BLS Quarterly Census of Employment and Wages, ${DC.year} annual averages, as the pay ` +
-    `page publishes them. A family&rsquo;s published parts do not exhaust it: ` +
+    `page first published. A family&rsquo;s published parts do not exhaust it: ` +
     `${N(DC.unsplit_chemistry)} of chemical manufacturing is never split out at this ` +
     `level, and the two halves of plastics and rubber are disclosed in fewer counties ` +
     `than the family is, so they sum to less than it. <b>Neither gap is a reason to add ` +
