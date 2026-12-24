@@ -91,7 +91,7 @@ const onFonts = redraw => {
     const H = 18 + 3 * 52 + 2;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.style.height = H + "px";
   };
-  run(); new ResizeObserver(run).observe(svg);
+  PV.onWidth(svg, run);
   document.fonts.addEventListener("loadingdone", run);
 }
 const T = D.totals;

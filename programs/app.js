@@ -15,7 +15,7 @@ const awardWords = a => /<1/.test(a) ? "short cert" : /1-2/.test(a) ? "1-2 yr ce
 function sized(id, draw) {
   const svg = document.getElementById(id), g = PV.el("g", {}, svg);
   const run = () => { g.replaceChildren(); const h = draw(g, svg.clientWidth); svg.setAttribute("viewBox", `0 0 ${svg.clientWidth} ${h}`); svg.style.height = h + "px"; };
-  run(); new ResizeObserver(run).observe(svg);
+  PV.onWidth(svg, run);
   document.fonts.addEventListener("loadingdone", run);
 }
 const textW = (g, s, cls) => { const t = PV.txt(g, s, {class: cls}), w = t.getBBox().width; t.remove(); return w; };

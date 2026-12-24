@@ -558,6 +558,18 @@ const PV = (() => {
   }
 
 
+  /* Draw now, again when the svg's width changes, and once the web fonts are in. The redraw
+     waits for the next frame and only follows a width change: a draw sets the svg's height, so
+     drawing inside the observer's callback resizes the element it watches, which browsers
+     report as a "ResizeObserver loop" error and the width sweeps fail on. */
+  function onWidth(svg, draw) {
+    let drawn;
+    const run = () => { drawn = svg.clientWidth; draw(); };
+    run();
+    new ResizeObserver(() => requestAnimationFrame(() => { if (svg.clientWidth !== drawn) run(); })).observe(svg);
+    document.fonts.ready.then(run);
+  }
+
   /* ------------------------------------------------------------------- mark
 
      The official PIC molecule mark, white variant, inlined verbatim from
@@ -1613,7 +1625,7 @@ const PV = (() => {
   }
 
   return {foldEarlierCorrections, PIC18_PENDING, PIC18_SWITCHED, jobCounts, differsLink, wordsOnPage, plantBox, scopeChip, scopeLine, tableTools, onFill, whatWeGotWrong, correctionsSummary, correctionsSentence, el, txt, axlab, face, lead, ticks, frame, hoverable, rove, showTip, hideTip, tableView, data, footprint,
-          scriptCredit, methodology, figures, chart, chartTitle, footprintBanner, padGrid, mark, allStories, favicon, N,
+          scriptCredit, methodology, figures, chart, chartTitle, onWidth, footprintBanner, padGrid, mark, allStories, favicon, N,
           CAT, SEQ, GRAY, INK, usd, usdShort, reduced};
 })();
 PV.mark();

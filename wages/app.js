@@ -42,8 +42,7 @@ function sized(id, draw) {
     if (focus) Array.from(g.querySelectorAll("[aria-label]"))
       .find(n => n.getAttribute("aria-label") === focus)?.focus({preventScroll: true});
   };
-  run();
-  new ResizeObserver(() => { if (svg.clientWidth !== width) run(); }).observe(svg);
+  PV.onWidth(svg, run);
   return run;
 }
 
