@@ -33,9 +33,10 @@
  },
  "plant": [
   {
-   "text": "Your plant shares the region with about as many plastics and rubber workplaces as in 2022, with fewer jobs in each: in fifteen of the eighteen counties, those published every year, jobs fell from 22,918 to 21,016 by 2025, while workplaces moved from 401 to 405.",
+   "text": "Your plant shares the region with about as many plastics and rubber workplaces as in 2022, with fewer jobs per workplace on average, though not in Huron, Lorain, Trumbull or Tuscarawas: in fifteen of the eighteen counties, those published every year, jobs fell from 22,918 to 21,016 by 2025, while workplaces moved from 401 to 405.",
    "claims": [
-    "workplaces-recent-contrast"
+    "workplaces-recent-contrast",
+    "workplaces-jobs-per-workplace"
    ]
   },
   {
@@ -78,6 +79,14 @@
     {"figure": "fell 8.3 percent", "noun": "jobs"},
     {"figure": "rose 1.0 percent", "noun": ["establishments", "workplaces"]}
    ]
+  },
+  {
+   "id": "workplaces-jobs-per-workplace",
+   "text": "Across the fifteen PIC-18 counties the bureau publishes in every year, private NAICS 326 jobs per workplace fell from 57.2 in 2022 to 51.9 in 2025. That is an average: it fell in eleven of the fifteen and rose in four, Huron, Lorain, Trumbull and Tuscarawas, which the plant box names.",
+   "source": "BLS QCEW annual files, private ownership, NAICS 326; workplaces.json counties, jobs divided by establishments; the box sentence is read from this file",
+   "assert": "(lambda e, box: (lambda up, down: up == ['Huron', 'Lorain', 'Trumbull', 'Tuscarawas'] and len(down) == 11 and len(up) + len(down) == len(e['counties']) == 15 and all(n in box for n in up) and not any(n in box for n in down) and 'in each' not in box and 'per workplace on average, though not in ' in box)(sorted(c['name'] for c in e['counties'] if c['jobs_2025'] / c['establishments_2025'] > c['jobs_2022'] / c['establishments_2022']), sorted(c['name'] for c in e['counties'] if c['jobs_2025'] / c['establishments_2025'] < c['jobs_2022'] / c['establishments_2022'])) and [tofixed(sum(c['jobs_' + y] for c in e['counties']) / sum(c['establishments_' + y] for c in e['counties']), 1) for y in ('2022', '2025')] == ['57.2', '51.9'])(D['workplaces'], D['copy']['plant'][0]['text'])",
+   "actual": "[(c['name'], c['jobs_2022'] / c['establishments_2022'], c['jobs_2025'] / c['establishments_2025']) for c in D['workplaces']['counties']]",
+   "falsified_if": "Jobs per workplace rises across the fifteen counties, rises in a county the box does not name, falls in one it does, or the box says the fall holds in each workplace or county."
   },
   {
    "id": "workplaces-window-and-peer-stress-test",

@@ -740,6 +740,14 @@
   ],
   "cluster-health": [
    {
+    "id": "2026-12-25-1",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Cluster health said every workplace had fewer jobs, cluster-health",
+    "first": "The “If you run a plant here” box said the region has about as many plastics and rubber workplaces as in 2022, “with fewer jobs in each”.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-24-8",
     "date": "2026-12-24",
     "kind": "data",

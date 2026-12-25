@@ -4277,12 +4277,12 @@
  ],
  "checks": {
   "n_pages": 28,
-  "n_claims": 589,
+  "n_claims": 590,
   "n_manual": 22,
   "this_page": 35,
-  "n_auto": 567,
+  "n_auto": 568,
   "n_hub_claims": 7,
-  "n_site_claims": 596,
+  "n_site_claims": 597,
   "n_site_pages": 31
  },
  "vintage": {

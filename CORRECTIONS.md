@@ -11,6 +11,12 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-25 — Cluster health said every workplace had fewer jobs, *cluster-health*
+
+**Correction, 25 December 2026:** The “If you run a plant here” box said the region has about as many plastics and rubber workplaces as in 2022, “with fewer jobs in each”. The counts behind the page do not support that. Across the fifteen counties compared, jobs per workplace fell from 57.2 in 2022 to 51.9 in 2025, but that is an average, not a count for any one workplace, and it fell in eleven counties and rose in four, Huron, Lorain, Trumbull and Tuscarawas. The box now says fewer jobs per workplace on average and names the four. **Cause:** the check behind the sentence tested the two regional totals and never the counties. It now tests each county and reads the sentence itself. No figure, chart or headline changed.
+
+Affected pages: *cluster-health*.
+
 ## 2026-12-24 — Scorecard and Accountability move their regional figures from PIC-12 to PIC-18, *scorecard, accountability*
 
 **Correction, 24 December 2026:** The regional figures on these two unlisted pages now cover PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The scorecard’s row of plastics and rubber jobs reads at least 22,696 for 2024, not 18,594. It is now a floor, because the bureau withholds Erie and Richland. On both pages federal prime contracts for chemical, plastics and rubber manufacturing average $41.7 million a year in 2025 dollars, not $41.4 million.
