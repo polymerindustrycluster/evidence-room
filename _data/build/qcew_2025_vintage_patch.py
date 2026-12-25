@@ -17,6 +17,9 @@ clause naming the re-read, its date and its scope. Nothing else. The dashboard,
 `cluster-health/data/health.json`, takes the latest of its inputs' fetched dates and needs no
 patch; re-run `cluster-health/derive_health.py` then `mirror_fix_patch.py` after this.
 
+Since 2026-12-24 `cluster-health/data/workplaces.json` is rebuilt from a full new pull and is no
+longer patched here; only the frozen twelve-county concentration file still carries the clause.
+
 IDEMPOTENT. A file whose source already carries the clause is left alone; run it twice and
 the second run says so. Files are written back at the indentation they were read with.
 
@@ -33,7 +36,7 @@ CHECK = "--check" in sys.argv
 REREAD_DATE = "2026-09-11"
 CLAUSE = ("; the 2025 rows for Ohio, the United States and the twelve counties re-read from "
           "the bureau on 2026-09-11 after the first publication of that year was found revised")
-FILES = ["_data/reference/lq-pic12.json", "cluster-health/data/workplaces.json"]
+FILES = ["_data/reference/lq-pic12.json"]
 
 
 def indent_of(text):

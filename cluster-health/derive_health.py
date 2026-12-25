@@ -61,6 +61,7 @@ argparse.ArgumentParser(description=__doc__, allow_abbrev=False).parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, ".."))
 OUT = os.path.join(HERE, "data", "health.json")
+TIDE = os.path.join(HERE, "data", "tide.json")
 
 REGISTER = ("3252", "3255", "326")          # the decided measurement register
 REG_LABEL = {"3252": "Resin and synthetic rubber", "3255": "Paint and coatings",
@@ -180,12 +181,11 @@ def standing(series, better_end):
 
 
 # ---------------------------------------------------------------------------- sources
-# The dashboard is still PIC-12. The wages, concentration and federal-money pages moved to PIC-18 on 2026-12-24, so
-# this reads the files those pages last published on PIC-12 until the dashboard is re-derived.
-wg = load("_data", "reference", "wages-pic12.json")
-lq = load("_data", "reference", "lq-pic12.json")
+# PIC-18 since 2026-12-24: the live files of the wages, concentration and federal-money pages.
+wg = load("wages", "data", "wages.json")
+lq = load("location-quotient", "data", "lq.json")
 occ = load("occupations", "data", "viz-data.json")
-fed = load("_data", "reference", "federal-pic12.json")
+fed = load("federal-money", "data", "federal.json")
 hub = load("federal-money", "data", "techhub.json")
 fm = load("funding-map", "data", "funding.json")
 rev = load("revisions", "data", "revisions.json")
@@ -195,6 +195,10 @@ us_rows = {(r["year"], r["naics"]): r for r in wg["trend"]
            if r["area"] == "US000" and r["naics"] in REGISTER}
 YEARS = sorted({r["year"] for r in county_rows})
 LATEST = YEARS[-1]
+FOOT = wg["meta"]["footprint"]
+if not (FOOT["key"] == lq["meta"]["footprint"]["key"] == fed["meta"]["footprint"]["key"] == "pic18"):
+    raise SystemExit("the wages, concentration and federal-money files are not on one footprint")
+N_REGION = FOOT["n"]
 
 # ------------------------------------------------------------------- 1. SCALE
 # Disclosed total is the LEVEL (a floor: withheld cells are not zero). The MOVEMENT is
@@ -209,7 +213,7 @@ balanced_keys = {k for k, ys in seen.items() if len(ys) == len(YEARS)}
 balanced = {y: sum(r["emp"] for r in county_rows
                    if r["year"] == y and (r["area"], r["naics"]) in balanced_keys)
             for y in YEARS}
-n_counties = len({r["area"] for r in county_rows})
+n_counties = N_REGION      # not the counties seen: one withheld in all three industries has no row
 possible = n_counties * len(REGISTER)
 scale_composites = [c for c in lq["composite"] if c["year"] == LATEST and c["naics"] in REGISTER]
 scale_withheld = sum(c["counties_suppressed"] for c in scale_composites)
@@ -275,7 +279,7 @@ lead_every_year = all(
 # The Scale tile above refuses to read a movement off a moving county set. This tile did
 # exactly that until 2026-09-01, and published a disclosure artefact as the largest move
 # on the page. lq.json's composite sums whichever counties BLS disclosed that year over a
-# denominator that always carries all twelve, because a county's TOTAL employment is never
+# denominator that always carries every county, because a county's TOTAL employment is never
 # withheld and only its industry cell is. A county leaving disclosure therefore takes its
 # jobs out of the numerator and leaves its whole workforce in the denominator, and the
 # ratio falls with nobody changing what they do.
@@ -428,6 +432,9 @@ deg_band = band([(y, polymer[y]) for y in prog_years])
 dupes = [y for y in prog_years[1:]
          if all(p["by_year"].get(str(y)) == p["by_year"].get(str(y - 1))
                 for p in occ["programs"]) ]
+# The occupations file records how its 2020 to 2022 completions were repaired. Until 2026-12-24
+# this script dropped that record and mirror_fix_patch.py had to put it back after every run.
+fix = occ["source_correction"]
 # The openings estimate that exists, and the geography it is on. Not divided into
 # completions: the two are on different footprints and the ratio would be a fiction.
 degree_socs = ("17-2131", "17-2041")     # materials engineers, chemical engineers
@@ -479,7 +486,8 @@ rev_series = sorted({p["label"] for p in rev["periods"]})
 
 # --------------------------------------------------------------------------- assemble
 WORDS = {0: "no", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
-         7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+         7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve",
+         13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen"}
 _one = len(unverified_awards) == 1
 unverified_note = (
     f" {'One' if _one else WORDS[len(unverified_awards)].capitalize()} of the "
@@ -515,6 +523,13 @@ paint_note = (f"{fmt_n(by_industry['3255']['latest'])} jobs across "
                  f"{' and '.join(_in)} published, and on the {WORDS[len(_both)]} in both "
                  f"years paint {'fell' if _both_change < 0 else 'rose'} {abs(_both_change):,}"))
 
+# "The same counties in both years" is printed beside plastics and rubber, so it has to be true.
+plastics_both = {y: {r["area"] for r in county_rows if r["year"] == y and r["naics"] == "326"}
+                 for y in (LATEST - 1, LATEST)}
+if plastics_both[LATEST - 1] != plastics_both[LATEST]:
+    raise SystemExit("plastics and rubber: the published counties changed; rewrite the scale driver note")
+plastics_both = plastics_both[LATEST]
+
 tiles = [
     {
         "id": "scale",
@@ -549,7 +564,7 @@ tiles = [
                      f"counties that report in some years and not others."),
         },
         "reading": (f"{fmt_n(disclosed[LATEST])} jobs in the three industries the cluster "
-                    f"measures itself by, counted across the twelve counties in "
+                    f"measures itself by, counted across the {WORDS[N_REGION]} counties in "
                     f"{LATEST}, on every county figure the bureau published for the year. "
                     f"The count is a floor. The bureau withheld {scale_withheld} of the {possible} "
                     f"county-industry figures. For {scale_absent} combinations, there is no row in the bureau’s file."),
@@ -604,8 +619,8 @@ tiles = [
         "drivers": [
             {"label": by_industry["326"]["label"],
              "value": f"down {abs(by_industry['326']['change']):,.0f} jobs",
-             "note": (f"{fmt_n(by_industry['326']['latest'])} jobs, all twelve counties "
-                      f"published in both years")},
+             "note": (f"{fmt_n(by_industry['326']['latest'])} jobs, the same "
+                      f"{WORDS[len(plastics_both)]} counties published in both years")},
             {"label": by_industry["3255"]["label"],
              "value": f"down {abs(by_industry['3255']['change']):,.0f} jobs",
              "note": paint_note},
@@ -637,7 +652,7 @@ tiles = [
         # the other and neither may travel unlabelled.
         "bases": {
             "level": {"value": lead["lq"], "display": f"{lead['lq']:.2f}×",
-                      "cells": lead["counties_counted"], "of_cells": 12,
+                      "cells": lead["counties_counted"], "of_cells": N_REGION,
                       "label": f"every county figure published for {LATEST}",
                       "why": ("A level is the fullest reading the bureau published for the "
                               "year, and it is a floor. A withheld county leaves the "
@@ -645,7 +660,7 @@ tiles = [
                               "workforce is published even when its industry cell is not, "
                               "so thinner disclosure pushes this number down by itself.")},
             "trend": {"value": round(fixed_now, 4), "display": f"{fixed_now:.2f}×",
-                      "cells": len(fixed_counties), "of_cells": 12,
+                      "cells": len(fixed_counties), "of_cells": N_REGION,
                       "label": (f"the {WORDS[len(fixed_counties)]} counties published in "
                                 f"every year since {lq_years[0]}"),
                       "why": ("A trend needs one fixed set of counties, or the bureau’s "
@@ -662,8 +677,8 @@ tiles = [
                      f"workforce still counts. They are readings on different geographies "
                      f"and neither is a correction of the other."),
         },
-        "reading": (f"{lead['label']} is the most concentrated of the three: these twelve "
-                    f"counties hold about {WORDS[round(lead['lq'])]} times the share of it "
+        "reading": (f"{lead['label']} is the most concentrated of the three: these "
+                    f"{WORDS[N_REGION]} counties hold about {WORDS[round(lead['lq'])]} times the share of it "
                     f"that the country does. Plastics and rubber, the industries the region "
                     f"is known for, run "
                     f"{[c for c in conc if c['naics'] == '326'][0]['lq']:.2f} times."),
@@ -727,7 +742,7 @@ tiles = [
             "streak": None,
         },
         "band": conc_band,
-        "blind": (f"{WORDS[lead['counties_suppressed']].capitalize()} of the twelve "
+        "blind": (f"{WORDS[lead['counties_suppressed']].capitalize()} of the {WORDS[N_REGION]} "
                   f"counties are withheld for {lead['label'].lower()}, so the "
                   f"{lead['lq']:.2f}× is a reading on the {WORDS[lead['counties_counted']]} "
                   f"that report. Their workforce still counts in the bottom of the ratio, "
@@ -745,7 +760,7 @@ tiles = [
         "drivers": [
             {"label": c["label"],
              "value": f"{c['lq']:.2f}×",
-             "note": (f"{WORDS[c['counties_counted']]} of twelve counties published, "
+             "note": (f"{WORDS[c['counties_counted']]} of {WORDS[N_REGION]} counties published, "
                       f"{fmt_n(c['emp'])} jobs")}
             for c in conc
         ],
@@ -771,9 +786,8 @@ tiles = [
                     f"{fmt_n(emp_total)} jobs, have average wages above the county baseline "
                     f"and below the national industry baseline. These are group averages, "
                     f"not any individual worker’s pay."),
-        # THE EXAMPLE THAT KEEPS THE RANGE HONEST. This measure is at the TOP of its own
-        # published range and below the national rate for the same work in every year of
-        # it. A range position is a comparison with its own history and nothing more; read
+        # THE EXAMPLE THAT KEEPS THE RANGE HONEST. This measure is below the national rate for
+        # the same work in every year of its own range, the best year included. A range position is a comparison with its own history and nothing more; read
         # as a grade it would say the pay question is solved, which it is not.
         "standing": dict(standing([(y, v) for y, v, _, _, _ in nat_series], "high"),
                          basis=(f"the unweighted median county-industry average wage ratio against its national industry, "
@@ -842,7 +856,7 @@ tiles = [
                     f"{materials[deg_latest - 1]} in {deg_latest - 1} to {materials[deg_latest]}."),
         "standing": dict(standing([(y, polymer[y]) for y in prog_years], "high"),
                          basis=(f"the same two universities, {prog_years[0]} to "
-                                f"{prog_years[-1]}"),
+                                f"{prog_years[-1]}. {fix['why']}."),
                          basis_short="polymer degrees a year",
                          merit_short="more degrees is better",
                          merit=("More degrees out of the three programs is the better "
@@ -862,7 +876,8 @@ tiles = [
             "words": (f"up {polymer[deg_latest] - polymer[deg_latest - 1]} on the year, and "
                       f"{abs(round((polymer[deg_latest] / polymer[deg_peak_year] - 1) * 100))}"
                       f" percent below its {deg_peak_year} high"),
-            "short_move": f"up {polymer[deg_latest] - polymer[deg_latest - 1]} degrees",
+            "short_move": (f"up {polymer[deg_latest] - polymer[deg_latest - 1]} degree"
+                           f"{'' if polymer[deg_latest] - polymer[deg_latest - 1] == 1 else 's'}"),
             "of": "on the year",
             "streak": None,
         },
@@ -877,9 +892,9 @@ tiles = [
              "note": "the group of programs that has not fallen"},
             {"label": "Annual openings, the two degree occupations",
              "value": fmt_n(sum(o["annual"] for o in openings)),
-             "note": ("materials and chemical engineers, on the state’s "
-                      "eighteen-county projection region, which is why it is not divided "
-                      "into the completions")},
+             "note": ("materials and chemical engineers, in the state’s JobsOhio Northeast "
+                      "projection region. Graduates can work anywhere, so the openings are "
+                      "not divided into the completions")},
         ],
         "blind": (f"{WORDS[len(occ['program_totals']['institutions'])].capitalize()} "
                   f"institutions, {occ['program_totals']['n_programs']} programs. It cannot "
@@ -969,7 +984,7 @@ tiles = [
             {"label": "Routine contracting, FY" + str(closed[-1]),
              "value": "$" + f"{fy_real[closed[-1]] / 1e6:.2f}M",
              "note": (f"prime-contract obligations, NAICS 325 and 326, reported place of "
-                      f"performance in the twelve counties, in {fed['cpi_base']} dollars, against "
+                      f"performance in the {WORDS[N_REGION]} counties, in {fed['cpi_base']} dollars, against "
                       f"${fy_real[closed[-2]] / 1e6:.2f}M the year before")},
             {"label": "The award, in years of routine contracting",
              "value": f"{hub['award_2025_dollars'] / closed_avg:.1f} years",
@@ -1058,12 +1073,12 @@ health = {
         "not": ("This page carries no measure of output, productivity, exports, private "
                 "investment or company formation. Five measures are not the health of an "
                 "economy."),
-        "geography": ("Regional employment, wage and contracting figures are on the twelve "
-                      "counties PIC used as its region until 3 November 2026. Polymer degrees come from two "
+        "geography": ("Regional employment, wage and contracting figures are on PIC-18, the eighteen-county "
+                      "region PIC adopted on 3 November 2026. Polymer degrees come from two "
                       "universities, Akron and Case Western; Kent State adds materials degrees only. "
-                      "The openings estimate beside the degrees is a state projection for an "
-                      "eighteen-county region: they are printed side by side and never "
-                      "divided into one another."),
+                      "The openings estimate beside the degrees is a state projection for its "
+                      "JobsOhio Northeast region. The two are printed side by side and never "
+                      "divided into one another, because graduates can work anywhere."),
         "fetched": max(lq["meta"]["fetched"], occ["meta"]["fetched"], fm["meta"]["asOf"], fed["meta"]["fetched"]),
         "footprint": wg["meta"]["footprint"],
     },
@@ -1092,7 +1107,6 @@ health = {
                    for y, v, lw, uw, _ in nat_series],
     "completions": [{"year": y, "polymer": polymer[y], "materials": materials[y]}
                     for y in prog_years],
-    "completions_flat_pairs": dupes,
     "obligations": [{"fy": y, "real": round(fy_real[y]), "open": y == OPEN_FY} for y in FYS],
     # Two translations so the aggregates land somewhere a person can picture. The county
     # is CHOSEN BY THE DATA — the disclosed plastics-and-rubber payroll nearest the size
@@ -1132,9 +1146,9 @@ health = {
                         "picked would be exactly the target this page says it does not "
                         "have."),
         "not_a_grade": ("A position in a measure’s own range is a comparison with its own "
-                        "history and nothing more. Job quality sits at the top of its "
-                        "range and is below the national rate for the same work in every "
-                        "year of that range, so the top of a range is not a pass."),
+                        "history and nothing more. Job quality is below the national rate "
+                        "for the same work in every year of its range, the best year "
+                        "included, so the top of a range is not a pass."),
     },
     "federal_awards": {
         "announced": federal_announced,
@@ -1145,6 +1159,9 @@ health = {
         "line_items": sorted(LINE_ITEMS),
     },
     "tiles": tiles,
+    # was_flat_pairs is history: the year the detector above flagged before the repair.
+    "source_correction": {**{k: fix[k] for k in ("applied", "by", "why", "source")},
+                          "repeated_years_after_fix": len(dupes), "was_flat_pairs": [2020]},
 }
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -1152,7 +1169,25 @@ with open(OUT, "w", encoding="utf-8") as fh:
     json.dump(health, fh, indent=1, ensure_ascii=False)
     fh.write("\n")
 
-print(f"wrote {os.path.relpath(OUT, WEB)}")
+# The national count of the same three industries, for the CSV's comparison row. No script
+# wrote this file until 2026-12-24; every figure in it is a US row of the wages file.
+tide = {
+    "meta": {
+        "source": ("BLS QCEW annual averages for the United States (US000), private ownership, "
+                   "NAICS 326, 3252 and 3255, from the US rows of the wages page’s data file, "
+                   f"retrieved {wg['meta']['fetched']}."),
+        "why": ("The regional job count falls; this is the national count of the same three "
+                "industries, so the two falls can be compared."),
+    },
+    "trend": [{"year": y, "us_326_emp": round(us_rows[(y, "326")]["emp"]),
+               "us_register_emp": round(sum(us_rows[(y, n)]["emp"] for n in REGISTER))}
+              for y in YEARS[-4:]],
+}
+with open(TIDE, "w", encoding="utf-8") as fh:
+    json.dump(tide, fh, indent=1, ensure_ascii=False)
+    fh.write("\n")
+
+print(f"wrote {os.path.relpath(OUT, WEB)} and {os.path.relpath(TIDE, WEB)}")
 for t in tiles:
     b = t["band"]
     print(f"  {t['dimension']:<16} {t['value']:>16}  move {b['latest']:+,.4f}  "

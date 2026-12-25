@@ -1,30 +1,37 @@
 {
  "meta": {
-  "source": "BLS QCEW annual-average files; held by-area and by-industry extracts; the 2025 rows for Ohio, the United States and the twelve counties re-read from the bureau on 2026-09-11 after the first publication of that year was found revised",
+  "source": "BLS QCEW annual-average files; held by-area and by-industry extracts",
   "row": "One private-ownership (own=5), NAICS 326 area-year; manufacturing benchmark NAICS 31–33 separately.",
   "method": "Annual-average jobs and establishments. Establishments are rounded averages of quarterly counts, not unique businesses or a panel of the same sites.",
-  "limitations": "Repeated aggregate observations cannot identify changes within surviving plants, productivity, automation, or labor shortages. State comparators are larger geographies; Ohio and the US include PIC-12.",
-  "fetched": "2026-09-11",
+  "basis": "The region is the 15 of 18 PIC-18 counties whose plastics and rubber jobs are published in every year from 2015 to 2025. Columbiana, Erie and Richland are left out of every year, because the bureau withholds their jobs in at least one.",
+  "limitations": "Repeated aggregate observations cannot identify changes within surviving plants, productivity, automation, or labor shortages. State comparators are larger geographies; Ohio and the US include PIC-18.",
+  "fetched": "2026-12-24",
   "footprint": {
-   "key": "pic12",
-   "n": 12,
-   "label": "PIC-12",
+   "key": "pic18",
+   "n": 18,
+   "label": "PIC-18",
    "counties": [
+    "Ashland",
     "Ashtabula",
+    "Columbiana",
     "Cuyahoga",
+    "Erie",
     "Geauga",
+    "Huron",
     "Lake",
     "Lorain",
     "Mahoning",
     "Medina",
     "Portage",
+    "Richland",
     "Stark",
     "Summit",
     "Trumbull",
+    "Tuscarawas",
     "Wayne"
    ],
-   "note": "PIC’s former twelve-county footprint. PIC adopted its eighteen-county region on 3 November 2026.",
-   "differs": "Excludes Crawford, Huron, Richland and Tuscarawas, which the vault’s NEO-14 includes; NEO-14 in turn leaves out Ashtabula and Trumbull. The two share ten counties."
+   "note": "PIC’s 18-county footprint from 2026-11-03: the NEO-SMART region, equal to the JobsOhio Team NEO (14) and Lake to River (4) regions. Used for federal-data pages from that date.",
+   "differs": "Adds Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas to PIC-12, which it contains. Against the vault’s NEO-14 it adds Ashland, Ashtabula, Columbiana, Erie and Trumbull and leaves out Crawford; the two share thirteen counties."
   }
  },
  "years": [
@@ -45,107 +52,107 @@
  "naics": "326",
  "groups": [
   {
-   "name": "PIC-12",
+   "name": "15 PIC-18 counties",
    "naics": "326",
    "series": [
     {
      "year": 2015,
-     "jobs": 19368.0,
-     "establishments": 385.0
+     "jobs": 22483.0,
+     "establishments": 419.0
     },
     {
      "year": 2016,
-     "jobs": 19410.0,
-     "establishments": 376.0
+     "jobs": 22602.0,
+     "establishments": 412.0
     },
     {
      "year": 2017,
-     "jobs": 19315.0,
-     "establishments": 375.0
+     "jobs": 22489.0,
+     "establishments": 413.0
     },
     {
      "year": 2018,
-     "jobs": 19336.0,
-     "establishments": 372.0
+     "jobs": 22497.0,
+     "establishments": 410.0
     },
     {
      "year": 2019,
-     "jobs": 19649.0,
-     "establishments": 364.0
+     "jobs": 22685.0,
+     "establishments": 402.0
     },
     {
      "year": 2020,
-     "jobs": 18763.0,
-     "establishments": 359.0
+     "jobs": 21613.0,
+     "establishments": 396.0
     },
     {
      "year": 2021,
-     "jobs": 19401.0,
-     "establishments": 357.0
+     "jobs": 22393.0,
+     "establishments": 394.0
     },
     {
      "year": 2022,
-     "jobs": 19811.0,
-     "establishments": 361.0
+     "jobs": 22918.0,
+     "establishments": 401.0
     },
     {
      "year": 2023,
-     "jobs": 19530.0,
-     "establishments": 367.0
+     "jobs": 22588.0,
+     "establishments": 409.0
     },
     {
      "year": 2024,
-     "jobs": 18594.0,
-     "establishments": 375.0
+     "jobs": 21852.0,
+     "establishments": 417.0
     },
     {
      "year": 2025,
-     "jobs": 17770.0,
-     "establishments": 365.0
+     "jobs": 21016.0,
+     "establishments": 405.0
     }
    ],
    "windows": [
     {
      "start": 2022,
      "end": 2025,
-     "jobs_pct": -10.302357,
-     "establishments_pct": 1.108033,
-     "jobs_per_establishment_pct": -11.285345
+     "jobs_pct": -8.299154,
+     "establishments_pct": 0.997506,
+     "jobs_per_establishment_pct": -9.204841
     },
     {
      "start": 2015,
      "end": 2025,
-     "jobs_pct": -8.250723,
-     "establishments_pct": -5.194805,
-     "jobs_per_establishment_pct": -3.223365
+     "jobs_pct": -6.52493,
+     "establishments_pct": -3.341289,
+     "jobs_per_establishment_pct": -3.293693
     },
     {
      "start": 2019,
      "end": 2025,
-     "jobs_pct": -9.562828,
-     "establishments_pct": 0.274725,
-     "jobs_per_establishment_pct": -9.810601
+     "jobs_pct": -7.357285,
+     "establishments_pct": 0.746269,
+     "jobs_per_establishment_pct": -8.043527
     },
     {
      "start": 2022,
      "end": 2024,
-     "jobs_pct": -6.143052,
-     "establishments_pct": 3.878116,
-     "jobs_per_establishment_pct": -9.647045
+     "jobs_pct": -4.651366,
+     "establishments_pct": 3.990025,
+     "jobs_per_establishment_pct": -8.309827
     },
     {
      "start": 2023,
      "end": 2025,
-     "jobs_pct": -9.011777,
-     "establishments_pct": -0.544959,
-     "jobs_per_establishment_pct": -8.513211
+     "jobs_pct": -6.959447,
+     "establishments_pct": -0.977995,
+     "jobs_per_establishment_pct": -6.040528
     },
     {
      "start": 2024,
      "end": 2025,
-     "jobs_pct": -4.431537,
-     "establishments_pct": -2.666667,
-     "jobs_per_establishment_pct": -1.813223
+     "jobs_pct": -3.825737,
+     "establishments_pct": -2.877698,
+     "jobs_per_establishment_pct": -0.976129
     }
    ]
   },
@@ -415,7 +422,7 @@
     },
     {
      "year": 2025,
-     "jobs": 37826.0,
+     "jobs": 37829.0,
      "establishments": 515.0
     }
    ],
@@ -423,23 +430,23 @@
     {
      "start": 2022,
      "end": 2025,
-     "jobs_pct": -4.576186,
+     "jobs_pct": -4.568618,
      "establishments_pct": -1.529637,
-     "jobs_per_establishment_pct": -3.093874
+     "jobs_per_establishment_pct": -3.086188
     },
     {
      "start": 2015,
      "end": 2025,
-     "jobs_pct": -1.974707,
+     "jobs_pct": -1.966933,
      "establishments_pct": 3.0,
-     "jobs_per_establishment_pct": -4.829813
+     "jobs_per_establishment_pct": -4.822265
     },
     {
      "start": 2019,
      "end": 2025,
-     "jobs_pct": -5.710796,
+     "jobs_pct": -5.703318,
      "establishments_pct": 0.0,
-     "jobs_per_establishment_pct": -5.710796
+     "jobs_per_establishment_pct": -5.703318
     },
     {
      "start": 2022,
@@ -451,16 +458,16 @@
     {
      "start": 2023,
      "end": 2025,
-     "jobs_pct": -1.041231,
+     "jobs_pct": -1.033382,
      "establishments_pct": 0.585938,
-     "jobs_per_establishment_pct": -1.617689
+     "jobs_per_establishment_pct": -1.609887
     },
     {
      "start": 2024,
      "end": 2025,
-     "jobs_pct": 0.438119,
+     "jobs_pct": 0.446085,
      "establishments_pct": 0.194553,
-     "jobs_per_establishment_pct": 0.243094
+     "jobs_per_establishment_pct": 0.251044
     }
    ]
   },
@@ -521,7 +528,7 @@
     {
      "year": 2025,
      "jobs": 16129.0,
-     "establishments": 312.0
+     "establishments": 316.0
     }
    ],
    "windows": [
@@ -529,22 +536,22 @@
      "start": 2022,
      "end": 2025,
      "jobs_pct": -4.944602,
-     "establishments_pct": 20.930233,
-     "jobs_per_establishment_pct": -21.396497
+     "establishments_pct": 22.48062,
+     "jobs_per_establishment_pct": -22.391479
     },
     {
      "start": 2015,
      "end": 2025,
      "jobs_pct": -3.517378,
-     "establishments_pct": 52.941176,
-     "jobs_per_establishment_pct": -36.915208
+     "establishments_pct": 54.901961,
+     "jobs_per_establishment_pct": -37.71375
     },
     {
      "start": 2019,
      "end": 2025,
      "jobs_pct": -6.150355,
-     "establishments_pct": 57.575758,
-     "jobs_per_establishment_pct": -40.441571
+     "establishments_pct": 59.59596,
+     "jobs_per_establishment_pct": -41.195476
     },
     {
      "start": 2022,
@@ -557,15 +564,15 @@
      "start": 2023,
      "end": 2025,
      "jobs_pct": -1.496275,
-     "establishments_pct": 10.638298,
-     "jobs_per_establishment_pct": -10.967787
+     "establishments_pct": 12.056738,
+     "jobs_per_establishment_pct": -12.094777
     },
     {
      "start": 2024,
      "end": 2025,
      "jobs_pct": 1.071563,
-     "establishments_pct": 2.970297,
-     "jobs_per_establishment_pct": -1.843963
+     "establishments_pct": 4.290429,
+     "jobs_per_establishment_pct": -3.086444
     }
    ]
   },
@@ -626,7 +633,7 @@
     {
      "year": 2025,
      "jobs": 37723.0,
-     "establishments": 816.0
+     "establishments": 812.0
     }
    ],
    "windows": [
@@ -634,22 +641,22 @@
      "start": 2022,
      "end": 2025,
      "jobs_pct": -4.75433,
-     "establishments_pct": 7.509881,
-     "jobs_per_establishment_pct": -11.40752
+     "establishments_pct": 6.982872,
+     "jobs_per_establishment_pct": -10.971104
     },
     {
      "start": 2015,
      "end": 2025,
      "jobs_pct": -5.008562,
-     "establishments_pct": 34.210526,
-     "jobs_per_establishment_pct": -29.222066
+     "establishments_pct": 33.552632,
+     "jobs_per_establishment_pct": -28.873406
     },
     {
      "start": 2019,
      "end": 2025,
      "jobs_pct": -11.223289,
-     "establishments_pct": 22.706767,
-     "jobs_per_establishment_pct": -27.651332
+     "establishments_pct": 22.105263,
+     "jobs_per_establishment_pct": -27.294935
     },
     {
      "start": 2022,
@@ -662,15 +669,15 @@
      "start": 2023,
      "end": 2025,
      "jobs_pct": -5.572104,
-     "establishments_pct": -0.3663,
-     "jobs_per_establishment_pct": -5.224943
+     "establishments_pct": -0.854701,
+     "jobs_per_establishment_pct": -4.758071
     },
     {
      "start": 2024,
      "end": 2025,
      "jobs_pct": -4.542234,
-     "establishments_pct": 4.615385,
-     "jobs_per_establishment_pct": -8.753606
+     "establishments_pct": 4.102564,
+     "jobs_per_establishment_pct": -8.304116
     }
    ]
   },
@@ -885,107 +892,107 @@
    ]
   },
   {
-   "name": "PIC-12 manufacturing",
+   "name": "Manufacturing, same 15",
    "naics": "31-33",
    "series": [
     {
      "year": 2015,
-     "jobs": 233488.0,
-     "establishments": 6211.0
+     "jobs": 250005.0,
+     "establishments": 6605.0
     },
     {
      "year": 2016,
-     "jobs": 228183.0,
-     "establishments": 6165.0
+     "jobs": 245105.0,
+     "establishments": 6564.0
     },
     {
      "year": 2017,
-     "jobs": 225682.0,
-     "establishments": 6104.0
+     "jobs": 242514.0,
+     "establishments": 6499.0
     },
     {
      "year": 2018,
-     "jobs": 229447.0,
-     "establishments": 6040.0
+     "jobs": 246591.0,
+     "establishments": 6438.0
     },
     {
      "year": 2019,
-     "jobs": 228015.0,
-     "establishments": 6031.0
+     "jobs": 245395.0,
+     "establishments": 6425.0
     },
     {
      "year": 2020,
-     "jobs": 212186.0,
-     "establishments": 6017.0
+     "jobs": 228602.0,
+     "establishments": 6407.0
     },
     {
      "year": 2021,
-     "jobs": 213861.0,
-     "establishments": 6022.0
+     "jobs": 231493.0,
+     "establishments": 6422.0
     },
     {
      "year": 2022,
-     "jobs": 219762.0,
-     "establishments": 6064.0
+     "jobs": 238521.0,
+     "establishments": 6470.0
     },
     {
      "year": 2023,
-     "jobs": 220995.0,
-     "establishments": 6085.0
+     "jobs": 239545.0,
+     "establishments": 6494.0
     },
     {
      "year": 2024,
-     "jobs": 219623.0,
-     "establishments": 6113.0
+     "jobs": 237856.0,
+     "establishments": 6522.0
     },
     {
      "year": 2025,
-     "jobs": 216404.0,
-     "establishments": 6088.0
+     "jobs": 234495.0,
+     "establishments": 6497.0
     }
    ],
    "windows": [
     {
      "start": 2022,
      "end": 2025,
-     "jobs_pct": -1.528017,
-     "establishments_pct": 0.395778,
-     "jobs_per_establishment_pct": -1.916211
+     "jobs_pct": -1.687902,
+     "establishments_pct": 0.417311,
+     "jobs_per_establishment_pct": -2.096464
     },
     {
      "start": 2015,
      "end": 2025,
-     "jobs_pct": -7.316864,
-     "establishments_pct": -1.980357,
-     "jobs_per_establishment_pct": -5.444324
+     "jobs_pct": -6.203876,
+     "establishments_pct": -1.635125,
+     "jobs_per_establishment_pct": -4.644698
     },
     {
      "start": 2019,
      "end": 2025,
-     "jobs_pct": -5.092209,
-     "establishments_pct": 0.945117,
-     "jobs_per_establishment_pct": -5.9808
+     "jobs_pct": -4.441818,
+     "establishments_pct": 1.120623,
+     "jobs_per_establishment_pct": -5.500798
     },
     {
      "start": 2022,
      "end": 2024,
-     "jobs_pct": -0.06325,
-     "establishments_pct": 0.808047,
-     "jobs_per_establishment_pct": -0.864314
+     "jobs_pct": -0.278801,
+     "establishments_pct": 0.803709,
+     "jobs_per_establishment_pct": -1.07388
     },
     {
      "start": 2023,
      "end": 2025,
-     "jobs_pct": -2.077423,
-     "establishments_pct": 0.049302,
-     "jobs_per_establishment_pct": -2.125676
+     "jobs_pct": -2.108163,
+     "establishments_pct": 0.046196,
+     "jobs_per_establishment_pct": -2.153365
     },
     {
      "start": 2024,
      "end": 2025,
-     "jobs_pct": -1.465693,
-     "establishments_pct": -0.408965,
-     "jobs_per_establishment_pct": -1.061068
+     "jobs_pct": -1.41304,
+     "establishments_pct": -0.383318,
+     "jobs_per_establishment_pct": -1.033684
     }
    ]
   }
@@ -1040,6 +1047,16 @@
    "establishments_2022": 31.0,
    "establishments_2025": 28.0,
    "establishments_change": -3.0
+  },
+  {
+   "area": "39005",
+   "name": "Ashland",
+   "jobs_2022": 653.0,
+   "jobs_2025": 493.0,
+   "jobs_change": -160.0,
+   "establishments_2022": 6.0,
+   "establishments_2025": 6.0,
+   "establishments_change": 0.0
   },
   {
    "area": "39099",
@@ -1102,6 +1119,16 @@
    "establishments_change": 4.0
   },
   {
+   "area": "39157",
+   "name": "Tuscarawas",
+   "jobs_2022": 1527.0,
+   "jobs_2025": 1561.0,
+   "jobs_change": 34.0,
+   "establishments_2022": 22.0,
+   "establishments_2025": 22.0,
+   "establishments_change": 0.0
+  },
+  {
    "area": "39093",
    "name": "Lorain",
    "jobs_2022": 855.0,
@@ -1110,14 +1137,83 @@
    "establishments_2022": 17.0,
    "establishments_2025": 17.0,
    "establishments_change": 0.0
+  },
+  {
+   "area": "39077",
+   "name": "Huron",
+   "jobs_2022": 927.0,
+   "jobs_2025": 1192.0,
+   "jobs_change": 265.0,
+   "establishments_2022": 12.0,
+   "establishments_2025": 12.0,
+   "establishments_change": 0.0
   }
  ],
+ "left_out": [
+  {
+   "area": "39029",
+   "name": "Columbiana",
+   "years_withheld": [
+    2022,
+    2023
+   ],
+   "establishments_2022": 6.0,
+   "establishments_2025": 7.0
+  },
+  {
+   "area": "39043",
+   "name": "Erie",
+   "years_withheld": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "establishments_2022": 1.0,
+   "establishments_2025": 2.0
+  },
+  {
+   "area": "39139",
+   "name": "Richland",
+   "years_withheld": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2024,
+    2025
+   ],
+   "establishments_2022": 4.0,
+   "establishments_2025": 6.0
+  }
+ ],
+ "all_counties": {
+  "establishments_2022": 412.0,
+  "establishments_2025": 420.0
+ },
  "source_cells": [
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2015,
-   "jobs": 4445.0,
-   "establishments": 77.0
+   "jobs": 632.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2015,
+   "jobs": 1705.0,
+   "establishments": 23.0
   },
   {
    "area": "39035",
@@ -1126,22 +1222,16 @@
    "establishments": 61.0
   },
   {
-   "area": "39133",
-   "year": 2015,
-   "jobs": 2708.0,
-   "establishments": 44.0
-  },
-  {
-   "area": "39151",
-   "year": 2015,
-   "jobs": 1186.0,
-   "establishments": 34.0
-  },
-  {
    "area": "39055",
    "year": 2015,
    "jobs": 2499.0,
    "establishments": 28.0
+  },
+  {
+   "area": "39077",
+   "year": 2015,
+   "jobs": 1247.0,
+   "establishments": 12.0
   },
   {
    "area": "39085",
@@ -1156,16 +1246,46 @@
    "establishments": 20.0
   },
   {
+   "area": "39099",
+   "year": 2015,
+   "jobs": 586.0,
+   "establishments": 20.0
+  },
+  {
    "area": "39103",
    "year": 2015,
    "jobs": 1023.0,
    "establishments": 21.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2015,
-   "jobs": 586.0,
-   "establishments": 20.0
+   "jobs": 2708.0,
+   "establishments": 44.0
+  },
+  {
+   "area": "39151",
+   "year": 2015,
+   "jobs": 1186.0,
+   "establishments": 34.0
+  },
+  {
+   "area": "39153",
+   "year": 2015,
+   "jobs": 4445.0,
+   "establishments": 77.0
+  },
+  {
+   "area": "39155",
+   "year": 2015,
+   "jobs": 536.0,
+   "establishments": 12.0
+  },
+  {
+   "area": "39157",
+   "year": 2015,
+   "jobs": 1236.0,
+   "establishments": 16.0
   },
   {
    "area": "39169",
@@ -1174,10 +1294,16 @@
    "establishments": 14.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2016,
-   "jobs": 4460.0,
-   "establishments": 78.0
+   "jobs": 647.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2016,
+   "jobs": 1581.0,
+   "establishments": 21.0
   },
   {
    "area": "39035",
@@ -1186,22 +1312,16 @@
    "establishments": 63.0
   },
   {
-   "area": "39133",
-   "year": 2016,
-   "jobs": 2814.0,
-   "establishments": 41.0
-  },
-  {
-   "area": "39151",
-   "year": 2016,
-   "jobs": 1209.0,
-   "establishments": 35.0
-  },
-  {
    "area": "39055",
    "year": 2016,
    "jobs": 2416.0,
    "establishments": 27.0
+  },
+  {
+   "area": "39077",
+   "year": 2016,
+   "jobs": 1252.0,
+   "establishments": 14.0
   },
   {
    "area": "39085",
@@ -1216,16 +1336,46 @@
    "establishments": 18.0
   },
   {
+   "area": "39099",
+   "year": 2016,
+   "jobs": 634.0,
+   "establishments": 20.0
+  },
+  {
    "area": "39103",
    "year": 2016,
    "jobs": 1071.0,
    "establishments": 22.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2016,
-   "jobs": 634.0,
-   "establishments": 20.0
+   "jobs": 2814.0,
+   "establishments": 41.0
+  },
+  {
+   "area": "39151",
+   "year": 2016,
+   "jobs": 1209.0,
+   "establishments": 35.0
+  },
+  {
+   "area": "39153",
+   "year": 2016,
+   "jobs": 4460.0,
+   "establishments": 78.0
+  },
+  {
+   "area": "39155",
+   "year": 2016,
+   "jobs": 528.0,
+   "establishments": 12.0
+  },
+  {
+   "area": "39157",
+   "year": 2016,
+   "jobs": 1293.0,
+   "establishments": 16.0
   },
   {
    "area": "39169",
@@ -1234,10 +1384,16 @@
    "establishments": 11.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2017,
-   "jobs": 4289.0,
-   "establishments": 77.0
+   "jobs": 640.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2017,
+   "jobs": 1619.0,
+   "establishments": 23.0
   },
   {
    "area": "39035",
@@ -1246,22 +1402,16 @@
    "establishments": 61.0
   },
   {
-   "area": "39133",
-   "year": 2017,
-   "jobs": 2779.0,
-   "establishments": 40.0
-  },
-  {
-   "area": "39151",
-   "year": 2017,
-   "jobs": 1251.0,
-   "establishments": 35.0
-  },
-  {
    "area": "39055",
    "year": 2017,
    "jobs": 2462.0,
    "establishments": 28.0
+  },
+  {
+   "area": "39077",
+   "year": 2017,
+   "jobs": 1056.0,
+   "establishments": 14.0
   },
   {
    "area": "39085",
@@ -1276,16 +1426,46 @@
    "establishments": 16.0
   },
   {
+   "area": "39099",
+   "year": 2017,
+   "jobs": 650.0,
+   "establishments": 21.0
+  },
+  {
    "area": "39103",
    "year": 2017,
    "jobs": 1107.0,
    "establishments": 24.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2017,
-   "jobs": 650.0,
-   "establishments": 21.0
+   "jobs": 2779.0,
+   "establishments": 40.0
+  },
+  {
+   "area": "39151",
+   "year": 2017,
+   "jobs": 1251.0,
+   "establishments": 35.0
+  },
+  {
+   "area": "39153",
+   "year": 2017,
+   "jobs": 4289.0,
+   "establishments": 77.0
+  },
+  {
+   "area": "39155",
+   "year": 2017,
+   "jobs": 523.0,
+   "establishments": 13.0
+  },
+  {
+   "area": "39157",
+   "year": 2017,
+   "jobs": 1478.0,
+   "establishments": 18.0
   },
   {
    "area": "39169",
@@ -1294,10 +1474,16 @@
    "establishments": 12.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2018,
-   "jobs": 4263.0,
-   "establishments": 75.0
+   "jobs": 621.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2018,
+   "jobs": 1728.0,
+   "establishments": 23.0
   },
   {
    "area": "39035",
@@ -1306,22 +1492,16 @@
    "establishments": 64.0
   },
   {
-   "area": "39133",
-   "year": 2018,
-   "jobs": 2783.0,
-   "establishments": 39.0
-  },
-  {
-   "area": "39151",
-   "year": 2018,
-   "jobs": 1282.0,
-   "establishments": 35.0
-  },
-  {
    "area": "39055",
    "year": 2018,
    "jobs": 2402.0,
    "establishments": 29.0
+  },
+  {
+   "area": "39077",
+   "year": 2018,
+   "jobs": 1011.0,
+   "establishments": 13.0
   },
   {
    "area": "39085",
@@ -1336,16 +1516,46 @@
    "establishments": 15.0
   },
   {
+   "area": "39099",
+   "year": 2018,
+   "jobs": 635.0,
+   "establishments": 20.0
+  },
+  {
    "area": "39103",
    "year": 2018,
    "jobs": 1076.0,
    "establishments": 24.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2018,
-   "jobs": 635.0,
-   "establishments": 20.0
+   "jobs": 2783.0,
+   "establishments": 39.0
+  },
+  {
+   "area": "39151",
+   "year": 2018,
+   "jobs": 1282.0,
+   "establishments": 35.0
+  },
+  {
+   "area": "39153",
+   "year": 2018,
+   "jobs": 4263.0,
+   "establishments": 75.0
+  },
+  {
+   "area": "39155",
+   "year": 2018,
+   "jobs": 474.0,
+   "establishments": 13.0
+  },
+  {
+   "area": "39157",
+   "year": 2018,
+   "jobs": 1529.0,
+   "establishments": 19.0
   },
   {
    "area": "39169",
@@ -1354,10 +1564,16 @@
    "establishments": 11.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2019,
-   "jobs": 4531.0,
-   "establishments": 75.0
+   "jobs": 645.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2019,
+   "jobs": 1755.0,
+   "establishments": 24.0
   },
   {
    "area": "39035",
@@ -1366,22 +1582,16 @@
    "establishments": 61.0
   },
   {
-   "area": "39133",
-   "year": 2019,
-   "jobs": 2908.0,
-   "establishments": 39.0
-  },
-  {
-   "area": "39151",
-   "year": 2019,
-   "jobs": 1255.0,
-   "establishments": 33.0
-  },
-  {
    "area": "39055",
    "year": 2019,
    "jobs": 2421.0,
    "establishments": 29.0
+  },
+  {
+   "area": "39077",
+   "year": 2019,
+   "jobs": 849.0,
+   "establishments": 13.0
   },
   {
    "area": "39085",
@@ -1396,16 +1606,46 @@
    "establishments": 14.0
   },
   {
+   "area": "39099",
+   "year": 2019,
+   "jobs": 665.0,
+   "establishments": 21.0
+  },
+  {
    "area": "39103",
    "year": 2019,
    "jobs": 1044.0,
    "establishments": 20.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2019,
-   "jobs": 665.0,
-   "establishments": 21.0
+   "jobs": 2908.0,
+   "establishments": 39.0
+  },
+  {
+   "area": "39151",
+   "year": 2019,
+   "jobs": 1255.0,
+   "establishments": 33.0
+  },
+  {
+   "area": "39153",
+   "year": 2019,
+   "jobs": 4531.0,
+   "establishments": 75.0
+  },
+  {
+   "area": "39155",
+   "year": 2019,
+   "jobs": 354.0,
+   "establishments": 12.0
+  },
+  {
+   "area": "39157",
+   "year": 2019,
+   "jobs": 1542.0,
+   "establishments": 19.0
   },
   {
    "area": "39169",
@@ -1414,10 +1654,16 @@
    "establishments": 11.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2020,
-   "jobs": 4334.0,
-   "establishments": 73.0
+   "jobs": 613.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2020,
+   "jobs": 1647.0,
+   "establishments": 23.0
   },
   {
    "area": "39035",
@@ -1426,22 +1672,16 @@
    "establishments": 61.0
   },
   {
-   "area": "39133",
-   "year": 2020,
-   "jobs": 2715.0,
-   "establishments": 37.0
-  },
-  {
-   "area": "39151",
-   "year": 2020,
-   "jobs": 1256.0,
-   "establishments": 29.0
-  },
-  {
    "area": "39055",
    "year": 2020,
    "jobs": 2213.0,
    "establishments": 27.0
+  },
+  {
+   "area": "39077",
+   "year": 2020,
+   "jobs": 785.0,
+   "establishments": 12.0
   },
   {
    "area": "39085",
@@ -1456,16 +1696,46 @@
    "establishments": 16.0
   },
   {
+   "area": "39099",
+   "year": 2020,
+   "jobs": 665.0,
+   "establishments": 22.0
+  },
+  {
    "area": "39103",
    "year": 2020,
    "jobs": 1078.0,
    "establishments": 22.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2020,
-   "jobs": 665.0,
-   "establishments": 22.0
+   "jobs": 2715.0,
+   "establishments": 37.0
+  },
+  {
+   "area": "39151",
+   "year": 2020,
+   "jobs": 1256.0,
+   "establishments": 29.0
+  },
+  {
+   "area": "39153",
+   "year": 2020,
+   "jobs": 4334.0,
+   "establishments": 73.0
+  },
+  {
+   "area": "39155",
+   "year": 2020,
+   "jobs": 287.0,
+   "establishments": 12.0
+  },
+  {
+   "area": "39157",
+   "year": 2020,
+   "jobs": 1452.0,
+   "establishments": 19.0
   },
   {
    "area": "39169",
@@ -1474,10 +1744,16 @@
    "establishments": 12.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2021,
-   "jobs": 4344.0,
-   "establishments": 75.0
+   "jobs": 694.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2021,
+   "jobs": 1702.0,
+   "establishments": 20.0
   },
   {
    "area": "39035",
@@ -1486,22 +1762,16 @@
    "establishments": 58.0
   },
   {
-   "area": "39133",
-   "year": 2021,
-   "jobs": 2821.0,
-   "establishments": 37.0
-  },
-  {
-   "area": "39151",
-   "year": 2021,
-   "jobs": 1357.0,
-   "establishments": 31.0
-  },
-  {
    "area": "39055",
    "year": 2021,
    "jobs": 2218.0,
    "establishments": 28.0
+  },
+  {
+   "area": "39077",
+   "year": 2021,
+   "jobs": 839.0,
+   "establishments": 12.0
   },
   {
    "area": "39085",
@@ -1516,16 +1786,46 @@
    "establishments": 15.0
   },
   {
+   "area": "39099",
+   "year": 2021,
+   "jobs": 709.0,
+   "establishments": 21.0
+  },
+  {
    "area": "39103",
    "year": 2021,
    "jobs": 1072.0,
    "establishments": 21.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2021,
-   "jobs": 709.0,
-   "establishments": 21.0
+   "jobs": 2821.0,
+   "establishments": 37.0
+  },
+  {
+   "area": "39151",
+   "year": 2021,
+   "jobs": 1357.0,
+   "establishments": 31.0
+  },
+  {
+   "area": "39153",
+   "year": 2021,
+   "jobs": 4344.0,
+   "establishments": 75.0
+  },
+  {
+   "area": "39155",
+   "year": 2021,
+   "jobs": 300.0,
+   "establishments": 13.0
+  },
+  {
+   "area": "39157",
+   "year": 2021,
+   "jobs": 1459.0,
+   "establishments": 19.0
   },
   {
    "area": "39169",
@@ -1534,10 +1834,16 @@
    "establishments": 14.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2022,
-   "jobs": 4340.0,
-   "establishments": 74.0
+   "jobs": 653.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2022,
+   "jobs": 1745.0,
+   "establishments": 21.0
   },
   {
    "area": "39035",
@@ -1546,22 +1852,16 @@
    "establishments": 62.0
   },
   {
-   "area": "39133",
-   "year": 2022,
-   "jobs": 2824.0,
-   "establishments": 35.0
-  },
-  {
-   "area": "39151",
-   "year": 2022,
-   "jobs": 1307.0,
-   "establishments": 31.0
-  },
-  {
    "area": "39055",
    "year": 2022,
    "jobs": 2149.0,
    "establishments": 28.0
+  },
+  {
+   "area": "39077",
+   "year": 2022,
+   "jobs": 927.0,
+   "establishments": 12.0
   },
   {
    "area": "39085",
@@ -1576,16 +1876,46 @@
    "establishments": 17.0
   },
   {
+   "area": "39099",
+   "year": 2022,
+   "jobs": 724.0,
+   "establishments": 20.0
+  },
+  {
    "area": "39103",
    "year": 2022,
    "jobs": 1129.0,
    "establishments": 21.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2022,
-   "jobs": 724.0,
-   "establishments": 20.0
+   "jobs": 2824.0,
+   "establishments": 35.0
+  },
+  {
+   "area": "39151",
+   "year": 2022,
+   "jobs": 1307.0,
+   "establishments": 31.0
+  },
+  {
+   "area": "39153",
+   "year": 2022,
+   "jobs": 4340.0,
+   "establishments": 74.0
+  },
+  {
+   "area": "39155",
+   "year": 2022,
+   "jobs": 343.0,
+   "establishments": 12.0
+  },
+  {
+   "area": "39157",
+   "year": 2022,
+   "jobs": 1527.0,
+   "establishments": 22.0
   },
   {
    "area": "39169",
@@ -1594,10 +1924,16 @@
    "establishments": 16.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2023,
-   "jobs": 4328.0,
-   "establishments": 76.0
+   "jobs": 546.0,
+   "establishments": 7.0
+  },
+  {
+   "area": "39007",
+   "year": 2023,
+   "jobs": 1748.0,
+   "establishments": 21.0
   },
   {
    "area": "39035",
@@ -1606,22 +1942,16 @@
    "establishments": 65.0
   },
   {
-   "area": "39133",
-   "year": 2023,
-   "jobs": 2821.0,
-   "establishments": 35.0
-  },
-  {
-   "area": "39151",
-   "year": 2023,
-   "jobs": 1274.0,
-   "establishments": 30.0
-  },
-  {
    "area": "39055",
    "year": 2023,
    "jobs": 2020.0,
    "establishments": 28.0
+  },
+  {
+   "area": "39077",
+   "year": 2023,
+   "jobs": 920.0,
+   "establishments": 12.0
   },
   {
    "area": "39085",
@@ -1636,16 +1966,46 @@
    "establishments": 18.0
   },
   {
+   "area": "39099",
+   "year": 2023,
+   "jobs": 662.0,
+   "establishments": 19.0
+  },
+  {
    "area": "39103",
    "year": 2023,
    "jobs": 1162.0,
    "establishments": 21.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2023,
-   "jobs": 662.0,
-   "establishments": 19.0
+   "jobs": 2821.0,
+   "establishments": 35.0
+  },
+  {
+   "area": "39151",
+   "year": 2023,
+   "jobs": 1274.0,
+   "establishments": 30.0
+  },
+  {
+   "area": "39153",
+   "year": 2023,
+   "jobs": 4328.0,
+   "establishments": 76.0
+  },
+  {
+   "area": "39155",
+   "year": 2023,
+   "jobs": 322.0,
+   "establishments": 13.0
+  },
+  {
+   "area": "39157",
+   "year": 2023,
+   "jobs": 1592.0,
+   "establishments": 23.0
   },
   {
    "area": "39169",
@@ -1654,10 +2014,16 @@
    "establishments": 18.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2024,
-   "jobs": 3960.0,
-   "establishments": 77.0
+   "jobs": 539.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2024,
+   "jobs": 1428.0,
+   "establishments": 19.0
   },
   {
    "area": "39035",
@@ -1666,22 +2032,16 @@
    "establishments": 69.0
   },
   {
-   "area": "39133",
-   "year": 2024,
-   "jobs": 2950.0,
-   "establishments": 40.0
-  },
-  {
-   "area": "39151",
-   "year": 2024,
-   "jobs": 1192.0,
-   "establishments": 29.0
-  },
-  {
    "area": "39055",
    "year": 2024,
    "jobs": 1871.0,
    "establishments": 28.0
+  },
+  {
+   "area": "39077",
+   "year": 2024,
+   "jobs": 1185.0,
+   "establishments": 13.0
   },
   {
    "area": "39085",
@@ -1696,16 +2056,46 @@
    "establishments": 19.0
   },
   {
+   "area": "39099",
+   "year": 2024,
+   "jobs": 627.0,
+   "establishments": 19.0
+  },
+  {
    "area": "39103",
    "year": 2024,
    "jobs": 1179.0,
    "establishments": 23.0
   },
   {
-   "area": "39099",
+   "area": "39133",
    "year": 2024,
-   "jobs": 627.0,
-   "establishments": 19.0
+   "jobs": 2950.0,
+   "establishments": 40.0
+  },
+  {
+   "area": "39151",
+   "year": 2024,
+   "jobs": 1192.0,
+   "establishments": 29.0
+  },
+  {
+   "area": "39153",
+   "year": 2024,
+   "jobs": 3960.0,
+   "establishments": 77.0
+  },
+  {
+   "area": "39155",
+   "year": 2024,
+   "jobs": 332.0,
+   "establishments": 13.0
+  },
+  {
+   "area": "39157",
+   "year": 2024,
+   "jobs": 1534.0,
+   "establishments": 23.0
   },
   {
    "area": "39169",
@@ -1714,10 +2104,16 @@
    "establishments": 16.0
   },
   {
-   "area": "39153",
+   "area": "39005",
    "year": 2025,
-   "jobs": 3824.0,
-   "establishments": 76.0
+   "jobs": 493.0,
+   "establishments": 6.0
+  },
+  {
+   "area": "39007",
+   "year": 2025,
+   "jobs": 1352.0,
+   "establishments": 20.0
   },
   {
    "area": "39035",
@@ -1726,22 +2122,16 @@
    "establishments": 66.0
   },
   {
-   "area": "39133",
-   "year": 2025,
-   "jobs": 2829.0,
-   "establishments": 39.0
-  },
-  {
-   "area": "39151",
-   "year": 2025,
-   "jobs": 1031.0,
-   "establishments": 28.0
-  },
-  {
    "area": "39055",
    "year": 2025,
    "jobs": 1865.0,
    "establishments": 27.0
+  },
+  {
+   "area": "39077",
+   "year": 2025,
+   "jobs": 1192.0,
+   "establishments": 12.0
   },
   {
    "area": "39085",
@@ -1756,183 +2146,72 @@
    "establishments": 17.0
   },
   {
-   "area": "39103",
-   "year": 2025,
-   "jobs": 1160.0,
-   "establishments": 25.0
-  },
-  {
    "area": "39099",
    "year": 2025,
    "jobs": 575.0,
    "establishments": 19.0
   },
   {
-   "area": "39169",
+   "area": "39103",
    "year": 2025,
-   "jobs": 664.0,
-   "establishments": 14.0
+   "jobs": 1160.0,
+   "establishments": 25.0
   },
   {
-   "area": "39007",
-   "year": 2015,
-   "jobs": 1705.0,
-   "establishments": 23.0
-  },
-  {
-   "area": "39155",
-   "year": 2015,
-   "jobs": 536.0,
-   "establishments": 12.0
-  },
-  {
-   "area": "39007",
-   "year": 2016,
-   "jobs": 1581.0,
-   "establishments": 21.0
-  },
-  {
-   "area": "39155",
-   "year": 2016,
-   "jobs": 528.0,
-   "establishments": 12.0
-  },
-  {
-   "area": "39007",
-   "year": 2017,
-   "jobs": 1619.0,
-   "establishments": 23.0
-  },
-  {
-   "area": "39155",
-   "year": 2017,
-   "jobs": 523.0,
-   "establishments": 13.0
-  },
-  {
-   "area": "39007",
-   "year": 2018,
-   "jobs": 1728.0,
-   "establishments": 23.0
-  },
-  {
-   "area": "39155",
-   "year": 2018,
-   "jobs": 474.0,
-   "establishments": 13.0
-  },
-  {
-   "area": "39007",
-   "year": 2019,
-   "jobs": 1755.0,
-   "establishments": 24.0
-  },
-  {
-   "area": "39155",
-   "year": 2019,
-   "jobs": 354.0,
-   "establishments": 12.0
-  },
-  {
-   "area": "39007",
-   "year": 2020,
-   "jobs": 1647.0,
-   "establishments": 23.0
-  },
-  {
-   "area": "39155",
-   "year": 2020,
-   "jobs": 287.0,
-   "establishments": 12.0
-  },
-  {
-   "area": "39007",
-   "year": 2021,
-   "jobs": 1702.0,
-   "establishments": 20.0
-  },
-  {
-   "area": "39155",
-   "year": 2021,
-   "jobs": 300.0,
-   "establishments": 13.0
-  },
-  {
-   "area": "39007",
-   "year": 2022,
-   "jobs": 1745.0,
-   "establishments": 21.0
-  },
-  {
-   "area": "39155",
-   "year": 2022,
-   "jobs": 343.0,
-   "establishments": 12.0
-  },
-  {
-   "area": "39007",
-   "year": 2023,
-   "jobs": 1748.0,
-   "establishments": 21.0
-  },
-  {
-   "area": "39155",
-   "year": 2023,
-   "jobs": 322.0,
-   "establishments": 13.0
-  },
-  {
-   "area": "39007",
-   "year": 2024,
-   "jobs": 1428.0,
-   "establishments": 19.0
-  },
-  {
-   "area": "39155",
-   "year": 2024,
-   "jobs": 332.0,
-   "establishments": 13.0
-  },
-  {
-   "area": "39007",
+   "area": "39133",
    "year": 2025,
-   "jobs": 1352.0,
-   "establishments": 20.0
+   "jobs": 2829.0,
+   "establishments": 39.0
+  },
+  {
+   "area": "39151",
+   "year": 2025,
+   "jobs": 1031.0,
+   "establishments": 28.0
+  },
+  {
+   "area": "39153",
+   "year": 2025,
+   "jobs": 3824.0,
+   "establishments": 76.0
   },
   {
    "area": "39155",
    "year": 2025,
    "jobs": 365.0,
    "establishments": 10.0
+  },
+  {
+   "area": "39157",
+   "year": 2025,
+   "jobs": 1561.0,
+   "establishments": 22.0
+  },
+  {
+   "area": "39169",
+   "year": 2025,
+   "jobs": 664.0,
+   "establishments": 14.0
   }
  ],
  "receipts": [
   {
    "file": "qcew.json",
-   "sha256": "864390dcf850678ae55232eded39e4bb6fa6edd7d8da7ab8a286eddf4fa3a95d"
+   "sha256": "f2f8f8e896310ef79fb7427c4c93c47648f27c80a00dff5bbd291dba0c9a1153"
   },
   {
    "file": "peers.json",
-   "sha256": "656a360f264c2295066e3b4893f8ca8209a5dd0bb17461bef8ebf7aa20271da4"
+   "sha256": "974f9c7c33e2c1dc0fd986832e76509d089ab90928f4f1dbbf7c342ebb188a62"
+  },
+  {
+   "file": "qwi_bench.json",
+   "sha256": "8f8c4ea71222cfb5ab97f34a030ef30331cc6574dc644a2be53e0658ab4059fe"
   }
  ],
  "vintage_check": {
-  "compared_cells": 154,
+  "compared_cells": 187,
   "differences": [],
-  "note": "The 2025 annual averages were re-read from the bureau's own area files on 2026-09-11, after the first publication of that year was found already revised: 80 of 154 cells had moved. Ohio, the United States and the twelve counties carry the re-read vintage. The five peer states are not in this cache and were not re-read; their 2025 rows are the first-publication vintage and may revise the same way.",
-  "refreshed_2025": {
-   "date": "2026-09-11",
-   "cells_checked": 154,
-   "cells_changed": 80,
-   "scope": "Ohio, United States and the PIC-12 counties",
-   "not_refreshed": [
-    "Indiana",
-    "Kentucky",
-    "Michigan",
-    "Pennsylvania",
-    "West Virginia"
-   ]
-  }
+  "note": "Agreement between two held extracts is not a fresh upstream revision audit. Both extracts were downloaded on the fetched date."
  },
  "annual_evidence": {
   "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
@@ -1940,5 +2219,28 @@
   "bulletin": "https://www.bls.gov/cew/notices/",
   "bulletin_2025_release": "2026-08-28"
  },
- "peer_selection": "All five states bordering Ohio, selected geographically before inspecting changes. Stable state boundaries avoid the metro-definition break. These are context comparators, not matched industrial twins."
+ "peer_selection": "All five states bordering Ohio, selected geographically before inspecting changes. Stable state boundaries avoid the metro-definition break. These are context comparators, not matched industrial twins.",
+ "census_left_out": {
+  "source": "U.S. Census Quarterly Workforce Indicators (QWI), not seasonally adjusted",
+  "release": "R2026Q4",
+  "naics": "326",
+  "basis": "Mean of the first three quarters of each year; not comparable with the BLS counts.",
+  "counties": [
+   {
+    "name": "Columbiana",
+    "jobs_2022": 825.0,
+    "jobs_2025": 639.3
+   },
+   {
+    "name": "Erie",
+    "jobs_2022": null,
+    "jobs_2025": null
+   },
+   {
+    "name": "Richland",
+    "jobs_2022": 935.7,
+    "jobs_2025": 1494.7
+   }
+  ]
+ }
 }

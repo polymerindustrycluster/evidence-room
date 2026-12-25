@@ -15,8 +15,8 @@ class HealthCLI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             for name in ('cluster-health/derive_health.py', 'cluster-health/derive_workplaces.py',
-                         '_data/reference/wages-pic12.json', '_data/reference/lq-pic12.json',
-                         'occupations/data/viz-data.json', '_data/reference/federal-pic12.json',
+                         'wages/data/wages.json', 'location-quotient/data/lq.json',
+                         'occupations/data/viz-data.json', 'federal-money/data/federal.json',
                          'federal-money/data/techhub.json', 'funding-map/data/funding.json',
                          'revisions/data/revisions.json'):
                 target = root/name

@@ -9,7 +9,7 @@ real rebuild writes the same value.
 WHAT IT CHANGES, and nothing else: meta.geography opened "Every employment, wage and
 contracting figure is on the twelve counties". The page's Ohio, US and bordering-state
 comparisons are not twelve-county figures; it now opens "Regional employment, wage and
-contracting figures are on the twelve counties".
+contracting figures are on the twelve counties" (on PIC-18, since the page moved on 24 December 2026).
 
 IDEMPOTENT: a corrected file is left alone. The file is written the way derive_health.py
 writes it (indent 1, no ASCII escapes, final newline); the script proves that before editing
@@ -26,7 +26,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PATH = os.path.join(ROOT, "cluster-health", "data", "health.json")
 OLD = "Every employment, wage and contracting figure is on the twelve counties"
-NEW = "Regional employment, wage and contracting figures are on the twelve counties"
+NEW = "Regional employment, wage and contracting figures are on PIC-18"
 
 
 def dump(doc):

@@ -63,7 +63,7 @@ class ExtractAgreement(unittest.TestCase):
                               for r in self.raw if r['naics']=='326']}
         self.peers['rows'] += [dict(area=a,year=y,naics='326',emp=100,estabs=10,suppressed=False)
                                for a in dw.NEIGHBORS for y in YEARS]
-        self.wages = {'meta':{'footprint':{'counties':names}}, 'trend':self.raw}
+        self.wages = {'meta':{'footprint':{'label':'TEST-12','n':12,'counties':names}}, 'trend':self.raw}
 
     def build_fixture(self):
         with patch.object(Path,'read_text',return_value=''), patch.object(Path,'read_bytes',return_value=b'fixture'), \
@@ -72,6 +72,16 @@ class ExtractAgreement(unittest.TestCase):
 
     def test_legacy_private_scope_without_row_ownership_is_supported(self):
         self.assertEqual(self.build_fixture()['vintage_check']['differences'], [])
+
+    def test_county_withheld_in_one_year_leaves_every_year(self):
+        for r in self.raw:
+            if (r['area'], r['naics'], r['year']) == ('39001', '326', 2022):
+                r.update(emp=0, disclosure='N')
+        out = self.build_fixture()
+        self.assertEqual([(c['name'], c['years_withheld']) for c in out['left_out']], [('County 0', [2022])])
+        self.assertEqual({r['jobs'] for r in out['groups'][0]['series']}, {1100})
+        self.assertEqual({r['jobs'] for r in out['groups'][-1]['series']}, {1100})
+        self.assertEqual(out['all_counties'], {'establishments_2022': 120, 'establishments_2025': 120})
 
     def test_both_measures_must_agree_before_output_is_returned(self):
         for measure in ('emp','estabs'):
@@ -87,6 +97,18 @@ class ExtractAgreement(unittest.TestCase):
                 self.peers['meta']['row'] = scope
                 with self.assertRaisesRegex(ValueError, 'private ownership'):
                     self.build_fixture()
+
+
+class CensusLeftOut(unittest.TestCase):
+    def test_three_quarter_mean_and_withheld_county_is_null_not_zero(self):
+        rows = [{'year': y, 'q': q, 'emp': e} for y, e in ((2022, 90), (2025, 60)) for q in (1, 2, 3)]
+        rows.append({'year': 2022, 'q': 4, 'emp': 9999})
+        doc = {'meta': {'source': 's', 'release': 'r'},
+               'counties': [{'name': 'A', 'quarters': rows},
+                            {'name': 'B', 'quarters': [dict(r, emp=None) for r in rows]}]}
+        self.assertEqual(dw.census_left_out(doc, ['A', 'B'])['counties'],
+                         [{'name': 'A', 'jobs_2022': 90.0, 'jobs_2025': 60.0},
+                          {'name': 'B', 'jobs_2022': None, 'jobs_2025': None}])
 
 
 if __name__ == '__main__':
