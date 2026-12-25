@@ -207,6 +207,5 @@ await PV.methodology({page:"wages", meta:D.meta, definitions:
   groups’ county averages by employment gives a median of 1.23× local pay. Keeping only 3252, 3255 and 326
   covers 28,256 jobs and gives 1.17×. Neither tells us the median worker’s pay.
   Counties in this comparison are ${FP.counties.join(", ")}. In the fourteen of them that Team NEO (a regional development organization) serves,
-  chemicals outpaid other factories in 11 of 12 comparable counties, and plastics and rubber did so in two.
-  Stories not yet moved to these eighteen counties use PIC-12, a smaller set, so their totals differ.`});
+  chemicals outpaid other factories in 11 of 12 comparable counties, and plastics and rubber did so in two.`});
 })();

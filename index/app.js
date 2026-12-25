@@ -49,8 +49,7 @@ paint();
 const pending = CARDS.filter(card => PV.PIC18_PENDING[card.dataset.slug]);
 if (pending.length) {
   const notice = document.getElementById("footprint-switch");
-  notice.textContent = "PIC adopted the eighteen-county NEO-SMART region (PIC-18) on 3 November 2026. " +
-    "Stories that still use the earlier twelve counties do not cover the six it added.";
+  notice.textContent = "PIC adopted the eighteen-county NEO-SMART region (PIC-18) on 3 November 2026.";
   notice.hidden = false;
 }
 

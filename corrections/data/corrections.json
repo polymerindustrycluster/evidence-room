@@ -5,12 +5,106 @@
   "source": "CORRECTIONS.md, rendered as written by _data/build/derive_corrections.py",
   "method": "Each entry in CORRECTIONS.md is rendered from its Markdown without changing a word. The pages an entry names are read from its italics, or listed by hand where an older entry names them in prose. Entries are grouped into data and finding corrections vs method and copy notes by an explicit list; unlisted entries default to data and finding corrections.",
   "scope": "A log of corrections shows the errors someone found, not the ones still on the site. A page with more entries has been checked harder, not necessarily been wrong more often, and corrections made before a page was first published are listed but left out of its count.",
-  "n_entries": 190,
-  "n_data": 169,
+  "n_entries": 194,
+  "n_data": 173,
   "n_notes": 21
  },
  "preamble_html": "<p>Every published number that changes gets an entry here: what it said, what it says now, and what caused the change. Entries are <b>appended, never rewritten</b> — an entry edited later is no longer evidence of anything.</p><p>The bar for an entry is <em>a reader could have quoted the old version</em>, not <em>the change was embarrassing</em>. Several pages also carry a correction block in the body where the error is most likely to be re-made; those are the same events, described where they matter.</p><p>Newest first. Report an error by opening an issue — the <b>Data error</b> template asks for the page, the figure, and what you think it should be.</p>",
  "entries": [
+  {
+   "id": "2026-12-25-5",
+   "date": "2026-12-25",
+   "heading": "2026-12-25 — Footers printed other pages’ notes as their own, and changes under the wrong date, *index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers*",
+   "label": "",
+   "title_html": "Footers printed other pages’ notes as their own, and changes under the wrong date, <em>index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers</em>",
+   "pages": [
+    "index",
+    "key-figures",
+    "sources",
+    "cluster-health",
+    "scorecard",
+    "churn",
+    "wages",
+    "laborshed",
+    "occupations",
+    "federal-money",
+    "location-quotient",
+    "peers"
+   ],
+   "html": "<p><b>Correction, 25 December 2026:</b> Since 24 December, footers on five pages repeated notes written for another page without saying whose they were. The front page, Key figures and Sources printed Laborshed’s “This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.” That was false on Sources, which keeps twelve-county examples. The front page, Cluster health and Scorecard printed the note about “the regional total on this page”, which is on Rankings, and Scorecard printed “the one regional figure on this page”, which is on Occupations. Sources also carried two notes of 14 December that said “the page” and meant another one. Each such note now names the page it is about.</p><p>On Churn, Wages, Laborshed, Occupations, Federal money and Cluster health, the fold listing what else changed on 24 December had no date and could sit under an older note. It now carries its date and sits under its own note. Concentration, Rankings, Churn, Cluster health and Sources had lost some of that day’s old and new figures from the footer; they print them again. No figure, chart or headline changed.</p><p><b>Cause:</b> the footers’ 24 December notes began to come from this log, which says “this page” in entries that several pages share, and nothing checked which page that was or where a fold landed. Both are now checked.</p><p>Affected pages: <em>index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers</em>.</p>",
+   "flags": {
+    "index": {},
+    "key-figures": {},
+    "sources": {},
+    "cluster-health": {},
+    "scorecard": {},
+    "churn": {},
+    "wages": {},
+    "laborshed": {},
+    "occupations": {},
+    "federal-money": {},
+    "location-quotient": {},
+    "peers": {}
+   },
+   "after_html": "",
+   "kind": "data"
+  },
+  {
+   "id": "2026-12-25-4",
+   "date": "2026-12-25",
+   "heading": "2026-12-25 — Five pages said some stories still used twelve counties, *churn, wages, federal-money, peers, index*",
+   "label": "",
+   "title_html": "Five pages said some stories still used twelve counties, <em>churn, wages, federal-money, peers, index</em>",
+   "pages": [
+    "churn",
+    "wages",
+    "federal-money",
+    "peers",
+    "index"
+   ],
+   "html": "<p><b>Correction, 25 December 2026:</b> The method notes on Churn, Wages, Federal money and Rankings said stories “not yet moved” to the eighteen counties use PIC-12, so their totals differ, and the front page said some stories “still use the earlier twelve counties”. The last of those stories moved on 24 December 2026, so the sentences are deleted. One story is still to be re-derived, but it counts four cities and never used the twelve counties. No figure, chart or headline changed.</p><p>Affected pages: <em>churn, wages, federal-money, peers, index</em>.</p>",
+   "flags": {
+    "churn": {},
+    "wages": {},
+    "federal-money": {},
+    "peers": {},
+    "index": {}
+   },
+   "after_html": "",
+   "kind": "data"
+  },
+  {
+   "id": "2026-12-25-3",
+   "date": "2026-12-25",
+   "heading": "2026-12-25 — Key figures changed its paint figure without a dated note, *key-figures*",
+   "label": "",
+   "title_html": "Key figures changed its paint figure without a dated note, <em>key-figures</em>",
+   "pages": [
+    "key-figures"
+   ],
+   "html": "<p><b>Correction, 25 December 2026:</b> On 24 December 2026 the Paint row on Key figures changed from at least 5.96× to at least 5.72× the national share, when the figure behind it moved from PIC-12 to PIC-18. That day’s entry did not list Key figures among the pages it affected, so the page showed no note. The new figure is right and does not change.</p><p>Affected pages: <em>key-figures</em>.</p>",
+   "flags": {
+    "key-figures": {}
+   },
+   "after_html": "",
+   "kind": "data"
+  },
+  {
+   "id": "2026-12-25-2",
+   "date": "2026-12-25",
+   "heading": "2026-12-25 — Dated notes reworded after they were published, *location-quotient*",
+   "label": "",
+   "title_html": "Dated notes reworded after they were published, <em>location-quotient</em>",
+   "pages": [
+    "location-quotient"
+   ],
+   "html": "<p><b>Correction, 25 December 2026:</b> Notes here are added to, never rewritten, but on 24 December 2026 some were reworded without saying so. This log’s entry on the concentration page’s move first began “This page now covers PIC-18”; it now begins “The concentration page now covers PIC-18”. On the concentration page itself, three older notes were reworded so that their figures stay those of their own dates: one now says “all twelve of PIC-12’s counties” where it said “all twelve counties”, and in all three, figures the page used to work out afresh are fixed at the values they had, and some verbs are in the past tense. No meaning changed. The wording stands as it is now; this entry is the record.</p><p>Affected pages: <em>location-quotient</em>.</p>",
+   "flags": {
+    "location-quotient": {}
+   },
+   "after_html": "",
+   "kind": "data"
+  },
   {
    "id": "2026-12-25-1",
    "date": "2026-12-25",

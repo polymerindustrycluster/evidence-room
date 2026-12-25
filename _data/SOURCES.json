@@ -67,7 +67,7 @@
    "agency": "US Census Bureau",
    "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
    "filters": {
-    "scope": "Regional plant counties and their neighbors in any state",
+    "scope": "Regional plant counties and their neighbors in any state. Laborshed’s download calls a home county adjacent when it borders one of the eighteen PIC-18 counties and is not one of them: 18 counties in Ohio, Pennsylvania and West Virginia, read 24 December 2026.",
     "reproducibility": "The file identifies adjoining counties across state lines. Matching plants to classrooms would require both sets of locations."
    },
    "script": null,
@@ -971,7 +971,8 @@
    "freight_cbp"
   ],
   "laborshed": [
-   "lodes"
+   "lodes",
+   "county_adjacency"
   ],
   "churn": [
    "qwi"

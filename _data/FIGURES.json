@@ -235,9 +235,9 @@
       "value": 41678753,
       "display": "$41.7M",
       "unit": "USD/year",
-      "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-18, closed FY2019-FY2025, in 2025 dollars. On PIC-12, which Scorecard and Accountability still use, the same mean is $41.4M ($41,353,615, pulled 2026-09-08, _data/reference/federal-pic12.json).",
+      "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-18, closed FY2019-FY2025, in 2025 dollars. On PIC-12, which Scorecard and Accountability used until 24 December 2026, the same mean is $41.4M ($41,353,615, pulled 2026-09-08, _data/reference/federal-pic12.json).",
       "status": "agreed",
-      "action": "Federal money, Key figures and Cluster health use the PIC-18 mean. Name the region with each mean.",
+      "action": "Federal money, Key figures, Cluster health, Scorecard and Accountability use the PIC-18 mean. Name the region with each mean.",
       "pages": [
         "key-figures",
         "cluster-health",

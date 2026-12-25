@@ -56,6 +56,36 @@ class Mentions(unittest.TestCase):
             del dc.MENTION_EXCLUDED[key]
 
 
+class WhichPageANoteMeans(unittest.TestCase):
+    """25 December 2026: Laborshed's "This page now covers PIC-18, in place of PIC-12" stood in
+    the footer of Sources, which still works twelve-county examples."""
+
+    def note(self, page, entry_id):
+        _, summ = dc.parse(SRC, history=False)
+        return next(e for e in summ["pages"][page] if e["id"] == entry_id)
+
+    def test_shared_note_names_its_page(self):
+        for page in ("sources", "key-figures", "index"):
+            self.assertEqual(self.note(page, "2026-12-24-4")["about"], {"page": "laborshed", "label": "Laborshed"})
+        self.assertEqual(self.note("scorecard", "2026-12-24-3")["about"]["page"], "occupations")
+        self.assertEqual(self.note("cluster-health", "2026-12-24-5")["about"]["page"], "peers")
+
+    def test_own_note_does_not(self):
+        self.assertNotIn("about", self.note("laborshed", "2026-12-24-4"))
+
+    def test_note_that_names_its_page_in_words_does_not(self):
+        """"The wages page now covers PIC-18" reads the same in any footer."""
+        self.assertNotIn("about", self.note("sources", "2026-12-24-2"))
+
+    def test_shared_this_page_with_no_page_in_the_heading_fails(self):
+        head = "## 2026-12-24 — Laborshed moves from PIC-12 to PIC-18, *laborshed, index, key-figures, sources*"
+        bad = SRC.replace(head, "## 2026-12-24 — Laborshed moves from PIC-12 to PIC-18", 1)
+        self.assertNotEqual(bad, SRC)
+        with self.assertRaises(SystemExit) as cm:
+            dc.parse(bad, history=False)
+        self.assertIn("which page it means", str(cm.exception))
+
+
 class HeadlineDates(unittest.TestCase):
     """Headline dates come from git: an H1 text change after first publication is dated,
     markup and whitespace alone are not, and the publishing commit is not."""

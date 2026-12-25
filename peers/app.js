@@ -929,8 +929,7 @@ await PV.methodology({
      The ${FP.label} counties are ${FP.counties.join(", ")}. The bureau withholds
      ${picHeld} counties for ${D.cross_year}, so the ${N(picEmp)}-job regional total is a floor. The
      fourteen of them that Team NEO (a regional development organization) serves held at least
-     ${N(neoEmp)}. Stories not yet moved to these ${FP.words} counties use PIC-12, the earlier
-     twelve, so their totals differ.
+     ${N(neoEmp)}.
      An earlier version of this page bounded Akron&rsquo;s metro rank at ${ord(M.rank_emp)}
      to ${ord(M.rank_emp + M.could_displace_n)} by counting the ${M.could_displace_n} withheld
      metros that run more establishments than Akron&rsquo;s ${N(M.subject_estabs)}. That bound

@@ -924,8 +924,7 @@ meth.querySelector(".pv-method-grid").insertAdjacentHTML("beforeend", `
       wider region can be read on one period.</p>
     <p><b>What Richland does to the averages.</b> Leaving that county out moves average turnover
       from ${pc1(meanChurn)} to ${pc1(exMean)}, still about one job in nine.</p>
-    <p><b>${FP.label}</b> is the ${FP.words}-county region used for the local totals on this page. Stories
-      not yet moved to it use PIC-12, a smaller set, so their totals differ from these.</p>
+    <p><b>${FP.label}</b> is the ${FP.words}-county region used for the local totals on this page.</p>
     <p>On the gap chart, one point of separation rate on a ${N(last.emp)}-job base is about
       ${N(last.emp / 100)} jobs a quarter.</p>
     <p>On the county chart the horizontal scale starts at zero, so a county with twice the

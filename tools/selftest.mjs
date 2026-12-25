@@ -799,9 +799,9 @@ const CASES = [
   {gate: "style", page: "federal-money", args: ["federal-money"], expect: /footprint-relationship/,
    defect: "the footprint line naming the four counties NEO-14 adds and not the two it leaves " +
            "out, so twelve plus four reads as fourteen (six pages until 2026-10-04). Re-anchored " +
-           "24 December 2026 on the method note's last sentence when the page moved to PIC-18",
-   inject: s => s.replace("Stories not yet moved to these eighteen counties",
-     "The older NEO-14 adds Crawford, Huron, Richland and Tuscarawas. $&")},
+           "25 December 2026 on the method note's first sentence, when its last one was deleted",
+   inject: s => s.replace("We use the PIC-18 counties of Northeast Ohio.",
+     "$& The older NEO-14 adds Crawford, Huron, Richland and Tuscarawas.")},
 
   {gate: "style", page: "sources", args: ["sources"], unrendered: "a link address", expect: /href-template: https:\/\/educationdata/,
    defect: "a dataset name linked to an API pattern with a literal {year}, a server error " +

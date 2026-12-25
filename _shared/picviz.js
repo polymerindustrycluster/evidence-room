@@ -904,14 +904,22 @@ const PV = (() => {
     if (!add.length) return null;
     let h = sec.querySelector(":scope > h2");
     if (!h) { sec.insertAdjacentHTML("afterbegin", "<h2>Corrections</h2>"); h = sec.querySelector(":scope > h2"); }
+    /* A note about another page says which one, and is quoted, because its own words say
+       "this page" (derive_corrections.py, source_page). */
     const fmt = (e, label) => {
       const shared = e.pages > 1 ? " This note is shared with other pages." : "";
-      return `<p><b>${label}, <time datetime="${e.date}">${longDate(e.date)}</time>:</b> <span data-verbatim>${esc(e.first || e.title || "")}</span>${shared} ` +
+      const about = e.about ? `, about the <a href="../${e.about.page}/">${esc(e.about.label)}</a> page` : "";
+      const q = e.about ? ["\u201c", "\u201d"] : ["", ""];
+      return `<p data-note="${e.id}"><b>${label}, <time datetime="${e.date}">${longDate(e.date)}</time>${about}:</b> ${q[0]}<span data-verbatim>${esc(e.first || e.title || "")}</span>${q[1]}${shared} ` +
         `<a href="../corrections/?page=${page}">Read it in the corrections log</a>.</p>`;
     };
     const dataAdd = add.filter(e => e.kind !== "note");
     const noteAdd = add.filter(e => e.kind === "note");
     if (dataAdd.length) h.insertAdjacentHTML("afterend", dataAdd.map(e => fmt(e, "Correction")).join(""));
+    /* A hand-written fold names the log entry it belongs to (data-note) and sits under that
+       entry's note, not under whichever note landed last (25 December 2026). */
+    for (const fold of sec.querySelectorAll(":scope > details[data-note]"))
+      sec.querySelector(`:scope > p[data-note="${fold.dataset.note}"]`)?.after(fold);
     foldEarlierCorrections();
     if (noteAdd.length) {
       let nfold = sec.querySelector(":scope > details.pv-notes");

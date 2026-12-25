@@ -684,6 +684,41 @@
    "n_pages": 2
   },
   {
+   "key": "county_adjacency",
+   "name": "County Adjacency File",
+   "short": "County Adjacency File",
+   "agency": "US Census Bureau",
+   "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
+   "docs": null,
+   "script": null,
+   "script_roles": [],
+   "key_required": false,
+   "route": "portal",
+   "route_label": "web portal query",
+   "licence": null,
+   "licence_url": null,
+   "attribution": null,
+   "terms": null,
+   "is": "Counties that share a boundary.",
+   "good": "Identifying neighboring counties.",
+   "cannot": "Cannot locate a classroom.",
+   "filters": [
+    [
+     "scope",
+     "Regional plant counties and their neighbors in any state. Laborshed\u2019s download calls a home county adjacent when it borders one of the eighteen PIC-18 counties and is not one of them: 18 counties in Ohio, Pennsylvania and West Virginia, read 24 December 2026."
+    ],
+    [
+     "reproducibility",
+     "The file identifies adjoining counties across state lines. Matching plants to classrooms would require both sets of locations."
+    ]
+   ],
+   "pages": [
+    "laborshed",
+    "unanswered"
+   ],
+   "n_pages": 2
+  },
+  {
    "key": "economic_census_manufacturing",
    "name": "Economic Census manufacturing tables",
    "short": "Economic Census manufacturing tables",
@@ -1613,40 +1648,6 @@
     [
      "reproducibility",
      "Select Summit County as workplace and compare same-county residents with all workers there."
-    ]
-   ],
-   "pages": [
-    "unanswered"
-   ],
-   "n_pages": 1
-  },
-  {
-   "key": "county_adjacency",
-   "name": "County Adjacency File",
-   "short": "County Adjacency File",
-   "agency": "US Census Bureau",
-   "url": "https://www.census.gov/geographies/reference-files/time-series/geo/county-adjacency.html",
-   "docs": null,
-   "script": null,
-   "script_roles": [],
-   "key_required": false,
-   "route": "portal",
-   "route_label": "web portal query",
-   "licence": null,
-   "licence_url": null,
-   "attribution": null,
-   "terms": null,
-   "is": "Counties that share a boundary.",
-   "good": "Identifying neighboring counties.",
-   "cannot": "Cannot locate a classroom.",
-   "filters": [
-    [
-     "scope",
-     "Regional plant counties and their neighbors in any state"
-    ],
-    [
-     "reproducibility",
-     "The file identifies adjoining counties across state lines. Matching plants to classrooms would require both sets of locations."
     ]
    ],
    "pages": [
@@ -2704,6 +2705,14 @@
    "n_sources": 2
   },
   {
+   "slug": "laborshed",
+   "sources": [
+    "county_adjacency",
+    "lodes"
+   ],
+   "n_sources": 2
+  },
+  {
    "slug": "realwage",
    "sources": [
     "bea_rpp",
@@ -2723,13 +2732,6 @@
    "slug": "churn",
    "sources": [
     "qwi"
-   ],
-   "n_sources": 1
-  },
-  {
-   "slug": "laborshed",
-   "sources": [
-    "lodes"
    ],
    "n_sources": 1
   },
@@ -2822,10 +2824,9 @@
   "n_public": 49,
   "most_used": "qcew",
   "most_used_pages": 10,
-  "n_single_source_pages": 7,
+  "n_single_source_pages": 6,
   "single_source_pages": [
    "churn",
-   "laborshed",
    "location-quotient",
    "peers",
    "reach",

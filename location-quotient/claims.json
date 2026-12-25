@@ -276,7 +276,7 @@
       "source": "Owner ruling 2026-11-03 (DECISIONS.md): federal-data pages move from PIC-12 to PIC-18, one page at a time",
       "assert": "D['meta']['footprint']['label'] == 'PIC-18' and D['meta']['footprint']['n'] == 18 and set(['Ashtabula','Cuyahoga','Geauga','Lake','Lorain','Mahoning','Medina','Portage','Stark','Summit','Trumbull','Wayne']) < set(D['meta']['footprint']['counties'])",
       "actual": "D['meta']['footprint']",
-      "falsified_if": "The data file is rebuilt on another county set. PIC-18 does NOT reconcile with the vault-sourced pages, which use NEO-14: NEO-14 holds Crawford, which PIC-18 leaves out. Pages not yet re-derived still use PIC-12, so their totals differ from this page's."
+      "falsified_if": "The data file is rebuilt on another county set. PIC-18 does NOT reconcile with the vault-sourced pages, which use NEO-14: NEO-14 holds Crawford, which PIC-18 leaves out."
     },
     {
       "id": "lq-teamneo14-subtotal",

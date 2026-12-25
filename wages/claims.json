@@ -421,7 +421,7 @@
     },
     {
       "id": "footprint-against-pic12",
-      "text": "The methodology names the eighteen counties and says stories not yet moved use PIC-12, a smaller set that these eighteen contain.",
+      "text": "The methodology names the eighteen counties. They contain all twelve of PIC-12, the earlier region.",
       "source": "meta.footprint.counties here and in _data/reference/wages-pic12.json",
       "assert": "set(D['w12']['meta']['footprint']['counties']) < set(D['w']['meta']['footprint']['counties']) and len(D['w']['meta']['footprint']['counties']) == 18",
       "actual": "sorted(set(D['w']['meta']['footprint']['counties']) - set(D['w12']['meta']['footprint']['counties']))",

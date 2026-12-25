@@ -249,6 +249,5 @@ D.meta.basis = R.meta.basis;
 D.meta.sources = R.meta.source;
 D.meta.caution += " " + A.meta.caution;
 await PV.methodology({page:"federal-money", meta:D.meta, definitions:
-  `We use the PIC-18 counties of Northeast Ohio. They are ${FP.counties.join(", ")}.
-  Stories not yet moved to these eighteen counties use PIC-12, a smaller set, so their totals differ.`});
+  `We use the PIC-18 counties of Northeast Ohio. They are ${FP.counties.join(", ")}.`});
 })();

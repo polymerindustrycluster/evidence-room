@@ -10,6 +10,12 @@
  * first with scripting off to read the dates in the headings of its hand-written notes, then with
  * scripting on, and fails on any log note dated after them whose first sentence the footer does
  * not show (folds open). It fails closed: a page it cannot load, or a footer it cannot find, fails.
+ *
+ * Two more, from 25 December 2026. A note whose first sentence says "this page" about another page
+ * (`about` in the log file) must name that page beside its date: Laborshed's "This page now covers
+ * PIC-18, in place of PIC-12" stood on Sources, which had not moved. And a hand-written fold above the
+ * footer's first note must name its log entry (data-note), carry that entry's date in its summary, so
+ * it is dated with scripts off, and sit under that entry's note once the log is read.
  */
 import {readFileSync, existsSync} from "node:fs";
 import {resolve} from "node:path";
@@ -37,6 +43,28 @@ function headingDates() {
   return out.sort().pop() || "";
 }
 
+/* In the page, scripts off: each fold that stands before the footer's first note, with its summary. */
+function looseFolds() {
+  const kids = [...(document.getElementById("footcorr")?.children || [])].filter(e => !e.matches("h2, h3"));
+  const first = kids.findIndex(e => e.matches("p, .entry"));
+  return kids.slice(0, first < 0 ? kids.length : first).filter(e => e.matches("details"))
+    .map(e => ({note: e.dataset.note || "", summary: e.querySelector("summary")?.textContent.replace(/\s+/g, " ").trim() || ""}));
+}
+/* In the page, scripts on: each log note's id and heading, and the note each named fold sits under. */
+function placed() {
+  const sec = document.getElementById("footcorr"), heads = {}, under = {};
+  for (const n of sec?.querySelectorAll("p[data-note]") || [])
+    heads[n.dataset.note] = {text: n.querySelector("b")?.textContent.replace(/\s+/g, " ").trim() || "", href: n.querySelector("b a")?.getAttribute("href") || ""};
+  for (const d of sec?.querySelectorAll("details[data-note]") || []) {
+    let e = d.previousElementSibling;
+    while (e && e.matches("details")) e = e.previousElementSibling;
+    under[d.dataset.note] = e?.dataset.note || "";
+  }
+  return {heads, under};
+}
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+
 const b = await launch();
 let bad = 0, pairs = 0;
 try {
@@ -51,22 +79,34 @@ try {
       const p = await ctx.newPage();
       try {
         await p.goto(`${origin}/${page}/`, {waitUntil: "networkidle"});
-        if (!js) return await p.evaluate(headingDates);
+        if (!js) return {own: await p.evaluate(headingDates), folds: await p.evaluate(looseFolds)};
         await p.waitForTimeout(300);   // the log is read after the page's data
         return await p.evaluate(() => {
           document.querySelectorAll("#footcorr details").forEach(d => { d.open = true; });
           return document.getElementById("footcorr")?.textContent ?? null;
-        });
+        }).then(async foot => ({foot, ...await p.evaluate(placed)}));
       } finally { await ctx.close(); }
     };
-    let own, foot;
-    try { own = await read(false); foot = await read(true); }
+    let own, folds, foot, heads, under;
+    try { ({own, folds} = await read(false)); ({foot, heads, under} = await read(true)); }
     catch (e) { bad++; console.log(`${page.padEnd(18)} FAIL  cannot load: ${e.message.split("\n")[0]}`); continue; }
     if (own === null || foot === null) { bad++; console.log(`${page.padEnd(18)} FAIL  no #footcorr footer`); continue; }
     const owed = log[page].filter(e => !e.before_publication && e.date > own && e.first);
     const missing = owed.filter(e => !norm(foot).includes(norm(e.first).slice(0, 80)));
     pairs += owed.length;
-    if (missing.length) {
+    const wrong = [];
+    for (const e of owed.filter(e => e.about)) {
+      if (!heads[e.id]?.text.includes(`about the ${e.about.label} page`) || heads[e.id].href !== `../${e.about.page}/`)
+        wrong.push(`the ${e.date} note "${norm(e.first).slice(0, 50)}..." is about ${e.about.page} and does not say so`);
+    }
+    for (const f of folds) {
+      const e = log[page].find(e => e.id === f.note);
+      if (!e) wrong.push(`the fold "${f.summary}" stands above the first note and names no log entry of this page (data-note)`);
+      else if (!f.summary.includes(longDate(e.date))) wrong.push(`the fold "${f.summary}" does not carry its date, ${longDate(e.date)}`);
+      else if (under[f.note] !== f.note) wrong.push(`the fold for ${f.note} sits under ${under[f.note] || "no log note"}`);
+    }
+    for (const w of wrong) console.log(`${page.padEnd(18)} FAIL  ${w}`);
+    if (wrong.length || missing.length) {
       bad++;
       for (const e of missing) console.log(`${page.padEnd(18)} FAIL  the ${e.date} note "${norm(e.first).slice(0, 60)}..." is not in the footer` +
         ` (newest hand-written heading: ${own || "none"})`);

@@ -11,6 +11,34 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-25 — Footers printed other pages’ notes as their own, and changes under the wrong date, *index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers*
+
+**Correction, 25 December 2026:** Since 24 December, footers on five pages repeated notes written for another page without saying whose they were. The front page, Key figures and Sources printed Laborshed’s “This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.” That was false on Sources, which keeps twelve-county examples. The front page, Cluster health and Scorecard printed the note about “the regional total on this page”, which is on Rankings, and Scorecard printed “the one regional figure on this page”, which is on Occupations. Sources also carried two notes of 14 December that said “the page” and meant another one. Each such note now names the page it is about.
+
+On Churn, Wages, Laborshed, Occupations, Federal money and Cluster health, the fold listing what else changed on 24 December had no date and could sit under an older note. It now carries its date and sits under its own note. Concentration, Rankings, Churn, Cluster health and Sources had lost some of that day’s old and new figures from the footer; they print them again. No figure, chart or headline changed.
+
+**Cause:** the footers’ 24 December notes began to come from this log, which says “this page” in entries that several pages share, and nothing checked which page that was or where a fold landed. Both are now checked.
+
+Affected pages: *index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers*.
+
+## 2026-12-25 — Five pages said some stories still used twelve counties, *churn, wages, federal-money, peers, index*
+
+**Correction, 25 December 2026:** The method notes on Churn, Wages, Federal money and Rankings said stories “not yet moved” to the eighteen counties use PIC-12, so their totals differ, and the front page said some stories “still use the earlier twelve counties”. The last of those stories moved on 24 December 2026, so the sentences are deleted. One story is still to be re-derived, but it counts four cities and never used the twelve counties. No figure, chart or headline changed.
+
+Affected pages: *churn, wages, federal-money, peers, index*.
+
+## 2026-12-25 — Key figures changed its paint figure without a dated note, *key-figures*
+
+**Correction, 25 December 2026:** On 24 December 2026 the Paint row on Key figures changed from at least 5.96× to at least 5.72× the national share, when the figure behind it moved from PIC-12 to PIC-18. That day’s entry did not list Key figures among the pages it affected, so the page showed no note. The new figure is right and does not change.
+
+Affected pages: *key-figures*.
+
+## 2026-12-25 — Dated notes reworded after they were published, *location-quotient*
+
+**Correction, 25 December 2026:** Notes here are added to, never rewritten, but on 24 December 2026 some were reworded without saying so. This log’s entry on the concentration page’s move first began “This page now covers PIC-18”; it now begins “The concentration page now covers PIC-18”. On the concentration page itself, three older notes were reworded so that their figures stay those of their own dates: one now says “all twelve of PIC-12’s counties” where it said “all twelve counties”, and in all three, figures the page used to work out afresh are fixed at the values they had, and some verbs are in the past tense. No meaning changed. The wording stands as it is now; this entry is the record.
+
+Affected pages: *location-quotient*.
+
 ## 2026-12-25 — Cluster health said every workplace had fewer jobs, *cluster-health*
 
 **Correction, 25 December 2026:** The “If you run a plant here” box said the region has about as many plastics and rubber workplaces as in 2022, “with fewer jobs in each”. The counts behind the page do not support that. Across the fifteen counties compared, jobs per workplace fell from 57.2 in 2022 to 51.9 in 2025, but that is an average, not a count for any one workplace, and it fell in eleven counties and rose in four, Huron, Lorain, Trumbull and Tuscarawas. The box now says fewer jobs per workplace on average and names the four. **Cause:** the check behind the sentence tested the two regional totals and never the counties. It now tests each county and reads the sentence itself. No figure, chart or headline changed.

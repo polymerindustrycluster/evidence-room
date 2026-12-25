@@ -538,6 +538,22 @@
   ],
   "churn": [
    {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
+    "id": "2026-12-25-4",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Five pages said some stories still used twelve counties, churn, wages, federal-money, peers, index",
+    "first": "The method notes on Churn, Wages, Federal money and Rankings said stories “not yet moved” to the eighteen counties use PIC-12, so their totals differ, and the front page said some stories “still use the earlier twelve counties”.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-24-7",
     "date": "2026-12-24",
     "kind": "data",
@@ -740,6 +756,14 @@
   ],
   "cluster-health": [
    {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
     "id": "2026-12-25-1",
     "date": "2026-12-25",
     "kind": "data",
@@ -761,7 +785,11 @@
     "kind": "data",
     "title": "Rankings move from PIC-12 to PIC-18, peers, index",
     "first": "The regional total on this page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 4
+    "pages": 4,
+    "about": {
+     "page": "peers",
+     "label": "Rankings"
+    }
    },
    {
     "id": "2026-12-15-1",
@@ -1373,6 +1401,22 @@
   ],
   "federal-money": [
    {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
+    "id": "2026-12-25-4",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Five pages said some stories still used twelve counties, churn, wages, federal-money, peers, index",
+    "first": "The method notes on Churn, Wages, Federal money and Rankings said stories “not yet moved” to the eighteen counties use PIC-12, so their totals differ, and the front page said some stories “still use the earlier twelve counties”.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-24-6",
     "date": "2026-12-24",
     "kind": "data",
@@ -1765,6 +1809,22 @@
   ],
   "index": [
    {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
+    "id": "2026-12-25-4",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Five pages said some stories still used twelve counties, churn, wages, federal-money, peers, index",
+    "first": "The method notes on Churn, Wages, Federal money and Rankings said stories “not yet moved” to the eighteen counties use PIC-12, so their totals differ, and the front page said some stories “still use the earlier twelve counties”.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-24-8",
     "date": "2026-12-24",
     "kind": "data",
@@ -1794,7 +1854,11 @@
     "kind": "data",
     "title": "Rankings move from PIC-12 to PIC-18, peers, index",
     "first": "The regional total on this page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 4
+    "pages": 4,
+    "about": {
+     "page": "peers",
+     "label": "Rankings"
+    }
    },
    {
     "id": "2026-12-24-4",
@@ -1802,7 +1866,11 @@
     "kind": "data",
     "title": "Laborshed moves from PIC-12 to PIC-18, laborshed, index, key-figures, sources",
     "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 4
+    "pages": 4,
+    "about": {
+     "page": "laborshed",
+     "label": "Laborshed"
+    }
    },
    {
     "id": "2026-12-24-2",
@@ -2063,6 +2131,22 @@
   ],
   "key-figures": [
    {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
+    "id": "2026-12-25-3",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Key figures changed its paint figure without a dated note, key-figures",
+    "first": "On 24 December 2026 the Paint row on Key figures changed from at least 5.96× to at least 5.72× the national share, when the figure behind it moved from PIC-12 to PIC-18.",
+    "pages": 1
+   },
+   {
     "id": "2026-12-24-8",
     "date": "2026-12-24",
     "kind": "data",
@@ -2092,7 +2176,11 @@
     "kind": "data",
     "title": "Laborshed moves from PIC-12 to PIC-18, laborshed, index, key-figures, sources",
     "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 4
+    "pages": 4,
+    "about": {
+     "page": "laborshed",
+     "label": "Laborshed"
+    }
    },
    {
     "id": "2026-12-24-2",
@@ -2128,6 +2216,14 @@
    }
   ],
   "laborshed": [
+   {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
    {
     "id": "2026-12-24-4",
     "date": "2026-12-24",
@@ -2290,6 +2386,22 @@
    }
   ],
   "location-quotient": [
+   {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
+    "id": "2026-12-25-2",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Dated notes reworded after they were published, location-quotient",
+    "first": "Notes here are added to, never rewritten, but on 24 December 2026 some were reworded without saying so.",
+    "pages": 1
+   },
    {
     "id": "2026-12-24-1",
     "date": "2026-12-24",
@@ -2480,7 +2592,11 @@
     "kind": "data",
     "title": "the replication guide did not replicate, sources",
     "first": "Two outside reviewers were given the rendered page and the public internet, and asked to do the one thing the page exists to make possible: rebuild the number it publishes.",
-    "pages": 2
+    "pages": 2,
+    "about": {
+     "page": "sources",
+     "label": "Sources"
+    }
    },
    {
     "id": "2026-08-29-5",
@@ -2492,6 +2608,14 @@
    }
   ],
   "occupations": [
+   {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
    {
     "id": "2026-12-24-3",
     "date": "2026-12-24",
@@ -2784,6 +2908,22 @@
    }
   ],
   "peers": [
+   {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
+    "id": "2026-12-25-4",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Five pages said some stories still used twelve counties, churn, wages, federal-money, peers, index",
+    "first": "The method notes on Churn, Wages, Federal money and Rankings said stories “not yet moved” to the eighteen counties use PIC-12, so their totals differ, and the front page said some stories “still use the earlier twelve counties”.",
+    "pages": 5
+   },
    {
     "id": "2026-12-24-5",
     "date": "2026-12-24",
@@ -3596,6 +3736,14 @@
   ],
   "scorecard": [
    {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
     "id": "2026-12-24-9",
     "date": "2026-12-24",
     "kind": "data",
@@ -3609,7 +3757,11 @@
     "kind": "data",
     "title": "Rankings move from PIC-12 to PIC-18, peers, index",
     "first": "The regional total on this page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 4
+    "pages": 4,
+    "about": {
+     "page": "peers",
+     "label": "Rankings"
+    }
    },
    {
     "id": "2026-12-24-3",
@@ -3617,7 +3769,11 @@
     "kind": "data",
     "title": "Occupations staffing estimate moves from PIC-12 to PIC-18, occupations, scorecard",
     "first": "The one regional figure on this page, an estimate of how many molding workers and engineers the region employs, now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 2
+    "pages": 2,
+    "about": {
+     "page": "occupations",
+     "label": "Occupations"
+    }
    },
    {
     "id": "2026-12-15-1",
@@ -3783,6 +3939,14 @@
   ],
   "sources": [
    {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
     "id": "2026-12-24-8",
     "date": "2026-12-24",
     "kind": "data",
@@ -3812,7 +3976,11 @@
     "kind": "data",
     "title": "Laborshed moves from PIC-12 to PIC-18, laborshed, index, key-figures, sources",
     "first": "This page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
-    "pages": 4
+    "pages": 4,
+    "about": {
+     "page": "laborshed",
+     "label": "Laborshed"
+    }
    },
    {
     "id": "2026-12-24-2",
@@ -3868,7 +4036,11 @@
     "kind": "data",
     "title": "Occupations: four notes and labels that did not match the data, occupations, sources",
     "first": "Four statements on the page did not match its data or its own corrections.",
-    "pages": 2
+    "pages": 2,
+    "about": {
+     "page": "occupations",
+     "label": "Occupations"
+    }
    },
    {
     "id": "2026-12-14-20",
@@ -3900,7 +4072,11 @@
     "kind": "data",
     "title": "Reasons for three set-aside partners, the “10 works” note, the no-script notice and a Sources card, reach, sources",
     "first": "The page’s data file still carried an inference the 13 December correction withdrew, for three of the four set-aside partners.",
-    "pages": 2
+    "pages": 2,
+    "about": {
+     "page": "reach",
+     "label": "Reach"
+    }
    },
    {
     "id": "2026-12-14-5",
@@ -4614,6 +4790,22 @@
    }
   ],
   "wages": [
+   {
+    "id": "2026-12-25-5",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Footers printed other pages’ notes as their own, and changes under the wrong date, index, key-figures, sources, cluster-health, scorecard, churn, wages, laborshed, occupations, federal-money, location-quotient, peers",
+    "first": "Since 24 December, footers on five pages repeated notes written for another page without saying whose they were.",
+    "pages": 12
+   },
+   {
+    "id": "2026-12-25-4",
+    "date": "2026-12-25",
+    "kind": "data",
+    "title": "Five pages said some stories still used twelve counties, churn, wages, federal-money, peers, index",
+    "first": "The method notes on Churn, Wages, Federal money and Rankings said stories “not yet moved” to the eighteen counties use PIC-12, so their totals differ, and the front page said some stories “still use the earlier twelve counties”.",
+    "pages": 5
+   },
    {
     "id": "2026-12-24-2",
     "date": "2026-12-24",

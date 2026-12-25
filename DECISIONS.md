@@ -6,6 +6,37 @@ product and domain decisions that a reader or rebuilder needs.
 
 ---
 
+## 2026-12-25 — Choices made while moving the pages to PIC-18 (Claude, awaiting the owner)
+
+Pull requests 165 to 174 moved ten pages from PIC-12 to PIC-18 under the owner's decision of 3 November
+2026, "PIC-18 replaces PIC-12 for federal-data pages". They also made the choices below and recorded none
+of them here. Each is Claude's. The owner has not ruled on any of them, and each can be reversed.
+
+1. **Cluster health compares the same fifteen counties in every year.** The bureau withholds plastics and
+   rubber jobs in Columbiana, Erie or Richland in at least one year, so the jobs comparison leaves all
+   three out of every year. Workplaces are still published for all eighteen. This replaces no entry; on
+   PIC-12 every county was published.
+2. **Laborshed's county figures count every home-work county pair,** not the 4,000 largest. This replaces
+   no entry here; the page's 12 December correction described the old limit.
+3. **"Team NEO-14" is a third county set, and the name check allows it.** This narrows "NEO-14 means the
+   vault set only" (4 October 2026, "Responses to the three external reviews"). `verify_consistency.py`
+   skips "Team NEO-14", and skips a sentence that sets PIC-18 against the vault's set by naming Crawford.
+   Any other use of the bare name still fails.
+4. **Accountability takes its workplace count from Cluster health,** not from the concentration page, which
+   drops a county whole when its jobs are withheld: 420 workplaces, not 412. This replaces no entry.
+5. **Occupations reads the state's JobsOhio Northeast region as the same area as PIC-18,** because the
+   state's 259,556 factory jobs there in 2022 nearly match the bureau's 259,547. That is inferred, and
+   `_data/METHODS-SOP.md` section 1 says a definition is decided, not inferred. The page says what the
+   reading rests on. This replaces no entry.
+
+Two questions are open:
+
+- **Should Churn keep Richland?** Its record breaks in 2022 and 2023, and the page says so. Without it,
+  average turnover is 11.0%, not 11.3%, and jobs fell by 419 where the page says they rose by 772.
+- **Should the retired Laborshed comparison file stay?** The comparison with other metros' counties left
+  the page on 13 December ("Laborshed's county percentiles leave the download"), which noted that the
+  owner had not ruled on the file. A frozen copy is in `_data/reference/laborshed-bench-pic12.json`.
+
 ## 2026-12-18 — Front-door nameplate, About page, noindex/no-cite on internal views, and corrections category split (John Swanson)
 
 Four reader-facing trust and navigation fixes:
