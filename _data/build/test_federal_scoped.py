@@ -13,7 +13,7 @@ INPUTS = ['accountability/data/accountability.json', 'accountability/data/promis
           'accountability/data/recipient_types.json', 'scorecard/data/scorecard.json',
           'federal-money/data/federal.json', 'federal-money/data/techhub.json',
           'funding-map/data/funding.json', 'timeline/data/timeline.json',
-          'location-quotient/data/lq.json', 'occupations/data/staffing-estimate.json',
+          'cluster-health/data/workplaces.json', 'occupations/data/staffing-estimate.json',
           'occupations/data/viz-data.json', 'peers/data/peers.json']
 
 
