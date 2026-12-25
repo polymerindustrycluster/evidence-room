@@ -235,9 +235,9 @@
       "value": 41678753,
       "display": "$41.7M",
       "unit": "USD/year",
-      "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-18, closed FY2019-FY2025, in 2025 dollars. Cluster health still covers PIC-12, where the same mean is $41.4M ($41,353,615, pulled 2026-09-08, _data/reference/federal-pic12.json).",
+      "basis": "Mean annual signed prime-contract obligations (award types A-D), NAICS 325 and 326 codes, reported place of performance in PIC-18, closed FY2019-FY2025, in 2025 dollars. On PIC-12, which Scorecard and Accountability still use, the same mean is $41.4M ($41,353,615, pulled 2026-09-08, _data/reference/federal-pic12.json).",
       "status": "agreed",
-      "action": "Federal money and Key figures use the PIC-18 mean. Cluster health compares the award with the PIC-12 mean until it moves. Both give about 1.2 years. Name the region with each mean.",
+      "action": "Federal money, Key figures and Cluster health use the PIC-18 mean. Name the region with each mean.",
       "pages": [
         "key-figures",
         "cluster-health",
@@ -247,14 +247,12 @@
       "resolved": "2026-12-24: the complete signed-transaction series for PIC-18 totals $291,751,269 over seven closed years, a mean of $41,678,752.71 in 2025 dollars. The $51,257,220 award in 2025 dollars is about 1.2 years of that flow.",
       "also_printed_as": [
         "$41.7 million",
-        "$41,678,753",
-        "$41.4M",
-        "$41.4 million"
+        "$41,678,753"
       ],
       "history": [
         {
           "superseded_on": "2026-12-24",
-          "reason": "federal-money moved from PIC-12 to PIC-18. The PIC-12 mean stays in use on cluster-health.",
+          "reason": "federal-money moved from PIC-12 to PIC-18, and cluster-health followed on the same day.",
           "prior": {
             "value": 41353615,
             "display": "$41.4M",
@@ -337,15 +335,50 @@
       "value": null,
       "display": "TWO DISCLOSURE BASES",
       "unit": "jobs",
-      "basis": "Private QCEW 2025 employment in PIC-12 for NAICS 3252 + 3255 + 326.",
+      "basis": "Private QCEW 2025 employment in PIC-18 for NAICS 3252 + 3255 + 326.",
       "status": "agreed",
       "pages": [
         "cluster-health"
       ],
       "observability": "public",
-      "resolved": "2026-09-12: 24,032 counts all 24 disclosed county-industry cells in the three-code register; 23,459 counts the 21 cells disclosed in every year from 2015 through 2025. Both stand on the 2025 rows re-read from the bureau on 2026-09-11 after the first publication of that year was found revised. Neither is the 17,770-job NAICS 326 headline, which did not move. These are different industry/disclosure bases, not conflicting totals.",
-      "action": "Name the industry set and disclosure basis with each total. The NAICS 326 headline and trend cover all twelve counties.",
+      "resolved": "2026-12-24: 28,256 counts all 29 disclosed county-industry cells in the three-code register; 26,705 counts the 24 cells disclosed in every year from 2015 through 2025. Neither is the 21,016-job NAICS 326 headline, which covers the 15 of 18 counties published in every year. These are different industry/disclosure bases, not conflicting totals.",
+      "action": "Name the industry set and disclosure basis with each total. The NAICS 326 headline and trend leave out Columbiana, Erie and Richland in every year.",
       "history": [
+        {
+          "superseded_on": "2026-12-24",
+          "reason": "cluster-health moved from PIC-12 to PIC-18. No source figure for the first twelve counties was revised.",
+          "prior": {
+            "value": null,
+            "display": "TWO DISCLOSURE BASES",
+            "unit": "jobs",
+            "basis": "Private QCEW 2025 employment in PIC-12 for NAICS 3252 + 3255 + 326.",
+            "status": "agreed",
+            "pages": [
+              "cluster-health"
+            ],
+            "observability": "public",
+            "resolved": "2026-09-12: 24,032 counts all 24 disclosed county-industry cells in the three-code register; 23,459 counts the 21 cells disclosed in every year from 2015 through 2025. Both stand on the 2025 rows re-read from the bureau on 2026-09-11 after the first publication of that year was found revised. Neither is the 17,770-job NAICS 326 headline, which did not move. These are different industry/disclosure bases, not conflicting totals.",
+            "action": "Name the industry set and disclosure basis with each total. The NAICS 326 headline and trend cover all twelve counties.",
+            "values_by_basis": {
+              "published_cells": {
+                "value": 24032,
+                "cells": 24,
+                "possible_cells": 36
+              },
+              "balanced_2015_2025": {
+                "value": 23459,
+                "cells": 21,
+                "possible_cells": 36
+              },
+              "plastics_and_rubber": {
+                "value": 17770,
+                "naics": "326",
+                "counties": 12
+              }
+            },
+            "source": "cluster-health/data/health.json register; cluster-health/data/workplaces.json"
+          }
+        },
         {
           "superseded_on": "2026-09-12",
           "reason": "The Bureau of Labor Statistics revised its 2025 annual averages after first publication; the 2025 rows were re-read on 2026-09-11 and both totals moved by two jobs. Bases and cell counts are unchanged. See CORRECTIONS.md, 2026-09-12.",
@@ -391,19 +424,19 @@
       ],
       "values_by_basis": {
         "published_cells": {
-          "value": 24032,
-          "cells": 24,
-          "possible_cells": 36
+          "value": 28256,
+          "cells": 29,
+          "possible_cells": 54
         },
         "balanced_2015_2025": {
-          "value": 23459,
-          "cells": 21,
-          "possible_cells": 36
+          "value": 26705,
+          "cells": 24,
+          "possible_cells": 54
         },
         "plastics_and_rubber": {
-          "value": 17770,
+          "value": 21016,
           "naics": "326",
-          "counties": 12
+          "counties": 15
         }
       },
       "source": "cluster-health/data/health.json register; cluster-health/data/workplaces.json"
@@ -412,16 +445,34 @@
       "value": null,
       "display": "TWO INDUSTRIES, BOTH PUBLISHED",
       "unit": "multiple of national share",
-      "basis": "plastics and rubber concentration in the twelve counties against the national share",
+      "basis": "plastics and rubber concentration in the eighteen counties against the national share",
       "status": "agreed",
-      "conflict": "2.32x on cluster-health, 2.44x on index, same subject.",
+      "conflict": "None now. On PIC-12, 2.32x on cluster-health and 2.44x on index were once read as one subject; see history.",
       "pages": [
         "cluster-health"
       ],
       "observability": "public",
-      "resolved": "NOT A CONFLICT, and this entry was my error. index says 'Rubber products, the industry Akron is named for, run 2.44 times'; cluster-health says 'Plastics and rubber, the industries the region is known for, run 2.32 times'. Rubber products is NAICS 3262 and plastics-and-rubber is 326, its parent. Two industries, two correct figures. The detector paired them on word overlap and I recorded the conflict without checking the labels.",
-      "action": "None on the pages. A registry entry is a claim like any other and this one was wrong.",
+      "resolved": "2026-12-24: on PIC-18, plastics and rubber (NAICS 326) runs 2.55 times and rubber products (NAICS 3262) 2.79 times. Two industries, two correct figures, the second the child of the first.",
+      "action": "Name the industry with each figure.",
       "history": [
+        {
+          "superseded_on": "2026-12-24",
+          "reason": "cluster-health moved from PIC-12 to PIC-18. No source figure for the first twelve counties was revised.",
+          "prior": {
+            "value": null,
+            "display": "TWO INDUSTRIES, BOTH PUBLISHED",
+            "unit": "multiple of national share",
+            "basis": "plastics and rubber concentration in the twelve counties against the national share",
+            "status": "agreed",
+            "conflict": "2.32x on cluster-health, 2.44x on index, same subject.",
+            "pages": [
+              "cluster-health"
+            ],
+            "observability": "public",
+            "resolved": "NOT A CONFLICT, and this entry was my error. index says 'Rubber products, the industry Akron is named for, run 2.44 times'; cluster-health says 'Plastics and rubber, the industries the region is known for, run 2.32 times'. Rubber products is NAICS 3262 and plastics-and-rubber is 326, its parent. Two industries, two correct figures. The detector paired them on word overlap and I recorded the conflict without checking the labels.",
+            "action": "None on the pages. A registry entry is a claim like any other and this one was wrong."
+          }
+        },
         {
           "superseded_on": "2026-09-08",
           "reason": "The prior resolution already established different industries; DISPUTED was a stale display label.",
@@ -448,21 +499,49 @@
       "display": "TWO BASES, BOTH PUBLISHED",
       "also_printed_as": [
         "1.21x",
-        "1.24 times"
+        "1.21 times"
       ],
       "unit": "ratio",
-      "basis": "Unweighted median across disclosed county-industry ratios of average weekly wages to each county all-industry average. wages uses six tracked NAICS codes; cluster-health uses the three-code register (3252 + 3255 + 326). Since 2026-12-24 wages covers PIC-18 and cluster-health still covers PIC-12. Parent and child industry rows overlap and are not summed.",
+      "basis": "Unweighted median across disclosed county-industry ratios of average weekly wages to each county all-industry average. wages uses six tracked NAICS codes; cluster-health uses the three-code register (3252 + 3255 + 326). Both cover PIC-18 since 2026-12-24. Parent and child industry rows overlap and are not summed.",
       "vintage": "2025 annual averages",
-      "source": "wages/data/wages.json latest_rows (six codes, PIC-18, recomputed 2026-12-24); _data/reference/wages-pic12.json latest_rows (three codes, PIC-12, 2026-09-08)",
+      "source": "wages/data/wages.json latest_rows (six codes and three codes, PIC-18, recomputed 2026-12-24)",
       "observability": "public",
       "status": "agreed",
-      "why": "The industry scopes yield different medians of group-average ratios. The six-code value rounds to 1.21 times; the three-code value rounds to 1.24 times. Neither is the median individual job or worker wage.",
+      "why": "The industry scopes yield different medians of group-average ratios, 1.2094 and 1.2140, which both round to 1.21 times on PIC-18. Neither is the median individual job or worker wage.",
       "action": "Retain both explicitly scoped comparisons. The wages manufacturing comparison (0.98 times) uses a different denominator and must be labelled separately.",
       "pages": [
         "wages",
         "cluster-health"
       ],
       "history": [
+        {
+          "superseded_on": "2026-12-24",
+          "reason": "cluster-health moved from PIC-12 to PIC-18. No source figure for the first twelve counties was revised.",
+          "prior": {
+            "value": null,
+            "display": "TWO BASES, BOTH PUBLISHED",
+            "also_printed_as": [
+              "1.21x",
+              "1.24 times"
+            ],
+            "unit": "ratio",
+            "basis": "Unweighted median across disclosed county-industry ratios of average weekly wages to each county all-industry average. wages uses six tracked NAICS codes; cluster-health uses the three-code register (3252 + 3255 + 326). Since 2026-12-24 wages covers PIC-18 and cluster-health still covers PIC-12. Parent and child industry rows overlap and are not summed.",
+            "vintage": "2025 annual averages",
+            "source": "wages/data/wages.json latest_rows (six codes, PIC-18, recomputed 2026-12-24); _data/reference/wages-pic12.json latest_rows (three codes, PIC-12, 2026-09-08)",
+            "observability": "public",
+            "status": "agreed",
+            "why": "The industry scopes yield different medians of group-average ratios. The six-code value rounds to 1.21 times; the three-code value rounds to 1.24 times. Neither is the median individual job or worker wage.",
+            "action": "Retain both explicitly scoped comparisons. The wages manufacturing comparison (0.98 times) uses a different denominator and must be labelled separately.",
+            "pages": [
+              "wages",
+              "cluster-health"
+            ],
+            "values_by_basis": {
+              "six_tracked_codes": 1.2094,
+              "three_code_register": 1.23685
+            }
+          }
+        },
         {
           "superseded_on": "2026-09-08",
           "reason": "The earlier resolution treated choosing one industry basis as necessary. Both aggregate comparisons can coexist when their scopes are explicit; neither estimates individual worker pay.",
@@ -490,7 +569,7 @@
       ],
       "values_by_basis": {
         "six_tracked_codes": 1.2094,
-        "three_code_register": 1.23685
+        "three_code_register": 1.214
       }
     }
   }

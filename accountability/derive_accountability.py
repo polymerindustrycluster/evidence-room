@@ -17,7 +17,7 @@ READS (never re-fetches)
   ../timeline/data/timeline.json          the forward commitments and the R&D counts
   ../federal-money/data/techhub.json      the EDA award and its two instrument defects
   ../federal-money/data/federal.json      the background rate of routine federal money
-  ../location-quotient/data/lq.json       the establishment count behind one context line
+  ../cluster-health/data/workplaces.json  the establishment count behind one context line
   data/promises.json                      the promise register, append-only, hand-seeded
   data/recipient_types.json               the recipient typing the upstream file lacks
 
@@ -73,7 +73,7 @@ SC = load(WEB, "scorecard", "data", "scorecard.json")
 TL = load(WEB, "timeline", "data", "timeline.json")
 HUB = load(WEB, "federal-money", "data", "techhub.json")
 FED = load(WEB, "federal-money", "data", "federal.json")
-LQ = load(WEB, "location-quotient", "data", "lq.json")
+WP = load(WEB, "cluster-health", "data", "workplaces.json")
 PR = load(HERE, "data", "promises.json")
 RT = load(HERE, "data", "recipient_types.json")
 
@@ -479,24 +479,18 @@ for line in LIST2:
             "promises a condition, so it must read 'on <event>'")
 
 # ------------------------------------------------- context, additionality, and defects
-def lq_cell(year, naics):
-    hits = [c for c in LQ["composite"] if c["year"] == year and c["naics"] == naics]
-    if len(hits) != 1:
-        die(f"expected one LQ composite cell for {year}/{naics}")
-    return hits[0]
-
-EST = lq_cell(2025, "326")
-# Both county-scoped figures are on PIC-18 (moved 2026-12-24). The concentration file drops a
-# county from its workplace total when BLS withholds that county's jobs, so the total is a
-# floor and the page names the counties it leaves out.
-for _name, _doc in (("federal.json", FED), ("lq.json", LQ)):
+# Both county-scoped figures are on PIC-18 (moved 2026-12-24). The workplace count is Cluster
+# health's, over all eighteen counties: BLS publishes a county's workplaces even in a year when it
+# withholds that county's jobs, so nothing is left out.
+for _name, _doc in (("federal.json", FED), ("workplaces.json", WP)):
     if _doc["meta"]["footprint"]["key"] != "pic18":
         die(f"{_name} is not on PIC-18, and the page says both figures are")
-EST_LEFT_OUT = [c["name"] for c in LQ["cells"]
-                if c["year"] == 2025 and c["naics"] == "326" and c["suppressed"]]
-if (len(EST_LEFT_OUT) != EST["counties_suppressed"] or EST["counties_no_row"]
-        or EST["counties_counted"] + len(EST_LEFT_OUT) != LQ["meta"]["footprint"]["n"]):
-    die("the counties left out of the 2025 workplace count do not reconcile to eighteen")
+EST_YEAR = 2025
+EST_N = WP["all_counties"][f"establishments_{EST_YEAR}"]
+if WP["naics"] != "326" or max(WP["years"]) != EST_YEAR or EST_N != int(EST_N):
+    die("the workplace file is not a whole NAICS 326 count for 2025")
+if len(WP["counties"]) + len(WP["left_out"]) != WP["meta"]["footprint"]["n"]:
+    die("the counties in the workplace file do not reconcile to eighteen")
 fy = list(range(2019, 2026))
 federal_closed = [r for r in FED["naics"] if r["fy"] in fy]
 if sorted({r["fy"] for r in federal_closed}) != fy:
@@ -539,16 +533,16 @@ DATA = {
                   f"{long_date(OUTLAYS['as_of'])}, "
                   + (f"and the federal prime-contract figures and establishment counts on "
                      f"{long_date(FED['meta']['fetched'])}."
-                     if FED["meta"]["fetched"] == LQ["meta"]["fetched"] else
+                     if FED["meta"]["fetched"] == WP["meta"]["fetched"] else
                      f"the federal prime-contract figures on "
                      f"{long_date(FED['meta']['fetched'])} and the establishment counts on "
-                     f"{long_date(LQ['meta']['fetched'])}."),
+                     f"{long_date(WP['meta']['fetched'])}."),
         "row": "one award line in the coalition register, and one dated public "
                "commitment in the promise register. The two are never counted together.",
         "fetched": AS_OF,
         # Masthead date: the newest input read (the 2026-12-24 PIC-18 files, at
         # the time of writing), not the award register's own date, which is AS_OF above.
-        "as_of": max(AS_OF, TL["meta"]["asOf"], FED["meta"]["fetched"], LQ["meta"]["fetched"],
+        "as_of": max(AS_OF, TL["meta"]["asOf"], FED["meta"]["fetched"], WP["meta"]["fetched"],
                      SC["meta"]["fetched"], FM["meta"]["asOf"]),
         "definition": "Money is attributed to PIC when it sits on an executed award line "
                       "naming the Greater Akron Chamber, the organisation that holds "
@@ -692,13 +686,10 @@ DATA = {
                         "floor": FLOOR, "floor_basis": PR["calibration"]["floor_basis"]},
         "unsourced_goal": PR["unsourced_goal"],
         "goal_context": {
-            "establishments": int(EST["estabs"]), "year": EST["year"],
-            "counties": EST["counties_counted"],
-            "suppressed": EST["counties_suppressed"],
-            "left_out": EST_LEFT_OUT,
-            "footprint": LQ["meta"]["footprint"]["label"],
-            "footprint_n": LQ["meta"]["footprint"]["n"],
-            "naics": EST["naics"], "label": EST["label"]},
+            "establishments": int(EST_N), "year": EST_YEAR,
+            "footprint": WP["meta"]["footprint"]["label"],
+            "footprint_n": WP["meta"]["footprint"]["n"],
+            "naics": WP["naics"], "label": "Plastics & rubber products"},
     },
     "reconcile": {
         "rows": RECONCILE,

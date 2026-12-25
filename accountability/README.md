@@ -45,9 +45,9 @@ eighteen dates; the eighteen commitments fall on twelve dates (`acc-promises`).
 
 The page's two county-scoped figures cover eighteen counties instead of twelve. The closing
 comparison averages $41.7M a year, not $41.4M. The workplace count beside the membership goal is
-at least 412, not 365, so 150 is a little over a third of it, not roughly two in five. The
-concentration file leaves Erie and Richland out of that count because BLS withholds their jobs;
-BLS does list their workplaces, 2 and 6, which would make it 420.
+420, not 365, so 150 is a little over a third of it, not roughly two in five. The count comes
+from Cluster health's file. The concentration file reads 412, because it drops a county whole when
+BLS withholds its jobs (Erie, 2 workplaces, and Richland, 6).
 
 Before the move, a rebuild differed from the file committed on 30 September in four cells, none
 of them a data change: the build date; the masthead date, once the scorecard file it reads
@@ -101,7 +101,7 @@ node tools/columns.mjs accountability && node tools/textsize.mjs --mobile accoun
 `derive_accountability.py` reads and never re-fetches: `../funding-map/data/funding.json`,
 `../scorecard/data/scorecard.json`, `../timeline/data/timeline.json`,
 `../federal-money/data/techhub.json`, `../federal-money/data/federal.json`,
-`../location-quotient/data/lq.json`, `data/promises.json`, `data/recipient_types.json`.
+`../cluster-health/data/workplaces.json`, `data/promises.json`, `data/recipient_types.json`.
 
 `claims.json` re-runs registered assertions against the **upstream** file, not against this page's
 generated output, the way `index/claims.json` does. A correction on `funding-map/` fails

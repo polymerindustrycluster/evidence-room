@@ -1,4 +1,4 @@
-/* Cluster health: did the twelve counties' plastics and rubber job loss since 2022 come
+/* Cluster health: did the region's plastics and rubber job loss since 2022 come
    from fewer workplaces, and was it the region's alone?
 
    Three charts, all from data/workplaces.json (BLS QCEW, private NAICS 326): jobs against
@@ -54,10 +54,11 @@ const moved = D.moved_more_than_usual;
 const WORD = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "All five"};
 
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight",
-  "nine", "ten", "eleven", "twelve"];
+  "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen"];
 
 /* Each hero figure carries its industry, time window and annual-average unit. */
 const employment = E.groups[0], endpoint = employment.series.at(-1);
+const NC = WORDS[E.counties.length];   // the counties compared: published in every year
 const signedPct = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + "%";
 
 document.getElementById("workplaceslede").textContent =
@@ -77,16 +78,20 @@ document.getElementById("workplaceswindows").textContent =
    In the final year alone, jobs fell ${Math.abs(latestWindow.jobs_pct).toFixed(1)}% and establishments fell ${Math.abs(latestWindow.establishments_pct).toFixed(1)}%.
    Roughly stable workplaces describes 2022–2025, not a continuous rise or the full decade.`;
 document.getElementById("workplacescompare").textContent =
-  `From 2022 to 2025, these jobs fell ${Math.abs(E.groups[1].windows[0].jobs_pct).toFixed(1)}% across Ohio and ${Math.abs(E.groups[2].windows[0].jobs_pct).toFixed(1)}% nationally, and the count of workplaces rose in both.
-   Every bordering state but West Virginia lost them too, all more slowly than the twelve counties.
-   Across all manufacturing in the twelve counties, jobs fell ${Math.abs(E.groups.at(-1).windows[0].jobs_pct).toFixed(1)}%.`;
+  `From 2022 to 2025, these jobs fell ${Math.abs(E.groups[1].windows[0].jobs_pct).toFixed(1)}% across Ohio and ${Math.abs(E.groups[2].windows[0].jobs_pct).toFixed(1)}% nationally, against ${Math.abs(employment.windows[0].jobs_pct).toFixed(1)}% in the ${NC} counties, and the count of workplaces rose in all three.
+   Every bordering state but West Virginia lost them too, all more slowly than the ${NC} counties.
+   Across all manufacturing in the ${NC} counties, jobs fell ${Math.abs(E.groups.at(-1).windows[0].jobs_pct).toFixed(1)}%.`;
 document.getElementById("workplacescomparemore").textContent =
-  `PIC-12 establishment growth of ${employment.windows[0].establishments_pct.toFixed(1)}% trailed Ohio’s ${E.groups[1].windows[0].establishments_pct.toFixed(1)}% and the national industry’s ${E.groups[2].windows[0].establishments_pct.toFixed(1)}%.`;
+  `Establishment growth of ${employment.windows[0].establishments_pct.toFixed(1)}% in the ${NC} counties trailed Ohio’s ${E.groups[1].windows[0].establishments_pct.toFixed(1)}% and the national industry’s ${E.groups[2].windows[0].establishments_pct.toFixed(1)}%.`;
 const summit = E.counties.find(r => r.name === "Summit");
 document.getElementById("workplacescounty").textContent =
   `Summit lost ${N(-summit.jobs_change)} plastics-and-rubber jobs while establishments rose from ${N(summit.establishments_2022)} to ${N(summit.establishments_2025)}.`;
+const huron = E.counties.find(r => r.name === "Huron");
+const but = k => E.counties.reduce((s, r) => s + (r === huron ? 0 : r[k]), 0);
+const withoutHuron = ((1 - but("jobs_2025") / but("jobs_2022")) * 100).toFixed(1);
 document.getElementById("workplacescountymore").textContent =
-  `${cap1(WORDS[E.counties.filter(r => r.jobs_change < 0).length])} of the twelve counties lost jobs; four gained.
+  `${cap1(WORDS[E.counties.filter(r => r.jobs_change < 0).length])} of the ${NC} counties lost jobs; ${WORDS[E.counties.filter(r => r.jobs_change > 0).length]} gained.
+   Huron gained the most, ${N(huron.jobs_change)}, a gain that came in 2024. Without Huron, jobs in the other ${WORDS[E.counties.length - 1]} counties fell ${withoutHuron} percent.
    Counties with growing establishment counts added ${N(E.counties.reduce((s, r) => s + Math.max(0, r.establishments_change), 0))} in total; counties with shrinking counts lost ${N(-E.counties.reduce((s, r) => s + Math.min(0, r.establishments_change), 0))}, leaving a net increase of ${N(E.counties.reduce((s, r) => s + r.establishments_change, 0))}.
    These sum changes in county totals, not firm openings and closures; offsetting changes within a county remain invisible.`;
 /* The job-count link (W4) sits under the first chart, inside the table block and after
@@ -139,7 +144,7 @@ function drawWorkplaces() {
       hoverable(dot, `${r.year}: ${N(r[key])} annual-average ${label.toLowerCase()}`, `${r.year}: ${N(r[key])} ${label.toLowerCase()}`);
     }
     const endY = y(endpoint[key] / base[key] * 100);
-    const labelY = key === "jobs" ? endY + 23 : m.t + 14;
+    const labelY = key === "jobs" ? endY + 23 : m.t - 12;   // above the plot: the 2024 point sits just under the top line
     if (key === "establishments")
       el("line", {x1: m.l + w, x2: m.l + w, y1: labelY + 5, y2: endY - 7,
         stroke: color, "stroke-width": 1, "stroke-dasharray": "2 3"}, svg);
@@ -192,40 +197,40 @@ function drawWorkplaces() {
   const OBL = D.obligations.filter(r => !r.open), f0 = OBL[0].fy, f1 = OBL.at(-1).fy;
   const QCEW = "BLS QCEW annual averages, private ownership";
   const REG = "NAICS 3252, 3255 and 326";
-  const P12 = "the twelve counties (PIC-12)";
+  const P18 = "the eighteen counties (PIC-18)";
   const span = (a, b) => `${a}–${b}`;
   const step = `${y1 - 1} to ${y1}`;
   const M = {
     Scale: {
-      level: {source: `${QCEW}, ${REG}`, period: String(y1), place: `${P12}, every county figure published for ${y1}`},
-      fixed: {source: `${QCEW}, ${REG}`, period: span(y0, y1), place: `${P12}, the county figures published in every year since ${y0}`, unit: "jobs"},
-      step: {source: `${QCEW}, ${REG}`, period: step, place: P12, unit: "jobs"},
-      driver: {source: QCEW, period: step, place: P12, unit: "jobs"},
+      level: {source: `${QCEW}, ${REG}`, period: String(y1), place: `${P18}, every county figure published for ${y1}`},
+      fixed: {source: `${QCEW}, ${REG}`, period: span(y0, y1), place: `${P18}, the county figures published in every year since ${y0}`, unit: "jobs"},
+      step: {source: `${QCEW}, ${REG}`, period: step, place: P18, unit: "jobs"},
+      driver: {source: QCEW, period: step, place: P18, unit: "jobs"},
     },
     Distinctiveness: {
-      level: {source: `${QCEW}, location quotients (private industry jobs as a share of every job in the area, public and private, against the same share nationally)`, period: String(y1), place: `${P12} against the US`},
-      fixed: {source: `${QCEW}, location quotients`, period: span(y0, y1), place: `${P12} against the US, counties published in every year`},
-      step: {source: `${QCEW}, location quotients`, period: step, place: `${P12} against the US`},
+      level: {source: `${QCEW}, location quotients (private industry jobs as a share of every job in the area, public and private, against the same share nationally)`, period: String(y1), place: `${P18} against the US`},
+      fixed: {source: `${QCEW}, location quotients`, period: span(y0, y1), place: `${P18} against the US, counties published in every year`},
+      step: {source: `${QCEW}, location quotients`, period: step, place: `${P18} against the US`},
     },
     "Job quality": {
-      level: {source: `${QCEW}, average weekly wages, ${REG}`, period: String(y1), place: `${P12}, against each county’s all-industry average and the US average for the same industry`, money: "average weekly wage"},
-      fixed: {source: `${QCEW}, average weekly wages, ${REG}`, period: span(y0, y1), place: `${P12} against the US average for the same industry`},
-      step: {source: `${QCEW}, average weekly wages, ${REG}`, period: step, place: `${P12} against the US average for the same industry`},
+      level: {source: `${QCEW}, average weekly wages, ${REG}`, period: String(y1), place: `${P18}, against each county’s all-industry average and the US average for the same industry`, money: "average weekly wage"},
+      fixed: {source: `${QCEW}, average weekly wages, ${REG}`, period: span(y0, y1), place: `${P18} against the US average for the same industry`},
+      step: {source: `${QCEW}, average weekly wages, ${REG}`, period: step, place: `${P18} against the US average for the same industry`},
     },
     "Talent supply": {
       polymer: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: String(c1), place: "the University of Akron and Case Western", unit: "degrees"},
       both: {source: "IPEDS completions: polymer programs at the University of Akron and Case Western; materials programs at Case Western and Kent State", period: span(c0, c1), place: "the University of Akron, Case Western and Kent State", unit: "degrees"},
       materials: {source: "IPEDS completions, materials programs at Case Western and Kent State", period: String(c1), place: "Case Western and Kent State", unit: "degrees"},
-      openings: {source: "Ohio Department of Job and Family Services long-term occupation projections, annual openings for materials engineers (SOC 17-2131) and chemical engineers (SOC 17-2041)", period: "2022–2032 projection", place: "the eighteen-county JobsOhio Northeast projection region, a larger area that contains the twelve counties", unit: "openings a year"},
+      openings: {source: "Ohio Department of Job and Family Services long-term occupation projections, annual openings for materials engineers (SOC 17-2131) and chemical engineers (SOC 17-2041)", period: "2022–2032 projection", place: "the state’s JobsOhio Northeast projection region", unit: "openings a year"},
       fixed: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: span(c0, c1), place: "the University of Akron and Case Western", unit: "degrees"},
       step: {source: "IPEDS completions, polymer programs at the University of Akron and Case Western", period: `${c1 - 1} to ${c1}, against the 2016 high`, place: "the University of Akron and Case Western", unit: "degrees"},
     },
     Capital: {
       awards: {source: "Signed federal Notices of Award, as listed on the funding map", period: `awards on record to ${D.asof.funding_asof}`, place: "recipients named in the awards", money: "face value as signed"},
-      contracts: {source: "USAspending prime-contract obligations, NAICS 325 and 326", period: `FY${f1 - 1} to FY${f1}`, place: `place of performance in ${P12}`, money: "2025 dollars"},
-      average: {source: "USAspending prime-contract obligations, NAICS 325 and 326", period: `FY${f0}–FY${f1}, the closed fiscal years`, place: `place of performance in ${P12}`, money: "2025 dollars"},
-      ratio: {source: "Signed federal Notices of Award (in 2025 dollars) against USAspending prime-contract obligations", period: `awards on record to ${D.asof.funding_asof}; obligations FY${f0}–FY${f1}`, place: `${P12}`, money: "2025 dollars"},
-      mixed: {source: "Signed federal Notices of Award (face value) and USAspending prime-contract obligations (2025 dollars); the sentence says which", period: `awards on record to ${D.asof.funding_asof}; obligations through FY${f1 + 1}, partial`, place: `${P12}`},
+      contracts: {source: "USAspending prime-contract obligations, NAICS 325 and 326", period: `FY${f1 - 1} to FY${f1}`, place: `place of performance in ${P18}`, money: "2025 dollars"},
+      average: {source: "USAspending prime-contract obligations, NAICS 325 and 326", period: `FY${f0}–FY${f1}, the closed fiscal years`, place: `place of performance in ${P18}`, money: "2025 dollars"},
+      ratio: {source: "Signed federal Notices of Award (in 2025 dollars) against USAspending prime-contract obligations", period: `awards on record to ${D.asof.funding_asof}; obligations FY${f0}–FY${f1}`, place: `${P18}`, money: "2025 dollars"},
+      mixed: {source: "Signed federal Notices of Award (face value) and USAspending prime-contract obligations (2025 dollars); the sentence says which", period: `awards on record to ${D.asof.funding_asof}; obligations through FY${f1 + 1}, partial`, place: `${P18}`},
     },
   };
   const S = M.Scale, Di = M.Distinctiveness, J = M["Job quality"], Ta = M["Talent supply"], Ca = M.Capital;
@@ -273,15 +278,15 @@ function drawWorkplaces() {
   add("All five", "revisions", `The archived releases cover ${R.n_periods} reference months of three producer-price indexes. The middle revision moved the published level by ${R.median_pct.toFixed(2)}% and the largest by ${R.max_pct.toFixed(2)}%. Series here with a measured revision: 0.`,
     {source: `ALFRED archived releases of ${R.series.join("; ")}`, period: `reference months ${R.span[0].slice(0, 7)} to ${R.span[1].slice(0, 7)}`, place: "the US"});
   add("All five", "how many moved more than usual", `${WORD[moved]} of the five moved further than they usually do.`,
-    {source: "Each measure against the median of its own earlier year-to-year moves (sources above)", period: "each measure’s latest step", place: P12});
+    {source: "Each measure against the median of its own earlier year-to-year moves (sources above)", period: "each measure’s latest step", place: P18});
   add("Scale", "human scale (jobs)",
     `The ${N(HS.jobs_lost)} jobs lost across the three industries on the fixed county-industry set from ${y1 - 1} to ${y1} are close to the whole disclosed plastics-and-rubber payroll of ${HS.nearest_county} County, ${N(HS.nearest_county_emp)} jobs.`,
-    {source: `${QCEW}; ${REG} for the jobs lost, NAICS 326 for the county payroll`, period: `${step}; the payroll in ${y1}`, place: `${P12}; ${HS.nearest_county} County`});
+    {source: `${QCEW}; ${REG} for the jobs lost, NAICS 326 for the county payroll`, period: `${step}; the payroll in ${y1}`, place: `${P18}; ${HS.nearest_county} County`});
   add("Capital", "human scale (awards)",
     `The $${(HS.largest_award / 1e6).toFixed(1)} million award to ${HS.largest_award_name} is the largest of the ${WORDS[D.federal_awards.leads.length]}, which average $${(HS.mean_award / 1e6).toFixed(1)} million each.`,
     Ca.awards);
   add("Talent supply", "lag", `Polymer degrees lag the job figures by ${WORDS[D.asof.qcew_year - D.asof.ipeds_year]} years: ${D.asof.ipeds_year} against ${D.asof.qcew_year}.`,
-    {source: "IPEDS completions against BLS QCEW", period: `${D.asof.ipeds_year} and ${D.asof.qcew_year}`, place: "the University of Akron and Case Western; the twelve counties"});
+    {source: "IPEDS completions against BLS QCEW", period: `${D.asof.ipeds_year} and ${D.asof.qcew_year}`, place: "the University of Akron and Case Western; the eighteen counties"});
   const [p24, p25] = D.pay_series.slice(-2);
   add("Job quality", "latest move", `In ${p25.year} the median county-industry wage ratio against its national industry moved ${(p25.ratio - p24.ratio).toFixed(3)}, from ${p24.ratio.toFixed(3)} to ${p25.ratio.toFixed(3)} times that rate.`,
     J.step);
@@ -290,9 +295,9 @@ function drawWorkplaces() {
   const fall = (a, b) => ((a - b) / a * 100).toFixed(1);
   add("Scale", "against the nation",
     `Across plastics and rubber, resin, and paint, the 2022–2025 job count fell ${fall(bal(2022), bal(2025))} percent on the county-industry figures published in every year, against ${fall(us(2022), us(2025))} percent nationally, where it went from ${N(us(2022))} in 2022 to ${N(us(2025))} in 2025.`,
-    {source: `${QCEW}, ${REG}`, period: "2022–2025", place: `${P12}, county figures published in every year; the US`, unit: "jobs"});
+    {source: `${QCEW}, ${REG}`, period: "2022–2025", place: `${P18}, county figures published in every year; the US`, unit: "jobs"});
   const text = [
-    q("# Five measures of the twelve-county polymer cluster, as the Polymer Industry Cluster Evidence Room printed them. One row per figure."),
+    q("# Five measures of the eighteen-county polymer cluster, as the Polymer Industry Cluster Evidence Room printed them. One row per figure."),
     q("# Each row gives the figure, the sentence that carried it, and that figure’s own source, period, place and unit. Rows from one measure can rest on different sources."),
     ["measure", "part", "figure", "text", "source", "period", "place", "unit"].map(q).join(","),
     ...rows.map(r => r.map(q).join(","))].join("\n") + "\n";
@@ -318,10 +323,10 @@ const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
     money, the funding map and revisions. The jobs-and-workplaces comparison uses the held BLS QCEW annual by-area and
     by-industry extracts, through <span class="mono">derive_health.py --workplaces-only</span>.
     Establishments average quarterly counts
-    with rounding. All 132 PIC county-year employment cells are disclosed. The two held
-    extracts agree on 154 overlapping NAICS 326 area-year cells, though not a fresh
-    revision audit. The bureau’s area files were reread on ${E.meta.fetched} for the 2025 rows of Ohio, the US and the
-    counties; the five peers kept first release. The by-area cache has no fetch timestamp. Hashes and
+    with rounding. Jobs are published for ${E.counties.length} of the 18 counties in every year; the other three are left out of every year, so each
+    year counts the same places. The two held
+    extracts agree on ${E.vintage_check.compared_cells} overlapping NAICS 326 area-year cells, though not a fresh
+    revision audit. Both were downloaded on ${E.meta.fetched}. Hashes and
     windows are in <a href="data/workplaces.json">the downloadable data</a>.`});
 
 {
@@ -330,14 +335,14 @@ const meth = await PV.methodology({page: "cluster-health", meta: D.meta,
   if (h) {
     const p = document.createElement("p");
     p.className = "pv-method-note";
-    p.textContent = `Coverage: the ${FP.words} counties PIC used as its region until 3 November 2026 ` +
-      `(${FP.counties.join(", ")}), all in Northeast Ohio. A different fourteen-county ` +
-      `definition of the region, used by some other sources, shares ten of these: it adds ` +
-      `Crawford, Huron, Richland and Tuscarawas and leaves out Ashtabula and Trumbull. ` +
+    p.textContent = `Coverage: the ${FP.words} counties PIC has used as its region since 3 November 2026 ` +
+      `(${FP.counties.join(", ")}), all in Northeast Ohio. A different ` +
+      `definition of the region, used by some other sources, shares thirteen of these: it adds ` +
+      `Crawford and leaves out Ashland, Ashtabula, Columbiana, Erie and Trumbull. ` +
       `The two never reconcile, and this page does not mix them. Polymer degrees come ` +
       `from two universities, Akron and Case Western; Kent State adds materials degrees only. ` +
-      `The openings estimate printed beside the degrees is a state projection for an ` +
-      `eighteen-county region; they are shown side by side and never divided into one another.`;
+      `The openings estimate printed beside the degrees is a state projection for its JobsOhio ` +
+      `Northeast region; they are shown side by side and never divided into one another.`;
     h.parentNode.appendChild(p);
   }
 }

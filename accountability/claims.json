@@ -9,7 +9,7 @@
   "tl": "../../timeline/data/timeline.json",
   "hub": "../../federal-money/data/techhub.json",
   "fed": "../../federal-money/data/federal.json",
-  "lq": "../../location-quotient/data/lq.json"
+  "wp": "../../cluster-health/data/workplaces.json"
  },
  "claims": [
   {
@@ -387,11 +387,11 @@
   },
   {
    "id": "acc-context-establishments",
-   "text": "Band D, the one line of context beside the membership goal: BLS counted at least 412 plastics and rubber establishments across the eighteen PIC-18 counties in 2025. The count leaves out Erie and Richland: BLS lists their workplaces but withholds their jobs, and the concentration page drops such a county whole. A goal of 150 is a little over a third of that count. (365 across the twelve PIC-12 counties, none withheld, and roughly two in five, until 2026-12-24.)",
-   "source": "location-quotient/data/lq.json composite and cells, year 2025, NAICS 326",
-   "assert": "(lambda c, cells, g: c['estabs'] == 412 == sum(x['estabs'] for x in cells if not x['suppressed']) and len(cells) == 18 and c['counties_counted'] == 16 and c['counties_suppressed'] == 2 and c['counties_no_row'] == 0 and [x['name'] for x in cells if x['suppressed']] == ['Erie', 'Richland'] == g['left_out'] and g['establishments'] == 412 and g['footprint'] == 'PIC-18' and g['footprint_n'] == 18 and 1 / 3 < 150 / 412 < 0.38)(one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326'), [x for x in D['lq']['cells'] if x['year'] == 2025 and x['naics'] == '326' and x['area'] not in ('39000', 'US000')], D['acc']['promises']['goal_context'])",
-   "actual": "one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')",
-   "falsified_if": "BLS publishes Erie or Richland, withholds another county, or revises a county's count, so 412 or the two names change; or the concentration page starts counting withheld counties' workplaces, which BLS does list (2 in Erie and 6 in Richland in 2025, read 2026-12-24), so the count would read 420. The sentence also says an establishment is a site rather than a company; that distinction is what stops 150 members and 412 establishments from being read as the same denominator."
+   "text": "Band D, the one line of context beside the membership goal: BLS counted 420 plastics and rubber establishments across the eighteen PIC-18 counties in 2025. A goal of 150 is a little over a third of that count. (365 across the twelve PIC-12 counties, and roughly two in five, until 2026-12-24.)",
+   "source": "cluster-health/data/workplaces.json all_counties, counties and left_out, year 2025, NAICS 326",
+   "assert": "(lambda w, g: w['all_counties']['establishments_2025'] == 420 == sum(x['series'][-1]['establishments'] for x in w['counties']) + sum(x['establishments_2025'] for x in w['left_out']) and all(x['series'][-1]['year'] == 2025 for x in w['counties']) and len(w['counties']) + len(w['left_out']) == 18 and w['naics'] == '326' and g['establishments'] == 420 and g['year'] == 2025 and g['footprint'] == 'PIC-18' and g['footprint_n'] == 18 and 1 / 3 < 150 / 420 < 0.38)(D['wp'], D['acc']['promises']['goal_context'])",
+   "actual": "D['wp']['all_counties']",
+   "falsified_if": "BLS revises a county's 2025 count, or Cluster health changes which counties it counts. The sentence also says an establishment is a site rather than a company; that distinction is what stops 150 members and 420 establishments from being read as the same denominator. The concentration page's total is 412, because it drops a county whole when BLS withholds its jobs (Erie, 2 workplaces, and Richland, 6)."
   },
   {
    "id": "acc-additionality",

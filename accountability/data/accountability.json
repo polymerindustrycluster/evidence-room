@@ -17,7 +17,7 @@
   "small_numbers": "The promise register holds eighteen rows and one of them carries a number that can be missed. A keeping rate computed over a handful of resolved commitments would be noise with a percent sign, so this page prints the count and no rate until 6 commitments have resolved.",
   "note": "Match is counted in the reported-secured stage and in no stage after it. It is promised at award time by organisations other than PIC, so it is drawn detached, with its own label. The $10,417,066 beside the state grant is promised by local partners, not by the state."
  },
- "generated_on": "2026-12-24",
+ "generated_on": "2026-12-25",
  "as_of": "2026-08-13",
  "draft": {
   "status": "unreviewed draft",
@@ -1042,14 +1042,8 @@
    "counted_in_rows_reason": "A row with no source document does not meet this register’s entry test (a date, an owner and a source document), so it is shown beside the register and excluded from every count on this page. Open Question 1 decides whether it becomes a row."
   },
   "goal_context": {
-   "establishments": 412,
+   "establishments": 420,
    "year": 2025,
-   "counties": 16,
-   "suppressed": 2,
-   "left_out": [
-    "Erie",
-    "Richland"
-   ],
    "footprint": "PIC-18",
    "footprint_n": 18,
    "naics": "326",

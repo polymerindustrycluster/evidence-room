@@ -41,12 +41,13 @@ LITERAL = re.compile(r'("differs"\s*:\s*)("(?:[^"\\]|\\.)*")')
 
 def blocks(o):
     """Every footprint block in a parsed file, at any depth, whose `differs` is a copy of
-    META's. Every META wording, old and new, opens "Excludes "; a sentence a deriver
+    META's. Every PIC-12 wording, old and new, opens "Excludes " and the PIC-18 one opens
+    "Adds " (read since 2026-12-24, when the last PIC-12 page file moved); a sentence a deriver
     wrote on purpose (derive_sources.py replaces it with the chain register's county set)
     is not a copy and is left alone."""
     if isinstance(o, dict):
         if (o.get("key") in META and isinstance(META[o["key"]], dict)
-                and str(o.get("differs", "")).startswith("Excludes ")):
+                and str(o.get("differs", "")).startswith(("Excludes ", "Adds "))):
             yield o
         for v in o.values():
             yield from blocks(v)

@@ -740,6 +740,14 @@
   ],
   "cluster-health": [
    {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-5",
     "date": "2026-12-24",
     "kind": "data",
@@ -1749,6 +1757,14 @@
   ],
   "index": [
    {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-7",
     "date": "2026-12-24",
     "kind": "data",
@@ -2038,6 +2054,14 @@
    }
   ],
   "key-figures": [
+   {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
    {
     "id": "2026-12-24-7",
     "date": "2026-12-24",
@@ -3750,6 +3774,14 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
    {
     "id": "2026-12-24-7",
     "date": "2026-12-24",

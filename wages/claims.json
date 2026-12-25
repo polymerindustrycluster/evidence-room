@@ -409,7 +409,7 @@
       "source": "Owner ruling, DECISIONS.md 2026-11-03",
       "assert": "D['w']['meta']['footprint']['label'] == 'PIC-18'",
       "actual": "D['w']['meta']['footprint']",
-      "falsified_if": "FOOTPRINT: this page uses PIC-18. It does NOT reconcile with pages still on PIC-12, cluster health among them, or with the vault-sourced pages, which use NEO-14."
+      "falsified_if": "FOOTPRINT: this page uses PIC-18. It does NOT reconcile with pages still on PIC-12, the scorecard among them, or with the vault-sourced pages, which use NEO-14."
     },
     {
       "id": "figure-geography",

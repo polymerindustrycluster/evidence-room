@@ -15,11 +15,25 @@ page, the figure, and what you think it should be.
 
 **Correction, 24 December 2026:** The regional figures on these two unlisted pages now cover PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The scorecard’s row of plastics and rubber jobs reads at least 22,696 for 2024, not 18,594. It is now a floor, because the bureau withholds Erie and Richland. On both pages federal prime contracts for chemical, plastics and rubber manufacturing average $41.7 million a year in 2025 dollars, not $41.4 million.
 
-Beside PIC’s goal of 150 members, the accountability page now says BLS counted at least 412 plastics and rubber workplaces in 2025, not 365, so the goal is a little over a third of that count, not roughly two in five. That count leaves out Erie and Richland; the page had said no county was withheld.
+Beside PIC’s goal of 150 members, the accountability page now says BLS counted 420 plastics and rubber workplaces in 2025, not 365, so the goal is a little over a third of that count, not roughly two in five.
 
 No award, promise, target or row PIC answers for changed, and neither did either headline. No twelve-county job or workplace count used here was revised.
 
 Affected pages: *scorecard, accountability*.
+
+## 2026-12-24 — Cluster health moves from PIC-12 to PIC-18, *cluster-health, index, key-figures, sources*
+
+**Correction, 24 December 2026:** The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The Bureau of Labor Statistics withholds plastics and rubber jobs in Columbiana for 2022 and 2023, in Erie for every year and in Richland for every year but 2023, so the jobs comparison leaves those three out of every year and counts the same fifteen counties throughout. Private plastics and rubber jobs there fell from 22,918 in 2022 to 21,016 in 2025, by 1,902 or 8.3 percent, not from 19,811 to 17,770, by 2,041 or 10.3 percent. Workplaces rose from 401 to 405, or 1.0 percent, not from 361 to 365, or 1.1 percent. All eighteen counties had 412 workplaces in 2022 and 420 in 2025.
+
+One finding weakened. The page said the region’s jobs fell faster than Ohio’s and the country’s. The fifteen counties did, but the margin over Ohio is 1.2 points, not 3.2, and the three missing counties could close it: Census figures cover two of them. Between the first three quarters of 2022 and of 2025, Richland went from 936 to 1,495 jobs, though that record also jumps in 2022 and 2023, and Columbiana from 825 to 639. The page now says so and no longer calls the extra loss local. Nine of fifteen counties lost jobs and six gained, not eight and four of twelve. Huron gained the most, 265; without it the other fourteen fell 9.9 percent.
+
+The wider measures in the page’s tables and download moved too. The three-industry job count for 2025 is at least 28,256, not 24,032, and the set published in every year fell by 812 to 26,705, not by 800 to 23,459. Paint and coatings is at least 5.72 times the national share, not 5.96. Median pay is 1.21 times the county average and 0.86 times the same industry nationally, not 1.24 and 0.90. That second ratio is the fourth highest of its eleven years, not the highest, and its latest move is smaller than usual, so three of the five measures moved more than usual, not four. Contracting in fiscal 2025 is $41.24 million against $25.33 million a year earlier, not $41.22 and $25.01 million. Polymer degrees are unchanged.
+
+Every job and workplace figure was downloaded again on 24 December 2026. All 132 pairs of county figures for the first twelve counties match what the page had. The bureau revised three 2025 figures in bordering states: Indiana’s jobs from 37,826 to 37,829, Kentucky’s workplaces from 312 to 316, and Michigan’s workplaces from 816 to 812. Kentucky’s workplaces therefore rose 22.5 percent from 2022, not 20.9, and Michigan’s 7.0 percent, not 7.5.
+
+The front page’s table of job counts carries the new totals, 21,016 and 26,705, not 17,770 and 23,459, and names the counties each one covers. Key figures carries the new fall. Sources lists which counties the comparison uses.
+
+Affected pages: *cluster-health, index, key-figures, sources*.
 
 ## 2026-12-24 — Churn moves from PIC-12 to PIC-18, *churn, index, key-figures, sources, unanswered*
 

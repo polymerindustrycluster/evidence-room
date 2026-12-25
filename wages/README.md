@@ -20,8 +20,8 @@ in `data/mfg.json`. The two broad groups in `data/wages.json` cover at least 38,
 255,118 jobs, about 15 percent. Three county groups are withheld, so that count is a floor. Count each broad group once in each county.
 
 Move to PIC-18, 2026-12-24: the page covers eighteen counties instead of twelve. The last
-twelve-county file is kept in `_data/reference/wages-pic12.json`, which Cluster health and
-Sources still read. Figures in the dated notes below are for the twelve counties.
+twelve-county file is kept in `_data/reference/wages-pic12.json`, which
+Sources still reads. Figures in the dated notes below are for the twelve counties.
 
 Revision, 2026-09-12: the 2025 annual averages were re-read from the bureau on 11 September
 2026 after the first publication was found to have been revised. The job totals on this page

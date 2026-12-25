@@ -3,6 +3,13 @@
   "withdrawn": [
     {"pages": ["scorecard"], "pattern": "Plastics and rubber jobs, PIC-12|plastics and rubber codes, PIC-12|across the twelve counties|performance in the twelve counties", "correction": "2026-12-24 Scorecard and Accountability move their regional figures from PIC-12 to PIC-18"},
     {"pages": ["accountability"], "pattern": "manufacturing codes in PIC-12|12 PIC-12 counties|roughly two in five of that", "correction": "2026-12-24 Scorecard and Accountability move their regional figures from PIC-12 to PIC-18"},
+    {"pages": ["cluster-health", "index", "key-figures"], "pattern": "lost 2,041 jobs", "correction": "2026-12-24 Cluster health moves from PIC-12 to PIC-18"},
+    {"pages": ["cluster-health", "index", "key-figures"], "pattern": "(?:jobs )?fell 10\\.3 ?(?:%|percent)", "correction": "2026-12-24 Cluster health moves from PIC-12 to PIC-18"},
+    {"pages": ["cluster-health"], "pattern": "lost these jobs too, more slowly", "correction": "2026-12-24 Cluster health moves from PIC-12 to PIC-18"},
+    {"pages": ["cluster-health"], "pattern": "they fell further here", "correction": "2026-12-24 Cluster health moves from PIC-12 to PIC-18"},
+    {"pages": ["cluster-health"], "pattern": "all more slowly than the twelve counties", "correction": "2026-12-24 Cluster health moves from PIC-12 to PIC-18"},
+    {"pages": ["cluster-health"], "pattern": "of the twelve counties lost jobs", "correction": "2026-12-24 Cluster health moves from PIC-12 to PIC-18"},
+    {"pages": ["cluster-health", "index"], "pattern": "fell from 19,811 to 17,770", "correction": "2026-12-24 Cluster health moves from PIC-12 to PIC-18"},
     {"pages": ["churn", "index", "key-figures"], "pattern": "Quarterly turnover averaged about one job in ten", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
     {"pages": ["churn", "index", "key-figures"], "pattern": "turned over 10\\.8% of its jobs", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
     {"pages": ["churn", "index", "key-figures"], "pattern": "Almost all the rise since 2012 came from jobs ending", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},

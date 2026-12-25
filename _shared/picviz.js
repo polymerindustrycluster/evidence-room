@@ -698,10 +698,9 @@ const PV = (() => {
      re-derived: rebuild its data on PIC-18, log the correction, move its line from
      PIC18_PENDING to PIC18_SWITCHED with the date. */
   const PIC18_PENDING = {
-    "cluster-health": "the figures on this page use",
     "patents": "the four cities are anchors, not",
   };
-  const PIC18_SWITCHED = {"location-quotient": "2026-12-24", "wages": "2026-12-24", "occupations": "2026-12-24", "laborshed": "2026-12-24", "peers": "2026-12-24", "federal-money": "2026-12-24", "churn": "2026-12-24", "scorecard": "2026-12-24", "accountability": "2026-12-24"};   // slug: "YYYY-MM-DD" the page's data was rebuilt on PIC-18
+  const PIC18_SWITCHED = {"location-quotient": "2026-12-24", "wages": "2026-12-24", "occupations": "2026-12-24", "laborshed": "2026-12-24", "peers": "2026-12-24", "federal-money": "2026-12-24", "churn": "2026-12-24", "cluster-health": "2026-12-24", "scorecard": "2026-12-24", "accountability": "2026-12-24"};   // slug: "YYYY-MM-DD" the page's data was rebuilt on PIC-18
   /* WHERE IT RENDERS. In the methodology box, under "Data sources", not in the masthead. A
      masthead line was tried first (2026-11-03) and failed three house gates: `disclosure`
      reserves the masthead banner for PROTOTYPE and INTERNAL pages, `coldopen` found six
@@ -1016,7 +1015,7 @@ const PV = (() => {
     mount.id = JOBCOUNTS;
     mount.innerHTML = `<div class="pv-jobcounts-scroll"><table class="pv-jobcounts">
       <caption>Why the job counts differ: ${["zero", "one", "two", "three", "four", "five", "six", "seven",
-        "eight", "nine", "ten"][J.rows.length] || J.rows.length} totals, for twelve counties unless the row says eighteen</caption>
+        "eight", "nine", "ten"][J.rows.length] || J.rows.length} totals, all from the eighteen PIC-18 counties</caption>
       <thead><tr>${["Total", "Industry", "Year", "Source", "Story"].map(h =>
         `<th scope="col">${h}</th>`).join("")}</tr></thead>
       <tbody>${J.rows.map(r => `<tr><th scope="row">${r.total}</th><td>${r.industry}</td>

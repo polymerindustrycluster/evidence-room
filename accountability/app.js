@@ -738,13 +738,10 @@ document.getElementById("goalrow").innerHTML = `
   <p class="g-t">${esc(G.commitment)}</p>
   <p class="g-b">${esc(G.why_uncited)} ${esc(G.counted_in_rows_reason)}</p>
   <p class="g-b">For scale, and with no chart: BLS counted
-    ${GC.left_out.length ? "at least " : ""}${GC.establishments}
-    ${esc(GC.label.toLowerCase().replace(" &", " and"))} establishments across the
-    ${GC.footprint_n} ${esc(GC.footprint)} counties in ${GC.year}.${GC.left_out.length
-      ? ` The count leaves out ${esc(GC.left_out.join(" and "))}: BLS lists their workplaces but
-    withholds their jobs, and the concentration page drops such a county whole.` : ""} A goal of 150 is a little over a third of that
+    ${GC.establishments} ${esc(GC.label.toLowerCase().replace(" &", " and"))} establishments
+    across the ${GC.footprint_n} ${esc(GC.footprint)} counties in ${GC.year}. A goal of 150 is a little over a third of that
     count, and an establishment is a site rather than a company.
-    <a href="../location-quotient/">The concentration page</a> carries that series.</p>
+    <a href="../cluster-health/">The cluster health page</a> carries that count.</p>
   <span class="g-cell">Current reading: ${esc(G.reading)}</span>`;
 
 document.getElementById("promisesrc").innerHTML =
