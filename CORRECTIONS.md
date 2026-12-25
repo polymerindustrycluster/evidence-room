@@ -11,6 +11,16 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Scorecard and Accountability move their regional figures from PIC-12 to PIC-18, *scorecard, accountability*
+
+**Correction, 24 December 2026:** The regional figures on these two unlisted pages now cover PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The scorecard’s row of plastics and rubber jobs reads at least 22,696 for 2024, not 18,594. It is now a floor, because the bureau withholds Erie and Richland. On both pages federal prime contracts for chemical, plastics and rubber manufacturing average $41.7 million a year in 2025 dollars, not $41.4 million.
+
+Beside PIC’s goal of 150 members, the accountability page now says BLS counted at least 412 plastics and rubber workplaces in 2025, not 365, so the goal is a little over a third of that count, not roughly two in five. That count leaves out Erie and Richland; the page had said no county was withheld.
+
+No award, promise, target or row PIC answers for changed, and neither did either headline. No twelve-county job or workplace count used here was revised.
+
+Affected pages: *scorecard, accountability*.
+
 ## 2026-12-24 — Churn moves from PIC-12 to PIC-18, *churn, index, key-figures, sources, unanswered*
 
 **Correction, 24 December 2026:** The churn page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The Census withholds Erie in every quarter, so the figures are for seventeen counties and each count is a floor. Average quarterly turnover from 2012 to 2025Q3 is 11.3%, about one job in nine, not 10.8%, about one in ten. The four quarters to 2025Q3 average 9.8%, not 9.6%.

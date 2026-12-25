@@ -737,11 +737,12 @@ document.getElementById("goalrow").innerHTML = `
   <p class="g-k">Stated goal, outside the register</p>
   <p class="g-t">${esc(G.commitment)}</p>
   <p class="g-b">${esc(G.why_uncited)} ${esc(G.counted_in_rows_reason)}</p>
-  <p class="g-b">For scale, and with no chart: BLS counted ${GC.establishments}
+  <p class="g-b">For scale, and with no chart: BLS counted
+    ${GC.left_out.length ? "at least " : ""}${GC.establishments}
     ${esc(GC.label.toLowerCase().replace(" &", " and"))} establishments across the
-    ${GC.counties} PIC-12 counties in
-    ${GC.year}, with ${GC.suppressed === 0 ? "no county withheld" :
-      GC.suppressed + " counties withheld"}. A goal of 150 is roughly two in five of that
+    ${GC.footprint_n} ${esc(GC.footprint)} counties in ${GC.year}.${GC.left_out.length
+      ? ` The count leaves out ${esc(GC.left_out.join(" and "))}: BLS lists their workplaces but
+    withholds their jobs, and the concentration page drops such a county whole.` : ""} A goal of 150 is a little over a third of that
     count, and an establishment is a site rather than a company.
     <a href="../location-quotient/">The concentration page</a> carries that series.</p>
   <span class="g-cell">Current reading: ${esc(G.reading)}</span>`;
@@ -837,8 +838,8 @@ document.getElementById("negsrc").innerHTML =
   + `from the file it quotes. Ages are counted to the build date, ${longDate(D.generated_on)}.`;
 
 /* Generated methodology box, then the closer. No footprint banner: the page is not
-   county-scoped as a whole, and the one figure that is names the twelve counties in its
-   own cell. */
+   county-scoped as a whole, and the two figures that are name PIC-18 in their own
+   sentences. */
 await PV.methodology({
   page: "accountability",
   meta: D.meta,

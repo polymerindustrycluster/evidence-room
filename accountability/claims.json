@@ -8,8 +8,8 @@
   "sc": "../../scorecard/data/scorecard.json",
   "tl": "../../timeline/data/timeline.json",
   "hub": "../../federal-money/data/techhub.json",
-  "fed": "../../_data/reference/federal-pic12.json",
-  "lq": "../../_data/reference/lq-pic12.json"
+  "fed": "../../federal-money/data/federal.json",
+  "lq": "../../location-quotient/data/lq.json"
  },
  "claims": [
   {
@@ -380,26 +380,26 @@
   {
    "id": "acc-defects",
    "text": "Band A's source line quotes the Tech Hub restatement note verbatim, and the page data carries all five instrument defects verbatim from the shipped files that own them, not paraphrased here. The scorecard's IPEDS note is carried but no longer printed under band F, which has no IPEDS series (2026-09-29).",
-   "source": "federal-money/data/techhub.json meta.note and meta.caution; _data/reference/federal-pic12.json meta.caution; scorecard/data/scorecard.json meta.excludes and meta.small_numbers",
+   "source": "federal-money/data/techhub.json meta.note and meta.caution; federal-money/data/federal.json meta.caution; scorecard/data/scorecard.json meta.excludes and meta.small_numbers",
    "assert": "len(D['acc']['context']['defects']) == 5 and D['acc']['context']['defects'][0]['text'] == D['hub']['meta']['note'] and D['acc']['context']['defects'][1]['text'] == D['hub']['meta']['caution'] and D['acc']['context']['defects'][2]['text'] == D['fed']['meta']['caution'] and D['acc']['context']['defects'][3]['text'] == D['sc']['meta']['excludes'] and D['acc']['context']['defects'][4]['text'] == D['sc']['meta']['small_numbers']",
    "actual": "[d['from'] for d in D['acc']['context']['defects']]",
    "falsified_if": "An upstream page rewrites one of these disclosures and this page keeps printing the old wording. The five are copied at build time rather than restated, because a paraphrased caveat drifts from its original in exactly the direction that flatters the page quoting it."
   },
   {
    "id": "acc-context-establishments",
-   "text": "Band D, the one line of context beside the membership goal: BLS counted 365 plastics and rubber establishments across the twelve PIC-12 counties in 2025, with no county withheld.",
-   "source": "_data/reference/lq-pic12.json composite, year 2025, NAICS 326",
-   "assert": "one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')['estabs'] == 365 and one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')['counties_counted'] == 12 and one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')['counties_suppressed'] == 0",
+   "text": "Band D, the one line of context beside the membership goal: BLS counted at least 412 plastics and rubber establishments across the eighteen PIC-18 counties in 2025. The count leaves out Erie and Richland: BLS lists their workplaces but withholds their jobs, and the concentration page drops such a county whole. A goal of 150 is a little over a third of that count. (365 across the twelve PIC-12 counties, none withheld, and roughly two in five, until 2026-12-24.)",
+   "source": "location-quotient/data/lq.json composite and cells, year 2025, NAICS 326",
+   "assert": "(lambda c, cells, g: c['estabs'] == 412 == sum(x['estabs'] for x in cells if not x['suppressed']) and len(cells) == 18 and c['counties_counted'] == 16 and c['counties_suppressed'] == 2 and c['counties_no_row'] == 0 and [x['name'] for x in cells if x['suppressed']] == ['Erie', 'Richland'] == g['left_out'] and g['establishments'] == 412 and g['footprint'] == 'PIC-18' and g['footprint_n'] == 18 and 1 / 3 < 150 / 412 < 0.38)(one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326'), [x for x in D['lq']['cells'] if x['year'] == 2025 and x['naics'] == '326' and x['area'] not in ('39000', 'US000')], D['acc']['promises']['goal_context'])",
    "actual": "one(c for c in D['lq']['composite'] if c['year'] == 2025 and c['naics'] == '326')",
-   "falsified_if": "BLS withholds any county cell for NAICS 326 in 2025, in which case the count becomes a floor and the phrase 'no county withheld' fails. The sentence also says an establishment is a site rather than a company; that distinction is what stops 150 members and 365 establishments from being read as the same denominator."
+   "falsified_if": "BLS publishes Erie or Richland, withholds another county, or revises a county's count, so 412 or the two names change; or the concentration page starts counting withheld counties' workplaces, which BLS does list (2 in Erie and 6 in Richland in 2025, read 2026-12-24), so the count would read 420. The sentence also says an establishment is a site rather than a company; that distinction is what stops 150 members and 412 establishments from being read as the same denominator."
   },
   {
    "id": "acc-additionality",
-   "text": "Band F, closing prose: the Tech Hub award is $51,001,413 against $41.4 million a year in federal prime-contract obligations under chemical and plastics/rubber manufacturing codes across the same twelve counties, averaged over the seven completed fiscal years FY2019-FY2025 in constant 2025 dollars. Partial FY2026 is excluded. No ratio is computed.",
-   "source": "federal-money/data/techhub.json award; _data/reference/federal-pic12.json naics rows, real column, PIC-12 footprint",
-   "assert": "D['hub']['award'] == D['acc']['context']['techhub_award'] == 51001413 and sorted(set(r['fy'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025)) == list(range(2019, 2026)) and abs(D['acc']['context']['background_rate'] - sum(r['real'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025) / 7) < 0.01 and tofixed(D['acc']['context']['background_rate'] / 1e6, 1) == '41.4' and D['acc']['context']['background_years'] == [2019, 2025] and D['fed']['meta']['footprint']['n'] == D['acc']['context']['background_counties'] == 12",
+   "text": "Band F, closing prose: the Tech Hub award is $51,001,413 against $41.7 million a year in federal prime-contract obligations under chemical and plastics/rubber manufacturing codes across the eighteen PIC-18 counties, averaged over the seven completed fiscal years FY2019-FY2025 in constant 2025 dollars. Partial FY2026 is excluded. No ratio is computed. ($41.4 million on the twelve PIC-12 counties until 2026-12-24.)",
+   "source": "federal-money/data/techhub.json award; federal-money/data/federal.json naics rows, real column, PIC-18 footprint",
+   "assert": "D['hub']['award'] == D['acc']['context']['techhub_award'] == 51001413 and sorted(set(r['fy'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025)) == list(range(2019, 2026)) and abs(D['acc']['context']['background_rate'] - sum(r['real'] for r in D['fed']['naics'] if 2019 <= r['fy'] <= 2025) / 7) < 0.01 and tofixed(D['acc']['context']['background_rate'] / 1e6, 1) == '41.7' and D['acc']['context']['background_years'] == [2019, 2025] and D['fed']['meta']['footprint']['n'] == D['acc']['context']['background_counties'] == 18",
    "actual": "(D['hub']['award'], D['acc']['context']['background_rate'], D['acc']['context']['background_years'], D['fed']['meta']['footprint']['n'])",
-   "falsified_if": "A revision moves the completed-year average off $41.4 million, any of the seven years is missing, FY2026 enters the average, or the local derived rate differs from the upstream computation. The instrument caveat must remain beside this comparison: it establishes scale, not additionality.",
+   "falsified_if": "A revision moves the completed-year average off $41.7 million, any of the seven years is missing, FY2026 enters the average, or the local derived rate differs from the upstream computation. The instrument caveat must remain beside this comparison: it establishes scale, not additionality.",
    "counts": [
     {"figure": "$51,001,413", "noun": "award"}
    ]

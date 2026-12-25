@@ -41,6 +41,21 @@ month that has begun now say so rather than "the date has not arrived", using th
 script's `period_start` beside `period_end` (`acc-register-dates`). The closer counted
 eighteen dates; the eighteen commitments fall on twelve dates (`acc-promises`).
 
+## Move to PIC-18 — 24 December 2026
+
+The page's two county-scoped figures cover eighteen counties instead of twelve. The closing
+comparison averages $41.7M a year, not $41.4M. The workplace count beside the membership goal is
+at least 412, not 365, so 150 is a little over a third of it, not roughly two in five. The
+concentration file leaves Erie and Richland out of that count because BLS withholds their jobs;
+BLS does list their workplaces, 2 and 6, which would make it 420.
+
+Before the move, a rebuild differed from the file committed on 30 September in four cells, none
+of them a data change: the build date; the masthead date, once the scorecard file it reads
+carried a newer one; and the reason on two promise rows, F11 (9 October has passed, and it is
+unread) and F16 (its quarter, October to December 2026, has begun). The script reads today's
+date for the first and the last two, so a rebuild after 31 December 2026 will change F16 and the
+year-dated rows again. The Peers move had already committed the four rebuilt cells.
+
 ## Federal-context correction — 8 September 2026
 
 Was: the closing comparison printed $34.9M a year across FY2019–FY2026, including
@@ -85,7 +100,7 @@ node tools/columns.mjs accountability && node tools/textsize.mjs --mobile accoun
 
 `derive_accountability.py` reads and never re-fetches: `../funding-map/data/funding.json`,
 `../scorecard/data/scorecard.json`, `../timeline/data/timeline.json`,
-`../federal-money/data/techhub.json`, `../_data/reference/federal-pic12.json`,
+`../federal-money/data/techhub.json`, `../federal-money/data/federal.json`,
 `../location-quotient/data/lq.json`, `data/promises.json`, `data/recipient_types.json`.
 
 `claims.json` re-runs registered assertions against the **upstream** file, not against this page's

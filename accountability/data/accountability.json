@@ -2,7 +2,7 @@
  "meta": {
   "status": "INTERNAL",
   "title": "What PIC promised, what has landed, and who is in the coalition",
-  "source": "Every figure is recomputed from a file another page of this site already publishes: the PIC award register (funding map), the PIC scorecard, the public event register (timeline), the EDA Tech Hub award file, USAspending obligations, and BLS QCEW establishment counts. Nothing on this page is fetched. The award register and the event register are as of 13 August 2026; the payment figures were read on 1 September 2026, the federal prime-contract figures on 8 September 2026 and the establishment counts on 11 September 2026.",
+  "source": "Every figure is recomputed from a file another page of this site already publishes: the PIC award register (funding map), the PIC scorecard, the public event register (timeline), the EDA Tech Hub award file, USAspending obligations, and BLS QCEW establishment counts. Nothing on this page is fetched. The award register and the event register are as of 13 August 2026; the payment figures were read on 1 September 2026, and the federal prime-contract figures and establishment counts on 24 December 2026.",
   "row": "one award line in the coalition register, and one dated public commitment in the promise register. The two are never counted together.",
   "fetched": "2026-08-13",
   "as_of": "2026-12-24",
@@ -1042,10 +1042,16 @@
    "counted_in_rows_reason": "A row with no source document does not meet this register’s entry test (a date, an owner and a source document), so it is shown beside the register and excluded from every count on this page. Open Question 1 decides whether it becomes a row."
   },
   "goal_context": {
-   "establishments": 365,
+   "establishments": 412,
    "year": 2025,
-   "counties": 12,
-   "suppressed": 0,
+   "counties": 16,
+   "suppressed": 2,
+   "left_out": [
+    "Erie",
+    "Richland"
+   ],
+   "footprint": "PIC-18",
+   "footprint_n": 18,
    "naics": "326",
    "label": "Plastics & rubber products"
   }
@@ -1298,12 +1304,12 @@
  },
  "context": {
   "techhub_award": 51001413,
-  "background_rate": 41353615.428571425,
+  "background_rate": 41678752.71428572,
   "background_years": [
    2019,
    2025
   ],
-  "background_counties": 12,
+  "background_counties": 18,
   "defects": [
    {
     "figure": "The EDA award total behind the 4.9 percent share",

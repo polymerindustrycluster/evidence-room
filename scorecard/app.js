@@ -619,7 +619,7 @@ document.getElementById("talentsrc").innerHTML =
 
 /* Generated methodology box, then the closer. The page is not county-scoped as a whole —
    the award rows have no county at all — so no footprint banner is drawn; the two rows
-   that are county-scoped name PIC-12 in their own source cell. */
+   that are county-scoped name PIC-18 in their own label. */
 await PV.methodology({
   page: "scorecard",
   meta: D.meta,

@@ -9,6 +9,13 @@ in `CORRECTIONS.md`) and stays unlisted, reachable by direct URL, pending the ow
 decision on publication. The accountability page it links to for the outlay figures is
 also an unlisted draft.
 
+## Move to PIC-18 — 24 December 2026
+
+The two county-scoped rows in group D cover eighteen counties instead of twelve. Jobs read at
+least 22,696 (2024), not 18,594: BLS withholds Erie and Richland, so the count is a floor. Federal
+prime contracts average $41.7M a year, not $41.4M. No row PIC answers for changed. Dated notes
+below keep the twelve-county figures.
+
 ## Federal-context correction — 8 September 2026
 
 Was: group D printed $34.9M a year across all eight fiscal years, including unfinished
@@ -72,8 +79,8 @@ figure recomputed from public data; 7 are empty slots.
 | C | Materials-program credentials awarded, region | **33** | occupations (IPEDS) |
 | C | Completions of a PIC-funded training program | empty slot | PIC and APEX program records |
 | C | Member companies taking a program participant | empty slot | PIC program records |
-| D | Plastics and rubber jobs, PIC-12 | 18,594 | `_data/reference/occupations-pic12.json` (QCEW) |
-| D | Federal prime-contract obligations under chemical and plastics/rubber manufacturing codes | $41.4M a year, FY2019–FY2025, twelve counties | federal-money, before 24 December 2026 |
+| D | Plastics and rubber jobs, PIC-18 | at least 22,696 | `occupations/data/staffing-estimate.json` (QCEW) |
+| D | Federal prime-contract obligations under chemical and plastics/rubber manufacturing codes | $41.7M a year, FY2019–FY2025, eighteen counties | federal-money |
 | D | Ohio's national rank in plastics and rubber jobs | 1st | peers |
 
 ### Group B is an assignment test, not a payment test
@@ -120,7 +127,7 @@ Two fields are also missing on **every** row and are not this page's to invent:
 ## Rebuilding
 
 ```
-cd scorecard && python3 derive_scorecard.py       # fetches nothing; reads four sibling pages
+cd scorecard && python3 derive_scorecard.py       # fetches nothing; reads sibling pages' files
 cd .. && node tools/bundle.mjs scorecard
 node tools/verify.mjs scorecard
 node tools/collide.mjs scorecard
@@ -130,8 +137,8 @@ node tools/textsize.mjs --mobile scorecard
 ```
 
 `derive_scorecard.py` fetches nothing. It reads `funding-map/data/funding.json`,
-`federal-money/data/techhub.json`, `_data/reference/federal-pic12.json`,
-`occupations/data/viz-data.json`, `_data/reference/occupations-pic12.json` and `peers/data/peers.json`, and every claim re-runs
+`federal-money/data/techhub.json`, `federal-money/data/federal.json`,
+`occupations/data/viz-data.json`, `occupations/data/staffing-estimate.json` and `peers/data/peers.json`, and every claim re-runs
 against those same files rather than against the derived one alone, so a correction on a
 source page fails this page's gate instead of leaving a stale board number behind.
 
@@ -144,8 +151,8 @@ source page fails this page's gate instead of leaving a stale board number behin
   centrepiece is a table. That is deliberate: the argument is which cells are empty, and
   only a table shows an empty cell as empty.
 - No footprint banner. The page is not county-scoped as a whole (the award rows have no
-  county at all); the two rows that are county-scoped name PIC-12 in their own source
-  cell.
+  county at all); the two rows that are county-scoped name PIC-18 in their own
+  label.
 - **A data-integrity reading, now resolved upstream.** This page found that every one of
   the tracked degree programmes repeated its 2019 count under 2020 in
   `occupations/data/viz-data.json`, drew both columns pale, and read the 2021–2023 window
