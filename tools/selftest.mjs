@@ -1171,9 +1171,9 @@ const CASES = [
            "renders, not the inlined health.json, which the style gate does not read",
    inject: s => s.replace("<td>$41.24M in FY2025</td>", "<td>$41.24M in FY2025; FY2026 is still open</td>")},
 
-  {gate: "style", page: "churn", args: ["churn"], expect: /withdrawn:today:.*28 today/,
+  {gate: "style", page: "churn", args: ["churn"], expect: /withdrawn:today:.*26 today/,
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
-   inject: s => s.replace("about 28 in the year to 2025Q3.", "about 28 today.")},
+   inject: s => s.replace("about 26 in the year to 2025Q3.", "about 26 today.")},
 
   /* Re-anchored December 2026 (white hero, sentence-case question line in --muted). */
   {gate: "verify", page: "cluster-health", args: ["cluster-health"], expect: /eyebrow[^,]* 3\.06:1/,
