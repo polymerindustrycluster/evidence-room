@@ -1,7 +1,7 @@
 {
  "meta": {
-  "source": "BLS QCEW US000 annual files, own_code 5, NAICS 326+3252+3255, fetched 2026-08-30 by _data/build/fetch_mfg_baseline.py; the 2025 row re-read from the bureau on 2026-09-11 after its first publication was found revised.",
-  "why": "The H1 reports three falling years; this file is the tide, on the same three-code basis the regional count uses."
+  "source": "BLS QCEW annual averages for the United States (US000), private ownership, NAICS 326, 3252 and 3255, from the US rows of the wages page’s data file, retrieved 2026-12-24.",
+  "why": "The regional job count falls; this is the national count of the same three industries, so the two falls can be compared."
  },
  "trend": [
   {

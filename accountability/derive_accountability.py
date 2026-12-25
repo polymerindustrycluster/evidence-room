@@ -16,10 +16,16 @@ READS (never re-fetches)
   ../scorecard/data/scorecard.json        delivery, gaps, and the board's own empty rows
   ../timeline/data/timeline.json          the forward commitments and the R&D counts
   ../federal-money/data/techhub.json      the EDA award and its two instrument defects
-  ../_data/reference/federal-pic12.json  the background rate of routine federal money
-  ../_data/reference/lq-pic12.json       the establishment count behind one context line
+  ../federal-money/data/federal.json      the background rate of routine federal money
+  ../cluster-health/data/workplaces.json  the establishment count behind one context line
   data/promises.json                      the promise register, append-only, hand-seeded
   data/recipient_types.json               the recipient typing the upstream file lacks
+
+THE BUILD DATE IS AN INPUT
+  Two things here read today's date: generated_on, and the reason printed on a promise row
+  that has no reading, which changes when the period it is dated to begins and again when it
+  ends. A rebuild on a later day can therefore differ from the committed file with no input
+  changed. Rebuild and commit; it is not drift in the data (checked 2026-12-24).
 
 FAILS LOUDLY, NEVER QUIETLY
   A recipient with no typing, a promise row that is not a forward event, a vault row that
@@ -66,8 +72,8 @@ FM = load(WEB, "funding-map", "data", "funding.json")
 SC = load(WEB, "scorecard", "data", "scorecard.json")
 TL = load(WEB, "timeline", "data", "timeline.json")
 HUB = load(WEB, "federal-money", "data", "techhub.json")
-FED = load(WEB, "_data", "reference", "federal-pic12.json")  # PIC-12 until this page is re-derived
-LQ = load(WEB, "_data", "reference", "lq-pic12.json")  # PIC-12 until this page is re-derived
+FED = load(WEB, "federal-money", "data", "federal.json")
+WP = load(WEB, "cluster-health", "data", "workplaces.json")
 PR = load(HERE, "data", "promises.json")
 RT = load(HERE, "data", "recipient_types.json")
 
@@ -473,13 +479,18 @@ for line in LIST2:
             "promises a condition, so it must read 'on <event>'")
 
 # ------------------------------------------------- context, additionality, and defects
-def lq_cell(year, naics):
-    hits = [c for c in LQ["composite"] if c["year"] == year and c["naics"] == naics]
-    if len(hits) != 1:
-        die(f"expected one LQ composite cell for {year}/{naics}")
-    return hits[0]
-
-EST = lq_cell(2025, "326")
+# Both county-scoped figures are on PIC-18 (moved 2026-12-24). The workplace count is Cluster
+# health's, over all eighteen counties: BLS publishes a county's workplaces even in a year when it
+# withholds that county's jobs, so nothing is left out.
+for _name, _doc in (("federal.json", FED), ("workplaces.json", WP)):
+    if _doc["meta"]["footprint"]["key"] != "pic18":
+        die(f"{_name} is not on PIC-18, and the page says both figures are")
+EST_YEAR = 2025
+EST_N = WP["all_counties"][f"establishments_{EST_YEAR}"]
+if WP["naics"] != "326" or max(WP["years"]) != EST_YEAR or EST_N != int(EST_N):
+    die("the workplace file is not a whole NAICS 326 count for 2025")
+if len(WP["counties"]) + len(WP["left_out"]) != WP["meta"]["footprint"]["n"]:
+    die("the counties in the workplace file do not reconcile to eighteen")
 fy = list(range(2019, 2026))
 federal_closed = [r for r in FED["naics"] if r["fy"] in fy]
 if sorted({r["fy"] for r in federal_closed}) != fy:
@@ -519,15 +530,19 @@ DATA = {
                      f"The award register is as of {long_date(AS_OF)} and the event "
                      f"register as of {long_date(TL['meta']['asOf'])}")
                   + f"; the payment figures were read on "
-                  f"{long_date(OUTLAYS['as_of'])}, the federal prime-contract figures on "
-                  f"{long_date(FED['meta']['fetched'])} and the establishment counts on "
-                  f"{long_date(LQ['meta']['fetched'])}.",
+                  f"{long_date(OUTLAYS['as_of'])}, "
+                  + (f"and the federal prime-contract figures and establishment counts on "
+                     f"{long_date(FED['meta']['fetched'])}."
+                     if FED["meta"]["fetched"] == WP["meta"]["fetched"] else
+                     f"the federal prime-contract figures on "
+                     f"{long_date(FED['meta']['fetched'])} and the establishment counts on "
+                     f"{long_date(WP['meta']['fetched'])}."),
         "row": "one award line in the coalition register, and one dated public "
                "commitment in the promise register. The two are never counted together.",
         "fetched": AS_OF,
-        # Masthead date: the newest input read (the location-quotient file, 2026-09-11, at
+        # Masthead date: the newest input read (the 2026-12-24 PIC-18 files, at
         # the time of writing), not the award register's own date, which is AS_OF above.
-        "as_of": max(AS_OF, TL["meta"]["asOf"], FED["meta"]["fetched"], LQ["meta"]["fetched"],
+        "as_of": max(AS_OF, TL["meta"]["asOf"], FED["meta"]["fetched"], WP["meta"]["fetched"],
                      SC["meta"]["fetched"], FM["meta"]["asOf"]),
         "definition": "Money is attributed to PIC when it sits on an executed award line "
                       "naming the Greater Akron Chamber, the organisation that holds "
@@ -671,10 +686,10 @@ DATA = {
                         "floor": FLOOR, "floor_basis": PR["calibration"]["floor_basis"]},
         "unsourced_goal": PR["unsourced_goal"],
         "goal_context": {
-            "establishments": int(EST["estabs"]), "year": EST["year"],
-            "counties": EST["counties_counted"],
-            "suppressed": EST["counties_suppressed"],
-            "naics": EST["naics"], "label": EST["label"]},
+            "establishments": int(EST_N), "year": EST_YEAR,
+            "footprint": WP["meta"]["footprint"]["label"],
+            "footprint_n": WP["meta"]["footprint"]["n"],
+            "naics": WP["naics"], "label": "Plastics & rubber products"},
     },
     "reconcile": {
         "rows": RECONCILE,

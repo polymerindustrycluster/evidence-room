@@ -1,9 +1,9 @@
 # Cluster Health
 
-**Was the twelve counties' plastics and rubber job loss since 2022 a local slide or part of
+**Was the region's plastics and rubber job loss since 2022 a local slide or part of
 a national one?** Written for a Northeast Ohio economic-development director. Three charts:
 private NAICS 326 jobs against workplaces, indexed to 2022; the 2022–2025 change against
-Ohio, the US, the bordering states and all PIC-12 manufacturing; and the change in each
+Ohio, the US, the bordering states and all manufacturing in the same counties; and the change in each
 county.
 
 **Short shape, 13 December 2026.** The page no longer draws the five-measure view (the
@@ -17,35 +17,56 @@ below still governs `derive_health.py` and the five measures.
 Sources: no fetches. The five measures are recomputed from the shipped `data/*.json` of six
 pages. The jobs/workplaces story derives held QCEW by-area and by-industry annual files.
 
-## Jobs and workplaces, updated 8 September 2026
+## Region: PIC-18 since 24 December 2026
+
+The page covers PIC-18, the eighteen counties PIC adopted on 3 November 2026. The jobs and
+workplaces comparison counts the same fifteen counties in every year. BLS withholds NAICS 326
+jobs in Columbiana (2022 and 2023), Erie (every year) and Richland (every year but 2023), so
+those three are left out of every year; `workplaces.json` lists them in `left_out`.
+
+**The finding weakened.** The fifteen fell 8.3%, Ohio 7.1%. The Census, which publishes
+Richland and Columbiana, has Richland rising from 936 to 1,495 jobs between the first three quarters
+of 2022 and 2025 and Columbiana falling from 825 to 639. Together that is enough to close the
+1.2-point gap (`census_left_out` in `workplaces.json`, from the Churn page's `qwi_bench.json`). Do not write that the region fell faster than Ohio
+without naming the fifteen counties. Claim `richland-could-close-the-ohio-gap` holds this.
+Huron's gain of 265 is the other sensitive cell: without it the other fourteen fell 9.9%.
+
+**Why the old files did not rebuild.** On the twelve-county inputs every number in
+`health.json` already matched; `mirror_fix_patch.py` had added text after each run, and no
+script wrote `tide.json`. `derive_health.py` now writes both whole. The fresh pull of
+24 December 2026 matched all 132 twelve-county job and workplace pairs. It moved three 2025
+cells in states not re-read in September: Indiana jobs 37,826 to 37,829, Kentucky workplaces
+312 to 316, and Michigan workplaces 816 to 812.
+
+## Jobs and workplaces, updated 24 December 2026
 
 **Re-read 12 September 2026.** The Bureau of Labor Statistics revised its 2025 annual
-averages after first publication. The 2025 rows for Ohio, the United States and the twelve
-counties were re-read from the bureau on 11 September 2026. 80 of 154 cells moved. The five
-bordering states were not re-read. The figures in this README and on the page follow the
-re-read. `CORRECTIONS.md` carries the full entry.
+averages after first publication. The 2025 rows for Ohio, the United States and the first
+twelve counties were re-read from the bureau on 11 September 2026. 80 of 154 cells moved. The five
+bordering states were not re-read until 24 December 2026. `CORRECTIONS.md` carries the full entry.
 
-Private NAICS 326, PIC-12, annual averages: 19,811 jobs and 361 establishments in 2022;
-17,770 jobs and 365 establishments in 2025. Jobs fell 10.3%, establishments rose 1.1%.
-The complete 2015–2025 series contains 132 disclosed county-year observations.
-Over the full decade, both jobs and establishments fell (19,368 / 385 in 2015).
+Private NAICS 326, fifteen PIC-18 counties, annual averages: 22,918 jobs and 401
+establishments in 2022; 21,016 jobs and 405 establishments in 2025. Jobs fell 8.3%,
+establishments rose 1.0%. In all eighteen counties establishments went from 412 to 420.
+The complete 2015–2025 series contains 165 disclosed county-year observations.
+Over the full decade, both jobs and establishments fell (22,483 / 419 in 2015).
 Both also fell in 2024–2025. “Roughly stable workplaces” describes the recent three-year
 window, not a continuous rise or the full decade.
 
-2022 is the job peak across all eleven observations; the establishment minimum is 357
+2022 is the job peak across all eleven observations; the establishment minimum is 394
 in 2021. The recent window starts three consecutive annual job declines. From the
-pre-pandemic 2019 baseline to 2025, jobs fell 9.6% and establishments moved from 364 to
-365. The page exposes both windows and the full decade, rather than treating 2022 as a
-neutral long-run baseline. PIC-12 establishment growth of 1.1% in 2022–2025 trails Ohio
+pre-pandemic 2019 baseline to 2025, jobs fell 7.4% and establishments moved from 402 to
+405. The page exposes both windows and the full decade, rather than treating 2022 as a
+neutral long-run baseline. Establishment growth of 1.0% in 2022–2025 trails Ohio
 (8.1%) and the United States (4.3%).
 
 The same industry lost jobs in Ohio (7.1%) and nationally (6.2%) over 2022–2025, while
 establishments increased. All five states bordering Ohio are shown as geographic context,
 selected before inspecting their changes; stable state geography avoids metro-boundary
-changes. PIC-12 jobs fell faster than each of them. This is not a matched-peer or causal
-experiment. A separate NAICS 31–33 row shows PIC-12 manufacturing jobs fell 1.6%.
+changes. Jobs in the fifteen counties fell faster than each of them. This is not a matched-peer or causal
+experiment. A separate NAICS 31–33 row shows manufacturing jobs in the same fifteen counties fell 1.7%.
 
-Eight counties lost jobs and four gained. Summit's decline was largest: 4,340 to 3,824,
+Nine counties lost jobs and six gained. Summit's decline was largest: 4,340 to 3,824,
 with establishments rising 74 to 76. This is a county total, not a panel of the same plants.
 Establishments are rounded annual averages of quarterly counts, not unique companies.
 County establishment gains and losses are shown beside the regional net; they are
@@ -62,11 +83,10 @@ python -m unittest discover -s cluster-health -p test_workplaces.py
 
 This mode writes only `data/workplaces.json`. Source-specific transformation lives in
 `derive_workplaces.py`; it fails on missing, duplicate, withheld or nonpositive required
-cells and checks local jobs against `_data/reference/wages-pic12.json`. Source hashes, county cells, six alternate
+cells and checks local jobs against `wages/data/wages.json`. Source hashes, county cells, six alternate
 windows per comparator, and selection rules ship in the derived file. By-area and
-by-industry extracts agree on 154 overlapping area-years for jobs and establishments.
-The latter is dated 2026-08-14; the former has no recorded retrieval timestamp. Agreement
-between held files is not an upstream revision audit.
+by-industry extracts agree on 187 overlapping area-years for jobs and establishments.
+Both were downloaded on 24 December 2026.
 
 [BLS annual-file documentation](https://www.bls.gov/cew/downloadable-data-files.htm)
 states annual averages are provided only for entire years. The 2025 annual bulletin
@@ -93,38 +113,37 @@ claims.json         Falsifiable assertions, all re-run on every build
 
 ## The five measures, and where each one comes from
 
-Federal integration corrected 8 September 2026: FY2025 prime-contract obligations are
-$41.22M, against $25.01M in FY2024, up $16.21M (65%) in 2025 dollars. The closed-year
-FY2019–FY2025 average is $41.4M, with a $20.48M low in FY2023 and a $59.89M high in
+Federal integration corrected 8 September 2026, figures on PIC-18 since 24 December 2026: FY2025 prime-contract obligations are
+$41.24M, against $25.33M in FY2024, up $15.91M (63%) in 2025 dollars. The closed-year
+FY2019–FY2025 average is $41.7M, with a $21.03M low in FY2023 and a $60.33M high in
 FY2019. The signed awards, $51.3M in 2025 dollars ($51.0M at face value), are therefore 1.2 years of ordinary contract
 obligations. The latest move is 1.05 times the median earlier annual move and beats
-three of five earlier moves. Four of the five health measures now move more than their
-own prior median; degrees are the exception.
+three of five earlier moves. Three of the five health measures now move more than their
+own prior median; pay and degrees are the exceptions.
 
 These replace $38.98M for FY2025, $22.54M for FY2024, a $36.6M baseline and a 1.4-year
 award comparison. Complete federal category pagination and the corrected CPI input
-changed the figures. The producer reads `_data/reference/federal-pic12.json`, the last
-twelve-county file the federal page published (24 December 2026); the
+changed the figures. The producer reads `federal-money/data/federal.json`; the
 [federal-money article](../federal-money/) documents acquisition and inflation changes.
 Scope is prime contracts, award types A–D, NAICS 325 and 326, reported place of
-performance in PIC-12. These are signed obligations including de-obligations, not
+performance in PIC-18. These are signed obligations including de-obligations, not
 outlays. Calendar-year CPI approximates fiscal-year prices; the 2025 index uses eleven
 published months because October is unavailable, and FY2026 carries that index.
 FY2026 remains excluded from the closed-year average and standing.
 
 | Tile | Measure | Source page | Source file |
 | --- | --- | --- | --- |
-| Scale | Jobs in NAICS 3252 + 3255 + 326, PIC-12 | `wages/` (twelve-county snapshot) | `_data/reference/wages-pic12.json` |
+| Scale | Jobs in NAICS 3252 + 3255 + 326, PIC-18 | `wages/` | `data/wages.json` |
 | Distinctiveness | Employment share against the national share | `location-quotient/` | `data/lq.json` |
-| Job quality | Pay against the county, and against the same industry nationally | `wages/` (twelve-county snapshot) | `_data/reference/wages-pic12.json` |
+| Job quality | Pay against the county, and against the same industry nationally | `wages/` | `data/wages.json` |
 | Talent supply | Polymer degree completions at two universities (Akron, Case Western) | `occupations/` | `data/viz-data.json` |
-| Capital | Federal awards written into signed awards, and routine contracting | `funding-map/`, `_data/reference/` | `data/funding.json`, `federal-pic12.json` |
+| Capital | Federal awards written into signed awards, and routine contracting | `funding-map/`, `federal-money/` | `data/funding.json`, `data/federal.json` |
 
 The revision calibration in the tinted band comes from `revisions/data/revisions.json`.
 
 ## W4 reader furniture, 2026-10-07
 
-The eyebrow is the hub's question, "Are jobs and workplaces moving together?". The 17,770
+The eyebrow is the hub's question, "Are jobs and workplaces moving together?". The 21,016
 total links to the hub's job-count table from inside the table block under the first chart,
 because on its hero card, or after the lede above the chart, the link would push the first
 chart past its cold-open ceiling (no headroom at 1440). The hero cards carry no scope chip
@@ -136,20 +155,14 @@ in claims.json (`glossary`, `plant`).
 ## Rebuild
 
 ```
-python3 ../_data/build/qcew_2025_vintage_patch.py   # stamps the 2025 QCEW re-read into workplaces.json and lq.json; idempotent
-python3 derive_health.py          # from anywhere; writes data/health.json
-python3 ../_data/build/mirror_fix_patch.py   # REQUIRED: re-applies the IPEDS mirror correction
+python3 derive_health.py          # from anywhere; writes data/health.json and data/tide.json
 node ../tools/bundle.mjs cluster-health
 ```
 
-The vintage patch runs first because the dashboard takes its data-as-of date from its
-inputs; without it the dashboard dates the re-read 2025 rows to the August fetch.
-
-**`derive_health.py` alone does not reproduce the shipped file.** The Talent tile carries
-the IPEDS mirror correction, which `_data/build/mirror_fix_patch.py` applies on top and
-which the deriver knows nothing about. Running the deriver by itself silently reverts the
-talent standing to ten mis-filed years and drops the `source_correction` block. The patch
-is idempotent, so running it after every derive is safe and skipping it is not.
+`derive_health.py` alone reproduces the shipped files since 24 December 2026. It reads the
+corrected degree series and its `source_correction` note from the occupations file, so no
+patch step follows it. It stops if the wages, concentration and federal files are not all on
+the same region.
 
 `derive_health.py` fetches nothing and reads nothing outside this repository. If a source
 page's data changes, re-run it, then re-run the claims: **the assertions re-derive their
@@ -169,16 +182,16 @@ fails the gate rather than shipping.
   the page is either the measure's own past or the national share. If PIC ever sets a
   target, that is a new field and a new sentence, not a re-reading of these.
 - **Two of the five tiles read their LEVEL and their MOVEMENT on different bases, and say
-  so.** Scale reports every county figure the bureau published (24,032) and measures the
-  move on the counties published in every year (23,459). Distinctiveness does the same
-  from 2026-09-01: the level is the published composite (5.96x) and the move and the range
+  so.** Scale reports every county figure the bureau published (28,256) and measures the
+  move on the counties published in every year (26,705). Distinctiveness does the same
+  from 2026-09-01: the level is the published composite (5.72x) and the move and the range
   are the five counties published in all eleven years (7.68x). The two are readings on
   different geographies, neither is a correction of the other, and neither may be quoted
   without its basis. **Why it changed:** `lq.json`'s composite divides the jobs of the
-  counties that report by the workforce of all twelve, because BLS withholds an industry
+  counties that report by the workforce of all eighteen, because BLS withholds an industry
   cell and never a county's total employment. So the published ratio sags whenever
   disclosure thins, and this tile had been reading that sag as economics. Paint's 2025
-  "fall" from 6.40x to 5.96x is Lorain going withheld; on the counties published in both
+  "fall" from 6.13x to 5.72x is Lorain going withheld; on the counties published in both
   years the composite rose, and on the fixed five it reached an eleven-year high. The
   movement chart's longest bar was that artefact and is now employment.
 - **STANDING and MOVEMENT are two questions and the page keeps them in two bands.** The
@@ -190,15 +203,15 @@ fails the gate rather than shipping.
   measure the page itself says has no better end. Neither chart may be described as a
   verdict on the cluster, and the five are never combined into one, because a composite
   needs weights nobody has set.
-- **A position in a range is not a grade, and Job quality is the standing proof.** It sits
-  at the top of its own eleven-year range and its median county-industry average wage
+- **A position in a range is not a grade, and Job quality is the standing proof.** It sat
+  at the top of its own eleven-year range on PIC-12, stands fourth highest on PIC-18, and its median county-industry average wage
   ratio is below national industry parity
-  in every one of those years. Claim `standing-pay-top-of-range-is-not-parity` fails the
+  in every one of those years. Claim `standing-pay-range-is-not-parity` fails the
   build if the ratio ever reaches 1.0, at which point the note that uses this row as its
   worked example has to be rewritten rather than left standing.
 - **Pay ratios describe county-industry averages, not a typical worker.** The unweighted
-  medians use the 24 published pairings for NAICS 3252, 3255 and 326: 1.24 times the county
-  all-industry average and 0.90 times the national industry average. Twenty pairings exceed
+  medians use the 29 published pairings for NAICS 3252, 3255 and 326: 1.21 times the county
+  all-industry average and 0.86 times the national industry average. Twenty-four pairings exceed
   their county baseline; five meet or exceed their national industry baseline. The linked
   wages story uses six tracked codes and has a different median.
 - **Merit direction is DECLARED in `derive_health.py`, never inferred from the data.**
@@ -206,14 +219,14 @@ fails the gate rather than shipping.
   grey. Claim `standing-merit-is-declared-not-inferred` fails if a fifth appears or if any
   measure's better end becomes the low one, because the axis states the rule once for the
   whole chart.
-- **Two totals for one year, both correct, each labelled.** `24,032` is every county
-  figure BLS published for 2025; `23,459` is the 21 figures published in every year since
+- **Two totals for one year, both correct, each labelled.** `28,256` is every county
+  figure BLS published for 2025; `26,705` is the 24 figures published in every year since
   2015, and it is the only basis that supports the three-year fall. A level and a trend
   need different bases. Neither is a correction of the other and neither may travel
   without its basis named; claim `two-bases-for-the-same-year` holds both.
 - **Three of the five measures are built from county cells that BLS withholds.** The
   disclosed set changes year to year, so the SCALE direction is read from the balanced
-  panel (the 21 industry-county cells present in all eleven years), never from the raw
+  panel (the 24 industry-county cells present in all eleven years), never from the raw
   annual totals. The level printed is the disclosed total and is a floor.
 - **The resin driver on the Scale tile is partly a disclosure event.** A county returned
   to disclosure between the two years, from four to five, so part of the +465 is the
@@ -221,10 +234,9 @@ fails the gate rather than shipping.
   `scale-drivers` guards the disclosed-county counts precisely so that sentence cannot
   survive the counts changing.
 - **The Talent tile never divides completions by openings.** The completions are three
-  named universities; the only openings estimate available is a state projection for an
-  eighteen-county region. Two footprints, so the ratio is a fiction and the tile prints
-  both levels side by side instead. If a projection on the twelve counties ever ships,
-  compute the ratio and delete this note.
+  named universities; the only openings estimate available is a state projection for its
+  JobsOhio Northeast region. Two footprints, so the ratio is a fiction and the tile prints
+  both levels side by side instead. Graduates can work anywhere, so do not compute the ratio.
 - **IPEDS 2019 and 2020 carry an identical count for every one of the thirteen programs.**
   That is a property of the source file, not of the schools. Claim
   `talent-two-years-identical` holds it, and it should be resolved upstream in
@@ -288,7 +300,7 @@ beats) is the product. Any change to it is dated and explained here, never silen
 - **No measure of output, productivity, exports, private investment or company
   formation.** No page in this room ships one yet, and five measures are not the health of
   an economy. The page says so in its own limitations.
-- **The local half of the Job quality tile has no shipped history.** `_data/reference/wages-pic12.json` carries
+- **The local half of the Job quality tile has no shipped history.** `wages/data/wages.json` carries
   the county all-industry ratio for the latest year only, so only the national side gets a
   movement band. Adding the ratio to the wages trend rows would close it.
 - **The revision band for employment, degrees and spending is unmeasured.** Assembling

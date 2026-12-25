@@ -3,6 +3,14 @@
  "pages": {
   "accountability": [
    {
+    "id": "2026-12-24-9",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Scorecard and Accountability move their regional figures from PIC-12 to PIC-18, scorecard, accountability",
+    "first": "The regional figures on these two unlisted pages now cover PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-24-1",
     "date": "2026-12-24",
     "kind": "data",
@@ -731,6 +739,14 @@
    }
   ],
   "cluster-health": [
+   {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
    {
     "id": "2026-12-24-5",
     "date": "2026-12-24",
@@ -1741,6 +1757,14 @@
   ],
   "index": [
    {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
+   {
     "id": "2026-12-24-7",
     "date": "2026-12-24",
     "kind": "data",
@@ -2030,6 +2054,14 @@
    }
   ],
   "key-figures": [
+   {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
    {
     "id": "2026-12-24-7",
     "date": "2026-12-24",
@@ -3556,6 +3588,14 @@
   ],
   "scorecard": [
    {
+    "id": "2026-12-24-9",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Scorecard and Accountability move their regional figures from PIC-12 to PIC-18, scorecard, accountability",
+    "first": "The regional figures on these two unlisted pages now cover PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 2
+   },
+   {
     "id": "2026-12-24-5",
     "date": "2026-12-24",
     "kind": "data",
@@ -3734,6 +3774,14 @@
    }
   ],
   "sources": [
+   {
+    "id": "2026-12-24-8",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Cluster health moves from PIC-12 to PIC-18, cluster-health, index, key-figures, sources",
+    "first": "The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 4
+   },
    {
     "id": "2026-12-24-7",
     "date": "2026-12-24",

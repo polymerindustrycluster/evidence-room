@@ -97,7 +97,7 @@ def jobcounts_html(jc: dict) -> str:
         for r in jc["rows"])
     return (f'<div class="pv-jobcounts-mount" id="{jc["anchor"]}"><div class="pv-jobcounts-scroll">'
             '<table class="pv-jobcounts">\n'
-            f'<caption>Why the job counts differ: {n} totals, for twelve counties unless the row says eighteen</caption>\n'
+            f'<caption>Why the job counts differ: {n} totals, all from the eighteen PIC-18 counties</caption>\n'
             f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody></table></div></div>")
 
 
@@ -779,7 +779,7 @@ def cluster_health_regions(health: dict, places: dict) -> dict[str, str]:
                                         ["Geography / industry", "Jobs change, 2022–2025", "Establishments change, 2022–2025"],
                                         [(f'{g["name"]} / {g["naics"]}', signed(g["windows"][0]["jobs_pct"]),
                                           signed(g["windows"][0]["establishments_pct"])) for g in places["groups"]]),
-        "workplaces-county-rows": table("workplaces-county-rows", "All twelve county contributions",
+        "workplaces-county-rows": table("workplaces-county-rows", "Job and workplace change, by county",
                                         ["County", "Jobs, 2022", "Jobs, 2025", "Job change", "Establishments, 2022", "Establishments, 2025"],
                                         [(r["name"], n(r["jobs_2022"]), n(r["jobs_2025"]), js(r["jobs_change"]),
                                           n(r["establishments_2022"]), n(r["establishments_2025"])) for r in places["counties"]]),

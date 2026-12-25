@@ -11,7 +11,7 @@ Both the industry-year series and the company register were downloaded on 24 Dec
 ## Move to PIC-18, 24 December 2026
 
 The page covers eighteen counties instead of twelve. The last twelve-county file is kept in
-`_data/reference/federal-pic12.json`, which Cluster health, Scorecard, Accountability, Sources and
+`_data/reference/federal-pic12.json`, which Sources and
 the front page's county check still read. Figures in the dated notes below are for the twelve counties.
 
 The twelve-county download was repeated first. Of 200 industry totals in finished years, five had

@@ -10,6 +10,15 @@ Newest first. Every entry names the date, what changed in the reading, and what 
 
 ---
 
+## 2026-12-24 — the two regional figures move to PIC-18
+
+- The federal contract average and the workplace count now cover eighteen counties. The old and
+  new figures are in `CORRECTIONS.md`. Upstream vintages read: USAspending obligations and BLS
+  QCEW establishment counts, both 2026-12-24.
+- Two promise rows changed their reason with the calendar, not with a reading: F11's date,
+  9 October 2026, has passed unread, and F16's quarter has begun. The register read due on
+  30 September 2026 is still not recorded here.
+
 ## 2026-09-30 — the state grant's grantee confirmed; a figure corrected
 
 - PIC confirmed that the Greater Akron Chamber is the grantee of record on the state grant,
