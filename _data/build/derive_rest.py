@@ -1,7 +1,7 @@
 """Derive the remaining five prototype datasets from the raw pulls in this folder.
 
 WHAT A ROW IS, per source — these never share an axis:
-  qwi.json     one (county, year, quarter) cell of Census QWI, NAICS 326.
+  qwi_bench.json  one (county, year, quarter) cell of Census QWI, NAICS 326 (derive_churn.py).
                Emp = jobs on the first day of the quarter. HirA/Sep = FLOWS of jobs
                during the quarter, so they are not comparable to a stock.
   eia.json     one (series, month) price. Units differ per series and are NOT unified.
@@ -12,7 +12,6 @@ WHAT A ROW IS, per source — these never share an axis:
   qcew.json    one (year, area, NAICS) annual average; emp counts jobs.
 """
 import json, os, collections, statistics as st
-from footprints import PIC12, META
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEB = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -27,87 +26,10 @@ def out(artifact, name, obj):
     print(f"  {artifact}/data/{name}  {round(os.path.getsize(p)/1024)} KB")
 
 
-# FEDERAL-data pages: PIC-12. QWI and QCEW are keyed on the 3-digit county code.
-FOOTPRINT = "pic12"
-NEO = {c[2:]: n for c, n in PIC12.items()}
-
 # ------------------------------------------------------------------ 1. CHURN
-print("churn")
-# FILTER TO THE FOOTPRINT. qwi.json deliberately holds BOTH footprints so either can be
-# computed from one pull — 12 PIC-12 counties plus the 4 that only NEO-14 has. This block
-# summed every row, so the headline churn totals were a 14-county mixture while the banner
-# and the claim both said PIC-12. Caught only because a refetch changed the numbers and an
-# assertion failed; nothing else on the page would have shown it.
-_all = load("qwi.json")["rows"]
-q = [r for r in _all if r["county"] in NEO]
-_have = {r["county"] for r in q}
-assert _have == set(NEO), (
-    f"churn: qwi.json does not cover {FOOTPRINT}. missing={sorted(set(NEO) - _have)} "
-    f"— run fetch_footprint.py. A partial footprint must fail the build, not publish a "
-    f"total that silently means something else.")
-print(f"  filtered {len(_all)} rows -> {len(q)} across {len(_have)} {FOOTPRINT} counties")
-byq = collections.defaultdict(lambda: {"emp": 0, "hires": 0, "seps": 0,
-                                       "counties": 0, "missing": 0})
-for r in q:
-    k = (r["year"], r["quarter"])
-    c = byq[k]
-    if r["emp"] is None or r["hires"] is None or r["seps"] is None:
-        c["missing"] += 1
-        continue
-    c["emp"] += r["emp"]; c["hires"] += r["hires"]; c["seps"] += r["seps"]
-    c["counties"] += 1
-quarters = [{"year": y, "q": qq, **v,
-             "net": v["hires"] - v["seps"],
-             # churn = average of the two flows over the stock; the standard measure
-             "churn_rate": round(((v["hires"] + v["seps"]) / 2) / v["emp"], 4) if v["emp"] else None}
-            for (y, qq), v in sorted(byq.items()) if v["counties"] > 0]
-# A quarter QWI has not published yet is dropped, never drawn as a zero.
-county_latest = collections.defaultdict(dict)
-for r in q:
-    county_latest[(r["year"], r["quarter"])][r["county"]] = r
-# Only quarters QWI has actually published — otherwise the newest, empty quarter makes
-# every county look as if it had a withheld period.
-published = {(x["year"], x["q"]) for x in quarters}
-last4 = [k for k in sorted(county_latest) if k in published][-4:]
-per_county = []
-for c, name in NEO.items():
-    h = s = e = 0; miss = 0
-    for k in last4:
-        r = county_latest[k].get(c)
-        if not r or r["emp"] is None or r["hires"] is None or r["seps"] is None:
-            miss += 1; continue
-        h += r["hires"]; s += r["seps"]; e = max(e, r["emp"])
-    per_county.append({"county": name, "hires": h, "seps": s, "emp": e,
-                       "quarters_missing": miss,
-                       "churn_rate": round(((h + s) / 2) / (e * 4), 4) if e else None})
-out("churn", "churn.json", {
-    # NOT SEASONALLY ADJUSTED, and this line said the opposite until 2026-09-01. The API
-    # path is timeseries/qwi/sa, where "sa" is the SEX-BY-AGE table and not seasonal
-    # adjustment; adjustment is the separate `seasonadj` parameter, whose default is U
-    # (unadjusted). fetch_rest.qwi() never sets it. Checked against the API rather than
-    # read off the path: all 55 shipped quarters match seasonadj=U exactly, and
-    # seasonadj=S returns HTTP 204 for NAICS 326 at this geography, so no adjusted series
-    # exists to have been fetched. The winter/summer swing is still in these numbers,
-    # which is what the trailing four-quarter averages on the page are for.
-    "meta": {"status": "PUBLISHED",
-             "source": "U.S. Census Quarterly Workforce Indicators (QWI), not seasonally adjusted",
-             # Masthead date: the newest input this page reads. Today that is bench.json,
-             # the page's other file; run derive_churn_bench.py first.
-             "fetched": json.load(open(os.path.join(WEB, "churn", "data", "bench.json"),
-                                       encoding="utf-8"))["meta"]["fetched"],
-             "naics": "326, plastics and rubber products manufacturing",
-             "row": "one quarter summed across twelve counties, or one county across four "
-                    "quarters; Emp is a STOCK at quarter start, hires and separations are "
-                    "FLOWS during the quarter, so they never share an axis with employment",
-             "geography": f"the {META[FOOTPRINT]['n']} {META[FOOTPRINT]['label']} counties, summed",
-             "footprint": META[FOOTPRINT],
-             "span": [f"{quarters[0]['year']}Q{quarters[0]['q']}",
-                      f"{quarters[-1]['year']}Q{quarters[-1]['q']}"],
-             "note": "A quarter's totals exclude counties QWI withheld; counties_counted "
-                     "says how many of the twelve are in each sum."},
-    "quarters": quarters, "counties": per_county})
-print(f"  {len(quarters)} quarters, "
-      f"{quarters[0]['year']}Q{quarters[0]['q']}–{quarters[-1]['year']}Q{quarters[-1]['q']}")
+# Its own script since 2026-12-24: the page is on PIC-18, the ones left here are not.
+from derive_churn import derive as derive_churn
+out("churn", "churn.json", derive_churn(load("qwi_bench.json")))
 
 # ------------------------------------------------------------- 2. COST SCISSORS
 print("cost-scissors")

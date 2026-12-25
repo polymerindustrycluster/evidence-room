@@ -1,6 +1,13 @@
 {
   "_about": "Phrasings a published correction withdrew. tools/style.mjs fails a page that prints one again, outside a dated correction note (a block whose text carries 'Correction, <date>' or 'Corrected <date>' before the match) or a mention in curly double quotes. Patterns are JavaScript regular expressions, matched case-insensitively against the rendered text and, since 2026-10-04, against every link's href, so a withdrawn citation cannot return as an address. When you publish a correction, add its withdrawn wording here; 'correction' names the CORRECTIONS.md entry.",
   "withdrawn": [
+    {"pages": ["churn", "index", "key-figures"], "pattern": "Quarterly turnover averaged about one job in ten", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
+    {"pages": ["churn", "index", "key-figures"], "pattern": "turned over 10\\.8% of its jobs", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
+    {"pages": ["churn", "index", "key-figures"], "pattern": "Almost all the rise since 2012 came from jobs ending", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
+    {"pages": ["churn", "index", "key-figures"], "pattern": "more jobs have ended than started since 2023", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
+    {"pages": ["churn", "index", "key-figures"], "pattern": "yet the headcount fell by 719", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
+    {"pages": ["churn", "index", "key-figures"], "pattern": "Trumbull ranks highest on the smallest base", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
+    {"pages": ["churn", "index", "key-figures"], "pattern": "Hiring falls nearly tenfold with age", "correction": "2026-12-24 Churn moves from PIC-12 to PIC-18"},
     {"pages": ["federal-money"], "pattern": "a \\$41\\.4 ?M(?:illion)? annual average|of the \\$329\\.5 ?M|58% of \\$313\\.6 ?M|as low as \\$20\\.5 ?M", "correction": "2026-12-24 Federal money moves from PIC-12 to PIC-18"},
     {"pages": ["federal-money"], "pattern": "contracts? (?:for|under) [^.]{0,80}twelve Northeast Ohio counties", "correction": "2026-12-24 Federal money moves from PIC-12 to PIC-18"},
     {"pages": ["peers"], "pattern": "The twelve PIC counties held", "correction": "2026-12-24 Rankings move from PIC-12 to PIC-18"},

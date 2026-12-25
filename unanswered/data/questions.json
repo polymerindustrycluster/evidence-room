@@ -140,7 +140,7 @@
    "checked": "The lookup compared jobs held by workers aged 55 or older in resin, coatings, plastics and rubber. It covered 2014 and April 2025 through March 2026. In the later period, the polymer share falls below that of other local factories if county counts add exactly to Ohio totals. Even fully reported county counts can sum to a different total. Withheld counts also leave the comparison with the rest of Ohio open. The pinned Atlas raw store lacks the county inputs.",
    "reopen": "Age counts for the missing county and industry cells in both periods, on the same basis as the state totals.",
    "page": "churn",
-   "label": "Churn reports age for plastics and rubber jobs in the former 12-county footprint."
+   "label": "Churn reports age for plastics and rubber jobs in seventeen of the eighteen counties."
   },
   {
    "id": "U11",

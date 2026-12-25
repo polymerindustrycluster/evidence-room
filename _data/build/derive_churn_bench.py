@@ -7,17 +7,18 @@ one window, the same ranking recomputed on four other windows so the position ca
 to persist rather than asserted, the eight age bands with their shares published as
 BRACKETS rather than points, and the retirement arithmetic labelled as the estimate it is.
 
-  python3 _data/build/derive_churn_bench.py
+  python3 _data/build/derive_churn_bench.py          (after derive_churn.py)
 
 WHAT ONE ROW IS.
   `windows.<name>.rows[]` - one geography over one window: employment summed across that
   window's quarters, hires and separations summed over the same quarters, and the three
-  rates that follow, sorted fastest first. The region is the twelve PIC-12 counties summed;
+  rates that follow, sorted fastest first. The region is the seventeen published PIC-18 counties
+  summed (Erie is withheld);
   a state is that state published as one unit. Comparable because `aggregation_check`
   measures the only thing that could make them incomparable, and finds it small. A
   geography that cannot cover every quarter of a window is left OUT of that window rather
   than ranked on fewer quarters, and its absence is in `coverage`.
-  `age.<window>.bands[]` - one QWI age band summed over twelve counties and four quarters.
+  `age.<window>.bands[]` - one QWI age band summed over seventeen counties and four quarters.
   `share` is of the DISCLOSED band total, never of the all-ages control, and both are
   carried so a reader can see the gap.
 
@@ -77,7 +78,7 @@ def summed(cells, qs):
     return {"quarters": len(rows), "emp": e, "hires": h, "seps": s,
             "hire_rate": round(h / e, 5), "sep_rate": round(s / e, 5),
             "churn_rate": round(((h + s) / 2) / e, 5),
-            "gap_pts": round((s - h) / e * 100, 3)}
+            "gap_pts": round((s - h) / e * 100, 5)}
 
 
 def window(qs):
@@ -88,7 +89,7 @@ def window(qs):
             rows.append({"geo": f, "name": s["name"], "abbr": s["abbr"],
                          "kind": "state", **v})
     v = summed(REGION_Q, qs)
-    rows.append({"geo": "pic12", "name": REGION, "abbr": "PIC-12", "kind": "region", **v})
+    rows.append({"geo": "pic18", "name": REGION, "abbr": "PIC-18", "kind": "region", **v})
     rows.sort(key=lambda r: -r["churn_rate"])
     return rows
 
@@ -109,7 +110,7 @@ for k, (label, qs) in WINDOWS.items():
         "rank": rank, "of": len(rows), "states": len(states),
         "faster": sum(1 for r in states if r["churn_rate"] > me["churn_rate"]),
         "slower": sum(1 for r in states if r["churn_rate"] < me["churn_rate"]),
-        "state_median_churn": round(median, 5), "state_median_gap_pts": round(gmed, 3),
+        "state_median_churn": round(median, 5), "state_median_gap_pts": round(gmed, 5),
         "gap_rank": sorted(rows, key=lambda r: -r["gap_pts"]).index(me) + 1,
     }
 
@@ -144,9 +145,8 @@ for win, blob in B["age"].items():
                   "hires": sum(b["hires"] for b in old),
                   "seps": sum(b["seps"] for b in old)}}
 
-# The hire-rate ladder, measured across the bands that are solidly measured. A01 is 11 of
-# 48 cells and fewer than a hundred job-quarters; quoting its rate as the top of the range
-# would headline the thinnest cell on the page.
+# The hire-rate ladder, across the solidly measured bands. A01 rests on the fewest cells and
+# jobs; quoting its rate as the top of the range would headline the thinnest cell on the page.
 now = age["now"]
 solid = [b for b in now["bands"] if b["cells"] >= b["cells_expected"] * 0.8]
 top = max(solid, key=lambda b: b["hire_rate"])
@@ -155,8 +155,11 @@ ladder = {"top": top["band"], "top_label": top["label"], "top_rate": top["hire_r
           "bottom": bot["band"], "bottom_label": bot["label"], "bottom_rate": bot["hire_rate"],
           "multiple": round(top["hire_rate"] / bot["hire_rate"], 2),
           "thin_bands": [b["band"] for b in now["bands"] if b not in solid],
-          "sep_exceeds_hire_from": next(b["band"] for b in now["bands"]
-                                        if b["sep_rate"] > b["hire_rate"])}
+          # the band from which every older band also ends more jobs than it starts; a single
+          # younger band can cross and cross back
+          "sep_exceeds_hire_from": next(
+              b["band"] for i, b in enumerate(now["bands"])
+              if all(x["sep_rate"] > x["hire_rate"] for x in now["bands"][i:]))}
 
 # ------------------------------------------------------------ RETIREMENT, ESTIMATED
 QS = len(WINDOWS["now"][1])
@@ -193,7 +196,7 @@ retirement = {
 
 out = {"meta": {**B["meta"],
                 "row": "compare/windows: one geography summed over one window's quarters. "
-                       "age: one QWI age band summed over the twelve counties and the "
+                       "age: one QWI age band summed over the seventeen published counties and the "
                        "window's quarters.",
                 "estimate": retirement["assumption"],
                 "producer": "_data/build/fetch_qwi_bench.py -> derive_churn_bench.py"},

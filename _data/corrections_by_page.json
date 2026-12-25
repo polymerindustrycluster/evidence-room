@@ -530,6 +530,14 @@
   ],
   "churn": [
    {
+    "id": "2026-12-24-7",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Churn moves from PIC-12 to PIC-18, churn, index, key-figures, sources, unanswered",
+    "first": "The churn page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-14-4",
     "date": "2026-12-14",
     "kind": "data",
@@ -1733,6 +1741,14 @@
   ],
   "index": [
    {
+    "id": "2026-12-24-7",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Churn moves from PIC-12 to PIC-18, churn, index, key-figures, sources, unanswered",
+    "first": "The churn page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-24-6",
     "date": "2026-12-24",
     "kind": "data",
@@ -2014,6 +2030,14 @@
    }
   ],
   "key-figures": [
+   {
+    "id": "2026-12-24-7",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Churn moves from PIC-12 to PIC-18, churn, index, key-figures, sources, unanswered",
+    "first": "The churn page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
+   },
    {
     "id": "2026-12-24-6",
     "date": "2026-12-24",
@@ -3711,6 +3735,14 @@
   ],
   "sources": [
    {
+    "id": "2026-12-24-7",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Churn moves from PIC-12 to PIC-18, churn, index, key-figures, sources, unanswered",
+    "first": "The churn page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-24-6",
     "date": "2026-12-24",
     "kind": "data",
@@ -4411,6 +4443,14 @@
   ],
   "unanswered": [
    {
+    "id": "2026-12-24-7",
+    "date": "2026-12-24",
+    "kind": "data",
+    "title": "Churn moves from PIC-12 to PIC-18, churn, index, key-figures, sources, unanswered",
+    "first": "The churn page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12.",
+    "pages": 5
+   },
+   {
     "id": "2026-12-14-12",
     "date": "2026-12-14",
     "kind": "note",
@@ -4684,7 +4724,8 @@
   "churn": [
    "2026-08-28",
    "2026-08-30",
-   "2026-11-18"
+   "2026-11-18",
+   "2026-12-24"
   ],
   "cluster-health": [
    "2026-08-28",

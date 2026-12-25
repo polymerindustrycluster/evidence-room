@@ -1,328 +1,203 @@
 # -*- coding: utf-8 -*-
-"""The churn page's missing comparator, and the age structure under its turnover.
+"""Pull every Census QWI cell the churn page uses, from the bureau's open bulk files.
 
-WHAT IT ADDS. The churn page printed a turnover rate and then declined to say whether it
-was high: "no other industry or state is compared here." The decline named a comparator
-that was one request away on the series the page already uses, which makes it a research
-gap wearing a caveat's clothes. This fetch closes it on the SAME INSTRUMENT - same API,
-same table, same industry code, same quarters, same unadjusted series - along two axes the
-page never pulled:
+WHAT IT ADDS. One file, qwi_bench.json, with four things at NAICS 326: the quarterly cells for
+each PIC-18 county, the same cells for seven states published whole, the eight age bands for
+the PIC-18 counties in two windows, and the check that lets a county sum sit beside a state.
+derive_churn.py and derive_churn_bench.py shape it into the page's two files.
 
-  GEOGRAPHY. NAICS 326 flows for Ohio and the five other states with the largest
-  plastics-and-rubber payrolls (Illinois, Texas, California, Pennsylvania, Indiana), plus
-  Michigan, which the same size rule selects and the data cannot serve. The answer is that
-  a tenth a quarter is ordinary: three of the six churn faster than the twelve-county
-  region and three churn slower, and the region runs below Ohio as a whole in every window
-  tested. What is NOT ordinary is the direction, which is the page's actual argument.
+  python3 _data/build/fetch_qwi_bench.py              download about 630 MB, verify, write
+  python3 _data/build/fetch_qwi_bench.py --from DIR   read files already downloaded to DIR
+  python3 _data/build/fetch_qwi_bench.py --check      verify only, write nothing
 
-  AGE. The eight QWI age bands for the same twelve counties, in the page's own recent
-  window and in its 2012 baseline window. County-level cells are disclosed here, so the
-  region is measured directly rather than scaled off the state. More than a quarter of
-  these jobs are held by someone 55 or older, that share has risen about seven points
-  since 2012, and the hire rate falls nearly tenfold across the bands.
-
-  python3 _data/build/fetch_qwi_bench.py            fetch, verify, write
-  python3 _data/build/fetch_qwi_bench.py --check    verify only, write nothing
+WHY BULK FILES. Until 2026-12-24 this script and fetch_footprint.py used the Census API, which
+needs a key. The bureau publishes the same series, keyless, at lehd.ces.census.gov, and keeps
+the last few releases. Release R2026Q3 (August 2026) gives every number the page printed until
+2026-12-24, to the job: all 55 quarters, twelve counties, 16 age bands and seven states.
 
 WHAT ONE ROW IS.
-  `states[FIPS].quarters[]` - one (state, year, quarter) cell of QWI at NAICS 326. `emp` is
-  a STOCK on the first day of the quarter; `hires` and `seps` are FLOWS during it, so they
-  never share an axis with employment. Identical in definition to the county rows the page
-  already ships, which is the entire point: one parameter differs.
-  `age[window][band][]` - one (county, year, quarter, age band) cell of the same series for
-  the twelve PIC-12 counties. Bands are QWI's A01 through A08; A00 is all ages and is
-  carried separately as a control, never as a ninth band.
+  `counties[]` - one (county, year, quarter) cell. `emp` is a STOCK on the first day of the
+  quarter; `hires` and `seps` are FLOWS during it, so they never share an axis with employment.
+  `states[FIPS].quarters[]` - the same cell for a whole state.
+  `age[window].bands[band]` - the same cells for one age band, summed over the published
+  counties and the window's quarters. A00 is all ages: a control, never a ninth band.
 
-TRAPS. Every one of these was hit while building this file.
-  - **The API is NOT keyless.** A request without `key=` returns HTTP **200** with an HTML
-    page titled "Missing Key". A JSON parse raises on it; a lenient caller that catches and
-    continues writes an empty series indistinguishable from a genuine zero. This file
-    refuses to start without CENSUS_API_KEY and treats any non-JSON body as fatal.
-  - **HTTP 204 is an answer and is not a zero.** Michigan returns 204 for every quarter
-    from 2022Q1 on, at NAICS 326 AND at industry=00: the state stopped supplying records to
-    the program. Recorded in `coverage` with its last usable quarter, never as zero rows.
-  - **Employment can be present while the flows are null.** Michigan 2021Q4 carries
-    emp=35,885 with HirA and Sep both null, and so does 2025Q4 for every state in this
-    pull. Coercing null to 0 prints a state churning at 0%. Rows without BOTH flows are
-    dropped and counted.
-  - **`qwi/sa` is the SEX-BY-AGE table, not "seasonally adjusted."** Adjustment is the
-    separate `seasonadj` parameter, whose default is U. Verified rather than read off the
-    path: `seasonadj=U` returns values identical to the default. `_data/SOURCES.json` named
-    this series "seasonally adjusted" until this fetch corrected it.
-  - **`agegrp` is a PREDICATE, not a `get` variable.** Asking for it in `get=` returns 204
-    with an empty body, which reads downstream exactly like a suppressed cell.
-  - **The age bands do not sum to the all-ages total.** Withheld county-quarter-band cells
-    leave about 2-3% of employment outside the eight bands. Band shares are therefore
-    shares of the DISCLOSED base, the residual is reported rather than spread, and any
-    share of the true total is published as a BRACKET.
-  - **A multi-state request fails WHOLE if one FIPS in it is invalid** - HTTP 500 for the
-    chunk, not a partial result - so the state list is explicit and never generated.
-  - **PIC-12 is not the first twelve entries of NEO-14.** Both come from `footprints.py`
-    here for that reason; hand-typing the county codes silently swapped Ashtabula and
-    Trumbull for Huron and Tuscarawas and moved every age share by half a point.
-
-YIELD, ASSERTED RATHER THAN HOPED. Nothing is written until:
-  1. every state carries all 55 quarters of the page's window (Michigan excepted and
-     recorded), and
-  2. the all-ages control for the twelve counties REPRODUCES the page's own published
-     quarters exactly - `churn/data/churn.json` last four quarters, 71,771 jobs, 6,626
-     hires, 7,157 separations. That is a check run against an answer already known, which
-     is the only kind worth trusting: it pins the county list, the footprint, the industry
-     code and the seasonal-adjustment default in one assertion.
+TRAPS.
+  - **An empty cell is withheld, not zero.** Status flag 5 marks it. Erie County is withheld in
+    all 55 quarters, so every regional count here is a floor: seventeen counties of eighteen.
+    A cell missing any of its three numbers is null in all three.
+  - **The page stops at 2025Q3.** Release R2026Q4 also carries 2025Q4, kept here as `later` so
+    the page can say what it shows. Moving the end is a decision about the page, not a refetch.
+  - **`sa` in the file name is the SEX-BY-AGE table, not "seasonally adjusted".** The last
+    letter is the adjustment, and `u` is unadjusted.
+  - **The county file also holds a row for the whole state** (geography 39). A sum that takes
+    every row counts Ohio twice.
+  - **The age bands do not sum to the all-ages total.** Withheld cells leave a few per cent of
+    jobs outside them. The residual is reported, never spread.
+  - **Michigan stopped supplying records.** Its last usable quarter is 2021Q3. It is recorded in
+    `coverage`, never as zero rows.
+  - **A swing in one county can be a record, not a plant.** Richland shows 1,047 separations in
+    2022Q3 and 1,530 hires in 2023Q1, each more than the jobs it held. The series gives no cause.
 """
-import json, os, sys, time, urllib.request, urllib.error
+import csv
+import gzip
+import json
+import os
+import sys
+import tempfile
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WEB = os.path.abspath(os.path.join(HERE, "..", ".."))
-from contact import UA  # noqa: E402  (one address, see contact.py)
-from footprints import PIC12, META  # noqa: E402
+sys.path.insert(0, HERE)
+from footprints import META, PIC18  # noqa: E402
 
-API = "https://api.census.gov/data/timeseries/qwi/sa"
+RELEASE = "R2026Q4"
+FETCHED = "2026-12-24"  # the day this release was last downloaded; the masthead prints it
+BASE = "https://lehd.ces.census.gov/data/qwi"
 NAICS = "326"
-
-# The size rule, stated once and applied without exception: Ohio plus the five other
-# states with the largest plastics-and-rubber payrolls. The same six top the ranking at
-# BOTH ends of the page's window (2012Q1 and 2025Q3) and in the middle, so the set is not
-# an artefact of the quarter it was picked in. Michigan is seventh by that rule at every
-# point it reports, and is carried here so its absence is a published fact, not a silence.
+# The size rule, applied without exception: Ohio plus the five other states with the largest
+# plastics-and-rubber payrolls. Michigan is next by that rule, and is carried so that its
+# absence is a published fact.
 STATES = {"39": ("Ohio", "OH"), "17": ("Illinois", "IL"), "48": ("Texas", "TX"),
           "06": ("California", "CA"), "42": ("Pennsylvania", "PA"),
           "18": ("Indiana", "IN"), "26": ("Michigan", "MI")}
-BANDS = ["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08"]
 BAND_LABEL = {"A01": "14 to 18", "A02": "19 to 21", "A03": "22 to 24", "A04": "25 to 34",
               "A05": "35 to 44", "A06": "45 to 54", "A07": "55 to 64", "A08": "65 and older"}
-# The page's own two windows, so nothing here is measured over a span the page does not
-# already use: its recent four quarters and its 2012 baseline year.
 WINDOWS = {"now": [(2024, 4), (2025, 1), (2025, 2), (2025, 3)],
            "base": [(2012, q) for q in (1, 2, 3, 4)]}
 SPAN = [(y, q) for y in range(2012, 2025) for q in (1, 2, 3, 4)] + [(2025, q) for q in (1, 2, 3)]
-CHECK = "--check" in sys.argv
+LATER = (2025, 4)
+WITHHELD = {"Erie"}  # the counties the bureau withholds in every quarter; a change stops the build
+CHECKQ = (2025, 2)
 
 
-def key():
-    """The master .env at the user's home. Names only ever printed, never values."""
-    for p in (os.path.expanduser("~/.env"), os.path.join(HERE, "..", "..", "..", ".env")):
-        if not os.path.exists(p):
-            continue
-        for line in open(p, encoding="utf-8", errors="ignore"):
-            if line.strip().startswith("#") or "=" not in line:
+def rows(folder, state, geo):
+    """The NAICS 326, both-sexes rows of one bulk file, as {(area, band, year, quarter): cell}."""
+    name = f"qwi_{state}_sa_f_{geo}_n3_op_u.csv.gz"
+    path = os.path.join(folder, f"{RELEASE}_{state}_{geo}.csv.gz")
+    if not os.path.exists(path):
+        print(f"  downloading {name}", flush=True)
+        urllib.request.urlretrieve(f"{BASE}/{RELEASE}/{state}/{name}", path)
+    out = {}
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["industry"] != NAICS or r["sex"] != "0" or int(r["year"]) < SPAN[0][0]:
                 continue
-            k, v = line.split("=", 1)
-            if k.strip() == "CENSUS_API_KEY":
-                return v.strip().strip('"').strip("'")
-    raise SystemExit("no CENSUS_API_KEY in the environment. This API is NOT keyless: "
-                     "without a key it answers HTTP 200 with an HTML page saying "
-                     "'Missing Key', which a lenient parser turns into an empty series.")
+            assert r["seasonadj"] == "U" and r["ownercode"] == "A05", "not the unadjusted private series"
+            v = [r[k].strip() for k in ("Emp", "HirA", "Sep")]
+            out[r["geography"], r["agegrp"], int(r["year"]), int(r["quarter"])] = \
+                (tuple(int(x) for x in v) if all(v) else None, v[0] != "")
+    if not out:
+        raise SystemExit(f"FATAL: {name} has no NAICS {NAICS} rows. That is a bad file, not a zero.")
+    return out
 
 
-CK = key()
+def cell(table, area, k, band="A00"):
+    return table.get((area, band, *k), (None, False))[0]
 
 
-def get(**params):
-    """One request. Returns a list of dicts, or None when the API says NO RECORDS.
-
-    The distinction is the whole function. A 204 with an empty body is the Census saying
-    the cell does not exist; an HTML body is a failed request wearing a 200; both are
-    silently zero downstream if this is written the obvious way.
-    """
-    q = "&".join(f"{k}={v}" for k, v in params.items())
-    url = f"{API}?{q}&key={CK}"
-    try:
-        r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120)
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"FATAL: HTTP {e.code} on {q}. A multi-state request fails whole "
-                         f"when any FIPS in it is invalid; it is never a partial result.")
-    ct = r.headers.get("content-type", "")
-    body = r.read()
-    if r.status == 204 or not body.strip():
-        return None
-    if "json" not in ct:
-        raise SystemExit(f"FATAL: non-JSON body ({ct}) on {q}. This is the missing-key "
-                         f"page, which arrives as HTTP 200. It is not a zero.")
-    head, *rows = json.loads(body.decode())
-    return [dict(zip(head, r_)) for r_ in rows]
+def record(k, v):
+    e, h, s = v or (None, None, None)
+    return {"year": k[0], "q": k[1], "emp": e, "hires": h, "seps": s}
 
 
-def flows(o):
-    """emp, hires, seps as ints, or None when either flow is missing.
-
-    A row with employment and null flows is real and common (2025Q4 for every state in
-    this pull, Michigan 2021Q4). It is not a quarter of zero hiring.
-    """
-    try:
-        return int(o["Emp"]), int(o["HirA"]), int(o["Sep"])
-    except (TypeError, ValueError, KeyError):
-        return None
+def add(cells):
+    got = [c for c in cells if c]
+    return {**{n: sum(c[i] for c in got) for i, n in enumerate(("emp", "hires", "seps"))},
+            "cells": len(got)}
 
 
-# ------------------------------------------------------------------ 1. STATES
-print("states: NAICS 326 flows, one request per year, seven states")
-state_rows = {f: [] for f in STATES}
-state_drop = {f: [] for f in STATES}
-for year in range(2012, 2026):
-    got = get(get="Emp,HirA,Sep", **{"for": "state:" + ",".join(STATES)},
-              industry=NAICS, year=year, quarter="1,2,3,4")
-    if got is None:
-        print(f"  {year}: no records for any state"); continue
-    for o in got:
-        f, y, q = o["state"], int(o["year"]), int(o["quarter"])
-        if (y, q) not in SPAN:
-            continue
-        v = flows(o)
-        if v is None:
-            state_drop[f].append(f"{y}Q{q}"); continue
-        state_rows[f].append({"year": y, "q": q, "emp": v[0], "hires": v[1], "seps": v[2]})
-    time.sleep(0.2)
-    print(f"  {year}: {sum(len(v) for v in state_rows.values())} rows so far", flush=True)
+def build(folder):
+    oh = rows(folder, "oh", "gc")
+    counties = []
+    for fips, name in PIC18.items():
+        got = [record(k, cell(oh, fips, k)) for k in SPAN]
+        blank = sum(r["emp"] is None for r in got)
+        if blank != (len(SPAN) if name in WITHHELD else 0):
+            raise SystemExit(f"FATAL: {name} is withheld in {blank} of {len(SPAN)} quarters. A county that "
+                             f"comes and goes changes the regional total; decide how to treat it first.")
+        counties.append({"fips": fips, "name": name, "quarters": got,
+                         "later": record(LATER, cell(oh, fips, LATER))})
 
-coverage = []
-for f, (name, ab) in STATES.items():
-    rows = sorted(state_rows[f], key=lambda r: (r["year"], r["q"]))
-    have = {(r["year"], r["q"]) for r in rows}
-    missing = [f"{y}Q{q}" for (y, q) in SPAN if (y, q) not in have]
-    if missing:
-        last = rows[-1] if rows else None
-        coverage.append({"state": f, "name": name, "quarters": len(rows),
-                         "expected": len(SPAN), "missing": len(missing),
-                         "last_usable": f"{last['year']}Q{last['q']}" if last else None,
-                         "first_missing": missing[0],
-                         "flows_null": state_drop[f],
-                         "why": "The state stopped supplying records to the LEHD program. "
-                                "The gap is not confined to this industry: industry=00 "
-                                "returns HTTP 204 for the same quarters."})
-        print(f"  {name}: {len(rows)}/{len(SPAN)} quarters, first gap {missing[0]}")
-    elif len(rows) != len(SPAN):
-        raise SystemExit(f"FATAL: {name} has {len(rows)} rows for {len(SPAN)} quarters.")
-    state_rows[f] = rows
+    states, coverage = {}, []
+    for fips, (name, abbr) in STATES.items():
+        t = rows(folder, abbr.lower(), "gs")
+        got = [record(k, cell(t, fips, k)) for k in SPAN if cell(t, fips, k)]
+        states[fips] = {"name": name, "abbr": abbr, "quarters": got}
+        if len(got) != len(SPAN):
+            missing = [f"{y}Q{q}" for y, q in SPAN if not cell(t, fips, (y, q))]
+            coverage.append({"state": fips, "name": name, "quarters": len(got), "expected": len(SPAN),
+                             "missing": len(missing), "first_missing": missing[0],
+                             "last_usable": f"{got[-1]['year']}Q{got[-1]['q']}",
+                             # jobs published, flows not: a real answer, and not zero hiring
+                             "flows_null": [f"{y}Q{q}" for y, q in SPAN
+                                            if t.get((fips, "A00", y, q), (1, False)) == (None, True)],
+                             "why": "The state stopped supplying records to the LEHD program."})
+    if [c["name"] for c in coverage] != ["Michigan"]:
+        raise SystemExit(f"FATAL: coverage gaps in {[c['name'] for c in coverage]}, expected Michigan alone.")
 
-# Ohio is the benchmark the region sits inside; a hole in it kills the comparison.
-if len(state_rows["39"]) != len(SPAN):
-    raise SystemExit("FATAL: Ohio is short of the page's window. A missing benchmark is "
-                     "worse than no comparison.")
-if len(coverage) != 1 or coverage[0]["state"] != "26":
-    print(f"  NOTE: coverage gaps now in {[c['name'] for c in coverage]}, "
-          f"which is not the single expected Michigan case. Read them before publishing.")
+    shown = [f for f, n in PIC18.items() if n not in WITHHELD]
+    age, control = {}, {}
+    for win, qs in WINDOWS.items():
+        def total(band):
+            return {**add(cell(oh, f, k, band) for f in shown for k in qs),
+                    "cells_expected": len(shown) * len(qs)}
+        bands = {b: total(b) for b in BAND_LABEL}
+        control[win] = total("A00")
+        disclosed = sum(b["emp"] for b in bands.values())
+        age[win] = {"bands": bands, "disclosed_emp": disclosed,
+                    "residual_emp": control[win]["emp"] - disclosed}
 
-# ------------------------------------------------- 2. AGE BANDS, PIC-12 COUNTIES
-counties = [c[2:] for c in PIC12]
-print(f"age bands: {len(BANDS)} bands plus the all-ages control, "
-      f"{len(counties)} {META['pic12']['label']} counties, {len(WINDOWS)} windows")
-age = {}
-control = {}
-for win, qs in WINDOWS.items():
-    band_rows, ctl = {}, {"emp": 0, "hires": 0, "seps": 0, "cells": 0}
-    for band in BANDS + ["A00"]:
-        acc = {"emp": 0, "hires": 0, "seps": 0, "cells": 0}
-        for (y, q) in qs:
-            got = get(get="Emp,HirA,Sep", **{"for": "county:" + ",".join(counties)},
-                      **{"in": "state:39"}, industry=NAICS, year=y, quarter=q, agegrp=band)
-            if got is None:
-                continue
-            for o in got:
-                v = flows(o)
-                if v is None:
-                    continue
-                acc["emp"] += v[0]; acc["hires"] += v[1]; acc["seps"] += v[2]
-                acc["cells"] += 1
-            time.sleep(0.05)
-        acc["cells_expected"] = len(qs) * len(counties)
-        if band == "A00":
-            ctl = acc
-        else:
-            band_rows[band] = acc
-    disclosed = sum(v["emp"] for v in band_rows.values())
-    age[win] = {"bands": band_rows, "disclosed_emp": disclosed,
-                "residual_emp": ctl["emp"] - disclosed}
-    control[win] = ctl
-    print(f"  {win}: control {ctl['emp']:,} jobs, bands {disclosed:,}, "
-          f"residual {ctl['emp'] - disclosed:,} "
-          f"({(ctl['emp'] - disclosed) / ctl['emp'] * 100:.2f}% outside the bands)")
+    # Is a sum of counties comparable to one state? If summing inflated the flows, the county
+    # sum would exceed the state total. It falls short, by about the withheld counties.
+    areas = [a for a, b, *k in oh if b == "A00" and tuple(k) == CHECKQ and len(a) == 5]
+    csum = add(cell(oh, a, CHECKQ) for a in areas)
+    csum["counties"] = csum.pop("cells")
+    e, h, s = next((r["emp"], r["hires"], r["seps"]) for r in states["39"]["quarters"]
+                   if (r["year"], r["q"]) == CHECKQ)
+    agg = {"quarter": f"{CHECKQ[0]}Q{CHECKQ[1]}", "county_sum": csum,
+           "counties_withheld": len(areas) - csum["counties"],
+           "state": {"emp": e, "hires": h, "seps": s},
+           "county_hire_rate": round(csum["hires"] / csum["emp"], 5), "state_hire_rate": round(h / e, 5),
+           "reading": "The county sum falls SHORT of the state total, and the two hire rates agree to a "
+                      "fraction of a point. Summing counties does not inflate the flows, so a county-sum "
+                      "rate and a whole-state rate are the same measurement."}
 
-# ---------------------------------------- 3. THE CHECK AGAINST A KNOWN ANSWER
-# The all-ages control for the recent window must reproduce the page's own quarters, to
-# the job. If it does not, something in the county list, the footprint, the industry code
-# or the adjustment default differs from what the page shipped, and no comparison built on
-# this file would be measuring the same thing the page measures.
-page = json.load(open(os.path.join(WEB, "churn", "data", "churn.json"), encoding="utf-8"))
-want = [q for q in page["quarters"] if (q["year"], q["q"]) in WINDOWS["now"]]
-if len(want) != 4:
-    raise SystemExit("FATAL: churn.json does not carry the four quarters this pull "
-                     "benchmarks against. Re-run derive_rest.py first.")
-known = {k: sum(q[k] for q in want) for k in ("emp", "hires", "seps")}
-got = {k: control["now"][k] for k in ("emp", "hires", "seps")}
-if known != got:
-    raise SystemExit(f"FATAL: the all-ages control does not reproduce the published page.\n"
-                     f"  churn.json 2024Q4-2025Q3: {known}\n"
-                     f"  this pull:                {got}\n"
-                     f"A comparator measured on a different base is not a comparator.")
-print(f"  reproduced churn.json exactly: {known['emp']:,} jobs, {known['hires']:,} hires, "
-      f"{known['seps']:,} separations")
+    fp = META["pic18"]
+    return {"meta": {
+        "source": "U.S. Census Quarterly Workforce Indicators (QWI), not seasonally adjusted",
+        "release": RELEASE,
+        "naics": "326, plastics and rubber products manufacturing",
+        "geography": f"{len(shown)} of the {fp['n']} {fp['label']} counties, summed, against seven states "
+                     f"published as single units",
+        "footprint": fp,
+        "withheld": sorted(WITHHELD),
+        "peer_rule": "Ohio and the five other states with the largest plastics-and-rubber payrolls. "
+                     "The same six topped the ranking in 2012Q1, 2021Q4 and 2025Q3, checked on release "
+                     "R2026Q4, 2026-12-24. "
+                     "Michigan is next by the same rule and is carried in `coverage`, not dropped.",
+        "seasonadj": "In the bulk file name `sa` is the SEX-BY-AGE table, not seasonal adjustment. The "
+                     "final `u` means unadjusted.",
+        "windows": {k: [f"{y}Q{q}" for y, q in v] for k, v in WINDOWS.items()},
+        "span": [f"{y}Q{q}" for y, q in (SPAN[0], SPAN[-1])],
+        "caution": "Age bands do not sum to the all-ages control: withheld county-quarter-band cells "
+                   "leave a residual outside them. Shares are of the disclosed base and the residual "
+                   "is published, never spread across the bands.",
+        "fetched": FETCHED},
+        "counties": counties, "states": states, "coverage": coverage,
+        "age": age, "age_control": control, "band_label": BAND_LABEL, "aggregation_check": agg}
 
-# ------------------------------ 4. IS A SUM OF COUNTIES COMPARABLE TO ONE STATE?
-# The page's own methodology says summing counties inflates its flows against a single
-# geography, "by an amount QWI cannot measure". It is measurable, and this measures it:
-# every disclosed Ohio county at NAICS 326 against Ohio published as one unit, same
-# quarter. If summing inflated the flows the county sum would EXCEED the state total.
-print("aggregation check: all disclosed Ohio counties against Ohio as one unit")
-CHKQ = (2025, 2)
-rows = get(get="Emp,HirA,Sep", **{"for": "county:*"}, **{"in": "state:39"},
-           industry=NAICS, year=CHKQ[0], quarter=CHKQ[1]) or []
-csum = {"emp": 0, "hires": 0, "seps": 0, "counties": 0}
-withheld = 0
-for o in rows:
-    v = flows(o)
-    if v is None:
-        withheld += 1; continue
-    csum["emp"] += v[0]; csum["hires"] += v[1]; csum["seps"] += v[2]; csum["counties"] += 1
-srow = get(get="Emp,HirA,Sep", **{"for": "state:39"}, industry=NAICS,
-           year=CHKQ[0], quarter=CHKQ[1])
-sv = flows(srow[0])
-agg = {"quarter": f"{CHKQ[0]}Q{CHKQ[1]}",
-       "county_sum": csum, "counties_withheld": withheld,
-       "state": {"emp": sv[0], "hires": sv[1], "seps": sv[2]},
-       "county_hire_rate": round(csum["hires"] / csum["emp"], 5),
-       "state_hire_rate": round(sv[1] / sv[0], 5),
-       "reading": "The county sum falls SHORT of the state total, by about the employment "
-                  "in the counties QWI withholds, and the two hire rates agree to a "
-                  "fraction of a point. Summing counties does not inflate the flows, so a "
-                  "twelve-county rate and a whole-state rate are the same measurement."}
-print(f"  county sum {csum['emp']:,} jobs / {csum['hires']:,} hires across "
-      f"{csum['counties']} counties ({withheld} withheld)")
-print(f"  state      {sv[0]:,} jobs / {sv[1]:,} hires")
-print(f"  hire rate  {agg['county_hire_rate'] * 100:.2f}% summed against "
-      f"{agg['state_hire_rate'] * 100:.2f}% published")
 
-out = {"meta": {
-    "source": "U.S. Census Quarterly Workforce Indicators (QWI), not seasonally adjusted",
-    "naics": "326, plastics and rubber products manufacturing",
-    "row": "states: one (state, year, quarter) cell, emp a STOCK at quarter start and "
-           "hires/seps FLOWS during it. age: one (age band, window) sum over the twelve "
-           "counties and the window's quarters.",
-    "geography": f"the {META['pic12']['n']} {META['pic12']['label']} counties, summed, "
-                 f"against seven states published as single units",
-    "footprint": META["pic12"],
-    "peer_rule": "Ohio and the five other states with the largest plastics-and-rubber "
-                 "payrolls. The same six top the ranking in 2012Q1, 2021Q4 and 2025Q3, so "
-                 "the set does not depend on the quarter it was chosen in. Michigan is "
-                 "seventh by the same rule and is carried in `coverage`, not dropped.",
-    "seasonadj": "The path segment `sa` is the SEX-BY-AGE table, not seasonal adjustment. "
-                 "Adjustment is the `seasonadj` parameter, default U; `seasonadj=U` "
-                 "returns identical values, checked rather than assumed.",
-    "windows": {k: [f"{y}Q{q}" for (y, q) in v] for k, v in WINDOWS.items()},
-    "span": [f"{SPAN[0][0]}Q{SPAN[0][1]}", f"{SPAN[-1][0]}Q{SPAN[-1][1]}"],
-    "caution": "Age bands do not sum to the all-ages control: withheld county-quarter-band "
-               "cells leave a residual outside them. Shares are of the disclosed base and "
-               "the residual is published, never spread across the bands.",
-    "fetched": time.strftime("%Y-%m-%d")},
-    "states": {f: {"name": n, "abbr": a, "quarters": state_rows[f]}
-               for f, (n, a) in STATES.items()},
-    "coverage": coverage,
-    "age": age, "age_control": control, "band_label": BAND_LABEL,
-    "aggregation_check": agg}
-
-if CHECK:
-    print("\n--check: verified, nothing written.")
-    raise SystemExit(0)
-p = os.path.join(HERE, "qwi_bench.json")
-json.dump(out, open(p, "w", encoding="utf-8"), separators=(",", ":"))
-print(f"\nwrote {p}  {round(os.path.getsize(p) / 1024)} KB")
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    with tempfile.TemporaryDirectory() as tmp:
+        data = build(args[args.index("--from") + 1] if "--from" in args else tmp)
+    c = data["age_control"]["now"]
+    print(f"  {data['meta']['geography']}\n  2024Q4 to 2025Q3: {c['emp']:,} jobs summed over four quarters, "
+          f"{c['hires']:,} hires, {c['seps']:,} separations")
+    if "--check" in args:
+        print("--check: verified, nothing written.")
+    else:
+        with open(os.path.join(HERE, "qwi_bench.json"), "w", encoding="utf-8") as f:
+            json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
+        print("wrote _data/build/qwi_bench.json")

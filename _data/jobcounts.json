@@ -1,7 +1,7 @@
 {
  "_readme": [
   "WHY THE JOB COUNTS DIFFER (DECISIONS.md, W4, 7 October 2026). Five stories print seven job",
-  "totals, four for the twelve PIC-12 counties and three, Rankings', Concentration's and Wages', for the eighteen of PIC-18. The hub renders this file as a seven-row table",
+  "totals, two for the twelve PIC-12 counties, both Cluster health's, and five, Rankings', Concentration's, Wages' and Churn's two, for the eighteen of PIC-18. The hub renders this file as a seven-row table",
   "(PV.jobCounts, index/#job-counts), and a story whose number is a row here prints a one-line",
   "link to it at the foot of that number (PV.differsLink) once its row is marked linked.",
   "Each row names the story's claim that prints the total. verify_consistency.py [jobcounts]",
@@ -33,8 +33,8 @@
    "linked": true
   },
   {
-   "total": "17,725",
-   "industry": "Plastics and rubber products (NAICS 326)",
+   "total": "23,040",
+   "industry": "Plastics and rubber products (NAICS 326), in the eighteen PIC-18 counties; a floor, because Erie is withheld",
    "year": "2025, start of the third quarter",
    "source": "Census Quarterly Workforce Indicators (QWI)",
    "story": "churn",
@@ -43,8 +43,8 @@
    "linked": true
   },
   {
-   "total": "17,943",
-   "industry": "Plastics and rubber products (NAICS 326)",
+   "total": "23,314",
+   "industry": "Plastics and rubber products (NAICS 326), in the eighteen PIC-18 counties; a floor, because Erie is withheld",
    "year": "Four-quarter average, late 2024 to the third quarter of 2025",
    "source": "Census Quarterly Workforce Indicators (QWI)",
    "story": "churn",
