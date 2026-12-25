@@ -1,7 +1,7 @@
 {
  "_readme": [
   "WHY THE JOB COUNTS DIFFER (DECISIONS.md, W4, 7 October 2026). Five stories print seven job",
-  "totals, two for the twelve PIC-12 counties, both Cluster health's, and five, Rankings', Concentration's, Wages' and Churn's two, for the eighteen of PIC-18. The hub renders this file as a seven-row table",
+  "totals, all on PIC-18 since 24 December 2026; each row says how many of the eighteen counties it counts. The hub renders this file as a seven-row table",
   "(PV.jobCounts, index/#job-counts), and a story whose number is a row here prints a one-line",
   "link to it at the foot of that number (PV.differsLink) once its row is marked linked.",
   "Each row names the story's claim that prints the total. verify_consistency.py [jobcounts]",
@@ -13,8 +13,8 @@
  "anchor": "job-counts",
  "rows": [
   {
-   "total": "17,770",
-   "industry": "Plastics and rubber products (NAICS 326)",
+   "total": "21,016",
+   "industry": "Plastics and rubber products (NAICS 326), in the fifteen PIC-18 counties published in every year since 2015",
    "year": "2025",
    "source": "BLS payroll census (QCEW)",
    "story": "cluster-health",
@@ -63,8 +63,8 @@
    "linked": true
   },
   {
-   "total": "23,459",
-   "industry": "Resin, paint, and plastics and rubber (NAICS 3252, 3255 and 326), on the 21 county figures published in every year since 2015",
+   "total": "26,705",
+   "industry": "Resin, paint, and plastics and rubber (NAICS 3252, 3255 and 326), in the eighteen PIC-18 counties, on the 24 county figures published in every year since 2015",
    "year": "2025",
    "source": "BLS payroll census (QCEW)",
    "story": "cluster-health",

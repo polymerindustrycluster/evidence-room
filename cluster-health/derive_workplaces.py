@@ -2,6 +2,12 @@
 
 No network calls. Invoked by derive_health.py --workplaces-only --source-dir PATH.
 Writes only data/workplaces.json; the full health rebuild remains separate.
+
+SAME COUNTIES IN EVERY YEAR (since the PIC-18 move, 2026-12-24). The bureau withholds plastics and
+rubber jobs in some counties and years. A change between two years is only a change if both years
+count the same places, so the region here is the PIC-18 counties whose jobs are published in every
+year, and `left_out` names the rest with the years withheld. Workplace counts are published even
+where jobs are not, so `left_out` carries those, and `all_counties` totals them for all eighteen.
 """
 import argparse
 import hashlib
@@ -12,6 +18,14 @@ HERE = Path(__file__).resolve().parent
 YEARS = list(range(2015, 2026))
 NEIGHBORS = {'18000': 'Indiana', '21000': 'Kentucky', '26000': 'Michigan',
              '42000': 'Pennsylvania', '54000': 'West Virginia'}
+
+
+def withheld_years(rows, areas, industry):
+    """{area: [years withheld or absent]} for the areas not published in every year."""
+    shown = {(r['area'], r['year']) for r in rows
+             if r['naics'] == industry and r['own'] == '5' and not r['disclosure'] and r['emp']}
+    gaps = {a: [y for y in YEARS if (a, y) not in shown] for a in areas}
+    return {a: ys for a, ys in gaps.items() if ys}
 
 
 def cells_by_key(rows, areas, industry, peer=False):
@@ -60,20 +74,23 @@ def build(source_dir):
     if not peers.get('meta', {}).get('row', '').startswith(
             'one (year, area, NAICS) annual-average cell, private ownership.'):
         raise ValueError('Peer extract must declare its legacy private ownership scope')
-    wages = json.loads((HERE.parent / '_data/reference/wages-pic12.json').read_text(encoding='utf-8'))
-    names = wages['meta']['footprint']['counties']
-    areas = {r['area']: r['area_name'] for r in raw if r['area_name'] in names}
-    if len(areas) != 12 or set(areas.values()) != set(names):
-        raise ValueError('PIC-12 footprint cannot be resolved exactly')
+    wages = json.loads((HERE.parent / 'wages/data/wages.json').read_text(encoding='utf-8'))
+    foot = wages['meta']['footprint']
+    region = {r['area']: r['area_name'] for r in raw if r['area_name'] in foot['counties']}
+    if len(region) != foot['n'] or set(region.values()) != set(foot['counties']):
+        raise ValueError(f'{foot["label"]} footprint cannot be resolved exactly')
+    gaps = withheld_years(raw, region, '326')
+    areas = {a: n for a, n in region.items() if a not in gaps}
     local = cells_by_key(raw, areas, '326')
-    groups = [{'name': 'PIC-12', 'naics': '326', 'series': series(local)}]
+    group = f'{len(areas)} {foot["label"]} counties'
+    groups = [{'name': group, 'naics': '326', 'series': series(local)}]
     for area, name in [('39000', 'Ohio'), ('US000', 'United States')]:
         groups.append({'name': name, 'naics': '326',
                        'series': series(cells_by_key(raw, [area], '326'))})
     for area, name in NEIGHBORS.items():
         groups.append({'name': name, 'naics': '326',
                        'series': series(cells_by_key(peers['rows'], [area], '326', True))})
-    groups.append({'name': 'PIC-12 manufacturing', 'naics': '31-33',
+    groups.append({'name': f'Manufacturing, same {len(areas)}', 'naics': '31-33',
                    'series': series(cells_by_key(raw, areas, '31-33'))})
     for g in groups:
         g['windows'] = [change(g['series'], a, b)
@@ -87,6 +104,14 @@ def build(source_dir):
                        'establishments_2022': a['establishments'],
                        'establishments_2025': b['establishments'],
                        'establishments_change': b['establishments'] - a['establishments']})
+    # Workplace counts survive where jobs are withheld, so the eighteen can be totalled on them.
+    sites = {(r['area'], r['year']): r['estabs'] for r in raw
+             if r['naics'] == '326' and r['own'] == '5' and r['area'] in region}
+    if any((a, y) not in sites or sites[a, y] is None for a in region for y in (2022, 2025)):
+        raise ValueError('A county has no workplace count; the all-county total cannot be stated')
+    left_out = [{'area': a, 'name': region[a], 'years_withheld': gaps[a],
+                 'establishments_2022': sites[a, 2022], 'establishments_2025': sites[a, 2025]}
+                for a in sorted(gaps)]
     # Compare independently held by-area and by-industry extracts on identical keys.
     overlap = cells_by_key(peers['rows'], list(areas) + ['39000', 'US000'], '326', True)
     primary = cells_by_key(raw, list(areas) + ['39000', 'US000'], '326')
@@ -105,16 +130,20 @@ def build(source_dir):
         'meta': {'source': 'BLS QCEW annual-average files; held by-area and by-industry extracts',
                  'row': 'One private-ownership (own=5), NAICS 326 area-year; manufacturing benchmark NAICS 31–33 separately.',
                  'method': 'Annual-average jobs and establishments. Establishments are rounded averages of quarterly counts, not unique businesses or a panel of the same sites.',
-                 'limitations': 'Repeated aggregate observations cannot identify changes within surviving plants, productivity, automation, or labor shortages. State comparators are larger geographies; Ohio and the US include PIC-12.',
+                 'basis': f'The region is the {len(areas)} of {len(region)} {foot["label"]} counties whose plastics and rubber jobs are published in every year from {YEARS[0]} to {YEARS[-1]}. ' + ' and '.join(', '.join(region[a] for a in sorted(gaps)).rsplit(', ', 1)) + ' are left out of every year, because the bureau withholds their jobs in at least one.',
+                 'limitations': f'Repeated aggregate observations cannot identify changes within surviving plants, productivity, automation, or labor shortages. State comparators are larger geographies; Ohio and the US include {foot["label"]}.',
                  'fetched': peers['meta']['fetched'],
-                 'footprint': wages['meta']['footprint']},
+                 'footprint': foot},
         'years': YEARS, 'base_year': 2022, 'ownership': '5', 'naics': '326',
         'groups': groups, 'counties': sorted(county, key=lambda r: r['jobs_change']),
+        'left_out': left_out,
+        'all_counties': {k: sum(sites[a, y] for a in region)
+                         for k, y in (('establishments_2022', 2022), ('establishments_2025', 2025))},
         'source_cells': list(local.values()),
         'receipts': [{'file': name, 'sha256': hashlib.sha256((source_dir / name).read_bytes()).hexdigest()}
                      for name in ['qcew.json', 'peers.json']],
         'vintage_check': {'compared_cells': len(primary), 'differences': differences,
-                          'note': 'Agreement between two held extracts is not a fresh upstream revision audit. By-area cache has no fetch timestamp; by-industry timestamp is from its metadata.'},
+                          'note': 'Agreement between two held extracts is not a fresh upstream revision audit. Both extracts were downloaded on the fetched date.'},
         'annual_evidence': {'url': 'https://www.bls.gov/cew/downloadable-data-files.htm',
                             'rule': 'BLS provides annual averages only for entire years.',
                             'bulletin': 'https://www.bls.gov/cew/notices/',
@@ -123,12 +152,34 @@ def build(source_dir):
     }
 
 
+def census_left_out(doc, names):
+    """The Census job count for each county left out: the mean of quarters 1 to 3 (2025 stops
+    there), 2022 and 2025. A different source from the page's figures, read only to say which way
+    the missing counties might move the comparison. A county the Census also withholds is null."""
+    out = []
+    for name in names:
+        emp = {(q['year'], q['q']): q['emp']
+               for c in doc['counties'] if c['name'] == name for q in c['quarters']}
+        row = {'name': name}
+        for y in (2022, 2025):
+            vals = [emp.get((y, q)) for q in (1, 2, 3)]
+            row[f'jobs_{y}'] = None if None in vals else round(sum(vals) / 3, 1)
+        out.append(row)
+    return {'source': doc['meta']['source'], 'release': doc['meta']['release'], 'naics': '326',
+            'basis': 'Mean of the first three quarters of each year; not comparable with the BLS counts.',
+            'counties': out}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--source-dir', required=True, type=Path)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     data = build(args.source_dir)
+    qwi = args.source_dir / 'qwi_bench.json'      # written by _data/build/fetch_qwi_bench.py
+    data['census_left_out'] = census_left_out(json.loads(qwi.read_text(encoding='utf-8')),
+                                              [c['name'] for c in data['left_out']])
+    data['receipts'].append({'file': qwi.name, 'sha256': hashlib.sha256(qwi.read_bytes()).hexdigest()})
     out = HERE / 'data/workplaces.json'
     if args.check:
         if json.loads(out.read_text(encoding='utf-8')) != data:

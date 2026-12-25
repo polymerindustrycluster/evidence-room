@@ -1169,7 +1169,7 @@ const CASES = [
    defect: "\"FY2026 is still open\" on a dated snapshot, which the withdrawn pattern missed because " +
            "its optional space compiled to a required one. Anchored in the five-measure table the page " +
            "renders, not the inlined health.json, which the style gate does not read",
-   inject: s => s.replace("<td>$41.22M in FY2025</td>", "<td>$41.22M in FY2025; FY2026 is still open</td>")},
+   inject: s => s.replace("<td>$41.24M in FY2025</td>", "<td>$41.24M in FY2025; FY2026 is still open</td>")},
 
   {gate: "style", page: "churn", args: ["churn"], expect: /withdrawn:today:.*26 today/,
    defect: "\"today\" against a dated snapshot (churn's 55-and-older share, to 2025Q3)",
@@ -1272,14 +1272,14 @@ const CASES = [
   /* 1 November 2026: the check holds the hub's table to every row of the file, not to a count. */
   {gate: "consistency", page: "index", file: "index/index.html",
    command: "python3", args: ["_data/build/verify_consistency.py"],
-   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 17,770, 22,696, 23,040, 28,256/,
+   expect: /\[jobcounts\] index\/index\.html\s+the hub's table prints 21,016, 22,696, 23,040, 28,256/,
    defect: "a job-count row (churn's 23,314) missing from the hub's rendered table while its data file lists it",
    inject: s => s.replace(/<tr><th scope="row">23,314<\/th>.*?<\/tr>\n/s, "")},
 
   {gate: "disclosure", page: "index", args: ["index"],
-   expect: /job-count table differs from _data\/jobcounts\.json: 17,707/,
+   expect: /job-count table differs from _data\/jobcounts\.json: 21,061/,
    defect: "the hub's job-count table rendering a total its data file does not hold",
-   inject: s => s.replace('<th scope="row">17,770</th>', '<th scope="row">17,707</th>')},
+   inject: s => s.replace('<th scope="row">21,016</th>', '<th scope="row">21,061</th>')},
 
   /* PR #54 review: the furniture must survive without scripting, and an opened disclosure
      must not widen a phone page. */
