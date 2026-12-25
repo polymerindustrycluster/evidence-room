@@ -11,6 +11,16 @@ most likely to be re-made; those are the same events, described where they matte
 Newest first. Report an error by opening an issue — the **Data error** template asks for the
 page, the figure, and what you think it should be.
 
+## 2026-12-24 — Scorecard and Accountability move their regional figures from PIC-12 to PIC-18, *scorecard, accountability*
+
+**Correction, 24 December 2026:** The regional figures on these two unlisted pages now cover PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The scorecard’s row of plastics and rubber jobs reads at least 22,696 for 2024, not 18,594. It is now a floor, because the bureau withholds Erie and Richland. On both pages federal prime contracts for chemical, plastics and rubber manufacturing average $41.7 million a year in 2025 dollars, not $41.4 million.
+
+Beside PIC’s goal of 150 members, the accountability page now says BLS counted 420 plastics and rubber workplaces in 2025, not 365, so the goal is a little over a third of that count, not roughly two in five.
+
+No award, promise, target or row PIC answers for changed, and neither did either headline. No twelve-county job or workplace count used here was revised.
+
+Affected pages: *scorecard, accountability*.
+
 ## 2026-12-24 — Cluster health moves from PIC-12 to PIC-18, *cluster-health, index, key-figures, sources*
 
 **Correction, 24 December 2026:** The cluster health page now covers PIC-18, the eighteen-county region PIC adopted on 3 November 2026, in place of PIC-12. The six added counties are Ashland, Columbiana, Erie, Huron, Richland and Tuscarawas. The Bureau of Labor Statistics withholds plastics and rubber jobs in Columbiana for 2022 and 2023, in Erie for every year and in Richland for every year but 2023, so the jobs comparison leaves those three out of every year and counts the same fifteen counties throughout. Private plastics and rubber jobs there fell from 22,918 in 2022 to 21,016 in 2025, by 1,902 or 8.3 percent, not from 19,811 to 17,770, by 2,041 or 10.3 percent. Workplaces rose from 401 to 405, or 1.0 percent, not from 361 to 365, or 1.1 percent. All eighteen counties had 412 workplaces in 2022 and 420 in 2025.

@@ -11,9 +11,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 INPUTS = ['accountability/data/accountability.json', 'accountability/data/promises.json',
           'accountability/data/recipient_types.json', 'scorecard/data/scorecard.json',
-          '_data/reference/federal-pic12.json', 'federal-money/data/techhub.json',
+          'federal-money/data/federal.json', 'federal-money/data/techhub.json',
           'funding-map/data/funding.json', 'timeline/data/timeline.json',
-          '_data/reference/lq-pic12.json', '_data/reference/occupations-pic12.json',
+          'cluster-health/data/workplaces.json', 'occupations/data/staffing-estimate.json',
           'occupations/data/viz-data.json', 'peers/data/peers.json']
 
 
@@ -52,7 +52,7 @@ class ScopedFederalTest(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         after = self.read(name)
         actual = next(r for r in after['rows'] if r['id'] == 'd-federal')
-        federal = self.read('_data/reference/federal-pic12.json')
+        federal = self.read('federal-money/data/federal.json')
         average = sum(r['real'] for r in federal['naics'] if 2019 <= r['fy'] <= 2025) / 7
         self.assertEqual(actual['current'], f'${average / 1e6:.1f}M a year')
         self.assertEqual(actual['sub'], 'FY2019-FY2025 average, seven completed years')
@@ -72,7 +72,7 @@ class ScopedFederalTest(unittest.TestCase):
         run = self.run_scoped('accountability')
         self.assertEqual(run.returncode, 0, run.stderr)
         after = self.read(name)
-        fed = self.read('_data/reference/federal-pic12.json')
+        fed = self.read('federal-money/data/federal.json')
         hub = self.read('federal-money/data/techhub.json')
         self.assertEqual(after['context']['background_rate'], sum(r['real'] for r in fed['naics'] if 2019 <= r['fy'] <= 2025) / 7)
         self.assertEqual(after['context']['background_years'], [2019, 2025])

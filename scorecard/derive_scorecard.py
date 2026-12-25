@@ -12,9 +12,9 @@ WHY THIS EXISTS
 
       funding-map/data/funding.json        the award register
       federal-money/data/techhub.json      the EDA award, re-aggregated
-      _data/reference/federal-pic12.json   routine federal obligations, twelve counties (context)
+      federal-money/data/federal.json      federal prime contracts, eighteen counties (context)
       occupations/data/viz-data.json       IPEDS completions
-      _data/reference/occupations-pic12.json   regional employment, the last PIC-12 count
+      occupations/data/staffing-estimate.json  regional employment, eighteen counties
       peers/data/peers.json                Ohio's national rank (context)
 
   Run it from this folder after any change to those files:
@@ -40,9 +40,9 @@ OUT = os.path.join(HERE, "data", "scorecard.json")
 load = lambda *p: json.load(open(os.path.join(WEB, *p), encoding="utf-8"))
 FM = load("funding-map", "data", "funding.json")
 TH = load("federal-money", "data", "techhub.json")
-FED = load("_data", "reference", "federal-pic12.json")  # PIC-12 until this page is re-derived
+FED = load("federal-money", "data", "federal.json")
 OCC = load("occupations", "data", "viz-data.json")
-OCC12 = load("_data", "reference", "occupations-pic12.json")   # the job count, still PIC-12 here
+STAFF = load("occupations", "data", "staffing-estimate.json")   # the county job count
 PEERS = load("peers", "data", "peers.json")
 
 money = lambda n: "$%s" % f"{round(n):,}"
@@ -205,7 +205,14 @@ FED_CLOSED = [r for r in FED["naics"] if r["fy"] in FED_FYS]
 if sorted({r["fy"] for r in FED_CLOSED}) != FED_FYS:
     raise SystemExit("federal context requires every completed fiscal year FY2019-FY2025")
 FED_AVG = sum(r["real"] for r in FED_CLOSED) / len(FED_FYS)
-REGION_EMP = OCC12["region"]["emp"]
+REGION = STAFF["region"]
+# The two county-scoped rows are on PIC-18 (moved 2026-12-24). BLS withholds this industry's
+# jobs in some of its counties, so the row's words come from the file's own withheld list.
+if FED["meta"]["footprint"]["key"] != "pic18" or STAFF["meta"]["footprint"]["key"] != "pic18":
+    raise SystemExit("the federal and jobs files must both cover PIC-18")
+if REGION["is_floor"] != bool(REGION["withheld"]) or \
+        REGION["counties_counted"] + len(REGION["withheld"]) != REGION["n_counties"]:
+    raise SystemExit("the jobs file's floor flag and its withheld counties disagree")
 OHIO_RANK = PEERS["states"]["326"]
 
 # ---------------------------------------------------------------------------- the rows
@@ -420,23 +427,27 @@ row(id="c-placements", group="C", status="vault",
 
 # --- D. cluster context -- read-only, never averaged with the rows above
 row(id="d-emp", group="D", status="context",
-    metric="Plastics and rubber jobs, PIC-12",
-    definition="Covered employment in NAICS 326 across the twelve counties, from the "
-               "federal employment census. The Occupations page now counts PIC’s eighteen counties "
-               "instead. Moves with plant-level hiring decisions PIC does not make.",
+    metric="Plastics and rubber jobs, PIC-18",
+    definition="Covered employment in NAICS 326 across the eighteen counties of PIC-18, "
+               "from the federal employment census.%s Moves with plant-level hiring "
+               "decisions PIC does not make."
+               % (" The bureau withholds %s, so the count is a floor."
+                  % " and ".join(w["name"] for w in REGION["withheld"])
+                  if REGION["withheld"] else ""),
     owner="outside PIC",
     cadence="Annual, on the QCEW release",
-    current=f"{REGION_EMP:,}",
-    sub="%d counties, %d" % (OCC12["region"]["n_counties"], OCC12["region"]["year"]),
+    current="%s%s" % ("at least " if REGION["is_floor"] else "", f"{REGION['emp']:,}"),
+    sub="%d of %d counties, %d" % (REGION["counties_counted"], REGION["n_counties"],
+                                   REGION["year"]),
     trend="see the cluster-health page",
     source="Occupations page",
     href="../occupations/")
 row(id="d-federal", group="D", status="context",
     metric="Federal prime-contract obligations, chemical, plastics and rubber "
-           "codes, PIC-12",
+           "codes, PIC-18",
     definition="Federal prime-contract obligations under chemical and plastics/rubber "
-               "manufacturing codes at place of performance in the twelve counties, "
-               "averaged over the seven completed fiscal years FY2019-FY2025, in 2025 "
+               "manufacturing codes at place of performance in the eighteen counties of "
+               "PIC-18, averaged over the seven completed fiscal years FY2019-FY2025, in 2025 "
                "dollars. Partial FY2026 is excluded. This average is not a forecast.",
     owner="outside PIC",
     cadence="Annual, as USAspending posts",
@@ -488,10 +499,11 @@ doc = {
         "row": "one scorecard metric: its definition, who owns it, how often it is read, "
                "the target, and the latest reading where a public record can supply one.",
         # The masthead date is the newest input this page reads, by the site rule that a
-        # page shows its own data date (federal-pic12.json is the newest today). The award
+        # page shows its own data date (the peers file is among the newest today). The award
         # register's own date stays separate: the captions say "Register as of".
         "fetched": max(FM["meta"]["asOf"], FED["meta"]["fetched"],
-                       OCC["meta"]["fetched"], PEERS["meta"]["fetched"]),
+                       OCC["meta"]["fetched"], STAFF["meta"]["fetched"],
+                       PEERS["meta"]["fetched"]),
         "register_as_of": FM["meta"]["asOf"],
         "definition": "A row is accountable when PIC controls the thing being measured "
                       "(groups A, B and C) and context when it does not (group D). The "
